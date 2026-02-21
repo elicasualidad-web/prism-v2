@@ -112,6 +112,14 @@ export default function MatchDetail() {
             </div>
             <div className="flex items-center gap-2">
               <Button
+                data-testid="match-report-btn"
+                variant="outline"
+                onClick={() => navigate(`/report/${userId}`)}
+                className="border-[#EAE5DD] rounded-lg gap-2"
+              >
+                <Star className="w-4 h-4" strokeWidth={1.5} /> Full Report
+              </Button>
+              <Button
                 data-testid="match-share-btn"
                 variant="outline"
                 onClick={handleShare}
