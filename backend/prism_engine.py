@@ -804,7 +804,7 @@ MATCH_TYPE_DESCRIPTIONS = {
 
 # Rule-based structured reasons table
 def generate_explanations(compat, match_result):
-    """Generate human-readable explanations based on index values."""
+    """Generate spec-compliant explanations. Structure carries behavior. Person retains agency."""
     indices = [
         ("attraction", compat["attraction"]),
         ("stability", compat["stability"]),
@@ -815,28 +815,27 @@ def generate_explanations(compat, match_result):
     top2 = indices[:2]
 
     REASON_MAP = {
-        "attraction": "There's a real pull between you — not just surface chemistry, but something that runs deeper.",
-        "stability": "The connection feels grounded. You're not constantly wondering where you stand.",
-        "repair": "When things go wrong, you find your way back to each other. That's rare.",
-        "structural_similarity": "You're wired similarly — which means less explaining, more understanding.",
+        "attraction": "Pull carries real weight here — not surface chemistry, but something structurally anchored.",
+        "stability": "The connection holds steady at baseline. Structural ground tends to remain firm.",
+        "repair": "Recovery capacity is high. When friction surfaces, the dynamic tends to self-correct.",
+        "structural_similarity": "Similar internal wiring reduces the need for constant translation between you.",
     }
     RISK_MAP = {
-        "friction": "You trigger each other more easily than most. Small tensions can escalate if neither person slows down.",
-        "power_imbalance": "One of you carries more emotional weight. If that stays unspoken, resentment builds quietly.",
-        "low_repair": "When things break, they stay broken longer than they should. Recovery is slow here.",
-        "low_stability": "The ground shifts. What feels solid one week may feel uncertain the next."
+        "friction": "Friction is elevated. Under fast decisions, reactivity increases. Slower pacing tends to stabilize exchange.",
+        "power_imbalance": "Force distribution is asymmetric. Over time, the imbalance may compress one person's expression if left unaddressed.",
+        "low_repair": "Repair buffer is limited. When tension surfaces, recovery tends to take longer than expected.",
+        "low_stability": "Stability margin narrows under pressure. Without deliberate pacing, the ground shifts."
     }
     MOVE_MAP = {
-        "attraction": "Spend time doing things together — not just talking. Shared experiences deepen what's already there.",
-        "stability": "Talk about where this is heading. You have the foundation — now build on it intentionally.",
-        "repair": "Don't avoid small tensions. You have the tools to handle them — use them early.",
-        "structural_similarity": "Explore the places where you're different. That's where the growth lives.",
+        "attraction": "Shared experience tends to deepen what's already present. Time together strengthens the structural pull.",
+        "stability": "Clarity around direction tends to reinforce what's already stable. Naming intentions supports cohesion.",
+        "repair": "Addressing small tensions early tends to prevent accumulation. The repair capacity supports it.",
+        "structural_similarity": "Exploring areas of divergence tends to expand range. Similar wiring benefits from deliberate novelty.",
     }
 
-    reasons = [REASON_MAP.get(top2[0][0], "There's real compatibility here — the numbers show it."),
-               REASON_MAP.get(top2[1][0], "The dynamic has genuine potential if both people stay engaged.")]
+    reasons = [REASON_MAP.get(top2[0][0], "Structural compatibility is present across multiple indices."),
+               REASON_MAP.get(top2[1][0], "The dynamic carries genuine potential when both people remain engaged.")]
 
-    # Primary risk — human language
     if compat["friction"] > 50:
         risk = RISK_MAP["friction"]
     elif compat["power_imbalance"] > 50:
@@ -846,9 +845,9 @@ def generate_explanations(compat, match_result):
     elif compat["stability"] < 50:
         risk = RISK_MAP["low_stability"]
     else:
-        risk = "Nothing alarming right now — but no relationship is risk-free. Stay attentive."
+        risk = "No elevated risk at baseline. Structure holds. Sustained attention supports durability."
 
-    next_move = MOVE_MAP.get(top2[0][0], "Start with an honest conversation about what you each actually want.")
+    next_move = MOVE_MAP.get(top2[0][0], "Direct communication tends to reduce ambiguity. Clarity supports forward movement.")
 
     return {
         "reasons": reasons,
