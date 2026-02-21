@@ -251,3 +251,142 @@ export default function Landing() {
     </div>
   );
 }
+
+const STATIC_SNAPSHOT = {
+  person_a: { name: 'You', initial: '?', picture: '' },
+  person_b: { name: 'Them', initial: '?', picture: '' },
+  match_type: 'High Heat',
+  tagline: 'You feel everything with this person.',
+  indices: { pull: 82, tension: 57, stability: 38, repair: 51 },
+  match_color: '#F4B6B6',
+};
+
+function HeroSnapshot() {
+  const [data, setData] = useState(STATIC_SNAPSHOT);
+  const [isStatic, setIsStatic] = useState(true);
+  const [fading, setFading] = useState(false);
+
+  const fetchCelebPair = useCallback(async () => {
+    try {
+      const resp = await fetch(`${API_BASE}/api/celebrity-pair`);
+      if (resp.ok) {
+        const pair = await resp.json();
+        if (pair) return pair;
+      }
+    } catch {}
+    return null;
+  }, []);
+
+  useEffect(() => {
+    let timer;
+    let mounted = true;
+
+    const cycle = async () => {
+      if (!mounted) return;
+      // Wait 5 seconds on current
+      await new Promise(r => { timer = setTimeout(r, 5000); });
+      if (!mounted) return;
+
+      // Fade out
+      setFading(true);
+      await new Promise(r => { timer = setTimeout(r, 300); });
+      if (!mounted) return;
+
+      if (isStatic) {
+        // Switch to celebrity pair
+        const pair = await fetchCelebPair();
+        if (pair && mounted) {
+          setData(pair);
+          setIsStatic(false);
+        }
+      } else {
+        // Fetch NEW celebrity pair (different each time)
+        const pair = await fetchCelebPair();
+        if (pair && mounted) {
+          setData(pair);
+        }
+      }
+
+      // Fade in
+      setFading(false);
+      if (!mounted) return;
+
+      // Schedule next cycle
+      cycle();
+    };
+
+    cycle();
+    return () => { mounted = false; clearTimeout(timer); };
+  }, []); // eslint-disable-line
+
+  const d = data;
+  if (!d) return null;
+
+  const bars = [
+    { label: 'Pull', val: d.indices?.pull || 0, color: '#F4B6B6' },
+    { label: 'Tension', val: d.indices?.tension || 0, color: '#F6C8A8' },
+    { label: 'Stability', val: d.indices?.stability || 0, color: '#BFD8C1' },
+    { label: 'Repair', val: d.indices?.repair || 0, color: '#B7D3F2' },
+  ];
+
+  return (
+    <div className={`bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 prism-shadow transition-opacity duration-300 ${fading ? 'opacity-0' : 'opacity-100'}`}
+      data-testid="hero-snapshot">
+      <div className="flex items-center justify-between mb-4">
+        <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882]">
+          {isStatic ? 'Your Dynamic Snapshot' : 'Celebrity Dynamic'}
+        </p>
+        {!isStatic && (
+          <p className="text-[9px] text-[#8C8882] italic">Illustrative example</p>
+        )}
+      </div>
+
+      {/* Persons */}
+      <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center gap-3">
+          <PersonBubble name={d.person_a?.name} picture={d.person_a?.picture} initial={d.person_a?.initial} />
+          <span className="text-xs text-[#8C8882]">+</span>
+          <PersonBubble name={d.person_b?.name} picture={d.person_b?.picture} initial={d.person_b?.initial} />
+        </div>
+        <span className="px-3 py-1 rounded-full text-[10px] font-medium border text-[#2D2A26]"
+          style={{ backgroundColor: (d.match_color || '#EAE5DD') + '20', borderColor: (d.match_color || '#EAE5DD') + '60' }}>
+          {d.match_type}
+        </span>
+      </div>
+
+      {/* Tagline */}
+      {d.tagline && (
+        <p className="text-xs text-[#5C5852] italic mb-3">"{d.tagline}"</p>
+      )}
+
+      {/* Index bars */}
+      <div className="space-y-2">
+        {bars.map(b => (
+          <div key={b.label} className="flex items-center gap-2">
+            <span className="text-[10px] text-[#8C8882] w-12 text-right">{b.label}</span>
+            <div className="flex-1 h-1.5 bg-[#EAE5DD] rounded-full overflow-hidden">
+              <div className="h-full rounded-full transition-all duration-500" style={{ width: `${b.val}%`, backgroundColor: b.color }} />
+            </div>
+            <span className="text-[10px] font-mono text-[#5C5852] w-6">{Math.round(b.val)}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function PersonBubble({ name, picture, initial }) {
+  return (
+    <div className="flex items-center gap-2">
+      <div className="w-9 h-9 rounded-xl overflow-hidden border border-[#EAE5DD] bg-[#F4EFE7] flex items-center justify-center">
+        {picture ? (
+          <img src={picture} alt={name} className="w-full h-full object-cover" />
+        ) : (
+          <span className="text-sm font-bold text-[#5C5852]">{initial || name?.charAt(0) || '?'}</span>
+        )}
+      </div>
+      <span className="text-xs font-medium text-[#2D2A26] max-w-[80px] truncate">{name}</span>
+    </div>
+  );
+}
+
