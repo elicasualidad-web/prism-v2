@@ -217,12 +217,16 @@ export default function MatchDetail() {
           )}
         </div>
 
-        {/* Match Type Full Profile Card */}
-        {match_info && (
-          <div className="mb-6 animate-fade-in-delay-1">
-            <MatchTypeProfile matchInfo={match_info} matchName={match.primary_match_type} />
-          </div>
-        )}
+        {/* Match Type Full Profile Card — uses active type */}
+        {(() => {
+          const displayType = activeType || match.primary_match_type;
+          const displayInfo = data.all_match_info?.[displayType] || match_info || {};
+          return displayInfo && (
+            <div className="mb-6 animate-fade-in-delay-1">
+              <MatchTypeProfile matchInfo={displayInfo} matchName={displayType} />
+            </div>
+          );
+        })()}
 
         {/* Compatibility Indices + Risk Anchor */}
         <div className="grid md:grid-cols-2 gap-6 mb-6">
