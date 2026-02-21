@@ -169,32 +169,26 @@ export default function MatchDetail() {
             </p>
           )}
 
-          {/* Emotional Weather — compact in header */}
+          {/* Emotional Weather — feeling language, no numbers */}
           {data.plutchik && (
             <div className="mt-4 pt-4 border-t border-[#EAE5DD]">
               <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-2">Emotional Weather</p>
               <div className="grid md:grid-cols-2 gap-3">
                 <div>
-                  <p className="text-[10px] text-[#8C8882] mb-1">When working:</p>
-                  <div className="flex items-center gap-2">
-                    {data.plutchik.good_state?.top?.map(([emo, score]) => (
-                      <span key={emo} className="text-xs text-[#2D2A26] font-medium capitalize">{emo} <span className="font-mono text-[#8C8882]">{Math.round(score)}</span></span>
-                    ))}
-                    {data.plutchik.good_state?.dyads?.[0] && (
-                      <span className="text-[10px] text-[#5C5852]">= {data.plutchik.good_state.dyads[0][0]}</span>
-                    )}
-                  </div>
+                  <p className="text-xs text-[#5C5852]">
+                    <span className="text-[#8C8882]">When it's working: </span>
+                    {data.plutchik.good_state?.dyads?.[0]
+                      ? `Feels like ${data.plutchik.good_state.dyads[0][0]} — grounded in ${data.plutchik.good_state.top?.[0]?.[0]} and ${data.plutchik.good_state.top?.[1]?.[0]}.`
+                      : `Dominant feeling: ${data.plutchik.good_state?.top?.[0]?.[0]} and ${data.plutchik.good_state?.top?.[1]?.[0]}.`}
+                  </p>
                 </div>
                 <div>
-                  <p className="text-[10px] text-[#8C8882] mb-1">Under stress:</p>
-                  <div className="flex items-center gap-2">
-                    {data.plutchik.stress_state?.top?.map(([emo, score]) => (
-                      <span key={emo} className="text-xs text-[#2D2A26] font-medium capitalize">{emo} <span className="font-mono text-[#8C8882]">{Math.round(score)}</span></span>
-                    ))}
-                    {data.plutchik.stress_state?.dyads?.[0] && (
-                      <span className="text-[10px] text-[#5C5852]">= {data.plutchik.stress_state.dyads[0][0]}</span>
-                    )}
-                  </div>
+                  <p className="text-xs text-[#5C5852]">
+                    <span className="text-[#8C8882]">Under stress: </span>
+                    {data.plutchik.stress_state?.dyads?.[0]
+                      ? `Shifts toward ${data.plutchik.stress_state.dyads[0][0]} — driven by ${data.plutchik.stress_state.top?.[0]?.[0]}.`
+                      : `${data.plutchik.stress_state?.top?.[0]?.[0]} tends to rise${data.plutchik.stress_state?.top?.[1]?.[0] ? `, alongside ${data.plutchik.stress_state.top[1][0]}` : ''}.`}
+                  </p>
                 </div>
               </div>
             </div>
