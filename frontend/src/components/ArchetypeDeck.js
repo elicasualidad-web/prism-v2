@@ -57,7 +57,7 @@ export default function ArchetypeDeck() {
                 <div className="absolute inset-0 rounded-xl border border-[#EAE5DD] bg-[#FAF8F4] p-4 prism-shadow hover:-translate-y-0.5 hover:prism-shadow-md transition-all"
                   style={{ backfaceVisibility: 'hidden' }}>
                   <div className="flex items-center gap-2 mb-2">
-                    <ArchetypeSymbol type={d.name} color={d.color} size={20} />
+                    <ArchetypeSymbol type={d.name} color={d.color} size={24} />
                     <span className="text-sm font-medium text-[#2D2A26]">{d.name}</span>
                   </div>
                   <p className="text-[10px] text-[#5C5852] leading-relaxed mb-3">{d.essence}</p>
