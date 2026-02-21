@@ -76,30 +76,40 @@ Prism is a relationship intelligence platform. It takes birth data, runs it thro
 12. **UI/UX Humanization**: Multiple "roast" iterations refining copy, layout, and interaction patterns
 13. **Archetype Symbols**: 13 unique minimal geometric SVG symbols for each relationship archetype, integrated across Landing page (ArchetypeDeck), Discover page (PrismCard), MatchDetail (TypePills), MatchTypeProfile (header icon), and Hero Snapshot (badge)
 
+## Feature Updates (Feb 21, 2026 - Phase 4)
+14. **Birth Data Encryption at Rest**: AES-256 Fernet encryption for all birth data fields (date, time, timezone, lat, lng). Transparent decrypt on read. 108 existing records migrated. Admin migration endpoint available.
+15. **Block Functionality**: Block/unblock users via API and MatchDetail UI. Blocked users filtered from discover. Connections removed on block. Blocked users list manageable in Settings.
+16. **In-App Notification System**: Bell icon in nav with unread count badge. Dropdown notification list. Notifications auto-created on connection request, accept, and circle invite. Mark read/mark all read.
+17. **Circle Thread Detail Views**: Full thread detail page (/threads/:threadId) with template-specific UI. Decide threads: poll creation, multi-option voting with progress bars. Build threads: task creation, completion toggle. All threads: threaded message discussion.
+18. **Daily Match Generation**: Pre-computed daily match picks (4/day, deterministic per user+date). "Today's Picks" dashboard section with archetype symbols and scores.
+
 ## Prioritized Backlog
 
 ### P0 (Critical)
+- [x] ~~Birth data encryption at rest~~ DONE
+- [x] ~~Block functionality~~ DONE
+- [x] ~~Notification system~~ DONE
 - [ ] Placeholder → Snapshot → Claim flow
 - [ ] Exposure policy enforcement at query layer
-- [ ] Birth data encryption at rest
 
 ### P1 (Important)
-- [ ] Daily match generation job
-- [ ] Circle thread detail views (poll/deadline for Decide, tasks for Build)
+- [x] ~~Daily match generation job~~ DONE
+- [x] ~~Circle thread detail views~~ DONE
 - [ ] Snapshot sharing with claim link
-- [ ] Block functionality
 - [ ] Geolocation auto-fill for birth coordinates
 
 ### P2 (Nice to have)
 - [ ] Voice notes in messaging
 - [ ] Match type animation/visual identity refinement
 - [ ] Profile completion percentage indicator
-- [ ] Notification system for connection requests
 - [ ] Interaction Context Layer (switch mode per connection)
+- [ ] Convert archetype symbols to single master triangle variations
+- [ ] Unified symbolic language system
+- [ ] Synastry (two-chart overlay) mode
 
 ## Next Tasks
 1. Convert archetype symbols to variations of a single master triangle
 2. Build unified symbolic language system across the app
 3. Design synastry (two-chart overlay) mode for natal chart view
-4. Implement birth data encryption at rest
-5. Add daily match generation background job
+4. Placeholder → Snapshot → Claim flow refinement
+5. Exposure policy enforcement at query layer
