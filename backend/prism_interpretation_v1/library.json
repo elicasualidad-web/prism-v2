@@ -1,0 +1,721 @@
+{
+  "meta": {
+    "name": "PRISM Interpretation Layer v1 — Library + Templates",
+    "version": "1.0.0",
+    "style": "core_mechanics_psychology_regulation",
+    "placeholders": [
+      "{A}",
+      "{B}"
+    ],
+    "disclaimers": [
+      "This output describes regulation tendencies under stress, not diagnoses.",
+      "Deterministic: same inputs → same text."
+    ],
+    "buckets": {
+      "low": "0-39",
+      "medium": "40-64",
+      "high": "65-100"
+    }
+  },
+  "library": {
+    "core_polarity": {
+      "lines": {
+        "depth_vs_space": [
+          "{A} = Depth + control through emotional intensity",
+          "{B} = Fluctuation + escape when pressure rises"
+        ],
+        "certainty_vs_freedom": [
+          "{A} = Certainty-seeking + clarity-driven bonding",
+          "{B} = Freedom-seeking + rhythm-driven bonding"
+        ],
+        "structure_vs_flow": [
+          "{A} = Structure + stability through agreements",
+          "{B} = Flow + stability through flexibility"
+        ],
+        "direct_vs_diffuse": [
+          "{A} = Direct processing + fast confrontation of issues",
+          "{B} = Diffuse processing + delayed emotional digestion"
+        ],
+        "intensity_vs_calm": [
+          "{A} = High emotional charge + strong bonding signals",
+          "{B} = Calm baseline + lower tolerance for intensity spikes"
+        ],
+        "mirror_amplification": [
+          "{A} = Similar emotional machinery",
+          "{B} = Similar emotional machinery"
+        ],
+        "low_signal_drift": [
+          "{A} = Low urgency + slow attachment ramp",
+          "{B} = Low urgency + slow attachment ramp"
+        ]
+      },
+      "capstone": {
+        "pursuer_withdrawer": "This is a pursuer–withdrawer dynamic waiting to happen.",
+        "hot_cold": "This becomes hot–cold chemistry unless both sides regulate deliberately.",
+        "mirror_amplification": "This is a mirror pairing: beautiful when aligned, loud when misaligned.",
+        "high_harmony": "This pairing can be calm, consistent, and emotionally safe.",
+        "low_signal": "This pairing risks drifting into ambiguity and low investment.",
+        "power_strain": "This pairing can slip into dominance–evasion if not structured."
+      }
+    },
+    "persona": {
+      "bullets": {
+        "bonding_depth_high": [
+          "Bonds deeply, slowly",
+          "Forms loyalty once committed",
+          "Does not attach casually"
+        ],
+        "bonding_depth_medium": [
+          "Bonds with time and trust",
+          "Can attach, but needs rhythm to stay stable",
+          "Attachment grows through consistency"
+        ],
+        "bonding_depth_low": [
+          "Keeps bonding light at first",
+          "Prefers low-pressure connection",
+          "Avoids emotional intensity early"
+        ],
+        "exclusivity_need_high": [
+          "Needs emotional exclusivity",
+          "Struggles with ambiguity",
+          "Wants clear relational definition"
+        ],
+        "exclusivity_need_medium": [
+          "Prefers clarity, but can tolerate some uncertainty",
+          "Wants signals to match words",
+          "Needs basic emotional consistency"
+        ],
+        "exclusivity_need_low": [
+          "Does not require constant definition",
+          "Tolerates open-ended pacing",
+          "Can stay relaxed without constant reassurance"
+        ],
+        "emotional_sensitivity_high": [
+          "Reads tone quickly",
+          "Picks up shifts fast",
+          "Responds strongly to subtle distance"
+        ],
+        "emotional_sensitivity_medium": [
+          "Notices mood changes over time",
+          "Sensitive to patterns more than moments",
+          "Tracks consistency rather than micro-signals"
+        ],
+        "emotional_sensitivity_low": [
+          "Does not over-read tone",
+          "Stays steady unless the signal is loud",
+          "Less reactive to minor fluctuations"
+        ],
+        "emotional_memory_high": [
+          "Holds emotional memory long-term",
+          "Stores conflict data and revisits it",
+          "Remembers how things felt, not just what was said"
+        ],
+        "emotional_memory_medium": [
+          "Remembers patterns, not every detail",
+          "Can reset if repair is real",
+          "Needs closure to fully release"
+        ],
+        "emotional_memory_low": [
+          "Lets things go quickly",
+          "Resets easily after conflict",
+          "Doesn’t carry emotional residue as long"
+        ],
+        "confrontation_drive_high": [
+          "Demands clarity when insecure",
+          "Pushes issues into the open",
+          "Prefers resolution over avoidance"
+        ],
+        "confrontation_drive_medium": [
+          "Will address issues when necessary",
+          "May wait until timing feels right",
+          "Balances peace with truth"
+        ],
+        "confrontation_drive_low": [
+          "Avoids direct confrontation",
+          "Prefers indirect repair",
+          "Can leave things unresolved too long"
+        ],
+        "avoidance_drive_high": [
+          "Avoids prolonged confrontation",
+          "Seeks relief when overwhelmed",
+          "Disengages rather than escalates"
+        ],
+        "avoidance_drive_medium": [
+          "May pause when overloaded",
+          "Needs space to process before responding",
+          "Can withdraw briefly under stress"
+        ],
+        "avoidance_drive_low": [
+          "Stays present under pressure",
+          "Can hold hard conversations",
+          "Doesn’t flee emotional intensity easily"
+        ],
+        "autonomy_need_high": [
+          "Needs freedom in rhythm",
+          "Resists being monitored",
+          "Feels suffocated by constant emotional demands"
+        ],
+        "autonomy_need_medium": [
+          "Needs some breathing room",
+          "Can do depth, but not nonstop",
+          "Wants autonomy without disconnecting"
+        ],
+        "autonomy_need_low": [
+          "Comfortable with frequent closeness",
+          "Does not need much space to stay regulated",
+          "Prefers shared rhythm"
+        ],
+        "communication_clarity_high": [
+          "Speaks directly",
+          "Answers faster when emotionally safe",
+          "Can name feelings and intentions clearly"
+        ],
+        "communication_clarity_medium": [
+          "Communicates in waves",
+          "May need time to articulate",
+          "Clarifies after reflection"
+        ],
+        "communication_clarity_low": [
+          "Becomes vague when stressed",
+          "Delays answers",
+          "Struggles to name emotional shifts in real-time"
+        ],
+        "repair_capacity_high": [
+          "Recovers quickly after conflict",
+          "Can apologize without ego games",
+          "Returns to connection after tension"
+        ],
+        "repair_capacity_medium": [
+          "Can repair, but needs time",
+          "Repairs when emotions settle",
+          "Needs structure to recover"
+        ],
+        "repair_capacity_low": [
+          "Conflict lingers",
+          "Repair is slow or inconsistent",
+          "Distance becomes the default after tension"
+        ],
+        "intensity_charge_high": [
+          "High emotional charge",
+          "Strong psychological pull",
+          "Intense bonding signals"
+        ],
+        "intensity_charge_medium": [
+          "Moderate intensity",
+          "Charge rises with trust",
+          "Not instantly explosive"
+        ],
+        "intensity_charge_low": [
+          "Low intensity baseline",
+          "Prefers calm connection",
+          "Avoids emotional fireworks"
+        ]
+      },
+      "attachment_tendency": {
+        "anxious_leaning": [
+          "Anxious-leaning under stress (secure when reassured through consistency)",
+          "Security-seeking under stress (stabilizes through clarity and reassurance)",
+          "Closeness-seeking under stress (needs signals to match words)"
+        ],
+        "avoidant_leaning": [
+          "Avoidant-leaning under stress (stabilizes through space and reduced pressure)",
+          "Distance-seeking under stress (needs relief to stay regulated)",
+          "Autonomy-protecting under stress (withdraws to avoid overwhelm)"
+        ],
+        "secure_leaning": [
+          "Secure-leaning (can tolerate tension and return to connection)",
+          "Stable-leaning (regulates without extreme pursuit or withdrawal)",
+          "Grounded under stress (stays present and repairs)"
+        ],
+        "mixed_risk": [
+          "Mixed stress pattern (can swing between pursuit and withdrawal)",
+          "Unstable regulation under stress (needs structure to avoid oscillation)",
+          "High reactivity potential (requires deliberate repair habits)"
+        ]
+      },
+      "when_threatened_bullets": {
+        "anxious_set_1": [
+          "• increases intensity",
+          "• demands clarity",
+          "• monitors emotional shifts",
+          "• may escalate subtly"
+        ],
+        "anxious_set_2": [
+          "• seeks immediate reassurance",
+          "• compresses time (wants answers now)",
+          "• tests certainty indirectly",
+          "• increases emotional pressure"
+        ],
+        "avoidant_set_1": [
+          "• withdraws",
+          "• delays answers",
+          "• becomes vague",
+          "• disengages rather than escalates"
+        ],
+        "avoidant_set_2": [
+          "• reduces contact to regulate",
+          "• changes subject away from emotion",
+          "• goes quiet instead of repairing",
+          "• avoids confrontation until it passes"
+        ],
+        "secure_set_1": [
+          "• names the issue calmly",
+          "• stays present without forcing",
+          "• asks for specific needs",
+          "• repairs quickly after friction"
+        ],
+        "mixed_set_1": [
+          "• spikes intensity, then disappears",
+          "• swings between closeness and distance",
+          "• struggles with consistent repair",
+          "• destabilizes under ambiguity"
+        ]
+      }
+    },
+    "friction_pattern": {
+      "intro": [
+        "Step-by-step loop:",
+        "Here’s the loop that repeats when stress hits:",
+        "This pairing tends to run a predictable loop under pressure:"
+      ]
+    },
+    "loops": {
+      "taglines": {
+        "pursuer_withdrawer": "This is classic anxious × avoidant chemistry.",
+        "volatility": "This is volatility: high triggers, slow repair.",
+        "hot_cold": "This is hot–cold bonding: magnetism without stable timing.",
+        "power_strain": "This is dominance–evasion strain unless agreements are explicit.",
+        "over_structured": "This is stable but can feel emotionally flat if not nourished.",
+        "high_harmony": "This is high harmony: low triggers, strong repair.",
+        "mirror_amplification": "This is a mirror loop: what’s unhealed gets amplified.",
+        "low_signal": "This is drift risk: low urgency, low clarity, fading investment."
+      },
+      "steps": {
+        "pursuer_withdrawer": [
+          "1.\t{A} senses emotional shift",
+          "2.\t{A} increases depth or asks for clarity",
+          "3.\t{B} feels pressure / expectation",
+          "4.\t{B} softens, delays, or withdraws",
+          "5.\t{A} feels abandonment",
+          "6.\tIntensity increases",
+          "7.\t{B} escapes further",
+          "",
+          "Repeat."
+        ],
+        "volatility": [
+          "1.\tSmall trigger lands",
+          "2.\tEmotional reactivity spikes",
+          "3.\tBoth protect their nervous system differently",
+          "4.\tMisinterpretation grows",
+          "5.\tRepair is delayed",
+          "6.\tResentment accumulates",
+          "",
+          "Repeat."
+        ],
+        "hot_cold": [
+          "1.\tStrong connection moment",
+          "2.\tDistance follows without clear explanation",
+          "3.\tThe other partner fills gaps with assumptions",
+          "4.\tAmbiguity creates insecurity",
+          "5.\tNext reconnection feels intense again",
+          "",
+          "Repeat."
+        ],
+        "power_strain": [
+          "1.\tOne partner leads emotionally",
+          "2.\tThe other partner resists being directed",
+          "3.\tControl attempts increase",
+          "4.\tSpace-taking increases",
+          "5.\tResentment builds quietly",
+          "",
+          "Repeat."
+        ],
+        "over_structured": [
+          "1.\tConnection runs on routine",
+          "2.\tEmotional novelty fades",
+          "3.\tBond becomes functional",
+          "4.\tOne partner seeks more spark",
+          "5.\tThe other partner seeks more order",
+          "",
+          "Repeat."
+        ],
+        "high_harmony": [
+          "1.\tTension appears",
+          "2.\tBoth stay present",
+          "3.\tNeeds are stated clearly",
+          "4.\tRepair happens quickly",
+          "5.\tTrust increases over time",
+          "",
+          "Repeat (in a good way)."
+        ],
+        "mirror_amplification": [
+          "1.\tSame trigger pattern activates in both",
+          "2.\tBoth respond with the same protective move",
+          "3.\tNeither provides the missing regulation",
+          "4.\tEscalation loops back fast",
+          "",
+          "Repeat."
+        ],
+        "low_signal": [
+          "1.\tContact stays inconsistent",
+          "2.\tSignals remain vague",
+          "3.\tEmotional investment stays low",
+          "4.\tNeither initiates repair or definition",
+          "",
+          "Repeat until it fades."
+        ]
+      }
+    },
+    "attraction": {
+      "intro": [
+        "This pairing is attractive because:",
+        "This pairing pulls because:",
+        "There is a real draw here because:"
+      ],
+      "bullets": {
+        "complement_depth_space": [
+          "• {A} feels {B} is emotionally interesting but unpredictable.",
+          "• {B} feels {A} is deep, intense, and stabilizing."
+        ],
+        "stability_anchor": [
+          "• One partner feels anchored by the other’s steadiness.",
+          "• The other partner feels energized by the partner’s emotional depth."
+        ],
+        "mystery_pull": [
+          "• Unpredictability creates psychological pull.",
+          "• Mixed signals can feel like “mystery,” which intensifies desire."
+        ],
+        "shared_rhythm": [
+          "• Shared rhythm makes connection feel effortless.",
+          "• Similar emotional tempo creates natural bonding."
+        ],
+        "growth_edge": [
+          "• Each partner represents an edge the other hasn’t integrated yet.",
+          "• The relationship feels like it can expand both nervous systems."
+        ],
+        "competence_respect": [
+          "• Mutual respect increases attraction over time.",
+          "• Competence and clarity create a stable kind of desire."
+        ]
+      },
+      "capstone": [
+        "There is real magnetism:",
+        "The magnetism is real:",
+        "This is not imaginary — the pull is real:"
+      ],
+      "magnetism_bullets": {
+        "high": [
+          "• emotional charge",
+          "• sexual tension",
+          "• psychological pull"
+        ],
+        "medium": [
+          "• warmth and interest",
+          "• periodic intensity spikes",
+          "• curiosity-driven pull"
+        ],
+        "low": [
+          "• comfort",
+          "• companionship",
+          "• low-drama connection"
+        ]
+      },
+      "warning": [
+        "But magnetism ≠ stability.",
+        "Attraction can be loud even when the system is unstable.",
+        "Chemistry is not the same thing as emotional safety."
+      ]
+    },
+    "scores": {
+      "lines": {
+        "format": [
+          "Emotional Security: {SECURITY}",
+          "Sexual Tension: {TENSION}",
+          "Long-term Stability: {LONGTERM}",
+          "Conflict Recovery Speed: {RECOVERY}"
+        ],
+        "labels": {
+          "security": [
+            "High",
+            "Medium",
+            "Medium-Low",
+            "Low"
+          ],
+          "tension": [
+            "High",
+            "Medium-High",
+            "Medium",
+            "Low"
+          ],
+          "longterm": [
+            "High",
+            "Conditional",
+            "Medium-Low",
+            "Low"
+          ],
+          "recovery": [
+            "Fast",
+            "Medium",
+            "Slow",
+            "Very Slow"
+          ]
+        }
+      }
+    },
+    "make_it_work": {
+      "intro": [
+        "It works only if:",
+        "It works if and only if:",
+        "This pairing is workable only under conscious structure:"
+      ],
+      "bullets": {
+        "pursuer_withdrawer": [
+          "• {B} learns to respond quickly instead of avoiding.",
+          "• {A} learns to lower intensity before escalation.",
+          "• Clear agreements are written, not implied.",
+          "• No emotional tests.",
+          "• No silent withdrawal."
+        ],
+        "volatility": [
+          "• Both learn to slow down escalation.",
+          "• Repair must happen within a defined time window.",
+          "• Arguments must be bounded (time, topic, outcome).",
+          "• No stacking old conflicts.",
+          "• Nervous system regulation becomes a shared skill."
+        ],
+        "hot_cold": [
+          "• Timing must be made explicit (contact rhythm, expectations).",
+          "• Ambiguity must be reduced through clear agreements.",
+          "• Distance must be communicated, not improvised.",
+          "• Reconnection must include repair, not just chemistry."
+        ],
+        "power_strain": [
+          "• Roles and boundaries must be explicit.",
+          "• Control attempts must be replaced with requests.",
+          "• Space-taking must include return time and repair.",
+          "• Decisions must be negotiated, not won."
+        ],
+        "over_structured": [
+          "• Intimacy must be deliberately nourished.",
+          "• Novelty has to be scheduled, not hoped for.",
+          "• Emotional expression needs room inside the structure."
+        ],
+        "high_harmony": [
+          "• Keep naming needs early.",
+          "• Maintain small rituals of repair and appreciation.",
+          "• Don’t avoid hard topics — handle them calmly and quickly."
+        ],
+        "mirror_amplification": [
+          "• Both must build the missing regulation skills consciously.",
+          "• Someone must interrupt the loop early.",
+          "• Repair must be skillful, not reactive."
+        ],
+        "low_signal": [
+          "• One partner must create structure and clarity.",
+          "• Investment must be explicit (time, effort, presence).",
+          "• Without defined intent, this fades."
+        ]
+      },
+      "capstone": [
+        "Both must regulate differently than instinct tells them to.",
+        "The relationship only stabilizes if both override their default stress response.",
+        "This works only with deliberate nervous-system management."
+      ]
+    },
+    "breaks_it": {
+      "intro": [
+        "It breaks when:",
+        "This collapses when:",
+        "This destabilizes when:"
+      ],
+      "bullets": {
+        "pursuer_withdrawer": [
+          "• {A} seeks reassurance through confrontation.",
+          "• {B} seeks relief through distance.",
+          "• Emotional timing is mismatched.",
+          "• One partner starts “checking” the other."
+        ],
+        "volatility": [
+          "• Conflicts escalate without boundaries.",
+          "• Repair gets delayed repeatedly.",
+          "• Tone becomes weaponized.",
+          "• Resentment accumulates without cleanup."
+        ],
+        "hot_cold": [
+          "• Distance happens without explanation.",
+          "• Reconnection happens without repair.",
+          "• Ambiguity becomes chronic.",
+          "• One partner assumes intent instead of confirming it."
+        ],
+        "power_strain": [
+          "• Control becomes the stabilization strategy.",
+          "• Space becomes punishment instead of regulation.",
+          "• Decisions become battles.",
+          "• One partner becomes emotionally dominant."
+        ],
+        "over_structured": [
+          "• The relationship becomes purely functional.",
+          "• Desire is replaced with logistics.",
+          "• Emotional needs are treated as “extra.”"
+        ],
+        "mirror_amplification": [
+          "• Both partners mirror the same defenses.",
+          "• Nobody provides the missing softness.",
+          "• Small triggers turn into big spirals."
+        ],
+        "low_signal": [
+          "• Neither partner defines the connection.",
+          "• Effort stays inconsistent.",
+          "• Emotional investment never becomes explicit."
+        ]
+      },
+      "capstone": {
+        "pursuer_withdrawer": "This pairing cannot survive chronic ambiguity.",
+        "volatility": "This pairing cannot survive repeated un-repaired conflicts.",
+        "hot_cold": "This pairing cannot survive unclear distance.",
+        "power_strain": "This pairing cannot survive unspoken power games.",
+        "over_structured": "This pairing cannot survive emotional starvation.",
+        "mirror_amplification": "This pairing cannot survive unregulated mirroring.",
+        "low_signal": "This pairing cannot survive low intent."
+      }
+    },
+    "power_dynamic": {
+      "lines": {
+        "structure_vs_space": [
+          "{A} tries to stabilize through structure.",
+          "{B} stabilizes through space."
+        ],
+        "control_vs_escape": [
+          "{A} tries to stabilize through control.",
+          "{B} stabilizes through distance."
+        ],
+        "direct_vs_avoidant": [
+          "{A} stabilizes through confrontation.",
+          "{B} stabilizes through avoidance."
+        ],
+        "mutual_stability": [
+          "Both stabilize through consistency and repair.",
+          "Neither needs to dominate for the system to feel safe."
+        ],
+        "mutual_drift": [
+          "Neither pushes definition strongly.",
+          "The power dynamic becomes passive: whoever cares more loses."
+        ]
+      },
+      "if_unstructured_intro": [
+        "If unstructured:",
+        "Without agreements:",
+        "If this runs on instinct:"
+      ],
+      "if_unstructured_bullets": {
+        "control_escape": [
+          "• {A} becomes dominant emotionally.",
+          "• {B} becomes evasive.",
+          "• Resentment builds silently."
+        ],
+        "structure_flow": [
+          "• {A} becomes managerial.",
+          "• {B} becomes slippery.",
+          "• The relationship becomes a negotiation instead of a bond."
+        ],
+        "mirror": [
+          "• Both escalate in the same way.",
+          "• Both refuse vulnerability at the same time.",
+          "• Repair gets delayed."
+        ],
+        "drift": [
+          "• Effort becomes asymmetric.",
+          "• One partner sets the pace by doing less.",
+          "• The bond weakens quietly."
+        ]
+      }
+    },
+    "honest_read": {
+      "intro": [
+        "This relationship has:",
+        "Brutal summary:",
+        "Bottom line:"
+      ],
+      "bullets": {
+        "charged_unstable": [
+          "• High intensity potential",
+          "• High insecurity risk",
+          "• High emotional volatility",
+          "• Low tolerance for emotional laziness"
+        ],
+        "stable_low_spark": [
+          "• High stability potential",
+          "• Low drama",
+          "• Medium attraction (can grow with novelty)",
+          "• Risk of emotional flatness if not fed"
+        ],
+        "high_harmony": [
+          "• Calm nervous-system fit",
+          "• Good repair potential",
+          "• Low trigger rate",
+          "• Strong long-term viability"
+        ],
+        "power_strain": [
+          "• Control vs freedom conflict",
+          "• Hidden resentment risk",
+          "• Power imbalance stress",
+          "• Needs explicit boundaries"
+        ],
+        "drift": [
+          "• Low urgency",
+          "• Low clarity",
+          "• Inconsistent investment",
+          "• Fade-out risk without intentional structure"
+        ],
+        "mirror_amplification": [
+          "• Fast bonding",
+          "• Fast triggering",
+          "• Defenses mirror each other",
+          "• Requires mature repair skills"
+        ]
+      },
+      "closer": [
+        "It is not calm. It is charged.",
+        "It is calm, but it can go emotionally dry.",
+        "It is workable — if both people stay conscious.",
+        "It fails if either person relies on instinct instead of structure."
+      ]
+    },
+    "one_line_truth": {
+      "lines": {
+        "depth_vs_space": [
+          "{A} wants emotional certainty; {B} wants emotional breathing room.",
+          "{A} bonds through depth; {B} bonds through space."
+        ],
+        "certainty_vs_freedom": [
+          "{A} wants definition; {B} wants flexibility.",
+          "{A} stabilizes through clarity; {B} stabilizes through autonomy."
+        ],
+        "structure_vs_flow": [
+          "{A} wants agreements; {B} wants adaptability.",
+          "{A} builds safety with structure; {B} builds safety with flow."
+        ],
+        "direct_vs_diffuse": [
+          "{A} pushes the conversation; {B} needs time to process it.",
+          "{A} resolves fast; {B} digests slow."
+        ],
+        "high_harmony": [
+          "This pairing feels safe because both can stay present and repair.",
+          "The nervous systems match: low triggers, high repair."
+        ],
+        "mirror_amplification": [
+          "Same machinery, same triggers — this can be beautiful or brutal.",
+          "This is a mirror: it amplifies whatever is unregulated."
+        ],
+        "low_signal": [
+          "Without intent, this fades.",
+          "No structure + low urgency = drift."
+        ],
+        "power_strain": [
+          "One tries to lead; the other tries to escape.",
+          "Control vs freedom becomes the core battle unless defined."
+        ]
+      }
+    }
+  }
+}

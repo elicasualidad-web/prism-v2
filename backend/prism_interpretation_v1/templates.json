@@ -1,0 +1,223 @@
+{
+  "meta": {
+    "name": "PRISM Interpretation Layer v1 — Library + Templates",
+    "version": "1.0.0",
+    "style": "core_mechanics_psychology_regulation",
+    "placeholders": [
+      "{A}",
+      "{B}"
+    ],
+    "disclaimers": [
+      "This output describes regulation tendencies under stress, not diagnoses.",
+      "Deterministic: same inputs → same text."
+    ],
+    "buckets": {
+      "low": "0-39",
+      "medium": "40-64",
+      "high": "65-100"
+    }
+  },
+  "templates": {
+    "report_v1": {
+      "title_block": [
+        "I’ll run this cleanly in core mechanics format — no mysticism, just regulation style, psychology, attachment pattern, and friction points.",
+        "",
+        "People:",
+        "\t•\t{A}",
+        "\t•\t{B}",
+        "",
+        "⸻",
+        "",
+        "🔺 {A} × {B}",
+        "",
+        "Core Mechanics + Psychological Profile + Attachment Map",
+        "",
+        "⸻"
+      ],
+      "sections": [
+        {
+          "id": "core_polarity",
+          "title": "1️⃣ Core Polarity",
+          "blocks": [
+            {
+              "type": "lines",
+              "source_key": "core_polarity.lines"
+            },
+            {
+              "type": "line",
+              "source_key": "core_polarity.capstone"
+            }
+          ]
+        },
+        {
+          "id": "psych_core",
+          "title": "2️⃣ Psychological Core",
+          "blocks": [
+            {
+              "type": "persona",
+              "who": "A"
+            },
+            {
+              "type": "persona",
+              "who": "B"
+            }
+          ]
+        },
+        {
+          "id": "friction_pattern",
+          "title": "3️⃣ Core Friction Pattern",
+          "blocks": [
+            {
+              "type": "line",
+              "source_key": "friction_pattern.intro"
+            },
+            {
+              "type": "steps",
+              "source_key": "loops.steps"
+            },
+            {
+              "type": "line",
+              "source_key": "loops.tagline"
+            }
+          ]
+        },
+        {
+          "id": "attraction",
+          "title": "4️⃣ Where Attraction Comes From",
+          "blocks": [
+            {
+              "type": "line",
+              "source_key": "attraction.intro"
+            },
+            {
+              "type": "bullets",
+              "source_key": "attraction.bullets"
+            },
+            {
+              "type": "line",
+              "source_key": "attraction.capstone"
+            },
+            {
+              "type": "bullets",
+              "source_key": "attraction.magnetism_bullets"
+            },
+            {
+              "type": "line",
+              "source_key": "attraction.warning"
+            }
+          ]
+        },
+        {
+          "id": "scores",
+          "title": "5️⃣ Attachment Compatibility Score",
+          "blocks": [
+            {
+              "type": "score_lines",
+              "source_key": "scores.lines"
+            }
+          ]
+        },
+        {
+          "id": "make_it_work",
+          "title": "6️⃣ What Makes It Work (if it works)",
+          "blocks": [
+            {
+              "type": "line",
+              "source_key": "make_it_work.intro"
+            },
+            {
+              "type": "bullets",
+              "source_key": "make_it_work.bullets"
+            },
+            {
+              "type": "line",
+              "source_key": "make_it_work.capstone"
+            }
+          ]
+        },
+        {
+          "id": "breaks_it",
+          "title": "7️⃣ What Breaks It",
+          "blocks": [
+            {
+              "type": "line",
+              "source_key": "breaks_it.intro"
+            },
+            {
+              "type": "bullets",
+              "source_key": "breaks_it.bullets"
+            },
+            {
+              "type": "line",
+              "source_key": "breaks_it.capstone"
+            }
+          ]
+        },
+        {
+          "id": "power_dynamic",
+          "title": "8️⃣ Power Dynamic",
+          "blocks": [
+            {
+              "type": "lines",
+              "source_key": "power_dynamic.lines"
+            },
+            {
+              "type": "line",
+              "source_key": "power_dynamic.if_unstructured_intro"
+            },
+            {
+              "type": "bullets",
+              "source_key": "power_dynamic.if_unstructured_bullets"
+            }
+          ]
+        },
+        {
+          "id": "honest_read",
+          "title": "9️⃣ Brutally Honest Read",
+          "blocks": [
+            {
+              "type": "line",
+              "source_key": "honest_read.intro"
+            },
+            {
+              "type": "bullets",
+              "source_key": "honest_read.bullets"
+            },
+            {
+              "type": "line",
+              "source_key": "honest_read.closer"
+            }
+          ]
+        },
+        {
+          "id": "one_line_truth",
+          "title": "🔟 One-Line Truth",
+          "blocks": [
+            {
+              "type": "line",
+              "source_key": "one_line_truth.line"
+            }
+          ]
+        }
+      ],
+      "footer": [
+        "",
+        "⸻"
+      ]
+    },
+    "persona_block_v1": {
+      "format": [
+        "🧠 {NAME} (psyche)",
+        "{BULLETS}",
+        "",
+        "Attachment style tendency:",
+        "→ {ATTACHMENT_TENDENCY}",
+        "",
+        "When threatened:",
+        "{THREAT_BULLETS}",
+        "",
+        "⸻"
+      ]
+    }
+  }
+}

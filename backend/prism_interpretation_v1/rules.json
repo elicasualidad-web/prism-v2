@@ -1,0 +1,92 @@
+{
+  "meta": {
+    "name": "PRISM Interpretation Layer v1 — Library + Templates",
+    "version": "1.0.0",
+    "style": "core_mechanics_psychology_regulation",
+    "placeholders": [
+      "{A}",
+      "{B}"
+    ],
+    "disclaimers": [
+      "This output describes regulation tendencies under stress, not diagnoses.",
+      "Deterministic: same inputs → same text."
+    ],
+    "buckets": {
+      "low": "0-39",
+      "medium": "40-64",
+      "high": "65-100"
+    }
+  },
+  "rules": {
+    "core_polarity": {
+      "choose_key_by": [
+        "If IntimacyGap>=20 and AutonomyGap>=20 → depth_vs_space",
+        "Else if StructureNeedGap>=20 → structure_vs_flow",
+        "Else if CommunicationClarityGap>=20 → direct_vs_diffuse",
+        "Else if StructuralSimilarity>=80 → mirror_amplification",
+        "Else if Attraction<=55 and StructuralSimilarity<=55 → low_signal_drift",
+        "Else → certainty_vs_freedom"
+      ],
+      "capstone_by_loop_type": {
+        "pursuer_withdrawer": "pursuer_withdrawer",
+        "hot_cold": "hot_cold",
+        "mirror_amplification": "mirror_amplification",
+        "high_harmony": "high_harmony",
+        "low_signal": "low_signal",
+        "power_strain": "power_strain",
+        "volatility": "pursuer_withdrawer",
+        "over_structured": "high_harmony"
+      }
+    },
+    "persona": {
+      "bullet_selection": [
+        "Pick 5 bullets total per person: prioritize top 3 high traits + 2 medium traits",
+        "Avoid contradictions (don’t include both 'speaks directly' and 'becomes vague')"
+      ],
+      "attachment_label": [
+        "If Anxiety>=65 and Avoidance<55 → anxious_leaning",
+        "If Avoidance>=65 and Anxiety<55 → avoidant_leaning",
+        "If both<55 → secure_leaning",
+        "If both>=65 → mixed_risk"
+      ],
+      "threat_bullets_by_attachment": {
+        "anxious_leaning": [
+          "anxious_set_1",
+          "anxious_set_2"
+        ],
+        "avoidant_leaning": [
+          "avoidant_set_1",
+          "avoidant_set_2"
+        ],
+        "secure_leaning": [
+          "secure_set_1"
+        ],
+        "mixed_risk": [
+          "mixed_set_1"
+        ]
+      }
+    },
+    "loop_type": {
+      "choose_first_match_in_order": [
+        "pursuer_withdrawer",
+        "volatility",
+        "hot_cold",
+        "power_strain",
+        "over_structured",
+        "high_harmony",
+        "mirror_amplification",
+        "low_signal"
+      ]
+    },
+    "attraction": {
+      "magnetism_bucket": [
+        "If Attraction>=70 → high",
+        "If Attraction>=55 → medium",
+        "Else → low"
+      ]
+    },
+    "work_break_power_honest_one_liner": {
+      "use_loop_type_key": true
+    }
+  }
+}
