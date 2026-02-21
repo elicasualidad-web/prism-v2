@@ -236,7 +236,7 @@ function ChartLoader({ userId }) {
   }, [userId]);
 
   if (loading) return <div className="flex justify-center py-8"><div className="w-5 h-5 border-2 border-[#2D2A26] border-t-transparent rounded-full animate-spin" /></div>;
-  if (!chartData) return <p className="text-xs text-[#8C8882] text-center py-4">Chart data unavailable.</p>;
+  if (!chartData) return <p className="text-xs text-[#8C8882] text-center py-4">Chart data unavailable. (userId: {userId || 'none'})</p>;
 
   return (
     <div>
