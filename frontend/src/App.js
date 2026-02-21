@@ -12,6 +12,7 @@ import Circles from './pages/Circles';
 import Messages from './pages/Messages';
 import Settings from './pages/Settings';
 import Snapshot from './pages/Snapshot';
+import Report from './pages/Report';
 import './App.css';
 
 function ProtectedRoute({ children }) {
