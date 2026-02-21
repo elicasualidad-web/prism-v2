@@ -59,6 +59,22 @@ export default function MatchDetail() {
     }
   };
 
+  const handleBlock = async () => {
+    if (blocked) {
+      try {
+        await api.unblockUser(userId);
+        setBlocked(false);
+        toast.success('User unblocked');
+      } catch (e) { toast.error(e.message); }
+    } else {
+      try {
+        await api.blockUser(userId);
+        setBlocked(true);
+        toast.success('User blocked');
+      } catch (e) { toast.error(e.message); }
+    }
+  };
+
   if (loading || !data) return (
     <div className="min-h-screen bg-[#F6F3ED] flex items-center justify-center">
       <div className="w-6 h-6 border-2 border-[#2D2A26] border-t-transparent rounded-full animate-spin" />
