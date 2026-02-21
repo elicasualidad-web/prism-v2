@@ -134,16 +134,9 @@ export default function Landing() {
             ))}
           </div>
 
-          {/* 3 Lenses + Deeper Pattern — compact row */}
+          {/* 3 Lenses (interactive) + Deeper Pattern */}
           <div className="grid md:grid-cols-2 gap-4">
-            <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-4">
-              <p className="text-xs font-medium text-[#2D2A26] mb-2">How You Show Up</p>
-              <div className="flex gap-3">
-                {['Closeness', 'Friendship pace', 'Build together'].map(p => (
-                  <span key={p} className="text-[10px] text-[#5C5852] px-2 py-1 rounded-full bg-[#F4EFE7]">{p}</span>
-                ))}
-              </div>
-            </div>
+            <LensExplorer />
             <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-4">
               <p className="text-xs font-medium text-[#2D2A26] mb-2">The Deeper Pattern</p>
               <div className="flex flex-wrap gap-2">
