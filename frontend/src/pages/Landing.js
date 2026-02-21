@@ -34,6 +34,8 @@ export default function Landing() {
     finally { setLoggingIn(false); }
   };
 
+  const [showPipeline, setShowPipeline] = useState(false);
+
   return (
     <div className="min-h-screen bg-[#F6F3ED]" data-testid="landing-page">
       <nav className="fixed top-0 w-full bg-[#F6F3ED]/80 backdrop-blur-md border-b border-[#EAE5DD] z-50">
