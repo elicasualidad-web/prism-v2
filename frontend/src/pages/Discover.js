@@ -183,9 +183,10 @@ export default function Discover() {
               if (sortBy === 'best_repair') return (cb.repair || 0) - (ca.repair || 0);
               return (b.pillar_score || 0) - (a.pillar_score || 0);
             }).map(match => (
-              <MatchCard
+              <PrismCard
                 key={match.user_id}
                 match={match}
+                matchInfo={match.match_info || {}}
                 onClick={() => navigate(`/match/${match.user_id}`)}
               />
             ))}
