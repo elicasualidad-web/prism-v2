@@ -45,15 +45,66 @@ export default function Landing() {
           <h1 className="text-2xl font-light tracking-tight" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
             Prism
           </h1>
-          <Button
-            data-testid="landing-login-btn"
-            onClick={login}
-            className="bg-[#2D2A26] text-[#FAF8F4] hover:bg-[#2D2A26]/90 rounded-lg px-6"
-          >
-            Sign In
-          </Button>
+          <div className="flex items-center gap-3">
+            <Button
+              data-testid="landing-email-login-toggle"
+              variant="outline"
+              onClick={() => setShowLogin(!showLogin)}
+              className="border-[#EAE5DD] rounded-lg px-4 gap-2"
+            >
+              <LogIn className="w-4 h-4" strokeWidth={1.5} /> Log In
+            </Button>
+            <Button
+              data-testid="landing-login-btn"
+              onClick={login}
+              className="bg-[#2D2A26] text-[#FAF8F4] hover:bg-[#2D2A26]/90 rounded-lg px-6"
+            >
+              Sign In with Google
+            </Button>
+          </div>
         </div>
       </nav>
+
+      {/* Email Login Panel */}
+      {showLogin && (
+        <div className="fixed top-[65px] right-6 z-50 w-80 bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 prism-shadow-lg animate-fade-in">
+          <h3 className="text-lg font-normal text-[#2D2A26] mb-4" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+            Sign In
+          </h3>
+          <form onSubmit={handleEmailLogin} className="space-y-3">
+            <div>
+              <Label className="text-xs font-medium text-[#5C5852] mb-1 block">Email</Label>
+              <Input
+                data-testid="login-email"
+                type="email"
+                value={email}
+                onChange={e => setEmail(e.target.value)}
+                placeholder="ali@prism.local"
+                className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-sm"
+              />
+            </div>
+            <div>
+              <Label className="text-xs font-medium text-[#5C5852] mb-1 block">Password</Label>
+              <Input
+                data-testid="login-password"
+                type="password"
+                value={password}
+                onChange={e => setPassword(e.target.value)}
+                placeholder="Enter password"
+                className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-sm"
+              />
+            </div>
+            <Button
+              data-testid="login-submit-btn"
+              type="submit"
+              disabled={loggingIn}
+              className="w-full bg-[#2D2A26] text-[#FAF8F4] hover:bg-[#2D2A26]/90 rounded-lg text-sm"
+            >
+              {loggingIn ? 'Signing in...' : 'Sign In'}
+            </Button>
+          </form>
+        </div>
+      )}
 
       {/* Hero */}
       <section className="pt-32 pb-20 px-6">
