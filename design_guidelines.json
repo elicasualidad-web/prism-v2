@@ -1,0 +1,161 @@
+{
+  "project_name": "Prism",
+  "design_philosophy": {
+    "core_identity": "Structured Wisdom",
+    "aesthetic": "Analog-feel, Warm Paper, Pastel Geometry",
+    "principles": [
+      "Fusion over Imitation: Astrology meets Swiss Design",
+      "Emotion First: Calm, reflective, intelligent",
+      "Content is King: Data is beautiful, not overwhelming",
+      "Negative Space: Generous breathing room",
+      "Contrast: Softened black ink on warm paper"
+    ]
+  },
+  "typography": {
+    "font_family": {
+      "headings": "\"Cormorant Garamond\", \"Playfair Display\", serif",
+      "body": "\"Manrope\", \"Inter\", sans-serif",
+      "mono": "\"JetBrains Mono\", monospace"
+    },
+    "scale": {
+      "display": "text-5xl md:text-7xl font-light tracking-tight leading-[1.1]",
+      "h1": "text-4xl md:text-5xl font-normal tracking-tight leading-[1.2]",
+      "h2": "text-3xl md:text-4xl font-normal tracking-tight leading-[1.3]",
+      "h3": "text-2xl md:text-3xl font-medium tracking-normal leading-[1.4]",
+      "body_lg": "text-lg md:text-xl font-normal leading-relaxed text-muted-foreground",
+      "body_base": "text-base font-normal leading-relaxed text-foreground",
+      "caption": "text-sm font-medium tracking-wide uppercase text-muted-foreground"
+    },
+    "instructions": "Use Cormorant Garamond for all Headings (h1-h3) and Display text. Use Manrope for all body text, UI elements, and data visualization labels. Ensure high readability by avoiding pure black on the warm background."
+  },
+  "colors": {
+    "palette": {
+      "background": {
+        "primary": "#F6F3ED",
+        "secondary": "#F4EFE7",
+        "tertiary": "#FAF8F4"
+      },
+      "foreground": {
+        "primary": "#2D2A26",
+        "secondary": "#5C5852",
+        "muted": "#8C8882"
+      },
+      "accents": {
+        "blush": "#F4B6B6",
+        "peach": "#F6C8A8",
+        "butter": "#F6E6A8",
+        "sage": "#BFD8C1",
+        "sky": "#B7D3F2",
+        "lavender": "#C9C3F5",
+        "dusty_rose": "#E2B6D5"
+      },
+      "border": "#EAE5DD",
+      "utility": {
+        "success": "#BFD8C1",
+        "warning": "#F6E6A8",
+        "error": "#F4B6B6",
+        "info": "#B7D3F2"
+      }
+    },
+    "usage_rules": "Never use pure black (#000000). Use #2D2A26 for primary text. Use the pastel accents ONLY for: match type indicators, compatibility score rings, and subtle tags. Backgrounds must be the warm off-white tones."
+  },
+  "layout": {
+    "grid_system": "Bento Grid",
+    "spacing": {
+      "container_padding": "p-6 md:p-12 lg:p-16",
+      "section_gap": "gap-8 md:gap-12",
+      "element_gap": "gap-4 md:gap-6"
+    },
+    "border_radius": {
+      "card": "rounded-xl md:rounded-2xl",
+      "button": "rounded-lg",
+      "input": "rounded-md"
+    },
+    "instructions": "Use a generous amount of whitespace. Containers should feel like sheets of paper placed on a desk. Overlapping elements are encouraged but must maintain legibility. Borders should be thin (1px) and subtle (#EAE5DD)."
+  },
+  "components": {
+    "PersonCard": {
+      "description": "A physical-feeling profile card containing the user's behavioral profile.",
+      "styles": "bg-[#FAF8F4] border border-[#EAE5DD] shadow-sm hover:shadow-md transition-all duration-300 p-6 rounded-2xl",
+      "elements": [
+        "Avatar (Top Left)",
+        "Name & Sun/Moon/Rising (Top Right)",
+        "Planetary Forces (Radar Chart/List)",
+        "Pillar Indices (Progress Bars)"
+      ]
+    },
+    "MatchCard": {
+      "description": "Displays compatibility with another user.",
+      "styles": "bg-white/50 backdrop-blur-sm border border-[#EAE5DD] hover:border-accent-peach transition-colors p-5 rounded-xl",
+      "elements": [
+        "Compatibility Score (Donut Chart)",
+        "Match Type Label (Pastel Badge)",
+        "Quick Action (Connect/View)"
+      ]
+    },
+    "CollabCircle": {
+      "description": "Group coherence visualization.",
+      "styles": "grid grid-cols-2 md:grid-cols-3 gap-4 bg-[#F4EFE7] p-8 rounded-3xl",
+      "elements": "Member Avatars arranged in a circle or organic cluster."
+    },
+    "Navigation": {
+      "description": "Clean, minimal top or side navigation.",
+      "styles": "bg-[#F6F3ED]/80 backdrop-blur-md border-b border-[#EAE5DD] sticky top-0 z-50",
+      "font": "Manrope font-medium"
+    }
+  },
+  "visual_enhancers": {
+    "texture": "Add a subtle noise/grain overlay (opacity 0.03) to the entire app to simulate paper texture.",
+    "shadows": "shadow-[0_2px_8px_rgba(45,42,38,0.04)]",
+    "glassmorphism": "Use backdrop-blur-md with bg-white/40 for overlays to keep the airy feel."
+  },
+  "motion": {
+    "transition_default": "transition-all duration-300 ease-out",
+    "page_transition": "initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}",
+    "hover_lift": "hover:-translate-y-1 hover:shadow-lg"
+  },
+  "images": {
+    "avatars": [
+      {
+        "url": "https://images.unsplash.com/photo-1767175473698-859bc73e8e64?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzB8MHwxfHNlYXJjaHwyfHxtaW5pbWFsaXN0JTIwcG9ydHJhaXQlMjBtYW4lMjBzdHVkaW8lMjBuZXV0cmFsJTIwYmFja2dyb3VuZHxlbnwwfHx8fDE3NzE2MzIxODF8MA&ixlib=rb-4.1.0&q=85",
+        "category": "user_avatar",
+        "description": "Smiling man, warm tone"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1759771716199-1194c6efe0c7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njl8MHwxfHNlYXJjaHwzfHxkaXZlcnNlJTIwcGVvcGxlJTIwcG9ydHJhaXRzJTIwc3R1ZGlvJTIwbmV1dHJhbCUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzcxNjMyMTc1fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Bald woman, artistic B&W",
+        "category": "user_avatar"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1679466061812-211a6b737175?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njl8MHwxfHNlYXJjaHwyfHxkaXZlcnNlJTIwcGVvcGxlJTIwcG9ydHJhaXRzJTIwc3R1ZGlvJTIwbmV1dHJhbCUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzcxNjMyMTc1fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Woman with necklace, neutral",
+        "category": "user_avatar"
+      }
+    ],
+    "abstract": [
+      {
+        "url": "https://images.pexels.com/photos/7307396/pexels-photo-7307396.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "background_texture",
+        "description": "Pastel geometric shapes"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1764974457689-5dd20ffaafba?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NDh8MHwxfHNlYXJjaHw0fHxhYnN0cmFjdCUyMHBhc3RlbCUyMGdlb21ldHJpYyUyMHNoYXBlcyUyMG1pbmltYWxpc218ZW58MHx8fHwxNzcxNjMyMTczfDA&ixlib=rb-4.1.0&q=85",
+        "category": "match_type_visual",
+        "description": "Pink circular structure"
+      }
+    ]
+  },
+  "libraries": {
+    "charts": "Recharts (for compatibility radar charts and indices)",
+    "motion": "Framer Motion (for page transitions and interactions)",
+    "icons": "Lucide React (use stroke-width={1.5} for elegance)",
+    "toast": "Sonner"
+  },
+  "universal_guidelines": [
+    "Do NOT use gradients for backgrounds. Use solid warm off-white colors.",
+    "Do NOT use 'Inter' for headings. Use 'Cormorant Garamond'.",
+    "Always add a 'data-testid' to interactive elements.",
+    "Use 'sonner' for toasts.",
+    "Ensure 3:1 contrast ratio for large text and 4.5:1 for normal text against the warm background."
+  ]
+}
