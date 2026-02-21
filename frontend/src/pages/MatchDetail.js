@@ -234,25 +234,27 @@ export default function MatchDetail() {
             <h3 className="text-xl font-normal text-[#2D2A26] mb-5">
               How You Move Together
             </h3>
-            <div className="space-y-4">
+            <div className="space-y-3.5">
               {[
-                { key: 'attraction', label: 'Attraction', color: '#F4B6B6' },
-                { key: 'stability', label: 'Stability', color: '#BFD8C1' },
-                { key: 'repair', label: 'Reconnection', color: '#B7D3F2' },
-                { key: 'structural_similarity', label: 'Similarity', color: '#C9C3F5' },
-                { key: 'friction', label: 'Friction', color: '#F6C8A8', inverted: true },
-                { key: 'power_imbalance', label: 'Power Balance', color: '#E2B6D5', inverted: true },
+                { key: 'attraction', label: 'Attraction', color: '#F4B6B6', tip: 'How strong the pull is between you' },
+                { key: 'stability', label: 'Stability', color: '#BFD8C1', tip: 'How grounded the connection feels' },
+                { key: 'repair', label: 'Reconnection', color: '#B7D3F2', tip: 'How well you recover after friction' },
+                { key: 'structural_similarity', label: 'Similarity', color: '#C9C3F5', tip: 'How alike your inner patterns are' },
+                { key: 'friction', label: 'Friction', color: '#F6C8A8', tip: 'How easily you trigger each other' },
+                { key: 'power_imbalance', label: 'Power Balance', color: '#E2B6D5', tip: 'Whether the dynamic feels equal' },
               ].map(idx => (
-                <div key={idx.key}>
-                  <div className="flex justify-between text-sm mb-1.5">
-                    <span className="text-[#2D2A26] font-medium">{idx.label}</span>
-                    <span className="text-[#5C5852]">{Math.round(indices[idx.key])}</span>
+                <div key={idx.key} className="group relative">
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-sm text-[#2D2A26] font-medium cursor-help border-b border-dotted border-[#D8D3CB]">{idx.label}</span>
+                    <span className="text-sm font-mono text-[#5C5852] ml-3 flex-shrink-0">{Math.round(indices[idx.key])}</span>
                   </div>
                   <div className="h-2 bg-[#EAE5DD] rounded-full overflow-hidden">
-                    <div
-                      className="h-full rounded-full transition-all duration-500"
-                      style={{ width: `${indices[idx.key]}%`, backgroundColor: idx.color }}
-                    />
+                    <div className="h-full rounded-full transition-all duration-500"
+                      style={{ width: `${indices[idx.key]}%`, backgroundColor: idx.color }} />
+                  </div>
+                  {/* Tooltip on hover */}
+                  <div className="absolute left-0 -top-8 bg-[#2D2A26] text-[#FAF8F4] text-xs px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-20">
+                    {idx.tip}
                   </div>
                 </div>
               ))}
