@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { api } from '../lib/api';
@@ -7,6 +7,8 @@ import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
 import { ArrowRight, LogIn, ChevronDown, ChevronUp } from 'lucide-react';
 import { toast } from 'sonner';
+
+const API_BASE = process.env.REACT_APP_BACKEND_URL;
 
 const MATCH_TYPE_DATA = {
   'Steady Heat': { desc: 'Strong pull. Strong foundation.', failure: 'Effort slowly decreases. Stability is taken for granted.', work: 'Maintain small rituals. Address tension early. Keep choosing each other deliberately.', bars: { attract: 85, friction: 20, stability: 80, repair: 75 }, color: '#F6E6A8' },
