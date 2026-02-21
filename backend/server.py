@@ -434,40 +434,13 @@ async def discover(user=Depends(get_current_user), mode: str = "intimacy",
 
     is_admin = user.get("is_admin", False)
 
-    if is_admin:
-        # Admins see all regular users + celebrities based on toggle
-        query = {"onboarded": True, "user_id": {"$ne": user["user_id"]}, "exposure_level": {"$ne": "ghost"}}
-        if not show_celebrities:
-            query["is_celebrity"] = {"$ne": True}
-        if city:
-            query["city"] = city
-        candidates = await db.users.find(query, {"_id": 0}).to_list(200)
-    else:
-        # Non-admin: start with connected profiles only
-        my_connections = await db.connections.find({
-            "$or": [{"from_user": user["user_id"]}, {"to_user": user["user_id"]}],
-            "status": "accepted"
-        }, {"_id": 0}).to_list(500)
-        connected_ids = set()
-        for conn in my_connections:
-            other = conn["to_user"] if conn["from_user"] == user["user_id"] else conn["from_user"]
-            connected_ids.add(other)
-
-        # Build candidate list: connected users + optionally celebrities
-        candidate_query = {"onboarded": True, "user_id": {"$ne": user["user_id"]}, "exposure_level": {"$ne": "ghost"}}
-        if show_celebrities:
-            candidate_query["$or"] = [
-                {"user_id": {"$in": list(connected_ids)}},
-                {"is_celebrity": True}
-            ]
-        else:
-            if connected_ids:
-                candidate_query["user_id"] = {"$in": list(connected_ids)}
-            else:
-                candidate_query["user_id"] = {"$in": []}  # empty — will return nothing
-        if city:
-            candidate_query["city"] = city
-        candidates = await db.users.find(candidate_query, {"_id": 0}).to_list(200)
+    # All users freely discoverable
+    query = {"onboarded": True, "user_id": {"$ne": user["user_id"]}, "exposure_level": {"$ne": "ghost"}}
+    if not show_celebrities:
+        query["is_celebrity"] = {"$ne": True}
+    if city:
+        query["city"] = city
+    candidates = await db.users.find(query, {"_id": 0}).to_list(200)
 
     results = []
     for cand in candidates:
