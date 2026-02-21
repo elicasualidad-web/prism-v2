@@ -928,83 +928,137 @@ async def search_users(q: str = "", limit: int = 20, user=Depends(get_current_us
     return [{"user_id": u["user_id"], "display_name": u.get("display_name", u.get("name", "")), "picture": u.get("picture", ""), "city": u.get("city", "")} for u in users]
 
 # ─── PROFILE CLAIMS ───
+# Flow: shared profile link → new user sees "This is you?" → registers → becomes owner
+# Celebrities require admin approval after registration
 
-class ClaimRequest(BaseModel):
-    message: Optional[str] = None
+@api_router.get("/profiles/{profile_user_id}/public")
+async def get_public_profile(profile_user_id: str):
+    """Public endpoint — no auth. Returns limited profile for claim pages."""
+    profile = await db.users.find_one({"user_id": profile_user_id}, {"_id": 0})
+    if not profile:
+        raise HTTPException(status_code=404, detail="Profile not found")
+    pillars = await db.pillar_profiles.find_one({"user_id": profile_user_id}, {"_id": 0})
+    chart = await db.chart_metadata.find_one({"user_id": profile_user_id}, {"_id": 0})
+    SIGN_NAMES = ["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"]
+    return {
+        "user_id": profile["user_id"],
+        "display_name": profile.get("display_name", profile.get("name", "")),
+        "city": profile.get("city", ""),
+        "is_celebrity": profile.get("is_celebrity", False),
+        "is_claimed": profile.get("claimed_by") is not None,
+        "pillars": {
+            "closeness": round(pillars.get("intimacy_index", 0), 1) if pillars else None,
+            "friendship_pace": round(pillars.get("friendship_index", 0), 1) if pillars else None,
+            "build_together": round(pillars.get("collaboration_index", 0), 1) if pillars else None,
+        } if pillars else None,
+        "sun_sign": SIGN_NAMES[chart["sun_sign"]] if chart else None,
+    }
 
 @api_router.post("/profiles/{profile_user_id}/claim")
-async def claim_profile(profile_user_id: str, data: ClaimRequest, user=Depends(get_current_user)):
-    """Claim an unclaimed profile. Instant for regular profiles, pending approval for celebrities."""
+async def claim_profile(profile_user_id: str, request: Request, response: Response):
+    """Claim a profile by registering. Called after Google OAuth completes."""
+    body = await request.json()
+    session_id = body.get("session_id")
+    if not session_id:
+        raise HTTPException(status_code=400, detail="session_id required")
+    # Exchange session with Emergent auth
+    async with httpx.AsyncClient() as http_client:
+        resp = await http_client.get(
+            "https://demobackend.emergentagent.com/auth/v1/env/oauth/session-data",
+            headers={"X-Session-ID": session_id}
+        )
+        if resp.status_code != 200:
+            raise HTTPException(status_code=401, detail="Invalid session")
+        auth_data = resp.json()
+
+    email = auth_data["email"]
+    name = auth_data.get("name", "")
+    picture = auth_data.get("picture", "")
+    session_token = auth_data["session_token"]
+
     profile = await db.users.find_one({"user_id": profile_user_id}, {"_id": 0})
     if not profile:
         raise HTTPException(status_code=404, detail="Profile not found")
-    # Check if already claimed
     if profile.get("claimed_by"):
         raise HTTPException(status_code=400, detail="This profile has already been claimed")
-    # Check if user already has a claimed profile (other than their own)
-    existing_claim = await db.claims.find_one({"claimer_id": user["user_id"], "status": "approved"}, {"_id": 0})
-    # Check pending claims by this user
-    pending = await db.claims.find_one({"claimer_id": user["user_id"], "status": "pending"}, {"_id": 0})
-    if pending:
-        raise HTTPException(status_code=400, detail="You already have a pending claim")
+
+    # Check if this email already owns an account
+    existing = await db.users.find_one({"email": email, "onboarded": True}, {"_id": 0})
+    if existing and existing["user_id"] != profile_user_id:
+        raise HTTPException(status_code=400, detail="This email already has an account. Log in to your existing account instead.")
 
     is_celebrity = profile.get("is_celebrity", False)
-    claim_id = f"claim_{uuid.uuid4().hex[:12]}"
     now = datetime.now(timezone.utc).isoformat()
+    claim_id = f"claim_{uuid.uuid4().hex[:12]}"
 
-    claim_doc = {
-        "claim_id": claim_id,
-        "profile_user_id": profile_user_id,
-        "profile_name": profile.get("display_name", profile.get("name", "")),
-        "claimer_id": user["user_id"],
-        "claimer_name": user.get("display_name", user.get("name", "")),
-        "claimer_email": user.get("email", ""),
-        "message": data.message,
-        "is_celebrity": is_celebrity,
-        "status": "pending" if is_celebrity else "approved",
-        "created_at": now,
-    }
-    await db.claims.insert_one(claim_doc)
-
-    if not is_celebrity:
-        # Instant claim — merge profiles
-        await db.users.update_one({"user_id": profile_user_id}, {"$set": {
-            "claimed_by": user["user_id"],
-            "claimed_at": now,
-            "original_email": profile.get("email"),
-            "email": user.get("email"),
-            "picture": user.get("picture") or profile.get("picture", ""),
-        }})
-        return {"ok": True, "status": "approved", "claim_id": claim_id,
-                "message": "Profile claimed. It's now linked to your account."}
+    if is_celebrity:
+        # Pending — create claim record, create session, but don't transfer ownership yet
+        await db.claims.insert_one({
+            "claim_id": claim_id, "profile_user_id": profile_user_id,
+            "profile_name": profile.get("display_name", ""),
+            "claimer_email": email, "claimer_name": name, "claimer_picture": picture,
+            "is_celebrity": True, "status": "pending", "created_at": now,
+        })
+        # Create a temp user so they can log in and see pending status
+        temp_user_id = f"user_{uuid.uuid4().hex[:12]}"
+        await db.users.update_one({"email": email}, {"$set": {
+            "user_id": temp_user_id, "email": email, "name": name, "picture": picture,
+            "onboarded": False, "pending_claim": claim_id,
+            "pending_profile": profile_user_id, "created_at": now, "updated_at": now,
+        }}, upsert=True)
+        user_doc = await db.users.find_one({"email": email}, {"_id": 0})
+        uid = user_doc["user_id"]
+        await db.user_sessions.insert_one({
+            "user_id": uid, "session_token": session_token,
+            "expires_at": (datetime.now(timezone.utc) + timedelta(days=7)).isoformat(),
+            "created_at": now
+        })
+        response.set_cookie(key="session_token", value=session_token, httponly=True,
+                            secure=True, samesite="none", path="/", max_age=7*24*3600)
+        return {"ok": True, "status": "pending", "claim_id": claim_id, "user": user_doc,
+                "message": "Claim submitted. Celebrity profiles require admin approval."}
     else:
-        return {"ok": True, "status": "pending", "claim_id": claim_id,
-                "message": "Claim submitted for review. Celebrity profiles require admin approval."}
+        # Instant — transfer profile ownership to this new user
+        await db.users.update_one({"user_id": profile_user_id}, {"$set": {
+            "claimed_by": email, "claimed_at": now,
+            "email": email, "name": name, "picture": picture,
+            "original_email": profile.get("email"),
+        }})
+        await db.claims.insert_one({
+            "claim_id": claim_id, "profile_user_id": profile_user_id,
+            "claimer_email": email, "claimer_name": name,
+            "is_celebrity": False, "status": "approved", "created_at": now,
+        })
+        # Create session for the claimed profile
+        await db.user_sessions.delete_many({"user_id": profile_user_id})
+        await db.user_sessions.insert_one({
+            "user_id": profile_user_id, "session_token": session_token,
+            "expires_at": (datetime.now(timezone.utc) + timedelta(days=7)).isoformat(),
+            "created_at": now
+        })
+        response.set_cookie(key="session_token", value=session_token, httponly=True,
+                            secure=True, samesite="none", path="/", max_age=7*24*3600)
+        user = await db.users.find_one({"user_id": profile_user_id}, {"_id": 0})
+        return {"ok": True, "status": "approved", "user": user,
+                "message": "Profile claimed. Welcome to Prism."}
 
 @api_router.get("/profiles/{profile_user_id}/claim-status")
-async def get_claim_status(profile_user_id: str, user=Depends(get_current_user)):
-    """Check if a profile is claimable and current claim status."""
+async def get_claim_status(profile_user_id: str):
+    """Public: check if a profile is claimable."""
     profile = await db.users.find_one({"user_id": profile_user_id}, {"_id": 0})
     if not profile:
         raise HTTPException(status_code=404, detail="Profile not found")
-    claimed_by = profile.get("claimed_by")
-    is_celebrity = profile.get("is_celebrity", False)
-    # Check if current user has a pending claim on this
-    user_claim = await db.claims.find_one(
-        {"profile_user_id": profile_user_id, "claimer_id": user["user_id"]}, {"_id": 0})
     return {
         "profile_user_id": profile_user_id,
-        "is_claimed": claimed_by is not None,
-        "claimed_by_me": claimed_by == user["user_id"] if claimed_by else False,
-        "is_celebrity": is_celebrity,
-        "claimable": claimed_by is None,
-        "my_claim_status": user_claim.get("status") if user_claim else None,
+        "is_claimed": profile.get("claimed_by") is not None,
+        "is_celebrity": profile.get("is_celebrity", False),
+        "claimable": profile.get("claimed_by") is None,
+        "display_name": profile.get("display_name", profile.get("name", "")),
     }
 
 @api_router.get("/claims/pending")
 async def get_pending_claims(user=Depends(get_current_user)):
     """Admin: list pending celebrity claims."""
-    # Simple admin check — first user or specific email
     claims = await db.claims.find({"status": "pending"}, {"_id": 0}).to_list(100)
     return claims
 
@@ -1013,26 +1067,23 @@ async def approve_claim(claim_id: str, user=Depends(get_current_user)):
     """Admin: approve a celebrity profile claim."""
     claim = await db.claims.find_one({"claim_id": claim_id, "status": "pending"}, {"_id": 0})
     if not claim:
-        raise HTTPException(status_code=404, detail="Claim not found or already processed")
+        raise HTTPException(status_code=404, detail="Claim not found")
     now = datetime.now(timezone.utc).isoformat()
     await db.claims.update_one({"claim_id": claim_id}, {"$set": {"status": "approved", "approved_at": now}})
-    claimer = await db.users.find_one({"user_id": claim["claimer_id"]}, {"_id": 0})
+    # Transfer profile ownership
     await db.users.update_one({"user_id": claim["profile_user_id"]}, {"$set": {
-        "claimed_by": claim["claimer_id"],
-        "claimed_at": now,
-        "picture": claimer.get("picture", "") if claimer else "",
+        "claimed_by": claim["claimer_email"], "claimed_at": now,
+        "email": claim["claimer_email"], "name": claim["claimer_name"],
+        "picture": claim.get("claimer_picture", ""),
     }})
-    return {"ok": True, "message": "Claim approved"}
+    return {"ok": True}
 
 @api_router.post("/admin/claims/{claim_id}/reject")
 async def reject_claim(claim_id: str, user=Depends(get_current_user)):
     """Admin: reject a celebrity profile claim."""
-    claim = await db.claims.find_one({"claim_id": claim_id, "status": "pending"}, {"_id": 0})
-    if not claim:
-        raise HTTPException(status_code=404, detail="Claim not found or already processed")
     await db.claims.update_one({"claim_id": claim_id}, {"$set": {
         "status": "rejected", "rejected_at": datetime.now(timezone.utc).isoformat()}})
-    return {"ok": True, "message": "Claim rejected"}
+    return {"ok": True}
 
 # ─── HEALTH ───
 
