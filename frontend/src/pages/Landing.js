@@ -145,15 +145,15 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* What the engine produces */}
+      {/* What you learn */}
       <section className="py-12 px-6">
         <div className="max-w-5xl mx-auto">
-          <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-6 text-center">Output Specification</p>
+          <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-6 text-center">What You Learn</p>
           <div className="grid md:grid-cols-3 gap-5">
             {[
-              { title: '6 Compatibility Indices', items: ['Attraction (Venus-Mars cross-polarity)', 'Friction (activation planet divergence)', 'Stability (Saturn balance + structural sim)', 'Power Imbalance (force magnitude asymmetry)', 'Repair Capacity (Moon-Mercury-Jupiter alignment)', 'Structural Similarity (Pearson correlation)'], color: '#B7D3F2' },
-              { title: '3 Behavioral Pillars', items: ['Intimacy drive (bonding demand level)', 'Friendship cadence (social processing speed)', 'Collaboration force (structural output capacity)'], color: '#BFD8C1' },
-              { title: '10-Section Mechanics Report', items: ['Attachment classification (4 styles)', 'Friction loop type (8 patterns)', 'Power dynamic analysis', 'What makes it work / what breaks it', 'Brutally honest read', 'One-line truth'], color: '#C9C3F5' },
+              { title: 'How You Move Together', items: ['Pull — how strong the attraction feels', 'Tension — how easily you trigger each other', 'Steadiness — how grounded the connection is', 'Balance — whether the power feels equal', 'Repair — how well you recover after conflict', 'Similarity — how alike your inner wiring is'], color: '#B7D3F2' },
+              { title: 'How You Show Up', items: ['Closeness — how much intimacy each of you wants', 'Friendship pace — how you bond socially', 'Build together — how you collaborate in real life'], color: '#BFD8C1' },
+              { title: 'The Deeper Pattern', items: ['Your attachment style', 'Your conflict pattern', 'Your power dynamic', 'What strengthens this bond', 'What slowly weakens it', 'The honest truth'], color: '#C9C3F5' },
             ].map((f, i) => (
               <div key={i} className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 prism-shadow">
                 <div className="w-2 h-8 rounded-full mb-4" style={{ backgroundColor: f.color }} />
