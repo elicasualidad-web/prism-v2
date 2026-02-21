@@ -111,7 +111,7 @@ export default function NatalChart({ chartData, size = 580, showForceOverlay = f
           const [px,py] = pol(cx,cy,Rp,p.ang);
           const c = P_COL[p.name];
           const isH = hov === p.name;
-          const r = isH ? 14 : 11;
+          const r = isH ? 18 : 14;
 
           return (
             <g key={p.name} onMouseEnter={()=>setHov(p.name)} onMouseLeave={()=>setHov(null)} style={{cursor:'pointer'}}>
