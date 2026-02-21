@@ -238,8 +238,17 @@ async def get_my_profile(user=Depends(get_current_user)):
     forces = await db.planetary_force_profiles.find_one({"user_id": user["user_id"]}, {"_id": 0})
     pillars = await db.pillar_profiles.find_one({"user_id": user["user_id"]}, {"_id": 0})
     chart_meta = await db.chart_metadata.find_one({"user_id": user["user_id"]}, {"_id": 0})
+    birth_info = await db.birth_data.find_one({"user_id": user["user_id"]}, {"_id": 0})
+    time_accuracy = "exact"
+    if birth_info:
+        ta = birth_info.get("time_note", "exact")
+        if "range" in ta:
+            time_accuracy = "estimated"
+        elif "unknown" in ta or "noon" in ta:
+            time_accuracy = "unknown"
     return {
-        "user": user, "forces": forces, "pillars": pillars, "chart_meta": chart_meta
+        "user": user, "forces": forces, "pillars": pillars,
+        "chart_meta": chart_meta, "time_accuracy": time_accuracy
     }
 
 @api_router.put("/profile/update")
