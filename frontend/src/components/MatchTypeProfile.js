@@ -93,11 +93,12 @@ export default function MatchTypeProfile({ matchInfo, matchName }) {
           </div>
         )}
 
-        {/* Tone Indicator */}
-        <div className="pt-3 border-t border-[#EAE5DD] flex items-center gap-2">
-          <span className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882]">Currently leaning toward:</span>
-          <span className="px-3 py-1 rounded-full text-xs font-medium border" style={{ backgroundColor: accent + '20', borderColor: accent + '50', color: '#2D2A26' }}>
-            {tone}
+        {/* Tone Indicator + reflective question */}
+        <div className="pt-3 border-t border-[#EAE5DD]">
+          <div className="flex items-center gap-2 mb-2">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882]">Currently leaning toward:</span>
+            <span className="px-3 py-1 rounded-full text-xs font-medium border" style={{ backgroundColor: accent + '20', borderColor: accent + '50', color: '#2D2A26' }}>
+              {tone}
           </span>
         </div>
       </div>
