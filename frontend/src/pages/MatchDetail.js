@@ -259,17 +259,17 @@ export default function MatchDetail() {
           </div>
         </div>
 
-        {/* What We See */}
+        {/* What the Structure Shows */}
         <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-8 prism-shadow mb-6 animate-fade-in-delay-3">
           <h3 className="text-xl font-normal text-[#2D2A26] mb-5">
-            What We See
+            What the Structure Shows
           </h3>
           <div className="space-y-5">
             {/* What's working */}
             <div>
               <div className="flex items-center gap-2 mb-3">
                 <Star className="w-4 h-4 text-[#F6E6A8]" strokeWidth={1.5} />
-                <span className="text-sm font-medium text-[#2D2A26] uppercase tracking-wide font-mono">What's Working</span>
+                <span className="text-sm font-medium text-[#2D2A26] uppercase tracking-wide font-mono">Where It Holds</span>
               </div>
               <ul className="space-y-2">
                 {explanations.reasons.map((r, i) => (
@@ -284,7 +284,7 @@ export default function MatchDetail() {
             <div>
               <div className="flex items-center gap-2 mb-3">
                 <AlertTriangle className="w-4 h-4 text-[#F6C8A8]" strokeWidth={1.5} />
-                <span className="text-sm font-medium text-[#2D2A26] uppercase tracking-wide font-mono">What to Watch</span>
+                <span className="text-sm font-medium text-[#2D2A26] uppercase tracking-wide font-mono">Where Pressure Builds</span>
               </div>
               <p className="text-sm text-[#5C5852] pl-6">{explanations.primary_risk}</p>
             </div>
@@ -292,7 +292,7 @@ export default function MatchDetail() {
             <div>
               <div className="flex items-center gap-2 mb-3">
                 <Lightbulb className="w-4 h-4 text-[#B7D3F2]" strokeWidth={1.5} />
-                <span className="text-sm font-medium text-[#2D2A26] uppercase tracking-wide font-mono">Try This</span>
+                <span className="text-sm font-medium text-[#2D2A26] uppercase tracking-wide font-mono">Stabilizing Lever</span>
               </div>
               <p className="text-sm text-[#5C5852] pl-6">{explanations.next_move}</p>
             </div>
