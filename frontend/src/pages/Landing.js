@@ -133,12 +133,12 @@ export default function Landing() {
                 ))}
               </div>
               <div className="bg-[#F4EFE7] rounded-lg p-3 mb-3">
-                <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-1">Loop: Hot-Cold</p>
-                <p className="text-xs text-[#5C5852]">Intensity surges → withdrawal → pursuit → reconnection → repeat.</p>
+                <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-1">Conflict Pattern</p>
+                <p className="text-xs text-[#5C5852]">Intensity surges, then withdrawal, then pursuit, then reconnection. On repeat.</p>
               </div>
               <div className="bg-[#F4B6B6]/10 border border-[#F4B6B6]/30 rounded-lg p-3">
-                <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-1">What Breaks It</p>
-                <p className="text-xs text-[#5C5852]">One partner burns out from volatility without structured cooldown protocols.</p>
+                <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-1">The Fastest Way This Dies</p>
+                <p className="text-xs text-[#5C5852]">One person burns out from the intensity without structured cooldown time.</p>
               </div>
             </div>
           </div>
