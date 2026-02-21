@@ -21,6 +21,7 @@ from prism_engine import (
     CLASSIFICATION_VERSION, GROUP_MATH_VERSION
 )
 from cities import search_cities
+from interpretation import render_report
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
