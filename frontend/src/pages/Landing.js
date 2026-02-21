@@ -323,10 +323,10 @@ function HeroSnapshot() {
   if (!d) return null;
 
   const bars = [
-    { label: 'Attraction', val: d.indices?.pull || 0, color: '#F4B6B6' },
-    { label: 'Friction', val: d.indices?.tension || 0, color: '#F6C8A8' },
+    { label: 'Attraction', val: d.indices?.attraction || 0, color: '#F4B6B6' },
+    { label: 'Friction', val: d.indices?.friction || 0, color: '#F6C8A8' },
     { label: 'Stability', val: d.indices?.stability || 0, color: '#BFD8C1' },
-    { label: 'Reconnection', val: d.indices?.repair || 0, color: '#B7D3F2' },
+    { label: 'Reconnection', val: d.indices?.reconnection || 0, color: '#B7D3F2' },
   ];
 
   return (
