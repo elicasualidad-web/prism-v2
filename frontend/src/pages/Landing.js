@@ -94,10 +94,12 @@ export default function Landing() {
             <div className="animate-fade-in">
               <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-5">See how you actually work together</p>
               <h1 className="text-3xl md:text-5xl font-light text-[#2D2A26] tracking-tight leading-[1.15] mb-5">
-                Attraction<br />
-                Friction<br />
-                Stability<br />
-                Reconnection
+                <HeroWord word="Attraction" tip="How strong the pull is between you" />
+                <HeroWord word="Friction" tip="How easily you trigger each other" />
+                <HeroWord word="Stability" tip="How grounded the connection feels" />
+                <HeroWord word="Reconnection" tip="How well you recover after friction" />
+                <HeroWord word="Similarity" tip="How alike your inner patterns are" />
+                <HeroWord word="Balance" tip="Whether the dynamic feels equal" />
               </h1>
               <p className="text-sm md:text-base text-[#5C5852] leading-relaxed mb-6">
                 The dynamic beneath the spark —<br />
