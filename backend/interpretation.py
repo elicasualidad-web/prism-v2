@@ -581,15 +581,16 @@ def render_report(
                 p = sec[who_key]
                 md_lines.append(f"### {p['name']}")
                 md_lines.append("")
-                for b in p["bullets"]:
+                for b in p.get("bonding_lines", []):
                     md_lines.append(f"- {b}")
                 md_lines.append("")
-                md_lines.append(f"**Attachment tendency:** {p['attachment_description']}")
+                if p.get("stress_lines"):
+                    md_lines.append("Under stress:")
+                    for sl in p["stress_lines"]:
+                        md_lines.append(f"- {sl}")
                 md_lines.append("")
-                if p["threat_bullets"]:
-                    md_lines.append("**When threatened:**")
-                    for tb in p["threat_bullets"]:
-                        md_lines.append(f"- {tb}")
+                if p.get("attachment_line"):
+                    md_lines.append(f"*{p['attachment_line']}*")
                 md_lines.append("")
 
         elif sec["id"] == "friction_pattern":
