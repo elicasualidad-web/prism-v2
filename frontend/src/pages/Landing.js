@@ -92,13 +92,14 @@ export default function Landing() {
             <div className="animate-fade-in">
               <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-5">See how you actually work together</p>
               <h1 className="text-3xl md:text-5xl font-light text-[#2D2A26] tracking-tight leading-[1.15] mb-5">
-                See how you move together<br />
-                — <span className="italic">before you build<br />
-                a future on it.</span>
+                Attraction<br />
+                Friction<br />
+                Stability<br />
+                Reconnection
               </h1>
               <p className="text-sm md:text-base text-[#5C5852] leading-relaxed mb-6">
-                We map how you pull, fight, stabilize, and recover —<br />
-                so you understand the dynamic, not just the spark.
+                The dynamic beneath the spark —<br />
+                rooted in Vedic astrological geometry.
               </p>
               <Button data-testid="landing-get-started-btn" onClick={login} size="lg" className="bg-[#2D2A26] text-[#FAF8F4] hover:bg-[#2D2A26]/90 rounded-lg px-8 py-5 text-sm gap-2">
                 See Your Dynamic <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
