@@ -2,7 +2,7 @@
  * ArchetypeDeck — horizontal carousel of 13 dynamic cards with flip interaction.
  * Replaces the accordion list on the landing page.
  */
-import { useState, useRef } from 'react';
+import { useState } from 'react';
 
 const DYNAMICS = [
   { name: 'Steady Heat', essence: 'The pull is real — and so is the ground beneath it.', color: '#F6E6A8', feels: 'Alive and grounded at the same time.', watch: ['Taking it for granted', 'Letting effort quietly fade'], tips: ['Keep small rituals alive', 'Address tension early'], prompt: 'What keeps us steady when life gets busy?', vedic: 'Venus–Mars chemistry + Saturn support → attraction that holds.', meters: { a: 85, f: 20, s: 80, r: 75, si: 60, b: 80, al: 70 } },
