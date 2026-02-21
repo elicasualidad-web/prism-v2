@@ -24,18 +24,24 @@ export default function Circles() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [circles, setCircles] = useState([]);
-  const [connections, setConnections] = useState([]);
   const [loading, setLoading] = useState(true);
   const [circleName, setCircleName] = useState('');
-  const [selectedMembers, setSelectedMembers] = useState([]);
+  const [selectedMembers, setSelectedMembers] = useState([]); // [{user_id, display_name, picture, city}]
   const [showCreate, setShowCreate] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [searchResults, setSearchResults] = useState([]);
 
   useEffect(() => {
-    Promise.all([api.getCircles(), api.getConnections()]).then(([c, conn]) => {
-      setCircles(c);
-      setConnections(conn);
-    }).finally(() => setLoading(false));
+    api.getCircles().then(setCircles).finally(() => setLoading(false));
   }, []);
+
+  useEffect(() => {
+    if (searchQuery.length >= 1) {
+      api.searchUsers(searchQuery).then(setSearchResults).catch(() => {});
+    } else {
+      api.searchUsers('').then(setSearchResults).catch(() => {});
+    }
+  }, [searchQuery]);
 
   const handleCreateCircle = async () => {
     if (!circleName.trim() || selectedMembers.length === 0) {
@@ -43,7 +49,7 @@ export default function Circles() {
       return;
     }
     try {
-      await api.createCircle(circleName, selectedMembers);
+      await api.createCircle(circleName, selectedMembers.map(m => m.user_id));
       toast.success('Circle created');
       setShowCreate(false);
       setCircleName('');
@@ -53,9 +59,11 @@ export default function Circles() {
     } catch (e) { toast.error(e.message); }
   };
 
-  const toggleMember = (id) => {
+  const toggleMember = (person) => {
     setSelectedMembers(prev =>
-      prev.includes(id) ? prev.filter(m => m !== id) : [...prev, id]
+      prev.find(m => m.user_id === person.user_id)
+        ? prev.filter(m => m.user_id !== person.user_id)
+        : prev.length < 6 ? [...prev, person] : prev
     );
   };
 
