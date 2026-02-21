@@ -400,3 +400,16 @@ function PersonBubble({ name, picture, initial }) {
   );
 }
 
+
+function HeroWord({ word, tip }) {
+  return (
+    <span className="group relative inline-block cursor-help">
+      <span className="border-b border-dotted border-transparent group-hover:border-[#8C8882] transition-colors">{word}</span>
+      <span className="absolute left-0 -top-8 bg-[#2D2A26] text-[#FAF8F4] text-xs px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-20">
+        {tip}
+      </span>
+      <br />
+    </span>
+  );
+}
+
