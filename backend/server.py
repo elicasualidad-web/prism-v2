@@ -157,6 +157,26 @@ async def logout(request: Request, response: Response):
     response.delete_cookie("session_token", path="/", secure=True, samesite="none")
     return {"ok": True}
 
+@api_router.post("/auth/login")
+async def email_login(data: EmailLogin, response: Response):
+    """Email/password login for seed users."""
+    user = await db.users.find_one({"email": data.email}, {"_id": 0})
+    if not user:
+        raise HTTPException(status_code=401, detail="Invalid email or password")
+    pw_hash = user.get("password_hash")
+    if not pw_hash or pw_hash != hash_password(data.password):
+        raise HTTPException(status_code=401, detail="Invalid email or password")
+    session_token = f"session_{uuid.uuid4().hex}"
+    await db.user_sessions.delete_many({"user_id": user["user_id"]})
+    await db.user_sessions.insert_one({
+        "user_id": user["user_id"], "session_token": session_token,
+        "expires_at": (datetime.now(timezone.utc) + timedelta(days=7)).isoformat(),
+        "created_at": datetime.now(timezone.utc).isoformat()
+    })
+    response.set_cookie(key="session_token", value=session_token, httponly=True,
+                        secure=True, samesite="none", path="/", max_age=7*24*3600)
+    return user
+
 # ─── PROFILE / ONBOARDING ROUTES ───
 
 @api_router.post("/profile/onboard")
