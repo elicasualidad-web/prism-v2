@@ -139,61 +139,93 @@ export default function Circles() {
             <div className="w-6 h-6 border-2 border-[#2D2A26] border-t-transparent rounded-full animate-spin" />
           </div>
         ) : circles.length === 0 ? (
-          <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-12 text-center prism-shadow">
-            <Users className="w-10 h-10 text-[#8C8882] mx-auto mb-4" strokeWidth={1.5} />
-            <h3 className="text-xl font-medium text-[#2D2A26] mb-2">
-              No circles yet
-            </h3>
-            <p className="text-sm text-[#5C5852]">Create a circle with 2-6 members to compute group dynamics.</p>
+          <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-10 prism-shadow">
+            <div className="max-w-md mx-auto text-center">
+              <div className="w-16 h-16 rounded-2xl bg-[#F4EFE7] border border-[#EAE5DD] flex items-center justify-center mx-auto mb-5">
+                <Users className="w-7 h-7 text-[#8C8882]" strokeWidth={1.5} />
+              </div>
+              <h3 className="text-xl font-medium text-[#2D2A26] mb-3">Group Dynamics Engine</h3>
+              <p className="text-sm text-[#5C5852] mb-4 leading-relaxed">
+                Circles compute group coherence and fault lines.
+                Create a circle to see who stabilizes the group,
+                who polarizes it, and where conflict will surface.
+              </p>
+              <div className="bg-[#F4EFE7] rounded-xl p-4 text-left space-y-2 mb-5">
+                <p className="text-xs font-mono uppercase tracking-wider text-[#8C8882]">What you get</p>
+                <p className="text-sm text-[#5C5852]">Group coherence score (stability + structural similarity)</p>
+                <p className="text-sm text-[#5C5852]">Power imbalance index (force magnitude asymmetry)</p>
+                <p className="text-sm text-[#5C5852]">Stability risk (max friction dyad + mean friction)</p>
+              </div>
+            </div>
           </div>
         ) : (
           <div className="grid md:grid-cols-2 gap-5">
-            {circles.map(circle => (
-              <div
-                key={circle.circle_id}
-                className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 prism-shadow hover:-translate-y-1 hover:prism-shadow-md transition-all duration-300 cursor-pointer"
-                onClick={() => navigate(`/circles/${circle.circle_id}`)}
-                data-testid={`circle-${circle.circle_id}`}
-              >
-                <h3 className="text-xl font-medium text-[#2D2A26] mb-3">
-                  {circle.name}
-                </h3>
-                {/* Member avatars */}
-                <div className="flex -space-x-2 mb-4">
-                  {circle.members_info?.slice(0, 6).map((m, i) => (
-                    <div key={m.user_id} className="w-8 h-8 rounded-full overflow-hidden border-2 border-[#FAF8F4]">
-                      {m.picture ? (
-                        <img src={m.picture} alt="" className="w-full h-full object-cover" />
-                      ) : (
-                        <div className="w-full h-full bg-[#F4EFE7] flex items-center justify-center text-xs text-[#8C8882]">
-                          {m.display_name?.charAt(0)}
+            {circles.map(circle => {
+              const coh = circle.coherence;
+              const coherenceLabel = coh ? (coh.group_coherence >= 70 ? 'Strong' : coh.group_coherence >= 50 ? 'Moderate' : 'Weak') : '?';
+              const riskLabel = coh ? (coh.stability_risk >= 60 ? 'High friction risk' : coh.stability_risk >= 35 ? 'Moderate friction' : 'Low friction') : '';
+              const failsWhen = coh ? (
+                coh.stability_risk >= 60 ? 'Fails when the highest-friction pair escalates without mediation.'
+                : coh.power_imbalance >= 40 ? 'Fails when the dominant member makes unilateral decisions.'
+                : 'Fails when effort becomes inconsistent or communication drops.'
+              ) : '';
+
+              return (
+                <div
+                  key={circle.circle_id}
+                  className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 prism-shadow hover:-translate-y-1 hover:prism-shadow-md transition-all duration-300 cursor-pointer"
+                  onClick={() => navigate(`/circles/${circle.circle_id}`)}
+                  data-testid={`circle-${circle.circle_id}`}
+                >
+                  <div className="flex items-start justify-between mb-3">
+                    <h3 className="text-lg font-medium text-[#2D2A26]">{circle.name}</h3>
+                    <span className="text-xs font-mono px-2 py-0.5 rounded-full border border-[#EAE5DD] text-[#8C8882]">{circle.members?.length || 0} members</span>
+                  </div>
+
+                  {/* Member avatars */}
+                  <div className="flex -space-x-2 mb-4">
+                    {circle.members_info?.slice(0, 6).map((m) => (
+                      <div key={m.user_id} className="w-8 h-8 rounded-full overflow-hidden border-2 border-[#FAF8F4]">
+                        {m.picture ? (
+                          <img src={m.picture} alt="" className="w-full h-full object-cover" />
+                        ) : (
+                          <div className="w-full h-full bg-[#F4EFE7] flex items-center justify-center text-xs text-[#8C8882]">{m.display_name?.charAt(0)}</div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Metrics with labels + numbers */}
+                  {coh && (
+                    <>
+                      <div className="grid grid-cols-3 gap-3 text-center mb-4">
+                        <div className="p-2.5 rounded-lg bg-[#F6F3ED] border border-[#EAE5DD]">
+                          <div className="text-lg font-mono font-medium text-[#2D2A26]">{Math.round(coh.group_coherence)}</div>
+                          <div className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882]">Coherence</div>
+                          <div className="text-[10px] text-[#5C5852] mt-0.5">{coherenceLabel}</div>
                         </div>
-                      )}
-                    </div>
-                  ))}
-                  <div className="w-8 h-8 rounded-full bg-[#F4EFE7] border-2 border-[#FAF8F4] flex items-center justify-center text-xs text-[#8C8882]">
-                    {circle.members?.length || 0}
-                  </div>
+                        <div className="p-2.5 rounded-lg bg-[#F6F3ED] border border-[#EAE5DD]">
+                          <div className="text-lg font-mono font-medium text-[#2D2A26]">{Math.round(coh.power_imbalance)}</div>
+                          <div className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882]">Imbalance</div>
+                          <div className="text-[10px] text-[#5C5852] mt-0.5">{coh.power_imbalance < 20 ? 'Balanced' : coh.power_imbalance < 50 ? 'Some asymmetry' : 'Significant'}</div>
+                        </div>
+                        <div className="p-2.5 rounded-lg bg-[#F6F3ED] border border-[#EAE5DD]">
+                          <div className="text-lg font-mono font-medium text-[#2D2A26]">{Math.round(coh.stability_risk)}</div>
+                          <div className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882]">Risk</div>
+                          <div className="text-[10px] text-[#5C5852] mt-0.5">{riskLabel}</div>
+                        </div>
+                      </div>
+
+                      {/* Fail condition */}
+                      <div className="bg-[#F4EFE7] rounded-lg p-3 text-xs text-[#5C5852]">
+                        <span className="font-mono uppercase tracking-wider text-[9px] text-[#8C8882]">Risk signal: </span>
+                        {failsWhen}
+                      </div>
+                    </>
+                  )}
                 </div>
-                {/* Coherence metrics */}
-                {circle.coherence && (
-                  <div className="grid grid-cols-3 gap-3 text-center">
-                    <div>
-                      <div className="text-lg font-medium text-[#2D2A26]">{Math.round(circle.coherence.group_coherence)}</div>
-                      <div className="text-xs text-[#8C8882] uppercase tracking-wide font-mono">Coherence</div>
-                    </div>
-                    <div>
-                      <div className="text-lg font-medium text-[#2D2A26]">{Math.round(circle.coherence.power_imbalance)}</div>
-                      <div className="text-xs text-[#8C8882] uppercase tracking-wide font-mono">Imbalance</div>
-                    </div>
-                    <div>
-                      <div className="text-lg font-medium text-[#2D2A26]">{Math.round(circle.coherence.stability_risk)}</div>
-                      <div className="text-xs text-[#8C8882] uppercase tracking-wide font-mono">Risk</div>
-                    </div>
-                  </div>
-                )}
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </main>
