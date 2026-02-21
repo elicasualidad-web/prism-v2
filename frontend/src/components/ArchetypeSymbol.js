@@ -4,6 +4,23 @@
  * Scales cleanly to 16px. Inherits accent color via `color` prop.
  */
 
+/* Saturated stroke colors per archetype — pastels are invisible as thin strokes on light bg */
+const STROKE_MAP = {
+  'Steady Heat': '#C9A830',
+  'Same Rhythm': '#6BA577',
+  'Built Over Time': '#C88B5C',
+  'High Heat': '#D07070',
+  'Feels Natural': '#6A9FD0',
+  'Uneven Ground': '#9B8DC9',
+  'Curious Together': '#C9A830',
+  'We Find Our Way Back': '#6BA577',
+  'Side by Side': '#A09880',
+  'Dreamer & Doer': '#A9A05A',
+  'Tension Loop': '#9B8DC9',
+  'We Grow Each Other': '#C48BA5',
+  'Handle with Care': '#B09DC0',
+};
+
 const SYMBOLS = {
   'Steady Heat': (
     <>
@@ -87,9 +104,11 @@ const SYMBOLS = {
   ),
 };
 
-export default function ArchetypeSymbol({ type, color = '#2D2A26', size = 24 }) {
+export default function ArchetypeSymbol({ type, color, size = 24 }) {
   const paths = SYMBOLS[type];
   if (!paths) return null;
+
+  const strokeColor = color && color !== '#EAE5DD' ? STROKE_MAP[type] || color : STROKE_MAP[type] || '#2D2A26';
 
   return (
     <svg
@@ -97,7 +116,7 @@ export default function ArchetypeSymbol({ type, color = '#2D2A26', size = 24 }) 
       height={size}
       viewBox="0 0 24 24"
       fill="none"
-      stroke={color}
+      stroke={strokeColor}
       strokeWidth={1.5}
       strokeLinecap="round"
       strokeLinejoin="round"
