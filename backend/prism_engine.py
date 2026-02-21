@@ -802,6 +802,27 @@ MATCH_TYPE_DESCRIPTIONS = {
     },
 }
 
+# Conversation prompts per match type (conversation starter mode)
+_CONV_PROMPTS = {
+    "Steady Heat": {"talk_about": ["What rituals keep this strong?", "What are we assuming will always be there?", "When did we last choose each other deliberately?"], "conversation_prompts": ["What does 'steady' feel like to you right now?", "Is there something we've stopped noticing?", "What's one thing that still surprises you about us?"]},
+    "Same Rhythm": {"talk_about": ["Where do we actually differ?", "What's one thing we've been avoiding together?", "Who leads when we disagree?"], "conversation_prompts": ["Do we challenge each other enough?", "What would feel new for us?", "Is there something we both pretend is fine?"]},
+    "Built Over Time": {"talk_about": ["What made us trust each other slowly?", "Is the pace still right for both of us?", "What's one small risk we could take together?"], "conversation_prompts": ["Do you feel seen in this?", "What would make this feel more alive?", "Is there anything you're waiting to say?"]},
+    "High Heat": {"talk_about": ["How do we cool down after intensity?", "What does intensity mean to each of us?", "When does passion start feeling like pressure?"], "conversation_prompts": ["Do you feel safe when things get heated?", "What's the difference between passion and friction for us?", "What would calm look like between us?"]},
+    "Feels Natural": {"talk_about": ["What hard conversation have we been skipping?", "Is our ease hiding something?", "What's one thing you wish I'd push back on?"], "conversation_prompts": ["Are we being honest or just comfortable?", "What would I not know unless you told me?", "Is there a tension we've smoothed over too quickly?"]},
+    "Uneven Ground": {"talk_about": ["Who's been carrying more lately?", "Do both of us feel heard equally?", "How do we share emotional load better?"], "conversation_prompts": ["Do you feel like this is balanced?", "When do you feel most unheard?", "What would equal feel like to you?"]},
+    "Curious Together": {"talk_about": ["What is this, for each of us?", "What are we not saying yet?", "When does uncertainty feel exciting vs. anxious?"], "conversation_prompts": ["Do you know what I want from this?", "What would help you feel more certain?", "Is there a question you've been holding back?"]},
+    "We Find Our Way Back": {"talk_about": ["What pattern keeps repeating?", "Can we prevent instead of just repair?", "What's the earliest sign things are slipping?"], "conversation_prompts": ["Are we fixing the same thing over and over?", "What would breaking the cycle look like?", "When do you first notice things shifting?"]},
+    "Side by Side": {"talk_about": ["When did we last really connect — not just coexist?", "Is our independence healthy or distant?", "What would more overlap look like?"], "conversation_prompts": ["Do you feel close to me right now?", "What's something you haven't shared recently?", "Is there a part of your life I'm not in enough?"]},
+    "Dreamer & Doer": {"talk_about": ["Who's been leading lately?", "Do both of us feel seen in our role?", "What future are we building right now?"], "conversation_prompts": ["Do you feel like a partner or a follower?", "When one of us feels behind, how do we say it?", "Do we celebrate both vision and execution equally?"]},
+    "Tension Loop": {"talk_about": ["What's the argument we keep having?", "What are we actually fighting about underneath?", "Do we need outside help with this pattern?"], "conversation_prompts": ["When you're upset with me, what do you actually need?", "Can we name the loop before we're in it?", "What would it take to break this cycle?"]},
+    "We Grow Each Other": {"talk_about": ["Is the growth pace right for both of us?", "When does challenge feel supportive vs. exhausting?", "What do we need between growth phases?"], "conversation_prompts": ["Do you feel pushed or supported?", "What's one thing you've learned from this dynamic?", "When do you need me to just be still with you?"]},
+    "Handle with Care": {"talk_about": ["What's one thing we've been too gentle about?", "Can we practice a small disagreement?", "What does honesty look like when it's uncomfortable?"], "conversation_prompts": ["Is there something you're protecting me from?", "What would you say if you knew I could handle it?", "Are we kind or are we just careful?"]},
+}
+for _n, _d in _CONV_PROMPTS.items():
+    if _n in MATCH_TYPE_DESCRIPTIONS:
+        MATCH_TYPE_DESCRIPTIONS[_n].update(_d)
+
+
 # Rule-based structured reasons table
 def generate_explanations(compat, match_result):
     """Generate spec-compliant explanations. Structure carries behavior. Person retains agency."""
