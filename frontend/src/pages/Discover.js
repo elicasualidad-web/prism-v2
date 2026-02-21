@@ -174,7 +174,7 @@ export default function Discover() {
             <p className="text-[#5C5852]">No matches found with these filters. Try adjusting your criteria.</p>
           </div>
         ) : (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 animate-fade-in-delay-2">
+          <div className="grid md:grid-cols-2 gap-5 animate-fade-in-delay-2">
             {[...matches].sort((a, b) => {
               const ca = a.compatibility || {};
               const cb = b.compatibility || {};
