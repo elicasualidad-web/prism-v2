@@ -145,7 +145,7 @@ export default function NatalChart({ chartData, size = 460, showForceOverlay = f
           const i1 = polar(cx, cy, signBandInner, startA);
           const i2 = polar(cx, cy, signBandInner, endA);
           const large = 0;
-          const fill = i % 2 === 0 ? '#F0EBE3' : '#FAF8F4';
+          const fill = i % 2 === 0 ? '#EBE6DC' : '#F6F3ED';
           const d = `M ${s1.x} ${s1.y} A ${signBandOuter} ${signBandOuter} 0 ${large} 1 ${s2.x} ${s2.y} L ${i2.x} ${i2.y} A ${signBandInner} ${signBandInner} 0 ${large} 0 ${i1.x} ${i1.y} Z`;
           return <path key={`band-${i}`} d={d} fill={fill} stroke="#D8D3CB" strokeWidth={0.5} />;
         })}
