@@ -37,7 +37,9 @@ def _fnv1a_32(s: str) -> int:
 
 
 def _pick_one(lst, seed: str):
-    """Deterministically pick one item from a list."""
+    """Deterministically pick one item from a list. If input is a string, return it directly."""
+    if isinstance(lst, str):
+        return lst
     if not lst:
         return ""
     i = _fnv1a_32(seed) % len(lst)
