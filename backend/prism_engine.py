@@ -482,17 +482,17 @@ def compute_compatibility(forces_a, forces_b):
 
 MATCH_TYPES = {
     "Steady Heat": {
-        "conditions": lambda c: (c["attraction"] >= 75 and c["stability"] >= 70 and
-                                  c["friction"] <= 30 and c["power_imbalance"] <= 40 and
-                                  c["repair"] >= 70 and c["structural_similarity"] >= 65)
+        "conditions": lambda c: (c["attraction"] >= 65 and c["stability"] >= 60 and
+                                  c["friction"] <= 40 and c["power_imbalance"] <= 40 and
+                                  c["repair"] >= 60 and c["structural_similarity"] >= 60)
     },
     "Same Rhythm": {
-        "conditions": lambda c: (c["structural_similarity"] >= 70 and c["friction"] <= 35 and
-                                  c["stability"] >= 60 and c["power_imbalance"] <= 35)
+        "conditions": lambda c: (c["structural_similarity"] >= 70 and c["friction"] <= 45 and
+                                  c["stability"] >= 55 and c["power_imbalance"] <= 35)
     },
     "Built Over Time": {
-        "conditions": lambda c: (c["stability"] >= 70 and c["repair"] >= 70 and
-                                  c["friction"] <= 40 and c["power_imbalance"] <= 40)
+        "conditions": lambda c: (c["stability"] >= 60 and c["repair"] >= 60 and
+                                  c["friction"] <= 50 and c["power_imbalance"] <= 40)
     },
     "High Heat": {
         "conditions": lambda c: (c["attraction"] >= 65 and c["friction"] >= 55 and
@@ -500,6 +500,7 @@ MATCH_TYPES = {
     },
     "Feels Natural": {
         "conditions": lambda c: (c["repair"] >= 65 and c["friction"] <= 45 and
+                                  c["attraction"] >= 50 and c["stability"] >= 55 and
                                   c["attraction"] >= 55 and c["stability"] >= 60)
     },
     "Uneven Ground": {
@@ -523,7 +524,7 @@ MATCH_TYPES = {
         "extra_check": "sun_alignment"  # |Sun_A - Sun_B| <= 20
     },
     "Tension Loop": {
-        "conditions": lambda c: (c["friction"] >= 65 and c["stability"] <= 45 and
+        "conditions": lambda c: (c["friction"] >= 65 and c["stability"] <= 50 and
                                   c["repair"] <= 65)
     },
     "We Grow Each Other": {
