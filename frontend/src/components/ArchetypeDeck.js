@@ -150,15 +150,23 @@ export default function ArchetypeDeck() {
       {/* Grid below */}
       <div className="mt-10">
         <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-4 text-center">All 13 at a glance</p>
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
           {DYNAMICS.map((d, i) => (
             <button key={d.name} onClick={() => { scrollTo(i); window.scrollTo({ top: document.querySelector('[data-testid="archetype-deck"]')?.offsetTop - 80, behavior: 'smooth' }); }}
               className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-3 text-left hover:-translate-y-0.5 hover:prism-shadow transition-all">
-              <div className="flex items-center gap-2 mb-1">
-                <div className="w-2 h-2 rounded-full" style={{ backgroundColor: d.color }} />
+              <div className="flex items-center gap-2 mb-1.5">
+                <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: d.color }} />
                 <span className="text-xs font-medium text-[#2D2A26]">{d.name}</span>
               </div>
-              <p className="text-[10px] text-[#8C8882] italic">{d.essence}</p>
+              <p className="text-[10px] text-[#5C5852] leading-relaxed mb-2">{d.essence}</p>
+              {/* Mini meter row */}
+              <div className="flex gap-1">
+                {[d.meters.a, d.meters.f, d.meters.s, d.meters.r, d.meters.si, d.meters.b].map((v, j) => (
+                  <div key={j} className="flex-1 h-1 bg-[#EAE5DD] rounded-full overflow-hidden">
+                    <div className="h-full rounded-full" style={{ width: `${v}%`, backgroundColor: ['#F4B6B6','#F6C8A8','#BFD8C1','#B7D3F2','#C9C3F5','#E2B6D5'][j] }} />
+                  </div>
+                ))}
+              </div>
             </button>
           ))}
         </div>
