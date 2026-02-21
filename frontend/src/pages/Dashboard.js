@@ -86,17 +86,27 @@ export default function Dashboard() {
                 People Near You
               </h2>
               <p className="text-sm text-[#5C5852]">
-                Sorted by how well you might connect
+                {dailyMatches.length === 0 && !showCelebs ? 'Connect with people to see them here' : 'Sorted by how well you might connect'}
               </p>
             </div>
-            <Button
-              data-testid="discover-btn"
-              variant="outline"
-              onClick={() => navigate('/discover')}
-              className="border-[#EAE5DD] rounded-lg gap-2"
-            >
-              <Compass className="w-4 h-4" strokeWidth={1.5} /> Discover All
-            </Button>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => setShowCelebs(!showCelebs)}
+                className={`px-3 py-1.5 rounded-lg text-xs transition-all border ${
+                  showCelebs ? 'border-[#2D2A26] bg-[#2D2A26] text-[#FAF8F4]' : 'border-[#EAE5DD] text-[#5C5852] hover:border-[#2D2A26]/30'
+                }`}
+              >
+                {showCelebs ? 'Celebrities On' : 'Explore Celebrities'}
+              </button>
+              <Button
+                data-testid="discover-btn"
+                variant="outline"
+                onClick={() => navigate('/discover')}
+                className="border-[#EAE5DD] rounded-lg gap-2"
+              >
+                <Compass className="w-4 h-4" strokeWidth={1.5} /> Discover All
+              </Button>
+            </div>
           </div>
 
           {dailyMatches.length === 0 ? (
