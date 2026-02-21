@@ -350,13 +350,19 @@ def apply_exposure_filter(data, exposure_level, is_connected=False):
 
 @api_router.get("/discover")
 async def discover(user=Depends(get_current_user), mode: str = "intimacy",
-                   city: Optional[str] = None, min_score: int = 0, limit: int = 20):
+                   city: Optional[str] = None, min_score: int = 0, limit: int = 20,
+                   show_celebrities: bool = False):
     my_forces = await db.planetary_force_profiles.find_one({"user_id": user["user_id"]}, {"_id": 0})
     if not my_forces:
         raise HTTPException(status_code=400, detail="Complete onboarding first")
     query = {"onboarded": True, "user_id": {"$ne": user["user_id"]}}
     # Exclude ghost users from discover
     query["exposure_level"] = {"$ne": "ghost"}
+    # Admin users (Ali, Brian, and seed users with @prism.local) see everything
+    is_admin = user.get("email", "").endswith("@prism.local")
+    # New/claimed users only see celebrities if toggled on
+    if not is_admin and not show_celebrities:
+        query["is_celebrity"] = {"$ne": True}
     if city:
         query["city"] = city
     candidates = await db.users.find(query, {"_id": 0}).to_list(200)
