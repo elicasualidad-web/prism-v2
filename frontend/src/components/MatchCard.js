@@ -65,20 +65,25 @@ export default function MatchCard({ match, onClick }) {
         <p className="text-xs text-[#5C5852] italic mb-3">"{match.match_tagline}"</p>
       )}
 
-      {/* 4 index bars with numbers — including Friction */}
-      <div className="space-y-1.5 mb-3">
+      {/* 6 index bars — all indices visible */}
+      <div className="space-y-1 mb-3">
         {[
-          { label: 'Attraction', val: c.attraction, color: '#F4B6B6' },
-          { label: 'Friction', val: c.friction, color: '#F6C8A8' },
-          { label: 'Stability', val: c.stability, color: '#BFD8C1' },
-          { label: 'Reconnection', val: c.repair, color: '#B7D3F2' },
+          { label: 'Attraction', val: c.attraction, color: '#F4B6B6', tip: 'How strong the pull is' },
+          { label: 'Friction', val: c.friction, color: '#F6C8A8', tip: 'How easily you trigger each other' },
+          { label: 'Stability', val: c.stability, color: '#BFD8C1', tip: 'How grounded the connection feels' },
+          { label: 'Reconnect', val: c.repair, color: '#B7D3F2', tip: 'How well you recover' },
+          { label: 'Similarity', val: c.structural_similarity, color: '#C9C3F5', tip: 'How alike your patterns are' },
+          { label: 'Balance', val: c.power_imbalance, color: '#E2B6D5', tip: 'Whether the dynamic feels equal' },
         ].map(idx => (
-          <div key={idx.label} className="flex items-center gap-2">
-            <span className="text-[10px] text-[#8C8882] w-10 text-right font-mono">{idx.label}</span>
-            <div className="flex-1 h-1.5 bg-[#EAE5DD] rounded-full overflow-hidden">
+          <div key={idx.label} className="flex items-center gap-1.5 group relative">
+            <span className="text-[9px] text-[#8C8882] w-16 text-right truncate cursor-help">{idx.label}</span>
+            <div className="flex-1 h-1 bg-[#EAE5DD] rounded-full overflow-hidden">
               <div className="h-full rounded-full" style={{ width: `${idx.val || 0}%`, backgroundColor: idx.color }} />
             </div>
-            <span className="text-[10px] font-mono text-[#5C5852] w-6">{Math.round(idx.val || 0)}</span>
+            <span className="text-[9px] font-mono text-[#5C5852] w-5 text-right">{Math.round(idx.val || 0)}</span>
+            <div className="absolute left-16 -top-6 bg-[#2D2A26] text-[#FAF8F4] text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-20">
+              {idx.tip}
+            </div>
           </div>
         ))}
       </div>
