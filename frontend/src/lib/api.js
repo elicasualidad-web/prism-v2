@@ -73,6 +73,27 @@ export const api = {
   getMessages: (convId) => request(`/messages/${convId}`),
   getConversations: () => request('/conversations'),
 
+  // Blocks
+  blockUser: (userId) => request(`/blocks/${userId}`, { method: 'POST' }),
+  unblockUser: (userId) => request(`/blocks/${userId}`, { method: 'DELETE' }),
+  getBlockedUsers: () => request('/blocks'),
+
+  // Notifications
+  getNotifications: (limit = 30) => request(`/notifications?limit=${limit}`),
+  markNotificationRead: (id) => request(`/notifications/${id}/read`, { method: 'POST' }),
+  markAllNotificationsRead: () => request('/notifications/read-all', { method: 'POST' }),
+
+  // Thread detail
+  getThread: (threadId) => request(`/threads/${threadId}`),
+  sendThreadMessage: (threadId, content) => request(`/threads/${threadId}/messages`, { method: 'POST', body: JSON.stringify({ content }) }),
+  createPoll: (threadId, data) => request(`/threads/${threadId}/polls`, { method: 'POST', body: JSON.stringify(data) }),
+  votePoll: (pollId, optionIndex) => request(`/polls/${pollId}/vote`, { method: 'POST', body: JSON.stringify({ option_index: optionIndex }) }),
+  createTask: (threadId, data) => request(`/threads/${threadId}/tasks`, { method: 'POST', body: JSON.stringify(data) }),
+  updateTask: (taskId, data) => request(`/tasks/${taskId}`, { method: 'PUT', body: JSON.stringify(data) }),
+
+  // Daily matches
+  getDailyMatches: () => request('/daily-matches'),
+
   // Reference
   getMatchTypes: () => request('/match-types'),
 };
