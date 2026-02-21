@@ -105,11 +105,6 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* What you learn */}
-      <section className="py-12 px-6">
-        <div className="max-w-5xl mx-auto">
-          <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-6 text-center">What You Learn</p>
-          <div className="grid md:grid-cols-3 gap-5">
       {/* What Prism Reads — clean, visual, no bullet lists */}
       <section className="py-12 px-6">
         <div className="max-w-4xl mx-auto">
