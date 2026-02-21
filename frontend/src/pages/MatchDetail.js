@@ -42,6 +42,17 @@ export default function MatchDetail() {
     }
   };
 
+  const handleShare = async () => {
+    try {
+      const result = await api.createSnapshot(userId);
+      const url = `${window.location.origin}/snapshot/${result.snapshot_id}`;
+      await navigator.clipboard.writeText(url);
+      toast.success('Snapshot link copied to clipboard');
+    } catch (e) {
+      toast.error(e.message || 'Failed to create snapshot');
+    }
+  };
+
   if (loading || !data) return (
     <div className="min-h-screen bg-[#F6F3ED] flex items-center justify-center">
       <div className="w-6 h-6 border-2 border-[#2D2A26] border-t-transparent rounded-full animate-spin" />
