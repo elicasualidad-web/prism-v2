@@ -1,5 +1,4 @@
-import { UserPlus, Check, Clock, AlertTriangle } from 'lucide-react';
-import { Button } from './ui/button';
+import { UserPlus, Check, Clock, AlertTriangle, Ban } from 'lucide-react';
 
 const ACCENT_MAP = {
   blush: '#F4B6B6', peach: '#F6C8A8', butter: '#F6E6A8', sage: '#BFD8C1',
@@ -8,52 +7,46 @@ const ACCENT_MAP = {
 
 export default function MatchCard({ match, onClick }) {
   const color = ACCENT_MAP[match.match_color] || '#B7D3F2';
-  const timeAcc = match.time_accuracy;
   const connStatus = match.connection_status;
+  const timeAcc = match.time_accuracy;
+  const c = match.compatibility || {};
 
   return (
     <div
-      className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-5 prism-shadow hover:-translate-y-1 hover:prism-shadow-md transition-all duration-300 cursor-pointer group"
+      className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-5 prism-shadow hover:-translate-y-1 hover:prism-shadow-md transition-all duration-300 cursor-pointer"
       onClick={onClick}
       data-testid={`match-card-${match.user_id}`}
     >
       {/* Header */}
-      <div className="flex items-start justify-between mb-4">
+      <div className="flex items-start justify-between mb-3">
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-xl overflow-hidden border border-[#EAE5DD]">
+          <div className="w-10 h-10 rounded-xl overflow-hidden border border-[#EAE5DD]">
             {match.picture ? (
               <img src={match.picture} alt="" className="w-full h-full object-cover" />
             ) : (
-              <div className="w-full h-full bg-[#F4EFE7] flex items-center justify-center text-[#8C8882]">
+              <div className="w-full h-full bg-[#F4EFE7] flex items-center justify-center text-sm text-[#8C8882]">
                 {match.display_name?.charAt(0)}
               </div>
             )}
           </div>
           <div>
             <p className="font-medium text-[#2D2A26] text-sm">{match.display_name}</p>
-            <p className="text-xs text-[#8C8882]">
-              {match.sun_sign}{match.city ? ` · ${match.city}` : ''}
-            </p>
+            <p className="text-xs text-[#8C8882]">{match.city || ''}</p>
           </div>
         </div>
         <div className="text-right">
-          <div className="text-xl font-light text-[#2D2A26]">
-            {Math.round(match.pillar_score)}
-          </div>
-          <div className="text-xs text-[#8C8882]">score</div>
+          <div className="text-lg font-mono font-medium text-[#2D2A26]">{Math.round(match.pillar_score)}</div>
+          <div className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882]">pillar</div>
         </div>
       </div>
 
       {/* Match Type */}
       <div className="mb-3">
-        <span
-          className="inline-block px-3 py-1 rounded-full text-xs font-medium border"
-          style={{ backgroundColor: color + '25', borderColor: color, color: '#2D2A26' }}
-        >
+        <span className="inline-block px-3 py-1 rounded-full text-xs font-medium border" style={{ backgroundColor: color + '25', borderColor: color, color: '#2D2A26' }}>
           {match.match?.primary_match_type}
         </span>
-        {match.match?.secondary_match_type && (
-          <span className="inline-block ml-2 px-2 py-0.5 rounded-full text-xs border border-[#EAE5DD] text-[#8C8882]">
+        {match.match?.secondary_match_type && match.match.secondary_match_type !== match.match.primary_match_type && (
+          <span className="inline-block ml-1.5 px-2 py-0.5 rounded-full text-[10px] border border-[#EAE5DD] text-[#8C8882]">
             {match.match.secondary_match_type}
           </span>
         )}
@@ -61,46 +54,47 @@ export default function MatchCard({ match, onClick }) {
 
       {/* Tagline */}
       {match.match_tagline && (
-        <p className="text-xs text-[#5C5852] italic mb-3">
-          "{match.match_tagline}"
-        </p>
+        <p className="text-xs text-[#5C5852] italic mb-3">"{match.match_tagline}"</p>
       )}
 
-      {/* Mini indices */}
-      <div className="grid grid-cols-3 gap-2 mb-3">
+      {/* 4 index bars with numbers — including Friction */}
+      <div className="space-y-1.5 mb-3">
         {[
-          { label: 'Attract', val: match.compatibility?.attraction, color: '#F4B6B6' },
-          { label: 'Stable', val: match.compatibility?.stability, color: '#BFD8C1' },
-          { label: 'Repair', val: match.compatibility?.repair, color: '#B7D3F2' },
+          { label: 'Attract', val: c.attraction, color: '#F4B6B6' },
+          { label: 'Friction', val: c.friction, color: '#F6C8A8' },
+          { label: 'Stable', val: c.stability, color: '#BFD8C1' },
+          { label: 'Repair', val: c.repair, color: '#B7D3F2' },
         ].map(idx => (
-          <div key={idx.label} className="text-center">
-            <div className="h-1 rounded-full bg-[#EAE5DD] mb-1 overflow-hidden">
+          <div key={idx.label} className="flex items-center gap-2">
+            <span className="text-[10px] text-[#8C8882] w-10 text-right font-mono">{idx.label}</span>
+            <div className="flex-1 h-1.5 bg-[#EAE5DD] rounded-full overflow-hidden">
               <div className="h-full rounded-full" style={{ width: `${idx.val || 0}%`, backgroundColor: idx.color }} />
             </div>
-            <span className="text-[10px] text-[#8C8882]">{idx.label}</span>
+            <span className="text-[10px] font-mono text-[#5C5852] w-6">{Math.round(idx.val || 0)}</span>
           </div>
         ))}
       </div>
 
-      {/* Connection status + time accuracy */}
-      <div className="flex items-center justify-between">
+      {/* Bottom: status + time accuracy */}
+      <div className="flex items-center justify-between pt-2 border-t border-[#EAE5DD]">
         <div>
           {connStatus === 'pending' && (
-            <div className="flex items-center gap-1 text-xs text-[#F6C8A8]">
-              <Clock className="w-3 h-3" strokeWidth={1.5} /> Request pending
-            </div>
+            <span className="text-[10px] text-[#F6C8A8] flex items-center gap-1">
+              <Clock className="w-3 h-3" strokeWidth={1.5} /> Pending
+            </span>
           )}
           {connStatus === 'accepted' && (
-            <div className="flex items-center gap-1 text-xs text-[#BFD8C1]">
+            <span className="text-[10px] text-[#BFD8C1] flex items-center gap-1">
               <Check className="w-3 h-3" strokeWidth={1.5} /> Connected
-            </div>
+            </span>
           )}
+          {!connStatus && <span className="text-[10px] text-[#8C8882]">Not connected</span>}
         </div>
         {timeAcc && timeAcc !== 'exact' && (
-          <div className="flex items-center gap-1 text-[10px]" style={{ color: timeAcc === 'unknown' ? '#F4B6B6' : '#F6C8A8' }}>
-            {timeAcc === 'unknown' ? <AlertTriangle className="w-3 h-3" strokeWidth={1.5} /> : <Clock className="w-3 h-3" strokeWidth={1.5} />}
-            {timeAcc === 'unknown' ? 'Unknown time' : 'Estimated time'}
-          </div>
+          <span className="text-[10px] flex items-center gap-1" style={{ color: timeAcc === 'unknown' ? '#F4B6B6' : '#F6C8A8' }}>
+            {timeAcc === 'unknown' ? <Ban className="w-3 h-3" strokeWidth={1.5} /> : <Clock className="w-3 h-3" strokeWidth={1.5} />}
+            {timeAcc === 'unknown' ? 'Limited' : 'Estimated'}
+          </span>
         )}
       </div>
     </div>
