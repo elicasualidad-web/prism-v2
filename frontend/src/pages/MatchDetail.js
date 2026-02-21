@@ -205,7 +205,7 @@ export default function MatchDetail() {
             <div>
               <div className="flex items-center gap-2 mb-3">
                 <Star className="w-4 h-4 text-[#F6E6A8]" strokeWidth={1.5} />
-                <span className="text-sm font-medium text-[#2D2A26] uppercase tracking-wide">Strengths</span>
+                <span className="text-sm font-medium text-[#2D2A26] uppercase tracking-wide font-mono">Strengths</span>
               </div>
               <ul className="space-y-2">
                 {explanations.reasons.map((r, i) => (
@@ -220,7 +220,7 @@ export default function MatchDetail() {
             <div>
               <div className="flex items-center gap-2 mb-3">
                 <AlertTriangle className="w-4 h-4 text-[#F6C8A8]" strokeWidth={1.5} />
-                <span className="text-sm font-medium text-[#2D2A26] uppercase tracking-wide">Primary Risk</span>
+                <span className="text-sm font-medium text-[#2D2A26] uppercase tracking-wide font-mono">Primary Risk</span>
               </div>
               <p className="text-sm text-[#5C5852] pl-6">{explanations.primary_risk}</p>
             </div>
@@ -228,7 +228,7 @@ export default function MatchDetail() {
             <div>
               <div className="flex items-center gap-2 mb-3">
                 <Lightbulb className="w-4 h-4 text-[#B7D3F2]" strokeWidth={1.5} />
-                <span className="text-sm font-medium text-[#2D2A26] uppercase tracking-wide">Suggested Next Move</span>
+                <span className="text-sm font-medium text-[#2D2A26] uppercase tracking-wide font-mono">Suggested Next Move</span>
               </div>
               <p className="text-sm text-[#5C5852] pl-6">{explanations.next_move}</p>
             </div>

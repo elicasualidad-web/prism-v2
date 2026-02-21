@@ -140,7 +140,7 @@ export default function Snapshot() {
                 <div className="h-1.5 rounded-full bg-[#EAE5DD] mt-2 overflow-hidden">
                   <div className="h-full rounded-full" style={{ width: `${i.val}%`, backgroundColor: i.color }} />
                 </div>
-                <div className="text-[10px] text-[#8C8882] mt-1.5 uppercase tracking-wider">{i.label}</div>
+                <div className="text-[10px] text-[#8C8882] mt-1.5 uppercase tracking-wider font-mono">{i.label}</div>
               </div>
             ))}
           </div>
@@ -148,7 +148,7 @@ export default function Snapshot() {
           {/* Explanations */}
           <div className="space-y-4 mb-6">
             <div>
-              <p className="text-xs uppercase tracking-wider text-[#8C8882] font-medium mb-2">Strengths</p>
+              <p className="text-xs uppercase tracking-wider font-mono text-[#8C8882] font-medium mb-2">Strengths</p>
               {data.explanations?.reasons?.map((r, i) => (
                 <p key={i} className="text-sm text-[#5C5852] flex items-start gap-2 mb-1">
                   <span className="inline-block w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0" style={{ backgroundColor: '#BFD8C1' }} />
@@ -157,7 +157,7 @@ export default function Snapshot() {
               ))}
             </div>
             <div>
-              <p className="text-xs uppercase tracking-wider text-[#8C8882] font-medium mb-2">Primary Risk</p>
+              <p className="text-xs uppercase tracking-wider font-mono text-[#8C8882] font-medium mb-2">Primary Risk</p>
               <p className="text-sm text-[#5C5852] flex items-start gap-2">
                 <span className="inline-block w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0" style={{ backgroundColor: '#F6C8A8' }} />
                 {data.explanations?.primary_risk}

@@ -74,7 +74,7 @@ export default function PersonCard({ profile, user }) {
 
           {/* Pillar indices */}
           <div className="space-y-4">
-            <p className="text-xs uppercase tracking-wider text-[#8C8882] font-medium">Behavioral Pillars</p>
+            <p className="text-xs uppercase tracking-wider font-mono text-[#8C8882] font-medium">Behavioral Pillars</p>
             {pillarData.map(p => (
               <div key={p.name}>
                 <div className="flex justify-between text-sm mb-1">
@@ -94,7 +94,7 @@ export default function PersonCard({ profile, user }) {
 
         {/* Right: Radar */}
         <div className="md:w-2/3">
-          <p className="text-xs uppercase tracking-wider text-[#8C8882] font-medium mb-3">Planetary Force Distribution</p>
+          <p className="text-xs uppercase tracking-wider font-mono text-[#8C8882] font-medium mb-3">Planetary Force Distribution</p>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <RadarChart data={radarData} cx="50%" cy="50%" outerRadius="75%">

@@ -180,15 +180,15 @@ export default function Circles() {
                   <div className="grid grid-cols-3 gap-3 text-center">
                     <div>
                       <div className="text-lg font-medium text-[#2D2A26]">{Math.round(circle.coherence.group_coherence)}</div>
-                      <div className="text-xs text-[#8C8882] uppercase tracking-wide">Coherence</div>
+                      <div className="text-xs text-[#8C8882] uppercase tracking-wide font-mono">Coherence</div>
                     </div>
                     <div>
                       <div className="text-lg font-medium text-[#2D2A26]">{Math.round(circle.coherence.power_imbalance)}</div>
-                      <div className="text-xs text-[#8C8882] uppercase tracking-wide">Imbalance</div>
+                      <div className="text-xs text-[#8C8882] uppercase tracking-wide font-mono">Imbalance</div>
                     </div>
                     <div>
                       <div className="text-lg font-medium text-[#2D2A26]">{Math.round(circle.coherence.stability_risk)}</div>
-                      <div className="text-xs text-[#8C8882] uppercase tracking-wide">Risk</div>
+                      <div className="text-xs text-[#8C8882] uppercase tracking-wide font-mono">Risk</div>
                     </div>
                   </div>
                 )}
