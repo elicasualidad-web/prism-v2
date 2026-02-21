@@ -242,12 +242,12 @@ export default function MatchDetail() {
               <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-1">Worth Watching</p>
               <p className="text-xs text-[#5C5852]">
                 {indices.structural_similarity > 70 && indices.friction < 30
-                  ? 'Similarity is high. Under sustained comfort, avoidance patterns tend to amplify in both directions. Deliberate novelty supports growth.'
+                  ? 'Similarity is high. What feels easy now can quietly amplify avoidance. Deliberate novelty keeps this alive.'
                   : indices.attraction > 80 && indices.stability < 60
-                  ? 'Pull is strong but stability margin is limited. Without pacing, volatility tends to increase over time.'
+                  ? 'The pull is strong but the ground is still forming. Without pacing, intensity tends to cycle.'
                   : indices.repair > 80 && indices.friction > 40
-                  ? 'Repair capacity is high — but over-reliance on recovery can mask recurring patterns. Prevention tends to reduce long-term friction.'
-                  : 'Structure holds at baseline. Sustained attention supports durability.'}
+                  ? 'Recovery is strong — but relying on repair alone can mask recurring patterns. Prevention matters here.'
+                  : 'The foundation is solid. Stay attentive and it holds.'}
               </p>
             </div>
           </div>
