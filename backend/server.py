@@ -398,7 +398,37 @@ async def get_compatibility(target_user_id: str, user=Depends(get_current_user))
     compat = compute_full_compatibility(forces_a, forces_b, my_forces.get("Sun"), target_forces.get("Sun"))
     match_info = MATCH_TYPE_DESCRIPTIONS.get(compat["match"]["primary_match_type"], {})
     secondary_info = MATCH_TYPE_DESCRIPTIONS.get(compat["match"].get("secondary_match_type"), {})
-    return {
+    # Time accuracy
+    target_birth = await db.birth_data.find_one({"user_id": target_user_id}, {"_id": 0})
+    time_accuracy = "exact"
+    if target_birth:
+        ta = target_birth.get("time_note", "exact")
+        if "range" in ta:
+            time_accuracy = "estimated"
+        elif "unknown" in ta or "noon" in ta:
+            time_accuracy = "unknown"
+
+    my_birth = await db.birth_data.find_one({"user_id": user["user_id"]}, {"_id": 0})
+    my_time_accuracy = "exact"
+    if my_birth:
+        mta = my_birth.get("time_note", "exact")
+        if "range" in mta:
+            my_time_accuracy = "estimated"
+        elif "unknown" in mta or "noon" in mta:
+            my_time_accuracy = "unknown"
+
+    # Check connection for exposure
+    conn = await db.connections.find_one({
+        "$or": [
+            {"from_user": user["user_id"], "to_user": target_user_id},
+            {"from_user": target_user_id, "to_user": user["user_id"]}
+        ],
+        "status": "accepted"
+    }, {"_id": 0})
+    is_connected = conn is not None
+    target_exposure = target_user.get("exposure_level", "dynamics")
+
+    result = {
         "target_user": {
             "user_id": target_user.get("user_id"),
             "display_name": target_user.get("display_name", target_user.get("name", "")),
@@ -406,7 +436,9 @@ async def get_compatibility(target_user_id: str, user=Depends(get_current_user))
             "city": target_user.get("city", ""),
             "sun_sign": SIGN_NAMES[target_chart["sun_sign"]] if target_chart else "",
             "moon_sign": SIGN_NAMES[target_chart["moon_sign"]] if target_chart else "",
+            "time_accuracy": time_accuracy,
         },
+        "my_time_accuracy": my_time_accuracy,
         "my_pillars": my_pillars,
         "target_pillars": target_pillars,
         "my_forces": forces_a["forces"],
@@ -417,6 +449,13 @@ async def get_compatibility(target_user_id: str, user=Depends(get_current_user))
         "secondary_info": secondary_info if secondary_info else None,
         "explanations": compat["explanations"]
     }
+
+    # Apply exposure filtering for vibe users
+    if target_exposure == "vibe" and not is_connected:
+        result["target_forces"] = None
+        result["target_pillars"] = None
+
+    return result
 
 # ─── CONNECTION ROUTES ───
 
