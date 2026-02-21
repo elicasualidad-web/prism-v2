@@ -709,6 +709,19 @@ async def get_interpretation(target_user_id: str, user=Depends(get_current_user)
     match_type = compat["match"]["primary_match_type"]
 
     result = render_report(person_a, person_b, pair_indices, match_type)
+
+    # Compute Plutchik emotional profile
+    loop_type = result["report_json"]["loop_type"]
+    attach_a = result["report_json"]["attachment_a"]
+    attach_b = result["report_json"]["attachment_b"]
+    plutchik = compute_plutchik_pair_emotion(pair_indices, loop_type, attach_a, attach_b)
+    result["plutchik"] = plutchik
+    result["plutchik_meta"] = {
+        "colors": EMOTION_COLORS,
+        "dyad_labels": DYAD_LABELS,
+        "drivers": EMOTION_DRIVERS,
+    }
+
     return result
 
 # ─── SNAPSHOTS ───
