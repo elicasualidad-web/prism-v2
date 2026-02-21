@@ -90,29 +90,29 @@ export default function Landing() {
           <div className="grid md:grid-cols-2 gap-12 items-center">
             {/* Left: headline */}
             <div className="animate-fade-in">
-              <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-5">Deterministic Compatibility Engine</p>
+              <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-5">See how you actually work together</p>
               <h1 className="text-3xl md:text-5xl font-light text-[#2D2A26] tracking-tight leading-[1.15] mb-5">
-                Model how a relationship<br />
-                <span className="italic">actually functions</span><br />
-                before you invest time.
+                See how you move together<br />
+                — <span className="italic">before you build<br />
+                a future on it.</span>
               </h1>
               <p className="text-sm md:text-base text-[#5C5852] leading-relaxed mb-6">
-                6 indices. 13 match types. Deterministic friction loop detection.
-                No AI. No guesswork. Structural mechanics only.
+                We map how you pull, fight, stabilize, and recover —<br />
+                so you understand the dynamic, not just the spark.
               </p>
               <Button data-testid="landing-get-started-btn" onClick={login} size="lg" className="bg-[#2D2A26] text-[#FAF8F4] hover:bg-[#2D2A26]/90 rounded-lg px-8 py-5 text-sm gap-2">
-                Compute Your Profile <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+                See Your Dynamic <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
               </Button>
             </div>
 
-            {/* Right: sample compatibility artifact */}
+            {/* Right: dynamic snapshot */}
             <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 prism-shadow animate-fade-in-delay-1">
-              <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-3">Sample Output</p>
+              <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-3">Your Dynamic Snapshot</p>
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-[#F4EFE7] flex items-center justify-center text-xs text-[#8C8882]">A</div>
-                  <span className="text-xs text-[#8C8882]">x</span>
-                  <div className="w-8 h-8 rounded-lg bg-[#F4EFE7] flex items-center justify-center text-xs text-[#8C8882]">B</div>
+                  <div className="w-8 h-8 rounded-lg bg-[#F4EFE7] flex items-center justify-center text-xs text-[#5C5852]">You</div>
+                  <span className="text-xs text-[#8C8882]">+</span>
+                  <div className="w-8 h-8 rounded-lg bg-[#F4EFE7] flex items-center justify-center text-xs text-[#5C5852]">Them</div>
                 </div>
                 <span className="px-3 py-1 rounded-full text-xs font-medium border bg-[#F6C8A8]/25 border-[#F6C8A8] text-[#2D2A26]">High Heat</span>
               </div>
@@ -120,11 +120,11 @@ export default function Landing() {
                 {[
                   { label: 'Pull', val: 82, color: '#F4B6B6' },
                   { label: 'Tension', val: 57, color: '#F6C8A8' },
-                  { label: 'Steady', val: 38, color: '#BFD8C1' },
+                  { label: 'Stability', val: 38, color: '#BFD8C1' },
                   { label: 'Repair', val: 51, color: '#B7D3F2' },
                 ].map(b => (
                   <div key={b.label} className="flex items-center gap-2">
-                    <span className="text-[10px] text-[#8C8882] w-10 text-right font-mono">{b.label}</span>
+                    <span className="text-[10px] text-[#8C8882] w-12 text-right">{b.label}</span>
                     <div className="flex-1 h-1.5 bg-[#EAE5DD] rounded-full overflow-hidden">
                       <div className="h-full rounded-full" style={{ width: `${b.val}%`, backgroundColor: b.color }} />
                     </div>
@@ -133,12 +133,12 @@ export default function Landing() {
                 ))}
               </div>
               <div className="bg-[#F4EFE7] rounded-lg p-3 mb-3">
-                <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-1">Conflict Pattern</p>
-                <p className="text-xs text-[#5C5852]">Intensity surges, then withdrawal, then pursuit, then reconnection. On repeat.</p>
+                <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-1">When Things Get Hard</p>
+                <p className="text-xs text-[#5C5852] leading-relaxed">You get intense quickly. One pulls back. The other pursues. Then you reconnect — and repeat.</p>
               </div>
               <div className="bg-[#F4B6B6]/10 border border-[#F4B6B6]/30 rounded-lg p-3">
-                <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-1">The Fastest Way This Dies</p>
-                <p className="text-xs text-[#5C5852]">One person burns out from the intensity without structured cooldown time.</p>
+                <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-1">What Could Break It</p>
+                <p className="text-xs text-[#5C5852] leading-relaxed">If intensity stays high without space to cool down, one person may begin to withdraw.</p>
               </div>
             </div>
           </div>
