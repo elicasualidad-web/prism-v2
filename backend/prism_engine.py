@@ -130,9 +130,11 @@ D9_DIGNITY_MULTIPLIERS = {
     "neutral": 1.00, "enemy": 0.95, "debilitated": 0.85
 }
 
-# Normalization bounds
-MAX_THEORETICAL = 4.5
-MIN_THEORETICAL = 0.0
+# Normalization bounds — empirically derived from v1.1 analysis of 504 planet values
+# across 56 users. Previous v1.0 bounds (0.0, 4.5) compressed all values into 14-38%
+# of the 0-100 range. These bounds spread 96% of observed values across the full scale.
+MAX_THEORETICAL = 2.0
+MIN_THEORETICAL = 0.45
 
 # Functional rulership weights
 TRINE_HOUSES = [1, 5, 9]
