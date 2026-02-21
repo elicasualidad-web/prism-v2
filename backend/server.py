@@ -39,6 +39,45 @@ api_router = APIRouter(prefix="/api")
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
 
+# ─── ENCRYPTION HELPERS ───
+
+_fernet = Fernet(os.environ['ENCRYPTION_KEY'].encode())
+
+def encrypt_field(value: str) -> str:
+    return _fernet.encrypt(value.encode()).decode()
+
+def decrypt_field(value: str) -> str:
+    try:
+        return _fernet.decrypt(value.encode()).decode()
+    except Exception:
+        return value  # Return as-is if not encrypted (legacy data)
+
+def encrypt_birth_data(data: dict) -> dict:
+    encrypted = {}
+    for key in ['birth_date', 'birth_time', 'timezone']:
+        if key in data and data[key]:
+            encrypted[key] = encrypt_field(str(data[key]))
+    for key in ['latitude', 'longitude']:
+        if key in data and data[key] is not None:
+            encrypted[key] = encrypt_field(str(data[key]))
+    for key in ['user_id', 'city', 'updated_at', 'time_note']:
+        if key in data:
+            encrypted[key] = data[key]
+    encrypted['encrypted'] = True
+    return encrypted
+
+def decrypt_birth_data(data: dict) -> dict:
+    if not data or not data.get('encrypted'):
+        return data
+    decrypted = dict(data)
+    for key in ['birth_date', 'birth_time', 'timezone']:
+        if key in decrypted:
+            decrypted[key] = decrypt_field(decrypted[key])
+    for key in ['latitude', 'longitude']:
+        if key in decrypted:
+            decrypted[key] = float(decrypt_field(decrypted[key]))
+    return decrypted
+
 # ─── MODELS ───
 
 class EmailLogin(BaseModel):
