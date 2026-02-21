@@ -150,6 +150,18 @@ export default function Discover() {
               {s.label}
             </button>
           ))}
+          <span className="text-[#EAE5DD] mx-1">|</span>
+          <button
+            data-testid="toggle-celebrities"
+            onClick={() => setShowCelebrities(!showCelebrities)}
+            className={`px-3 py-1 rounded-full text-xs transition-all border ${
+              showCelebrities
+                ? 'border-[#2D2A26] bg-[#2D2A26] text-[#FAF8F4]'
+                : 'border-[#EAE5DD] bg-[#FAF8F4] text-[#5C5852] hover:border-[#2D2A26]/30'
+            }`}
+          >
+            {showCelebrities ? 'Celebrities On' : 'Show Celebrities'}
+          </button>
         </div>
 
         {/* Results */}
