@@ -860,6 +860,7 @@ def generate_explanations(compat, match_result):
         "stability": "Name the direction. It strengthens everything else.",
         "repair": "Small tensions tend to be easier to address than big ones. You have the capacity — use it early, before things accumulate.",
         "structural_similarity": "The places where you differ may be where the most growth lives. Lean into what feels unfamiliar.",
+        "alignment": "Talk about what you're each building. When direction is shared, everything else gets easier.",
     }
 
     reasons = [REASON_MAP.get(top2[0][0], "Structural compatibility is present across multiple indices."),
@@ -869,6 +870,8 @@ def generate_explanations(compat, match_result):
         risk = RISK_MAP["friction"]
     elif compat["power_imbalance"] > 50:
         risk = RISK_MAP["power_imbalance"]
+    elif compat.get("alignment", 50) < 35:
+        risk = "Direction may diverge. Without shared purpose, even strong chemistry can drift."
     elif compat["repair"] < 50:
         risk = RISK_MAP["low_repair"]
     elif compat["stability"] < 50:
