@@ -654,7 +654,7 @@ def classify_match(compat, sun_a=None, sun_b=None):
         }
 
     # Sort by confidence descending
-    qualified.sort(key=lambda x: (-x[1], CANON_ORDER.index(x[0])))
+    qualified.sort(key=lambda x: (CANON_ORDER.index(x[0]), -x[1]))
 
     primary = qualified[0]
     secondary = None
