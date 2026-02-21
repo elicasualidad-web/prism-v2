@@ -236,11 +236,11 @@ export default function MatchDetail() {
             </h3>
             <div className="space-y-4">
               {[
-                { key: 'attraction', label: 'Pull', color: '#F4B6B6' },
-                { key: 'stability', label: 'Steadiness', color: '#BFD8C1' },
-                { key: 'repair', label: 'Repair', color: '#B7D3F2' },
+                { key: 'attraction', label: 'Attraction', color: '#F4B6B6' },
+                { key: 'stability', label: 'Stability', color: '#BFD8C1' },
+                { key: 'repair', label: 'Reconnection', color: '#B7D3F2' },
                 { key: 'structural_similarity', label: 'Similarity', color: '#C9C3F5' },
-                { key: 'friction', label: 'Tension', color: '#F6C8A8', inverted: true },
+                { key: 'friction', label: 'Friction', color: '#F6C8A8', inverted: true },
                 { key: 'power_imbalance', label: 'Power Balance', color: '#E2B6D5', inverted: true },
               ].map(idx => (
                 <div key={idx.key}>

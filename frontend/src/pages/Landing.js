@@ -120,7 +120,7 @@ export default function Landing() {
           <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-6 text-center">What You Learn</p>
           <div className="grid md:grid-cols-3 gap-5">
             {[
-              { title: 'How You Move Together', items: ['Pull — how strong the attraction feels', 'Tension — how easily you trigger each other', 'Steadiness — how grounded the connection is', 'Balance — whether the power feels equal', 'Repair — how well you recover after conflict', 'Similarity — how alike your inner wiring is'], color: '#B7D3F2' },
+              { title: 'How You Move Together', items: ['Attraction — how strong the pull feels', 'Friction — how easily you trigger each other', 'Steadiness — how grounded the connection is', 'Balance — whether the power feels equal', 'Reconnection — how well you recover after conflict', 'Similarity — how alike your inner wiring is'], color: '#B7D3F2' },
               { title: 'How You Show Up', items: ['Closeness — how much intimacy each of you wants', 'Friendship pace — how you bond socially', 'Build together — how you collaborate in real life'], color: '#BFD8C1' },
               { title: 'The Deeper Pattern', items: ['Your attachment style', 'Your conflict pattern', 'Your power dynamic', 'What strengthens this bond', 'What slowly weakens it', 'The honest truth'], color: '#C9C3F5' },
             ].map((f, i) => (
@@ -171,7 +171,7 @@ export default function Landing() {
                         { label: 'Attract', val: info.bars.attract, color: '#F4B6B6' },
                         { label: 'Friction', val: info.bars.friction, color: '#F6C8A8' },
                         { label: 'Stable', val: info.bars.stability, color: '#BFD8C1' },
-                        { label: 'Repair', val: info.bars.repair, color: '#B7D3F2' },
+                        { label: 'Reconnection', val: info.bars.repair, color: '#B7D3F2' },
                       ].map(b => (
                         <div key={b.label} className="text-center">
                           <div className="h-1 bg-[#EAE5DD] rounded-full overflow-hidden mb-1">
@@ -323,10 +323,10 @@ function HeroSnapshot() {
   if (!d) return null;
 
   const bars = [
-    { label: 'Pull', val: d.indices?.pull || 0, color: '#F4B6B6' },
-    { label: 'Tension', val: d.indices?.tension || 0, color: '#F6C8A8' },
+    { label: 'Attraction', val: d.indices?.pull || 0, color: '#F4B6B6' },
+    { label: 'Friction', val: d.indices?.tension || 0, color: '#F6C8A8' },
     { label: 'Stability', val: d.indices?.stability || 0, color: '#BFD8C1' },
-    { label: 'Repair', val: d.indices?.repair || 0, color: '#B7D3F2' },
+    { label: 'Reconnection', val: d.indices?.repair || 0, color: '#B7D3F2' },
   ];
 
   return (

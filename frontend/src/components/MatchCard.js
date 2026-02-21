@@ -68,10 +68,10 @@ export default function MatchCard({ match, onClick }) {
       {/* 4 index bars with numbers — including Friction */}
       <div className="space-y-1.5 mb-3">
         {[
-          { label: 'Pull', val: c.attraction, color: '#F4B6B6' },
-          { label: 'Tension', val: c.friction, color: '#F6C8A8' },
-          { label: 'Steady', val: c.stability, color: '#BFD8C1' },
-          { label: 'Repair', val: c.repair, color: '#B7D3F2' },
+          { label: 'Attraction', val: c.attraction, color: '#F4B6B6' },
+          { label: 'Friction', val: c.friction, color: '#F6C8A8' },
+          { label: 'Stability', val: c.stability, color: '#BFD8C1' },
+          { label: 'Reconnection', val: c.repair, color: '#B7D3F2' },
         ].map(idx => (
           <div key={idx.label} className="flex items-center gap-2">
             <span className="text-[10px] text-[#8C8882] w-10 text-right font-mono">{idx.label}</span>
