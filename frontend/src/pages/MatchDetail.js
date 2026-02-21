@@ -113,7 +113,8 @@ export default function MatchDetail() {
                 )}
               </div>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 flex-wrap">
+              <ClaimButton profileUserId={userId} />
               <Button
                 data-testid="match-report-btn"
                 variant="outline"
