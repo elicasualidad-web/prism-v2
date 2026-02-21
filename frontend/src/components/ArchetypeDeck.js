@@ -161,10 +161,10 @@ export default function ArchetypeDeck() {
               </div>
               <p className="text-[10px] text-[#5C5852] leading-relaxed mb-2">{d.essence}</p>
               {/* Mini meter row */}
-              <div className="flex gap-1">
-                {[d.meters.a, d.meters.f, d.meters.s, d.meters.r, d.meters.si, d.meters.b].map((v, j) => (
+              <div className="flex gap-0.5">
+                {[d.meters.a, d.meters.f, d.meters.s, d.meters.r, d.meters.si, d.meters.b, d.meters.al].map((v, j) => (
                   <div key={j} className="flex-1 h-1 bg-[#EAE5DD] rounded-full overflow-hidden">
-                    <div className="h-full rounded-full" style={{ width: `${v}%`, backgroundColor: ['#F4B6B6','#F6C8A8','#BFD8C1','#B7D3F2','#C9C3F5','#E2B6D5'][j] }} />
+                    <div className="h-full rounded-full" style={{ width: `${v}%`, backgroundColor: ['#F4B6B6','#F6C8A8','#BFD8C1','#B7D3F2','#C9C3F5','#E2B6D5','#D4C89E'][j] }} />
                   </div>
                 ))}
               </div>
