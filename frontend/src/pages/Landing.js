@@ -41,7 +41,7 @@ export default function Landing() {
       <nav className="fixed top-0 w-full bg-[#F6F3ED]/80 backdrop-blur-md border-b border-[#EAE5DD] z-50">
         <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <img src="https://customer-assets.emergentagent.com/job_compatibility-engine/artifacts/xu5odmqz_image.png" alt="Prism" className="h-8 w-8 object-contain" />
+            <img src="https://customer-assets.emergentagent.com/job_compatibility-engine/artifacts/xu5odmqz_image.png" alt="Prism" className="h-8 w-8 object-contain" style={{mixBlendMode:"multiply"}} />
             <span className="text-sm font-medium tracking-[0.25em] uppercase text-[#2D2A26] font-mono">Prism</span>
           </div>
           <div className="flex items-center gap-3">

@@ -81,7 +81,7 @@ export default function ClaimProfile() {
       <div className="w-full max-w-md">
         {/* Logo */}
         <div className="flex items-center justify-center gap-2 mb-8">
-          <img src="https://customer-assets.emergentagent.com/job_compatibility-engine/artifacts/xu5odmqz_image.png" alt="Prism" className="h-8 w-8 object-contain" />
+          <img src="https://customer-assets.emergentagent.com/job_compatibility-engine/artifacts/xu5odmqz_image.png" alt="Prism" className="h-8 w-8 object-contain" style={{mixBlendMode:"multiply"}} />
           <span className="text-sm font-medium tracking-[0.25em] uppercase text-[#2D2A26] font-mono">Prism</span>
         </div>
 
