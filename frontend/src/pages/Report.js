@@ -78,14 +78,25 @@ export default function Report() {
         </div>
 
         {/* Sections */}
-        {/* Emotional Weather */}
+        {/* Emotional Weather + Plutchik Wheel */}
         {data.plutchik && (
           <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 md:p-8 prism-shadow mb-6 animate-fade-in">
             <div className="flex items-center gap-3 mb-5">
               <div className="w-2 h-8 rounded-full bg-[#F6E6A8]" />
               <h2 className="text-xl font-medium text-[#2D2A26] tracking-tight">Emotional weather</h2>
             </div>
-            <EmotionalWeather plutchik={data.plutchik} />
+            <div className="grid md:grid-cols-2 gap-6">
+              {/* Left: Plutchik Wheel */}
+              <div className="flex justify-center">
+                <PlutchikWheel
+                  goodVector={data.plutchik.good_state?.vector}
+                  stressVector={data.plutchik.stress_state?.vector}
+                  size={260}
+                />
+              </div>
+              {/* Right: Emotion bars + dyads */}
+              <EmotionalWeather plutchik={data.plutchik} />
+            </div>
           </div>
         )}
 
