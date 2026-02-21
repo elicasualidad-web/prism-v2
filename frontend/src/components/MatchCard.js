@@ -82,17 +82,27 @@ export default function MatchCard({ match, onClick }) {
         ))}
       </div>
 
-      {/* Connection status */}
-      {connStatus === 'pending' && (
-        <div className="flex items-center gap-1 text-xs text-[#F6C8A8]">
-          <Clock className="w-3 h-3" strokeWidth={1.5} /> Request pending
+      {/* Connection status + time accuracy */}
+      <div className="flex items-center justify-between">
+        <div>
+          {connStatus === 'pending' && (
+            <div className="flex items-center gap-1 text-xs text-[#F6C8A8]">
+              <Clock className="w-3 h-3" strokeWidth={1.5} /> Request pending
+            </div>
+          )}
+          {connStatus === 'accepted' && (
+            <div className="flex items-center gap-1 text-xs text-[#BFD8C1]">
+              <Check className="w-3 h-3" strokeWidth={1.5} /> Connected
+            </div>
+          )}
         </div>
-      )}
-      {connStatus === 'accepted' && (
-        <div className="flex items-center gap-1 text-xs text-[#BFD8C1]">
-          <Check className="w-3 h-3" strokeWidth={1.5} /> Connected
-        </div>
-      )}
+        {timeAcc && timeAcc !== 'exact' && (
+          <div className="flex items-center gap-1 text-[10px]" style={{ color: timeAcc === 'unknown' ? '#F4B6B6' : '#F6C8A8' }}>
+            {timeAcc === 'unknown' ? <AlertTriangle className="w-3 h-3" strokeWidth={1.5} /> : <Clock className="w-3 h-3" strokeWidth={1.5} />}
+            {timeAcc === 'unknown' ? 'Unknown time' : 'Estimated time'}
+          </div>
+        )}
+      </div>
     </div>
   );
 }
