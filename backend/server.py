@@ -1205,6 +1205,8 @@ async def get_random_celebrity_pair():
             "friction": round(compat["indices"]["friction"], 0),
             "stability": round(compat["indices"]["stability"], 0),
             "reconnection": round(compat["indices"]["repair"], 0),
+            "similarity": round(compat["indices"]["structural_similarity"], 0),
+            "balance": round(compat["indices"]["power_imbalance"], 0),
         },
         "match_color": match_info.get("accent", "#EAE5DD"),
     }
