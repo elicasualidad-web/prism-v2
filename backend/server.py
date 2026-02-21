@@ -121,6 +121,27 @@ class ThreadCreate(BaseModel):
 class MessageSend(BaseModel):
     content: str
 
+class ThreadMessage(BaseModel):
+    content: str
+
+class PollOption(BaseModel):
+    text: str
+
+class PollCreate(BaseModel):
+    question: str
+    options: List[str]
+    deadline: Optional[str] = None
+
+class PollVote(BaseModel):
+    option_index: int
+
+class TaskCreate(BaseModel):
+    title: str
+    assignee_id: Optional[str] = None
+
+class TaskUpdate(BaseModel):
+    status: Optional[str] = None  # todo, in_progress, done
+
 # ─── AUTH HELPERS ───
 
 async def get_current_user(request: Request):
