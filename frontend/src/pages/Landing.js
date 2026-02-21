@@ -358,6 +358,9 @@ function HeroSnapshot() {
       {d.tagline && (
         <p className="text-xs text-[#5C5852] italic mb-3">"{d.tagline}"</p>
       )}
+      {!d.tagline && isStatic && (
+        <p className="text-xs text-[#8C8882] mb-3">Sign in to see your dynamic.</p>
+      )}
 
       {/* Index bars */}
       <div className="space-y-2">
