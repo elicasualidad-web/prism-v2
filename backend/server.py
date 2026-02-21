@@ -352,6 +352,7 @@ async def get_chart_data(target_user_id: str, user=Depends(get_current_user)):
     birth = await db.birth_data.find_one({"user_id": target_user_id}, {"_id": 0})
     if not birth:
         raise HTTPException(status_code=404, detail="Birth data not found")
+    birth = decrypt_birth_data(birth)
     forces_doc = await db.planetary_force_profiles.find_one({"user_id": target_user_id}, {"_id": 0})
     try:
         from prism_engine import compute_chart, PLANETS as ALL_PLANETS
