@@ -652,6 +652,64 @@ async def get_conversations(user=Depends(get_current_user)):
 async def get_match_types():
     return {name: MATCH_TYPE_DESCRIPTIONS.get(name, {}) for name in CANON_ORDER}
 
+# ─── SNAPSHOTS ───
+
+class SnapshotCreate(BaseModel):
+    target_user_id: str
+
+@api_router.post("/snapshots/create")
+async def create_snapshot(data: SnapshotCreate, user=Depends(get_current_user)):
+    """Create an immutable compatibility snapshot (derived-only, no raw birth data)."""
+    my_forces = await db.planetary_force_profiles.find_one({"user_id": user["user_id"]}, {"_id": 0})
+    target_forces = await db.planetary_force_profiles.find_one({"user_id": data.target_user_id}, {"_id": 0})
+    if not my_forces or not target_forces:
+        raise HTTPException(status_code=404, detail="Profile not found")
+    target_user = await db.users.find_one({"user_id": data.target_user_id}, {"_id": 0})
+    my_chart = await db.chart_metadata.find_one({"user_id": user["user_id"]}, {"_id": 0})
+    target_chart = await db.chart_metadata.find_one({"user_id": data.target_user_id}, {"_id": 0})
+    forces_a = {"forces": {p: my_forces.get(p, 50) for p in PLANETS}}
+    forces_b = {"forces": {p: target_forces.get(p, 50) for p in PLANETS}}
+    compat = compute_full_compatibility(forces_a, forces_b, my_forces.get("Sun"), target_forces.get("Sun"))
+    match_info = MATCH_TYPE_DESCRIPTIONS.get(compat["match"]["primary_match_type"], {})
+    snapshot_id = f"snap_{uuid.uuid4().hex[:12]}"
+    now = datetime.now(timezone.utc).isoformat()
+    snapshot = {
+        "snapshot_id": snapshot_id,
+        "created_by": user["user_id"],
+        "user_a": {
+            "display_name": user.get("display_name", user.get("name", "")),
+            "sun_sign": SIGN_NAMES[my_chart["sun_sign"]] if my_chart else "",
+            "moon_sign": SIGN_NAMES[my_chart["moon_sign"]] if my_chart else "",
+        },
+        "user_b": {
+            "display_name": target_user.get("display_name", target_user.get("name", "")),
+            "sun_sign": SIGN_NAMES[target_chart["sun_sign"]] if target_chart else "",
+            "moon_sign": SIGN_NAMES[target_chart["moon_sign"]] if target_chart else "",
+        },
+        "indices": {k: v for k, v in compat["indices"].items() if k != "compatibility_math_version"},
+        "match": compat["match"],
+        "match_info": {
+            "tagline": match_info.get("tagline", ""),
+            "description": match_info.get("description", ""),
+            "color": match_info.get("color", "sky")
+        },
+        "explanations": compat["explanations"],
+        "compatibility_math_version": COMPATIBILITY_MATH_VERSION,
+        "classification_version": CLASSIFICATION_VERSION,
+        "created_at": now,
+        "immutable": True
+    }
+    await db.snapshots.insert_one({**snapshot})
+    return {"ok": True, "snapshot_id": snapshot_id}
+
+@api_router.get("/snapshots/{snapshot_id}")
+async def get_snapshot(snapshot_id: str):
+    """Public endpoint — no auth required. Returns derived-only intelligence."""
+    snapshot = await db.snapshots.find_one({"snapshot_id": snapshot_id}, {"_id": 0})
+    if not snapshot:
+        raise HTTPException(status_code=404, detail="Snapshot not found")
+    return snapshot
+
 # ─── HEALTH ───
 
 @api_router.get("/")
