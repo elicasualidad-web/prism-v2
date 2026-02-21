@@ -155,7 +155,7 @@ export default function CircleDetail() {
             </div>
 
             {/* What to watch */}
-            <div className="bg-[#F4EFE7] border border-[#EAE5DD] rounded-2xl p-6">
+            <div className="bg-[#F4EFE7] border border-[#EAE5DD] rounded-2xl p-6 mb-6">
               <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-2">How This Group Fails</p>
               <p className="text-sm text-[#2D2A26]">
                 {coh.stability_risk >= 45
@@ -166,6 +166,31 @@ export default function CircleDetail() {
                 }
               </p>
             </div>
+
+            {/* Threads */}
+            {data.threads && data.threads.length > 0 && (
+              <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 prism-shadow" data-testid="circle-threads">
+                <div className="flex items-center gap-2 mb-4">
+                  <MessageSquare className="w-4 h-4 text-[#8C8882]" strokeWidth={1.5} />
+                  <h3 className="text-sm font-medium text-[#2D2A26]">Threads</h3>
+                </div>
+                <div className="space-y-2">
+                  {data.threads.map(t => (
+                    <button key={t.thread_id} onClick={() => navigate(`/threads/${t.thread_id}`)} data-testid={`thread-${t.thread_id}`}
+                      className="w-full flex items-center justify-between px-4 py-3 rounded-xl border border-[#EAE5DD] bg-[#F6F3ED] hover:bg-[#EAE5DD]/50 transition-colors text-left">
+                      <div>
+                        <p className="text-sm font-medium text-[#2D2A26]">{t.goal}</p>
+                        <div className="flex items-center gap-2 mt-1">
+                          <span className="text-[10px] font-mono uppercase text-[#8C8882]">{t.template}</span>
+                          <span className={`text-[10px] px-1.5 py-0.5 rounded ${t.status === 'active' ? 'bg-[#BFD8C1]/30 text-[#2D9B2D]' : 'bg-[#EAE5DD] text-[#8C8882]'}`}>{t.status}</span>
+                        </div>
+                      </div>
+                      <ArrowLeft className="w-4 h-4 text-[#8C8882] rotate-180" strokeWidth={1.5} />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
           </>
         ) : (
           <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-12 text-center prism-shadow">
