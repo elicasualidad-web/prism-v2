@@ -277,6 +277,46 @@ async def city_search(q: str = "", limit: int = 10):
     results = search_cities(q, limit)
     return results
 
+# ─── NATAL CHART DATA ───
+
+SIGN_GLYPHS = ["Ari", "Tau", "Gem", "Can", "Leo", "Vir", "Lib", "Sco", "Sag", "Cap", "Aqu", "Pis"]
+
+@api_router.get("/chart/{target_user_id}")
+async def get_chart_data(target_user_id: str, user=Depends(get_current_user)):
+    """Return full chart data for SVG rendering."""
+    birth = await db.birth_data.find_one({"user_id": target_user_id}, {"_id": 0})
+    if not birth:
+        raise HTTPException(status_code=404, detail="Birth data not found")
+    forces_doc = await db.planetary_force_profiles.find_one({"user_id": target_user_id}, {"_id": 0})
+    try:
+        from prism_engine import compute_chart, PLANETS as ALL_PLANETS
+        chart = compute_chart(birth["birth_date"], birth["birth_time"], birth["timezone"], birth["latitude"], birth["longitude"])
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+    SIGN_NAMES_LOCAL = ["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"]
+    planets = []
+    for p in ALL_PLANETS:
+        d1 = chart["D1"][p]
+        planets.append({
+            "name": p,
+            "sign": d1["sign"],
+            "sign_name": SIGN_NAMES_LOCAL[d1["sign"]],
+            "sign_glyph": SIGN_GLYPHS[d1["sign"]],
+            "house": d1["house"],
+            "degree": round(d1["degree"], 2),
+            "longitude": round(d1["longitude"], 2),
+            "retrograde": d1.get("retrograde", False),
+            "dignity": d1.get("dignity", "neutral"),
+            "force": round(forces_doc.get(p, 50), 1) if forces_doc else 50,
+        })
+    return {
+        "lagna_sign": chart["lagna_sign"],
+        "lagna_name": SIGN_NAMES_LOCAL[chart["lagna_sign"]],
+        "planets": planets,
+        "metadata": chart["metadata"],
+    }
+
 # ─── DISCOVER ROUTES ───
 
 SIGN_NAMES = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo",
