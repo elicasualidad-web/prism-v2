@@ -34,6 +34,10 @@ export const api = {
   // Compatibility
   getCompatibility: (userId) => request(`/compatibility/${userId}`),
 
+  // Snapshots
+  createSnapshot: (targetUserId) => request('/snapshots/create', { method: 'POST', body: JSON.stringify({ target_user_id: targetUserId }) }),
+  getSnapshot: (snapshotId) => request(`/snapshots/${snapshotId}`),
+
   // Connections
   requestConnection: (targetUserId, message) => request('/connections/request', { method: 'POST', body: JSON.stringify({ target_user_id: targetUserId, message }) }),
   acceptConnection: (connId) => request(`/connections/${connId}/accept`, { method: 'POST' }),
