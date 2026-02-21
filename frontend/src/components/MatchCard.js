@@ -80,6 +80,24 @@ export default function MatchCard({ match, onClick }) {
         ))}
       </div>
 
+      {/* Emotional Weather — compact dots */}
+      {match.emotional_weather?.good_top && (
+        <div className="flex items-center gap-3 mb-2">
+          <span className="text-[9px] font-mono text-[#8C8882]">Feels like</span>
+          {match.emotional_weather.good_top.map(([emo, score]) => (
+            <div key={emo} className="flex items-center gap-1">
+              <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: EMO_COLORS[emo] || '#EAE5DD' }} />
+              <span className="text-[10px] text-[#5C5852]">{EMO_LABELS[emo]} <span className="font-mono text-[#8C8882]">{Math.round(score)}</span></span>
+            </div>
+          ))}
+          {match.emotional_weather.good_dyads?.[0] && (
+            <span className="text-[9px] text-[#8C8882] italic">
+              = {match.emotional_weather.good_dyads[0][0]}
+            </span>
+          )}
+        </div>
+      )}
+
       {/* Bottom: status + time accuracy */}
       <div className="flex items-center justify-between pt-2 border-t border-[#EAE5DD]">
         <div>
