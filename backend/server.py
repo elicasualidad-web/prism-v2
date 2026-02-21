@@ -804,7 +804,48 @@ async def get_interpretation(target_user_id: str, user=Depends(get_current_user)
 
     return result
 
-# ─── SNAPSHOTS ───
+@api_router.get("/interpretation/pair/{user_id_a}/{user_id_b}")
+async def get_pair_interpretation(user_id_a: str, user_id_b: str, user=Depends(get_current_user)):
+    """Generate full report between ANY two users (not necessarily involving the current user)."""
+    forces_a_doc = await db.planetary_force_profiles.find_one({"user_id": user_id_a}, {"_id": 0})
+    forces_b_doc = await db.planetary_force_profiles.find_one({"user_id": user_id_b}, {"_id": 0})
+    if not forces_a_doc or not forces_b_doc:
+        raise HTTPException(status_code=404, detail="One or both profiles not found")
+    user_a = await db.users.find_one({"user_id": user_id_a}, {"_id": 0})
+    user_b = await db.users.find_one({"user_id": user_id_b}, {"_id": 0})
+    pillars_a = await db.pillar_profiles.find_one({"user_id": user_id_a}, {"_id": 0})
+    pillars_b = await db.pillar_profiles.find_one({"user_id": user_id_b}, {"_id": 0})
+
+    fa = {p: forces_a_doc.get(p, 50) for p in PLANETS}
+    fb = {p: forces_b_doc.get(p, 50) for p in PLANETS}
+    compat = compute_full_compatibility({"forces": fa}, {"forces": fb}, fa.get("Sun"), fb.get("Sun"))
+
+    person_a = {
+        "user_id": user_id_a,
+        "display_name": user_a.get("display_name", user_a.get("name", "")) if user_a else "Unknown",
+        "planet_force": fa,
+        "pillars": {"intimacy": pillars_a.get("intimacy_index", 50) if pillars_a else 50,
+                    "friendship": pillars_a.get("friendship_index", 50) if pillars_a else 50,
+                    "collaboration": pillars_a.get("collaboration_index", 50) if pillars_a else 50}
+    }
+    person_b = {
+        "user_id": user_id_b,
+        "display_name": user_b.get("display_name", user_b.get("name", "")) if user_b else "Unknown",
+        "planet_force": fb,
+        "pillars": {"intimacy": pillars_b.get("intimacy_index", 50) if pillars_b else 50,
+                    "friendship": pillars_b.get("friendship_index", 50) if pillars_b else 50,
+                    "collaboration": pillars_b.get("collaboration_index", 50) if pillars_b else 50}
+    }
+    pair_indices = {k: v for k, v in compat["indices"].items() if k != "compatibility_math_version"}
+    match_type = compat["match"]["primary_match_type"]
+
+    result = render_report(person_a, person_b, pair_indices, match_type)
+    loop_type = result["report_json"]["loop_type"]
+    attach_a = result["report_json"]["attachment_a"]
+    attach_b = result["report_json"]["attachment_b"]
+    plutchik = compute_plutchik_pair_emotion(pair_indices, loop_type, attach_a, attach_b)
+    result["plutchik"] = plutchik
+    return result
 
 class SnapshotCreate(BaseModel):
     target_user_id: str
