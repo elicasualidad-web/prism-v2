@@ -5,6 +5,16 @@ const ACCENT_MAP = {
   sky: '#B7D3F2', lavender: '#C9C3F5', dusty_rose: '#E2B6D5'
 };
 
+const EMO_COLORS = {
+  joy: '#F6E6A8', trust: '#BFD8C1', fear: '#C9C3F5', surprise: '#B7D3F2',
+  sadness: '#B7D3F2', disgust: '#E2B6D5', anger: '#F4B6B6', anticipation: '#F6C8A8',
+};
+
+const EMO_LABELS = {
+  joy: 'Joy', trust: 'Trust', fear: 'Fear', surprise: 'Surprise',
+  sadness: 'Sadness', disgust: 'Disgust', anger: 'Anger', anticipation: 'Anticipation',
+};
+
 export default function MatchCard({ match, onClick }) {
   const color = ACCENT_MAP[match.match_color] || '#B7D3F2';
   const connStatus = match.connection_status;
