@@ -865,13 +865,16 @@ def compute_group_coherence(member_forces):
     Implements Math Spec Section 10.
     """
     m = len(member_forces)
-    if m < 2 or m > 6:
+    if m < 2 or m > 7:
         return None
 
-    # Pairwise compatibility
+    # Pairwise compatibility — full matrix
+    pair_data = []
     pair_stabilities = []
     pair_similarities = []
     pair_frictions = []
+    pair_attractions = []
+    pair_repairs = []
 
     for i in range(m):
         for j in range(i + 1, m):
@@ -879,10 +882,24 @@ def compute_group_coherence(member_forces):
             pair_stabilities.append(compat["stability"])
             pair_similarities.append(compat["structural_similarity"])
             pair_frictions.append(compat["friction"])
+            pair_attractions.append(compat["attraction"])
+            pair_repairs.append(compat["repair"])
+            pair_data.append({
+                "i": i, "j": j,
+                "attraction": compat["attraction"],
+                "friction": compat["friction"],
+                "stability": compat["stability"],
+                "repair": compat["repair"],
+                "power_imbalance": compat["power_imbalance"],
+                "structural_similarity": compat["structural_similarity"],
+            })
 
     n_pairs = len(pair_stabilities)
     mean_stability = sum(pair_stabilities) / n_pairs
     mean_similarity = sum(pair_similarities) / n_pairs
+    mean_friction = sum(pair_frictions) / n_pairs
+    mean_attraction = sum(pair_attractions) / n_pairs
+    mean_repair = sum(pair_repairs) / n_pairs
     group_coherence = 0.60 * mean_stability + 0.40 * mean_similarity
 
     # Power imbalance
@@ -894,15 +911,33 @@ def compute_group_coherence(member_forces):
     variance = sum((t - mean_total) ** 2 for t in totals) / m
     std_dev = math.sqrt(variance)
 
-    # Theoretical max std dev
-    max_possible = 900.0  # 9 planets * 100
+    max_possible = 900.0
     theo_max_std = math.sqrt(((max_possible - mean_total) ** 2 + (m - 1) * (0 - mean_total) ** 2) / m)
     power_imbalance = (std_dev / theo_max_std * 100.0) if theo_max_std > 0 else 0.0
 
     # Stability risk
     max_friction = max(pair_frictions)
-    mean_friction = sum(pair_frictions) / n_pairs
     stability_risk = 0.70 * max_friction + 0.30 * mean_friction
+
+    # Find strongest and weakest edges
+    pair_data.sort(key=lambda p: -p["stability"])
+    strongest_bond = pair_data[0] if pair_data else None
+    pair_data.sort(key=lambda p: -p["friction"])
+    hottest_edge = pair_data[0] if pair_data else None
+    pair_data.sort(key=lambda p: p["repair"])
+    weakest_repair = pair_data[0] if pair_data else None
+
+    # Role analysis — who stabilizes, who activates
+    member_avg_stability = []
+    member_avg_friction = []
+    for idx in range(m):
+        stabs = [p["stability"] for p in pair_data if p["i"] == idx or p["j"] == idx]
+        frics = [p["friction"] for p in pair_data if p["i"] == idx or p["j"] == idx]
+        member_avg_stability.append(sum(stabs) / len(stabs) if stabs else 50)
+        member_avg_friction.append(sum(frics) / len(frics) if frics else 50)
+
+    stabilizer_idx = member_avg_stability.index(max(member_avg_stability))
+    activator_idx = member_avg_friction.index(max(member_avg_friction))
 
     def clamp(v):
         return round(max(0.0, min(100.0, v)), 2)
@@ -911,7 +946,21 @@ def compute_group_coherence(member_forces):
         "group_coherence": clamp(group_coherence),
         "power_imbalance": clamp(power_imbalance),
         "stability_risk": clamp(stability_risk),
-        "group_math_version": GROUP_MATH_VERSION
+        "group_math_version": GROUP_MATH_VERSION,
+        # Rich group dynamics
+        "mean_attraction": clamp(mean_attraction),
+        "mean_friction": clamp(mean_friction),
+        "mean_repair": clamp(mean_repair),
+        "member_count": m,
+        "pair_count": n_pairs,
+        "strongest_bond": strongest_bond,
+        "hottest_edge": hottest_edge,
+        "weakest_repair": weakest_repair,
+        "stabilizer_index": stabilizer_idx,
+        "activator_index": activator_idx,
+        "member_avg_stability": [round(s, 1) for s in member_avg_stability],
+        "member_avg_friction": [round(f, 1) for f in member_avg_friction],
+        "all_pairs": pair_data,
     }
 
 
