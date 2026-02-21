@@ -480,56 +480,56 @@ def compute_compatibility(forces_a, forces_b):
 # ─── MATCH TYPE CLASSIFICATION ───
 
 MATCH_TYPES = {
-    "Anchor & Flame": {
+    "Steady Fire": {
         "conditions": lambda c: (c["attraction"] >= 75 and c["stability"] >= 70 and
                                   c["friction"] <= 30 and c["power_imbalance"] <= 40 and
                                   c["repair"] >= 70 and c["structural_similarity"] >= 65)
     },
-    "Mirror": {
+    "Same Wiring": {
         "conditions": lambda c: (c["structural_similarity"] >= 70 and c["friction"] <= 35 and
                                   c["stability"] >= 60 and c["power_imbalance"] <= 35)
     },
-    "Builder Pair": {
+    "Slow Builders": {
         "conditions": lambda c: (c["stability"] >= 70 and c["repair"] >= 70 and
                                   c["friction"] <= 40 and c["power_imbalance"] <= 40)
     },
-    "Catalyst": {
+    "Spark & Friction": {
         "conditions": lambda c: (c["attraction"] >= 70 and c["friction"] >= 45 and
                                   c["stability"] < 60)
     },
-    "Soft Landing": {
+    "Easy Flow": {
         "conditions": lambda c: (c["repair"] >= 75 and c["friction"] <= 35 and
                                   c["attraction"] >= 55 and c["stability"] >= 60)
     },
-    "Power Dynamic": {
+    "Uneven Pull": {
         "conditions": lambda c: (c["power_imbalance"] >= 40 and c["attraction"] >= 60)
     },
-    "Explorer Pair": {
+    "Curious Together": {
         "conditions": lambda c: (c["attraction"] >= 60 and
                                   35 <= c["structural_similarity"] <= 65 and
                                   35 <= c["friction"] <= 55)
     },
-    "Repair-Oriented": {
+    "Find Our Way Back": {
         "conditions": lambda c: (c["repair"] >= 80 and
                                   45 <= c["stability"] <= 70 and c["friction"] <= 45)
     },
-    "Parallel Paths": {
+    "Side-by-Side": {
         "conditions": lambda c: (c["structural_similarity"] >= 40 and
                                   40 <= c["attraction"] <= 65 and c["stability"] >= 50)
     },
-    "Vision & Executor": {
+    "Dreamer & Doer": {
         "conditions": lambda c: (c["stability"] >= 65 and c["power_imbalance"] <= 35),
         "extra_check": "sun_alignment"  # |Sun_A - Sun_B| <= 20
     },
-    "Tension Pair": {
+    "Friction Loop": {
         "conditions": lambda c: (c["friction"] >= 50 and c["stability"] <= 50 and
                                   c["repair"] <= 65)
     },
-    "Growth Contract": {
+    "We Push Each Other": {
         "conditions": lambda c: (40 <= c["friction"] <= 60 and c["repair"] >= 60 and
                                   c["structural_similarity"] >= 55)
     },
-    "Fragile Harmony": {
+    "Delicate Balance": {
         "conditions": lambda c: (c["attraction"] >= 65 and c["friction"] <= 35 and
                                   c["stability"] >= 55 and c["repair"] >= 55)
     }
@@ -537,33 +537,33 @@ MATCH_TYPES = {
 
 # Canonical type order for tie-breaking
 CANON_ORDER = [
-    "Anchor & Flame", "Mirror", "Builder Pair", "Catalyst",
-    "Soft Landing", "Power Dynamic", "Explorer Pair", "Repair-Oriented",
-    "Parallel Paths", "Vision & Executor", "Tension Pair",
-    "Growth Contract", "Fragile Harmony"
+    "Steady Fire", "Same Wiring", "Slow Builders", "Spark & Friction",
+    "Easy Flow", "Uneven Pull", "Curious Together", "Find Our Way Back",
+    "Side-by-Side", "Dreamer & Doer", "Friction Loop",
+    "We Push Each Other", "Delicate Balance"
 ]
 
 # Threshold vectors for fallback distance calculation
 MATCH_THRESHOLDS = {
-    "Anchor & Flame": {"min_attraction": 75, "max_friction": 30, "min_stability": 70,
+    "Steady Fire": {"min_attraction": 75, "max_friction": 30, "min_stability": 70,
                         "max_power_imbalance": 40, "min_repair": 70, "min_structural_similarity": 65},
-    "Mirror": {"min_structural_similarity": 70, "max_friction": 35, "min_stability": 60,
+    "Same Wiring": {"min_structural_similarity": 70, "max_friction": 35, "min_stability": 60,
                "max_power_imbalance": 35},
-    "Builder Pair": {"min_stability": 70, "min_repair": 70, "max_friction": 40,
+    "Slow Builders": {"min_stability": 70, "min_repair": 70, "max_friction": 40,
                      "max_power_imbalance": 40},
-    "Catalyst": {"min_attraction": 70, "min_friction": 45},
-    "Soft Landing": {"min_repair": 75, "max_friction": 35, "min_attraction": 55, "min_stability": 60},
-    "Power Dynamic": {"min_power_imbalance": 40, "min_attraction": 60},
-    "Explorer Pair": {"min_attraction": 60, "min_structural_similarity": 35,
+    "Spark & Friction": {"min_attraction": 70, "min_friction": 45},
+    "Easy Flow": {"min_repair": 75, "max_friction": 35, "min_attraction": 55, "min_stability": 60},
+    "Uneven Pull": {"min_power_imbalance": 40, "min_attraction": 60},
+    "Curious Together": {"min_attraction": 60, "min_structural_similarity": 35,
                       "max_structural_similarity": 65, "min_friction": 35, "max_friction": 55},
-    "Repair-Oriented": {"min_repair": 80, "min_stability": 45, "max_stability": 70, "max_friction": 45},
-    "Parallel Paths": {"min_structural_similarity": 40, "min_attraction": 40,
+    "Find Our Way Back": {"min_repair": 80, "min_stability": 45, "max_stability": 70, "max_friction": 45},
+    "Side-by-Side": {"min_structural_similarity": 40, "min_attraction": 40,
                        "max_attraction": 65, "min_stability": 50},
-    "Vision & Executor": {"min_stability": 65, "max_power_imbalance": 35},
-    "Tension Pair": {"min_friction": 50, "max_stability": 50, "max_repair": 65},
-    "Growth Contract": {"min_friction": 40, "max_friction": 60, "min_repair": 60,
+    "Dreamer & Doer": {"min_stability": 65, "max_power_imbalance": 35},
+    "Friction Loop": {"min_friction": 50, "max_stability": 50, "max_repair": 65},
+    "We Push Each Other": {"min_friction": 40, "max_friction": 60, "min_repair": 60,
                         "min_structural_similarity": 55},
-    "Fragile Harmony": {"min_attraction": 65, "max_friction": 35, "min_stability": 55, "min_repair": 55}
+    "Delicate Balance": {"min_attraction": 65, "max_friction": 35, "min_stability": 55, "min_repair": 55}
 }
 
 
@@ -623,7 +623,7 @@ def classify_match(compat, sun_a=None, sun_b=None):
     for type_name in CANON_ORDER:
         mt = MATCH_TYPES[type_name]
         if mt["conditions"](compat):
-            # Extra check for Vision & Executor
+            # Extra check for Dreamer & Doer
             if mt.get("extra_check") == "sun_alignment":
                 if sun_a is not None and sun_b is not None:
                     if abs(sun_a - sun_b) > 20:
@@ -670,67 +670,67 @@ def classify_match(compat, sun_a=None, sun_b=None):
 # ─── EXPLANATION MAPPING (Rule-based) ───
 
 MATCH_TYPE_DESCRIPTIONS = {
-    "Anchor & Flame": {
+    "Steady Fire": {
         "tagline": "Deep stability meets magnetic pull",
         "description": "A rare alignment where strong attraction coexists with structural stability. Low friction and high repair capacity create a resilient dynamic.",
         "color": "blush"
     },
-    "Mirror": {
+    "Same Wiring": {
         "tagline": "Structural echoes in parallel orbits",
         "description": "Nearly identical force distributions create deep familiarity. Low friction, but growth may require external catalysts.",
         "color": "lavender"
     },
-    "Builder Pair": {
+    "Slow Builders": {
         "tagline": "Constructive alignment, brick by brick",
         "description": "High stability and repair capacity with manageable friction. Built for long-term collaborative growth.",
         "color": "sage"
     },
-    "Catalyst": {
+    "Spark & Friction": {
         "tagline": "Intense ignition, uncertain trajectory",
         "description": "Extreme attraction paired with significant friction. Transformative but potentially destabilizing.",
         "color": "peach"
     },
-    "Soft Landing": {
+    "Easy Flow": {
         "tagline": "Gentle convergence, steady warmth",
         "description": "High repair and low friction create a nurturing dynamic. Attraction is present but not overwhelming.",
         "color": "butter"
     },
-    "Power Dynamic": {
+    "Uneven Pull": {
         "tagline": "Magnetic asymmetry in motion",
         "description": "Strong attraction exists alongside significant power imbalance. Requires conscious navigation.",
         "color": "dusty_rose"
     },
-    "Explorer Pair": {
+    "Curious Together": {
         "tagline": "Curious alignment, moderate tension",
         "description": "Moderate structural difference creates novelty. Friction exists but within navigable bounds.",
         "color": "sky"
     },
-    "Repair-Oriented": {
+    "Find Our Way Back": {
         "tagline": "Resilience as foundation",
         "description": "Exceptional recovery capacity. Moderate stability suggests work is needed, but the tools exist.",
         "color": "sage"
     },
-    "Parallel Paths": {
+    "Side-by-Side": {
         "tagline": "Shared direction, separate lanes",
         "description": "Structural compatibility with moderate attraction. Comfortable coexistence without intense pull.",
         "color": "sky"
     },
-    "Vision & Executor": {
+    "Dreamer & Doer": {
         "tagline": "Complementary force, unified direction",
         "description": "Aligned solar force creates shared purpose. Stability enables effective collaboration.",
         "color": "butter"
     },
-    "Tension Pair": {
+    "Friction Loop": {
         "tagline": "Friction without resolution tools",
         "description": "High friction with limited stability and repair. Challenging dynamic that requires external support.",
         "color": "blush"
     },
-    "Growth Contract": {
+    "We Push Each Other": {
         "tagline": "Productive friction, mutual evolution",
         "description": "Significant friction paired with strong repair and structural similarity. Growth through challenge.",
         "color": "lavender"
     },
-    "Fragile Harmony": {
+    "Delicate Balance": {
         "tagline": "Beautiful but delicate",
         "description": "Low friction and good attraction, but moderate stability and repair suggest careful handling.",
         "color": "dusty_rose"
