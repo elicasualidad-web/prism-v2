@@ -42,9 +42,10 @@ export default function Landing() {
       {/* Navigation */}
       <nav className="fixed top-0 w-full bg-[#F6F3ED]/80 backdrop-blur-md border-b border-[#EAE5DD] z-50">
         <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-          <h1 className="text-2xl font-light tracking-tight">
-            Prism
-          </h1>
+          <div className="flex items-center gap-2">
+            <img src="https://customer-assets.emergentagent.com/job_compatibility-engine/artifacts/ezpdn3r7_nossabossa87_logo_design_for_web_app_PRISM_minimalist_prism_sym_c4e9a91f-175e-4791-b458-380601301b0f.png" alt="Prism" className="h-8 w-8 object-contain" />
+            <span className="text-sm font-medium tracking-[0.25em] uppercase text-[#2D2A26] font-mono">Prism</span>
+          </div>
           <div className="flex items-center gap-3">
             <Button
               data-testid="landing-email-login-toggle"
