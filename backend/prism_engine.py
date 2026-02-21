@@ -480,28 +480,28 @@ def compute_compatibility(forces_a, forces_b):
 # ─── MATCH TYPE CLASSIFICATION ───
 
 MATCH_TYPES = {
-    "Steady Fire": {
+    "Steady Heat": {
         "conditions": lambda c: (c["attraction"] >= 75 and c["stability"] >= 70 and
                                   c["friction"] <= 30 and c["power_imbalance"] <= 40 and
                                   c["repair"] >= 70 and c["structural_similarity"] >= 65)
     },
-    "Same Wiring": {
+    "Same Rhythm": {
         "conditions": lambda c: (c["structural_similarity"] >= 70 and c["friction"] <= 35 and
                                   c["stability"] >= 60 and c["power_imbalance"] <= 35)
     },
-    "Slow Builders": {
+    "Built Over Time": {
         "conditions": lambda c: (c["stability"] >= 70 and c["repair"] >= 70 and
                                   c["friction"] <= 40 and c["power_imbalance"] <= 40)
     },
-    "Spark & Friction": {
+    "High Heat": {
         "conditions": lambda c: (c["attraction"] >= 70 and c["friction"] >= 45 and
                                   c["stability"] < 60)
     },
-    "Easy Flow": {
+    "Feels Natural": {
         "conditions": lambda c: (c["repair"] >= 75 and c["friction"] <= 35 and
                                   c["attraction"] >= 55 and c["stability"] >= 60)
     },
-    "Uneven Pull": {
+    "Uneven Ground": {
         "conditions": lambda c: (c["power_imbalance"] >= 40 and c["attraction"] >= 60)
     },
     "Curious Together": {
@@ -513,7 +513,7 @@ MATCH_TYPES = {
         "conditions": lambda c: (c["repair"] >= 80 and
                                   45 <= c["stability"] <= 70 and c["friction"] <= 45)
     },
-    "Side-by-Side": {
+    "Side by Side": {
         "conditions": lambda c: (c["structural_similarity"] >= 40 and
                                   40 <= c["attraction"] <= 65 and c["stability"] >= 50)
     },
@@ -521,15 +521,15 @@ MATCH_TYPES = {
         "conditions": lambda c: (c["stability"] >= 65 and c["power_imbalance"] <= 35),
         "extra_check": "sun_alignment"  # |Sun_A - Sun_B| <= 20
     },
-    "Friction Loop": {
+    "Tension Loop": {
         "conditions": lambda c: (c["friction"] >= 50 and c["stability"] <= 50 and
                                   c["repair"] <= 65)
     },
-    "We Push Each Other": {
+    "We Grow Each Other": {
         "conditions": lambda c: (40 <= c["friction"] <= 60 and c["repair"] >= 60 and
                                   c["structural_similarity"] >= 55)
     },
-    "Delicate Balance": {
+    "Handle with Care": {
         "conditions": lambda c: (c["attraction"] >= 65 and c["friction"] <= 35 and
                                   c["stability"] >= 55 and c["repair"] >= 55)
     }
@@ -537,33 +537,33 @@ MATCH_TYPES = {
 
 # Canonical type order for tie-breaking
 CANON_ORDER = [
-    "Steady Fire", "Same Wiring", "Slow Builders", "Spark & Friction",
-    "Easy Flow", "Uneven Pull", "Curious Together", "Find Our Way Back",
-    "Side-by-Side", "Dreamer & Doer", "Friction Loop",
-    "We Push Each Other", "Delicate Balance"
+    "Steady Heat", "Same Rhythm", "Built Over Time", "High Heat",
+    "Feels Natural", "Uneven Ground", "Curious Together", "Find Our Way Back",
+    "Side by Side", "Dreamer & Doer", "Tension Loop",
+    "We Grow Each Other", "Handle with Care"
 ]
 
 # Threshold vectors for fallback distance calculation
 MATCH_THRESHOLDS = {
-    "Steady Fire": {"min_attraction": 75, "max_friction": 30, "min_stability": 70,
+    "Steady Heat": {"min_attraction": 75, "max_friction": 30, "min_stability": 70,
                         "max_power_imbalance": 40, "min_repair": 70, "min_structural_similarity": 65},
-    "Same Wiring": {"min_structural_similarity": 70, "max_friction": 35, "min_stability": 60,
+    "Same Rhythm": {"min_structural_similarity": 70, "max_friction": 35, "min_stability": 60,
                "max_power_imbalance": 35},
-    "Slow Builders": {"min_stability": 70, "min_repair": 70, "max_friction": 40,
+    "Built Over Time": {"min_stability": 70, "min_repair": 70, "max_friction": 40,
                      "max_power_imbalance": 40},
-    "Spark & Friction": {"min_attraction": 70, "min_friction": 45},
-    "Easy Flow": {"min_repair": 75, "max_friction": 35, "min_attraction": 55, "min_stability": 60},
-    "Uneven Pull": {"min_power_imbalance": 40, "min_attraction": 60},
+    "High Heat": {"min_attraction": 70, "min_friction": 45},
+    "Feels Natural": {"min_repair": 75, "max_friction": 35, "min_attraction": 55, "min_stability": 60},
+    "Uneven Ground": {"min_power_imbalance": 40, "min_attraction": 60},
     "Curious Together": {"min_attraction": 60, "min_structural_similarity": 35,
                       "max_structural_similarity": 65, "min_friction": 35, "max_friction": 55},
     "Find Our Way Back": {"min_repair": 80, "min_stability": 45, "max_stability": 70, "max_friction": 45},
-    "Side-by-Side": {"min_structural_similarity": 40, "min_attraction": 40,
+    "Side by Side": {"min_structural_similarity": 40, "min_attraction": 40,
                        "max_attraction": 65, "min_stability": 50},
     "Dreamer & Doer": {"min_stability": 65, "max_power_imbalance": 35},
-    "Friction Loop": {"min_friction": 50, "max_stability": 50, "max_repair": 65},
-    "We Push Each Other": {"min_friction": 40, "max_friction": 60, "min_repair": 60,
+    "Tension Loop": {"min_friction": 50, "max_stability": 50, "max_repair": 65},
+    "We Grow Each Other": {"min_friction": 40, "max_friction": 60, "min_repair": 60,
                         "min_structural_similarity": 55},
-    "Delicate Balance": {"min_attraction": 65, "max_friction": 35, "min_stability": 55, "min_repair": 55}
+    "Handle with Care": {"min_attraction": 65, "max_friction": 35, "min_stability": 55, "min_repair": 55}
 }
 
 
@@ -670,32 +670,32 @@ def classify_match(compat, sun_a=None, sun_b=None):
 # ─── EXPLANATION MAPPING (Rule-based) ───
 
 MATCH_TYPE_DESCRIPTIONS = {
-    "Steady Fire": {
+    "Steady Heat": {
         "tagline": "The pull is real and the ground is solid",
         "description": "Rare combination: strong attraction that doesn't destabilize. You want each other and you can actually build on it.",
         "color": "blush"
     },
-    "Same Wiring": {
+    "Same Rhythm": {
         "tagline": "You process the world the same way",
         "description": "Deep familiarity from day one. You get each other fast — but growth needs outside input because you won't challenge each other naturally.",
         "color": "lavender"
     },
-    "Slow Builders": {
+    "Built Over Time": {
         "tagline": "It gets better with time, not worse",
         "description": "Not a fireworks start — but the kind that's still standing in year five. High repair, low drama, real trust.",
         "color": "sage"
     },
-    "Spark & Friction": {
+    "High Heat": {
         "tagline": "Electric, but the wiring is exposed",
         "description": "You feel everything with this person. The chemistry is real. So is the friction. This either transforms you or burns out.",
         "color": "peach"
     },
-    "Easy Flow": {
+    "Feels Natural": {
         "tagline": "Low pressure, real warmth",
         "description": "Nothing forced. You recover fast, disagree gently, and actually enjoy being around each other. Not intense — but genuinely safe.",
         "color": "butter"
     },
-    "Uneven Pull": {
+    "Uneven Ground": {
         "tagline": "One carries more weight than the other",
         "description": "The attraction is there, but the balance isn't. Someone ends up doing more emotional labor unless you name it and restructure.",
         "color": "dusty_rose"
@@ -710,7 +710,7 @@ MATCH_TYPE_DESCRIPTIONS = {
         "description": "Your repair capacity is exceptional. The relationship will get tested — but you have the tools to come back every time if you use them.",
         "color": "sage"
     },
-    "Side-by-Side": {
+    "Side by Side": {
         "tagline": "Comfortable together, not consumed by it",
         "description": "You share a direction and respect each other's space. Not passion-driven — but reliable, low-drama, and functional.",
         "color": "sky"
@@ -720,17 +720,17 @@ MATCH_TYPE_DESCRIPTIONS = {
         "description": "Complementary forces aimed at the same target. Works brilliantly when roles are respected. Breaks when one side feels unseen.",
         "color": "butter"
     },
-    "Friction Loop": {
+    "Tension Loop": {
         "tagline": "The same argument keeps coming back",
         "description": "High friction without enough repair tools. You'll trigger each other on repeat unless you get outside structure — a mediator, rules, or space.",
         "color": "blush"
     },
-    "We Push Each Other": {
+    "We Grow Each Other": {
         "tagline": "Uncomfortable in a good way",
         "description": "The friction is real — but so is the repair. This is a growth relationship. You'll become better people if you survive it.",
         "color": "lavender"
     },
-    "Delicate Balance": {
+    "Handle with Care": {
         "tagline": "Beautiful if you're careful with it",
         "description": "Low friction, good chemistry — but the stability is moderate. This works as long as nobody takes it for granted or avoids the hard conversations.",
         "color": "dusty_rose"

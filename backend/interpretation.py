@@ -471,7 +471,7 @@ def render_report(
     }
     sections.append(section_break)
 
-    # --- 8. Uneven Pull ---
+    # --- 8. Uneven Ground ---
     # Determine power dynamic key from traits
     ctrl_a = traits_a["ControlThroughStructure"]
     ctrl_b = traits_b["ControlThroughStructure"]

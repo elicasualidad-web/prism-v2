@@ -155,7 +155,7 @@
         },
         {
           "id": "power_dynamic",
-          "title": "8️⃣ Uneven Pull",
+          "title": "8️⃣ Uneven Ground",
           "blocks": [
             {
               "type": "lines",

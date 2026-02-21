@@ -283,7 +283,7 @@ function ReportSection({ section: sec, index }) {
         </div>
       )}
 
-      {/* Uneven Pull */}
+      {/* Uneven Ground */}
       {sec.id === 'power_dynamic' && (
         <div>
           {sec.lines?.map((l, i) => (

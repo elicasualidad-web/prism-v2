@@ -240,7 +240,7 @@ export default function Methodology() {
                   the closest match by Euclidean distance is assigned as fallback.
                 </p>
                 <p>
-                  The 13 types range from <strong>Steady Fire</strong> (rare, high everything) to <strong>Friction Loop</strong> (high
+                  The 13 types range from <strong>Steady Heat</strong> (rare, high everything) to <strong>Tension Loop</strong> (high
                   friction, low stability). Each type has documented failure modes and success conditions.
                 </p>
               </div>
