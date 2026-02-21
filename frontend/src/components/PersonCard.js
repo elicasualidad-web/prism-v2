@@ -57,10 +57,17 @@ export default function PersonCard({ profile, user }) {
   };
   const stressMove = getStressMove(traits);
 
+  const pillarLabel = (name, val) => {
+    if (val >= 60) return 'high-demand';
+    if (val >= 40) return 'moderate';
+    if (val >= 25) return 'low-demand';
+    return 'minimal';
+  };
+
   const pillarData = [
-    { name: 'Intimacy', value: Math.round(pillars.intimacy_index || 0), color: '#F4B6B6' },
-    { name: 'Friendship', value: Math.round(pillars.friendship_index || 0), color: '#B7D3F2' },
-    { name: 'Collaboration', value: Math.round(pillars.collaboration_index || 0), color: '#BFD8C1' },
+    { name: 'Intimacy drive', value: Math.round(pillars.intimacy_index || 0), color: '#F4B6B6', label: pillarLabel('intimacy', pillars.intimacy_index || 0) },
+    { name: 'Friendship cadence', value: Math.round(pillars.friendship_index || 0), color: '#B7D3F2', label: pillarLabel('friendship', pillars.friendship_index || 0) },
+    { name: 'Collaboration force', value: Math.round(pillars.collaboration_index || 0), color: '#BFD8C1', label: pillarLabel('collaboration', pillars.collaboration_index || 0) },
   ];
 
   const TIME_LABELS = {
