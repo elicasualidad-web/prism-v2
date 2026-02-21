@@ -100,6 +100,7 @@ export default function Landing() {
                 <HeroWord word="Reconnection" tip="How well you recover after friction" />
                 <HeroWord word="Similarity" tip="How alike your inner patterns are" />
                 <HeroWord word="Balance" tip="Whether the dynamic feels equal" />
+                <HeroWord word="Alignment" tip="Do you want the same future?" />
               </h1>
               <p className="text-sm md:text-base text-[#5C5852] leading-relaxed mb-6">
                 The dynamic beneath the spark —<br />
