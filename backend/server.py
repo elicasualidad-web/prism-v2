@@ -337,7 +337,19 @@ async def discover(user=Depends(get_current_user), mode: str = "intimacy",
             ]
         }, {"_id": 0})
         conn_status = conn["status"] if conn else None
-        results.append({
+        # Get time accuracy
+        birth_info = await db.birth_data.find_one({"user_id": cand["user_id"]}, {"_id": 0})
+        time_accuracy = "exact"
+        if birth_info:
+            ta = birth_info.get("time_note", "exact")
+            if "range" in ta:
+                time_accuracy = "estimated"
+            elif "unknown" in ta or "noon" in ta:
+                time_accuracy = "unknown"
+
+        cand_exposure = cand.get("exposure_level", "dynamics")
+        is_connected = conn_status == "accepted"
+        result_item = {
             "user_id": cand["user_id"],
             "display_name": cand.get("display_name", cand.get("name", "")),
             "picture": cand.get("picture", ""),
@@ -350,8 +362,14 @@ async def discover(user=Depends(get_current_user), mode: str = "intimacy",
             "match": compat["match"],
             "match_color": match_info.get("color", "sky"),
             "match_tagline": match_info.get("tagline", ""),
-            "connection_status": conn_status
-        })
+            "connection_status": conn_status,
+            "time_accuracy": time_accuracy,
+            "exposure_level": cand_exposure
+        }
+        # Apply exposure filter for vibe users
+        if cand_exposure == "vibe" and not is_connected:
+            result_item = apply_exposure_filter(result_item, "vibe")
+        results.append(result_item)
     # Deterministic sort: pillar score desc, stability desc, friction asc, structural_similarity desc, user_id asc
     results.sort(key=lambda r: (
         -r["pillar_score"],
