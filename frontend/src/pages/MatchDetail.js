@@ -242,6 +242,7 @@ export default function MatchDetail() {
                 { key: 'structural_similarity', label: 'Similarity', color: '#C9C3F5', tip: 'How alike your inner patterns are' },
                 { key: 'friction', label: 'Friction', color: '#F6C8A8', tip: 'How easily you trigger each other' },
                 { key: 'power_imbalance', label: 'Power Balance', color: '#E2B6D5', tip: 'Whether the dynamic feels equal' },
+                { key: 'alignment', label: 'Alignment', color: '#D4C89E', tip: 'Do you want the same future?' },
               ].map(idx => (
                 <div key={idx.key} className="group relative">
                   <div className="flex items-center justify-between mb-1">
