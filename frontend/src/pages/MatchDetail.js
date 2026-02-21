@@ -299,11 +299,11 @@ export default function MatchDetail() {
           </div>
         </div>
 
-        {/* Match Type Description */}
+        {/* About this dynamic */}
         {match_info?.description && (
           <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-8 prism-shadow">
             <h3 className="text-xl font-normal text-[#2D2A26] mb-3">
-              About "{match.primary_match_type}"
+              What "{match.primary_match_type}" means
             </h3>
             <p className="text-[#5C5852] leading-relaxed">{match_info.description}</p>
           </div>
