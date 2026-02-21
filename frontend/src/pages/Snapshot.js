@@ -63,7 +63,7 @@ export default function Snapshot() {
           ))}
         </div>
         <div className="flex items-center justify-center gap-3 mb-2">
-          <img src="https://customer-assets.emergentagent.com/job_78377fb4-d020-439f-9801-f81b39bfd530/artifacts/j67l1qzq_image.png" alt="Prism" className="h-10 w-10 object-contain" style={{mixBlendMode:"multiply"}} />
+          <img src="https://customer-assets.emergentagent.com/job_78377fb4-d020-439f-9801-f81b39bfd530/artifacts/j67l1qzq_image.png" alt="Prism" className="h-10 w-10 object-contain rounded-lg" />
           <h1 className="text-xl font-medium text-[#2D2A26] tracking-[0.2em] uppercase font-mono">
             Compatibility Snapshot
           </h1>
