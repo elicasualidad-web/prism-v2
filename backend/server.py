@@ -380,6 +380,28 @@ async def discover(user=Depends(get_current_user), mode: str = "intimacy",
         # Apply exposure filter for vibe users
         if cand_exposure == "vibe" and not is_connected:
             result_item = apply_exposure_filter(result_item, "vibe")
+        # Compute compact Plutchik emotional weather (good state top 2 only)
+        from plutchik import compute_plutchik_pair_emotion
+        pair_idx = {k: v for k, v in compat["indices"].items() if k != "compatibility_math_version"}
+        plutchik_quick = compute_plutchik_pair_emotion(pair_idx, compat["match"].get("primary_match_type", "low_signal") if False else "low_signal")
+        # Use a simple loop type guess from indices for speed
+        _f = pair_idx.get("friction", 0)
+        _s = pair_idx.get("stability", 50)
+        _r = pair_idx.get("repair", 50)
+        _a = pair_idx.get("attraction", 50)
+        _sec = 0.60 * _s + 0.40 * _r
+        _lt = "low_signal"
+        if _f >= 50 and _r <= 55: _lt = "volatility"
+        elif _a >= 70 and _sec <= 60: _lt = "hot_cold"
+        elif _sec >= 75 and _f <= 35 and _r >= 65: _lt = "high_harmony"
+        elif pair_idx.get("power_imbalance", 0) >= 40: _lt = "power_strain"
+        elif pair_idx.get("structural_similarity", 50) >= 70 and _f >= 35: _lt = "mirror_amplification"
+        plutchik_data = compute_plutchik_pair_emotion(pair_idx, _lt)
+        result_item["emotional_weather"] = {
+            "good_top": plutchik_data["good_state"]["top"],
+            "stress_top": plutchik_data["stress_state"]["top"],
+            "good_dyads": plutchik_data["good_state"]["dyads"],
+        }
         results.append(result_item)
     # Deterministic sort: pillar score desc, stability desc, friction asc, structural_similarity desc, user_id asc
     results.sort(key=lambda r: (
