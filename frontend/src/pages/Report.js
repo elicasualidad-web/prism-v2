@@ -12,16 +12,16 @@ const ACCENT_MAP = {
 };
 
 const SECTION_COLORS = {
-  core_polarity: '#6B3FA0',
-  psych_core: '#E40303',
-  friction_pattern: '#FF8C00',
-  attraction: '#D63384',
-  scores: '#1E7FCB',
-  make_it_work: '#2D9B2D',
-  breaks_it: '#E40303',
+  core_polarity: '#C9C3F5',
+  psych_core: '#F4B6B6',
+  friction_pattern: '#F6C8A8',
+  attraction: '#E2B6D5',
+  scores: '#B7D3F2',
+  make_it_work: '#BFD8C1',
+  breaks_it: '#F4B6B6',
   power_dynamic: '#F6E6A8',
-  honest_read: '#FF8C00',
-  one_line_truth: '#6B3FA0',
+  honest_read: '#F6C8A8',
+  one_line_truth: '#C9C3F5',
 };
 
 export default function Report() {

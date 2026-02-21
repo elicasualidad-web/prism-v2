@@ -1,6 +1,6 @@
 const EMOTION_COLORS = {
-  joy: '#F6E6A8', trust: '#2D9B2D', fear: '#6B3FA0', surprise: '#1E7FCB',
-  sadness: '#1E7FCB', disgust: '#D63384', anger: '#E40303', anticipation: '#FF8C00',
+  joy: '#F6E6A8', trust: '#BFD8C1', fear: '#C9C3F5', surprise: '#B7D3F2',
+  sadness: '#B7D3F2', disgust: '#E2B6D5', anger: '#F4B6B6', anticipation: '#F6C8A8',
 };
 
 const EMOTION_LABELS = {

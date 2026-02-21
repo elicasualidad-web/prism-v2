@@ -4,8 +4,8 @@
  */
 
 const ACCENT_MAP = {
-  blush: '#E40303', peach: '#FF8C00', butter: '#F6E6A8', sage: '#2D9B2D',
-  sky: '#1E7FCB', lavender: '#6B3FA0', dusty_rose: '#D63384',
+  blush: '#F4B6B6', peach: '#F6C8A8', butter: '#F6E6A8', sage: '#BFD8C1',
+  sky: '#B7D3F2', lavender: '#C9C3F5', dusty_rose: '#E2B6D5',
 };
 
 function DotMeter({ value, color = '#2D2A26' }) {
