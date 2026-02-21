@@ -84,7 +84,7 @@ export default function Circles() {
                 <Plus className="w-4 h-4" strokeWidth={1.5} /> New Circle
               </Button>
             </DialogTrigger>
-            <DialogContent className="bg-[#FAF8F4] border-[#EAE5DD] rounded-2xl">
+            <DialogContent className="bg-[#FAF8F4] border-[#EAE5DD] rounded-2xl max-w-lg">
               <DialogHeader>
                 <DialogTitle className="text-2xl font-normal">Create Circle</DialogTitle>
               </DialogHeader>
@@ -95,37 +95,61 @@ export default function Circles() {
                     data-testid="circle-name-input"
                     value={circleName}
                     onChange={e => setCircleName(e.target.value)}
-                    placeholder="e.g., Project Alpha Team"
+                    placeholder="e.g., Core Friend Group"
                     className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg"
                   />
                 </div>
+
+                {/* Selected members */}
+                {selectedMembers.length > 0 && (
+                  <div>
+                    <Label className="text-xs text-[#8C8882] mb-2 block">Selected ({selectedMembers.length + 1} including you)</Label>
+                    <div className="flex flex-wrap gap-2">
+                      {selectedMembers.map(m => (
+                        <button key={m.user_id} onClick={() => toggleMember(m)}
+                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#2D2A26] text-[#FAF8F4] text-xs hover:bg-[#2D2A26]/80 transition-colors">
+                          {m.display_name}
+                          <span className="text-[#8C8882]">x</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
                 <div>
-                  <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">Add Members (from connections)</Label>
-                  <div className="space-y-2 max-h-48 overflow-y-auto">
-                    {connections.map(conn => (
+                  <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">Add anyone</Label>
+                  <Input
+                    data-testid="circle-search-input"
+                    value={searchQuery}
+                    onChange={e => setSearchQuery(e.target.value)}
+                    placeholder="Search by name..."
+                    className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg mb-2"
+                    autoComplete="off"
+                  />
+                  <div className="space-y-1 max-h-48 overflow-y-auto">
+                    {searchResults.filter(r => !selectedMembers.find(m => m.user_id === r.user_id)).map(person => (
                       <button
-                        key={conn.other_user?.user_id}
-                        onClick={() => toggleMember(conn.other_user?.user_id)}
-                        className={`w-full flex items-center gap-3 p-3 rounded-lg border transition-colors ${
-                          selectedMembers.includes(conn.other_user?.user_id)
-                            ? 'border-[#2D2A26] bg-[#F6F3ED]'
-                            : 'border-[#EAE5DD] hover:border-[#2D2A26]/30'
-                        }`}
+                        key={person.user_id}
+                        onClick={() => toggleMember(person)}
+                        className="w-full flex items-center gap-3 p-2.5 rounded-lg border border-[#EAE5DD] hover:border-[#2D2A26]/30 transition-colors text-left"
                       >
-                        <div className="w-8 h-8 rounded-lg overflow-hidden border border-[#EAE5DD]">
-                          {conn.other_user?.picture ? (
-                            <img src={conn.other_user.picture} alt="" className="w-full h-full object-cover" />
+                        <div className="w-8 h-8 rounded-lg overflow-hidden border border-[#EAE5DD] flex-shrink-0">
+                          {person.picture ? (
+                            <img src={person.picture} alt="" className="w-full h-full object-cover" />
                           ) : (
                             <div className="w-full h-full bg-[#F4EFE7] flex items-center justify-center text-xs text-[#8C8882]">
-                              {conn.other_user?.display_name?.charAt(0)}
+                              {person.display_name?.charAt(0)}
                             </div>
                           )}
                         </div>
-                        <span className="text-sm text-[#2D2A26]">{conn.other_user?.display_name}</span>
+                        <div className="min-w-0">
+                          <p className="text-sm text-[#2D2A26] truncate">{person.display_name}</p>
+                          {person.city && <p className="text-[10px] text-[#8C8882]">{person.city}</p>}
+                        </div>
                       </button>
                     ))}
-                    {connections.length === 0 && (
-                      <p className="text-sm text-[#8C8882] py-4 text-center">Connect with others first to add them to circles.</p>
+                    {searchResults.length === 0 && searchQuery && (
+                      <p className="text-xs text-[#8C8882] py-3 text-center">No one found</p>
                     )}
                   </div>
                 </div>
