@@ -177,7 +177,7 @@ export default function PersonCard({ profile, user }) {
                 <div key={p.name}>
                   <div className="flex justify-between text-sm mb-1">
                     <span className="text-[#2D2A26]">{p.name}</span>
-                    <span className="font-mono text-[#2D2A26]">{p.value}/100</span>
+                    <span className="font-mono text-[#2D2A26]">{p.value} <span className="text-[10px] text-[#8C8882]">({p.label})</span></span>
                   </div>
                   <div className="h-2 bg-[#EAE5DD] rounded-full overflow-hidden">
                     <div className="h-full rounded-full transition-all duration-700" style={{ width: `${p.value}%`, backgroundColor: p.color }} />
