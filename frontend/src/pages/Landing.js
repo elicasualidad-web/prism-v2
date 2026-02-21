@@ -42,7 +42,7 @@ export default function Landing() {
       {/* Navigation */}
       <nav className="fixed top-0 w-full bg-[#F6F3ED]/80 backdrop-blur-md border-b border-[#EAE5DD] z-50">
         <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-          <h1 className="text-2xl font-light tracking-tight" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+          <h1 className="text-2xl font-light tracking-tight">
             Prism
           </h1>
           <div className="flex items-center gap-3">
@@ -68,7 +68,7 @@ export default function Landing() {
       {/* Email Login Panel */}
       {showLogin && (
         <div className="fixed top-[65px] right-6 z-50 w-80 bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 prism-shadow-lg animate-fade-in">
-          <h3 className="text-lg font-normal text-[#2D2A26] mb-4" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+          <h3 className="text-lg font-normal text-[#2D2A26] mb-4">
             Sign In
           </h3>
           <form onSubmit={handleEmailLogin} className="space-y-3">
@@ -118,7 +118,7 @@ export default function Landing() {
 
           <h1
             className="text-5xl md:text-7xl font-light tracking-tight leading-[1.1] text-[#2D2A26] mb-6"
-            style={{ fontFamily: 'Cormorant Garamond, serif' }}
+           
           >
             Understand connections<br />
             <span className="font-normal italic">before</span> they begin
@@ -168,7 +168,7 @@ export default function Landing() {
               <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-5" style={{ backgroundColor: f.color + '40' }}>
                 <span style={{ color: '#2D2A26' }}>{f.icon}</span>
               </div>
-              <h3 className="text-xl font-medium text-[#2D2A26] mb-3" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+              <h3 className="text-xl font-medium text-[#2D2A26] mb-3">
                 {f.title}
               </h3>
               <p className="text-[#5C5852] leading-relaxed text-sm">{f.desc}</p>
@@ -180,7 +180,7 @@ export default function Landing() {
       {/* Match Types Preview */}
       <section className="py-20 px-6 bg-[#F4EFE7]">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl md:text-4xl font-normal text-[#2D2A26] mb-4" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+          <h2 className="text-3xl md:text-4xl font-normal text-[#2D2A26] mb-4">
             13 Relational Archetypes
           </h2>
           <p className="text-[#5C5852] mb-12 max-w-xl mx-auto">
@@ -206,7 +206,7 @@ export default function Landing() {
       {/* How it works */}
       <section className="py-20 px-6">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-normal text-[#2D2A26] mb-12 text-center" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+          <h2 className="text-3xl md:text-4xl font-normal text-[#2D2A26] mb-12 text-center">
             How Prism Works
           </h2>
           <div className="grid md:grid-cols-4 gap-6">
@@ -217,10 +217,10 @@ export default function Landing() {
               { step: '04', title: 'Connect', desc: 'Understand dynamics before investing time.' },
             ].map((s, i) => (
               <div key={i} className="text-center">
-                <div className="w-12 h-12 rounded-full border border-[#EAE5DD] flex items-center justify-center mx-auto mb-4 text-sm text-[#8C8882]" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                <div className="w-12 h-12 rounded-full border border-[#EAE5DD] flex items-center justify-center mx-auto mb-4 text-sm text-[#8C8882]">
                   {s.step}
                 </div>
-                <h4 className="text-lg font-medium text-[#2D2A26] mb-2" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+                <h4 className="text-lg font-medium text-[#2D2A26] mb-2">
                   {s.title}
                 </h4>
                 <p className="text-sm text-[#5C5852]">{s.desc}</p>
@@ -233,7 +233,7 @@ export default function Landing() {
       {/* CTA */}
       <section className="py-20 px-6 bg-[#F4EFE7]">
         <div className="max-w-2xl mx-auto text-center">
-          <h2 className="text-3xl md:text-4xl font-normal text-[#2D2A26] mb-4" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+          <h2 className="text-3xl md:text-4xl font-normal text-[#2D2A26] mb-4">
             Optimize for alignment,<br />not engagement.
           </h2>
           <p className="text-[#5C5852] mb-8">

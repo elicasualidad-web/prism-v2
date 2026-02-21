@@ -23,7 +23,7 @@ export default function Navigation() {
           data-testid="nav-logo"
           onClick={() => navigate('/dashboard')}
           className="text-2xl font-light tracking-tight text-[#2D2A26] hover:opacity-80 transition-opacity"
-          style={{ fontFamily: 'Cormorant Garamond, serif' }}
+         
         >
           Prism
         </button>

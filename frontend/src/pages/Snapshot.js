@@ -40,7 +40,7 @@ export default function Snapshot() {
   if (error || !data) return (
     <div className="min-h-screen bg-[#F6F3ED] flex items-center justify-center px-6">
       <div className="text-center">
-        <h1 className="text-3xl font-normal text-[#2D2A26] mb-2" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+        <h1 className="text-3xl font-normal text-[#2D2A26] mb-2">
           Snapshot Not Found
         </h1>
         <p className="text-[#5C5852]">This compatibility snapshot doesn't exist or has been removed.</p>
@@ -62,7 +62,7 @@ export default function Snapshot() {
             <div key={i} className="w-6 h-1 rounded-full" style={{ backgroundColor: c, opacity: 0.7 }} />
           ))}
         </div>
-        <h1 className="text-2xl font-light text-[#2D2A26] tracking-tight" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+        <h1 className="text-2xl font-light text-[#2D2A26] tracking-tight">
           Prism Compatibility Snapshot
         </h1>
         <p className="text-sm text-[#8C8882] mt-1">Derived intelligence only — no raw birth data included</p>
@@ -75,7 +75,7 @@ export default function Snapshot() {
           <div className="flex items-center justify-center gap-6 mb-8">
             <div className="text-center">
               <div className="w-14 h-14 rounded-2xl bg-[#F4EFE7] border border-[#EAE5DD] flex items-center justify-center mx-auto mb-2">
-                <span className="text-xl text-[#5C5852]" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+                <span className="text-xl text-[#5C5852]">
                   {data.user_a?.display_name?.charAt(0)}
                 </span>
               </div>
@@ -85,7 +85,7 @@ export default function Snapshot() {
 
             <div className="flex flex-col items-center gap-1">
               <div className="w-12 h-[1px] bg-[#EAE5DD]" />
-              <span className="text-xs text-[#8C8882] italic" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+              <span className="text-xs text-[#8C8882] italic">
                 &
               </span>
               <div className="w-12 h-[1px] bg-[#EAE5DD]" />
@@ -93,7 +93,7 @@ export default function Snapshot() {
 
             <div className="text-center">
               <div className="w-14 h-14 rounded-2xl bg-[#F4EFE7] border border-[#EAE5DD] flex items-center justify-center mx-auto mb-2">
-                <span className="text-xl text-[#5C5852]" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+                <span className="text-xl text-[#5C5852]">
                   {data.user_b?.display_name?.charAt(0)}
                 </span>
               </div>
@@ -115,7 +115,7 @@ export default function Snapshot() {
                 {data.match.secondary_match_type}
               </span>
             )}
-            <p className="text-sm text-[#5C5852] mt-3 italic" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+            <p className="text-sm text-[#5C5852] mt-3 italic">
               "{data.match_info?.tagline}"
             </p>
             <p className="text-xs text-[#8C8882] mt-1">
@@ -134,7 +134,7 @@ export default function Snapshot() {
               { label: 'Power Gap', val: idx.power_imbalance, color: '#E2B6D5' },
             ].map(i => (
               <div key={i.label} className="text-center p-3 rounded-xl border border-[#EAE5DD] bg-[#F6F3ED]">
-                <div className="text-2xl font-light text-[#2D2A26]" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+                <div className="text-2xl font-light text-[#2D2A26]">
                   {Math.round(i.val)}
                 </div>
                 <div className="h-1.5 rounded-full bg-[#EAE5DD] mt-2 overflow-hidden">

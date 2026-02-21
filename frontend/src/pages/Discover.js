@@ -49,7 +49,7 @@ export default function Discover() {
       <main className="max-w-6xl mx-auto px-6 py-8">
         <div className="flex items-start justify-between mb-8 animate-fade-in">
           <div>
-            <h1 className="text-4xl font-normal text-[#2D2A26] tracking-tight" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+            <h1 className="text-4xl font-normal text-[#2D2A26] tracking-tight">
               Discover
             </h1>
             <p className="text-[#5C5852] mt-1">Compatibility-ranked connections in your orbit.</p>

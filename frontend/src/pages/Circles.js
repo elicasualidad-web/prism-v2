@@ -65,7 +65,7 @@ export default function Circles() {
       <main className="max-w-4xl mx-auto px-6 py-8">
         <div className="flex items-center justify-between mb-8 animate-fade-in">
           <div>
-            <h1 className="text-4xl font-normal text-[#2D2A26] tracking-tight" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+            <h1 className="text-4xl font-normal text-[#2D2A26] tracking-tight">
               Collab Circles
             </h1>
             <p className="text-[#5C5852] mt-1">Small groups with computed coherence dynamics.</p>
@@ -78,7 +78,7 @@ export default function Circles() {
             </DialogTrigger>
             <DialogContent className="bg-[#FAF8F4] border-[#EAE5DD] rounded-2xl">
               <DialogHeader>
-                <DialogTitle className="text-2xl font-normal" style={{ fontFamily: 'Cormorant Garamond, serif' }}>Create Circle</DialogTitle>
+                <DialogTitle className="text-2xl font-normal">Create Circle</DialogTitle>
               </DialogHeader>
               <div className="space-y-4 mt-4">
                 <div>
@@ -141,7 +141,7 @@ export default function Circles() {
         ) : circles.length === 0 ? (
           <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-12 text-center prism-shadow">
             <Users className="w-10 h-10 text-[#8C8882] mx-auto mb-4" strokeWidth={1.5} />
-            <h3 className="text-xl font-medium text-[#2D2A26] mb-2" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+            <h3 className="text-xl font-medium text-[#2D2A26] mb-2">
               No circles yet
             </h3>
             <p className="text-sm text-[#5C5852]">Create a circle with 2-6 members to compute group dynamics.</p>
@@ -155,7 +155,7 @@ export default function Circles() {
                 onClick={() => navigate(`/circles/${circle.circle_id}`)}
                 data-testid={`circle-${circle.circle_id}`}
               >
-                <h3 className="text-xl font-medium text-[#2D2A26] mb-3" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+                <h3 className="text-xl font-medium text-[#2D2A26] mb-3">
                   {circle.name}
                 </h3>
                 {/* Member avatars */}

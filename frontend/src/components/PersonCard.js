@@ -42,13 +42,13 @@ export default function PersonCard({ profile, user }) {
               {user?.picture ? (
                 <img src={user.picture} alt="" className="w-full h-full object-cover" />
               ) : (
-                <div className="w-full h-full bg-[#F4EFE7] flex items-center justify-center text-xl text-[#8C8882]" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+                <div className="w-full h-full bg-[#F4EFE7] flex items-center justify-center text-xl text-[#8C8882]">
                   {user?.display_name?.charAt(0) || user?.name?.charAt(0)}
                 </div>
               )}
             </div>
             <div>
-              <h2 className="text-2xl font-normal text-[#2D2A26]" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+              <h2 className="text-2xl font-normal text-[#2D2A26]">
                 {user?.display_name || user?.name}
               </h2>
               <div className="flex items-center gap-2 text-sm text-[#5C5852]">
@@ -101,7 +101,7 @@ export default function PersonCard({ profile, user }) {
                 <PolarGrid stroke="#EAE5DD" />
                 <PolarAngleAxis
                   dataKey="planet"
-                  tick={{ fontSize: 11, fill: '#5C5852', fontFamily: 'Manrope' }}
+                  tick={{ fontSize: 11, fill: '#5C5852', fontFamily: 'Inter' }}
                 />
                 <Radar
                   dataKey="force"
@@ -116,7 +116,7 @@ export default function PersonCard({ profile, user }) {
                     border: '1px solid #EAE5DD',
                     borderRadius: '8px',
                     fontSize: '12px',
-                    fontFamily: 'Manrope'
+                    fontFamily: 'Inter'
                   }}
                 />
               </RadarChart>

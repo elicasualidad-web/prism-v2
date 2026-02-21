@@ -24,7 +24,7 @@ export default function MatchCard({ match, onClick }) {
             {match.picture ? (
               <img src={match.picture} alt="" className="w-full h-full object-cover" />
             ) : (
-              <div className="w-full h-full bg-[#F4EFE7] flex items-center justify-center text-[#8C8882]" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+              <div className="w-full h-full bg-[#F4EFE7] flex items-center justify-center text-[#8C8882]">
                 {match.display_name?.charAt(0)}
               </div>
             )}
@@ -37,7 +37,7 @@ export default function MatchCard({ match, onClick }) {
           </div>
         </div>
         <div className="text-right">
-          <div className="text-xl font-light text-[#2D2A26]" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+          <div className="text-xl font-light text-[#2D2A26]">
             {Math.round(match.pillar_score)}
           </div>
           <div className="text-xs text-[#8C8882]">score</div>
@@ -61,7 +61,7 @@ export default function MatchCard({ match, onClick }) {
 
       {/* Tagline */}
       {match.match_tagline && (
-        <p className="text-xs text-[#5C5852] italic mb-3" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+        <p className="text-xs text-[#5C5852] italic mb-3">
           "{match.match_tagline}"
         </p>
       )}

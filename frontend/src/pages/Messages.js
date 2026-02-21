@@ -60,7 +60,7 @@ export default function Messages() {
       <div className="flex-1 flex max-w-6xl mx-auto w-full">
         {/* Sidebar */}
         <div className="w-80 border-r border-[#EAE5DD] bg-[#FAF8F4] p-4 hidden md:block">
-          <h2 className="text-lg font-medium text-[#2D2A26] mb-4" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+          <h2 className="text-lg font-medium text-[#2D2A26] mb-4">
             Messages
           </h2>
           {loading ? (

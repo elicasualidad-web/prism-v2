@@ -52,7 +52,7 @@ export default function Connections() {
     <div className="min-h-screen bg-[#F6F3ED]" data-testid="connections-page">
       <Navigation />
       <main className="max-w-4xl mx-auto px-6 py-8">
-        <h1 className="text-4xl font-normal text-[#2D2A26] tracking-tight mb-8 animate-fade-in" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+        <h1 className="text-4xl font-normal text-[#2D2A26] tracking-tight mb-8 animate-fade-in">
           Connections
         </h1>
 

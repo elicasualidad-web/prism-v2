@@ -83,13 +83,13 @@ export default function MatchDetail() {
                 {target_user.picture ? (
                   <img src={target_user.picture} alt="" className="w-full h-full object-cover" />
                 ) : (
-                  <div className="w-full h-full bg-[#F4EFE7] flex items-center justify-center text-[#8C8882] text-xl" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+                  <div className="w-full h-full bg-[#F4EFE7] flex items-center justify-center text-[#8C8882] text-xl">
                     {target_user.display_name?.charAt(0)}
                   </div>
                 )}
               </div>
               <div>
-                <h1 className="text-3xl font-normal text-[#2D2A26]" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+                <h1 className="text-3xl font-normal text-[#2D2A26]">
                   {target_user.display_name}
                 </h1>
                 <div className="flex items-center gap-3 mt-1 text-sm text-[#5C5852]">
@@ -149,7 +149,7 @@ export default function MatchDetail() {
             </span>
           </div>
           {match_info?.tagline && (
-            <p className="text-[#5C5852] mt-3 italic" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+            <p className="text-[#5C5852] mt-3 italic">
               "{match_info.tagline}"
             </p>
           )}
@@ -158,7 +158,7 @@ export default function MatchDetail() {
         {/* Compatibility Indices */}
         <div className="grid md:grid-cols-2 gap-6 mb-6">
           <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 prism-shadow animate-fade-in-delay-1">
-            <h3 className="text-xl font-normal text-[#2D2A26] mb-5" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+            <h3 className="text-xl font-normal text-[#2D2A26] mb-5">
               Compatibility Indices
             </h3>
             <div className="space-y-4">
@@ -188,7 +188,7 @@ export default function MatchDetail() {
 
           {/* Radar Chart */}
           <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 prism-shadow animate-fade-in-delay-2">
-            <h3 className="text-xl font-normal text-[#2D2A26] mb-5" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+            <h3 className="text-xl font-normal text-[#2D2A26] mb-5">
               Force Comparison
             </h3>
             <CompatibilityRadar myForces={data.my_forces} theirForces={data.target_forces} />
@@ -197,7 +197,7 @@ export default function MatchDetail() {
 
         {/* Explanations */}
         <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-8 prism-shadow mb-6 animate-fade-in-delay-3">
-          <h3 className="text-xl font-normal text-[#2D2A26] mb-5" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+          <h3 className="text-xl font-normal text-[#2D2A26] mb-5">
             Structural Analysis
           </h3>
           <div className="space-y-5">
@@ -238,7 +238,7 @@ export default function MatchDetail() {
         {/* Match Type Description */}
         {match_info?.description && (
           <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-8 prism-shadow">
-            <h3 className="text-xl font-normal text-[#2D2A26] mb-3" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+            <h3 className="text-xl font-normal text-[#2D2A26] mb-3">
               About "{match.primary_match_type}"
             </h3>
             <p className="text-[#5C5852] leading-relaxed">{match_info.description}</p>

@@ -51,7 +51,7 @@ export default function Dashboard() {
         {/* Header */}
         <div className="flex items-center justify-between mb-10 animate-fade-in">
           <div>
-            <h1 className="text-4xl md:text-5xl font-light text-[#2D2A26] tracking-tight" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+            <h1 className="text-4xl md:text-5xl font-light text-[#2D2A26] tracking-tight">
               Welcome back{user?.display_name ? `, ${user.display_name.split(' ')[0]}` : ''}
             </h1>
             <p className="text-[#5C5852] mt-2">Your behavioral intelligence at a glance.</p>
@@ -80,7 +80,7 @@ export default function Dashboard() {
         <div className="animate-fade-in-delay-2">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h2 className="text-2xl font-normal text-[#2D2A26]" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+              <h2 className="text-2xl font-normal text-[#2D2A26]">
                 Today's Matches
               </h2>
               <p className="text-sm text-[#5C5852]">
@@ -100,7 +100,7 @@ export default function Dashboard() {
           {dailyMatches.length === 0 ? (
             <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-12 text-center prism-shadow">
               <Users className="w-10 h-10 text-[#8C8882] mx-auto mb-4" strokeWidth={1.5} />
-              <h3 className="text-xl font-medium text-[#2D2A26] mb-2" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+              <h3 className="text-xl font-medium text-[#2D2A26] mb-2">
                 No matches yet
               </h3>
               <p className="text-sm text-[#5C5852] mb-4">Other users need to complete onboarding for matches to appear.</p>

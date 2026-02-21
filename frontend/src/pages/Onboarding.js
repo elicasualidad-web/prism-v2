@@ -92,7 +92,7 @@ export default function Onboarding() {
           {/* Step 1: Birth Data */}
           {step === 1 && (
             <div>
-              <h2 className="text-3xl font-normal text-[#2D2A26] mb-2" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+              <h2 className="text-3xl font-normal text-[#2D2A26] mb-2">
                 Your Birth Data
               </h2>
               <p className="text-sm text-[#5C5852] mb-8">This data is encrypted and never shared. Only derived intelligence is visible.</p>
@@ -253,7 +253,7 @@ export default function Onboarding() {
           {/* Step 2: Discovery Mode */}
           {step === 2 && (
             <div>
-              <h2 className="text-3xl font-normal text-[#2D2A26] mb-2" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+              <h2 className="text-3xl font-normal text-[#2D2A26] mb-2">
                 Discovery Mode
               </h2>
               <p className="text-sm text-[#5C5852] mb-8">Choose your primary lens for discovering connections.</p>
@@ -297,7 +297,7 @@ export default function Onboarding() {
           {/* Step 3: Exposure Level */}
           {step === 3 && (
             <div>
-              <h2 className="text-3xl font-normal text-[#2D2A26] mb-2" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+              <h2 className="text-3xl font-normal text-[#2D2A26] mb-2">
                 Exposure Level
               </h2>
               <p className="text-sm text-[#5C5852] mb-8">Control how much of your derived intelligence others can see.</p>
