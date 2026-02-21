@@ -163,18 +163,57 @@ export default function Onboarding() {
                   <Label className="text-[#2D2A26] text-sm font-medium mb-2 block">
                     <MapPin className="inline w-4 h-4 mr-1" strokeWidth={1.5} /> Birth City
                   </Label>
-                  <Input
-                    data-testid="onboarding-city"
-                    value={city}
-                    onChange={e => setCity(e.target.value)}
-                    placeholder="e.g., New York"
-                    className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg"
-                  />
+                  <div className="relative">
+                    <Input
+                      data-testid="onboarding-city"
+                      value={city}
+                      onChange={e => {
+                        setCity(e.target.value);
+                        if (e.target.value.length >= 2) {
+                          fetch(`${process.env.REACT_APP_BACKEND_URL}/api/cities/search?q=${encodeURIComponent(e.target.value)}&limit=6`)
+                            .then(r => r.json())
+                            .then(setCitySuggestions)
+                            .catch(() => {});
+                        } else {
+                          setCitySuggestions([]);
+                        }
+                      }}
+                      placeholder="Start typing a city name..."
+                      className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg"
+                      autoComplete="off"
+                    />
+                    {citySuggestions.length > 0 && (
+                      <div className="absolute z-20 top-full mt-1 w-full bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl shadow-lg overflow-hidden">
+                        {citySuggestions.map((s, i) => (
+                          <button
+                            key={i}
+                            type="button"
+                            className="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F4EFE7] transition-colors flex justify-between items-center"
+                            onClick={() => {
+                              setCity(s.city);
+                              setLat(String(s.lat));
+                              setLng(String(s.lng));
+                              setTz(s.tz);
+                              setCitySuggestions([]);
+                            }}
+                          >
+                            <span className="text-[#2D2A26]">{s.city}, {s.country}</span>
+                            <span className="text-xs text-[#8C8882]">{s.tz}</span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                  {lat && lng && (
+                    <p className="text-xs text-[#8C8882] mt-1">
+                      Coordinates: {parseFloat(lat).toFixed(4)}, {parseFloat(lng).toFixed(4)} · {tz}
+                    </p>
+                  )}
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <Label className="text-[#2D2A26] text-sm font-medium mb-2 block">Latitude</Label>
+                    <Label className="text-[#2D2A26] text-xs font-medium mb-1 block text-[#8C8882]">Latitude (auto-filled)</Label>
                     <Input
                       data-testid="onboarding-lat"
                       type="number"
@@ -182,11 +221,11 @@ export default function Onboarding() {
                       value={lat}
                       onChange={e => setLat(e.target.value)}
                       placeholder="40.7128"
-                      className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg"
+                      className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-sm"
                     />
                   </div>
                   <div>
-                    <Label className="text-[#2D2A26] text-sm font-medium mb-2 block">Longitude</Label>
+                    <Label className="text-[#2D2A26] text-xs font-medium mb-1 block text-[#8C8882]">Longitude (auto-filled)</Label>
                     <Input
                       data-testid="onboarding-lng"
                       type="number"
