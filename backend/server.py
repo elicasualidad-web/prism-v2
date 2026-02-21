@@ -1125,6 +1125,56 @@ async def reject_claim(claim_id: str, user=Depends(get_current_user)):
         "status": "rejected", "rejected_at": datetime.now(timezone.utc).isoformat()}})
     return {"ok": True}
 
+# ─── RANDOM CELEBRITY PAIR (for landing hero) ───
+
+@api_router.get("/celebrity-pair")
+async def get_random_celebrity_pair():
+    """Public endpoint — returns a random celebrity pair with compatibility for the landing hero."""
+    import random
+    celebs = await db.users.find(
+        {"is_celebrity": True, "onboarded": True},
+        {"_id": 0, "user_id": 1, "display_name": 1, "name": 1, "picture": 1, "city": 1}
+    ).to_list(200)
+    if len(celebs) < 2:
+        return None
+    pair = random.sample(celebs, 2)
+    a, b = pair[0], pair[1]
+    # Get forces
+    fa_doc = await db.planetary_force_profiles.find_one({"user_id": a["user_id"]}, {"_id": 0})
+    fb_doc = await db.planetary_force_profiles.find_one({"user_id": b["user_id"]}, {"_id": 0})
+    if not fa_doc or not fb_doc:
+        return None
+    fa = {"forces": {p: fa_doc.get(p, 50) for p in PLANETS}}
+    fb = {"forces": {p: fb_doc.get(p, 50) for p in PLANETS}}
+    compat = compute_full_compatibility(fa, fb, fa_doc.get("Sun", 50), fb_doc.get("Sun", 50))
+    match_info = MATCH_TYPE_DESCRIPTIONS.get(compat["match"]["primary_match_type"], {})
+    # Get initials for pictures
+    ca = await db.chart_metadata.find_one({"user_id": a["user_id"]}, {"_id": 0})
+    cb = await db.chart_metadata.find_one({"user_id": b["user_id"]}, {"_id": 0})
+    return {
+        "person_a": {
+            "name": a.get("display_name", a.get("name", "")),
+            "city": a.get("city", ""),
+            "picture": a.get("picture", ""),
+            "initial": a.get("display_name", a.get("name", "?"))[0],
+        },
+        "person_b": {
+            "name": b.get("display_name", b.get("name", "")),
+            "city": b.get("city", ""),
+            "picture": b.get("picture", ""),
+            "initial": b.get("display_name", b.get("name", "?"))[0],
+        },
+        "match_type": compat["match"]["primary_match_type"],
+        "tagline": match_info.get("tagline", ""),
+        "indices": {
+            "pull": round(compat["indices"]["attraction"], 0),
+            "tension": round(compat["indices"]["friction"], 0),
+            "stability": round(compat["indices"]["stability"], 0),
+            "repair": round(compat["indices"]["repair"], 0),
+        },
+        "match_color": match_info.get("accent", "#EAE5DD"),
+    }
+
 # ─── HEALTH ───
 
 @api_router.get("/")
