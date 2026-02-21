@@ -199,6 +199,13 @@ export default function MatchDetail() {
           )}
         </div>
 
+        {/* Match Type Full Profile Card */}
+        {match_info && (
+          <div className="mb-6 animate-fade-in-delay-1">
+            <MatchTypeProfile matchInfo={match_info} matchName={match.primary_match_type} />
+          </div>
+        )}
+
         {/* Compatibility Indices + Risk Anchor */}
         <div className="grid md:grid-cols-2 gap-6 mb-6">
           <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 prism-shadow animate-fade-in-delay-1">
