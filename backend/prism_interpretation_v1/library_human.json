@@ -31,7 +31,7 @@
         ],
         "direct_vs_diffuse": [
           "{A}: wants to talk it out and land the point.",
-          "{B}: needs time — answers come after processing."
+          "{B}: needs time \u2014 answers come after processing."
         ],
         "intensity_vs_calm": [
           "{A}: bonding comes with heat and intensity.",
@@ -42,23 +42,23 @@
           "{B}: you run on similar emotional wiring."
         ],
         "low_signal_drift": [
-          "{A}: doesn’t chase — waits for proof.",
-          "{B}: doesn’t chase — waits for ease."
+          "{A}: doesn\u2019t chase \u2014 waits for proof.",
+          "{B}: doesn\u2019t chase \u2014 waits for ease."
         ]
       },
       "capstone": {
-        "pursuer_withdrawer": "If nobody regulates, this turns into pursuer–withdrawer fast.",
-        "hot_cold": "This can feel magnetic… then confusing… then magnetic again.",
-        "mirror_amplification": "Beautiful when aligned — loud when either person is dysregulated.",
+        "pursuer_withdrawer": "If nobody regulates, this turns into pursuer\u2013withdrawer fast.",
+        "hot_cold": "This can feel magnetic\u2026 then confusing\u2026 then magnetic again.",
+        "mirror_amplification": "Beautiful when aligned \u2014 loud when either person is dysregulated.",
         "high_harmony": "This can be calm, stable, and easy to repair.",
         "low_signal": "If nobody takes the lead, this fades quietly.",
-        "power_strain": "If it’s not structured, it becomes control vs escape."
+        "power_strain": "If it\u2019s not structured, it becomes control vs escape."
       }
     },
     "persona": {
       "bonding_lines": {
         "bonding_depth_high": [
-          "You don’t bond casually — once you’re in, you’re in.",
+          "You don\u2019t bond casually \u2014 once you\u2019re in, you\u2019re in.",
           "You build loyalty and expect consistency in return.",
           "You want a relationship you can actually lean on."
         ],
@@ -70,57 +70,57 @@
         "bonding_depth_low": [
           "You start light and only deepen if it feels safe.",
           "You prefer low-pressure connection at first.",
-          "You don’t like being rushed into depth."
+          "You don\u2019t like being rushed into depth."
         ],
         "exclusivity_need_high": [
-          "Unclear signals make you anxious — you want the relationship defined.",
-          "You don’t do well with mixed signals for long.",
+          "Unclear signals make you anxious \u2014 you want the relationship defined.",
+          "You don\u2019t do well with mixed signals for long.",
           "You need words and behavior to match."
         ],
         "exclusivity_need_medium": [
           "You can tolerate some uncertainty, but not chronic ambiguity.",
           "You relax when effort is consistent.",
-          "You don’t need perfection — just clarity over time."
+          "You don\u2019t need perfection \u2014 just clarity over time."
         ],
         "exclusivity_need_low": [
-          "You don’t need constant definition to stay calm.",
+          "You don\u2019t need constant definition to stay calm.",
           "You can let things unfold without panic.",
-          "You don’t require heavy reassurance."
+          "You don\u2019t require heavy reassurance."
         ],
         "communication_clarity_high": [
-          "You’re straightforward when you feel safe.",
+          "You\u2019re straightforward when you feel safe.",
           "You can name what you want without games.",
-          "You’d rather be honest than vague."
+          "You\u2019d rather be honest than vague."
         ],
         "communication_clarity_medium": [
-          "You communicate in waves — clearer after you reflect.",
+          "You communicate in waves \u2014 clearer after you reflect.",
           "You may need time to put feelings into words.",
           "You get clearer once the emotion settles."
         ],
         "communication_clarity_low": [
           "Under stress you go vague or delay answers.",
-          "You avoid big emotional conversations when overwhelmed.",
+          "Direct conversation tends to decrease when big emotional conversations when overwhelmed.",
           "You may disappear to regulate, then return later."
         ],
         "repair_capacity_high": [
           "You can repair quickly once the point is clear.",
           "You can apologize without turning it into a power fight.",
-          "You don’t like letting conflict rot."
+          "You don\u2019t like letting conflict rot."
         ],
         "repair_capacity_medium": [
           "You can repair, but you need time and structure.",
           "You recover once emotions settle.",
-          "Repair works best when it’s specific."
+          "Repair works best when it\u2019s specific."
         ],
         "repair_capacity_low": [
           "Tension lingers if nobody initiates repair.",
           "Distance becomes the default after conflict.",
-          "If repair is vague, you don’t trust it."
+          "If repair is vague, you don\u2019t trust it."
         ],
         "avoidance_drive_high": [
-          "When pressure rises, you look for relief — space, silence, exit.",
+          "When pressure rises, you look for relief \u2014 space, silence, exit.",
           "You disengage rather than escalate.",
-          "You’d rather cool down than fight."
+          "You\u2019d rather cool down than fight."
         ],
         "avoidance_drive_medium": [
           "You step back briefly when overloaded.",
@@ -130,7 +130,7 @@
         "avoidance_drive_low": [
           "You stay present under pressure.",
           "You can hold hard conversations without fleeing.",
-          "You don’t need distance to stay regulated."
+          "You don\u2019t need distance to stay regulated."
         ],
         "emotional_sensitivity_high": [
           "You notice tone shifts fast.",
@@ -143,14 +143,14 @@
           "You pick up shifts, just not instantly."
         ],
         "emotional_sensitivity_low": [
-          "You don’t over-read small changes.",
+          "You don\u2019t over-read small changes.",
           "You stay steady unless something is clearly off.",
-          "You’re less reactive to minor fluctuations."
+          "You\u2019re less reactive to minor fluctuations."
         ],
         "emotional_memory_high": [
-          "You remember how things felt — and it stays with you.",
-          "Old tension doesn’t evaporate without closure.",
-          "You carry emotional residue if it’s not repaired."
+          "You remember how things felt \u2014 and it stays with you.",
+          "Old tension doesn\u2019t evaporate without closure.",
+          "You carry emotional residue if it\u2019s not repaired."
         ],
         "emotional_memory_medium": [
           "You can reset if repair is real.",
@@ -158,19 +158,19 @@
           "Closure helps you fully release."
         ],
         "emotional_memory_low": [
-          "You let things go quickly once it’s handled.",
+          "You let things go quickly once it\u2019s handled.",
           "You reset after conflict fairly fast.",
-          "You don’t carry it forever."
+          "You don\u2019t carry it forever."
         ],
         "intensity_charge_high": [
-          "When you’re into someone, it’s intense.",
-          "There’s a strong pull — emotional and physical.",
-          "The connection can feel addictive when it’s good."
+          "When you\u2019re into someone, it\u2019s intense.",
+          "There\u2019s a strong pull \u2014 emotional and physical.",
+          "The connection can feel addictive when it\u2019s good."
         ],
         "intensity_charge_medium": [
           "Intensity grows with trust.",
           "You warm up over time.",
-          "You’re not instantly explosive."
+          "You\u2019re not instantly explosive."
         ],
         "intensity_charge_low": [
           "You prefer calm over fireworks.",
@@ -214,7 +214,7 @@
           "Tendency under stress: can tolerate tension and come back to connection."
         ],
         "mixed_risk": [
-          "Tendency under stress: reactive swings — structure is required.",
+          "Tendency under stress: reactive swings \u2014 structure is required.",
           "Tendency under stress: intensity + distance cycles unless managed."
         ]
       }
@@ -223,19 +223,19 @@
       "intro": [
         "When this goes wrong, it usually looks like this:",
         "The pattern to watch for:",
-        "Here’s the loop that shows up under pressure:"
+        "Here\u2019s the loop that shows up under pressure:"
       ]
     },
     "loops": {
       "taglines": {
-        "pursuer_withdrawer": "One presses, the other disappears — and both feel misunderstood.",
-        "volatility": "Triggers are loud and repair is slow — this spirals fast.",
+        "pursuer_withdrawer": "One presses, the other disappears \u2014 and both feel misunderstood.",
+        "volatility": "Triggers are loud and repair is slow \u2014 this spirals fast.",
         "hot_cold": "Great highs, confusing lows. Chemistry without timing.",
         "power_strain": "One leads, the other resists. It becomes a tug-of-war.",
         "over_structured": "Stable, but it can go emotionally flat if nobody feeds it.",
         "high_harmony": "Low triggers, strong repair. This is the easy mode.",
         "mirror_amplification": "Same wiring means the same trigger can hit both at once.",
-        "low_signal": "This doesn’t explode — it just quietly fades."
+        "low_signal": "This doesn\u2019t explode \u2014 it just quietly fades."
       },
       "steps": {
         "pursuer_withdrawer": [
@@ -252,7 +252,7 @@
           "3.\tOld stuff gets pulled in",
           "4.\tRepair gets delayed",
           "",
-          "Repeat — and it gets heavier over time."
+          "Repeat \u2014 and it gets heavier over time."
         ],
         "hot_cold": [
           "1.\tA strong moment happens",
@@ -260,7 +260,7 @@
           "3.\tThe other person fills the gap with assumptions",
           "4.\tReconnection feels intense again",
           "",
-          "Repeat — until the ambiguity exhausts someone."
+          "Repeat \u2014 until the ambiguity exhausts someone."
         ],
         "power_strain": [
           "1.\tOne person sets the pace",
@@ -282,7 +282,7 @@
           "3.\tNeeds get said clearly",
           "4.\tRepair happens quickly",
           "",
-          "Repeat — and trust compounds."
+          "Repeat \u2014 and trust compounds."
         ],
         "mirror_amplification": [
           "1.\tSame trigger hits both",
@@ -308,55 +308,55 @@
       ],
       "bullets": {
         "complement_depth_space": [
-          "• {A} feels {B} is intriguing but hard to pin down.",
-          "• {B} feels {A} is grounding — but sometimes intense."
+          "\u2022 {A} feels {B} is intriguing but hard to pin down.",
+          "\u2022 {B} feels {A} is grounding \u2014 but sometimes intense."
         ],
         "stability_anchor": [
-          "• One person brings steadiness.",
-          "• The other brings aliveness and spark."
+          "\u2022 One person brings steadiness.",
+          "\u2022 The other brings aliveness and spark."
         ],
         "mystery_pull": [
-          "• Unpredictability creates pull (and also anxiety).",
-          "• Mixed signals can intensify desire — even when it’s not healthy."
+          "\u2022 Unpredictability creates pull (and also anxiety).",
+          "\u2022 Mixed signals can intensify desire \u2014 even when it\u2019s not healthy."
         ],
         "shared_rhythm": [
-          "• The rhythm matches — it feels easy to be around each other.",
-          "• Similar tempo makes connection feel natural."
+          "\u2022 The rhythm matches \u2014 it feels easy to be around each other.",
+          "\u2022 Similar tempo makes connection feel natural."
         ],
         "growth_edge": [
-          "• Each of you represents an edge the other is learning.",
-          "• There’s a “this could change me” feeling."
+          "\u2022 Each of you represents an edge the other is learning.",
+          "\u2022 There\u2019s a \u201cthis could change me\u201d feeling."
         ],
         "competence_respect": [
-          "• Respect grows attraction over time.",
-          "• Clarity and competence create steady desire."
+          "\u2022 Respect grows attraction over time.",
+          "\u2022 Clarity and competence create steady desire."
         ]
       },
       "capstone": [
         "The magnetism can be real:",
-        "There’s real pull here:",
-        "This isn’t imaginary — there’s a draw:"
+        "There\u2019s real pull here:",
+        "This isn\u2019t imaginary \u2014 there\u2019s a draw:"
       ],
       "magnetism_bullets": {
         "high": [
-          "• strong charge",
-          "• strong physical pull",
-          "• strong psychological grip"
+          "\u2022 strong charge",
+          "\u2022 strong physical pull",
+          "\u2022 strong psychological grip"
         ],
         "medium": [
-          "• warmth",
-          "• curiosity",
-          "• periodic intensity spikes"
+          "\u2022 warmth",
+          "\u2022 curiosity",
+          "\u2022 periodic intensity spikes"
         ],
         "low": [
-          "• comfort",
-          "• companionship",
-          "• low-drama closeness"
+          "\u2022 comfort",
+          "\u2022 companionship",
+          "\u2022 low-drama closeness"
         ]
       },
       "warning": [
-        "Chemistry can be loud even when the system isn’t stable.",
-        "Attraction isn’t the same thing as emotional safety.",
+        "Chemistry can be loud even when the system isn\u2019t stable.",
+        "Attraction isn\u2019t the same thing as emotional safety.",
         "A strong pull can still come with a weak foundation."
       ]
     },
@@ -404,47 +404,47 @@
       ],
       "bullets": {
         "pursuer_withdrawer": [
-          "• {B} answers faster instead of vanishing.",
-          "• {A} asks for clarity without escalating.",
-          "• Agree on timing: when you talk, when you repair.",
-          "• No tests. No silent treatment."
+          "\u2022 {B} answers faster instead of vanishing.",
+          "\u2022 {A} asks for clarity without escalating.",
+          "\u2022 Agree on timing: when you talk, when you repair.",
+          "\u2022 No tests. No silent treatment."
         ],
         "volatility": [
-          "• Put boundaries around conflict (time, topic, outcome).",
-          "• Repair within 24–48 hours — not “someday.”",
-          "• Don’t stack old fights."
+          "\u2022 Put boundaries around conflict (time, topic, outcome).",
+          "\u2022 Repair within 24\u201348 hours \u2014 not \u201csomeday.\u201d",
+          "\u2022 Don\u2019t stack old fights."
         ],
         "hot_cold": [
-          "• Make pacing explicit (how often you talk, what ‘space’ means).",
-          "• Distance must be communicated, not improvised.",
-          "• Reconnection must include repair, not just chemistry."
+          "\u2022 Make pacing explicit (how often you talk, what \u2018space\u2019 means).",
+          "\u2022 Distance must be communicated, not improvised.",
+          "\u2022 Reconnection must include repair, not just chemistry."
         ],
         "power_strain": [
-          "• Convert control into requests.",
-          "• Convert space into a clear cooldown with a return time.",
-          "• Make decisions negotiable, not a contest."
+          "\u2022 Convert control into requests.",
+          "\u2022 Convert space into a clear cooldown with a return time.",
+          "\u2022 Make decisions negotiable, not a contest."
         ],
         "over_structured": [
-          "• Schedule softness and novelty on purpose.",
-          "• Don’t let the bond become only logistics."
+          "\u2022 Schedule softness and novelty on purpose.",
+          "\u2022 Don\u2019t let the bond become only logistics."
         ],
         "high_harmony": [
-          "• Keep naming needs early.",
-          "• Keep small rituals of repair and appreciation."
+          "\u2022 Keep naming needs early.",
+          "\u2022 Keep small rituals of repair and appreciation."
         ],
         "mirror_amplification": [
-          "• Someone must break the loop early.",
-          "• Repair must be skillful, not reactive."
+          "\u2022 Someone must break the loop early.",
+          "\u2022 Repair must be skillful, not reactive."
         ],
         "low_signal": [
-          "• One person must define intent and pace.",
-          "• Make investment visible (time, effort, follow-through).",
-          "• Without definition, this fades."
+          "\u2022 One person must define intent and pace.",
+          "\u2022 Make investment visible (time, effort, follow-through).",
+          "\u2022 Without definition, this fades."
         ]
       },
       "capstone": [
         "The relationship stabilizes when both override their default stress move.",
-        "This works only with deliberate regulation — not vibes.",
+        "This works only with deliberate regulation \u2014 not vibes.",
         "The win condition is consistency, not intensity."
       ]
     },
@@ -456,45 +456,45 @@
       ],
       "bullets": {
         "pursuer_withdrawer": [
-          "• {A} pursues reassurance through confrontation.",
-          "• {B} seeks relief through distance.",
-          "• Timing stays mismatched."
+          "\u2022 {A} pursues reassurance through confrontation.",
+          "\u2022 {B} seeks relief through distance.",
+          "\u2022 Timing stays mismatched."
         ],
         "volatility": [
-          "• Conflicts escalate without boundaries.",
-          "• Repair keeps getting delayed.",
-          "• Tone becomes a weapon."
+          "\u2022 Conflicts escalate without boundaries.",
+          "\u2022 Repair keeps getting delayed.",
+          "\u2022 Tone becomes a weapon."
         ],
         "hot_cold": [
-          "• Distance happens without explanation.",
-          "• Reconnection happens without repair.",
-          "• Ambiguity becomes chronic."
+          "\u2022 Distance happens without explanation.",
+          "\u2022 Reconnection happens without repair.",
+          "\u2022 Ambiguity becomes chronic."
         ],
         "power_strain": [
-          "• Control becomes the stabilization strategy.",
-          "• Space becomes punishment.",
-          "• Decisions become battles."
+          "\u2022 Control becomes the stabilization strategy.",
+          "\u2022 Space becomes punishment.",
+          "\u2022 Decisions become battles."
         ],
         "over_structured": [
-          "• The relationship becomes functional but emotionally dry.",
-          "• Desire gets replaced with routine."
+          "\u2022 The relationship becomes functional but emotionally dry.",
+          "\u2022 Desire gets replaced with routine."
         ],
         "mirror_amplification": [
-          "• Both mirror the same defenses.",
-          "• Nobody provides softness."
+          "\u2022 Both mirror the same defenses.",
+          "\u2022 Nobody provides softness."
         ],
         "low_signal": [
-          "• Nobody defines the connection.",
-          "• Effort stays inconsistent.",
-          "• Investment never becomes explicit."
+          "\u2022 Nobody defines the connection.",
+          "\u2022 Effort stays inconsistent.",
+          "\u2022 Investment rarely becomes explicit."
         ],
         "high_harmony": [
-          "• Avoiding hard topics until they pile up.",
-          "• Taking the ease for granted."
+          "\u2022 Avoiding hard topics until they pile up.",
+          "\u2022 Taking the ease for granted."
         ]
       },
       "capstone": {
-        "pursuer_withdrawer": "If you don’t name the pattern, the pattern wins.",
+        "pursuer_withdrawer": "If you don\u2019t name the pattern, the pattern wins.",
         "volatility": "Unrepaired conflict turns into resentment.",
         "hot_cold": "Unclear distance kills trust.",
         "power_strain": "Power games poison the bond.",
@@ -530,78 +530,78 @@
       "if_unstructured_intro": [
         "If nobody structures it:",
         "If you let it run on instinct:",
-        "If you avoid the conversation:"
+        "If avoidance tends to increase around the conversation:"
       ],
       "if_unstructured_bullets": {
         "control_escape": [
-          "• {A} feels abandoned and escalates",
-          "• {B} feels pressured and disappears",
-          "• resentment builds quietly"
+          "\u2022 {A} feels abandoned and escalates",
+          "\u2022 {B} feels pressured and disappears",
+          "\u2022 resentment builds quietly"
         ],
         "mirror": [
-          "• both escalate the same way",
-          "• both go guarded at the same time",
-          "• repair gets delayed"
+          "\u2022 both escalate the same way",
+          "\u2022 both go guarded at the same time",
+          "\u2022 repair gets delayed"
         ],
         "drift": [
-          "• effort becomes asymmetric",
-          "• one person sets the pace by doing less",
-          "• it fades quietly"
+          "\u2022 effort becomes asymmetric",
+          "\u2022 one person sets the pace by doing less",
+          "\u2022 it fades quietly"
         ],
         "structure_flow": [
-          "• {A} becomes the manager",
-          "• {B} becomes slippery",
-          "• the bond becomes negotiation"
+          "\u2022 {A} becomes the manager",
+          "\u2022 {B} becomes slippery",
+          "\u2022 the bond becomes negotiation"
         ]
       }
     },
     "honest_read": {
       "intro": [
-        "Here’s the honest read:",
+        "Here\u2019s the honest read:",
         "Truth without sugar:",
         "Bottom line:"
       ],
       "bullets": {
         "charged_unstable": [
-          "• intense pull",
-          "• high trigger potential",
-          "• repair matters a lot",
-          "• not for low-effort people"
+          "\u2022 intense pull",
+          "\u2022 high trigger potential",
+          "\u2022 repair matters a lot",
+          "\u2022 not for low-effort people"
         ],
         "stable_low_spark": [
-          "• safe and steady",
-          "• low drama",
-          "• spark needs effort",
-          "• can go stale if ignored"
+          "\u2022 safe and steady",
+          "\u2022 low drama",
+          "\u2022 spark needs effort",
+          "\u2022 can go stale if ignored"
         ],
         "high_harmony": [
-          "• easy nervous-system fit",
-          "• good repair",
-          "• low triggers",
-          "• strong long-term viability"
+          "\u2022 easy nervous-system fit",
+          "\u2022 good repair",
+          "\u2022 low triggers",
+          "\u2022 strong long-term viability"
         ],
         "power_strain": [
-          "• control vs freedom tension",
-          "• resentment risk",
-          "• needs boundaries",
-          "• power games will ruin it"
+          "\u2022 control vs freedom tension",
+          "\u2022 resentment risk",
+          "\u2022 needs boundaries",
+          "\u2022 power games will ruin it"
         ],
         "drift": [
-          "• nobody takes the lead",
-          "• vague pacing",
-          "• inconsistent effort",
-          "• it fades without a fight"
+          "\u2022 nobody takes the lead",
+          "\u2022 vague pacing",
+          "\u2022 inconsistent effort",
+          "\u2022 it fades without a fight"
         ],
         "mirror_amplification": [
-          "• fast bonding",
-          "• fast triggering",
-          "• same defenses mirror",
-          "• requires mature repair"
+          "\u2022 fast bonding",
+          "\u2022 fast triggering",
+          "\u2022 same defenses mirror",
+          "\u2022 requires mature repair"
         ]
       },
       "closer": [
-        "This isn’t a breakup-fight pairing. It’s a fade-out pairing.",
-        "This is calm — but don’t confuse calm with alive.",
+        "This isn\u2019t a breakup-fight pairing. It\u2019s a fade-out pairing.",
+        "This is calm \u2014 but don\u2019t confuse calm with alive.",
         "This can be great, but only if both people show up.",
         "If either person gets lazy, the weak point shows fast."
       ]
@@ -625,12 +625,12 @@
           "{A} wants the conversation now; {B} needs time."
         ],
         "high_harmony": [
-          "Low triggers, strong repair — this is the easy mode.",
+          "Low triggers, strong repair \u2014 this is the easy mode.",
           "This works because both can stay present and repair."
         ],
         "mirror_amplification": [
           "Same wiring: beautiful when regulated, brutal when not.",
-          "This mirrors whatever isn’t healed."
+          "This mirrors whatever isn\u2019t healed."
         ],
         "low_signal": [
           "If nobody defines it, it fades.",
