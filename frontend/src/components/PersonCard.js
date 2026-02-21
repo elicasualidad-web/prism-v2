@@ -1,6 +1,13 @@
 import { RadarChart, PolarGrid, PolarAngleAxis, Radar, ResponsiveContainer, Tooltip } from 'recharts';
+import { Clock, AlertTriangle, CheckCircle } from 'lucide-react';
 
 const PLANETS = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn', 'Rahu', 'Ketu'];
+
+const TIME_ACCURACY_BADGE = {
+  exact: { label: 'Exact Time', color: '#BFD8C1', icon: CheckCircle },
+  estimated: { label: 'Estimated Time', color: '#F6E6A8', icon: Clock },
+  unknown: { label: 'Unknown Time', color: '#F4B6B6', icon: AlertTriangle },
+};
 
 export default function PersonCard({ profile, user }) {
   if (!profile?.forces || !profile?.pillars) return null;
@@ -8,6 +15,8 @@ export default function PersonCard({ profile, user }) {
   const forces = profile.forces;
   const pillars = profile.pillars;
   const chartMeta = profile.chart_meta;
+  const timeAccuracy = profile.time_accuracy || 'exact';
+  const badge = TIME_ACCURACY_BADGE[timeAccuracy];
 
   const SIGN_NAMES = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo',
     'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'];
