@@ -99,7 +99,7 @@ export default function NatalChart({ chartData, size = 600, showForceOverlay = f
 
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="mx-auto block" style={{ background: '#F6F3ED' }}>
         {/* Outer ring */}
-        <circle cx={cx} cy={cy} r={outerR} fill="none" stroke="#C4BFB5" strokeWidth={1.5} />
+        <circle cx={cx} cy={cy} r={outerR} fill="none" stroke="#C4BFB5" strokeWidth={2} />
         <circle cx={cx} cy={cy} r={bandInner} fill="none" stroke="#C4BFB5" strokeWidth={1} />
 
         {/* Sign bands — alternating visible fills */}
@@ -123,12 +123,12 @@ export default function NatalChart({ chartData, size = 600, showForceOverlay = f
             <g key={`s${i}`}>
               <line x1={o.x} y1={o.y} x2={inner.x} y2={inner.y} stroke="#B0A898" strokeWidth={1} />
               <text x={gp.x} y={gp.y + (isMin ? 0 : -3)} textAnchor="middle" dominantBaseline="middle"
-                fill={isAsc ? '#2D2A26' : '#5C5852'} fontSize={isAsc ? 16 : 14} fontWeight={isAsc ? '800' : '500'}>
+                fill={isAsc ? '#2D2A26' : '#5C5852'} fontSize={isAsc ? 22 : 18} fontWeight={isAsc ? '800' : '500'}>
                 {SIGN_SHORT[i]}
               </text>
               {!isMin && (
                 <text x={gp.x} y={gp.y + 10} textAnchor="middle" dominantBaseline="middle"
-                  fill="#8C8882" fontSize={8} fontFamily="JetBrains Mono, monospace">
+                  fill="#8C8882" fontSize={11} fontFamily="JetBrains Mono, monospace">
                   {i + 1}
                 </text>
               )}
@@ -147,7 +147,7 @@ export default function NatalChart({ chartData, size = 600, showForceOverlay = f
             <g>
               <line x1={a1.x} y1={a1.y} x2={a2.x} y2={a2.y} stroke="#2D2A26" strokeWidth={2.5} />
               <text x={a1.x - 20} y={a1.y + 1} textAnchor="middle" fill="#2D2A26"
-                fontSize={10} fontWeight="800" fontFamily="JetBrains Mono, monospace">ASC</text>
+                fontSize={13} fontWeight="800" fontFamily="JetBrains Mono, monospace">ASC</text>
             </g>
           );
         })()}
@@ -165,24 +165,24 @@ export default function NatalChart({ chartData, size = 600, showForceOverlay = f
           const pos = polar(cx, cy, planetR, p.a);
           const col = PLANET_COLORS[p.name];
           const isH = hovPlanet === p.name;
-          const r = isH ? 10 : 8;
+          const r = isH ? 13 : 10;
           const fOp = showForceOverlay ? 0.5 + (p.force / 100) * 0.5 : 1;
 
           return (
             <g key={p.name} onMouseEnter={() => setHovPlanet(p.name)} onMouseLeave={() => setHovPlanet(null)} style={{ cursor: 'pointer' }}>
               {/* Force glow */}
-              {showForceOverlay && <circle cx={pos.x} cy={pos.y} r={r + 8 + (p.force / 100) * 12} fill={col} opacity={0.1} />}
+              {showForceOverlay && <circle cx={pos.x} cy={pos.y} r={r + 12 + (p.force / 100) * 12} fill={col} opacity={0.1} />}
               {/* White backing */}
-              <circle cx={pos.x} cy={pos.y} r={r + 8} fill="#F6F3ED" />
+              <circle cx={pos.x} cy={pos.y} r={r + 12} fill="#F6F3ED" />
               {/* Colored dot */}
               <circle cx={pos.x} cy={pos.y} r={r} fill={col} stroke="#F6F3ED" strokeWidth={2} opacity={fOp} />
               {/* Symbol ABOVE */}
-              <text x={pos.x} y={pos.y - r - 6} textAnchor="middle" fill={col}
-                fontSize={18} fontWeight="700">{PLANET_SYMBOLS[p.name]}</text>
+              <text x={pos.x} y={pos.y - r - 8} textAnchor="middle" fill={col}
+                fontSize={24} fontWeight="700">{PLANET_SYMBOLS[p.name]}</text>
               {/* Label BELOW */}
               {!isMin && (
-                <text x={pos.x} y={pos.y + r + 10} textAnchor="middle" fill="#2D2A26"
-                  fontSize={9} fontWeight="600" fontFamily="JetBrains Mono, monospace">
+                <text x={pos.x} y={pos.y + r + 14} textAnchor="middle" fill="#2D2A26"
+                  fontSize={12} fontWeight="700" fontFamily="JetBrains Mono, monospace">
                   {p.degree.toFixed(0)}°{p.retrograde ? 'R' : ''}
                 </text>
               )}
