@@ -704,6 +704,14 @@ async def accept_connection(connection_id: str, user=Depends(get_current_user)):
         raise HTTPException(status_code=404, detail="Connection not found")
     await db.connections.update_one({"connection_id": connection_id},
         {"$set": {"status": "accepted", "accepted_at": datetime.now(timezone.utc).isoformat()}})
+    # Notify the requester
+    display = user.get("display_name", user.get("name", "Someone"))
+    await create_notification(
+        conn["from_user"], "connection_accepted",
+        "Connection accepted",
+        f"{display} accepted your connection request.",
+        {"connection_id": connection_id, "user_id": user["user_id"]}
+    )
     return {"ok": True}
 
 @api_router.post("/connections/{connection_id}/decline")
