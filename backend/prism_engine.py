@@ -403,7 +403,7 @@ def compute_pillars(forces):
 def compute_compatibility(forces_a, forces_b):
     """
     Compute 6 compatibility indices between two users.
-    Implements Math Spec Section 8.
+    v1.1: Improved formulas for full-range output.
     """
     pf_a = forces_a["forces"]
     pf_b = forces_b["forces"]
@@ -411,38 +411,53 @@ def compute_compatibility(forces_a, forces_b):
     vals_a = [pf_a[p] for p in PLANETS]
     vals_b = [pf_b[p] for p in PLANETS]
 
-    # Structural Similarity (cosine similarity)
-    dot = sum(a * b for a, b in zip(vals_a, vals_b))
-    norm_a = math.sqrt(sum(a * a for a in vals_a))
-    norm_b = math.sqrt(sum(b * b for b in vals_b))
-    if norm_a == 0 or norm_b == 0:
-        structural_similarity = 0.0
+    # Structural Similarity — Pearson correlation (better spread than cosine for positive vectors)
+    mean_a = sum(vals_a) / 9.0
+    mean_b = sum(vals_b) / 9.0
+    dev_a = [v - mean_a for v in vals_a]
+    dev_b = [v - mean_b for v in vals_b]
+    cov = sum(da * db for da, db in zip(dev_a, dev_b))
+    std_a = math.sqrt(sum(d * d for d in dev_a))
+    std_b = math.sqrt(sum(d * d for d in dev_b))
+    if std_a == 0 or std_b == 0:
+        pearson = 0.0
     else:
-        cos_sim = dot / (norm_a * norm_b)
-        structural_similarity = cos_sim * 100.0
+        pearson = cov / (std_a * std_b)
+    # Map correlation [-1, 1] to [0, 100]
+    structural_similarity = (pearson + 1.0) * 50.0
 
-    # Attraction Index (symmetric)
+    # Attraction Index (symmetric) — unchanged
     cross_1 = 100.0 - abs(pf_a["Venus"] - pf_b["Mars"])
     cross_2 = 100.0 - abs(pf_b["Venus"] - pf_a["Mars"])
     moon_align = 100.0 - abs(pf_a["Moon"] - pf_b["Moon"])
     attraction = 0.35 * cross_1 + 0.35 * cross_2 + 0.30 * moon_align
 
-    # Friction Index
-    friction = (0.40 * abs(pf_a["Mars"] - pf_b["Mars"]) +
-                0.30 * abs(pf_a["Saturn"] - pf_b["Saturn"]) +
-                0.30 * abs(pf_a["Rahu"] - pf_b["Rahu"]))
+    # Friction Index — use ALL 9 planets for broader sensitivity, weight activation planets higher
+    friction_components = [
+        0.20 * abs(pf_a["Mars"] - pf_b["Mars"]),
+        0.15 * abs(pf_a["Saturn"] - pf_b["Saturn"]),
+        0.15 * abs(pf_a["Rahu"] - pf_b["Rahu"]),
+        0.10 * abs(pf_a["Sun"] - pf_b["Sun"]),
+        0.10 * abs(pf_a["Venus"] - pf_b["Venus"]),
+        0.10 * abs(pf_a["Moon"] - pf_b["Moon"]),
+        0.08 * abs(pf_a["Mercury"] - pf_b["Mercury"]),
+        0.06 * abs(pf_a["Jupiter"] - pf_b["Jupiter"]),
+        0.06 * abs(pf_a["Ketu"] - pf_b["Ketu"]),
+    ]
+    friction = sum(friction_components)
 
     # Stability Index
     saturn_balance = 100.0 - abs(pf_a["Saturn"] - pf_b["Saturn"])
     stability = 0.50 * saturn_balance + 0.50 * structural_similarity
 
-    # Power Imbalance Index
+    # Power Imbalance Index — remove the 300 floor, use mean of totals
     total_a = sum(vals_a)
     total_b = sum(vals_b)
-    denom = max(max(total_a, total_b), 300.0)
+    mean_total = (total_a + total_b) / 2.0
+    denom = max(mean_total, 100.0)  # Floor at 100 to avoid division issues
     power_imbalance = (abs(total_a - total_b) / denom) * 100.0
 
-    # Repair Coefficient
+    # Repair Coefficient — unchanged
     repair = (0.40 * (100.0 - abs(pf_a["Moon"] - pf_b["Moon"])) +
               0.30 * (100.0 - abs(pf_a["Mercury"] - pf_b["Mercury"])) +
               0.30 * (100.0 - abs(pf_a["Jupiter"] - pf_b["Jupiter"])))
