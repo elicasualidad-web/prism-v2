@@ -1,0 +1,87 @@
+{
+  "summary": {
+    "tests_run": 11,
+    "tests_passed": 10,
+    "success_rate": 90.9090909090909,
+    "timestamp": "2026-02-21T00:20:52.321808"
+  },
+  "results": [
+    {
+      "test": "Health Check",
+      "success": true,
+      "endpoint": "GET /api/",
+      "details": "API is operational",
+      "timestamp": "2026-02-21T00:20:50.124210"
+    },
+    {
+      "test": "Match Types",
+      "success": true,
+      "endpoint": "GET /api/match-types",
+      "details": "All 13 match types returned",
+      "timestamp": "2026-02-21T00:20:50.350205"
+    },
+    {
+      "test": "Auth Me (Unauthenticated)",
+      "success": false,
+      "endpoint": "GET /api/auth/me",
+      "details": "Expected 401, got No response",
+      "timestamp": "2026-02-21T00:20:50.510427"
+    },
+    {
+      "test": "Auth Me (Authenticated)",
+      "success": true,
+      "endpoint": "GET /api/auth/me",
+      "details": "User authenticated: test-user-1771633249",
+      "timestamp": "2026-02-21T00:20:51.274989"
+    },
+    {
+      "test": "Onboarding",
+      "success": true,
+      "endpoint": "POST /api/profile/onboard",
+      "details": "Profile computed with forces and pillars",
+      "timestamp": "2026-02-21T00:20:51.526174"
+    },
+    {
+      "test": "Profile Me",
+      "success": true,
+      "endpoint": "GET /api/profile/me",
+      "details": "Profile data retrieved",
+      "timestamp": "2026-02-21T00:20:51.640315"
+    },
+    {
+      "test": "Discover",
+      "success": true,
+      "endpoint": "GET /api/discover",
+      "details": "Returned 0 matches",
+      "timestamp": "2026-02-21T00:20:51.769659"
+    },
+    {
+      "test": "Get Connections",
+      "success": true,
+      "endpoint": "GET /api/connections",
+      "details": "Returned 0 connections",
+      "timestamp": "2026-02-21T00:20:51.901262"
+    },
+    {
+      "test": "Pending Connections",
+      "success": true,
+      "endpoint": "GET /api/connections/pending",
+      "details": "Returned 0 pending",
+      "timestamp": "2026-02-21T00:20:52.064406"
+    },
+    {
+      "test": "Get Circles",
+      "success": true,
+      "endpoint": "GET /api/circles",
+      "details": "Returned 0 circles",
+      "timestamp": "2026-02-21T00:20:52.174374"
+    },
+    {
+      "test": "Get Conversations",
+      "success": true,
+      "endpoint": "GET /api/conversations",
+      "details": "Returned 0 conversations",
+      "timestamp": "2026-02-21T00:20:52.320892"
+    }
+  ]
+}
