@@ -1,0 +1,218 @@
+import { useState, useEffect } from 'react';
+import { useParams, useNavigate } from 'react-router-dom';
+import { useAuth } from '../contexts/AuthContext';
+import { api } from '../lib/api';
+import Navigation from '../components/Navigation';
+import CompatibilityRadar from '../components/CompatibilityRadar';
+import { Button } from '../components/ui/button';
+import { Badge } from '../components/ui/badge';
+import { Progress } from '../components/ui/progress';
+import { ArrowLeft, UserPlus, MessageCircle, AlertTriangle, Lightbulb, Star } from 'lucide-react';
+import { toast } from 'sonner';
+
+const ACCENT_MAP = {
+  blush: '#F4B6B6', peach: '#F6C8A8', butter: '#F6E6A8', sage: '#BFD8C1',
+  sky: '#B7D3F2', lavender: '#C9C3F5', dusty_rose: '#E2B6D5'
+};
+
+export default function MatchDetail() {
+  const { userId } = useParams();
+  const { user } = useAuth();
+  const navigate = useNavigate();
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [connecting, setConnecting] = useState(false);
+
+  useEffect(() => {
+    api.getCompatibility(userId).then(setData).catch(e => {
+      toast.error('Failed to load compatibility');
+      navigate('/discover');
+    }).finally(() => setLoading(false));
+  }, [userId, navigate]);
+
+  const handleConnect = async () => {
+    setConnecting(true);
+    try {
+      await api.requestConnection(userId);
+      toast.success('Connection request sent');
+    } catch (e) {
+      toast.error(e.message);
+    } finally {
+      setConnecting(false);
+    }
+  };
+
+  if (loading || !data) return (
+    <div className="min-h-screen bg-[#F6F3ED] flex items-center justify-center">
+      <div className="w-6 h-6 border-2 border-[#2D2A26] border-t-transparent rounded-full animate-spin" />
+    </div>
+  );
+
+  const { target_user, indices, match, match_info, secondary_info, explanations } = data;
+  const matchColor = ACCENT_MAP[match_info?.color] || '#B7D3F2';
+
+  return (
+    <div className="min-h-screen bg-[#F6F3ED]" data-testid="match-detail-page">
+      <Navigation />
+      <main className="max-w-4xl mx-auto px-6 py-8">
+        {/* Back */}
+        <button
+          data-testid="match-back-btn"
+          onClick={() => navigate(-1)}
+          className="flex items-center gap-2 text-[#5C5852] hover:text-[#2D2A26] mb-8 transition-colors"
+        >
+          <ArrowLeft className="w-4 h-4" strokeWidth={1.5} /> Back
+        </button>
+
+        {/* Header Card */}
+        <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-8 prism-shadow mb-6 animate-fade-in">
+          <div className="flex items-start justify-between">
+            <div className="flex items-center gap-5">
+              <div className="w-16 h-16 rounded-2xl overflow-hidden border border-[#EAE5DD]">
+                {target_user.picture ? (
+                  <img src={target_user.picture} alt="" className="w-full h-full object-cover" />
+                ) : (
+                  <div className="w-full h-full bg-[#F4EFE7] flex items-center justify-center text-[#8C8882] text-xl" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+                    {target_user.display_name?.charAt(0)}
+                  </div>
+                )}
+              </div>
+              <div>
+                <h1 className="text-3xl font-normal text-[#2D2A26]" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+                  {target_user.display_name}
+                </h1>
+                <div className="flex items-center gap-3 mt-1 text-sm text-[#5C5852]">
+                  {target_user.sun_sign && <span>{target_user.sun_sign} Sun</span>}
+                  {target_user.moon_sign && <span>{target_user.moon_sign} Moon</span>}
+                  {target_user.city && <span>{target_user.city}</span>}
+                </div>
+              </div>
+            </div>
+            <Button
+              data-testid="match-connect-btn"
+              onClick={handleConnect}
+              disabled={connecting}
+              className="bg-[#2D2A26] text-[#FAF8F4] rounded-lg gap-2"
+            >
+              <UserPlus className="w-4 h-4" strokeWidth={1.5} />
+              {connecting ? 'Sending...' : 'Connect'}
+            </Button>
+          </div>
+
+          {/* Match Type Badge */}
+          <div className="mt-6 flex items-center gap-3 flex-wrap">
+            <span
+              className="px-4 py-2 rounded-full text-sm font-medium border"
+              style={{ backgroundColor: matchColor + '30', borderColor: matchColor, color: '#2D2A26' }}
+            >
+              {match.primary_match_type}
+            </span>
+            {match.secondary_match_type && (
+              <span className="px-3 py-1.5 rounded-full text-xs border border-[#EAE5DD] text-[#5C5852]">
+                {match.secondary_match_type}
+              </span>
+            )}
+            <span className="text-sm text-[#8C8882]">
+              {match.confidence_score}% confidence
+            </span>
+          </div>
+          {match_info?.tagline && (
+            <p className="text-[#5C5852] mt-3 italic" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+              "{match_info.tagline}"
+            </p>
+          )}
+        </div>
+
+        {/* Compatibility Indices */}
+        <div className="grid md:grid-cols-2 gap-6 mb-6">
+          <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 prism-shadow animate-fade-in-delay-1">
+            <h3 className="text-xl font-normal text-[#2D2A26] mb-5" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+              Compatibility Indices
+            </h3>
+            <div className="space-y-4">
+              {[
+                { key: 'attraction', label: 'Attraction', color: '#F4B6B6' },
+                { key: 'stability', label: 'Stability', color: '#BFD8C1' },
+                { key: 'repair', label: 'Repair', color: '#B7D3F2' },
+                { key: 'structural_similarity', label: 'Similarity', color: '#C9C3F5' },
+                { key: 'friction', label: 'Friction', color: '#F6C8A8', inverted: true },
+                { key: 'power_imbalance', label: 'Power Imbalance', color: '#E2B6D5', inverted: true },
+              ].map(idx => (
+                <div key={idx.key}>
+                  <div className="flex justify-between text-sm mb-1.5">
+                    <span className="text-[#2D2A26] font-medium">{idx.label}</span>
+                    <span className="text-[#5C5852]">{Math.round(indices[idx.key])}</span>
+                  </div>
+                  <div className="h-2 bg-[#EAE5DD] rounded-full overflow-hidden">
+                    <div
+                      className="h-full rounded-full transition-all duration-500"
+                      style={{ width: `${indices[idx.key]}%`, backgroundColor: idx.color }}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Radar Chart */}
+          <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 prism-shadow animate-fade-in-delay-2">
+            <h3 className="text-xl font-normal text-[#2D2A26] mb-5" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+              Force Comparison
+            </h3>
+            <CompatibilityRadar myForces={data.my_forces} theirForces={data.target_forces} />
+          </div>
+        </div>
+
+        {/* Explanations */}
+        <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-8 prism-shadow mb-6 animate-fade-in-delay-3">
+          <h3 className="text-xl font-normal text-[#2D2A26] mb-5" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+            Structural Analysis
+          </h3>
+          <div className="space-y-5">
+            {/* Reasons */}
+            <div>
+              <div className="flex items-center gap-2 mb-3">
+                <Star className="w-4 h-4 text-[#F6E6A8]" strokeWidth={1.5} />
+                <span className="text-sm font-medium text-[#2D2A26] uppercase tracking-wide">Strengths</span>
+              </div>
+              <ul className="space-y-2">
+                {explanations.reasons.map((r, i) => (
+                  <li key={i} className="text-sm text-[#5C5852] pl-6 relative before:absolute before:left-0 before:top-2 before:w-2 before:h-2 before:rounded-full" style={{ '--tw-before-bg': '#BFD8C1' }}>
+                    <span className="inline-block w-2 h-2 rounded-full mr-3" style={{ backgroundColor: '#BFD8C1' }} />
+                    {r}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            {/* Risk */}
+            <div>
+              <div className="flex items-center gap-2 mb-3">
+                <AlertTriangle className="w-4 h-4 text-[#F6C8A8]" strokeWidth={1.5} />
+                <span className="text-sm font-medium text-[#2D2A26] uppercase tracking-wide">Primary Risk</span>
+              </div>
+              <p className="text-sm text-[#5C5852] pl-6">{explanations.primary_risk}</p>
+            </div>
+            {/* Next Move */}
+            <div>
+              <div className="flex items-center gap-2 mb-3">
+                <Lightbulb className="w-4 h-4 text-[#B7D3F2]" strokeWidth={1.5} />
+                <span className="text-sm font-medium text-[#2D2A26] uppercase tracking-wide">Suggested Next Move</span>
+              </div>
+              <p className="text-sm text-[#5C5852] pl-6">{explanations.next_move}</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Match Type Description */}
+        {match_info?.description && (
+          <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-8 prism-shadow">
+            <h3 className="text-xl font-normal text-[#2D2A26] mb-3" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+              About "{match.primary_match_type}"
+            </h3>
+            <p className="text-[#5C5852] leading-relaxed">{match_info.description}</p>
+          </div>
+        )}
+      </main>
+    </div>
+  );
+}
