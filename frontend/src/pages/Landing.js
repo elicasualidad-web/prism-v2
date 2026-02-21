@@ -145,62 +145,10 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* 13 Match Types */}
-      <section className="py-12 px-6 bg-[#F4EFE7]">
-        <div className="max-w-4xl mx-auto">
-          <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-2 text-center">13 Canonical Match Types</p>
-          <p className="text-xs text-[#5C5852] mb-6 text-center max-w-lg mx-auto">
-            Threshold-locked classification. Same indices in, same type out. Every time.
-          </p>
-          <div className="space-y-1.5">
-            {Object.entries(MATCH_TYPE_DATA).map(([name, info]) => (
-              <div key={name} className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl overflow-hidden">
-                <button
-                  onClick={() => setExpandedType(expandedType === name ? null : name)}
-                  className="w-full text-left px-4 py-3 flex items-center justify-between hover:bg-[#F6F3ED] transition-colors"
-                  data-testid={`archetype-${name.replace(/\s/g, '-').toLowerCase()}`}
-                >
-                  <div className="flex items-center gap-3">
-                    <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ backgroundColor: info.color }} />
-                    <span className="text-sm font-medium text-[#2D2A26]">{name}</span>
-                    <span className="text-xs text-[#8C8882] hidden md:inline">{info.desc.split('.')[0]}</span>
-                  </div>
-                  {expandedType === name ? <ChevronUp className="w-4 h-4 text-[#8C8882]" /> : <ChevronDown className="w-4 h-4 text-[#8C8882]" />}
-                </button>
-                {expandedType === name && (
-                  <div className="px-4 pb-4 pt-2 border-t border-[#EAE5DD]">
-                    {/* Mini index bars */}
-                    <div className="grid grid-cols-4 gap-3 mb-3">
-                      {[
-                        { label: 'Attract', val: info.bars.attract, color: '#F4B6B6' },
-                        { label: 'Friction', val: info.bars.friction, color: '#F6C8A8' },
-                        { label: 'Stable', val: info.bars.stability, color: '#BFD8C1' },
-                        { label: 'Reconnection', val: info.bars.repair, color: '#B7D3F2' },
-                      ].map(b => (
-                        <div key={b.label} className="text-center">
-                          <div className="h-1 bg-[#EAE5DD] rounded-full overflow-hidden mb-1">
-                            <div className="h-full rounded-full" style={{ width: `${b.val}%`, backgroundColor: b.color }} />
-                          </div>
-                          <span className="text-[9px] font-mono text-[#8C8882]">{b.label} {b.val}</span>
-                        </div>
-                      ))}
-                    </div>
-                    <p className="text-xs text-[#5C5852] mb-2">{info.desc}</p>
-                    <div className="grid md:grid-cols-2 gap-2">
-                      <div className="bg-[#F4B6B6]/10 rounded-lg p-2.5">
-                        <p className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882] mb-1">Fails When</p>
-                        <p className="text-xs text-[#5C5852]">{info.failure}</p>
-                      </div>
-                      <div className="bg-[#BFD8C1]/15 rounded-lg p-2.5">
-                        <p className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882] mb-1">Works If</p>
-                        <p className="text-xs text-[#5C5852]">{info.work}</p>
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
+      {/* Archetype Deck */}
+      <section className="py-12 px-6 bg-[#F4EFE7]" data-testid="archetype-deck">
+        <div className="max-w-5xl mx-auto">
+          <ArchetypeDeck />
         </div>
       </section>
 
