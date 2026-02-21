@@ -503,7 +503,7 @@ MATCH_TYPES = {
     },
     "Built Over Time": {
         "conditions": lambda c: (c["stability"] >= 60 and c["repair"] >= 60 and
-                                  c["friction"] <= 50 and c["power_imbalance"] <= 40)
+                                  c["friction"] <= 50 and c["power_imbalance"] <= 40 and c.get("alignment", 50) >= 45)
     },
     "High Heat": {
         "conditions": lambda c: (c["attraction"] >= 65 and c["friction"] >= 55 and
@@ -528,10 +528,10 @@ MATCH_TYPES = {
     },
     "Side by Side": {
         "conditions": lambda c: (c["structural_similarity"] >= 40 and
-                                  40 <= c["attraction"] <= 65 and c["stability"] >= 50)
+                                  40 <= c["attraction"] <= 65 and c["stability"] >= 50 and c.get("alignment", 50) >= 40)
     },
     "Dreamer & Doer": {
-        "conditions": lambda c: (c["stability"] >= 65 and c["power_imbalance"] <= 35),
+        "conditions": lambda c: (c["stability"] >= 65 and c["power_imbalance"] <= 35 and c.get("alignment", 50) >= 55),
         "extra_check": "sun_alignment"  # |Sun_A - Sun_B| <= 20
     },
     "Tension Loop": {
