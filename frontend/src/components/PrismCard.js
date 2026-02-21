@@ -4,8 +4,8 @@
  */
 
 const ACCENT_MAP = {
-  blush: '#F4B6B6', peach: '#F6C8A8', butter: '#F6E6A8', sage: '#BFD8C1',
-  sky: '#B7D3F2', lavender: '#C9C3F5', dusty_rose: '#E2B6D5',
+  blush: '#E40303', peach: '#FF8C00', butter: '#F6E6A8', sage: '#2D9B2D',
+  sky: '#1E7FCB', lavender: '#6B3FA0', dusty_rose: '#D63384',
 };
 
 function DotMeter({ value, color = '#2D2A26' }) {
@@ -26,13 +26,13 @@ export default function PrismCard({ match, matchInfo, onClick }) {
   const accent = info.accent || ACCENT_MAP[info.color] || '#EAE5DD';
 
   const indices = [
-    { label: 'Attraction', val: c.attraction || 0, color: '#F4B6B6' },
-    { label: 'Friction', val: c.friction || 0, color: '#F6C8A8' },
-    { label: 'Stability', val: c.stability || 0, color: '#BFD8C1' },
-    { label: 'Reconnection', val: c.repair || 0, color: '#B7D3F2' },
-    { label: 'Similarity', val: c.structural_similarity || 0, color: '#C9C3F5' },
-    { label: 'Balance', val: c.power_imbalance || 0, color: '#E2B6D5' },
-    { label: 'Alignment', val: c.alignment || 0, color: '#D4C89E' },
+    { label: 'Attraction', val: c.attraction || 0, color: '#E40303' },
+    { label: 'Friction', val: c.friction || 0, color: '#FF8C00' },
+    { label: 'Stability', val: c.stability || 0, color: '#2D9B2D' },
+    { label: 'Reconnection', val: c.repair || 0, color: '#1E7FCB' },
+    { label: 'Similarity', val: c.structural_similarity || 0, color: '#6B3FA0' },
+    { label: 'Balance', val: c.power_imbalance || 0, color: '#D63384' },
+    { label: 'Alignment', val: c.alignment || 0, color: '#F5C518' },
   ];
 
   return (

@@ -7,21 +7,21 @@ import PlutchikWheel from '../components/PlutchikWheel';
 import { ArrowLeft, FileText } from 'lucide-react';
 
 const ACCENT_MAP = {
-  blush: '#F4B6B6', peach: '#F6C8A8', butter: '#F6E6A8', sage: '#BFD8C1',
-  sky: '#B7D3F2', lavender: '#C9C3F5', dusty_rose: '#E2B6D5'
+  blush: '#E40303', peach: '#FF8C00', butter: '#F6E6A8', sage: '#2D9B2D',
+  sky: '#1E7FCB', lavender: '#6B3FA0', dusty_rose: '#D63384'
 };
 
 const SECTION_COLORS = {
-  core_polarity: '#C9C3F5',
-  psych_core: '#F4B6B6',
-  friction_pattern: '#F6C8A8',
-  attraction: '#E2B6D5',
-  scores: '#B7D3F2',
-  make_it_work: '#BFD8C1',
-  breaks_it: '#F4B6B6',
+  core_polarity: '#6B3FA0',
+  psych_core: '#E40303',
+  friction_pattern: '#FF8C00',
+  attraction: '#D63384',
+  scores: '#1E7FCB',
+  make_it_work: '#2D9B2D',
+  breaks_it: '#E40303',
   power_dynamic: '#F6E6A8',
-  honest_read: '#F6C8A8',
-  one_line_truth: '#C9C3F5',
+  honest_read: '#FF8C00',
+  one_line_truth: '#6B3FA0',
 };
 
 export default function Report() {
@@ -245,9 +245,9 @@ function ReportSection({ section: sec, index }) {
       {sec.id === 'scores' && (
         <div className="grid grid-cols-2 gap-4">
           {[
-            { label: 'Safety', value: sec.security, raw: sec.raw?.security, color: '#BFD8C1' },
-            { label: 'Chemistry', value: sec.tension, color: '#E2B6D5' },
-            { label: 'Long-term', value: sec.long_term, raw: sec.raw?.long_term, color: '#B7D3F2' },
+            { label: 'Safety', value: sec.security, raw: sec.raw?.security, color: '#2D9B2D' },
+            { label: 'Chemistry', value: sec.tension, color: '#D63384' },
+            { label: 'Long-term', value: sec.long_term, raw: sec.raw?.long_term, color: '#1E7FCB' },
             { label: 'Recovery', value: sec.recovery, color: '#F6E6A8' },
           ].map(s => (
             <div key={s.label} className="text-center p-4 rounded-xl border border-[#EAE5DD] bg-[#F6F3ED]">
@@ -269,14 +269,14 @@ function ReportSection({ section: sec, index }) {
             {sec.bullets?.map((b, i) => (
               <li key={i} className="text-sm text-[#5C5852] flex items-start gap-2">
                 <span className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0"
-                  style={{ backgroundColor: sec.id === 'make_it_work' ? '#BFD8C1' : '#F4B6B6' }} />
+                  style={{ backgroundColor: sec.id === 'make_it_work' ? '#2D9B2D' : '#E40303' }} />
                 {b.replace(/^[•\-]\s*/, '')}
               </li>
             ))}
           </ul>
           {sec.capstone && (
             <p className="text-[#5C5852] italic text-sm pl-4 border-l-2"
-              style={{ borderColor: sec.id === 'make_it_work' ? '#BFD8C1' : '#F4B6B6' }}>
+              style={{ borderColor: sec.id === 'make_it_work' ? '#2D9B2D' : '#E40303' }}>
               {sec.capstone}
             </p>
           )}

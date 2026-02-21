@@ -4,8 +4,8 @@
  */
 
 const ACCENT_MAP = {
-  blush: '#F4B6B6', peach: '#F6C8A8', butter: '#F6E6A8', sage: '#BFD8C1',
-  sky: '#B7D3F2', lavender: '#C9C3F5', dusty_rose: '#E2B6D5',
+  blush: '#E40303', peach: '#FF8C00', butter: '#F6E6A8', sage: '#2D9B2D',
+  sky: '#1E7FCB', lavender: '#6B3FA0', dusty_rose: '#D63384',
 };
 
 function RadialMeter({ label, value, color, size = 72 }) {
@@ -70,7 +70,7 @@ export default function MatchTypeProfile({ matchInfo, matchName }) {
             <ul className="space-y-1.5">
               {matchInfo.struggles.map((s, i) => (
                 <li key={i} className="text-sm text-[#5C5852] flex items-start gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0" style={{ backgroundColor: '#F4B6B6' }} />
+                  <span className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0" style={{ backgroundColor: '#E40303' }} />
                   {s}
                 </li>
               ))}
@@ -85,7 +85,7 @@ export default function MatchTypeProfile({ matchInfo, matchName }) {
             <ul className="space-y-1.5">
               {matchInfo.healthy.map((h, i) => (
                 <li key={i} className="text-sm text-[#5C5852] flex items-start gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0" style={{ backgroundColor: '#BFD8C1' }} />
+                  <span className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0" style={{ backgroundColor: '#2D9B2D' }} />
                   {h}
                 </li>
               ))}

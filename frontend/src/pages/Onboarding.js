@@ -21,9 +21,9 @@ const TIMEZONES = [
 ];
 
 const MODES = [
-  { value: 'intimacy', label: 'Intimacy', desc: 'Find deep 1:1 connections with structural alignment', color: '#F4B6B6' },
-  { value: 'friendship', label: 'Friendship', desc: 'Discover compatible behavioral rhythms for lasting bonds', color: '#B7D3F2' },
-  { value: 'collaboration', label: 'Collaboration', desc: 'Form high-coherence teams and partnerships', color: '#BFD8C1' },
+  { value: 'intimacy', label: 'Intimacy', desc: 'Find deep 1:1 connections with structural alignment', color: '#E40303' },
+  { value: 'friendship', label: 'Friendship', desc: 'Discover compatible behavioral rhythms for lasting bonds', color: '#1E7FCB' },
+  { value: 'collaboration', label: 'Collaboration', desc: 'Form high-coherence teams and partnerships', color: '#2D9B2D' },
 ];
 
 const EXPOSURE_LEVELS = [

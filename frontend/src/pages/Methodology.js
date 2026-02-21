@@ -5,15 +5,15 @@ import Navigation from '../components/Navigation';
 import { useAuth } from '../contexts/AuthContext';
 
 const PLANET_DATA = [
-  { name: 'Sun', human: 'Direction & Authority', role: 'Governs ego structure, willpower, and sense of purpose. Determines how a person asserts identity in relationships.', color: '#F4B6B6' },
-  { name: 'Moon', human: 'Emotional Processing', role: 'Controls emotional receptivity, mood regulation, and subconscious patterns. Primary driver of attachment behavior.', color: '#F6C8A8' },
-  { name: 'Mars', human: 'Activation & Desire', role: 'Drives confrontation, physical desire, and assertive action. Determines how conflict is initiated and sustained.', color: '#F6C8A8' },
+  { name: 'Sun', human: 'Direction & Authority', role: 'Governs ego structure, willpower, and sense of purpose. Determines how a person asserts identity in relationships.', color: '#E40303' },
+  { name: 'Moon', human: 'Emotional Processing', role: 'Controls emotional receptivity, mood regulation, and subconscious patterns. Primary driver of attachment behavior.', color: '#FF8C00' },
+  { name: 'Mars', human: 'Activation & Desire', role: 'Drives confrontation, physical desire, and assertive action. Determines how conflict is initiated and sustained.', color: '#FF8C00' },
   { name: 'Mercury', human: 'Articulation & Analysis', role: 'Governs communication clarity, analytical processing, and information exchange. Key to repair capacity.', color: '#F6E6A8' },
-  { name: 'Jupiter', human: 'Expansion & Meaning', role: 'Controls growth orientation, meaning-making, and optimism. Stabilizes relationships through shared purpose.', color: '#BFD8C1' },
-  { name: 'Venus', human: 'Bonding & Attraction', role: 'Primary driver of relational bonding, aesthetic attraction, and intimacy initiation. Core to the Intimacy pillar.', color: '#B7D3F2' },
-  { name: 'Saturn', human: 'Structure & Discipline', role: 'Governs delayed gratification, boundary-setting, and long-term commitment capacity. Anchors stability.', color: '#C9C3F5' },
-  { name: 'Rahu', human: 'Intensity & Obsession', role: 'Amplifies desire, creates obsessive focus, and pushes boundaries. Drives friction when misaligned.', color: '#E2B6D5' },
-  { name: 'Ketu', human: 'Detachment & Release', role: 'Governs dissolution of attachment, past-pattern recognition, and spiritual detachment.', color: '#F4B6B6' },
+  { name: 'Jupiter', human: 'Expansion & Meaning', role: 'Controls growth orientation, meaning-making, and optimism. Stabilizes relationships through shared purpose.', color: '#2D9B2D' },
+  { name: 'Venus', human: 'Bonding & Attraction', role: 'Primary driver of relational bonding, aesthetic attraction, and intimacy initiation. Core to the Intimacy pillar.', color: '#1E7FCB' },
+  { name: 'Saturn', human: 'Structure & Discipline', role: 'Governs delayed gratification, boundary-setting, and long-term commitment capacity. Anchors stability.', color: '#6B3FA0' },
+  { name: 'Rahu', human: 'Intensity & Obsession', role: 'Amplifies desire, creates obsessive focus, and pushes boundaries. Drives friction when misaligned.', color: '#D63384' },
+  { name: 'Ketu', human: 'Detachment & Release', role: 'Governs dissolution of attachment, past-pattern recognition, and spiritual detachment.', color: '#E40303' },
 ];
 
 export default function Methodology() {
@@ -279,13 +279,13 @@ export default function Methodology() {
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
                     {[
                       { name: 'Joy', color: '#F6E6A8', meaning: 'Feels good to be here.' },
-                      { name: 'Trust', color: '#BFD8C1', meaning: 'Feels safe and steady.' },
-                      { name: 'Fear', color: '#C9C3F5', meaning: 'Feels unstable or uncertain.' },
-                      { name: 'Surprise', color: '#B7D3F2', meaning: 'Feels unpredictable or tense.' },
+                      { name: 'Trust', color: '#2D9B2D', meaning: 'Feels safe and steady.' },
+                      { name: 'Fear', color: '#6B3FA0', meaning: 'Feels unstable or uncertain.' },
+                      { name: 'Surprise', color: '#1E7FCB', meaning: 'Feels unpredictable or tense.' },
                       { name: 'Sadness', color: '#93B8E0', meaning: 'Feels distant or emotionally low.' },
-                      { name: 'Disgust', color: '#E2B6D5', meaning: 'Feels misaligned or quietly resentful.' },
-                      { name: 'Anger', color: '#F4B6B6', meaning: 'Feels reactive or heated.' },
-                      { name: 'Anticipation', color: '#F6C8A8', meaning: 'Feels charged or future-focused.' },
+                      { name: 'Disgust', color: '#D63384', meaning: 'Feels misaligned or quietly resentful.' },
+                      { name: 'Anger', color: '#E40303', meaning: 'Feels reactive or heated.' },
+                      { name: 'Anticipation', color: '#FF8C00', meaning: 'Feels charged or future-focused.' },
                     ].map(e => (
                       <div key={e.name} className="p-3 rounded-lg border border-[#EAE5DD] bg-[#FAF8F4]">
                         <div className="flex items-center gap-1.5 mb-1.5">

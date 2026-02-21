@@ -1,13 +1,13 @@
 import { UserPlus, Check, Clock, AlertTriangle, Ban } from 'lucide-react';
 
 const ACCENT_MAP = {
-  blush: '#F4B6B6', peach: '#F6C8A8', butter: '#F6E6A8', sage: '#BFD8C1',
-  sky: '#B7D3F2', lavender: '#C9C3F5', dusty_rose: '#E2B6D5'
+  blush: '#E40303', peach: '#FF8C00', butter: '#F6E6A8', sage: '#2D9B2D',
+  sky: '#1E7FCB', lavender: '#6B3FA0', dusty_rose: '#D63384'
 };
 
 const EMO_COLORS = {
-  joy: '#F6E6A8', trust: '#BFD8C1', fear: '#C9C3F5', surprise: '#B7D3F2',
-  sadness: '#B7D3F2', disgust: '#E2B6D5', anger: '#F4B6B6', anticipation: '#F6C8A8',
+  joy: '#F6E6A8', trust: '#2D9B2D', fear: '#6B3FA0', surprise: '#1E7FCB',
+  sadness: '#1E7FCB', disgust: '#D63384', anger: '#E40303', anticipation: '#FF8C00',
 };
 
 const EMO_LABELS = {
@@ -16,7 +16,7 @@ const EMO_LABELS = {
 };
 
 export default function MatchCard({ match, onClick }) {
-  const color = ACCENT_MAP[match.match_color] || '#B7D3F2';
+  const color = ACCENT_MAP[match.match_color] || '#1E7FCB';
   const connStatus = match.connection_status;
   const timeAcc = match.time_accuracy;
   const c = match.compatibility || {};
@@ -68,12 +68,12 @@ export default function MatchCard({ match, onClick }) {
       {/* 6 index bars — all indices visible */}
       <div className="space-y-1 mb-3">
         {[
-          { label: 'Attraction', val: c.attraction, color: '#F4B6B6', tip: 'How strong the pull is' },
-          { label: 'Friction', val: c.friction, color: '#F6C8A8', tip: 'How easily you trigger each other' },
-          { label: 'Stability', val: c.stability, color: '#BFD8C1', tip: 'How grounded the connection feels' },
-          { label: 'Reconnect', val: c.repair, color: '#B7D3F2', tip: 'How well you recover' },
-          { label: 'Similarity', val: c.structural_similarity, color: '#C9C3F5', tip: 'How alike your patterns are' },
-          { label: 'Balance', val: c.power_imbalance, color: '#E2B6D5', tip: 'Whether the dynamic feels equal' },
+          { label: 'Attraction', val: c.attraction, color: '#E40303', tip: 'How strong the pull is' },
+          { label: 'Friction', val: c.friction, color: '#FF8C00', tip: 'How easily you trigger each other' },
+          { label: 'Stability', val: c.stability, color: '#2D9B2D', tip: 'How grounded the connection feels' },
+          { label: 'Reconnect', val: c.repair, color: '#1E7FCB', tip: 'How well you recover' },
+          { label: 'Similarity', val: c.structural_similarity, color: '#6B3FA0', tip: 'How alike your patterns are' },
+          { label: 'Balance', val: c.power_imbalance, color: '#D63384', tip: 'Whether the dynamic feels equal' },
         ].map(idx => (
           <div key={idx.label} className="flex items-center gap-1.5 group relative">
             <span className="text-[9px] text-[#8C8882] w-16 text-right truncate cursor-help">{idx.label}</span>
@@ -104,7 +104,7 @@ export default function MatchCard({ match, onClick }) {
           {!connStatus && <span className="text-[10px] text-[#8C8882]">Not connected</span>}
         </div>
         {timeAcc && timeAcc !== 'exact' && (
-          <span className="text-[10px] flex items-center gap-1" style={{ color: timeAcc === 'unknown' ? '#F4B6B6' : '#F6C8A8' }}>
+          <span className="text-[10px] flex items-center gap-1" style={{ color: timeAcc === 'unknown' ? '#E40303' : '#FF8C00' }}>
             {timeAcc === 'unknown' ? <Ban className="w-3 h-3" strokeWidth={1.5} /> : <Clock className="w-3 h-3" strokeWidth={1.5} />}
             {timeAcc === 'unknown' ? 'Limited' : 'Estimated'}
           </span>

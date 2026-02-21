@@ -73,9 +73,9 @@ export default function CircleDetail() {
               <h3 className="text-lg font-medium text-[#2D2A26] mb-4">Group Averages</h3>
               <div className="grid grid-cols-3 gap-4">
                 {[
-                  { label: 'Attraction', val: coh.mean_attraction, color: '#F4B6B6' },
-                  { label: 'Friction', val: coh.mean_friction, color: '#F6C8A8' },
-                  { label: 'Reconnection', val: coh.mean_repair, color: '#B7D3F2' },
+                  { label: 'Attraction', val: coh.mean_attraction, color: '#E40303' },
+                  { label: 'Friction', val: coh.mean_friction, color: '#FF8C00' },
+                  { label: 'Reconnection', val: coh.mean_repair, color: '#1E7FCB' },
                 ].map(m => (
                   <div key={m.label} className="text-center p-3 rounded-xl border border-[#EAE5DD] bg-[#F6F3ED]">
                     <div className="text-xl font-mono font-medium text-[#2D2A26]">{Math.round(m.val)}</div>

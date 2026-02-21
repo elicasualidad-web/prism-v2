@@ -7,11 +7,11 @@ import { toast } from 'sonner';
 import { Toaster } from '../components/ui/sonner';
 
 const ACCENT_MAP = {
-  blush: '#F4B6B6', peach: '#F6C8A8', butter: '#F6E6A8', sage: '#BFD8C1',
-  sky: '#B7D3F2', lavender: '#C9C3F5', dusty_rose: '#E2B6D5'
+  blush: '#E40303', peach: '#FF8C00', butter: '#F6E6A8', sage: '#2D9B2D',
+  sky: '#1E7FCB', lavender: '#6B3FA0', dusty_rose: '#D63384'
 };
 
-const PASTEL_COLORS = ['#F4B6B6', '#F6C8A8', '#F6E6A8', '#BFD8C1', '#B7D3F2', '#C9C3F5', '#E2B6D5'];
+const PASTEL_COLORS = ['#E40303', '#FF8C00', '#F6E6A8', '#2D9B2D', '#1E7FCB', '#6B3FA0', '#D63384'];
 
 export default function Snapshot() {
   const { snapshotId } = useParams();
@@ -48,7 +48,7 @@ export default function Snapshot() {
     </div>
   );
 
-  const matchColor = ACCENT_MAP[data.match_info?.color] || '#B7D3F2';
+  const matchColor = ACCENT_MAP[data.match_info?.color] || '#1E7FCB';
   const idx = data.indices;
 
   return (
@@ -129,12 +129,12 @@ export default function Snapshot() {
           {/* Indices Grid */}
           <div className="grid grid-cols-3 gap-4 mb-8">
             {[
-              { label: 'Attraction', val: idx.attraction, color: '#F4B6B6' },
-              { label: 'Stability', val: idx.stability, color: '#BFD8C1' },
-              { label: 'Repair', val: idx.repair, color: '#B7D3F2' },
-              { label: 'Similarity', val: idx.structural_similarity, color: '#C9C3F5' },
-              { label: 'Friction', val: idx.friction, color: '#F6C8A8' },
-              { label: 'Power Gap', val: idx.power_imbalance, color: '#E2B6D5' },
+              { label: 'Attraction', val: idx.attraction, color: '#E40303' },
+              { label: 'Stability', val: idx.stability, color: '#2D9B2D' },
+              { label: 'Repair', val: idx.repair, color: '#1E7FCB' },
+              { label: 'Similarity', val: idx.structural_similarity, color: '#6B3FA0' },
+              { label: 'Friction', val: idx.friction, color: '#FF8C00' },
+              { label: 'Power Gap', val: idx.power_imbalance, color: '#D63384' },
             ].map(i => (
               <div key={i.label} className="text-center p-3 rounded-xl border border-[#EAE5DD] bg-[#F6F3ED]">
                 <div className="text-2xl font-light text-[#2D2A26]">
@@ -154,7 +154,7 @@ export default function Snapshot() {
               <p className="text-xs uppercase tracking-wider font-mono text-[#8C8882] font-medium mb-2">Strengths</p>
               {data.explanations?.reasons?.map((r, i) => (
                 <p key={i} className="text-sm text-[#5C5852] flex items-start gap-2 mb-1">
-                  <span className="inline-block w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0" style={{ backgroundColor: '#BFD8C1' }} />
+                  <span className="inline-block w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0" style={{ backgroundColor: '#2D9B2D' }} />
                   {r}
                 </p>
               ))}
@@ -162,7 +162,7 @@ export default function Snapshot() {
             <div>
               <p className="text-xs uppercase tracking-wider font-mono text-[#8C8882] font-medium mb-2">Primary Risk</p>
               <p className="text-sm text-[#5C5852] flex items-start gap-2">
-                <span className="inline-block w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0" style={{ backgroundColor: '#F6C8A8' }} />
+                <span className="inline-block w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0" style={{ backgroundColor: '#FF8C00' }} />
                 {data.explanations?.primary_risk}
               </p>
             </div>

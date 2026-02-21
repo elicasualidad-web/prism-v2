@@ -43,7 +43,7 @@ export default function Discover() {
     loadMatches();
   };
 
-  const MODE_COLORS = { intimacy: '#F4B6B6', friendship: '#B7D3F2', collaboration: '#BFD8C1' };
+  const MODE_COLORS = { intimacy: '#E40303', friendship: '#1E7FCB', collaboration: '#2D9B2D' };
 
   return (
     <div className="min-h-screen bg-[#F6F3ED]" data-testid="discover-page">

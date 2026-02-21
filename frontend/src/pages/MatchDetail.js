@@ -14,8 +14,8 @@ import { ArrowLeft, UserPlus, MessageCircle, AlertTriangle, Lightbulb, Star, Sha
 import { toast } from 'sonner';
 
 const ACCENT_MAP = {
-  blush: '#F4B6B6', peach: '#F6C8A8', butter: '#F6E6A8', sage: '#BFD8C1',
-  sky: '#B7D3F2', lavender: '#C9C3F5', dusty_rose: '#E2B6D5'
+  blush: '#E40303', peach: '#FF8C00', butter: '#F6E6A8', sage: '#2D9B2D',
+  sky: '#1E7FCB', lavender: '#6B3FA0', dusty_rose: '#D63384'
 };
 
 export default function MatchDetail() {
@@ -64,7 +64,7 @@ export default function MatchDetail() {
   );
 
   const { target_user, indices, match, match_info, secondary_info, explanations } = data;
-  const matchColor = ACCENT_MAP[match_info?.color] || '#B7D3F2';
+  const matchColor = ACCENT_MAP[match_info?.color] || '#1E7FCB';
 
   return (
     <div className="min-h-screen bg-[#F6F3ED]" data-testid="match-detail-page">
@@ -107,7 +107,7 @@ export default function MatchDetail() {
                     {target_user.time_accuracy === 'unknown'
                       ? <AlertTriangle className="w-3 h-3 text-[#F4B6B6]" strokeWidth={1.5} />
                       : <Clock className="w-3 h-3 text-[#F6C8A8]" strokeWidth={1.5} />}
-                    <span className="text-xs" style={{ color: target_user.time_accuracy === 'unknown' ? '#F4B6B6' : '#F6C8A8' }}>
+                    <span className="text-xs" style={{ color: target_user.time_accuracy === 'unknown' ? '#E40303' : '#FF8C00' }}>
                       {target_user.time_accuracy === 'unknown' ? 'Unknown birth time — readings are approximate' : 'Estimated birth time — slight variation possible'}
                     </span>
                   </div>
@@ -236,13 +236,13 @@ export default function MatchDetail() {
             </h3>
             <div className="space-y-3.5">
               {[
-                { key: 'attraction', label: 'Attraction', color: '#F4B6B6', tip: 'How strong the pull is between you' },
-                { key: 'stability', label: 'Stability', color: '#BFD8C1', tip: 'How grounded the connection feels' },
-                { key: 'repair', label: 'Reconnection', color: '#B7D3F2', tip: 'How well you recover after friction' },
-                { key: 'structural_similarity', label: 'Similarity', color: '#C9C3F5', tip: 'How alike your inner patterns are' },
-                { key: 'friction', label: 'Friction', color: '#F6C8A8', tip: 'How easily you trigger each other' },
-                { key: 'power_imbalance', label: 'Power Balance', color: '#E2B6D5', tip: 'Whether the dynamic feels equal' },
-                { key: 'alignment', label: 'Alignment', color: '#D4C89E', tip: 'Do you want the same future?' },
+                { key: 'attraction', label: 'Attraction', color: '#E40303', tip: 'How strong the pull is between you' },
+                { key: 'stability', label: 'Stability', color: '#2D9B2D', tip: 'How grounded the connection feels' },
+                { key: 'repair', label: 'Reconnection', color: '#1E7FCB', tip: 'How well you recover after friction' },
+                { key: 'structural_similarity', label: 'Similarity', color: '#6B3FA0', tip: 'How alike your inner patterns are' },
+                { key: 'friction', label: 'Friction', color: '#FF8C00', tip: 'How easily you trigger each other' },
+                { key: 'power_imbalance', label: 'Power Balance', color: '#D63384', tip: 'Whether the dynamic feels equal' },
+                { key: 'alignment', label: 'Alignment', color: '#F5C518', tip: 'Do you want the same future?' },
               ].map(idx => (
                 <div key={idx.key} className="group relative">
                   <div className="flex items-center justify-between mb-1">
@@ -304,7 +304,7 @@ export default function MatchDetail() {
               <ul className="space-y-2">
                 {explanations.reasons.map((r, i) => (
                   <li key={i} className="text-sm text-[#5C5852] flex items-start gap-2">
-                    <span className="inline-block w-2 h-2 rounded-full mr-1 mt-1.5 flex-shrink-0" style={{ backgroundColor: '#BFD8C1' }} />
+                    <span className="inline-block w-2 h-2 rounded-full mr-1 mt-1.5 flex-shrink-0" style={{ backgroundColor: '#2D9B2D' }} />
                     {r}
                   </li>
                 ))}

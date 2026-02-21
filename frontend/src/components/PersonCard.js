@@ -4,7 +4,7 @@ import NatalChart from './NatalChart';
 import { api } from '../lib/api';
 
 const PLANETS = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn', 'Rahu', 'Ketu'];
-const PLANET_COLORS = { Sun: '#F4B6B6', Moon: '#F6C8A8', Mars: '#F6C8A8', Mercury: '#F6E6A8', Jupiter: '#BFD8C1', Venus: '#B7D3F2', Saturn: '#C9C3F5', Rahu: '#E2B6D5', Ketu: '#F4B6B6' };
+const PLANET_COLORS = { Sun: '#E40303', Moon: '#FF8C00', Mars: '#FF8C00', Mercury: '#F6E6A8', Jupiter: '#2D9B2D', Venus: '#1E7FCB', Saturn: '#6B3FA0', Rahu: '#D63384', Ketu: '#E40303' };
 
 // Human-first names, planet as secondary ID
 const PLANET_HUMAN = {
@@ -67,15 +67,15 @@ export default function PersonCard({ profile, user }) {
   };
 
   const pillarData = [
-    { name: 'Closeness', value: Math.round(pillars.intimacy_index || 0), color: '#F4B6B6', label: pillarLabel('intimacy', pillars.intimacy_index || 0) },
-    { name: 'Friendship pace', value: Math.round(pillars.friendship_index || 0), color: '#B7D3F2', label: pillarLabel('friendship', pillars.friendship_index || 0) },
-    { name: 'Build together', value: Math.round(pillars.collaboration_index || 0), color: '#BFD8C1', label: pillarLabel('collaboration', pillars.collaboration_index || 0) },
+    { name: 'Closeness', value: Math.round(pillars.intimacy_index || 0), color: '#E40303', label: pillarLabel('intimacy', pillars.intimacy_index || 0) },
+    { name: 'Friendship pace', value: Math.round(pillars.friendship_index || 0), color: '#1E7FCB', label: pillarLabel('friendship', pillars.friendship_index || 0) },
+    { name: 'Build together', value: Math.round(pillars.collaboration_index || 0), color: '#2D9B2D', label: pillarLabel('collaboration', pillars.collaboration_index || 0) },
   ];
 
   const TIME_LABELS = {
-    exact: { label: 'Exact birth time', sub: 'Highest precision', color: '#BFD8C1' },
+    exact: { label: 'Exact birth time', sub: 'Highest precision', color: '#2D9B2D' },
     estimated: { label: 'Estimated birth time', sub: 'Wider error margins on house placements', color: '#F6E6A8' },
-    unknown: { label: 'Unknown birth time', sub: 'Moon sign and house-dependent forces may be inaccurate', color: '#F4B6B6' },
+    unknown: { label: 'Unknown birth time', sub: 'Moon sign and house-dependent forces may be inaccurate', color: '#E40303' },
   };
   const timeBadge = TIME_LABELS[timeAccuracy];
 
