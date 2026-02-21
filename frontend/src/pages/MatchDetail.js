@@ -7,7 +7,7 @@ import CompatibilityRadar from '../components/CompatibilityRadar';
 import { Button } from '../components/ui/button';
 import { Badge } from '../components/ui/badge';
 import { Progress } from '../components/ui/progress';
-import { ArrowLeft, UserPlus, MessageCircle, AlertTriangle, Lightbulb, Star } from 'lucide-react';
+import { ArrowLeft, UserPlus, MessageCircle, AlertTriangle, Lightbulb, Star, Share2, Clock, CheckCircle, Copy } from 'lucide-react';
 import { toast } from 'sonner';
 
 const ACCENT_MAP = {
