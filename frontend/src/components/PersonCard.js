@@ -60,6 +60,15 @@ export default function PersonCard({ profile, user }) {
                   </>
                 )}
               </div>
+              {/* Time Accuracy Badge */}
+              {badge && (
+                <div className="flex items-center gap-1.5 mt-1.5" data-testid="time-accuracy-badge">
+                  <badge.icon className="w-3 h-3" style={{ color: badge.color }} strokeWidth={2} />
+                  <span className="text-xs font-medium" style={{ color: badge.color === '#BFD8C1' ? '#5C5852' : '#2D2A26' }}>
+                    {badge.label}
+                  </span>
+                </div>
+              )}
             </div>
           </div>
 
