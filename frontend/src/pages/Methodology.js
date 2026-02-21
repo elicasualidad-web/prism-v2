@@ -437,6 +437,44 @@ export default function Methodology() {
           </div>
         </div>
 
+        {/* Language Governance */}
+        <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 md:p-8 prism-shadow mb-8">
+          <div className="flex items-center gap-3 mb-4">
+            <div className="w-2 h-8 rounded-full bg-[#F6C8A8]" />
+            <h2 className="text-lg font-medium text-[#2D2A26]">How Prism Speaks</h2>
+          </div>
+          <div className="space-y-3 text-sm text-[#5C5852]">
+            <p>
+              The engine is deterministic. The language is deliberately <strong>probabilistic</strong>.
+              Prism presents structure, not identity. It reflects dominant expression, not fixed personality.
+            </p>
+            <div className="grid md:grid-cols-2 gap-3">
+              <div className="bg-[#BFD8C1]/10 border border-[#BFD8C1]/20 rounded-xl p-4">
+                <p className="text-xs font-medium text-[#2D2A26] mb-2">Prism says</p>
+                <ul className="space-y-1 text-xs">
+                  <li>"Friction is elevated."</li>
+                  <li>"Stability tends to hold at baseline."</li>
+                  <li>"Reactivity increases under pressure."</li>
+                  <li>"With pacing, volatility softens."</li>
+                </ul>
+              </div>
+              <div className="bg-[#F4B6B6]/8 border border-[#F4B6B6]/20 rounded-xl p-4">
+                <p className="text-xs font-medium text-[#2D2A26] mb-2">Prism never says</p>
+                <ul className="space-y-1 text-xs">
+                  <li>"You are reactive."</li>
+                  <li>"This is destined to fail."</li>
+                  <li>"You should change this."</li>
+                  <li>"You always avoid conflict."</li>
+                </ul>
+              </div>
+            </div>
+            <p>
+              <strong>Structure carries the behavior. The person retains agency.</strong> Every insight
+              is framed as a structural condition — not a character judgment.
+            </p>
+          </div>
+        </div>
+
         {/* Epistemic honesty */}
         <div className="bg-[#F4EFE7] border border-[#EAE5DD] rounded-2xl p-6 mb-8">
           <div className="flex items-center gap-3 mb-4">
