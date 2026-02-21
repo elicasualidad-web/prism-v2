@@ -11,21 +11,6 @@ import { toast } from 'sonner';
 
 const API_BASE = process.env.REACT_APP_BACKEND_URL;
 
-const MATCH_TYPE_DATA = {
-  'Steady Heat': { desc: 'Strong pull. Strong foundation.', failure: 'Effort slowly decreases. Stability is taken for granted.', work: 'Maintain small rituals. Address tension early. Keep choosing each other deliberately.', bars: { attract: 85, friction: 20, stability: 80, repair: 75 }, color: '#F6E6A8' },
-  'Same Rhythm': { desc: 'You move through life in similar ways.', failure: 'Avoidance patterns mirror each other. Growth slows from too much sameness.', work: 'Introduce novelty. Take turns leading. Invite gentle contrast.', bars: { attract: 65, friction: 25, stability: 70, repair: 65 }, color: '#BFD8C1' },
-  'Built Over Time': { desc: 'Grows slowly. Strengthens steadily.', failure: 'Routine becomes autopilot. Neither initiates new energy.', work: 'Plan shared adventures. Keep curiosity alive. Add small risks.', bars: { attract: 60, friction: 30, stability: 80, repair: 78 }, color: '#F6C8A8' },
-  'High Heat': { desc: 'Powerful chemistry. Intense dynamic.', failure: 'Escalation replaces resolution. One partner becomes overwhelmed.', work: 'Set boundaries early. Cool down before repairing. Don\'t mistake intensity for depth.', bars: { attract: 85, friction: 55, stability: 40, repair: 50 }, color: '#F4B6B6' },
-  'Feels Natural': { desc: 'Easy connection. Low friction.', failure: 'Hard conversations stay unspoken. Peace replaces honesty.', work: 'Practice small disagreements. Surface uncomfortable truths gently. Don\'t avoid clarity.', bars: { attract: 60, friction: 20, stability: 70, repair: 80 }, color: '#B7D3F2' },
-  'Uneven Ground': { desc: 'Attraction with imbalance.', failure: 'Resentment builds quietly. Decisions tilt repeatedly.', work: 'Name the imbalance. Rotate leadership. Check emotional load.', bars: { attract: 70, friction: 45, stability: 50, repair: 55 }, color: '#C9C3F5' },
-  'Curious Together': { desc: 'Exploring without full structure.', failure: 'Ambiguity lingers too long. No one defines the bond.', work: 'Have a defining conversation early. Agree on check-ins. Clarify expectations.', bars: { attract: 70, friction: 45, stability: 50, repair: 60 }, color: '#F6E6A8' },
-  'We Find Our Way Back': { desc: 'Strong repair after conflict.', failure: 'Same issues repeat. Repair becomes exhausting.', work: 'Prevent patterns early. Slow down escalation. Break cycles consciously.', bars: { attract: 65, friction: 35, stability: 55, repair: 85 }, color: '#BFD8C1' },
-  'Side by Side': { desc: 'Steady companionship.', failure: 'Emotional distance grows quietly. Independence replaces connection.', work: 'Schedule overlap. Share vulnerability intentionally. Stay emotionally engaged.', bars: { attract: 55, friction: 25, stability: 65, repair: 60 }, color: '#D5CEBC' },
-  'Dreamer & Doer': { desc: 'Shared direction. Complementary energy.', failure: 'Roles harden. One leads too long.', work: 'Rotate initiative. Celebrate both contributions. Keep partnership balanced.', bars: { attract: 65, friction: 25, stability: 75, repair: 70 }, color: '#E0D9A8' },
-  'Tension Loop': { desc: 'Recurring conflict pattern.', failure: 'Arguments escalate. You see each other as opponents.', work: 'Pause before escalation. Bring outside perspective if needed. Build new patterns intentionally.', bars: { attract: 55, friction: 60, stability: 35, repair: 45 }, color: '#C9C3F5' },
-  'We Grow Each Other': { desc: 'Challenge that fuels growth.', failure: 'Growth becomes exhausting. Pace feels mismatched.', work: 'Align growth speed. Build rest periods. Make challenge supportive.', bars: { attract: 65, friction: 50, stability: 55, repair: 70 }, color: '#E2B6D5' },
-  'Handle with Care': { desc: 'Beautiful balance that needs honesty.', failure: 'Conflict avoidance. Surface peace hides depth.', work: 'Allow small tensions. Speak early. Build conflict tolerance.', bars: { attract: 75, friction: 20, stability: 60, repair: 60 }, color: '#D8C4E2' },
-};
 
 export default function Landing() {
   const { login, setUser } = useAuth();
@@ -34,8 +19,8 @@ export default function Landing() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loggingIn, setLoggingIn] = useState(false);
-  const [expandedType, setExpandedType] = useState(null);
-  const [showPipeline, setShowPipeline] = useState(false);
+  
+  
 
   const handleEmailLogin = async (e) => {
     e.preventDefault();
