@@ -234,14 +234,14 @@ export default function Landing() {
       {/* Pipeline — collapsed by default */}
       <section className="py-12 px-6">
         <div className="max-w-4xl mx-auto text-center">
-          <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-4">Computation Pipeline</p>
-          <p className="text-sm text-[#2D2A26] mb-4">Birth Data → Chart → Force Vector → 6 Indices → Match Type → Loop → Report</p>
+          <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-4">How It Works</p>
+          <p className="text-sm text-[#2D2A26] mb-4">Your birth data → your profile → your dynamic with anyone</p>
           <div className="flex items-center justify-center gap-4">
             <button onClick={() => setShowPipeline(!showPipeline)} className="text-xs text-[#8C8882] hover:text-[#2D2A26] transition-colors underline underline-offset-4" data-testid="toggle-pipeline">
               {showPipeline ? 'Hide technical details' : 'How it\'s computed'}
             </button>
             <button onClick={() => navigate('/methodology')} className="text-xs text-[#2D2A26] hover:text-[#5C5852] transition-colors underline underline-offset-4 font-medium" data-testid="methodology-link">
-              Full methodology — what ancient system powers the engine
+              The science behind it — what ancient system powers Prism
             </button>
           </div>
           {showPipeline && (
@@ -277,7 +277,7 @@ export default function Landing() {
       </section>
 
       <footer className="py-5 px-6 border-t border-[#EAE5DD] text-center text-[10px] text-[#8C8882] font-mono uppercase tracking-wider">
-        Prism — Deterministic Behavioral Compatibility
+        Prism — Relationship clarity, before you need it
       </footer>
     </div>
   );
