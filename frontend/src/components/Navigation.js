@@ -1,13 +1,13 @@
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
-import { Home, Compass, Users, MessageCircle, Circle, Settings } from 'lucide-react';
+import { Home, Compass, Users, MessageCircle, Circle, Settings, GitCompare } from 'lucide-react';
 
 const NAV_ITEMS = [
   { path: '/dashboard', label: 'Home', icon: Home },
   { path: '/discover', label: 'Discover', icon: Compass },
-  { path: '/connections', label: 'Connections', icon: Users },
+  { path: '/compare', label: 'Compare', icon: GitCompare },
   { path: '/circles', label: 'Circles', icon: Circle },
-  { path: '/messages', label: 'Messages', icon: MessageCircle },
+  { path: '/connections', label: 'Connections', icon: Users },
   { path: '/settings', label: 'Settings', icon: Settings },
 ];
 
