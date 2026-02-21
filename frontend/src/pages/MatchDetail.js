@@ -97,17 +97,38 @@ export default function MatchDetail() {
                   {target_user.moon_sign && <span>{target_user.moon_sign} Moon</span>}
                   {target_user.city && <span>{target_user.city}</span>}
                 </div>
+                {/* Time accuracy badge */}
+                {target_user.time_accuracy && target_user.time_accuracy !== 'exact' && (
+                  <div className="flex items-center gap-1 mt-1" data-testid="match-time-accuracy">
+                    {target_user.time_accuracy === 'unknown'
+                      ? <AlertTriangle className="w-3 h-3 text-[#F4B6B6]" strokeWidth={1.5} />
+                      : <Clock className="w-3 h-3 text-[#F6C8A8]" strokeWidth={1.5} />}
+                    <span className="text-xs" style={{ color: target_user.time_accuracy === 'unknown' ? '#F4B6B6' : '#F6C8A8' }}>
+                      {target_user.time_accuracy === 'unknown' ? 'Unknown birth time — readings are approximate' : 'Estimated birth time — slight variation possible'}
+                    </span>
+                  </div>
+                )}
               </div>
             </div>
-            <Button
-              data-testid="match-connect-btn"
-              onClick={handleConnect}
-              disabled={connecting}
-              className="bg-[#2D2A26] text-[#FAF8F4] rounded-lg gap-2"
-            >
-              <UserPlus className="w-4 h-4" strokeWidth={1.5} />
-              {connecting ? 'Sending...' : 'Connect'}
-            </Button>
+            <div className="flex items-center gap-2">
+              <Button
+                data-testid="match-share-btn"
+                variant="outline"
+                onClick={handleShare}
+                className="border-[#EAE5DD] rounded-lg gap-2"
+              >
+                <Share2 className="w-4 h-4" strokeWidth={1.5} /> Share
+              </Button>
+              <Button
+                data-testid="match-connect-btn"
+                onClick={handleConnect}
+                disabled={connecting}
+                className="bg-[#2D2A26] text-[#FAF8F4] rounded-lg gap-2"
+              >
+                <UserPlus className="w-4 h-4" strokeWidth={1.5} />
+                {connecting ? 'Sending...' : 'Connect'}
+              </Button>
+            </div>
           </div>
 
           {/* Match Type Badge */}
