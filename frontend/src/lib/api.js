@@ -42,6 +42,9 @@ export const api = {
   getInterpretation: (userId) => request(`/interpretation/${userId}`),
   getPairInterpretation: (userIdA, userIdB) => request(`/interpretation/pair/${userIdA}/${userIdB}`),
 
+  // Chart
+  getChartData: (userId) => request(`/chart/${userId}`),
+
   // Connections
   requestConnection: (targetUserId, message) => request('/connections/request', { method: 'POST', body: JSON.stringify({ target_user_id: targetUserId, message }) }),
   acceptConnection: (connId) => request(`/connections/${connId}/accept`, { method: 'POST' }),
