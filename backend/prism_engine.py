@@ -671,68 +671,68 @@ def classify_match(compat, sun_a=None, sun_b=None):
 
 MATCH_TYPE_DESCRIPTIONS = {
     "Steady Fire": {
-        "tagline": "Deep stability meets magnetic pull",
-        "description": "A rare alignment where strong attraction coexists with structural stability. Low friction and high repair capacity create a resilient dynamic.",
+        "tagline": "The pull is real and the ground is solid",
+        "description": "Rare combination: strong attraction that doesn't destabilize. You want each other and you can actually build on it.",
         "color": "blush"
     },
     "Same Wiring": {
-        "tagline": "Structural echoes in parallel orbits",
-        "description": "Nearly identical force distributions create deep familiarity. Low friction, but growth may require external catalysts.",
+        "tagline": "You process the world the same way",
+        "description": "Deep familiarity from day one. You get each other fast — but growth needs outside input because you won't challenge each other naturally.",
         "color": "lavender"
     },
     "Slow Builders": {
-        "tagline": "Constructive alignment, brick by brick",
-        "description": "High stability and repair capacity with manageable friction. Built for long-term collaborative growth.",
+        "tagline": "It gets better with time, not worse",
+        "description": "Not a fireworks start — but the kind that's still standing in year five. High repair, low drama, real trust.",
         "color": "sage"
     },
     "Spark & Friction": {
-        "tagline": "Intense ignition, uncertain trajectory",
-        "description": "Extreme attraction paired with significant friction. Transformative but potentially destabilizing.",
+        "tagline": "Electric, but the wiring is exposed",
+        "description": "You feel everything with this person. The chemistry is real. So is the friction. This either transforms you or burns out.",
         "color": "peach"
     },
     "Easy Flow": {
-        "tagline": "Gentle convergence, steady warmth",
-        "description": "High repair and low friction create a nurturing dynamic. Attraction is present but not overwhelming.",
+        "tagline": "Low pressure, real warmth",
+        "description": "Nothing forced. You recover fast, disagree gently, and actually enjoy being around each other. Not intense — but genuinely safe.",
         "color": "butter"
     },
     "Uneven Pull": {
-        "tagline": "Magnetic asymmetry in motion",
-        "description": "Strong attraction exists alongside significant power imbalance. Requires conscious navigation.",
+        "tagline": "One carries more weight than the other",
+        "description": "The attraction is there, but the balance isn't. Someone ends up doing more emotional labor unless you name it and restructure.",
         "color": "dusty_rose"
     },
     "Curious Together": {
-        "tagline": "Curious alignment, moderate tension",
-        "description": "Moderate structural difference creates novelty. Friction exists but within navigable bounds.",
+        "tagline": "You don't quite get each other — and that's the draw",
+        "description": "Enough difference to stay interesting, enough overlap to stay connected. The friction is tolerable if you stay curious instead of defensive.",
         "color": "sky"
     },
     "Find Our Way Back": {
-        "tagline": "Resilience as foundation",
-        "description": "Exceptional recovery capacity. Moderate stability suggests work is needed, but the tools exist.",
+        "tagline": "You'll fight, but you'll fix it",
+        "description": "Your repair capacity is exceptional. The relationship will get tested — but you have the tools to come back every time if you use them.",
         "color": "sage"
     },
     "Side-by-Side": {
-        "tagline": "Shared direction, separate lanes",
-        "description": "Structural compatibility with moderate attraction. Comfortable coexistence without intense pull.",
+        "tagline": "Comfortable together, not consumed by it",
+        "description": "You share a direction and respect each other's space. Not passion-driven — but reliable, low-drama, and functional.",
         "color": "sky"
     },
     "Dreamer & Doer": {
-        "tagline": "Complementary force, unified direction",
-        "description": "Aligned solar force creates shared purpose. Stability enables effective collaboration.",
+        "tagline": "One sees it, the other builds it",
+        "description": "Complementary forces aimed at the same target. Works brilliantly when roles are respected. Breaks when one side feels unseen.",
         "color": "butter"
     },
     "Friction Loop": {
-        "tagline": "Friction without resolution tools",
-        "description": "High friction with limited stability and repair. Challenging dynamic that requires external support.",
+        "tagline": "The same argument keeps coming back",
+        "description": "High friction without enough repair tools. You'll trigger each other on repeat unless you get outside structure — a mediator, rules, or space.",
         "color": "blush"
     },
     "We Push Each Other": {
-        "tagline": "Productive friction, mutual evolution",
-        "description": "Significant friction paired with strong repair and structural similarity. Growth through challenge.",
+        "tagline": "Uncomfortable in a good way",
+        "description": "The friction is real — but so is the repair. This is a growth relationship. You'll become better people if you survive it.",
         "color": "lavender"
     },
     "Delicate Balance": {
-        "tagline": "Beautiful but delicate",
-        "description": "Low friction and good attraction, but moderate stability and repair suggest careful handling.",
+        "tagline": "Beautiful if you're careful with it",
+        "description": "Low friction, good chemistry — but the stability is moderate. This works as long as nobody takes it for granted or avoids the hard conversations.",
         "color": "dusty_rose"
     }
 }
