@@ -109,6 +109,7 @@ export default function ArchetypeSymbol({ type, color, size = 24 }) {
   if (!paths) return null;
 
   const strokeColor = color && color !== '#EAE5DD' ? STROKE_MAP[type] || color : STROKE_MAP[type] || '#2D2A26';
+  const sw = size <= 18 ? 2 : 1.5;
 
   return (
     <svg
@@ -117,9 +118,10 @@ export default function ArchetypeSymbol({ type, color, size = 24 }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke={strokeColor}
-      strokeWidth={1.5}
+      strokeWidth={sw}
       strokeLinecap="round"
       strokeLinejoin="round"
+      className="flex-shrink-0"
       data-testid={`archetype-symbol-${type.toLowerCase().replace(/\s+/g, '-')}`}
     >
       {paths}
