@@ -5,8 +5,9 @@ import { api } from '../lib/api';
 import Navigation from '../components/Navigation';
 import PersonCard from '../components/PersonCard';
 import PrismCard from '../components/PrismCard';
+import ArchetypeSymbol from '../components/ArchetypeSymbol';
 import { Button } from '../components/ui/button';
-import { Compass, Users, Bell } from 'lucide-react';
+import { Compass, Users, Sparkles } from 'lucide-react';
 import { toast } from 'sonner';
 
 export default function Dashboard() {
@@ -14,20 +15,23 @@ export default function Dashboard() {
   const navigate = useNavigate();
   const [profile, setProfile] = useState(null);
   const [dailyMatches, setDailyMatches] = useState([]);
+  const [dailyPicks, setDailyPicks] = useState([]);
   const [pending, setPending] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showCelebs, setShowCelebs] = useState(false);
 
   const loadData = async (celebToggle) => {
     try {
-      const [prof, matches, pend] = await Promise.all([
+      const [prof, matches, pend, daily] = await Promise.all([
         api.getMyProfile(),
         api.discover({ mode: user?.primary_mode || 'intimacy', limit: 6, show_celebrities: celebToggle || false }),
-        api.getPendingConnections()
+        api.getPendingConnections(),
+        api.getDailyMatches().catch(() => ({ picks: [] }))
       ]);
       setProfile(prof);
       setDailyMatches(matches);
       setPending(pend);
+      setDailyPicks(daily.picks || []);
     } catch (e) {
       if (e.message?.includes('onboarding')) navigate('/onboarding');
     } finally {
