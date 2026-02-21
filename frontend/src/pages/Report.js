@@ -245,10 +245,10 @@ function ReportSection({ section: sec, index }) {
       {sec.id === 'scores' && (
         <div className="grid grid-cols-2 gap-4">
           {[
-            { label: 'Emotional Security', value: sec.security, raw: sec.raw?.security, color: '#BFD8C1' },
-            { label: 'Sexual Tension', value: sec.tension, color: '#E2B6D5' },
-            { label: 'Long-term Stability', value: sec.long_term, raw: sec.raw?.long_term, color: '#B7D3F2' },
-            { label: 'Conflict Recovery', value: sec.recovery, color: '#F6E6A8' },
+            { label: 'Safety', value: sec.security, raw: sec.raw?.security, color: '#BFD8C1' },
+            { label: 'Chemistry', value: sec.tension, color: '#E2B6D5' },
+            { label: 'Long-term', value: sec.long_term, raw: sec.raw?.long_term, color: '#B7D3F2' },
+            { label: 'Recovery', value: sec.recovery, color: '#F6E6A8' },
           ].map(s => (
             <div key={s.label} className="text-center p-4 rounded-xl border border-[#EAE5DD] bg-[#F6F3ED]">
               <div className="text-xl font-medium text-[#2D2A26]">
