@@ -139,22 +139,25 @@ export default function MatchDetail() {
             </div>
           </div>
 
-          {/* Match Type Badge */}
+          {/* Match Type Badge — primary labeled, secondary explained */}
           <div className="mt-6 flex items-center gap-3 flex-wrap">
-            <span
-              className="px-4 py-2 rounded-full text-sm font-medium border"
-              style={{ backgroundColor: matchColor + '30', borderColor: matchColor, color: '#2D2A26' }}
-            >
-              {match.primary_match_type}
-            </span>
-            {match.secondary_match_type && (
-              <span className="px-3 py-1.5 rounded-full text-xs border border-[#EAE5DD] text-[#5C5852]">
-                {match.secondary_match_type}
+            <div className="flex items-center gap-2">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882]">Primary</span>
+              <span
+                className="px-4 py-2 rounded-full text-sm font-medium border"
+                style={{ backgroundColor: matchColor + '30', borderColor: matchColor, color: '#2D2A26' }}
+              >
+                {match.primary_match_type}
               </span>
+            </div>
+            {match.secondary_match_type && (
+              <div className="flex items-center gap-2">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882]">Near boundary</span>
+                <span className="px-3 py-1.5 rounded-full text-xs border border-[#EAE5DD] text-[#5C5852]">
+                  {match.secondary_match_type}
+                </span>
+              </div>
             )}
-            <span className="text-sm text-[#8C8882]">
-              {match.confidence_score}% confidence
-            </span>
           </div>
           {match_info?.tagline && (
             <p className="text-[#5C5852] mt-3 italic">
@@ -163,7 +166,7 @@ export default function MatchDetail() {
           )}
         </div>
 
-        {/* Compatibility Indices */}
+        {/* Compatibility Indices + Risk Anchor */}
         <div className="grid md:grid-cols-2 gap-6 mb-6">
           <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 prism-shadow animate-fade-in-delay-1">
             <h3 className="text-xl font-normal text-[#2D2A26] mb-5">
