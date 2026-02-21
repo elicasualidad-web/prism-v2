@@ -16,6 +16,7 @@ import Report from './pages/Report';
 import Methodology from './pages/Methodology';
 import CircleDetail from './pages/CircleDetail';
 import Compare from './pages/Compare';
+import ClaimProfile from './pages/ClaimProfile';
 import './App.css';
 
 function ProtectedRoute({ children }) {
