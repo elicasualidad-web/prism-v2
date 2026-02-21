@@ -36,6 +36,13 @@ logger = logging.getLogger(__name__)
 
 # ─── MODELS ───
 
+class EmailLogin(BaseModel):
+    email: str
+    password: str
+
+def hash_password(pw: str) -> str:
+    return hashlib.sha256(pw.encode()).hexdigest()
+
 class OnboardingInput(BaseModel):
     birth_date: str  # ISO format YYYY-MM-DD
     birth_time: str  # HH:MM
