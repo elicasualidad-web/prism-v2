@@ -29,8 +29,8 @@ export default function NatalChart({ chartData, size = 600, showForceOverlay = f
 
   const cx = size / 2, cy = size / 2;
   const outerR = size / 2 - 14;
-  const bandInner = outerR - 42;
-  const planetR = bandInner - 50;
+  const bandInner = outerR - 55;
+  const planetR = bandInner - 60;
   const lagnaSign = chartData.lagna_sign;
 
   const signStart = (i) => ((i - lagnaSign) * 30 + 180 + 360) % 360;
