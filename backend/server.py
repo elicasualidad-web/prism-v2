@@ -496,8 +496,8 @@ async def get_compatibility(target_user_id: str, user=Depends(get_current_user))
     pil_b = {"intimacy": target_pillars.get("intimacy_index", 50) if target_pillars else 50,
              "friendship": target_pillars.get("friendship_index", 50) if target_pillars else 50,
              "collaboration": target_pillars.get("collaboration_index", 50) if target_pillars else 50}
-    traits_a = compute_traits(forces_a, pil_a)
-    traits_b = compute_traits(forces_b, pil_b)
+    traits_a = compute_traits(forces_a["forces"], pil_a)
+    traits_b = compute_traits(forces_b["forces"], pil_b)
     att_a = compute_attachment_label(traits_a)
     att_b = compute_attachment_label(traits_b)
     pair_idx = {k: v for k, v in compat["indices"].items() if k != "compatibility_math_version"}
