@@ -267,11 +267,11 @@ export default function Landing() {
       <section className="py-12 px-6 bg-[#F4EFE7]">
         <div className="max-w-2xl mx-auto text-center">
           <h2 className="text-xl md:text-2xl font-light text-[#2D2A26] mb-3">
-            Structural alignment over engagement volume.
+            Understand the pattern before you live it.
           </h2>
-          <p className="text-xs text-[#5C5852] mb-5">Deterministic. Explainable. Private.</p>
+          <p className="text-xs text-[#5C5852] mb-5">Clear. Honest. Private.</p>
           <Button data-testid="landing-cta-btn" onClick={login} size="lg" className="bg-[#2D2A26] text-[#FAF8F4] hover:bg-[#2D2A26]/90 rounded-lg px-8 py-5 text-sm gap-2">
-            Compute Your Profile <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+            See Your Dynamic <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
           </Button>
         </div>
       </section>
