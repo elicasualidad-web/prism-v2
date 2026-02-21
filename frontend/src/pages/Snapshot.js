@@ -63,7 +63,7 @@ export default function Snapshot() {
           ))}
         </div>
         <div className="flex items-center justify-center gap-3 mb-2">
-          <img src="https://static.prod-images.emergentagent.com/jobs/bcdf8143-5b2d-4194-9920-54546f363977/images/ef99c5527ce1df72596d1b9f661868d1c03787facf079f26a3420785e31ce2f2.png" alt="Prism" className="h-10 w-10 object-contain" />
+          <img src="https://customer-assets.emergentagent.com/job_compatibility-engine/artifacts/xu5odmqz_image.png" alt="Prism" className="h-10 w-10 object-contain" />
           <h1 className="text-xl font-medium text-[#2D2A26] tracking-[0.2em] uppercase font-mono">
             Compatibility Snapshot
           </h1>

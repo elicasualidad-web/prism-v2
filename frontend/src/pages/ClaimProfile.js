@@ -81,7 +81,7 @@ export default function ClaimProfile() {
       <div className="w-full max-w-md">
         {/* Logo */}
         <div className="flex items-center justify-center gap-2 mb-8">
-          <img src="https://static.prod-images.emergentagent.com/jobs/bcdf8143-5b2d-4194-9920-54546f363977/images/ef99c5527ce1df72596d1b9f661868d1c03787facf079f26a3420785e31ce2f2.png" alt="Prism" className="h-8 w-8 object-contain" />
+          <img src="https://customer-assets.emergentagent.com/job_compatibility-engine/artifacts/xu5odmqz_image.png" alt="Prism" className="h-8 w-8 object-contain" />
           <span className="text-sm font-medium tracking-[0.25em] uppercase text-[#2D2A26] font-mono">Prism</span>
         </div>
 
