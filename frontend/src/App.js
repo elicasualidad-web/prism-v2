@@ -47,6 +47,7 @@ function AppRouter() {
       <Route path="/discover" element={<ProtectedRoute><Discover /></ProtectedRoute>} />
       <Route path="/match/:userId" element={<ProtectedRoute><MatchDetail /></ProtectedRoute>} />
       <Route path="/report/:userId" element={<ProtectedRoute><Report /></ProtectedRoute>} />
+      <Route path="/compare" element={<ProtectedRoute><Compare /></ProtectedRoute>} />
       <Route path="/connections" element={<ProtectedRoute><Connections /></ProtectedRoute>} />
       <Route path="/circles" element={<ProtectedRoute><Circles /></ProtectedRoute>} />
       <Route path="/circles/:circleId" element={<ProtectedRoute><CircleDetail /></ProtectedRoute>} />
