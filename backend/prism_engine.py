@@ -482,52 +482,52 @@ def compute_compatibility(forces_a, forces_b):
 MATCH_TYPES = {
     "Anchor & Flame": {
         "conditions": lambda c: (c["attraction"] >= 75 and c["stability"] >= 70 and
-                                  c["friction"] <= 40 and c["power_imbalance"] <= 50 and
-                                  c["repair"] >= 65 and c["structural_similarity"] >= 65)
+                                  c["friction"] <= 30 and c["power_imbalance"] <= 40 and
+                                  c["repair"] >= 70 and c["structural_similarity"] >= 65)
     },
     "Mirror": {
-        "conditions": lambda c: (c["structural_similarity"] >= 80 and c["friction"] <= 45 and
-                                  c["stability"] >= 60 and c["power_imbalance"] <= 40)
+        "conditions": lambda c: (c["structural_similarity"] >= 70 and c["friction"] <= 35 and
+                                  c["stability"] >= 60 and c["power_imbalance"] <= 35)
     },
     "Builder Pair": {
-        "conditions": lambda c: (c["stability"] >= 75 and c["repair"] >= 70 and
-                                  c["friction"] <= 50 and c["power_imbalance"] <= 45)
+        "conditions": lambda c: (c["stability"] >= 70 and c["repair"] >= 70 and
+                                  c["friction"] <= 40 and c["power_imbalance"] <= 40)
     },
     "Catalyst": {
-        "conditions": lambda c: (c["attraction"] >= 80 and c["friction"] >= 60 and
-                                  c["stability"] < 65)
+        "conditions": lambda c: (c["attraction"] >= 70 and c["friction"] >= 45 and
+                                  c["stability"] < 60)
     },
     "Soft Landing": {
-        "conditions": lambda c: (c["repair"] >= 75 and c["friction"] <= 45 and
-                                  c["attraction"] >= 60 and c["stability"] >= 60)
+        "conditions": lambda c: (c["repair"] >= 75 and c["friction"] <= 35 and
+                                  c["attraction"] >= 55 and c["stability"] >= 60)
     },
     "Power Dynamic": {
-        "conditions": lambda c: (c["power_imbalance"] >= 65 and c["attraction"] >= 65)
+        "conditions": lambda c: (c["power_imbalance"] >= 40 and c["attraction"] >= 60)
     },
     "Explorer Pair": {
-        "conditions": lambda c: (c["attraction"] >= 65 and
-                                  45 <= c["structural_similarity"] <= 70 and
-                                  40 <= c["friction"] <= 65)
+        "conditions": lambda c: (c["attraction"] >= 60 and
+                                  35 <= c["structural_similarity"] <= 65 and
+                                  35 <= c["friction"] <= 55)
     },
     "Repair-Oriented": {
         "conditions": lambda c: (c["repair"] >= 80 and
-                                  50 <= c["stability"] <= 70 and c["friction"] <= 50)
+                                  45 <= c["stability"] <= 70 and c["friction"] <= 45)
     },
     "Parallel Paths": {
         "conditions": lambda c: (c["structural_similarity"] >= 40 and
-                                  45 <= c["attraction"] <= 65 and c["stability"] >= 55)
+                                  40 <= c["attraction"] <= 65 and c["stability"] >= 50)
     },
     "Vision & Executor": {
-        "conditions": lambda c: (c["stability"] >= 65 and c["power_imbalance"] <= 50),
+        "conditions": lambda c: (c["stability"] >= 65 and c["power_imbalance"] <= 35),
         "extra_check": "sun_alignment"  # |Sun_A - Sun_B| <= 20
     },
     "Tension Pair": {
-        "conditions": lambda c: (c["friction"] >= 75 and c["stability"] <= 50 and
-                                  c["repair"] <= 55)
+        "conditions": lambda c: (c["friction"] >= 50 and c["stability"] <= 50 and
+                                  c["repair"] <= 65)
     },
     "Growth Contract": {
-        "conditions": lambda c: (55 <= c["friction"] <= 75 and c["repair"] >= 65 and
-                                  c["structural_similarity"] >= 60)
+        "conditions": lambda c: (40 <= c["friction"] <= 60 and c["repair"] >= 60 and
+                                  c["structural_similarity"] >= 55)
     },
     "Fragile Harmony": {
         "conditions": lambda c: (c["attraction"] >= 65 and c["friction"] <= 35 and
