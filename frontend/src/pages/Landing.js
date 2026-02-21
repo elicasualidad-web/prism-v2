@@ -118,9 +118,9 @@ export default function Landing() {
               </div>
               <div className="space-y-2 mb-4">
                 {[
-                  { label: 'Attract', val: 82, color: '#F4B6B6' },
-                  { label: 'Friction', val: 57, color: '#F6C8A8' },
-                  { label: 'Stable', val: 38, color: '#BFD8C1' },
+                  { label: 'Pull', val: 82, color: '#F4B6B6' },
+                  { label: 'Tension', val: 57, color: '#F6C8A8' },
+                  { label: 'Steady', val: 38, color: '#BFD8C1' },
                   { label: 'Repair', val: 51, color: '#B7D3F2' },
                 ].map(b => (
                   <div key={b.label} className="flex items-center gap-2">
