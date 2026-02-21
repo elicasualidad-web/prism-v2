@@ -1,0 +1,56 @@
+const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
+
+async function request(path, options = {}) {
+  const res = await fetch(`${API}${path}`, {
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json', ...options.headers },
+    ...options,
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: 'Request failed' }));
+    throw new Error(err.detail || 'Request failed');
+  }
+  return res.json();
+}
+
+export const api = {
+  // Auth
+  exchangeSession: (sessionId) => request('/auth/session', { method: 'POST', body: JSON.stringify({ session_id: sessionId }) }),
+  getMe: () => request('/auth/me'),
+  logout: () => request('/auth/logout', { method: 'POST' }),
+
+  // Profile
+  onboard: (data) => request('/profile/onboard', { method: 'POST', body: JSON.stringify(data) }),
+  getMyProfile: () => request('/profile/me'),
+  updateProfile: (data) => request('/profile/update', { method: 'PUT', body: JSON.stringify(data) }),
+
+  // Discover
+  discover: (params) => {
+    const qs = new URLSearchParams(params).toString();
+    return request(`/discover?${qs}`);
+  },
+
+  // Compatibility
+  getCompatibility: (userId) => request(`/compatibility/${userId}`),
+
+  // Connections
+  requestConnection: (targetUserId, message) => request('/connections/request', { method: 'POST', body: JSON.stringify({ target_user_id: targetUserId, message }) }),
+  acceptConnection: (connId) => request(`/connections/${connId}/accept`, { method: 'POST' }),
+  declineConnection: (connId) => request(`/connections/${connId}/decline`, { method: 'POST' }),
+  getConnections: (status = 'accepted') => request(`/connections?status=${status}`),
+  getPendingConnections: () => request('/connections/pending'),
+
+  // Circles
+  createCircle: (name, memberIds) => request('/circles/create', { method: 'POST', body: JSON.stringify({ name, member_ids: memberIds }) }),
+  getCircles: () => request('/circles'),
+  getCircle: (id) => request(`/circles/${id}`),
+  createThread: (circleId, data) => request(`/circles/${circleId}/threads`, { method: 'POST', body: JSON.stringify(data) }),
+
+  // Messages
+  sendMessage: (convId, content) => request(`/messages/${convId}/send`, { method: 'POST', body: JSON.stringify({ content }) }),
+  getMessages: (convId) => request(`/messages/${convId}`),
+  getConversations: () => request('/conversations'),
+
+  // Reference
+  getMatchTypes: () => request('/match-types'),
+};
