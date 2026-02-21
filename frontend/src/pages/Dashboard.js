@@ -16,27 +16,29 @@ export default function Dashboard() {
   const [dailyMatches, setDailyMatches] = useState([]);
   const [pending, setPending] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [showCelebs, setShowCelebs] = useState(false);
+
+  const loadData = async (celebToggle) => {
+    try {
+      const [prof, matches, pend] = await Promise.all([
+        api.getMyProfile(),
+        api.discover({ mode: user?.primary_mode || 'intimacy', limit: 6, show_celebrities: celebToggle || false }),
+        api.getPendingConnections()
+      ]);
+      setProfile(prof);
+      setDailyMatches(matches);
+      setPending(pend);
+    } catch (e) {
+      if (e.message?.includes('onboarding')) navigate('/onboarding');
+    } finally {
+      setLoading(false);
+    }
+  };
 
   useEffect(() => {
-    const load = async () => {
-      try {
-        const [prof, matches, pend] = await Promise.all([
-          api.getMyProfile(),
-          api.discover({ mode: user?.primary_mode || 'intimacy', limit: 6 }),
-          api.getPendingConnections()
-        ]);
-        setProfile(prof);
-        setDailyMatches(matches);
-        setPending(pend);
-      } catch (e) {
-        if (e.message?.includes('onboarding')) navigate('/onboarding');
-      } finally {
-        setLoading(false);
-      }
-    };
-    if (user?.onboarded) load();
+    if (user?.onboarded) loadData(showCelebs);
     else if (user && !user.onboarded) navigate('/onboarding');
-  }, [user, navigate]);
+  }, [user, navigate, showCelebs]);
 
   if (loading) return (
     <div className="min-h-screen bg-[#F6F3ED] flex items-center justify-center">
