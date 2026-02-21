@@ -47,6 +47,7 @@ export default function Onboarding() {
   const [displayName, setDisplayName] = useState(user?.name || '');
   const [primaryMode, setPrimaryMode] = useState('intimacy');
   const [exposureLevel, setExposureLevel] = useState('dynamics');
+  const [citySuggestions, setCitySuggestions] = useState([]);
 
   const handleSubmit = async () => {
     if (!birthDate || !birthTime || !city || !lat || !lng) {
