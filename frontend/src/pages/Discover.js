@@ -36,7 +36,7 @@ export default function Discover() {
     }
   };
 
-  useEffect(() => { loadMatches(); }, [mode, minScore]);
+  useEffect(() => { loadMatches(); }, [mode, minScore, showCelebrities]);
 
   const handleCitySearch = (e) => {
     e.preventDefault();
