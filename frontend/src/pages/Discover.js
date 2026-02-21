@@ -162,7 +162,14 @@ export default function Discover() {
           </div>
         ) : (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 animate-fade-in-delay-2">
-            {matches.map(match => (
+            {[...matches].sort((a, b) => {
+              const ca = a.compatibility || {};
+              const cb = b.compatibility || {};
+              if (sortBy === 'chemistry') return (cb.attraction || 0) - (ca.attraction || 0);
+              if (sortBy === 'low_friction') return (ca.friction || 0) - (cb.friction || 0);
+              if (sortBy === 'best_repair') return (cb.repair || 0) - (ca.repair || 0);
+              return (b.pillar_score || 0) - (a.pillar_score || 0);
+            }).map(match => (
               <MatchCard
                 key={match.user_id}
                 match={match}
