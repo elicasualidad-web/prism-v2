@@ -24,7 +24,7 @@ export default function Navigation() {
           onClick={() => navigate('/dashboard')}
           className="flex items-center gap-2 hover:opacity-80 transition-opacity"
         >
-          <img src="https://customer-assets.emergentagent.com/job_compatibility-engine/artifacts/ezpdn3r7_nossabossa87_logo_design_for_web_app_PRISM_minimalist_prism_sym_c4e9a91f-175e-4791-b458-380601301b0f.png" alt="Prism" className="h-8 w-8 object-contain" />
+          <img src="https://static.prod-images.emergentagent.com/jobs/bcdf8143-5b2d-4194-9920-54546f363977/images/ef99c5527ce1df72596d1b9f661868d1c03787facf079f26a3420785e31ce2f2.png" alt="Prism" className="h-8 w-8 object-contain" />
           <span className="text-sm font-medium tracking-[0.25em] uppercase text-[#2D2A26] font-mono">Prism</span>
         </button>
 
