@@ -627,15 +627,56 @@ async def get_circle(circle_id: str, user=Depends(get_current_user)):
     if not circle or user["user_id"] not in circle.get("members", []):
         raise HTTPException(status_code=404, detail="Circle not found")
     members_info = []
+    member_forces_list = []
     for mid in circle.get("members", []):
         m = await db.users.find_one({"user_id": mid}, {"_id": 0})
+        pil = await db.pillar_profiles.find_one({"user_id": mid}, {"_id": 0})
+        mf = await db.planetary_force_profiles.find_one({"user_id": mid}, {"_id": 0})
         if m:
             members_info.append({
                 "user_id": m["user_id"],
                 "display_name": m.get("display_name", m.get("name", "")),
-                "picture": m.get("picture", "")
+                "picture": m.get("picture", ""),
+                "pillars": {
+                    "closeness": round(pil.get("intimacy_index", 0), 1) if pil else 0,
+                    "friendship_pace": round(pil.get("friendship_index", 0), 1) if pil else 0,
+                    "build_together": round(pil.get("collaboration_index", 0), 1) if pil else 0,
+                } if pil else None,
             })
+        if mf:
+            member_forces_list.append({"forces": {p: mf.get(p, 50) for p in PLANETS}})
     circle["members_info"] = members_info
+
+    # Recompute group dynamics with rich data
+    if len(member_forces_list) >= 2:
+        coherence = compute_group_coherence(member_forces_list)
+        if coherence:
+            # Map pair indices back to member names
+            members = circle.get("members", [])
+            name_map = {i: members_info[i]["display_name"] if i < len(members_info) else f"Member {i}" for i in range(len(members))}
+            if coherence.get("strongest_bond"):
+                sb = coherence["strongest_bond"]
+                sb["person_a"] = name_map.get(sb["i"], "?")
+                sb["person_b"] = name_map.get(sb["j"], "?")
+            if coherence.get("hottest_edge"):
+                he = coherence["hottest_edge"]
+                he["person_a"] = name_map.get(he["i"], "?")
+                he["person_b"] = name_map.get(he["j"], "?")
+            if coherence.get("weakest_repair"):
+                wr = coherence["weakest_repair"]
+                wr["person_a"] = name_map.get(wr["i"], "?")
+                wr["person_b"] = name_map.get(wr["j"], "?")
+            if coherence.get("stabilizer_index") is not None:
+                coherence["stabilizer"] = name_map.get(coherence["stabilizer_index"], "?")
+            if coherence.get("activator_index") is not None:
+                coherence["activator"] = name_map.get(coherence["activator_index"], "?")
+            # Map member averages to names
+            coherence["member_roles"] = [
+                {"name": name_map.get(i, "?"), "avg_stability": coherence["member_avg_stability"][i], "avg_friction": coherence["member_avg_friction"][i]}
+                for i in range(len(coherence.get("member_avg_stability", [])))
+            ]
+            circle["coherence"] = coherence
+
     threads = await db.threads.find({"circle_id": circle_id}, {"_id": 0}).to_list(50)
     return {"circle": circle, "threads": threads}
 
