@@ -99,8 +99,8 @@ export default function NatalChart({ chartData, size = 600, showForceOverlay = f
 
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="mx-auto block" style={{ background: '#F6F3ED' }}>
         {/* Outer ring */}
-        <circle cx={cx} cy={cy} r={outerR} fill="none" stroke="#C4BFB5" strokeWidth={2} />
-        <circle cx={cx} cy={cy} r={bandInner} fill="none" stroke="#C4BFB5" strokeWidth={1} />
+        <circle cx={cx} cy={cy} r={outerR} fill="none" stroke="#8C8882" strokeWidth={2} />
+        <circle cx={cx} cy={cy} r={bandInner} fill="none" stroke="#8C8882" strokeWidth={1} />
 
         {/* Sign bands — alternating visible fills */}
         {Array.from({ length: 12 }, (_, i) => {
@@ -121,9 +121,9 @@ export default function NatalChart({ chartData, size = 600, showForceOverlay = f
           const isAsc = ((i - lagnaSign + 12) % 12) === 0;
           return (
             <g key={`s${i}`}>
-              <line x1={o.x} y1={o.y} x2={inner.x} y2={inner.y} stroke="#B0A898" strokeWidth={1} />
+              <line x1={o.x} y1={o.y} x2={inner.x} y2={inner.y} stroke="#5C5852" strokeWidth={1} />
               <text x={gp.x} y={gp.y + (isMin ? 0 : -3)} textAnchor="middle" dominantBaseline="middle"
-                fill={isAsc ? '#2D2A26' : '#5C5852'} fontSize={isAsc ? 22 : 18} fontWeight={isAsc ? '800' : '500'}>
+                fill={isAsc ? '#000000' : '#2D2A26'} fontSize={isAsc ? 22 : 18} fontWeight={isAsc ? '800' : '500'}>
                 {SIGN_SHORT[i]}
               </text>
               {!isMin && (
@@ -137,7 +137,7 @@ export default function NatalChart({ chartData, size = 600, showForceOverlay = f
         })}
 
         {/* Inner dashed circle */}
-        <circle cx={cx} cy={cy} r={bandInner - 80} fill="none" stroke="#D8D3CB" strokeWidth={0.5} strokeDasharray="4,6" />
+        <circle cx={cx} cy={cy} r={bandInner - 80} fill="none" stroke="#A0A0A0" strokeWidth={0.5} strokeDasharray="4,6" />
 
         {/* ASC marker */}
         {(() => {
