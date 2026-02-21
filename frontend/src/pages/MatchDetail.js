@@ -159,6 +159,15 @@ export default function MatchDetail() {
                 <UserPlus className="w-4 h-4" strokeWidth={1.5} />
                 {connecting ? 'Sending...' : 'Connect'}
               </Button>
+              <Button
+                data-testid="match-block-btn"
+                variant="outline"
+                onClick={handleBlock}
+                className={`rounded-lg gap-2 text-xs ${blocked ? 'border-[#E40303] text-[#E40303]' : 'border-[#EAE5DD] text-[#8C8882]'}`}
+              >
+                <ShieldOff className="w-3.5 h-3.5" strokeWidth={1.5} />
+                {blocked ? 'Unblock' : 'Block'}
+              </Button>
             </div>
           </div>
 
