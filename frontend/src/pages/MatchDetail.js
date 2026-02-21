@@ -210,16 +210,16 @@ export default function MatchDetail() {
         <div className="grid md:grid-cols-2 gap-6 mb-6">
           <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 prism-shadow animate-fade-in-delay-1">
             <h3 className="text-xl font-normal text-[#2D2A26] mb-5">
-              Compatibility Indices
+              How You Move Together
             </h3>
             <div className="space-y-4">
               {[
-                { key: 'attraction', label: 'Attraction', color: '#F4B6B6' },
-                { key: 'stability', label: 'Stability', color: '#BFD8C1' },
+                { key: 'attraction', label: 'Pull', color: '#F4B6B6' },
+                { key: 'stability', label: 'Steadiness', color: '#BFD8C1' },
                 { key: 'repair', label: 'Repair', color: '#B7D3F2' },
                 { key: 'structural_similarity', label: 'Similarity', color: '#C9C3F5' },
-                { key: 'friction', label: 'Friction', color: '#F6C8A8', inverted: true },
-                { key: 'power_imbalance', label: 'Power Imbalance', color: '#E2B6D5', inverted: true },
+                { key: 'friction', label: 'Tension', color: '#F6C8A8', inverted: true },
+                { key: 'power_imbalance', label: 'Balance', color: '#E2B6D5', inverted: true },
               ].map(idx => (
                 <div key={idx.key}>
                   <div className="flex justify-between text-sm mb-1.5">
