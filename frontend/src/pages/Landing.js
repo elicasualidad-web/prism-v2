@@ -5,7 +5,8 @@ import { api } from '../lib/api';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
-import { ArrowRight, LogIn, ChevronDown, ChevronUp } from 'lucide-react';
+import ArchetypeDeck from '../components/ArchetypeDeck';
+import { ArrowRight, LogIn } from 'lucide-react';
 import { toast } from 'sonner';
 
 const API_BASE = process.env.REACT_APP_BACKEND_URL;
