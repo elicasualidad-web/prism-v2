@@ -13,6 +13,7 @@ import Messages from './pages/Messages';
 import Settings from './pages/Settings';
 import Snapshot from './pages/Snapshot';
 import Report from './pages/Report';
+import Methodology from './pages/Methodology';
 import './App.css';
 
 function ProtectedRoute({ children }) {
