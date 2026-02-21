@@ -259,10 +259,43 @@ async def update_profile(data: ProfileUpdate, user=Depends(get_current_user)):
     updated = await db.users.find_one({"user_id": user["user_id"]}, {"_id": 0})
     return updated
 
+# ─── CITY SEARCH ───
+
+@api_router.get("/cities/search")
+async def city_search(q: str = "", limit: int = 10):
+    results = search_cities(q, limit)
+    return results
+
 # ─── DISCOVER ROUTES ───
 
 SIGN_NAMES = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo",
               "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"]
+
+def apply_exposure_filter(data, exposure_level, is_connected=False):
+    """Filter data based on target user's exposure level."""
+    if exposure_level == "dynamics" or is_connected:
+        return data  # Full access for dynamics or connected users
+    if exposure_level == "vibe":
+        # Show match type + pillar tendencies, hide specific forces/indices
+        if "compatibility" in data:
+            data["compatibility"] = {
+                "attraction": round(data["compatibility"].get("attraction", 0) / 20) * 20,
+                "friction": round(data["compatibility"].get("friction", 0) / 20) * 20,
+                "stability": round(data["compatibility"].get("stability", 0) / 20) * 20,
+                "power_imbalance": None,
+                "repair": round(data["compatibility"].get("repair", 0) / 20) * 20,
+                "structural_similarity": None,
+                "compatibility_math_version": data["compatibility"].get("compatibility_math_version")
+            }
+        return data
+    # ghost: minimal info
+    return {
+        "user_id": data.get("user_id"),
+        "display_name": data.get("display_name"),
+        "city": data.get("city"),
+        "primary_mode": data.get("primary_mode"),
+        "exposure_level": "ghost"
+    }
 
 @api_router.get("/discover")
 async def discover(user=Depends(get_current_user), mode: str = "intimacy",
@@ -271,6 +304,8 @@ async def discover(user=Depends(get_current_user), mode: str = "intimacy",
     if not my_forces:
         raise HTTPException(status_code=400, detail="Complete onboarding first")
     query = {"onboarded": True, "user_id": {"$ne": user["user_id"]}}
+    # Exclude ghost users from discover
+    query["exposure_level"] = {"$ne": "ghost"}
     if city:
         query["city"] = city
     candidates = await db.users.find(query, {"_id": 0}).to_list(200)
