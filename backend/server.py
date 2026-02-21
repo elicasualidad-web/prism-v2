@@ -781,6 +781,16 @@ async def create_circle(data: CircleCreate, user=Depends(get_current_user)):
         "circle_id": circle_id, "name": data.name, "created_by": user["user_id"],
         "members": all_members, "coherence": coherence, "created_at": now
     })
+    # Notify all other members
+    display = user.get("display_name", user.get("name", "Someone"))
+    for mid in all_members:
+        if mid != user["user_id"]:
+            await create_notification(
+                mid, "circle_invite",
+                f"Added to circle: {data.name}",
+                f"{display} added you to a new circle.",
+                {"circle_id": circle_id}
+            )
     return {"ok": True, "circle_id": circle_id, "coherence": coherence}
 
 @api_router.get("/circles")
