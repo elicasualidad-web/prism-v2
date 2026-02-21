@@ -185,23 +185,18 @@ export default function PersonCard({ profile, user }) {
           </div>
         </div>
 
-        {/* Right: Pillar Indices */}
+        {/* Right: Interactive Lens Explorer */}
         <div className="space-y-5">
           <div>
             <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-3">How You Show Up</p>
-            <div className="space-y-3">
-              {pillarData.map(p => (
-                <div key={p.name}>
-                  <div className="flex justify-between text-sm mb-1">
-                    <span className="text-[#2D2A26]">{p.name}</span>
-                    <span className="font-mono text-[#2D2A26]">{p.value} <span className="text-[10px] text-[#8C8882]">({p.label})</span></span>
-                  </div>
-                  <div className="h-2 bg-[#EAE5DD] rounded-full overflow-hidden">
-                    <div className="h-full rounded-full transition-all duration-700" style={{ width: `${p.value}%`, backgroundColor: p.color }} />
-                  </div>
-                </div>
-              ))}
-            </div>
+            <LensExplorer
+              scores={{
+                closeness: pillars.intimacy_index || 0,
+                friendship: pillars.friendship_index || 0,
+                build: pillars.collaboration_index || 0,
+              }}
+              forces={forces}
+            />
           </div>
 
           {/* All 9 forces grid (compact) */}
