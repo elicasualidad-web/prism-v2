@@ -20,6 +20,7 @@ from prism_engine import (
     CHART_MATH_VERSION, PILLAR_MATH_VERSION, COMPATIBILITY_MATH_VERSION,
     CLASSIFICATION_VERSION, GROUP_MATH_VERSION
 )
+from cities import search_cities
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
