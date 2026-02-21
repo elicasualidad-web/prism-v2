@@ -114,11 +114,15 @@ export default function PersonCard({ profile, user }) {
       </div>
 
       {/* Chart details (hidden by default) */}
+      {/* Chart details + Natal Chart */}
       {showDetails && chartMeta && (
-        <div className="mb-6 p-4 bg-[#F4EFE7] rounded-xl text-xs text-[#5C5852] space-y-1 animate-fade-in">
-          <p className="font-mono uppercase tracking-wider text-[#8C8882] text-[10px] mb-2">Chart Reference</p>
-          <p>Sun: {SIGN_NAMES[chartMeta.sun_sign]} · Moon: {SIGN_NAMES[chartMeta.moon_sign]} · Lagna: {SIGN_NAMES[chartMeta.lagna_sign]}</p>
-          <p>Ayanamsa: Lahiri · Houses: Whole Sign · Engine: v{chartMeta.chart_math_version}</p>
+        <div className="mb-6 animate-fade-in">
+          <div className="p-4 bg-[#F4EFE7] rounded-xl text-xs text-[#5C5852] space-y-1 mb-4">
+            <p className="font-mono uppercase tracking-wider text-[#8C8882] text-[10px] mb-2">Chart Reference</p>
+            <p>Sun: {SIGN_NAMES[chartMeta.sun_sign]} · Moon: {SIGN_NAMES[chartMeta.moon_sign]} · Lagna: {SIGN_NAMES[chartMeta.lagna_sign]}</p>
+            <p>Ayanamsa: Lahiri · Houses: Whole Sign · Engine: v{chartMeta.chart_math_version}</p>
+          </div>
+          <ChartLoader userId={user?.user_id} />
         </div>
       )}
 
