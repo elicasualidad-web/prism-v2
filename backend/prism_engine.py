@@ -671,69 +671,134 @@ def classify_match(compat, sun_a=None, sun_b=None):
 
 MATCH_TYPE_DESCRIPTIONS = {
     "Steady Heat": {
-        "tagline": "The pull is real and the ground is solid",
-        "description": "Rare combination: strong attraction that doesn't destabilize. You want each other and you can actually build on it.",
-        "color": "blush"
+        "tagline": "Strong pull. Strong foundation.",
+        "description": "Attraction and stability live in the same space. It feels alive, but grounded.",
+        "color": "butter",
+        "accent": "#F6E6A8",
+        "struggles": ["Effort slowly decreases", "Stability is taken for granted"],
+        "healthy": ["Maintain small rituals", "Address tension early", "Keep choosing each other deliberately"],
+        "feels_like": "Attraction and stability live in the same space. It feels alive, but grounded.",
+        "meters": {"ease": 85, "growth": 65, "stability": 80}
     },
     "Same Rhythm": {
-        "tagline": "You process the world the same way",
-        "description": "Deep familiarity from day one. You get each other fast — but growth needs outside input because you won't challenge each other naturally.",
-        "color": "lavender"
+        "tagline": "You move through life in similar ways.",
+        "description": "Understanding without much explanation. You process the world alike.",
+        "color": "sage",
+        "accent": "#BFD8C1",
+        "struggles": ["Avoidance patterns mirror each other", "Growth slows from too much sameness"],
+        "healthy": ["Introduce novelty", "Take turns leading", "Invite gentle contrast"],
+        "feels_like": "Understanding without much explanation. You process the world alike.",
+        "meters": {"ease": 75, "growth": 45, "stability": 70}
     },
     "Built Over Time": {
-        "tagline": "It gets better with time, not worse",
-        "description": "Not a fireworks start — but the kind that's still standing in year five. High repair, low drama, real trust.",
-        "color": "sage"
+        "tagline": "Grows slowly. Strengthens steadily.",
+        "description": "Not always fireworks — but reliable and lasting.",
+        "color": "peach",
+        "accent": "#F6C8A8",
+        "struggles": ["Routine becomes autopilot", "Neither initiates new energy"],
+        "healthy": ["Plan shared adventures", "Keep curiosity alive", "Add small risks"],
+        "feels_like": "Not always fireworks — but reliable and lasting.",
+        "meters": {"ease": 70, "growth": 60, "stability": 85}
     },
     "High Heat": {
-        "tagline": "Electric, but the wiring is exposed",
-        "description": "You feel everything with this person. The chemistry is real. So is the friction. This either transforms you or burns out.",
-        "color": "peach"
+        "tagline": "Powerful chemistry. Intense dynamic.",
+        "description": "Magnetic. Electric. Alive.",
+        "color": "blush",
+        "accent": "#F4B6B6",
+        "struggles": ["Escalation replaces resolution", "One partner becomes overwhelmed"],
+        "healthy": ["Set boundaries early", "Cool down before repairing", "Don't mistake intensity for depth"],
+        "feels_like": "Magnetic. Electric. Alive.",
+        "meters": {"ease": 35, "growth": 75, "stability": 40}
     },
     "Feels Natural": {
-        "tagline": "Low pressure, real warmth",
-        "description": "Nothing forced. You recover fast, disagree gently, and actually enjoy being around each other. Not intense — but genuinely safe.",
-        "color": "butter"
+        "tagline": "Easy connection. Low friction.",
+        "description": "Comfortable. Kind. Smooth.",
+        "color": "sky",
+        "accent": "#B7D3F2",
+        "struggles": ["Hard conversations stay unspoken", "Peace replaces honesty"],
+        "healthy": ["Practice small disagreements", "Surface uncomfortable truths gently", "Don't avoid clarity"],
+        "feels_like": "Comfortable. Kind. Smooth.",
+        "meters": {"ease": 90, "growth": 50, "stability": 70}
     },
     "Uneven Ground": {
-        "tagline": "One carries more weight than the other",
-        "description": "The attraction is there, but the balance isn't. Someone ends up doing more emotional labor unless you name it and restructure.",
-        "color": "dusty_rose"
+        "tagline": "Attraction with imbalance.",
+        "description": "Strong pull — but one side carries more.",
+        "color": "lavender",
+        "accent": "#C9C3F5",
+        "struggles": ["Resentment builds quietly", "Decisions tilt repeatedly"],
+        "healthy": ["Name the imbalance", "Rotate leadership", "Check emotional load"],
+        "feels_like": "Strong pull — but one side carries more.",
+        "meters": {"ease": 45, "growth": 55, "stability": 40}
     },
     "Curious Together": {
-        "tagline": "You don't quite get each other — and that's the draw",
-        "description": "Enough difference to stay interesting, enough overlap to stay connected. The friction is tolerable if you stay curious instead of defensive.",
-        "color": "sky"
+        "tagline": "Exploring without full structure.",
+        "description": "Exciting. Open. Undefined.",
+        "color": "butter",
+        "accent": "#F6E6A8",
+        "struggles": ["Ambiguity lingers too long", "No one defines the bond"],
+        "healthy": ["Have a defining conversation early", "Agree on check-ins", "Clarify expectations"],
+        "feels_like": "Exciting. Open. Undefined.",
+        "meters": {"ease": 60, "growth": 70, "stability": 45}
     },
     "We Find Our Way Back": {
-        "tagline": "You'll fight, but you'll fix it",
-        "description": "Your repair capacity is exceptional. The relationship will get tested — but you have the tools to come back every time if you use them.",
-        "color": "sage"
+        "tagline": "Strong repair after conflict.",
+        "description": "Resilient. You reconnect well.",
+        "color": "sage",
+        "accent": "#BFD8C1",
+        "struggles": ["Same issues repeat", "Repair becomes exhausting"],
+        "healthy": ["Prevent patterns early", "Slow down escalation", "Break cycles consciously"],
+        "feels_like": "Resilient. You reconnect well.",
+        "meters": {"ease": 55, "growth": 70, "stability": 60}
     },
     "Side by Side": {
-        "tagline": "Comfortable together, not consumed by it",
-        "description": "You share a direction and respect each other's space. Not passion-driven — but reliable, low-drama, and functional.",
-        "color": "sky"
+        "tagline": "Steady companionship.",
+        "description": "Comfortable and compatible.",
+        "color": "sage",
+        "accent": "#D5CEBC",
+        "struggles": ["Emotional distance grows quietly", "Independence replaces connection"],
+        "healthy": ["Schedule overlap", "Share vulnerability intentionally", "Stay emotionally engaged"],
+        "feels_like": "Comfortable and compatible.",
+        "meters": {"ease": 70, "growth": 45, "stability": 75}
     },
     "Dreamer & Doer": {
-        "tagline": "One sees it, the other builds it",
-        "description": "Complementary forces aimed at the same target. Works brilliantly when roles are respected. Breaks when one side feels unseen.",
-        "color": "butter"
+        "tagline": "Shared direction. Complementary energy.",
+        "description": "Strong teamwork. Momentum.",
+        "color": "butter",
+        "accent": "#E0D9A8",
+        "struggles": ["Roles harden", "One leads too long"],
+        "healthy": ["Rotate initiative", "Celebrate both contributions", "Keep partnership balanced"],
+        "feels_like": "Strong teamwork. Momentum.",
+        "meters": {"ease": 65, "growth": 75, "stability": 70}
     },
     "Tension Loop": {
-        "tagline": "The same argument keeps coming back",
-        "description": "High friction without enough repair tools. You'll trigger each other on repeat unless you get outside structure — a mediator, rules, or space.",
-        "color": "blush"
+        "tagline": "Recurring conflict pattern.",
+        "description": "Pull mixed with instability.",
+        "color": "lavender",
+        "accent": "#C9C3F5",
+        "struggles": ["Arguments escalate", "You see each other as opponents"],
+        "healthy": ["Pause before escalation", "Bring outside perspective if needed", "Build new patterns intentionally"],
+        "feels_like": "Pull mixed with instability.",
+        "meters": {"ease": 25, "growth": 60, "stability": 30}
     },
     "We Grow Each Other": {
-        "tagline": "Uncomfortable in a good way",
-        "description": "The friction is real — but so is the repair. This is a growth relationship. You'll become better people if you survive it.",
-        "color": "lavender"
+        "tagline": "Challenge that fuels growth.",
+        "description": "Stimulating. Expanding.",
+        "color": "dusty_rose",
+        "accent": "#E2B6D5",
+        "struggles": ["Growth becomes exhausting", "Pace feels mismatched"],
+        "healthy": ["Align growth speed", "Build rest periods", "Make challenge supportive"],
+        "feels_like": "Stimulating. Expanding.",
+        "meters": {"ease": 50, "growth": 85, "stability": 55}
     },
     "Handle with Care": {
-        "tagline": "Beautiful if you're careful with it",
-        "description": "Low friction, good chemistry — but the stability is moderate. This works as long as nobody takes it for granted or avoids the hard conversations.",
-        "color": "dusty_rose"
+        "tagline": "Beautiful balance that needs honesty.",
+        "description": "Light. Kind. Harmonious.",
+        "color": "dusty_rose",
+        "accent": "#D8C4E2",
+        "struggles": ["Conflict avoidance", "Surface peace hides depth"],
+        "healthy": ["Allow small tensions", "Speak early", "Build conflict tolerance"],
+        "feels_like": "Light. Kind. Harmonious.",
+        "meters": {"ease": 80, "growth": 50, "stability": 60}
     }
 }
 
