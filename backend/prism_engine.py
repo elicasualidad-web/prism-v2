@@ -509,7 +509,7 @@ MATCH_TYPES = {
                                   35 <= c["structural_similarity"] <= 65 and
                                   35 <= c["friction"] <= 55)
     },
-    "Find Our Way Back": {
+    "We Find Our Way Back": {
         "conditions": lambda c: (c["repair"] >= 80 and
                                   45 <= c["stability"] <= 70 and c["friction"] <= 45)
     },
@@ -538,7 +538,7 @@ MATCH_TYPES = {
 # Canonical type order for tie-breaking
 CANON_ORDER = [
     "Steady Heat", "Same Rhythm", "Built Over Time", "High Heat",
-    "Feels Natural", "Uneven Ground", "Curious Together", "Find Our Way Back",
+    "Feels Natural", "Uneven Ground", "Curious Together", "We Find Our Way Back",
     "Side by Side", "Dreamer & Doer", "Tension Loop",
     "We Grow Each Other", "Handle with Care"
 ]
@@ -556,7 +556,7 @@ MATCH_THRESHOLDS = {
     "Uneven Ground": {"min_power_imbalance": 40, "min_attraction": 60},
     "Curious Together": {"min_attraction": 60, "min_structural_similarity": 35,
                       "max_structural_similarity": 65, "min_friction": 35, "max_friction": 55},
-    "Find Our Way Back": {"min_repair": 80, "min_stability": 45, "max_stability": 70, "max_friction": 45},
+    "We Find Our Way Back": {"min_repair": 80, "min_stability": 45, "max_stability": 70, "max_friction": 45},
     "Side by Side": {"min_structural_similarity": 40, "min_attraction": 40,
                        "max_attraction": 65, "min_stability": 50},
     "Dreamer & Doer": {"min_stability": 65, "max_power_imbalance": 35},
@@ -705,7 +705,7 @@ MATCH_TYPE_DESCRIPTIONS = {
         "description": "Enough difference to stay interesting, enough overlap to stay connected. The friction is tolerable if you stay curious instead of defensive.",
         "color": "sky"
     },
-    "Find Our Way Back": {
+    "We Find Our Way Back": {
         "tagline": "You'll fight, but you'll fix it",
         "description": "Your repair capacity is exceptional. The relationship will get tested — but you have the tools to come back every time if you use them.",
         "color": "sage"
