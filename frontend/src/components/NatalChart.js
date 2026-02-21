@@ -239,8 +239,8 @@ export default function NatalChart({ chartData, size = 460, showForceOverlay = f
               </text>
               {/* Name + degree below */}
               {!isMinimal && (
-                <text x={pos.x} y={pos.y + 14} textAnchor="middle" fill="#5C5852"
-                  fontSize={7} fontFamily="JetBrains Mono, monospace">
+                <text x={pos.x} y={pos.y + 16} textAnchor="middle" fill="#2D2A26"
+                  fontSize={8} fontWeight="500" fontFamily="JetBrains Mono, monospace">
                   {p.name.slice(0, 3)} {p.degree.toFixed(0)}°{p.retrograde ? 'R' : ''}
                 </text>
               )}
