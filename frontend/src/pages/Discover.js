@@ -111,14 +111,14 @@ export default function Discover() {
           </div>
         </div>
 
-        {/* Mode Pills */}
-        <div className="flex gap-2 mb-8 animate-fade-in-delay-1">
+        {/* Mode Pills + Sort Toggles */}
+        <div className="flex flex-wrap items-center gap-2 mb-6 animate-fade-in-delay-1">
           {['intimacy', 'friendship', 'collaboration'].map(m => (
             <button
               key={m}
               data-testid={`discover-pill-${m}`}
               onClick={() => setMode(m)}
-              className={`px-5 py-2 rounded-full text-sm font-medium transition-all duration-200 border ${
+              className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-200 border ${
                 mode === m
                   ? 'border-[#2D2A26] bg-[#2D2A26] text-[#FAF8F4]'
                   : 'border-[#EAE5DD] bg-[#FAF8F4] text-[#2D2A26] hover:border-[#2D2A26]/30'
@@ -126,6 +126,27 @@ export default function Discover() {
             >
               <span className="inline-block w-2 h-2 rounded-full mr-2" style={{ backgroundColor: MODE_COLORS[m] }} />
               {m.charAt(0).toUpperCase() + m.slice(1)}
+            </button>
+          ))}
+          <span className="text-[#EAE5DD] mx-1">|</span>
+          <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mr-1">Sort</p>
+          {[
+            { key: 'overall', label: 'Best Overall' },
+            { key: 'chemistry', label: 'High Chemistry' },
+            { key: 'low_friction', label: 'Lowest Friction' },
+            { key: 'best_repair', label: 'Best Repair' },
+          ].map(s => (
+            <button
+              key={s.key}
+              data-testid={`sort-${s.key}`}
+              onClick={() => setSortBy(s.key)}
+              className={`px-3 py-1 rounded-full text-xs transition-all border ${
+                sortBy === s.key
+                  ? 'border-[#2D2A26] bg-[#2D2A26] text-[#FAF8F4]'
+                  : 'border-[#EAE5DD] bg-[#FAF8F4] text-[#5C5852] hover:border-[#2D2A26]/30'
+              }`}
+            >
+              {s.label}
             </button>
           ))}
         </div>
