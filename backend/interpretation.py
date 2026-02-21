@@ -357,27 +357,30 @@ def render_report(
     sections.append(section_core)
 
     # --- 2. Psychological Core (Persona A + B) ---
-    bullets_a = _build_persona_bullets(traits_a, person_a["user_id"], seed_base)
-    bullets_b = _build_persona_bullets(traits_b, person_b["user_id"], seed_base)
-    threat_a = _build_threat_bullets(attach_a, seed_base + ":" + person_a["user_id"])
-    threat_b = _build_threat_bullets(attach_b, seed_base + ":" + person_b["user_id"])
+    # --- 2. Psychological Core (Humanized: bonding lines + stress lines + attachment) ---
+    bonding_a = _build_bonding_lines(traits_a, person_a["user_id"], seed_base)
+    bonding_b = _build_bonding_lines(traits_b, person_b["user_id"], seed_base)
+    stress_a = _build_stress_lines(attach_a, seed_base, person_a["user_id"])
+    stress_b = _build_stress_lines(attach_b, seed_base, person_b["user_id"])
+    attach_line_a = _build_attachment_line(attach_a, seed_base, person_a["user_id"])
+    attach_line_b = _build_attachment_line(attach_b, seed_base, person_b["user_id"])
 
     section_psych = {
         "id": "psych_core",
-        "title": "Psychological Core",
+        "title": "How each of you bonds (and stresses)",
         "persona_a": {
             "name": nameA,
-            "bullets": bullets_a,
+            "bonding_lines": bonding_a,
+            "stress_lines": stress_a,
+            "attachment_line": attach_line_a,
             "attachment": attach_a,
-            "attachment_description": ATTACHMENT_DISPLAY.get(attach_a, ""),
-            "threat_bullets": threat_a,
         },
         "persona_b": {
             "name": nameB,
-            "bullets": bullets_b,
+            "bonding_lines": bonding_b,
+            "stress_lines": stress_b,
+            "attachment_line": attach_line_b,
             "attachment": attach_b,
-            "attachment_description": ATTACHMENT_DISPLAY.get(attach_b, ""),
-            "threat_bullets": threat_b,
         },
     }
     sections.append(section_psych)
