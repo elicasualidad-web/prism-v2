@@ -166,6 +166,16 @@ export default function PersonCard({ profile, user }) {
             <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-2">Default Stress Response</p>
             <p className="text-sm text-[#2D2A26]">{stressMove}</p>
           </div>
+
+          {/* Best match insight */}
+          <div className="bg-[#B7D3F2]/10 border border-[#B7D3F2]/30 rounded-xl p-4">
+            <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-2">Best Match Profile</p>
+            <p className="text-sm text-[#2D2A26]">
+              {top3[0]?.value > 60
+                ? `High ${PLANET_HUMAN[top3[0]?.planet]?.split(' ')[0]?.toLowerCase()} drive — pairs best with high repair + moderate friction partners.`
+                : `Balanced force distribution — pairs best with structurally similar profiles.`}
+            </p>
+          </div>
         </div>
 
         {/* Right: Pillar Indices */}
