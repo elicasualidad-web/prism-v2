@@ -804,7 +804,7 @@ MATCH_TYPE_DESCRIPTIONS = {
 
 # Rule-based structured reasons table
 def generate_explanations(compat, match_result):
-    """Generate deterministic explanations based on index values."""
+    """Generate human-readable explanations based on index values."""
     indices = [
         ("attraction", compat["attraction"]),
         ("stability", compat["stability"]),
@@ -814,36 +814,29 @@ def generate_explanations(compat, match_result):
     indices.sort(key=lambda x: -x[1])
     top2 = indices[:2]
 
-    friction_contributors = [
-        ("Mars differential", abs(compat.get("_mars_diff", compat["friction"]))),
-        ("Saturn differential", abs(compat.get("_saturn_diff", compat["friction"] * 0.75))),
-    ]
-    friction_contributors.sort(key=lambda x: -x[1])
-
     REASON_MAP = {
-        "attraction": "Strong mutual pull based on Venus-Mars cross-polarity and Moon alignment.",
-        "stability": "Saturn balance and structural similarity create a steady foundation.",
-        "repair": "Moon, Mercury, and Jupiter alignment enables effective conflict resolution.",
-        "structural_similarity": "Similar planetary force distributions create natural understanding.",
+        "attraction": "There's a real pull between you — not just surface chemistry, but something that runs deeper.",
+        "stability": "The connection feels grounded. You're not constantly wondering where you stand.",
+        "repair": "When things go wrong, you find your way back to each other. That's rare.",
+        "structural_similarity": "You're wired similarly — which means less explaining, more understanding.",
     }
     RISK_MAP = {
-        "friction": "Elevated Mars-Saturn-Rahu differential may create recurring tension points.",
-        "power_imbalance": "Significant force magnitude asymmetry could create dominance patterns.",
-        "low_repair": "Limited Moon-Mercury-Jupiter alignment may slow conflict recovery.",
-        "low_stability": "Structural differences and Saturn imbalance may challenge long-term consistency."
+        "friction": "You trigger each other more easily than most. Small tensions can escalate if neither person slows down.",
+        "power_imbalance": "One of you carries more emotional weight. If that stays unspoken, resentment builds quietly.",
+        "low_repair": "When things break, they stay broken longer than they should. Recovery is slow here.",
+        "low_stability": "The ground shifts. What feels solid one week may feel uncertain the next."
     }
     MOVE_MAP = {
-        "attraction": "Explore shared experiences to deepen beyond initial pull.",
-        "stability": "Discuss long-term goals to leverage structural alignment.",
-        "repair": "Address small tensions early — your repair capacity supports it.",
-        "structural_similarity": "Share perspectives on areas of divergence to expand mutual understanding.",
+        "attraction": "Spend time doing things together — not just talking. Shared experiences deepen what's already there.",
+        "stability": "Talk about where this is heading. You have the foundation — now build on it intentionally.",
+        "repair": "Don't avoid small tensions. You have the tools to handle them — use them early.",
+        "structural_similarity": "Explore the places where you're different. That's where the growth lives.",
     }
 
-    reasons = [REASON_MAP.get(top2[0][0], "Compatible force distribution detected."),
-               REASON_MAP.get(top2[1][0], "Balanced relational indices observed."),
-               f"Match confidence of {match_result['confidence_score']:.0f}% based on threshold evaluation."]
+    reasons = [REASON_MAP.get(top2[0][0], "There's real compatibility here — the numbers show it."),
+               REASON_MAP.get(top2[1][0], "The dynamic has genuine potential if both people stay engaged.")]
 
-    # Primary risk
+    # Primary risk — human language
     if compat["friction"] > 50:
         risk = RISK_MAP["friction"]
     elif compat["power_imbalance"] > 50:
@@ -853,9 +846,9 @@ def generate_explanations(compat, match_result):
     elif compat["stability"] < 50:
         risk = RISK_MAP["low_stability"]
     else:
-        risk = "No significant structural risk detected at this threshold level."
+        risk = "Nothing alarming right now — but no relationship is risk-free. Stay attentive."
 
-    next_move = MOVE_MAP.get(top2[0][0], "Begin with a structured conversation about shared interests.")
+    next_move = MOVE_MAP.get(top2[0][0], "Start with an honest conversation about what you each actually want.")
 
     return {
         "reasons": reasons,
