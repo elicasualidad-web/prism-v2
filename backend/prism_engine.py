@@ -836,22 +836,22 @@ def generate_explanations(compat, match_result):
     top2 = indices[:2]
 
     REASON_MAP = {
-        "attraction": "Pull carries real weight here — not surface chemistry, but something structurally anchored.",
+        "attraction": "The pull between you tends to carry real weight — not surface chemistry, but something that holds.",
         "stability": "At its core, this connection is stable. When friction appears, the tendency is to find a way back.",
-        "repair": "Recovery capacity is high. When friction surfaces, the dynamic tends to self-correct.",
-        "structural_similarity": "Similar internal wiring reduces the need for constant translation between you.",
+        "repair": "When friction surfaces, you tend to find your way back. That recovery capacity is one of your strengths.",
+        "structural_similarity": "You process things similarly — which means less translating, more understanding. Notice where that similarity might also keep you comfortable.",
     }
     RISK_MAP = {
-        "friction": "Friction is elevated. Under fast decisions, reactivity increases. Slower pacing tends to stabilize exchange.",
-        "power_imbalance": "Force distribution is asymmetric. Over time, the imbalance may compress one person's expression if left unaddressed.",
-        "low_repair": "Repair buffer is limited. When tension surfaces, recovery tends to take longer than expected.",
-        "low_stability": "Stability margin narrows under pressure. Without deliberate pacing, the ground shifts."
+        "friction": "Friction may rise faster than expected. When things move quickly, you might trigger each other. Slower pacing tends to help.",
+        "power_imbalance": "One of you may be carrying more. Over time, that imbalance tends to compress. Naming it opens space.",
+        "low_repair": "When things break, recovery may take longer than you expect. Being aware of that helps you be patient with each other.",
+        "low_stability": "The ground may shift under pressure. When things feel uncertain, slowing down tends to help both of you."
     }
     MOVE_MAP = {
-        "attraction": "Shared experience tends to deepen what's already present. Time together strengthens the structural pull.",
+        "attraction": "Shared experiences tend to deepen what's already between you. Doing things together — not just talking — strengthens the connection.",
         "stability": "Name the direction. It strengthens everything else.",
-        "repair": "Addressing small tensions early tends to prevent accumulation. The repair capacity supports it.",
-        "structural_similarity": "Exploring areas of divergence tends to expand range. Similar wiring benefits from deliberate novelty.",
+        "repair": "Small tensions tend to be easier to address than big ones. You have the capacity — use it early, before things accumulate.",
+        "structural_similarity": "The places where you differ may be where the most growth lives. Lean into what feels unfamiliar.",
     }
 
     reasons = [REASON_MAP.get(top2[0][0], "Structural compatibility is present across multiple indices."),
@@ -868,7 +868,7 @@ def generate_explanations(compat, match_result):
     else:
         risk = "No immediate fault line. The foundation is solid. Attention keeps it strong."
 
-    next_move = MOVE_MAP.get(top2[0][0], "Direct communication tends to reduce ambiguity. Clarity supports forward movement.")
+    next_move = MOVE_MAP.get(top2[0][0], "Saying what you mean — clearly and kindly — tends to reduce the ambiguity that builds between you.")
 
     return {
         "reasons": reasons,
