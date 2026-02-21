@@ -82,7 +82,40 @@ export default function Dashboard() {
           </div>
         )}
 
-        {/* Daily Matches */}
+        {/* Today's Picks */}
+        {dailyPicks.length > 0 && (
+          <div className="mb-10 animate-fade-in-delay-1">
+            <div className="flex items-center gap-2 mb-4">
+              <Sparkles className="w-5 h-5 text-[#C9A830]" strokeWidth={1.5} />
+              <h2 className="text-xl font-normal text-[#2D2A26]">Today's Picks</h2>
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] ml-2">Refreshes daily</span>
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+              {dailyPicks.map(pick => (
+                <button key={pick.user_id} onClick={() => navigate(`/match/${pick.user_id}`)}
+                  data-testid={`daily-pick-${pick.user_id}`}
+                  className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-4 text-left hover:-translate-y-0.5 hover:shadow-md transition-all prism-shadow">
+                  <div className="flex items-center gap-2 mb-2">
+                    <div className="w-8 h-8 rounded-lg overflow-hidden border border-[#EAE5DD] bg-[#F4EFE7] flex items-center justify-center text-xs text-[#8C8882]">
+                      {pick.picture ? <img src={pick.picture} alt="" className="w-full h-full object-cover" /> : pick.display_name?.charAt(0)}
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-sm font-medium text-[#2D2A26] truncate">{pick.display_name}</p>
+                      {pick.city && <p className="text-[10px] text-[#8C8882] truncate">{pick.city}</p>}
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <ArchetypeSymbol type={pick.match_type} size={14} />
+                    <span className="text-[10px] text-[#5C5852] truncate">{pick.match_type}</span>
+                  </div>
+                  <div className="mt-1.5 text-lg font-mono font-medium text-[#2D2A26]">{pick.score}</div>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* People Near You */}
         <div className="animate-fade-in-delay-2">
           <div className="flex items-center justify-between mb-6">
             <div>
