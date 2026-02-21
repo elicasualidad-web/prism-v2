@@ -1,11 +1,41 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
+import { api } from '../lib/api';
 import { Button } from '../components/ui/button';
-import { ArrowRight, Sparkles, Shield, Compass } from 'lucide-react';
+import { Input } from '../components/ui/input';
+import { Label } from '../components/ui/label';
+import { ArrowRight, Sparkles, Shield, Compass, LogIn } from 'lucide-react';
+import { toast } from 'sonner';
 
 const PASTEL_COLORS = ['#F4B6B6', '#F6C8A8', '#F6E6A8', '#BFD8C1', '#B7D3F2', '#C9C3F5', '#E2B6D5'];
 
 export default function Landing() {
-  const { login } = useAuth();
+  const { login, setUser } = useAuth();
+  const navigate = useNavigate();
+  const [showLogin, setShowLogin] = useState(false);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [loggingIn, setLoggingIn] = useState(false);
+
+  const handleEmailLogin = async (e) => {
+    e.preventDefault();
+    if (!email || !password) return;
+    setLoggingIn(true);
+    try {
+      const user = await api.emailLogin(email, password);
+      setUser(user);
+      if (user.onboarded) {
+        navigate('/dashboard', { replace: true });
+      } else {
+        navigate('/onboarding', { replace: true });
+      }
+    } catch (err) {
+      toast.error(err.message || 'Login failed');
+    } finally {
+      setLoggingIn(false);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-[#F6F3ED]" data-testid="landing-page">
