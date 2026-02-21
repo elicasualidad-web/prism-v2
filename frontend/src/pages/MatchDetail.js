@@ -235,17 +235,17 @@ export default function MatchDetail() {
                 </div>
               ))}
             </div>
-            {/* Risk anchor — interpretation of high scores */}
+            {/* Risk anchor — human interpretation */}
             <div className="mt-4 bg-[#F4EFE7] rounded-lg p-3">
-              <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-1">Risk Even In High Scores</p>
+              <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-1">Worth Watching</p>
               <p className="text-xs text-[#5C5852]">
                 {indices.structural_similarity > 70 && indices.friction < 30
-                  ? 'Mirror amplification risk — similarity means unregulated patterns get amplified in both directions.'
+                  ? 'You\'re very alike — which feels easy now, but means bad habits get amplified too. Stay honest about what you\'re both avoiding.'
                   : indices.attraction > 80 && indices.stability < 60
-                  ? 'Chemistry without structure — high pull with low stability creates hot-cold cycling.'
+                  ? 'The chemistry is strong but the ground isn\'t solid yet. Without structure, this becomes a hot-cold cycle.'
                   : indices.repair > 80 && indices.friction > 40
-                  ? 'Repair dependency — strong recovery masks a pattern that keeps recurring.'
-                  : 'Monitor friction trajectory — low friction now doesn\'t guarantee low friction under stress.'}
+                  ? 'You\'re great at fixing things — but that can become a reason to keep breaking them. Focus on prevention, not just recovery.'
+                  : 'Things look stable now — but stability isn\'t permanent. Keep checking in before small things become patterns.'}
               </p>
             </div>
           </div>
