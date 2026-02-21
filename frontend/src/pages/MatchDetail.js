@@ -144,31 +144,52 @@ export default function MatchDetail() {
             </div>
           </div>
 
-          {/* Match Type Badge — primary labeled, secondary explained */}
-          <div className="mt-6 flex items-center gap-3 flex-wrap">
-            <div className="flex items-center gap-2">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882]">Primary</span>
-              <span
-                className="px-4 py-2 rounded-full text-sm font-medium border"
-                style={{ backgroundColor: matchColor + '30', borderColor: matchColor, color: '#2D2A26' }}
-              >
-                {match.primary_match_type}
-              </span>
-            </div>
-            {match.secondary_match_type && (
-              <div className="flex items-center gap-2">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882]">Near boundary</span>
-                <span className="px-3 py-1.5 rounded-full text-xs border border-[#EAE5DD] text-[#5C5852]">
-                  {match.secondary_match_type}
-                </span>
+          {/* Match Type Selector — primary/secondary/tertiary + shadow toggles */}
+          {(() => {
+            const allTypes = match.all_types || [];
+            const selected = activeType || match.primary_match_type;
+            const selectedInfo = data.all_match_info?.[selected] || match_info || {};
+            const selectedColor = selectedInfo.accent || matchColor;
+            const qualified = allTypes.filter(t => t.qualifies);
+            const unqualified = allTypes.filter(t => !t.qualifies);
+
+            return (
+              <div className="mt-6">
+                {/* Top 3 — Primary, Secondary, Tertiary */}
+                <div className="flex items-center gap-2 flex-wrap mb-3">
+                  <TypePill name={match.primary_match_type} label="Primary" active={selected === match.primary_match_type}
+                    color={matchColor} onClick={() => setActiveType(null)} />
+                  {match.secondary_match_type && (
+                    <TypePill name={match.secondary_match_type} label="Secondary" active={selected === match.secondary_match_type}
+                      color={data.all_match_info?.[match.secondary_match_type]?.accent || '#EAE5DD'} onClick={() => setActiveType(match.secondary_match_type)} />
+                  )}
+                  {match.tertiary_match_type && (
+                    <TypePill name={match.tertiary_match_type} label="Third" active={selected === match.tertiary_match_type}
+                      color={data.all_match_info?.[match.tertiary_match_type]?.accent || '#EAE5DD'} onClick={() => setActiveType(match.tertiary_match_type)} />
+                  )}
+                </div>
+                {/* Shadow toggles — remaining types */}
+                <div className="flex flex-wrap gap-1.5">
+                  {allTypes.filter(t => t.type !== match.primary_match_type && t.type !== match.secondary_match_type && t.type !== match.tertiary_match_type).map(t => (
+                    <button key={t.type} onClick={() => setActiveType(t.type)}
+                      className={`px-2.5 py-1 rounded-full text-[10px] transition-all border ${
+                        selected === t.type
+                          ? 'border-[#2D2A26] bg-[#2D2A26] text-white'
+                          : t.qualifies
+                            ? 'border-[#EAE5DD] bg-[#FAF8F4] text-[#5C5852] hover:border-[#2D2A26]/40'
+                            : 'border-[#EAE5DD] bg-transparent text-[#B0AAA2] hover:text-[#5C5852] hover:border-[#EAE5DD]'
+                      }`}>
+                      {t.type}
+                    </button>
+                  ))}
+                </div>
+                {/* Active type tagline */}
+                {selectedInfo?.tagline && (
+                  <p className="text-[#5C5852] mt-3 italic">"{selectedInfo.tagline}"</p>
+                )}
               </div>
-            )}
-          </div>
-          {match_info?.tagline && (
-            <p className="text-[#5C5852] mt-3 italic">
-              "{match_info.tagline}"
-            </p>
-          )}
+            );
+          })()}
 
           {/* Emotional Weather — feeling language, no numbers */}
           {data.plutchik && (
