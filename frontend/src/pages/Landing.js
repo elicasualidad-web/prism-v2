@@ -110,29 +110,56 @@ export default function Landing() {
         <div className="max-w-5xl mx-auto">
           <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-6 text-center">What You Learn</p>
           <div className="grid md:grid-cols-3 gap-5">
+      {/* What Prism Reads — clean, visual, no bullet lists */}
+      <section className="py-12 px-6">
+        <div className="max-w-4xl mx-auto">
+          <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-2 text-center">What Prism Reads</p>
+          <p className="text-sm text-[#5C5852] mb-8 text-center">Every dynamic is measured across 7 dimensions, 3 behavioral lenses, and a deeper structural layer.</p>
+
+          {/* 7 Indices — visual row */}
+          <div className="grid grid-cols-4 md:grid-cols-7 gap-3 mb-8">
             {[
-              { title: 'How You Move Together', items: ['Attraction — how strong the pull feels', 'Friction — how easily you trigger each other', 'Steadiness — how grounded the connection is', 'Balance — whether the power feels equal', 'Reconnection — how well you recover after conflict', 'Similarity — how alike your inner wiring is', 'Alignment — do you want the same future?'], color: '#B7D3F2' },
-              { title: 'How You Show Up', items: ['Closeness — how much intimacy each of you wants', 'Friendship pace — how you bond socially', 'Build together — how you collaborate in real life'], color: '#BFD8C1' },
-              { title: 'The Deeper Pattern', items: ['Your attachment style', 'Your conflict pattern', 'Your power dynamic', 'What strengthens this bond', 'What slowly weakens it', 'The honest truth'], color: '#C9C3F5' },
-            ].map((f, i) => (
-              <div key={i} className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 prism-shadow">
-                <div className="w-2 h-8 rounded-full mb-4" style={{ backgroundColor: f.color }} />
-                <h3 className="text-sm font-medium text-[#2D2A26] mb-3">{f.title}</h3>
-                <ul className="space-y-1.5">
-                  {f.items.map((item, j) => (
-                    <li key={j} className="text-xs text-[#5C5852] flex items-start gap-2">
-                      <span className="w-1 h-1 rounded-full bg-[#8C8882] mt-1.5 flex-shrink-0" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
+              { name: 'Attraction', tip: 'How strong the pull feels', color: '#F4B6B6' },
+              { name: 'Friction', tip: 'How easily you trigger each other', color: '#F6C8A8' },
+              { name: 'Stability', tip: 'How grounded the connection is', color: '#BFD8C1' },
+              { name: 'Reconnection', tip: 'How well you recover after friction', color: '#B7D3F2' },
+              { name: 'Similarity', tip: 'How alike your inner patterns are', color: '#C9C3F5' },
+              { name: 'Balance', tip: 'Whether the dynamic feels equal', color: '#E2B6D5' },
+              { name: 'Alignment', tip: 'Do you want the same future?', color: '#D4C89E' },
+            ].map(idx => (
+              <div key={idx.name} className="group relative bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-3 text-center hover:border-[#2D2A26]/20 transition-colors cursor-help">
+                <div className="w-3 h-3 rounded-full mx-auto mb-2" style={{ backgroundColor: idx.color }} />
+                <p className="text-[10px] font-medium text-[#2D2A26]">{idx.name}</p>
+                <div className="absolute -top-8 left-1/2 -translate-x-1/2 bg-[#2D2A26] text-[#FAF8F4] text-[10px] px-2.5 py-1 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-10">
+                  {idx.tip}
+                </div>
               </div>
             ))}
+          </div>
+
+          {/* 3 Lenses + Deeper Pattern — compact row */}
+          <div className="grid md:grid-cols-2 gap-4">
+            <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-4">
+              <p className="text-xs font-medium text-[#2D2A26] mb-2">How You Show Up</p>
+              <div className="flex gap-3">
+                {['Closeness', 'Friendship pace', 'Build together'].map(p => (
+                  <span key={p} className="text-[10px] text-[#5C5852] px-2 py-1 rounded-full bg-[#F4EFE7]">{p}</span>
+                ))}
+              </div>
+            </div>
+            <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-4">
+              <p className="text-xs font-medium text-[#2D2A26] mb-2">The Deeper Pattern</p>
+              <div className="flex flex-wrap gap-2">
+                {['Attachment style', 'Conflict pattern', 'Power dynamic', 'What strengthens it', 'What weakens it', 'The honest truth'].map(p => (
+                  <span key={p} className="text-[10px] text-[#5C5852] px-2 py-1 rounded-full bg-[#F4EFE7]">{p}</span>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Archetype Deck */}
+      {/* The 13 Dynamics — grid only, click to expand into card */}
       <section className="py-12 px-6 bg-[#F4EFE7]" data-testid="archetype-deck">
         <div className="max-w-5xl mx-auto">
           <ArchetypeDeck />
