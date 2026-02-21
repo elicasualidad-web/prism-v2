@@ -375,7 +375,9 @@ async def discover(user=Depends(get_current_user), mode: str = "intimacy",
             "match_tagline": match_info.get("tagline", ""),
             "connection_status": conn_status,
             "time_accuracy": time_accuracy,
-            "exposure_level": cand_exposure
+            "exposure_level": cand_exposure,
+            "is_celebrity": cand.get("is_celebrity", False),
+            "is_claimed": cand.get("claimed_by") is not None,
         }
         # Apply exposure filter for vibe users
         if cand_exposure == "vibe" and not is_connected:
