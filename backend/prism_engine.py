@@ -617,54 +617,47 @@ def _fallback_distance(compat, thresholds):
 
 def classify_match(compat, sun_a=None, sun_b=None):
     """
-    Classify a match into one of 13 canon types.
-    Implements Math Spec Section 9.
+    Classify a match. Returns primary + secondary + tertiary + all 13 ranked.
     """
     qualified = []
+    all_ranked = []
 
     for type_name in CANON_ORDER:
         mt = MATCH_TYPES[type_name]
-        if mt["conditions"](compat):
-            # Extra check for Dreamer & Doer
-            if mt.get("extra_check") == "sun_alignment":
-                if sun_a is not None and sun_b is not None:
-                    if abs(sun_a - sun_b) > 20:
-                        continue
-                else:
-                    continue
-            confidence = _compute_confidence(compat, MATCH_THRESHOLDS[type_name])
-            if confidence >= 0:
-                qualified.append((type_name, confidence))
+        passes = mt["conditions"](compat)
+        if passes and mt.get("extra_check") == "sun_alignment":
+            if sun_a is None or sun_b is None or abs(sun_a - sun_b) > 20:
+                passes = False
 
-    if not qualified:
-        # Fallback: find nearest match type
-        best_type = None
-        best_dist = float('inf')
-        for type_name in CANON_ORDER:
-            dist = _fallback_distance(compat, MATCH_THRESHOLDS[type_name])
-            if dist < best_dist:
-                best_dist = dist
-                best_type = type_name
-        confidence = max(0, 50 - best_dist)
-        return {
-            "primary_match_type": best_type,
-            "secondary_match_type": None,
-            "confidence_score": round(confidence, 2),
-            "classification_version": CLASSIFICATION_VERSION
-        }
+        confidence = _compute_confidence(compat, MATCH_THRESHOLDS[type_name])
+        dist = _fallback_distance(compat, MATCH_THRESHOLDS[type_name])
+        proximity = max(0, round(100 - dist, 1))
 
-    # Sort by confidence descending
+        if passes and confidence >= 0:
+            qualified.append((type_name, confidence))
+
+        all_ranked.append({"type": type_name, "qualifies": passes and confidence >= 0, "proximity": proximity})
+
+    # Sort qualified by canonical order
     qualified.sort(key=lambda x: (CANON_ORDER.index(x[0]), -x[1]))
 
-    primary = qualified[0]
-    secondary = None
-    if len(qualified) > 1 and (primary[1] - qualified[1][1]) <= 10:
-        secondary = qualified[1]
+    # Sort all by proximity descending for the unqualified ones
+    all_ranked.sort(key=lambda x: (-1 if x["qualifies"] else 0, -x["proximity"]))
+
+    primary = qualified[0] if len(qualified) > 0 else None
+    secondary = qualified[1] if len(qualified) > 1 else None
+    tertiary = qualified[2] if len(qualified) > 2 else None
+
+    if not primary:
+        best = max(all_ranked, key=lambda x: x["proximity"])
+        primary = (best["type"], best["proximity"])
 
     return {
         "primary_match_type": primary[0],
         "secondary_match_type": secondary[0] if secondary else None,
+        "tertiary_match_type": tertiary[0] if tertiary else None,
         "confidence_score": round(primary[1], 2),
+        "all_types": all_ranked,
         "classification_version": CLASSIFICATION_VERSION
     }
 
