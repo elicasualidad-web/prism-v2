@@ -58,6 +58,13 @@ export const api = {
   // User search
   searchUsers: (q) => request(`/users/search?q=${encodeURIComponent(q)}&limit=20`),
 
+  // Profile claims
+  claimProfile: (profileUserId, message) => request(`/profiles/${profileUserId}/claim`, { method: 'POST', body: JSON.stringify({ message }) }),
+  getClaimStatus: (profileUserId) => request(`/profiles/${profileUserId}/claim-status`),
+  getPendingClaims: () => request('/claims/pending'),
+  approveClaim: (claimId) => request(`/admin/claims/${claimId}/approve`, { method: 'POST' }),
+  rejectClaim: (claimId) => request(`/admin/claims/${claimId}/reject`, { method: 'POST' }),
+
   // Messages
   sendMessage: (convId, content) => request(`/messages/${convId}/send`, { method: 'POST', body: JSON.stringify({ content }) }),
   getMessages: (convId) => request(`/messages/${convId}`),
