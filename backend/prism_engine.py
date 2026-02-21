@@ -426,13 +426,14 @@ def compute_compatibility(forces_a, forces_b):
     # Map correlation [-1, 1] to [0, 100]
     structural_similarity = (pearson + 1.0) * 50.0
 
-    # Attraction Index (symmetric) — unchanged
-    cross_1 = 100.0 - abs(pf_a["Venus"] - pf_b["Mars"])
-    cross_2 = 100.0 - abs(pf_b["Venus"] - pf_a["Mars"])
-    moon_align = 100.0 - abs(pf_a["Moon"] - pf_b["Moon"])
+    # Attraction Index — scaled so median ~50, not ~80
+    # Use max(0, 100 - 2*diff) so a difference of 50 = 0, difference of 0 = 100
+    cross_1 = max(0.0, 100.0 - 2.0 * abs(pf_a["Venus"] - pf_b["Mars"]))
+    cross_2 = max(0.0, 100.0 - 2.0 * abs(pf_b["Venus"] - pf_a["Mars"]))
+    moon_align = max(0.0, 100.0 - 2.0 * abs(pf_a["Moon"] - pf_b["Moon"]))
     attraction = 0.35 * cross_1 + 0.35 * cross_2 + 0.30 * moon_align
 
-    # Friction Index — use ALL 9 planets for broader sensitivity, weight activation planets higher
+    # Friction Index — amplified by 2.5x for real spread
     friction_components = [
         0.20 * abs(pf_a["Mars"] - pf_b["Mars"]),
         0.15 * abs(pf_a["Saturn"] - pf_b["Saturn"]),
@@ -444,23 +445,23 @@ def compute_compatibility(forces_a, forces_b):
         0.06 * abs(pf_a["Jupiter"] - pf_b["Jupiter"]),
         0.06 * abs(pf_a["Ketu"] - pf_b["Ketu"]),
     ]
-    friction = sum(friction_components)
+    friction = sum(friction_components) * 2.5
 
     # Stability Index
-    saturn_balance = 100.0 - abs(pf_a["Saturn"] - pf_b["Saturn"])
+    saturn_balance = max(0.0, 100.0 - 2.0 * abs(pf_a["Saturn"] - pf_b["Saturn"]))
     stability = 0.50 * saturn_balance + 0.50 * structural_similarity
 
-    # Power Imbalance Index — remove the 300 floor, use mean of totals
+    # Power Imbalance Index — amplified
     total_a = sum(vals_a)
     total_b = sum(vals_b)
     mean_total = (total_a + total_b) / 2.0
-    denom = max(mean_total, 100.0)  # Floor at 100 to avoid division issues
-    power_imbalance = (abs(total_a - total_b) / denom) * 100.0
+    denom = max(mean_total, 100.0)
+    power_imbalance = (abs(total_a - total_b) / denom) * 150.0
 
-    # Repair Coefficient — unchanged
-    repair = (0.40 * (100.0 - abs(pf_a["Moon"] - pf_b["Moon"])) +
-              0.30 * (100.0 - abs(pf_a["Mercury"] - pf_b["Mercury"])) +
-              0.30 * (100.0 - abs(pf_a["Jupiter"] - pf_b["Jupiter"])))
+    # Repair Coefficient — scaled to spread
+    repair = (0.40 * max(0.0, 100.0 - 2.0 * abs(pf_a["Moon"] - pf_b["Moon"])) +
+              0.30 * max(0.0, 100.0 - 2.0 * abs(pf_a["Mercury"] - pf_b["Mercury"])) +
+              0.30 * max(0.0, 100.0 - 2.0 * abs(pf_a["Jupiter"] - pf_b["Jupiter"])))
 
     # Clamp all to 0-100
     def clamp(v):
