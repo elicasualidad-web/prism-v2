@@ -34,143 +34,74 @@ function MiniMeter({ value, color }) {
   );
 }
 
-export default function ArchetypeDeck() {
-  const [activeIdx, setActiveIdx] = useState(0);
-  const [flipped, setFlipped] = useState(null);
-  const scrollRef = useRef(null);
 
-  const scrollTo = (idx) => {
-    setActiveIdx(idx);
-    setFlipped(null);
-    scrollRef.current?.children[idx]?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-  };
+export default function ArchetypeDeck() {
+  const [flipped, setFlipped] = useState(null);
 
   return (
     <div>
-      {/* Header */}
       <div className="text-center mb-6">
         <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-2">The 13 Dynamics</p>
         <p className="text-sm text-[#5C5852]">A shared vocabulary for how relationships tend to move.</p>
       </div>
 
-      {/* Carousel */}
-      <div className="relative">
-        <div ref={scrollRef}
-          className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 px-8 scrollbar-hide"
-          style={{ scrollbarWidth: 'none', msOverflowStyle: 'none', WebkitOverflowScrolling: 'touch' }}
-          onScroll={(e) => {
-            const el = e.target;
-            const cardW = 320;
-            const idx = Math.round(el.scrollLeft / cardW);
-            if (idx !== activeIdx) { setActiveIdx(idx); setFlipped(null); }
-          }}>
-          {DYNAMICS.map((d, i) => (
-            <div key={d.name} className="snap-center flex-shrink-0" style={{ width: 300 }}>
-              <div className="relative" style={{ perspective: 800, height: 380 }}>
-                <div className={`w-full h-full transition-all duration-300 ${i === activeIdx ? 'scale-100' : 'scale-[0.92] opacity-70'}`}
-                  style={{ transformStyle: 'preserve-3d', transform: flipped === i ? 'rotateY(180deg)' : 'rotateY(0)' }}>
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        {DYNAMICS.map((d, i) => (
+          <div key={d.name} className="cursor-pointer" onClick={() => setFlipped(flipped === i ? null : i)}>
+            <div style={{ perspective: 800, height: flipped === i ? 340 : 200 }} className="transition-all duration-300">
+              <div className="w-full h-full transition-transform duration-300"
+                style={{ transformStyle: 'preserve-3d', transform: flipped === i ? 'rotateY(180deg)' : 'rotateY(0)' }}>
 
-                  {/* FRONT */}
-                  <div className="absolute inset-0 rounded-2xl border border-[#EAE5DD] bg-[#FAF8F4] p-5 cursor-pointer prism-shadow flex flex-col"
-                    style={{ backfaceVisibility: 'hidden' }}
-                    onClick={() => setFlipped(flipped === i ? null : i)}>
-                    <div className="w-3 h-3 rounded-full mb-3" style={{ backgroundColor: d.color, boxShadow: `0 0 12px ${d.color}50` }} />
-                    <h3 className="text-lg font-medium text-[#2D2A26] mb-1">{d.name}</h3>
-                    <p className="text-xs text-[#5C5852] mb-4 leading-relaxed">{d.essence}</p>
-
-                    {/* 7 mini arc meters */}
-                    <div className="grid grid-cols-4 gap-x-3 gap-y-1.5 mb-4">
-                      {[
-                        { l: 'Attraction', v: d.meters.a, c: '#F4B6B6' },
-                        { l: 'Friction', v: d.meters.f, c: '#F6C8A8' },
-                        { l: 'Stability', v: d.meters.s, c: '#BFD8C1' },
-                        { l: 'Reconnect', v: d.meters.r, c: '#B7D3F2' },
-                        { l: 'Similarity', v: d.meters.si, c: '#C9C3F5' },
-                        { l: 'Balance', v: d.meters.b, c: '#E2B6D5' },
-                        { l: 'Alignment', v: d.meters.al, c: '#D4C89E' },
-                      ].map(m => (
-                        <div key={m.l} className="flex flex-col items-center">
-                          <MiniMeter value={m.v} color={m.c} />
-                          <span className="text-[7px] text-[#8C8882] mt-0.5">{m.l}</span>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* Conversation prompt as hook */}
-                    <div className="bg-[#F4EFE7] rounded-lg px-3 py-2.5 mt-auto">
-                      <p className="text-[10px] text-[#2D2A26] italic leading-relaxed">"{d.prompt}"</p>
-                    </div>
-
-                    <p className="text-[8px] text-[#B0AAA2] text-center mt-2">Tap to explore</p>
+                {/* FRONT — compact grid card */}
+                <div className="absolute inset-0 rounded-xl border border-[#EAE5DD] bg-[#FAF8F4] p-4 prism-shadow hover:-translate-y-0.5 hover:prism-shadow-md transition-all"
+                  style={{ backfaceVisibility: 'hidden' }}>
+                  <div className="flex items-center gap-2 mb-2">
+                    <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: d.color }} />
+                    <span className="text-sm font-medium text-[#2D2A26]">{d.name}</span>
                   </div>
+                  <p className="text-[10px] text-[#5C5852] leading-relaxed mb-3">{d.essence}</p>
+                  {/* 7 mini bars */}
+                  <div className="flex gap-0.5 mb-2">
+                    {[d.meters.a, d.meters.f, d.meters.s, d.meters.r, d.meters.si, d.meters.b, d.meters.al].map((v, j) => (
+                      <div key={j} className="flex-1 h-1.5 bg-[#EAE5DD] rounded-full overflow-hidden">
+                        <div className="h-full rounded-full" style={{ width: `${v}%`, backgroundColor: ['#F4B6B6','#F6C8A8','#BFD8C1','#B7D3F2','#C9C3F5','#E2B6D5','#D4C89E'][j] }} />
+                      </div>
+                    ))}
+                  </div>
+                  {/* Prompt as hook */}
+                  <p className="text-[9px] text-[#8C8882] italic">"{d.prompt}"</p>
+                </div>
 
-                  {/* BACK */}
-                  <div className="absolute inset-0 rounded-2xl border border-[#EAE5DD] bg-[#FAF8F4] p-5 cursor-pointer prism-shadow flex flex-col"
-                    style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
-                    onClick={() => setFlipped(null)}>
-                    <div className="w-3 h-3 rounded-full mb-2" style={{ backgroundColor: d.color }} />
-                    <h3 className="text-base font-medium text-[#2D2A26] mb-3">{d.name}</h3>
-
-                    <div className="space-y-3 flex-1">
-                      <div>
-                        <p className="text-[8px] font-mono uppercase tracking-wider text-[#8C8882] mb-0.5">Feels like</p>
-                        <p className="text-xs text-[#2D2A26]">{d.feels}</p>
-                      </div>
-                      <div>
-                        <p className="text-[8px] font-mono uppercase tracking-wider text-[#8C8882] mb-0.5">Watch for</p>
-                        {d.watch.map((w, j) => <p key={j} className="text-[10px] text-[#5C5852]">· {w}</p>)}
-                      </div>
-                      <div>
-                        <p className="text-[8px] font-mono uppercase tracking-wider text-[#8C8882] mb-0.5">Try this</p>
-                        {d.tips.map((t, j) => <p key={j} className="text-[10px] text-[#5C5852]">· {t}</p>)}
-                      </div>
-                      <div className="bg-[#F4EFE7] rounded-lg px-3 py-2">
-                        <p className="text-[8px] font-mono uppercase tracking-wider text-[#8C8882] mb-0.5">Vedic lens</p>
-                        <p className="text-[10px] text-[#5C5852]">{d.vedic}</p>
-                      </div>
+                {/* BACK — expanded details */}
+                <div className="absolute inset-0 rounded-xl border border-[#EAE5DD] bg-[#FAF8F4] p-4 prism-shadow overflow-auto"
+                  style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}>
+                  <div className="flex items-center gap-2 mb-2">
+                    <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: d.color }} />
+                    <span className="text-xs font-medium text-[#2D2A26]">{d.name}</span>
+                  </div>
+                  <div className="space-y-2">
+                    <div>
+                      <p className="text-[8px] font-mono uppercase tracking-wider text-[#8C8882]">Feels like</p>
+                      <p className="text-[10px] text-[#2D2A26]">{d.feels}</p>
                     </div>
-
-                    <p className="text-[8px] text-[#B0AAA2] text-center mt-2">Tap to flip back</p>
+                    <div>
+                      <p className="text-[8px] font-mono uppercase tracking-wider text-[#8C8882]">Watch for</p>
+                      {d.watch.map((w, j) => <p key={j} className="text-[10px] text-[#5C5852]">· {w}</p>)}
+                    </div>
+                    <div>
+                      <p className="text-[8px] font-mono uppercase tracking-wider text-[#8C8882]">Try this</p>
+                      {d.tips.map((t, j) => <p key={j} className="text-[10px] text-[#5C5852]">· {t}</p>)}
+                    </div>
+                    <div className="bg-[#F4EFE7] rounded-lg px-2 py-1.5">
+                      <p className="text-[8px] font-mono uppercase tracking-wider text-[#8C8882]">Vedic lens</p>
+                      <p className="text-[9px] text-[#5C5852]">{d.vedic}</p>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Dot navigation */}
-      <div className="flex justify-center gap-1.5 mt-4">
-        {DYNAMICS.map((d, i) => (
-          <button key={i} onClick={() => scrollTo(i)}
-            className={`w-2 h-2 rounded-full transition-all ${i === activeIdx ? 'scale-125' : 'opacity-40'}`}
-            style={{ backgroundColor: d.color }} />
+          </div>
         ))}
-      </div>
-
-      {/* Grid below */}
-      <div className="mt-10">
-        <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-4 text-center">All 13 at a glance</p>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
-          {DYNAMICS.map((d, i) => (
-            <button key={d.name} onClick={() => { scrollTo(i); window.scrollTo({ top: document.querySelector('[data-testid="archetype-deck"]')?.offsetTop - 80, behavior: 'smooth' }); }}
-              className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-3 text-left hover:-translate-y-0.5 hover:prism-shadow transition-all">
-              <div className="flex items-center gap-2 mb-1.5">
-                <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: d.color }} />
-                <span className="text-xs font-medium text-[#2D2A26]">{d.name}</span>
-              </div>
-              <p className="text-[10px] text-[#5C5852] leading-relaxed mb-2">{d.essence}</p>
-              {/* Mini meter row */}
-              <div className="flex gap-0.5">
-                {[d.meters.a, d.meters.f, d.meters.s, d.meters.r, d.meters.si, d.meters.b, d.meters.al].map((v, j) => (
-                  <div key={j} className="flex-1 h-1 bg-[#EAE5DD] rounded-full overflow-hidden">
-                    <div className="h-full rounded-full" style={{ width: `${v}%`, backgroundColor: ['#F4B6B6','#F6C8A8','#BFD8C1','#B7D3F2','#C9C3F5','#E2B6D5','#D4C89E'][j] }} />
-                  </div>
-                ))}
-              </div>
-            </button>
-          ))}
-        </div>
       </div>
     </div>
   );
