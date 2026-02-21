@@ -65,6 +65,17 @@ Prism is a relationship intelligence platform. It takes birth data, runs it thro
 3. **Exposure Policy Enforcement**: Ghost users hidden from discover, Vibe users show rounded indices, Dynamics users show full data
 4. **Time Accuracy Badge**: Shows "Exact Time", "Estimated Time", or "Unknown Time" on PersonCards and MatchCards
 
+## Feature Updates (Feb 21, 2026 - Phase 3)
+5. **7th Index — Alignment**: Added and integrated across engine, UI, cards, and archetype deck
+6. **Archetype Deck Redesign**: Replaced accordion with flippable card grid (13 dynamics, front/back flip interaction)
+7. **Rainbow Index Colors**: Pride-themed palette for 7 compatibility indices, pastel colors for match types
+8. **Emotional Weather (Plutchik)**: Integrated Plutchik Wheel emotional states into compatibility views
+9. **Profile Claiming Flow**: Registration-through-claim via shared link for pre-seeded profiles
+10. **Natal Chart Viewer**: Custom HTML/CSS renderer (not SVG) for maximum visibility
+11. **Group Dynamics (Circles)**: Full circle creation, member selection, coherence, role identification
+12. **UI/UX Humanization**: Multiple "roast" iterations refining copy, layout, and interaction patterns
+13. **Archetype Symbols**: 13 unique minimal geometric SVG symbols for each relationship archetype, integrated across Landing page (ArchetypeDeck), Discover page (PrismCard), MatchDetail (TypePills), MatchTypeProfile (header icon), and Hero Snapshot (badge)
+
 ## Prioritized Backlog
 
 ### P0 (Critical)
