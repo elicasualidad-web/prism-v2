@@ -134,9 +134,10 @@ export default function Dashboard() {
           ) : (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
               {dailyMatches.map(match => (
-                <MatchCard
+                <PrismCard
                   key={match.user_id}
                   match={match}
+                  matchInfo={match.match_info || {}}
                   onClick={() => navigate(`/match/${match.user_id}`)}
                 />
               ))}
