@@ -5,11 +5,12 @@
 import { useState } from 'react';
 
 const SIGN_NAMES = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+const SIGN_SHORT = ['Ari','Tau','Gem','Can','Leo','Vir','Lib','Sco','Sag','Cap','Aqu','Pis'];
 const SIGN_GLYPHS = ['\u2648','\u2649','\u264A','\u264B','\u264C','\u264D','\u264E','\u264F','\u2650','\u2651','\u2652','\u2653'];
 
 const PLANET_COLORS = {
-  Sun: '#D4A843', Moon: '#93B8E0', Mercury: '#A8C4A0', Venus: '#D4A0B8',
-  Mars: '#D4A08A', Jupiter: '#B8A0D4', Saturn: '#8C9098', Rahu: '#7B82B8', Ketu: '#A890B8',
+  Sun: '#C4942E', Moon: '#6A9BC4', Mercury: '#7BA87A', Venus: '#C47A9E',
+  Mars: '#C47A5A', Jupiter: '#8A7AB8', Saturn: '#6A6E78', Rahu: '#5A62A0', Ketu: '#8A6AA0',
 };
 
 const PLANET_GLYPHS = {
@@ -18,46 +19,60 @@ const PLANET_GLYPHS = {
 };
 
 const ASPECT_ANGLES = [
-  { angle: 0, name: 'conjunction', type: 'neutral', orb: 8 },
   { angle: 60, name: 'sextile', type: 'harmonic', orb: 6 },
   { angle: 90, name: 'square', type: 'tension', orb: 7 },
   { angle: 120, name: 'trine', type: 'harmonic', orb: 8 },
   { angle: 180, name: 'opposition', type: 'tension', orb: 8 },
 ];
-
-const ASPECT_COLORS = { harmonic: '#BFD8C1', tension: '#D4A0B8', neutral: '#DDD8D0' };
+const ASPECT_COLORS = { harmonic: '#8CB89A', tension: '#C47A9E', neutral: '#C4BFB8' };
 
 function polar(cx, cy, r, angleDeg) {
   const rad = (angleDeg - 90) * Math.PI / 180;
   return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
 }
 
-export default function NatalChart({ chartData, size = 500, showForceOverlay = false }) {
+export default function NatalChart({ chartData, size = 460, showForceOverlay = false }) {
   const [showAspects, setShowAspects] = useState(false);
   const [hoveredPlanet, setHoveredPlanet] = useState(null);
-  const [viewMode, setViewMode] = useState('classic'); // classic | minimal | grid
+  const [viewMode, setViewMode] = useState('classic');
 
   if (!chartData?.planets) return null;
 
   const cx = size / 2;
   const cy = size / 2;
-  const outerR = size / 2 - 20;
-  const signR = outerR - 30;    // inner edge of sign band
-  const houseR = signR - 8;     // house number ring
-  const planetR = signR - 45;   // planet placement ring
-  const innerR = signR - 80;    // inner circle
+  const outerR = size / 2 - 16;
+  const signBandOuter = outerR;
+  const signBandInner = outerR - 34;
+  const planetR = signBandInner - 40;
+  const innerR = signBandInner - 80;
 
   const lagnaSign = chartData.lagna_sign;
-  // In whole-sign: sign 1 starts at lagna_sign. ASC degree within that sign.
-  // Rotate so house 1 (lagna sign) is at the left (180°)
-  const ascOffset = lagnaSign * 30;
 
-  function signAngle(signIndex) {
-    return ((signIndex - lagnaSign) * 30 + 180) % 360;
+  function signStartAngle(signIndex) {
+    return ((signIndex - lagnaSign) * 30 + 180 + 360) % 360;
   }
 
   function lonToAngle(lon) {
-    return (lon - ascOffset + 180) % 360;
+    const offset = lagnaSign * 30;
+    return ((lon - offset + 180) % 360 + 360) % 360;
+  }
+
+  // Spread overlapping planets
+  function spreadPlanets(planets) {
+    const placed = planets.map(p => ({ ...p, renderAngle: lonToAngle(p.longitude) }));
+    placed.sort((a, b) => a.renderAngle - b.renderAngle);
+    const minGap = 14;
+    for (let pass = 0; pass < 3; pass++) {
+      for (let i = 0; i < placed.length; i++) {
+        const next = placed[(i + 1) % placed.length];
+        let diff = (next.renderAngle - placed[i].renderAngle + 360) % 360;
+        if (diff < minGap && diff > 0) {
+          placed[i].renderAngle = (placed[i].renderAngle - (minGap - diff) / 2 + 360) % 360;
+          next.renderAngle = (next.renderAngle + (minGap - diff) / 2) % 360;
+        }
+      }
+    }
+    return placed;
   }
 
   // Grid view
@@ -74,11 +89,11 @@ export default function NatalChart({ chartData, size = 500, showForceOverlay = f
               <div className="flex items-center justify-center gap-1.5 mb-1">
                 <span style={{ color: PLANET_COLORS[p.name] }} className="text-lg">{PLANET_GLYPHS[p.name]}</span>
                 <span className="text-xs font-medium text-[#2D2A26]">{p.name}</span>
-                {p.retrograde && <span className="text-[9px] text-[#D4A08A]">R</span>}
+                {p.retrograde && <span className="text-[9px] text-[#C47A5A] font-mono">R</span>}
               </div>
               <p className="text-[10px] text-[#5C5852]">{p.sign_name} {p.degree.toFixed(1)}°</p>
               <p className="text-[10px] text-[#8C8882]">House {p.house} · {p.dignity}</p>
-              {showForceOverlay && <p className="text-xs font-mono text-[#2D2A26] mt-1">{p.force}</p>}
+              {showForceOverlay && <p className="text-xs font-mono font-medium text-[#2D2A26] mt-1">{p.force}</p>}
             </div>
           ))}
         </div>
@@ -86,18 +101,19 @@ export default function NatalChart({ chartData, size = 500, showForceOverlay = f
     );
   }
 
+  const placedPlanets = spreadPlanets(chartData.planets);
+  const isMinimal = viewMode === 'minimal';
+
   // Compute aspects
   const aspects = [];
   if (showAspects) {
-    const planets = chartData.planets;
-    for (let i = 0; i < planets.length; i++) {
-      for (let j = i + 1; j < planets.length; j++) {
-        const diff = Math.abs(planets[i].longitude - planets[j].longitude) % 360;
+    for (let i = 0; i < placedPlanets.length; i++) {
+      for (let j = i + 1; j < placedPlanets.length; j++) {
+        const diff = Math.abs(placedPlanets[i].longitude - placedPlanets[j].longitude) % 360;
         const shortDiff = Math.min(diff, 360 - diff);
         for (const asp of ASPECT_ANGLES) {
-          if (asp.angle === 0) continue; // skip conjunctions for cleanliness
           if (Math.abs(shortDiff - asp.angle) <= asp.orb) {
-            aspects.push({ a: planets[i], b: planets[j], type: asp.type, name: asp.name });
+            aspects.push({ a: placedPlanets[i], b: placedPlanets[j], type: asp.type });
             break;
           }
         }
@@ -105,97 +121,105 @@ export default function NatalChart({ chartData, size = 500, showForceOverlay = f
     }
   }
 
-  const isMinimal = viewMode === 'minimal';
-
   return (
     <div data-testid="natal-chart">
-      <div className="flex items-center gap-2 mb-3">
+      <div className="flex items-center gap-2 mb-3 flex-wrap">
         <ViewToggle viewMode={viewMode} setViewMode={setViewMode} />
-        <label className="flex items-center gap-1.5 text-[10px] text-[#8C8882] cursor-pointer">
-          <input type="checkbox" checked={showAspects} onChange={e => setShowAspects(e.target.checked)} className="w-3 h-3" />
+        <label className="flex items-center gap-1.5 text-[10px] text-[#8C8882] cursor-pointer select-none">
+          <input type="checkbox" checked={showAspects} onChange={e => setShowAspects(e.target.checked)} className="w-3 h-3 accent-[#2D2A26]" />
           Aspects
         </label>
-        <span className="text-[10px] text-[#8C8882]">ASC: {SIGN_NAMES[lagnaSign]}</span>
+        <span className="text-[10px] text-[#8C8882] font-mono">ASC: {SIGN_NAMES[lagnaSign]}</span>
       </div>
 
-      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="mx-auto">
-        {/* Background */}
-        <circle cx={cx} cy={cy} r={outerR} fill="#FAF8F4" stroke="#EAE5DD" strokeWidth={1} />
+      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="mx-auto block">
+        {/* Outer background */}
+        <circle cx={cx} cy={cy} r={outerR} fill="#FAF8F4" stroke="#D8D3CB" strokeWidth={1} />
 
-        {/* Sign segments */}
+        {/* Sign band background */}
         {Array.from({ length: 12 }, (_, i) => {
-          const startA = signAngle(i);
-          const endA = signAngle(i + 1);
-          const mid = startA + 15;
-          const p1o = polar(cx, cy, outerR, startA);
-          const p1i = polar(cx, cy, signR, startA);
-          const labelPos = polar(cx, cy, (outerR + signR) / 2, mid);
-          const isLagna = i === lagnaSign;
+          const startA = signStartAngle(i);
+          const endA = signStartAngle(i + 1);
+          const s1 = polar(cx, cy, signBandOuter, startA);
+          const s2 = polar(cx, cy, signBandOuter, endA);
+          const i1 = polar(cx, cy, signBandInner, startA);
+          const i2 = polar(cx, cy, signBandInner, endA);
+          const large = 0;
+          const fill = i % 2 === 0 ? '#F0EBE3' : '#FAF8F4';
+          const d = `M ${s1.x} ${s1.y} A ${signBandOuter} ${signBandOuter} 0 ${large} 1 ${s2.x} ${s2.y} L ${i2.x} ${i2.y} A ${signBandInner} ${signBandInner} 0 ${large} 0 ${i1.x} ${i1.y} Z`;
+          return <path key={`band-${i}`} d={d} fill={fill} stroke="#D8D3CB" strokeWidth={0.5} />;
+        })}
+
+        {/* Sign glyphs + names */}
+        {Array.from({ length: 12 }, (_, i) => {
+          const mid = signStartAngle(i) + 15;
+          const glyphPos = polar(cx, cy, (signBandOuter + signBandInner) / 2 + 2, mid);
+          const isAsc = i === lagnaSign;
           return (
             <g key={`sign-${i}`}>
-              <line x1={p1o.x} y1={p1o.y} x2={p1i.x} y2={p1i.y} stroke="#EAE5DD" strokeWidth={0.5} />
+              <text x={glyphPos.x} y={glyphPos.y} textAnchor="middle" dominantBaseline="middle"
+                fill={isAsc ? '#2D2A26' : '#8C8882'} fontSize={isAsc ? 13 : 11}
+                fontWeight={isAsc ? '700' : '400'}>
+                {SIGN_GLYPHS[i]}
+              </text>
               {!isMinimal && (
-                <text x={labelPos.x} y={labelPos.y} textAnchor="middle" dominantBaseline="middle"
-                  fill={isLagna ? '#2D2A26' : '#8C8882'} fontSize={isLagna ? 11 : 9}
-                  fontWeight={isLagna ? '600' : '400'} fontFamily="Inter, sans-serif">
-                  {SIGN_GLYPHS[i]}
+                <text x={glyphPos.x} y={glyphPos.y + 11} textAnchor="middle" dominantBaseline="middle"
+                  fill="#B0AAA2" fontSize={7} fontFamily="Inter, sans-serif">
+                  {SIGN_SHORT[i]}
                 </text>
               )}
             </g>
           );
         })}
 
-        {/* Inner circles */}
-        <circle cx={cx} cy={cy} r={signR} fill="none" stroke="#EAE5DD" strokeWidth={0.5} />
-        <circle cx={cx} cy={cy} r={innerR} fill="none" stroke="#EAE5DD" strokeWidth={0.5} strokeDasharray="2,4" />
+        {/* Inner circle */}
+        <circle cx={cx} cy={cy} r={signBandInner} fill="none" stroke="#D8D3CB" strokeWidth={0.5} />
+        <circle cx={cx} cy={cy} r={innerR} fill="none" stroke="#EAE5DD" strokeWidth={0.5} strokeDasharray="3,5" />
 
         {/* House numbers */}
         {!isMinimal && Array.from({ length: 12 }, (_, i) => {
-          const mid = signAngle(lagnaSign) + i * 30 + 15;
-          const pos = polar(cx, cy, houseR, (i * 30 + 195) % 360);
+          const mid = signStartAngle(lagnaSign) + i * 30 + 15;
+          const pos = polar(cx, cy, signBandInner - 12, (i * 30 + 195) % 360);
           return (
             <text key={`house-${i}`} x={pos.x} y={pos.y} textAnchor="middle" dominantBaseline="middle"
-              fill="#C4BFB8" fontSize={8} fontFamily="JetBrains Mono, monospace">
+              fill="#C4BFB8" fontSize={9} fontFamily="JetBrains Mono, monospace">
               {i + 1}
             </text>
           );
         })}
 
-        {/* ASC marker */}
+        {/* ASC arrow */}
         {(() => {
-          const ascAngle = 180; // ASC is always at left in this layout
-          const p1 = polar(cx, cy, outerR + 2, ascAngle);
-          const p2 = polar(cx, cy, outerR - 12, ascAngle);
+          const a1 = polar(cx, cy, signBandOuter + 4, 180);
+          const a2 = polar(cx, cy, signBandInner - 4, 180);
           return (
             <g>
-              <line x1={p1.x} y1={p1.y} x2={p2.x} y2={p2.y} stroke="#2D2A26" strokeWidth={1.5} />
-              <text x={p1.x - 16} y={p1.y} textAnchor="middle" dominantBaseline="middle"
-                fill="#2D2A26" fontSize={9} fontWeight="600" fontFamily="JetBrains Mono, monospace">
-                ASC
-              </text>
+              <line x1={a1.x} y1={a1.y} x2={a2.x} y2={a2.y} stroke="#2D2A26" strokeWidth={2} />
+              <text x={a1.x - 18} y={a1.y + 1} textAnchor="middle" dominantBaseline="middle"
+                fill="#2D2A26" fontSize={8} fontWeight="700" fontFamily="JetBrains Mono, monospace">ASC</text>
             </g>
           );
         })()}
 
         {/* Aspect lines */}
         {aspects.map((asp, i) => {
-          const aPos = polar(cx, cy, planetR, lonToAngle(asp.a.longitude));
-          const bPos = polar(cx, cy, planetR, lonToAngle(asp.b.longitude));
+          const aPos = polar(cx, cy, planetR, asp.a.renderAngle);
+          const bPos = polar(cx, cy, planetR, asp.b.renderAngle);
           return (
             <line key={`asp-${i}`} x1={aPos.x} y1={aPos.y} x2={bPos.x} y2={bPos.y}
-              stroke={ASPECT_COLORS[asp.type]} strokeWidth={0.7} opacity={0.4}
-              strokeDasharray={asp.type === 'tension' ? '3,3' : 'none'} />
+              stroke={ASPECT_COLORS[asp.type]} strokeWidth={0.8} opacity={0.5}
+              strokeDasharray={asp.type === 'tension' ? '4,3' : 'none'} />
           );
         })}
 
         {/* Planets */}
-        {chartData.planets.map(p => {
-          const angle = lonToAngle(p.longitude);
-          const pos = polar(cx, cy, planetR, angle);
+        {placedPlanets.map(p => {
+          const pos = polar(cx, cy, planetR, p.renderAngle);
           const color = PLANET_COLORS[p.name];
-          const forceScale = showForceOverlay ? 0.3 + (p.force / 100) * 0.7 : 1;
-          const glowR = showForceOverlay ? 4 + (p.force / 100) * 12 : 0;
-          const isHovered = hoveredPlanet === p.name;
+          const forceOpacity = showForceOverlay ? 0.4 + (p.force / 100) * 0.6 : 1;
+          const glowR = showForceOverlay ? 6 + (p.force / 100) * 16 : 0;
+          const isHov = hoveredPlanet === p.name;
+          const dotR = isHov ? 7 : 5;
 
           return (
             <g key={p.name}
@@ -203,32 +227,35 @@ export default function NatalChart({ chartData, size = 500, showForceOverlay = f
               onMouseLeave={() => setHoveredPlanet(null)}
               style={{ cursor: 'pointer' }}>
               {/* Force glow */}
-              {showForceOverlay && glowR > 0 && (
-                <circle cx={pos.x} cy={pos.y} r={glowR} fill={color} opacity={0.15} />
-              )}
+              {showForceOverlay && <circle cx={pos.x} cy={pos.y} r={glowR} fill={color} opacity={0.12} />}
               {/* Planet dot */}
-              <circle cx={pos.x} cy={pos.y} r={isHovered ? 6 : 4} fill={color}
-                stroke="#FAF8F4" strokeWidth={1.5} opacity={forceScale} />
-              {/* Glyph */}
-              <text x={pos.x} y={pos.y - 10} textAnchor="middle" fill={color}
-                fontSize={isMinimal ? 14 : 11} fontFamily="serif">
+              <circle cx={pos.x} cy={pos.y} r={dotR} fill={color} stroke="#FAF8F4" strokeWidth={2} opacity={forceOpacity} />
+              {/* Glyph above */}
+              <text x={pos.x} y={pos.y - 13} textAnchor="middle" fill={color}
+                fontSize={14} fontWeight="600" opacity={forceOpacity}>
                 {PLANET_GLYPHS[p.name]}
               </text>
-              {/* Retrograde */}
-              {p.retrograde && (
-                <text x={pos.x + 8} y={pos.y - 6} fill="#D4A08A" fontSize={7} fontFamily="JetBrains Mono">R</text>
+              {/* Name + degree below */}
+              {!isMinimal && (
+                <text x={pos.x} y={pos.y + 14} textAnchor="middle" fill="#5C5852"
+                  fontSize={7} fontFamily="JetBrains Mono, monospace">
+                  {p.name.slice(0, 3)} {p.degree.toFixed(0)}°{p.retrograde ? 'R' : ''}
+                </text>
               )}
               {/* Hover tooltip */}
-              {isHovered && (
+              {isHov && (
                 <g>
-                  <rect x={pos.x + 12} y={pos.y - 28} width={120} height={52} rx={6}
-                    fill="#FAF8F4" stroke="#EAE5DD" strokeWidth={0.5} />
-                  <text x={pos.x + 18} y={pos.y - 14} fill="#2D2A26" fontSize={10} fontWeight="600" fontFamily="Inter">{p.name}</text>
-                  <text x={pos.x + 18} y={pos.y} fill="#5C5852" fontSize={9} fontFamily="Inter">
+                  <rect x={pos.x > cx ? pos.x - 130 : pos.x + 14} y={pos.y - 32} width={116} height={56} rx={8}
+                    fill="#2D2A26" opacity={0.92} />
+                  <text x={pos.x > cx ? pos.x - 72 : pos.x + 72} y={pos.y - 16} textAnchor="middle"
+                    fill="#FAF8F4" fontSize={11} fontWeight="600" fontFamily="Inter">{p.name}</text>
+                  <text x={pos.x > cx ? pos.x - 72 : pos.x + 72} y={pos.y} textAnchor="middle"
+                    fill="#C4BFB8" fontSize={9} fontFamily="Inter">
                     {p.sign_name} {p.degree.toFixed(1)}° · H{p.house}
                   </text>
-                  <text x={pos.x + 18} y={pos.y + 14} fill="#8C8882" fontSize={8} fontFamily="Inter">
-                    {p.dignity}{p.retrograde ? ' · Retrograde' : ''}{showForceOverlay ? ` · Force: ${p.force}` : ''}
+                  <text x={pos.x > cx ? pos.x - 72 : pos.x + 72} y={pos.y + 14} textAnchor="middle"
+                    fill="#8C8882" fontSize={8} fontFamily="Inter">
+                    {p.dignity}{p.retrograde ? ' · Rx' : ''}{showForceOverlay ? ` · ${p.force}` : ''}
                   </text>
                 </g>
               )}
@@ -249,7 +276,7 @@ function ViewToggle({ viewMode, setViewMode }) {
         { key: 'grid', label: 'Grid' },
       ].map(v => (
         <button key={v.key} onClick={() => setViewMode(v.key)}
-          className={`px-2 py-0.5 rounded text-[9px] font-mono transition-colors ${
+          className={`px-2.5 py-1 rounded text-[9px] font-mono transition-colors ${
             viewMode === v.key ? 'bg-[#2D2A26] text-[#FAF8F4]' : 'bg-[#F4EFE7] text-[#8C8882] hover:text-[#2D2A26]'
           }`}>
           {v.label}
