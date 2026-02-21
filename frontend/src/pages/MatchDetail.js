@@ -165,6 +165,37 @@ export default function MatchDetail() {
               "{match_info.tagline}"
             </p>
           )}
+
+          {/* Emotional Weather — compact in header */}
+          {data.plutchik && (
+            <div className="mt-4 pt-4 border-t border-[#EAE5DD]">
+              <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-2">Emotional Weather</p>
+              <div className="grid md:grid-cols-2 gap-3">
+                <div>
+                  <p className="text-[10px] text-[#8C8882] mb-1">When working:</p>
+                  <div className="flex items-center gap-2">
+                    {data.plutchik.good_state?.top?.map(([emo, score]) => (
+                      <span key={emo} className="text-xs text-[#2D2A26] font-medium capitalize">{emo} <span className="font-mono text-[#8C8882]">{Math.round(score)}</span></span>
+                    ))}
+                    {data.plutchik.good_state?.dyads?.[0] && (
+                      <span className="text-[10px] text-[#5C5852]">= {data.plutchik.good_state.dyads[0][0]}</span>
+                    )}
+                  </div>
+                </div>
+                <div>
+                  <p className="text-[10px] text-[#8C8882] mb-1">Under stress:</p>
+                  <div className="flex items-center gap-2">
+                    {data.plutchik.stress_state?.top?.map(([emo, score]) => (
+                      <span key={emo} className="text-xs text-[#2D2A26] font-medium capitalize">{emo} <span className="font-mono text-[#8C8882]">{Math.round(score)}</span></span>
+                    ))}
+                    {data.plutchik.stress_state?.dyads?.[0] && (
+                      <span className="text-[10px] text-[#5C5852]">= {data.plutchik.stress_state.dyads[0][0]}</span>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Compatibility Indices + Risk Anchor */}
