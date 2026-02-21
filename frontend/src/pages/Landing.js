@@ -332,6 +332,7 @@ function HeroSnapshot() {
     { label: 'Reconnection', val: d.indices?.reconnection || 0, color: '#B7D3F2', tip: 'How well you recover after friction' },
     { label: 'Similarity', val: d.indices?.similarity || 0, color: '#C9C3F5', tip: 'How alike your inner patterns are' },
     { label: 'Balance', val: d.indices?.balance || 0, color: '#E2B6D5', tip: 'Whether the dynamic feels equal' },
+    { label: 'Alignment', val: d.indices?.alignment || 0, color: '#D4C89E', tip: 'Do you want the same future?' },
   ];
 
   return (
