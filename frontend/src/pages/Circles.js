@@ -1,0 +1,202 @@
+import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../contexts/AuthContext';
+import { api } from '../lib/api';
+import Navigation from '../components/Navigation';
+import { Button } from '../components/ui/button';
+import { Input } from '../components/ui/input';
+import { Label } from '../components/ui/label';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '../components/ui/dialog';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
+import { Plus, Users, Target, Zap, AlertTriangle } from 'lucide-react';
+import { toast } from 'sonner';
+
+const THREAD_TEMPLATES = [
+  { value: 'plan', label: 'Plan', icon: '01' },
+  { value: 'decide', label: 'Decide', icon: '02' },
+  { value: 'build', label: 'Build', icon: '03' },
+  { value: 'resolve', label: 'Resolve', icon: '04' },
+  { value: 'sync', label: 'Sync', icon: '05' },
+  { value: 'share', label: 'Share', icon: '06' },
+];
+
+export default function Circles() {
+  const { user } = useAuth();
+  const navigate = useNavigate();
+  const [circles, setCircles] = useState([]);
+  const [connections, setConnections] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [circleName, setCircleName] = useState('');
+  const [selectedMembers, setSelectedMembers] = useState([]);
+  const [showCreate, setShowCreate] = useState(false);
+
+  useEffect(() => {
+    Promise.all([api.getCircles(), api.getConnections()]).then(([c, conn]) => {
+      setCircles(c);
+      setConnections(conn);
+    }).finally(() => setLoading(false));
+  }, []);
+
+  const handleCreateCircle = async () => {
+    if (!circleName.trim() || selectedMembers.length === 0) {
+      toast.error('Name and at least one member required');
+      return;
+    }
+    try {
+      await api.createCircle(circleName, selectedMembers);
+      toast.success('Circle created');
+      setShowCreate(false);
+      setCircleName('');
+      setSelectedMembers([]);
+      const c = await api.getCircles();
+      setCircles(c);
+    } catch (e) { toast.error(e.message); }
+  };
+
+  const toggleMember = (id) => {
+    setSelectedMembers(prev =>
+      prev.includes(id) ? prev.filter(m => m !== id) : [...prev, id]
+    );
+  };
+
+  return (
+    <div className="min-h-screen bg-[#F6F3ED]" data-testid="circles-page">
+      <Navigation />
+      <main className="max-w-4xl mx-auto px-6 py-8">
+        <div className="flex items-center justify-between mb-8 animate-fade-in">
+          <div>
+            <h1 className="text-4xl font-normal text-[#2D2A26] tracking-tight" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+              Collab Circles
+            </h1>
+            <p className="text-[#5C5852] mt-1">Small groups with computed coherence dynamics.</p>
+          </div>
+          <Dialog open={showCreate} onOpenChange={setShowCreate}>
+            <DialogTrigger asChild>
+              <Button data-testid="create-circle-btn" className="bg-[#2D2A26] text-[#FAF8F4] rounded-lg gap-2">
+                <Plus className="w-4 h-4" strokeWidth={1.5} /> New Circle
+              </Button>
+            </DialogTrigger>
+            <DialogContent className="bg-[#FAF8F4] border-[#EAE5DD] rounded-2xl">
+              <DialogHeader>
+                <DialogTitle className="text-2xl font-normal" style={{ fontFamily: 'Cormorant Garamond, serif' }}>Create Circle</DialogTitle>
+              </DialogHeader>
+              <div className="space-y-4 mt-4">
+                <div>
+                  <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">Circle Name</Label>
+                  <Input
+                    data-testid="circle-name-input"
+                    value={circleName}
+                    onChange={e => setCircleName(e.target.value)}
+                    placeholder="e.g., Project Alpha Team"
+                    className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg"
+                  />
+                </div>
+                <div>
+                  <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">Add Members (from connections)</Label>
+                  <div className="space-y-2 max-h-48 overflow-y-auto">
+                    {connections.map(conn => (
+                      <button
+                        key={conn.other_user?.user_id}
+                        onClick={() => toggleMember(conn.other_user?.user_id)}
+                        className={`w-full flex items-center gap-3 p-3 rounded-lg border transition-colors ${
+                          selectedMembers.includes(conn.other_user?.user_id)
+                            ? 'border-[#2D2A26] bg-[#F6F3ED]'
+                            : 'border-[#EAE5DD] hover:border-[#2D2A26]/30'
+                        }`}
+                      >
+                        <div className="w-8 h-8 rounded-lg overflow-hidden border border-[#EAE5DD]">
+                          {conn.other_user?.picture ? (
+                            <img src={conn.other_user.picture} alt="" className="w-full h-full object-cover" />
+                          ) : (
+                            <div className="w-full h-full bg-[#F4EFE7] flex items-center justify-center text-xs text-[#8C8882]">
+                              {conn.other_user?.display_name?.charAt(0)}
+                            </div>
+                          )}
+                        </div>
+                        <span className="text-sm text-[#2D2A26]">{conn.other_user?.display_name}</span>
+                      </button>
+                    ))}
+                    {connections.length === 0 && (
+                      <p className="text-sm text-[#8C8882] py-4 text-center">Connect with others first to add them to circles.</p>
+                    )}
+                  </div>
+                </div>
+                <Button
+                  data-testid="confirm-create-circle"
+                  onClick={handleCreateCircle}
+                  className="w-full bg-[#2D2A26] text-[#FAF8F4] rounded-lg"
+                  disabled={selectedMembers.length === 0}
+                >
+                  Create Circle ({selectedMembers.length + 1} members)
+                </Button>
+              </div>
+            </DialogContent>
+          </Dialog>
+        </div>
+
+        {loading ? (
+          <div className="flex justify-center py-12">
+            <div className="w-6 h-6 border-2 border-[#2D2A26] border-t-transparent rounded-full animate-spin" />
+          </div>
+        ) : circles.length === 0 ? (
+          <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-12 text-center prism-shadow">
+            <Users className="w-10 h-10 text-[#8C8882] mx-auto mb-4" strokeWidth={1.5} />
+            <h3 className="text-xl font-medium text-[#2D2A26] mb-2" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+              No circles yet
+            </h3>
+            <p className="text-sm text-[#5C5852]">Create a circle with 2-6 members to compute group dynamics.</p>
+          </div>
+        ) : (
+          <div className="grid md:grid-cols-2 gap-5">
+            {circles.map(circle => (
+              <div
+                key={circle.circle_id}
+                className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 prism-shadow hover:-translate-y-1 hover:prism-shadow-md transition-all duration-300 cursor-pointer"
+                onClick={() => navigate(`/circles/${circle.circle_id}`)}
+                data-testid={`circle-${circle.circle_id}`}
+              >
+                <h3 className="text-xl font-medium text-[#2D2A26] mb-3" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+                  {circle.name}
+                </h3>
+                {/* Member avatars */}
+                <div className="flex -space-x-2 mb-4">
+                  {circle.members_info?.slice(0, 6).map((m, i) => (
+                    <div key={m.user_id} className="w-8 h-8 rounded-full overflow-hidden border-2 border-[#FAF8F4]">
+                      {m.picture ? (
+                        <img src={m.picture} alt="" className="w-full h-full object-cover" />
+                      ) : (
+                        <div className="w-full h-full bg-[#F4EFE7] flex items-center justify-center text-xs text-[#8C8882]">
+                          {m.display_name?.charAt(0)}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                  <div className="w-8 h-8 rounded-full bg-[#F4EFE7] border-2 border-[#FAF8F4] flex items-center justify-center text-xs text-[#8C8882]">
+                    {circle.members?.length || 0}
+                  </div>
+                </div>
+                {/* Coherence metrics */}
+                {circle.coherence && (
+                  <div className="grid grid-cols-3 gap-3 text-center">
+                    <div>
+                      <div className="text-lg font-medium text-[#2D2A26]">{Math.round(circle.coherence.group_coherence)}</div>
+                      <div className="text-xs text-[#8C8882] uppercase tracking-wide">Coherence</div>
+                    </div>
+                    <div>
+                      <div className="text-lg font-medium text-[#2D2A26]">{Math.round(circle.coherence.power_imbalance)}</div>
+                      <div className="text-xs text-[#8C8882] uppercase tracking-wide">Imbalance</div>
+                    </div>
+                    <div>
+                      <div className="text-lg font-medium text-[#2D2A26]">{Math.round(circle.coherence.stability_risk)}</div>
+                      <div className="text-xs text-[#8C8882] uppercase tracking-wide">Risk</div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+      </main>
+    </div>
+  );
+}
