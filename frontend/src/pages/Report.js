@@ -77,6 +77,17 @@ export default function Report() {
         </div>
 
         {/* Sections */}
+        {/* Emotional Weather */}
+        {data.plutchik && (
+          <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 md:p-8 prism-shadow mb-6 animate-fade-in">
+            <div className="flex items-center gap-3 mb-5">
+              <div className="w-2 h-8 rounded-full bg-[#F6E6A8]" />
+              <h2 className="text-xl font-medium text-[#2D2A26] tracking-tight">Emotional weather</h2>
+            </div>
+            <EmotionalWeather plutchik={data.plutchik} />
+          </div>
+        )}
+
         <div className="space-y-6">
           {sections.map((sec, idx) => (
             <ReportSection key={sec.id} section={sec} index={idx} />
