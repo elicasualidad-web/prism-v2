@@ -59,6 +59,12 @@ Prism is a relationship intelligence platform. It takes birth data, runs it thro
 - Frontend: 95% pass rate
 - Overall: 93% pass rate
 
+## Feature Updates (Feb 21, 2026 - Phase 2)
+1. **Geolocation Auto-fill**: City search endpoint with 120+ cities, auto-fills lat/lng/timezone on onboarding
+2. **Snapshot Sharing**: Immutable compatibility cards at public `/snapshot/{id}` URLs — derived intelligence only, no raw birth data
+3. **Exposure Policy Enforcement**: Ghost users hidden from discover, Vibe users show rounded indices, Dynamics users show full data
+4. **Time Accuracy Badge**: Shows "Exact Time", "Estimated Time", or "Unknown Time" on PersonCards and MatchCards
+
 ## Prioritized Backlog
 
 ### P0 (Critical)
