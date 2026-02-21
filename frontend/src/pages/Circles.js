@@ -66,9 +66,9 @@ export default function Circles() {
         <div className="flex items-center justify-between mb-8 animate-fade-in">
           <div>
             <h1 className="text-4xl font-normal text-[#2D2A26] tracking-tight">
-              Collab Circles
+              Circles
             </h1>
-            <p className="text-[#5C5852] mt-1">Small groups with computed coherence dynamics.</p>
+            <p className="text-[#5C5852] mt-1">See how any group of 2–7 people actually moves together.</p>
           </div>
           <Dialog open={showCreate} onOpenChange={setShowCreate}>
             <DialogTrigger asChild>
