@@ -255,10 +255,10 @@ export default function Landing() {
 const STATIC_SNAPSHOT = {
   person_a: { name: 'You', initial: '?', picture: '' },
   person_b: { name: 'Them', initial: '?', picture: '' },
-  match_type: 'High Heat',
-  tagline: 'You feel everything with this person.',
-  indices: { pull: 82, tension: 57, stability: 38, repair: 51 },
-  match_color: '#F4B6B6',
+  match_type: null,
+  tagline: null,
+  indices: { pull: 50, tension: 50, stability: 50, repair: 50 },
+  match_color: '#EAE5DD',
 };
 
 function HeroSnapshot() {
