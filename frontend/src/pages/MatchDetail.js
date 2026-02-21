@@ -297,11 +297,39 @@ export default function MatchDetail() {
 
         {/* About this dynamic */}
         {match_info?.description && (
-          <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-8 prism-shadow">
+          <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-8 prism-shadow mb-6">
             <h3 className="text-xl font-normal text-[#2D2A26] mb-3">
               What "{match.primary_match_type}" means
             </h3>
             <p className="text-[#5C5852] leading-relaxed">{match_info.description}</p>
+          </div>
+        )}
+
+        {/* Conversation Prompts — the core differentiator */}
+        {match_info?.conversation_prompts?.length > 0 && (
+          <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-8 prism-shadow" data-testid="conversation-prompts">
+            <div className="flex items-center gap-3 mb-5">
+              <div className="w-2 h-8 rounded-full bg-[#F6E6A8]" />
+              <h3 className="text-xl font-normal text-[#2D2A26]">Start a Conversation</h3>
+            </div>
+            <p className="text-sm text-[#8C8882] mb-4">
+              These prompts are shaped by your dynamic. Try one together.
+            </p>
+            <div className="space-y-3">
+              {match_info.conversation_prompts.map((prompt, i) => (
+                <div key={i} className="p-4 rounded-xl bg-[#F6F3ED] border border-[#EAE5DD]">
+                  <p className="text-sm text-[#2D2A26] italic">"{prompt}"</p>
+                </div>
+              ))}
+            </div>
+            {/* Emotional weather reflection */}
+            {data.plutchik && (
+              <div className="mt-5 pt-4 border-t border-[#EAE5DD]">
+                <p className="text-xs text-[#8C8882] italic">
+                  When the emotional weather shifts — when joy dips or tension rises — that's often the moment to check in. Not to fix. Just to notice.
+                </p>
+              </div>
+            )}
           </div>
         )}
       </main>
