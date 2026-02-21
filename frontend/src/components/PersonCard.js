@@ -247,7 +247,7 @@ function ChartLoader({ userId }) {
           Force overlay
         </label>
       </div>
-      <NatalChart chartData={chartData} size={420} showForceOverlay={showForce} />
+      <NatalChart chartData={chartData} size={580} showForceOverlay={showForce} />
     </div>
   );
 }
