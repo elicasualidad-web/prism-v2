@@ -547,25 +547,25 @@ CANON_ORDER = [
 
 # Threshold vectors for fallback distance calculation
 MATCH_THRESHOLDS = {
-    "Steady Heat": {"min_attraction": 75, "max_friction": 30, "min_stability": 70,
-                        "max_power_imbalance": 40, "min_repair": 70, "min_structural_similarity": 65},
-    "Same Rhythm": {"min_structural_similarity": 70, "max_friction": 35, "min_stability": 60,
+    "Steady Heat": {"min_attraction": 65, "max_friction": 40, "min_stability": 60,
+                        "max_power_imbalance": 40, "min_repair": 60, "min_structural_similarity": 60},
+    "Same Rhythm": {"min_structural_similarity": 70, "max_friction": 45, "min_stability": 55,
                "max_power_imbalance": 35},
-    "Built Over Time": {"min_stability": 70, "min_repair": 70, "max_friction": 40,
+    "Built Over Time": {"min_stability": 60, "min_repair": 60, "max_friction": 50,
                      "max_power_imbalance": 40},
-    "High Heat": {"min_attraction": 70, "min_friction": 45},
-    "Feels Natural": {"min_repair": 75, "max_friction": 35, "min_attraction": 55, "min_stability": 60},
+    "High Heat": {"min_attraction": 65, "min_friction": 55},
+    "Feels Natural": {"min_repair": 65, "max_friction": 45, "min_attraction": 50, "min_stability": 55},
     "Uneven Ground": {"min_power_imbalance": 40, "min_attraction": 60},
     "Curious Together": {"min_attraction": 60, "min_structural_similarity": 35,
                       "max_structural_similarity": 65, "min_friction": 35, "max_friction": 55},
-    "We Find Our Way Back": {"min_repair": 80, "min_stability": 45, "max_stability": 70, "max_friction": 45},
+    "We Find Our Way Back": {"min_repair": 70, "min_stability": 45, "max_stability": 75, "max_friction": 55},
     "Side by Side": {"min_structural_similarity": 40, "min_attraction": 40,
                        "max_attraction": 65, "min_stability": 50},
     "Dreamer & Doer": {"min_stability": 65, "max_power_imbalance": 35},
-    "Tension Loop": {"min_friction": 50, "max_stability": 50, "max_repair": 65},
-    "We Grow Each Other": {"min_friction": 40, "max_friction": 60, "min_repair": 60,
+    "Tension Loop": {"min_friction": 65, "max_stability": 50, "max_repair": 60},
+    "We Grow Each Other": {"min_friction": 45, "max_friction": 65, "min_repair": 55,
                         "min_structural_similarity": 55},
-    "Handle with Care": {"min_attraction": 65, "max_friction": 35, "min_stability": 55, "min_repair": 55}
+    "Handle with Care": {"min_attraction": 55, "max_friction": 50, "min_stability": 50, "min_repair": 50}
 }
 
 
