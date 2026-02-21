@@ -53,7 +53,7 @@ export default function Discover() {
             <h1 className="text-4xl font-normal text-[#2D2A26] tracking-tight">
               Discover
             </h1>
-            <p className="text-[#5C5852] mt-1">Compatibility-ranked connections in your orbit.</p>
+            <p className="text-[#5C5852] mt-1">People ranked by how well you move together.</p>
           </div>
           <button
             data-testid="toggle-filters-btn"
