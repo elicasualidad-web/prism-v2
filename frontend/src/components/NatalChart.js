@@ -65,9 +65,9 @@ export default function NatalChart({ chartData, size = 580, showForceOverlay = f
       <Ctrl v={viewMode} sv={setViewMode} sa={showAsp} ssa={setShowAsp} l={L} />
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="mx-auto block" style={{background:'#F6F3ED'}}>
         {/* Rings */}
-        <circle cx={cx} cy={cy} r={R1} fill="none" stroke="#999" strokeWidth={2}/>
-        <circle cx={cx} cy={cy} r={R2} fill="none" stroke="#999" strokeWidth={1.5}/>
-        <circle cx={cx} cy={cy} r={Ri} fill="none" stroke="#BBB" strokeWidth={0.5} strokeDasharray="5,8"/>
+        <circle cx={cx} cy={cy} r={R1} fill="none" stroke="#444" strokeWidth={3}/>
+        <circle cx={cx} cy={cy} r={R2} fill="none" stroke="#444" strokeWidth={2.5}/>
+        <circle cx={cx} cy={cy} r={Ri} fill="none" stroke="#888" strokeWidth={0.5} strokeDasharray="5,8"/>
 
         {/* 12 sign dividers + labels */}
         {SIGNS.map((s, i) => {
@@ -79,13 +79,13 @@ export default function NatalChart({ chartData, size = 580, showForceOverlay = f
           const isAsc = i === L;
           return (
             <g key={`s${i}`}>
-              <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#888" strokeWidth={1.5}/>
+              <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#444" strokeWidth={2.5}/>
               <text x={lx} y={ly} textAnchor="middle" dominantBaseline="middle"
                 fill={isAsc ? '#000' : '#333'} fontSize={isAsc ? 20 : 16} fontWeight={isAsc ? '900' : '600'}
                 fontFamily="Inter, sans-serif">{s}</text>
               {viewMode !== 'minimal' && (
                 <text x={hx} y={hy} textAnchor="middle" dominantBaseline="middle"
-                  fill="#666" fontSize={12} fontFamily="JetBrains Mono, monospace">{i+1}</text>
+                  fill="#444" fontSize={12} fontFamily="JetBrains Mono, monospace">{i+1}</text>
               )}
             </g>
           );
@@ -120,14 +120,14 @@ export default function NatalChart({ chartData, size = 580, showForceOverlay = f
               <circle cx={px} cy={py} r={r} fill={c} stroke="#F6F3ED" strokeWidth={3}/>
               <text x={px} y={py-r-8} textAnchor="middle" fill={c} fontSize={22} fontWeight="800">{P_SYM[p.name]}</text>
               {viewMode !== 'minimal' && (
-                <text x={px} y={py+r+14} textAnchor="middle" fill="#222" fontSize={11} fontWeight="700" fontFamily="JetBrains Mono, monospace">
+                <text x={px} y={py+r+14} textAnchor="middle" fill="#000" fontSize={11} fontWeight="700" fontFamily="JetBrains Mono, monospace">
                   {p.degree.toFixed(0)}°{p.retrograde?'R':''}
                 </text>
               )}
               {isH && (() => {
                 const tx = px > cx ? px-145 : px+18, ty = py-40;
                 return (<g>
-                  <rect x={tx} y={ty} width={128} height={66} rx={8} fill="#222" opacity={0.95}/>
+                  <rect x={tx} y={ty} width={128} height={66} rx={8} fill="#000" opacity={0.95}/>
                   <text x={tx+64} y={ty+18} textAnchor="middle" fill="#FFF" fontSize={13} fontWeight="700">{p.name}</text>
                   <text x={tx+64} y={ty+34} textAnchor="middle" fill="#CCC" fontSize={11}>{p.sign_name} {p.degree.toFixed(1)}° · H{p.house}</text>
                   <text x={tx+64} y={ty+50} textAnchor="middle" fill="#999" fontSize={10}>{p.dignity}{p.retrograde?' · Rx':''}{showForceOverlay?` · ${p.force}`:''}</text>
