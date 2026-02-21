@@ -54,7 +54,7 @@ export default function Dashboard() {
             <h1 className="text-4xl md:text-5xl font-light text-[#2D2A26] tracking-tight">
               Welcome back{user?.display_name ? `, ${user.display_name.split(' ')[0]}` : ''}
             </h1>
-            <p className="text-[#5C5852] mt-2">Your behavioral intelligence at a glance.</p>
+            <p className="text-[#5C5852] mt-2">Here's what your profile says about how you connect.</p>
           </div>
           {pending.length > 0 && (
             <Button
@@ -81,10 +81,10 @@ export default function Dashboard() {
           <div className="flex items-center justify-between mb-6">
             <div>
               <h2 className="text-2xl font-normal text-[#2D2A26]">
-                Today's Matches
+                People Near You
               </h2>
               <p className="text-sm text-[#5C5852]">
-                Ranked by {user?.primary_mode || 'intimacy'} compatibility
+                Sorted by how well you might connect
               </p>
             </div>
             <Button
