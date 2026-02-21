@@ -48,6 +48,7 @@ function AppRouter() {
       <Route path="/messages" element={<ProtectedRoute><Messages /></ProtectedRoute>} />
       <Route path="/messages/:conversationId" element={<ProtectedRoute><Messages /></ProtectedRoute>} />
       <Route path="/settings" element={<ProtectedRoute><Settings /></ProtectedRoute>} />
+      <Route path="/snapshot/:snapshotId" element={<Snapshot />} />
     </Routes>
   );
 }
