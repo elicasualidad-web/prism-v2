@@ -253,7 +253,7 @@ export default function MatchDetail() {
           {/* Radar Chart */}
           <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 prism-shadow animate-fade-in-delay-2">
             <h3 className="text-xl font-normal text-[#2D2A26] mb-5">
-              Force Comparison
+              How Your Wiring Compares
             </h3>
             <CompatibilityRadar myForces={data.my_forces} theirForces={data.target_forces} />
           </div>
