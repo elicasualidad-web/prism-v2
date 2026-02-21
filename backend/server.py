@@ -555,6 +555,7 @@ async def get_compatibility(target_user_id: str, user=Depends(get_current_user))
         "match": compat["match"],
         "match_info": match_info,
         "secondary_info": secondary_info if secondary_info else None,
+        "all_match_info": {name: desc for name, desc in MATCH_TYPE_DESCRIPTIONS.items()},
         "explanations": compat["explanations"]
     }
 
