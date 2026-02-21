@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "name": "PRISM Humanized Voice Pack v1",
+    "version": "1.0.0",
+    "style": "human_warm_direct",
+    "placeholders": [
+      "{A}",
+      "{B}"
+    ],
+    "principles": [
+      "Keep determinism: select by keys/buckets; no free-form generation required.",
+      "Prefer verbs and lived experience over abstract nouns.",
+      "Avoid diagnostic language; use 'tends to' and 'under stress' framing.",
+      "Short by default; expandable details optional."
+    ]
+  },
+  "rules": {
+    "compatibility": "Drop-in replacement for v1 keys. Use same selection keys: loop_type, polarityKey, attachmentLabel.",
+    "persona_selection": {
+      "bonding_lines": [
+        "Pick 3 bonding lines by top buckets (BondingDepth, ExclusivityNeed, CommunicationClarity OR IntensityCharge).",
+        "Use stable hash selection per trait bucket to avoid repetition."
+      ],
+      "stress_lines": [
+        "Use attachment label to choose 2-3 stress lines."
+      ],
+      "attachment_line": [
+        "Pick 1 deterministic attachment line using stable seed."
+      ]
+    },
+    "attraction_selection": [
+      "Prefer complement_depth_space for pursuer_withdrawer/hot_cold.",
+      "Prefer shared_rhythm for high_harmony/mirror_amplification.",
+      "Prefer mystery_pull for hot_cold."
+    ]
+  }
+}

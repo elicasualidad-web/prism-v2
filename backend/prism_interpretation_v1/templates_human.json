@@ -1,0 +1,219 @@
+{
+  "meta": {
+    "name": "PRISM Humanized Voice Pack v1",
+    "version": "1.0.0",
+    "style": "human_warm_direct",
+    "placeholders": [
+      "{A}",
+      "{B}"
+    ],
+    "principles": [
+      "Keep determinism: select by keys/buckets; no free-form generation required.",
+      "Prefer verbs and lived experience over abstract nouns.",
+      "Avoid diagnostic language; use 'tends to' and 'under stress' framing.",
+      "Short by default; expandable details optional."
+    ]
+  },
+  "templates": {
+    "report_v1_human": {
+      "title_block": [
+        "No mysticism. Just the relationship mechanics — in plain human language.",
+        "",
+        "People:",
+        "\t•\t{A}",
+        "\t•\t{B}",
+        "",
+        "⸻",
+        "",
+        "🔺 {A} × {B}",
+        "",
+        "How this connection *feels*, what it tends to repeat, and what to do about it.",
+        "",
+        "⸻"
+      ],
+      "sections": [
+        {
+          "id": "core_polarity",
+          "title": "1️⃣ How you two relax",
+          "blocks": [
+            {
+              "type": "lines",
+              "source_key": "core_polarity.lines"
+            },
+            {
+              "type": "line",
+              "source_key": "core_polarity.capstone"
+            }
+          ]
+        },
+        {
+          "id": "psych_core",
+          "title": "2️⃣ How each of you bonds (and stresses)",
+          "blocks": [
+            {
+              "type": "persona",
+              "who": "A"
+            },
+            {
+              "type": "persona",
+              "who": "B"
+            }
+          ]
+        },
+        {
+          "id": "friction_pattern",
+          "title": "3️⃣ The loop you’ll accidentally repeat",
+          "blocks": [
+            {
+              "type": "line",
+              "source_key": "friction_pattern.intro"
+            },
+            {
+              "type": "steps",
+              "source_key": "loops.steps"
+            },
+            {
+              "type": "line",
+              "source_key": "loops.tagline"
+            }
+          ]
+        },
+        {
+          "id": "attraction",
+          "title": "4️⃣ What the attraction is actually about",
+          "blocks": [
+            {
+              "type": "line",
+              "source_key": "attraction.intro"
+            },
+            {
+              "type": "bullets",
+              "source_key": "attraction.bullets"
+            },
+            {
+              "type": "line",
+              "source_key": "attraction.capstone"
+            },
+            {
+              "type": "bullets",
+              "source_key": "attraction.magnetism_bullets"
+            },
+            {
+              "type": "line",
+              "source_key": "attraction.warning"
+            }
+          ]
+        },
+        {
+          "id": "scores",
+          "title": "5️⃣ Quick read",
+          "blocks": [
+            {
+              "type": "score_lines",
+              "source_key": "scores.lines"
+            }
+          ]
+        },
+        {
+          "id": "make_it_work",
+          "title": "6️⃣ If you want it to work, do this",
+          "blocks": [
+            {
+              "type": "line",
+              "source_key": "make_it_work.intro"
+            },
+            {
+              "type": "bullets",
+              "source_key": "make_it_work.bullets"
+            },
+            {
+              "type": "line",
+              "source_key": "make_it_work.capstone"
+            }
+          ]
+        },
+        {
+          "id": "breaks_it",
+          "title": "7️⃣ The fastest way this dies",
+          "blocks": [
+            {
+              "type": "line",
+              "source_key": "breaks_it.intro"
+            },
+            {
+              "type": "bullets",
+              "source_key": "breaks_it.bullets"
+            },
+            {
+              "type": "line",
+              "source_key": "breaks_it.capstone"
+            }
+          ]
+        },
+        {
+          "id": "power_dynamic",
+          "title": "8️⃣ Who ends up carrying it",
+          "blocks": [
+            {
+              "type": "lines",
+              "source_key": "power_dynamic.lines"
+            },
+            {
+              "type": "line",
+              "source_key": "power_dynamic.if_unstructured_intro"
+            },
+            {
+              "type": "bullets",
+              "source_key": "power_dynamic.if_unstructured_bullets"
+            }
+          ]
+        },
+        {
+          "id": "honest_read",
+          "title": "9️⃣ The honest read",
+          "blocks": [
+            {
+              "type": "line",
+              "source_key": "honest_read.intro"
+            },
+            {
+              "type": "bullets",
+              "source_key": "honest_read.bullets"
+            },
+            {
+              "type": "line",
+              "source_key": "honest_read.closer"
+            }
+          ]
+        },
+        {
+          "id": "one_line_truth",
+          "title": "🔟 One-line truth",
+          "blocks": [
+            {
+              "type": "line",
+              "source_key": "one_line_truth.line"
+            }
+          ]
+        }
+      ],
+      "footer": [
+        "",
+        "⸻"
+      ]
+    },
+    "persona_block_human": {
+      "format": [
+        "🧠 {NAME}",
+        "{BONDING_LINES}",
+        "",
+        "Under stress:",
+        "{STRESS_LINES}",
+        "",
+        "{ATTACHMENT_LINE}",
+        "",
+        "⸻"
+      ]
+    }
+  }
+}
