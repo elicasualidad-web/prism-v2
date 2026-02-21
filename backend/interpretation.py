@@ -524,9 +524,23 @@ def render_report(
     sections.append(section_power)
 
     # --- 9. Honest Read ---
-    hr_intro = _LIB.get("honest_read", {}).get("intro", {}).get(loop_type, "")
-    hr_bullets = _LIB.get("honest_read", {}).get("bullets", {}).get(loop_type, [])
-    hr_closer = _LIB.get("honest_read", {}).get("closer", {}).get(loop_type, "")
+    hr_intro_opts = _LIB.get("honest_read", {}).get("intro", [])
+    hr_intro = _pick_one(hr_intro_opts, _make_seed(seed_base, "hr_intro")) if hr_intro_opts else ""
+
+    # Determine honest read bullet key
+    hr_bullet_key = "drift"
+    if I["friction"] >= 55 and I["attraction"] >= 65:
+        hr_bullet_key = "charged_unstable"
+    elif I["stability"] >= 65 and I["attraction"] <= 55:
+        hr_bullet_key = "stable_low_spark"
+    elif security >= 75 and I["friction"] <= 45:
+        hr_bullet_key = "high_harmony"
+    elif I["power_imbalance"] >= 55:
+        hr_bullet_key = "power_strain"
+
+    hr_bullets = _LIB.get("honest_read", {}).get("bullets", {}).get(hr_bullet_key, [])
+    hr_closer_opts = _LIB.get("honest_read", {}).get("closer", [])
+    hr_closer = _pick_one(hr_closer_opts, _make_seed(seed_base, "hr_closer")) if hr_closer_opts else ""
 
     section_honest = {
         "id": "honest_read",
