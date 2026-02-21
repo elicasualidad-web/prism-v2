@@ -123,7 +123,7 @@ export default function Landing() {
           <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-6 text-center">What You Learn</p>
           <div className="grid md:grid-cols-3 gap-5">
             {[
-              { title: 'How You Move Together', items: ['Attraction — how strong the pull feels', 'Friction — how easily you trigger each other', 'Steadiness — how grounded the connection is', 'Balance — whether the power feels equal', 'Reconnection — how well you recover after conflict', 'Similarity — how alike your inner wiring is'], color: '#B7D3F2' },
+              { title: 'How You Move Together', items: ['Attraction — how strong the pull feels', 'Friction — how easily you trigger each other', 'Steadiness — how grounded the connection is', 'Balance — whether the power feels equal', 'Reconnection — how well you recover after conflict', 'Similarity — how alike your inner wiring is', 'Alignment — do you want the same future?'], color: '#B7D3F2' },
               { title: 'How You Show Up', items: ['Closeness — how much intimacy each of you wants', 'Friendship pace — how you bond socially', 'Build together — how you collaborate in real life'], color: '#BFD8C1' },
               { title: 'The Deeper Pattern', items: ['Your attachment style', 'Your conflict pattern', 'Your power dynamic', 'What strengthens this bond', 'What slowly weakens it', 'The honest truth'], color: '#C9C3F5' },
             ].map((f, i) => (
