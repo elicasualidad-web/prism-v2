@@ -27,8 +27,9 @@ function getStressMove(traits) {
 }
 
 export default function PersonCard({ profile, user }) {
-  if (!profile?.forces || !profile?.pillars) return null;
   const [showDetails, setShowDetails] = useState(false);
+
+  if (!profile?.forces || !profile?.pillars) return null;
 
   const forces = profile.forces;
   const pillars = profile.pillars;
