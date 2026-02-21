@@ -350,7 +350,7 @@ function HeroSnapshot() {
         </div>
         <span className="px-3 py-1 rounded-full text-[10px] font-medium border text-[#2D2A26]"
           style={{ backgroundColor: (d.match_color || '#EAE5DD') + '20', borderColor: (d.match_color || '#EAE5DD') + '60' }}>
-          {d.match_type}
+          {d.match_type || '—'}
         </span>
       </div>
 
