@@ -1,72 +1,542 @@
-from fastapi import FastAPI, APIRouter
+from fastapi import FastAPI, APIRouter, HTTPException, Request, Response, Depends
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 import os
 import logging
+import uuid
+import httpx
 from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict
-from typing import List
-import uuid
-from datetime import datetime, timezone
+from typing import List, Optional
+from datetime import datetime, timezone, timedelta
 
+from prism_engine import (
+    compute_full_profile, compute_full_compatibility,
+    compute_compatibility, compute_pillars, classify_match,
+    generate_explanations, compute_group_coherence,
+    PLANETS, MATCH_TYPE_DESCRIPTIONS, CANON_ORDER,
+    CHART_MATH_VERSION, PILLAR_MATH_VERSION, COMPATIBILITY_MATH_VERSION,
+    CLASSIFICATION_VERSION, GROUP_MATH_VERSION
+)
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
-# MongoDB connection
 mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
-# Create the main app without a prefix
 app = FastAPI()
-
-# Create a router with the /api prefix
 api_router = APIRouter(prefix="/api")
 
+logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+logger = logging.getLogger(__name__)
 
-# Define Models
-class StatusCheck(BaseModel):
-    model_config = ConfigDict(extra="ignore")  # Ignore MongoDB's _id field
-    
-    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    client_name: str
-    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+# ─── MODELS ───
 
-class StatusCheckCreate(BaseModel):
-    client_name: str
+class OnboardingInput(BaseModel):
+    birth_date: str  # ISO format YYYY-MM-DD
+    birth_time: str  # HH:MM
+    timezone: str
+    latitude: float
+    longitude: float
+    city: str
+    display_name: Optional[str] = None
+    primary_mode: str = "intimacy"  # intimacy/friendship/collaboration
+    exposure_level: str = "dynamics"  # ghost/vibe/dynamics
 
-# Add your routes to the router instead of directly to app
+class ProfileUpdate(BaseModel):
+    display_name: Optional[str] = None
+    primary_mode: Optional[str] = None
+    exposure_level: Optional[str] = None
+    bio: Optional[str] = None
+
+class ConnectionRequest(BaseModel):
+    target_user_id: str
+    message: Optional[str] = None
+
+class CircleCreate(BaseModel):
+    name: str
+    member_ids: List[str]
+
+class ThreadCreate(BaseModel):
+    circle_id: str
+    template: str  # plan/decide/build/resolve/sync/share
+    goal: str
+    status: str = "active"
+
+class MessageSend(BaseModel):
+    content: str
+
+# ─── AUTH HELPERS ───
+
+async def get_current_user(request: Request):
+    # Check cookies first, then Authorization header
+    session_token = request.cookies.get("session_token")
+    if not session_token:
+        auth_header = request.headers.get("Authorization")
+        if auth_header and auth_header.startswith("Bearer "):
+            session_token = auth_header.split(" ")[1]
+    if not session_token:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+    session = await db.user_sessions.find_one({"session_token": session_token}, {"_id": 0})
+    if not session:
+        raise HTTPException(status_code=401, detail="Invalid session")
+    expires_at = session["expires_at"]
+    if isinstance(expires_at, str):
+        expires_at = datetime.fromisoformat(expires_at)
+    if expires_at.tzinfo is None:
+        expires_at = expires_at.replace(tzinfo=timezone.utc)
+    if expires_at < datetime.now(timezone.utc):
+        raise HTTPException(status_code=401, detail="Session expired")
+    user = await db.users.find_one({"user_id": session["user_id"]}, {"_id": 0})
+    if not user:
+        raise HTTPException(status_code=401, detail="User not found")
+    return user
+
+# ─── AUTH ROUTES ───
+
+@api_router.post("/auth/session")
+async def exchange_session(request: Request, response: Response):
+    body = await request.json()
+    session_id = body.get("session_id")
+    if not session_id:
+        raise HTTPException(status_code=400, detail="session_id required")
+    async with httpx.AsyncClient() as http_client:
+        resp = await http_client.get(
+            "https://demobackend.emergentagent.com/auth/v1/env/oauth/session-data",
+            headers={"X-Session-ID": session_id}
+        )
+        if resp.status_code != 200:
+            raise HTTPException(status_code=401, detail="Invalid session_id")
+        data = resp.json()
+    email = data["email"]
+    name = data.get("name", "")
+    picture = data.get("picture", "")
+    session_token = data["session_token"]
+    existing = await db.users.find_one({"email": email}, {"_id": 0})
+    if existing:
+        user_id = existing["user_id"]
+        await db.users.update_one({"email": email}, {"$set": {"name": name, "picture": picture, "updated_at": datetime.now(timezone.utc).isoformat()}})
+    else:
+        user_id = f"user_{uuid.uuid4().hex[:12]}"
+        await db.users.insert_one({
+            "user_id": user_id, "email": email, "name": name, "picture": picture,
+            "onboarded": False, "created_at": datetime.now(timezone.utc).isoformat(),
+            "updated_at": datetime.now(timezone.utc).isoformat()
+        })
+    await db.user_sessions.delete_many({"user_id": user_id})
+    await db.user_sessions.insert_one({
+        "user_id": user_id, "session_token": session_token,
+        "expires_at": (datetime.now(timezone.utc) + timedelta(days=7)).isoformat(),
+        "created_at": datetime.now(timezone.utc).isoformat()
+    })
+    response.set_cookie(key="session_token", value=session_token, httponly=True,
+                        secure=True, samesite="none", path="/", max_age=7*24*3600)
+    user = await db.users.find_one({"user_id": user_id}, {"_id": 0})
+    return user
+
+@api_router.get("/auth/me")
+async def auth_me(user=Depends(get_current_user)):
+    return user
+
+@api_router.post("/auth/logout")
+async def logout(request: Request, response: Response):
+    session_token = request.cookies.get("session_token")
+    if session_token:
+        await db.user_sessions.delete_many({"session_token": session_token})
+    response.delete_cookie("session_token", path="/", secure=True, samesite="none")
+    return {"ok": True}
+
+# ─── PROFILE / ONBOARDING ROUTES ───
+
+@api_router.post("/profile/onboard")
+async def onboard(data: OnboardingInput, user=Depends(get_current_user)):
+    try:
+        profile = compute_full_profile(data.birth_date, data.birth_time, data.timezone, data.latitude, data.longitude)
+    except Exception as e:
+        logger.error(f"Engine computation error: {e}")
+        raise HTTPException(status_code=400, detail=f"Chart computation failed: {str(e)}")
+    now = datetime.now(timezone.utc).isoformat()
+    await db.users.update_one({"user_id": user["user_id"]}, {"$set": {
+        "onboarded": True, "birth_data_encrypted": True,
+        "city": data.city, "display_name": data.display_name or user.get("name", ""),
+        "primary_mode": data.primary_mode, "exposure_level": data.exposure_level,
+        "bio": "", "updated_at": now
+    }})
+    # Store birth data separately (encrypted at rest in production)
+    await db.birth_data.update_one(
+        {"user_id": user["user_id"]},
+        {"$set": {"user_id": user["user_id"], "birth_date": data.birth_date,
+                  "birth_time": data.birth_time, "timezone": data.timezone,
+                  "latitude": data.latitude, "longitude": data.longitude,
+                  "city": data.city, "updated_at": now}},
+        upsert=True
+    )
+    # Store force profile
+    forces_doc = {
+        "user_id": user["user_id"],
+        **profile["forces"]["forces"],
+        "chart_math_version": CHART_MATH_VERSION,
+        "computed_at": now
+    }
+    await db.planetary_force_profiles.update_one(
+        {"user_id": user["user_id"]}, {"$set": forces_doc}, upsert=True)
+    # Store pillar profile
+    pillar_doc = {
+        "user_id": user["user_id"],
+        **profile["pillars"],
+        "computed_at": now
+    }
+    await db.pillar_profiles.update_one(
+        {"user_id": user["user_id"]}, {"$set": pillar_doc}, upsert=True)
+    # Store D1 chart for reference (lagna_sign needed for display)
+    chart_meta = {
+        "user_id": user["user_id"],
+        "lagna_sign": profile["chart"]["lagna_sign"],
+        "sun_sign": profile["chart"]["D1"]["Sun"]["sign"],
+        "moon_sign": profile["chart"]["D1"]["Moon"]["sign"],
+        "chart_math_version": CHART_MATH_VERSION,
+        "computed_at": now
+    }
+    await db.chart_metadata.update_one(
+        {"user_id": user["user_id"]}, {"$set": chart_meta}, upsert=True)
+    return {"ok": True, "forces": profile["forces"]["forces"], "pillars": profile["pillars"]}
+
+@api_router.get("/profile/me")
+async def get_my_profile(user=Depends(get_current_user)):
+    forces = await db.planetary_force_profiles.find_one({"user_id": user["user_id"]}, {"_id": 0})
+    pillars = await db.pillar_profiles.find_one({"user_id": user["user_id"]}, {"_id": 0})
+    chart_meta = await db.chart_metadata.find_one({"user_id": user["user_id"]}, {"_id": 0})
+    return {
+        "user": user, "forces": forces, "pillars": pillars, "chart_meta": chart_meta
+    }
+
+@api_router.put("/profile/update")
+async def update_profile(data: ProfileUpdate, user=Depends(get_current_user)):
+    updates = {}
+    if data.display_name is not None:
+        updates["display_name"] = data.display_name
+    if data.primary_mode is not None:
+        updates["primary_mode"] = data.primary_mode
+    if data.exposure_level is not None:
+        updates["exposure_level"] = data.exposure_level
+    if data.bio is not None:
+        updates["bio"] = data.bio
+    if updates:
+        updates["updated_at"] = datetime.now(timezone.utc).isoformat()
+        await db.users.update_one({"user_id": user["user_id"]}, {"$set": updates})
+    updated = await db.users.find_one({"user_id": user["user_id"]}, {"_id": 0})
+    return updated
+
+# ─── DISCOVER ROUTES ───
+
+SIGN_NAMES = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo",
+              "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"]
+
+@api_router.get("/discover")
+async def discover(user=Depends(get_current_user), mode: str = "intimacy",
+                   city: Optional[str] = None, min_score: int = 0, limit: int = 20):
+    my_forces = await db.planetary_force_profiles.find_one({"user_id": user["user_id"]}, {"_id": 0})
+    if not my_forces:
+        raise HTTPException(status_code=400, detail="Complete onboarding first")
+    query = {"onboarded": True, "user_id": {"$ne": user["user_id"]}}
+    if city:
+        query["city"] = city
+    candidates = await db.users.find(query, {"_id": 0}).to_list(200)
+    results = []
+    for cand in candidates:
+        cand_forces = await db.planetary_force_profiles.find_one({"user_id": cand["user_id"]}, {"_id": 0})
+        if not cand_forces:
+            continue
+        cand_pillars = await db.pillar_profiles.find_one({"user_id": cand["user_id"]}, {"_id": 0})
+        cand_chart = await db.chart_metadata.find_one({"user_id": cand["user_id"]}, {"_id": 0})
+        forces_a = {"forces": {p: my_forces.get(p, 50) for p in PLANETS}}
+        forces_b = {"forces": {p: cand_forces.get(p, 50) for p in PLANETS}}
+        sun_a = my_forces.get("Sun", 50)
+        sun_b = cand_forces.get("Sun", 50)
+        compat = compute_full_compatibility(forces_a, forces_b, sun_a, sun_b)
+        pillar_key = f"{mode}_index"
+        my_pillars = await db.pillar_profiles.find_one({"user_id": user["user_id"]}, {"_id": 0})
+        pillar_score = 0
+        if my_pillars and cand_pillars:
+            pillar_score = round((my_pillars.get(pillar_key, 50) + cand_pillars.get(pillar_key, 50)) / 2, 1)
+        if pillar_score < min_score:
+            continue
+        match_info = MATCH_TYPE_DESCRIPTIONS.get(compat["match"]["primary_match_type"], {})
+        # Check connection status
+        conn = await db.connections.find_one({
+            "$or": [
+                {"from_user": user["user_id"], "to_user": cand["user_id"]},
+                {"from_user": cand["user_id"], "to_user": user["user_id"]}
+            ]
+        }, {"_id": 0})
+        conn_status = conn["status"] if conn else None
+        results.append({
+            "user_id": cand["user_id"],
+            "display_name": cand.get("display_name", cand.get("name", "")),
+            "picture": cand.get("picture", ""),
+            "city": cand.get("city", ""),
+            "primary_mode": cand.get("primary_mode", "intimacy"),
+            "sun_sign": SIGN_NAMES[cand_chart["sun_sign"]] if cand_chart else "",
+            "moon_sign": SIGN_NAMES[cand_chart["moon_sign"]] if cand_chart else "",
+            "pillar_score": pillar_score,
+            "compatibility": compat["indices"],
+            "match": compat["match"],
+            "match_color": match_info.get("color", "sky"),
+            "match_tagline": match_info.get("tagline", ""),
+            "connection_status": conn_status
+        })
+    # Deterministic sort: pillar score desc, stability desc, friction asc, structural_similarity desc, user_id asc
+    results.sort(key=lambda r: (
+        -r["pillar_score"],
+        -r["compatibility"]["stability"],
+        r["compatibility"]["friction"],
+        -r["compatibility"]["structural_similarity"],
+        r["user_id"]
+    ))
+    return results[:limit]
+
+# ─── COMPATIBILITY DETAIL ───
+
+@api_router.get("/compatibility/{target_user_id}")
+async def get_compatibility(target_user_id: str, user=Depends(get_current_user)):
+    my_forces = await db.planetary_force_profiles.find_one({"user_id": user["user_id"]}, {"_id": 0})
+    target_forces = await db.planetary_force_profiles.find_one({"user_id": target_user_id}, {"_id": 0})
+    if not my_forces or not target_forces:
+        raise HTTPException(status_code=404, detail="Profile not found")
+    target_user = await db.users.find_one({"user_id": target_user_id}, {"_id": 0})
+    target_pillars = await db.pillar_profiles.find_one({"user_id": target_user_id}, {"_id": 0})
+    target_chart = await db.chart_metadata.find_one({"user_id": target_user_id}, {"_id": 0})
+    my_pillars = await db.pillar_profiles.find_one({"user_id": user["user_id"]}, {"_id": 0})
+    my_chart = await db.chart_metadata.find_one({"user_id": user["user_id"]}, {"_id": 0})
+    forces_a = {"forces": {p: my_forces.get(p, 50) for p in PLANETS}}
+    forces_b = {"forces": {p: target_forces.get(p, 50) for p in PLANETS}}
+    compat = compute_full_compatibility(forces_a, forces_b, my_forces.get("Sun"), target_forces.get("Sun"))
+    match_info = MATCH_TYPE_DESCRIPTIONS.get(compat["match"]["primary_match_type"], {})
+    secondary_info = MATCH_TYPE_DESCRIPTIONS.get(compat["match"].get("secondary_match_type"), {})
+    return {
+        "target_user": {
+            "user_id": target_user.get("user_id"),
+            "display_name": target_user.get("display_name", target_user.get("name", "")),
+            "picture": target_user.get("picture", ""),
+            "city": target_user.get("city", ""),
+            "sun_sign": SIGN_NAMES[target_chart["sun_sign"]] if target_chart else "",
+            "moon_sign": SIGN_NAMES[target_chart["moon_sign"]] if target_chart else "",
+        },
+        "my_pillars": my_pillars,
+        "target_pillars": target_pillars,
+        "my_forces": forces_a["forces"],
+        "target_forces": forces_b["forces"],
+        "indices": compat["indices"],
+        "match": compat["match"],
+        "match_info": match_info,
+        "secondary_info": secondary_info if secondary_info else None,
+        "explanations": compat["explanations"]
+    }
+
+# ─── CONNECTION ROUTES ───
+
+@api_router.post("/connections/request")
+async def request_connection(data: ConnectionRequest, user=Depends(get_current_user)):
+    existing = await db.connections.find_one({
+        "$or": [
+            {"from_user": user["user_id"], "to_user": data.target_user_id},
+            {"from_user": data.target_user_id, "to_user": user["user_id"]}
+        ]
+    }, {"_id": 0})
+    if existing:
+        raise HTTPException(status_code=400, detail="Connection already exists")
+    conn_id = f"conn_{uuid.uuid4().hex[:12]}"
+    await db.connections.insert_one({
+        "connection_id": conn_id, "from_user": user["user_id"],
+        "to_user": data.target_user_id, "status": "pending",
+        "message": data.message, "created_at": datetime.now(timezone.utc).isoformat()
+    })
+    return {"ok": True, "connection_id": conn_id}
+
+@api_router.post("/connections/{connection_id}/accept")
+async def accept_connection(connection_id: str, user=Depends(get_current_user)):
+    conn = await db.connections.find_one({"connection_id": connection_id, "to_user": user["user_id"]}, {"_id": 0})
+    if not conn:
+        raise HTTPException(status_code=404, detail="Connection not found")
+    await db.connections.update_one({"connection_id": connection_id},
+        {"$set": {"status": "accepted", "accepted_at": datetime.now(timezone.utc).isoformat()}})
+    return {"ok": True}
+
+@api_router.post("/connections/{connection_id}/decline")
+async def decline_connection(connection_id: str, user=Depends(get_current_user)):
+    conn = await db.connections.find_one({"connection_id": connection_id, "to_user": user["user_id"]}, {"_id": 0})
+    if not conn:
+        raise HTTPException(status_code=404, detail="Connection not found")
+    await db.connections.update_one({"connection_id": connection_id},
+        {"$set": {"status": "declined", "declined_at": datetime.now(timezone.utc).isoformat()}})
+    return {"ok": True}
+
+@api_router.get("/connections")
+async def get_connections(user=Depends(get_current_user), status: str = "accepted"):
+    conns = await db.connections.find({
+        "$or": [{"from_user": user["user_id"]}, {"to_user": user["user_id"]}],
+        "status": status
+    }, {"_id": 0}).to_list(100)
+    results = []
+    for conn in conns:
+        other_id = conn["to_user"] if conn["from_user"] == user["user_id"] else conn["from_user"]
+        other = await db.users.find_one({"user_id": other_id}, {"_id": 0})
+        if other:
+            chart = await db.chart_metadata.find_one({"user_id": other_id}, {"_id": 0})
+            results.append({
+                **conn,
+                "other_user": {
+                    "user_id": other.get("user_id"),
+                    "display_name": other.get("display_name", other.get("name", "")),
+                    "picture": other.get("picture", ""),
+                    "city": other.get("city", ""),
+                    "sun_sign": SIGN_NAMES[chart["sun_sign"]] if chart else "",
+                }
+            })
+    return results
+
+@api_router.get("/connections/pending")
+async def get_pending_connections(user=Depends(get_current_user)):
+    conns = await db.connections.find({"to_user": user["user_id"], "status": "pending"}, {"_id": 0}).to_list(50)
+    results = []
+    for conn in conns:
+        other = await db.users.find_one({"user_id": conn["from_user"]}, {"_id": 0})
+        if other:
+            results.append({**conn, "other_user": {
+                "user_id": other.get("user_id"),
+                "display_name": other.get("display_name", other.get("name", "")),
+                "picture": other.get("picture", ""),
+            }})
+    return results
+
+# ─── COLLAB CIRCLES ───
+
+@api_router.post("/circles/create")
+async def create_circle(data: CircleCreate, user=Depends(get_current_user)):
+    all_members = list(set([user["user_id"]] + data.member_ids))
+    if len(all_members) < 2 or len(all_members) > 6:
+        raise HTTPException(status_code=400, detail="Circle must have 2-6 members")
+    circle_id = f"circle_{uuid.uuid4().hex[:12]}"
+    now = datetime.now(timezone.utc).isoformat()
+    # Compute group coherence
+    member_forces = []
+    for mid in all_members:
+        mf = await db.planetary_force_profiles.find_one({"user_id": mid}, {"_id": 0})
+        if mf:
+            member_forces.append({"forces": {p: mf.get(p, 50) for p in PLANETS}})
+    coherence = compute_group_coherence(member_forces) if len(member_forces) >= 2 else None
+    await db.circles.insert_one({
+        "circle_id": circle_id, "name": data.name, "created_by": user["user_id"],
+        "members": all_members, "coherence": coherence, "created_at": now
+    })
+    return {"ok": True, "circle_id": circle_id, "coherence": coherence}
+
+@api_router.get("/circles")
+async def get_circles(user=Depends(get_current_user)):
+    circles = await db.circles.find({"members": user["user_id"]}, {"_id": 0}).to_list(50)
+    for circle in circles:
+        members_info = []
+        for mid in circle.get("members", []):
+            m = await db.users.find_one({"user_id": mid}, {"_id": 0})
+            if m:
+                members_info.append({
+                    "user_id": m["user_id"],
+                    "display_name": m.get("display_name", m.get("name", "")),
+                    "picture": m.get("picture", "")
+                })
+        circle["members_info"] = members_info
+    return circles
+
+@api_router.get("/circles/{circle_id}")
+async def get_circle(circle_id: str, user=Depends(get_current_user)):
+    circle = await db.circles.find_one({"circle_id": circle_id}, {"_id": 0})
+    if not circle or user["user_id"] not in circle.get("members", []):
+        raise HTTPException(status_code=404, detail="Circle not found")
+    members_info = []
+    for mid in circle.get("members", []):
+        m = await db.users.find_one({"user_id": mid}, {"_id": 0})
+        if m:
+            members_info.append({
+                "user_id": m["user_id"],
+                "display_name": m.get("display_name", m.get("name", "")),
+                "picture": m.get("picture", "")
+            })
+    circle["members_info"] = members_info
+    threads = await db.threads.find({"circle_id": circle_id}, {"_id": 0}).to_list(50)
+    return {"circle": circle, "threads": threads}
+
+@api_router.post("/circles/{circle_id}/threads")
+async def create_thread(circle_id: str, data: ThreadCreate, user=Depends(get_current_user)):
+    circle = await db.circles.find_one({"circle_id": circle_id}, {"_id": 0})
+    if not circle or user["user_id"] not in circle.get("members", []):
+        raise HTTPException(status_code=404, detail="Circle not found")
+    thread_id = f"thread_{uuid.uuid4().hex[:12]}"
+    await db.threads.insert_one({
+        "thread_id": thread_id, "circle_id": circle_id, "template": data.template,
+        "goal": data.goal, "status": data.status, "created_by": user["user_id"],
+        "created_at": datetime.now(timezone.utc).isoformat()
+    })
+    return {"ok": True, "thread_id": thread_id}
+
+# ─── MESSAGING ───
+
+@api_router.post("/messages/{conversation_id}/send")
+async def send_message(conversation_id: str, data: MessageSend, user=Depends(get_current_user)):
+    msg_id = f"msg_{uuid.uuid4().hex[:12]}"
+    await db.messages.insert_one({
+        "message_id": msg_id, "conversation_id": conversation_id,
+        "sender_id": user["user_id"], "content": data.content,
+        "created_at": datetime.now(timezone.utc).isoformat()
+    })
+    return {"ok": True, "message_id": msg_id}
+
+@api_router.get("/messages/{conversation_id}")
+async def get_messages(conversation_id: str, user=Depends(get_current_user), limit: int = 50):
+    msgs = await db.messages.find({"conversation_id": conversation_id}, {"_id": 0}).sort("created_at", 1).to_list(limit)
+    return msgs
+
+@api_router.get("/conversations")
+async def get_conversations(user=Depends(get_current_user)):
+    # Get accepted connections as conversations
+    conns = await db.connections.find({
+        "$or": [{"from_user": user["user_id"]}, {"to_user": user["user_id"]}],
+        "status": "accepted"
+    }, {"_id": 0}).to_list(100)
+    conversations = []
+    for conn in conns:
+        other_id = conn["to_user"] if conn["from_user"] == user["user_id"] else conn["from_user"]
+        other = await db.users.find_one({"user_id": other_id}, {"_id": 0})
+        last_msg = await db.messages.find_one(
+            {"conversation_id": conn["connection_id"]}, {"_id": 0},
+            sort=[("created_at", -1)]
+        )
+        if other:
+            conversations.append({
+                "conversation_id": conn["connection_id"],
+                "other_user": {
+                    "user_id": other.get("user_id"),
+                    "display_name": other.get("display_name", other.get("name", "")),
+                    "picture": other.get("picture", "")
+                },
+                "last_message": last_msg
+            })
+    return conversations
+
+# ─── MATCH TYPE REFERENCE ───
+
+@api_router.get("/match-types")
+async def get_match_types():
+    return {name: MATCH_TYPE_DESCRIPTIONS.get(name, {}) for name in CANON_ORDER}
+
+# ─── HEALTH ───
+
 @api_router.get("/")
 async def root():
-    return {"message": "Hello World"}
+    return {"message": "Prism API v1", "status": "operational"}
 
-@api_router.post("/status", response_model=StatusCheck)
-async def create_status_check(input: StatusCheckCreate):
-    status_dict = input.model_dump()
-    status_obj = StatusCheck(**status_dict)
-    
-    # Convert to dict and serialize datetime to ISO string for MongoDB
-    doc = status_obj.model_dump()
-    doc['timestamp'] = doc['timestamp'].isoformat()
-    
-    _ = await db.status_checks.insert_one(doc)
-    return status_obj
-
-@api_router.get("/status", response_model=List[StatusCheck])
-async def get_status_checks():
-    # Exclude MongoDB's _id field from the query results
-    status_checks = await db.status_checks.find({}, {"_id": 0}).to_list(1000)
-    
-    # Convert ISO string timestamps back to datetime objects
-    for check in status_checks:
-        if isinstance(check['timestamp'], str):
-            check['timestamp'] = datetime.fromisoformat(check['timestamp'])
-    
-    return status_checks
-
-# Include the router in the main app
 app.include_router(api_router)
 
 app.add_middleware(
@@ -76,13 +546,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-# Configure logging
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
-)
-logger = logging.getLogger(__name__)
 
 @app.on_event("shutdown")
 async def shutdown_db_client():
