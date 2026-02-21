@@ -471,6 +471,8 @@ async def discover(user=Depends(get_current_user), mode: str = "intimacy",
 
     results = []
     for cand in candidates:
+        if cand["user_id"] in blocked_ids:
+            continue
         cand_forces = await db.planetary_force_profiles.find_one({"user_id": cand["user_id"]}, {"_id": 0})
         if not cand_forces:
             continue
