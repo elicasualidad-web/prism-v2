@@ -108,7 +108,7 @@ export default function NatalChart({ chartData, size = 600, showForceOverlay = f
           const o1 = polar(cx, cy, outerR, sa), o2 = polar(cx, cy, outerR, ea);
           const i1 = polar(cx, cy, bandInner, sa), i2 = polar(cx, cy, bandInner, ea);
           const fill = i % 2 === 0 ? '#E8E2D8' : '#F2EDE5';
-          return <path key={`b${i}`} d={`M${o1.x},${o1.y} A${outerR},${outerR} 0 0 1 ${o2.x},${o2.y} L${i2.x},${i2.y} A${bandInner},${bandInner} 0 0 0 ${i1.x},${i1.y}Z`} fill={fill} stroke="#C4BFB5" strokeWidth={0.5} />;
+          return <path key={`b${i}`} d={`M${o1.x},${o1.y} A${outerR},${outerR} 0 0 1 ${o2.x},${o2.y} L${i2.x},${i2.y} A${bandInner},${bandInner} 0 0 0 ${i1.x},${i1.y}Z`} fill={fill} stroke="#8C8882" strokeWidth={1.5} />;
         })}
 
         {/* Sign dividers + glyphs */}
