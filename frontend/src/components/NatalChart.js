@@ -219,7 +219,7 @@ export default function NatalChart({ chartData, size = 460, showForceOverlay = f
           const forceOpacity = showForceOverlay ? 0.4 + (p.force / 100) * 0.6 : 1;
           const glowR = showForceOverlay ? 6 + (p.force / 100) * 16 : 0;
           const isHov = hoveredPlanet === p.name;
-          const dotR = isHov ? 7 : 5;
+          const dotR = isHov ? 8 : 6;
 
           return (
             <g key={p.name}
@@ -227,12 +227,14 @@ export default function NatalChart({ chartData, size = 460, showForceOverlay = f
               onMouseLeave={() => setHoveredPlanet(null)}
               style={{ cursor: 'pointer' }}>
               {/* Force glow */}
-              {showForceOverlay && <circle cx={pos.x} cy={pos.y} r={glowR} fill={color} opacity={0.12} />}
+              {showForceOverlay && <circle cx={pos.x} cy={pos.y} r={glowR} fill={color} opacity={0.15} />}
+              {/* White backing for contrast */}
+              <circle cx={pos.x} cy={pos.y} r={dotR + 6} fill="#FAF8F4" opacity={0.9} />
               {/* Planet dot */}
               <circle cx={pos.x} cy={pos.y} r={dotR} fill={color} stroke="#FAF8F4" strokeWidth={2} opacity={forceOpacity} />
               {/* Glyph above */}
-              <text x={pos.x} y={pos.y - 13} textAnchor="middle" fill={color}
-                fontSize={14} fontWeight="600" opacity={forceOpacity}>
+              <text x={pos.x} y={pos.y - 15} textAnchor="middle" fill={color}
+                fontSize={16} fontWeight="700" opacity={forceOpacity}>
                 {PLANET_GLYPHS[p.name]}
               </text>
               {/* Name + degree below */}
