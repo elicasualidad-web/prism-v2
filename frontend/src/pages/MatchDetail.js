@@ -4,6 +4,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { api } from '../lib/api';
 import Navigation from '../components/Navigation';
 import CompatibilityRadar from '../components/CompatibilityRadar';
+import EmotionalWeather from '../components/EmotionalWeather';
 import { Button } from '../components/ui/button';
 import { Badge } from '../components/ui/badge';
 import { Progress } from '../components/ui/progress';
