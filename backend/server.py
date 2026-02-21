@@ -258,13 +258,16 @@ async def onboard(data: OnboardingInput, user=Depends(get_current_user)):
         "primary_mode": data.primary_mode, "exposure_level": data.exposure_level,
         "bio": "", "updated_at": now
     }})
-    # Store birth data separately (encrypted at rest in production)
+    # Store birth data encrypted
+    birth_record = encrypt_birth_data({
+        "user_id": user["user_id"], "birth_date": data.birth_date,
+        "birth_time": data.birth_time, "timezone": data.timezone,
+        "latitude": data.latitude, "longitude": data.longitude,
+        "city": data.city, "updated_at": now
+    })
     await db.birth_data.update_one(
         {"user_id": user["user_id"]},
-        {"$set": {"user_id": user["user_id"], "birth_date": data.birth_date,
-                  "birth_time": data.birth_time, "timezone": data.timezone,
-                  "latitude": data.latitude, "longitude": data.longitude,
-                  "city": data.city, "updated_at": now}},
+        {"$set": birth_record},
         upsert=True
     )
     # Store force profile
