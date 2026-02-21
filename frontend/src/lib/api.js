@@ -40,6 +40,7 @@ export const api = {
 
   // Interpretation
   getInterpretation: (userId) => request(`/interpretation/${userId}`),
+  getPairInterpretation: (userIdA, userIdB) => request(`/interpretation/pair/${userIdA}/${userIdB}`),
 
   // Connections
   requestConnection: (targetUserId, message) => request('/connections/request', { method: 'POST', body: JSON.stringify({ target_user_id: targetUserId, message }) }),
