@@ -13,15 +13,15 @@ import json
 import os
 from pathlib import Path
 
-INTERPRETATION_VERSION = "1.0.0"
+INTERPRETATION_VERSION = "2.0.0"
 
-# Load JSON assets
+# Load JSON assets — use humanized voice pack
 _dir = Path(__file__).parent / "prism_interpretation_v1"
-with open(_dir / "library.json") as f:
+with open(_dir / "library_human.json") as f:
     _LIB = json.load(f)["library"]
-with open(_dir / "rules.json") as f:
+with open(_dir / "rules_human.json") as f:
     _RULES = json.load(f)["rules"]
-with open(_dir / "templates.json") as f:
+with open(_dir / "templates_human.json") as f:
     _TMPL = json.load(f)["templates"]
 
 
