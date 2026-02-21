@@ -283,7 +283,7 @@ function ReportSection({ section: sec, index }) {
         </div>
       )}
 
-      {/* Power Dynamic */}
+      {/* Uneven Pull */}
       {sec.id === 'power_dynamic' && (
         <div>
           {sec.lines?.map((l, i) => (
