@@ -666,6 +666,13 @@ async def get_compatibility(target_user_id: str, user=Depends(get_current_user))
 
 @api_router.post("/connections/request")
 async def request_connection(data: ConnectionRequest, user=Depends(get_current_user)):
+    # Check block
+    is_blocked = await db.blocks.find_one({"$or": [
+        {"blocker_id": user["user_id"], "blocked_id": data.target_user_id},
+        {"blocker_id": data.target_user_id, "blocked_id": user["user_id"]}
+    ]}, {"_id": 0})
+    if is_blocked:
+        raise HTTPException(status_code=400, detail="Cannot connect with this user")
     existing = await db.connections.find_one({
         "$or": [
             {"from_user": user["user_id"], "to_user": data.target_user_id},
@@ -680,6 +687,14 @@ async def request_connection(data: ConnectionRequest, user=Depends(get_current_u
         "to_user": data.target_user_id, "status": "pending",
         "message": data.message, "created_at": datetime.now(timezone.utc).isoformat()
     })
+    # Notification for target user
+    display = user.get("display_name", user.get("name", "Someone"))
+    await create_notification(
+        data.target_user_id, "connection_request",
+        "New connection request",
+        f"{display} wants to connect with you.",
+        {"connection_id": conn_id, "from_user_id": user["user_id"]}
+    )
     return {"ok": True, "connection_id": conn_id}
 
 @api_router.post("/connections/{connection_id}/accept")
