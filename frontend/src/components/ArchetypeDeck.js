@@ -3,6 +3,7 @@
  * Replaces the accordion list on the landing page.
  */
 import { useState } from 'react';
+import ArchetypeSymbol from './ArchetypeSymbol';
 
 const DYNAMICS = [
   { name: 'Steady Heat', essence: 'The pull is real — and so is the ground beneath it.', color: '#F6E6A8', feels: 'Alive and grounded at the same time.', watch: ['Taking it for granted', 'Letting effort quietly fade'], tips: ['Keep small rituals alive', 'Address tension early'], prompt: 'What keeps us steady when life gets busy?', vedic: 'Venus–Mars chemistry + Saturn support → attraction that holds.', meters: { a: 85, f: 20, s: 80, r: 75, si: 60, b: 80, al: 70 } },
@@ -56,7 +57,7 @@ export default function ArchetypeDeck() {
                 <div className="absolute inset-0 rounded-xl border border-[#EAE5DD] bg-[#FAF8F4] p-4 prism-shadow hover:-translate-y-0.5 hover:prism-shadow-md transition-all"
                   style={{ backfaceVisibility: 'hidden' }}>
                   <div className="flex items-center gap-2 mb-2">
-                    <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: d.color }} />
+                    <ArchetypeSymbol type={d.name} color={d.color} size={20} />
                     <span className="text-sm font-medium text-[#2D2A26]">{d.name}</span>
                   </div>
                   <p className="text-[10px] text-[#5C5852] leading-relaxed mb-3">{d.essence}</p>
@@ -76,7 +77,7 @@ export default function ArchetypeDeck() {
                 <div className="absolute inset-0 rounded-xl border border-[#EAE5DD] bg-[#FAF8F4] p-4 prism-shadow overflow-auto"
                   style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}>
                   <div className="flex items-center gap-2 mb-2">
-                    <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: d.color }} />
+                    <ArchetypeSymbol type={d.name} color={d.color} size={16} />
                     <span className="text-xs font-medium text-[#2D2A26]">{d.name}</span>
                   </div>
                   <div className="space-y-2">
