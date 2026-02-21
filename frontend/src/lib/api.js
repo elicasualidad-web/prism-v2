@@ -16,6 +16,7 @@ async function request(path, options = {}) {
 export const api = {
   // Auth
   exchangeSession: (sessionId) => request('/auth/session', { method: 'POST', body: JSON.stringify({ session_id: sessionId }) }),
+  emailLogin: (email, password) => request('/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) }),
   getMe: () => request('/auth/me'),
   logout: () => request('/auth/logout', { method: 'POST' }),
 
