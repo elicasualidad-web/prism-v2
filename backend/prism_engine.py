@@ -816,7 +816,7 @@ def generate_explanations(compat, match_result):
 
     REASON_MAP = {
         "attraction": "Pull carries real weight here — not surface chemistry, but something structurally anchored.",
-        "stability": "The connection holds steady at baseline. Structural ground tends to remain firm.",
+        "stability": "At its core, this connection is stable. When friction appears, the tendency is to find a way back.",
         "repair": "Recovery capacity is high. When friction surfaces, the dynamic tends to self-correct.",
         "structural_similarity": "Similar internal wiring reduces the need for constant translation between you.",
     }
@@ -828,7 +828,7 @@ def generate_explanations(compat, match_result):
     }
     MOVE_MAP = {
         "attraction": "Shared experience tends to deepen what's already present. Time together strengthens the structural pull.",
-        "stability": "Clarity around direction tends to reinforce what's already stable. Naming intentions supports cohesion.",
+        "stability": "Name the direction. It strengthens everything else.",
         "repair": "Addressing small tensions early tends to prevent accumulation. The repair capacity supports it.",
         "structural_similarity": "Exploring areas of divergence tends to expand range. Similar wiring benefits from deliberate novelty.",
     }
@@ -845,7 +845,7 @@ def generate_explanations(compat, match_result):
     elif compat["stability"] < 50:
         risk = RISK_MAP["low_stability"]
     else:
-        risk = "No elevated risk at baseline. Structure holds. Sustained attention supports durability."
+        risk = "No immediate fault line. The foundation is solid. Attention keeps it strong."
 
     next_move = MOVE_MAP.get(top2[0][0], "Direct communication tends to reduce ambiguity. Clarity supports forward movement.")
 

@@ -221,7 +221,7 @@ export default function MatchDetail() {
                 { key: 'repair', label: 'Repair', color: '#B7D3F2' },
                 { key: 'structural_similarity', label: 'Similarity', color: '#C9C3F5' },
                 { key: 'friction', label: 'Tension', color: '#F6C8A8', inverted: true },
-                { key: 'power_imbalance', label: 'Balance', color: '#E2B6D5', inverted: true },
+                { key: 'power_imbalance', label: 'Power Balance', color: '#E2B6D5', inverted: true },
               ].map(idx => (
                 <div key={idx.key}>
                   <div className="flex justify-between text-sm mb-1.5">
@@ -255,16 +255,16 @@ export default function MatchDetail() {
           {/* Radar Chart */}
           <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 prism-shadow animate-fade-in-delay-2">
             <h3 className="text-xl font-normal text-[#2D2A26] mb-5">
-              How Your Wiring Compares
+              How Your Patterns Compare
             </h3>
             <CompatibilityRadar myForces={data.my_forces} theirForces={data.target_forces} />
           </div>
         </div>
 
-        {/* What the Structure Shows */}
+        {/* What This Dynamic Tends To Do */}
         <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-8 prism-shadow mb-6 animate-fade-in-delay-3">
           <h3 className="text-xl font-normal text-[#2D2A26] mb-5">
-            What the Structure Shows
+            What This Dynamic Tends To Do
           </h3>
           <div className="space-y-5">
             {/* What's working */}
