@@ -20,7 +20,7 @@ function polar(cx, cy, r, deg) {
   return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
 }
 
-export default function NatalChart({ chartData, size = 460, showForceOverlay = false }) {
+export default function NatalChart({ chartData, size = 600, showForceOverlay = false }) {
   const [showAspects, setShowAspects] = useState(false);
   const [hovPlanet, setHovPlanet] = useState(null);
   const [viewMode, setViewMode] = useState('classic');
