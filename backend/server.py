@@ -1291,6 +1291,251 @@ async def get_random_celebrity_pair():
         "match_color": match_info.get("accent", "#EAE5DD"),
     }
 
+# ─── BLOCK FUNCTIONALITY ───
+
+@api_router.post("/blocks/{target_user_id}")
+async def block_user(target_user_id: str, user=Depends(get_current_user)):
+    existing = await db.blocks.find_one({
+        "blocker_id": user["user_id"], "blocked_id": target_user_id
+    }, {"_id": 0})
+    if existing:
+        raise HTTPException(status_code=400, detail="Already blocked")
+    await db.blocks.insert_one({
+        "blocker_id": user["user_id"], "blocked_id": target_user_id,
+        "created_at": datetime.now(timezone.utc).isoformat()
+    })
+    # Remove any existing connection
+    await db.connections.delete_many({"$or": [
+        {"from_user": user["user_id"], "to_user": target_user_id},
+        {"from_user": target_user_id, "to_user": user["user_id"]}
+    ]})
+    return {"ok": True}
+
+@api_router.delete("/blocks/{target_user_id}")
+async def unblock_user(target_user_id: str, user=Depends(get_current_user)):
+    result = await db.blocks.delete_one({
+        "blocker_id": user["user_id"], "blocked_id": target_user_id
+    })
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Block not found")
+    return {"ok": True}
+
+@api_router.get("/blocks")
+async def get_blocked_users(user=Depends(get_current_user)):
+    blocks = await db.blocks.find({"blocker_id": user["user_id"]}, {"_id": 0}).to_list(200)
+    results = []
+    for block in blocks:
+        blocked = await db.users.find_one({"user_id": block["blocked_id"]}, {"_id": 0})
+        if blocked:
+            results.append({
+                "user_id": blocked["user_id"],
+                "display_name": blocked.get("display_name", blocked.get("name", "")),
+                "picture": blocked.get("picture", ""),
+                "blocked_at": block["created_at"]
+            })
+    return results
+
+# ─── NOTIFICATION SYSTEM ───
+
+async def create_notification(user_id: str, ntype: str, title: str, body: str, data: dict = None):
+    await db.notifications.insert_one({
+        "notification_id": f"notif_{uuid.uuid4().hex[:12]}",
+        "user_id": user_id, "type": ntype,
+        "title": title, "body": body,
+        "data": data or {},
+        "read": False,
+        "created_at": datetime.now(timezone.utc).isoformat()
+    })
+
+@api_router.get("/notifications")
+async def get_notifications(user=Depends(get_current_user), limit: int = 30):
+    notifs = await db.notifications.find(
+        {"user_id": user["user_id"]}, {"_id": 0}
+    ).sort("created_at", -1).to_list(limit)
+    unread = await db.notifications.count_documents({"user_id": user["user_id"], "read": False})
+    return {"notifications": notifs, "unread_count": unread}
+
+@api_router.post("/notifications/{notification_id}/read")
+async def mark_notification_read(notification_id: str, user=Depends(get_current_user)):
+    await db.notifications.update_one(
+        {"notification_id": notification_id, "user_id": user["user_id"]},
+        {"$set": {"read": True}}
+    )
+    return {"ok": True}
+
+@api_router.post("/notifications/read-all")
+async def mark_all_notifications_read(user=Depends(get_current_user)):
+    await db.notifications.update_many(
+        {"user_id": user["user_id"], "read": False},
+        {"$set": {"read": True}}
+    )
+    return {"ok": True}
+
+# ─── THREAD DETAIL (Polls, Tasks, Messages) ───
+
+@api_router.get("/threads/{thread_id}")
+async def get_thread_detail(thread_id: str, user=Depends(get_current_user)):
+    thread = await db.threads.find_one({"thread_id": thread_id}, {"_id": 0})
+    if not thread:
+        raise HTTPException(status_code=404, detail="Thread not found")
+    circle = await db.circles.find_one({"circle_id": thread["circle_id"]}, {"_id": 0})
+    if not circle or user["user_id"] not in circle.get("members", []):
+        raise HTTPException(status_code=403, detail="Not a member")
+    messages = await db.thread_messages.find(
+        {"thread_id": thread_id}, {"_id": 0}
+    ).sort("created_at", 1).to_list(100)
+    # Enrich messages with sender info
+    for msg in messages:
+        sender = await db.users.find_one({"user_id": msg["sender_id"]}, {"_id": 0, "display_name": 1, "name": 1, "picture": 1, "user_id": 1})
+        msg["sender"] = {"user_id": sender["user_id"], "display_name": sender.get("display_name", sender.get("name", "")), "picture": sender.get("picture", "")} if sender else None
+    polls = await db.polls.find({"thread_id": thread_id}, {"_id": 0}).to_list(20)
+    tasks = await db.tasks.find({"thread_id": thread_id}, {"_id": 0}).to_list(50)
+    return {"thread": thread, "messages": messages, "polls": polls, "tasks": tasks}
+
+@api_router.post("/threads/{thread_id}/messages")
+async def send_thread_message(thread_id: str, data: ThreadMessage, user=Depends(get_current_user)):
+    thread = await db.threads.find_one({"thread_id": thread_id}, {"_id": 0})
+    if not thread:
+        raise HTTPException(status_code=404, detail="Thread not found")
+    msg_id = f"tmsg_{uuid.uuid4().hex[:12]}"
+    await db.thread_messages.insert_one({
+        "message_id": msg_id, "thread_id": thread_id,
+        "sender_id": user["user_id"], "content": data.content,
+        "created_at": datetime.now(timezone.utc).isoformat()
+    })
+    return {"ok": True, "message_id": msg_id}
+
+@api_router.post("/threads/{thread_id}/polls")
+async def create_poll(thread_id: str, data: PollCreate, user=Depends(get_current_user)):
+    poll_id = f"poll_{uuid.uuid4().hex[:12]}"
+    options = [{"text": opt, "votes": []} for opt in data.options]
+    await db.polls.insert_one({
+        "poll_id": poll_id, "thread_id": thread_id,
+        "question": data.question, "options": options,
+        "deadline": data.deadline,
+        "created_by": user["user_id"],
+        "created_at": datetime.now(timezone.utc).isoformat()
+    })
+    return {"ok": True, "poll_id": poll_id}
+
+@api_router.post("/polls/{poll_id}/vote")
+async def vote_poll(poll_id: str, data: PollVote, user=Depends(get_current_user)):
+    poll = await db.polls.find_one({"poll_id": poll_id}, {"_id": 0})
+    if not poll:
+        raise HTTPException(status_code=404, detail="Poll not found")
+    # Remove previous votes by this user
+    for opt in poll["options"]:
+        if user["user_id"] in opt["votes"]:
+            opt["votes"].remove(user["user_id"])
+    if 0 <= data.option_index < len(poll["options"]):
+        poll["options"][data.option_index]["votes"].append(user["user_id"])
+    await db.polls.update_one({"poll_id": poll_id}, {"$set": {"options": poll["options"]}})
+    return {"ok": True}
+
+@api_router.post("/threads/{thread_id}/tasks")
+async def create_task(thread_id: str, data: TaskCreate, user=Depends(get_current_user)):
+    task_id = f"task_{uuid.uuid4().hex[:12]}"
+    await db.tasks.insert_one({
+        "task_id": task_id, "thread_id": thread_id,
+        "title": data.title, "status": "todo",
+        "assignee_id": data.assignee_id,
+        "created_by": user["user_id"],
+        "created_at": datetime.now(timezone.utc).isoformat()
+    })
+    return {"ok": True, "task_id": task_id}
+
+@api_router.put("/tasks/{task_id}")
+async def update_task(task_id: str, data: TaskUpdate, user=Depends(get_current_user)):
+    updates = {}
+    if data.status:
+        updates["status"] = data.status
+    if updates:
+        updates["updated_at"] = datetime.now(timezone.utc).isoformat()
+        await db.tasks.update_one({"task_id": task_id}, {"$set": updates})
+    task = await db.tasks.find_one({"task_id": task_id}, {"_id": 0})
+    return task
+
+# ─── DAILY MATCH GENERATION ───
+
+@api_router.get("/daily-matches")
+async def get_daily_matches(user=Depends(get_current_user)):
+    """Get or generate today's match picks."""
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    existing = await db.daily_matches.find_one(
+        {"user_id": user["user_id"], "date": today}, {"_id": 0}
+    )
+    if existing:
+        return existing
+
+    # Generate fresh daily picks
+    my_forces = await db.planetary_force_profiles.find_one({"user_id": user["user_id"]}, {"_id": 0})
+    if not my_forces:
+        return {"user_id": user["user_id"], "date": today, "picks": []}
+
+    # Get blocked IDs
+    blocked_docs = await db.blocks.find({"$or": [
+        {"blocker_id": user["user_id"]}, {"blocked_id": user["user_id"]}
+    ]}, {"_id": 0}).to_list(500)
+    blocked_ids = set()
+    for bd in blocked_docs:
+        blocked_ids.add(bd["blocker_id"] if bd["blocked_id"] == user["user_id"] else bd["blocked_id"])
+
+    candidates = await db.users.find(
+        {"onboarded": True, "user_id": {"$ne": user["user_id"]}, "exposure_level": {"$ne": "ghost"}},
+        {"_id": 0, "user_id": 1, "display_name": 1, "name": 1, "picture": 1, "city": 1, "is_celebrity": 1}
+    ).to_list(200)
+
+    import random
+    random.seed(f"{user['user_id']}_{today}")
+    scored = []
+    for cand in candidates:
+        if cand["user_id"] in blocked_ids:
+            continue
+        cf = await db.planetary_force_profiles.find_one({"user_id": cand["user_id"]}, {"_id": 0})
+        if not cf:
+            continue
+        forces_a = {"forces": {p: my_forces.get(p, 50) for p in PLANETS}}
+        forces_b = {"forces": {p: cf.get(p, 50) for p in PLANETS}}
+        compat = compute_full_compatibility(forces_a, forces_b, my_forces.get("Sun"), cf.get("Sun"))
+        match_info = MATCH_TYPE_DESCRIPTIONS.get(compat["match"]["primary_match_type"], {})
+        overall = (compat["indices"]["attraction"] + compat["indices"]["stability"] + compat["indices"]["repair"]) / 3
+        scored.append({
+            "user_id": cand["user_id"],
+            "display_name": cand.get("display_name", cand.get("name", "")),
+            "picture": cand.get("picture", ""),
+            "city": cand.get("city", ""),
+            "match_type": compat["match"]["primary_match_type"],
+            "match_color": match_info.get("accent", "#EAE5DD"),
+            "tagline": match_info.get("tagline", ""),
+            "score": round(overall, 1),
+            "is_celebrity": cand.get("is_celebrity", False),
+        })
+    scored.sort(key=lambda x: -x["score"])
+    # Pick top 3 non-celebs + 1 celeb (if available)
+    non_celeb = [s for s in scored if not s.get("is_celebrity")][:3]
+    celeb = [s for s in scored if s.get("is_celebrity")][:1]
+    picks = non_celeb + celeb
+    random.shuffle(picks)
+
+    doc = {"user_id": user["user_id"], "date": today, "picks": picks[:4]}
+    await db.daily_matches.insert_one({**doc})
+    return doc
+
+# ─── ENCRYPT EXISTING BIRTH DATA (one-time migration) ───
+
+@api_router.post("/admin/encrypt-birth-data")
+async def encrypt_existing_birth_data(user=Depends(get_current_user)):
+    """Admin: encrypt all unencrypted birth data records."""
+    if not user.get("is_admin"):
+        raise HTTPException(status_code=403, detail="Admin only")
+    cursor = db.birth_data.find({"encrypted": {"$ne": True}}, {"_id": 0})
+    count = 0
+    async for doc in cursor:
+        encrypted = encrypt_birth_data(doc)
+        await db.birth_data.update_one({"user_id": doc["user_id"]}, {"$set": encrypted})
+        count += 1
+    return {"ok": True, "encrypted_count": count}
+
 # ─── HEALTH ───
 
 @api_router.get("/")
