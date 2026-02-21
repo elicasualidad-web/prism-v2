@@ -36,8 +36,9 @@ export default function EmotionalWeather({ plutchik, compact = false }) {
   // Full version for report/detail
   return (
     <div className="space-y-4" data-testid="emotional-weather-full">
-      <StateBlock label="When it's working" state={good_state} />
-      <StateBlock label="Under stress" state={stress_state} isStress />
+      <StateBlock label="When things feel good" state={good_state} />
+      <StateBlock label="When things get tense" state={stress_state} isStress />
+      <p className="text-xs text-[#8C8882] italic pt-1">When the weather shifts, that's often the moment to check in. Not to fix — just to notice.</p>
     </div>
   );
 }
