@@ -463,6 +463,16 @@ def compute_compatibility(forces_a, forces_b):
               0.30 * max(0.0, 100.0 - 2.0 * abs(pf_a["Mercury"] - pf_b["Mercury"])) +
               0.30 * max(0.0, 100.0 - 2.0 * abs(pf_a["Jupiter"] - pf_b["Jupiter"])))
 
+    # Alignment Index — "Do we want the same future?"
+    # Derived from direction planets: Sun (purpose), Jupiter (meaning/expansion), Saturn (commitment/structure)
+    # Distinct from Similarity (overall pattern shape) — Alignment is specifically about life-vector overlap
+    sun_align = max(0.0, 100.0 - 2.0 * abs(pf_a["Sun"] - pf_b["Sun"]))
+    jupiter_align = max(0.0, 100.0 - 2.0 * abs(pf_a["Jupiter"] - pf_b["Jupiter"]))
+    saturn_align = max(0.0, 100.0 - 2.0 * abs(pf_a["Saturn"] - pf_b["Saturn"]))
+    # Ketu adds shared detachment patterns (what both are willing to let go of)
+    ketu_align = max(0.0, 100.0 - 2.0 * abs(pf_a["Ketu"] - pf_b["Ketu"]))
+    alignment = 0.35 * sun_align + 0.30 * jupiter_align + 0.25 * saturn_align + 0.10 * ketu_align
+
     # Clamp all to 0-100
     def clamp(v):
         return round(max(0.0, min(100.0, v)), 2)
@@ -474,6 +484,7 @@ def compute_compatibility(forces_a, forces_b):
         "power_imbalance": clamp(power_imbalance),
         "repair": clamp(repair),
         "structural_similarity": clamp(structural_similarity),
+        "alignment": clamp(alignment),
         "compatibility_math_version": COMPATIBILITY_MATH_VERSION
     }
 
