@@ -423,6 +423,15 @@ async def discover(user=Depends(get_current_user), mode: str = "intimacy",
     if not my_forces:
         raise HTTPException(status_code=400, detail="Complete onboarding first")
 
+    # Get blocked user IDs (both directions)
+    blocked_docs = await db.blocks.find({"$or": [
+        {"blocker_id": user["user_id"]},
+        {"blocked_id": user["user_id"]}
+    ]}, {"_id": 0}).to_list(500)
+    blocked_ids = set()
+    for bd in blocked_docs:
+        blocked_ids.add(bd["blocker_id"] if bd["blocked_id"] == user["user_id"] else bd["blocked_id"])
+
     is_admin = user.get("is_admin", False)
 
     if is_admin:
