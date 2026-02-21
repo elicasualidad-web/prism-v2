@@ -356,11 +356,13 @@ async def discover(user=Depends(get_current_user), mode: str = "intimacy",
     if not my_forces:
         raise HTTPException(status_code=400, detail="Complete onboarding first")
 
-    is_admin = user.get("email", "").endswith("@prism.local")
+    is_admin = user.get("is_admin", False)
 
     if is_admin:
-        # Admins see everyone
+        # Admins see all regular users + celebrities based on toggle
         query = {"onboarded": True, "user_id": {"$ne": user["user_id"]}, "exposure_level": {"$ne": "ghost"}}
+        if not show_celebrities:
+            query["is_celebrity"] = {"$ne": True}
         if city:
             query["city"] = city
         candidates = await db.users.find(query, {"_id": 0}).to_list(200)
