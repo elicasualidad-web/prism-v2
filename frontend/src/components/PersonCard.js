@@ -125,7 +125,7 @@ export default function PersonCard({ profile, user }) {
         <div className="space-y-5">
           {/* Top 3 Drivers */}
           <div>
-            <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-3">Top 3 Forces</p>
+            <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-3">Strongest Signals</p>
             <div className="space-y-2.5">
               {top3.map(f => (
                 <div key={f.planet}>
@@ -147,7 +147,7 @@ export default function PersonCard({ profile, user }) {
 
           {/* Top 2 Risks (lowest forces) */}
           <div>
-            <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-3">Weakest Forces</p>
+            <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-3">Quiet Areas</p>
             <div className="space-y-2">
               {bottom2.map(f => (
                 <div key={f.planet} className="flex justify-between items-center">
@@ -163,13 +163,13 @@ export default function PersonCard({ profile, user }) {
 
           {/* Default Stress Move */}
           <div className="bg-[#F4EFE7] rounded-xl p-4">
-            <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-2">Default Stress Response</p>
+            <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-2">Under Pressure</p>
             <p className="text-sm text-[#2D2A26]">{stressMove}</p>
           </div>
 
           {/* Best match insight */}
           <div className="bg-[#B7D3F2]/10 border border-[#B7D3F2]/30 rounded-xl p-4">
-            <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-2">Best Match Profile</p>
+            <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-2">Best Match Pattern</p>
             <p className="text-sm text-[#2D2A26]">
               {top3[0]?.value > 60
                 ? `High ${PLANET_HUMAN[top3[0]?.planet]?.split(' ')[0]?.toLowerCase()} drive — pairs best with high repair + moderate friction partners.`
@@ -181,7 +181,7 @@ export default function PersonCard({ profile, user }) {
         {/* Right: Pillar Indices */}
         <div className="space-y-5">
           <div>
-            <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-3">Behavioral Pillars</p>
+            <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-3">How You Show Up</p>
             <div className="space-y-3">
               {pillarData.map(p => (
                 <div key={p.name}>
@@ -199,7 +199,7 @@ export default function PersonCard({ profile, user }) {
 
           {/* All 9 forces grid (compact) */}
           <div>
-            <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-3">All Planetary Forces</p>
+            <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-3">Force Profile</p>
             <div className="grid grid-cols-3 gap-2">
               {PLANETS.map(p => (
                 <div key={p} className="text-center px-2 py-2 rounded-lg border border-[#EAE5DD] bg-[#F6F3ED]">
