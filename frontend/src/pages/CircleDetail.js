@@ -2,7 +2,8 @@ import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { api } from '../lib/api';
 import Navigation from '../components/Navigation';
-import { ArrowLeft, Users } from 'lucide-react';
+import { Button } from '../components/ui/button';
+import { ArrowLeft, Users, MessageSquare } from 'lucide-react';
 
 export default function CircleDetail() {
   const { circleId } = useParams();
