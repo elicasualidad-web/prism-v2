@@ -32,6 +32,7 @@ export default function PrismCard({ match, matchInfo, onClick }) {
     { label: 'Reconnection', val: c.repair || 0, color: '#B7D3F2' },
     { label: 'Similarity', val: c.structural_similarity || 0, color: '#C9C3F5' },
     { label: 'Balance', val: c.power_imbalance || 0, color: '#E2B6D5' },
+    { label: 'Alignment', val: c.alignment || 0, color: '#D4C89E' },
   ];
 
   return (
