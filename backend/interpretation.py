@@ -196,85 +196,71 @@ def _label_long_term(x):
     return "Low"
 
 
-# ─── PERSONA BLOCK ───
+# ─── PERSONA BLOCK (Humanized v2) ───
 
-TRAIT_KEYS = [
-    "BondingDepth", "ExclusivityNeed", "EmotionalSensitivity", "EmotionalMemory",
-    "ConfrontationDrive", "AvoidanceDrive", "AutonomyNeed",
-    "CommunicationClarity", "RepairCapacity", "IntensityCharge",
+# Traits used for bonding line selection
+BONDING_TRAITS = [
+    "BondingDepth", "ExclusivityNeed", "CommunicationClarity",
+    "RepairCapacity", "AvoidanceDrive", "EmotionalSensitivity",
+    "EmotionalMemory", "IntensityCharge",
 ]
 
-TRAIT_LIB_MAP = {
+BONDING_TRAIT_MAP = {
     "BondingDepth": "bonding_depth",
     "ExclusivityNeed": "exclusivity_need",
-    "EmotionalSensitivity": "emotional_sensitivity",
-    "EmotionalMemory": "emotional_memory",
-    "ConfrontationDrive": "confrontation_drive",
-    "AvoidanceDrive": "avoidance_drive",
-    "AutonomyNeed": "autonomy_need",
     "CommunicationClarity": "communication_clarity",
     "RepairCapacity": "repair_capacity",
+    "AvoidanceDrive": "avoidance_drive",
+    "EmotionalSensitivity": "emotional_sensitivity",
+    "EmotionalMemory": "emotional_memory",
     "IntensityCharge": "intensity_charge",
 }
 
-# Contradiction pairs — if trait X is high, don't include trait Y low
-CONTRADICTIONS = {
-    ("CommunicationClarity", "high"): [("CommunicationClarity", "low")],
-    ("CommunicationClarity", "low"): [("CommunicationClarity", "high")],
-    ("AvoidanceDrive", "high"): [("BondingDepth", "high")],
-    ("ConfrontationDrive", "high"): [("AvoidanceDrive", "high")],
-}
 
+def _build_bonding_lines(traits: dict, user_id: str, seed_base: str) -> list:
+    """Pick 3 bonding lines from top trait buckets."""
+    scored = [(k, traits[k], _bucket(traits[k])) for k in BONDING_TRAITS]
+    scored.sort(key=lambda x: -x[1])
 
-def _build_persona_bullets(traits: dict, user_id: str, seed_base: str) -> list:
-    """Pick 5 persona bullets: top 3 high traits + 2 medium traits."""
-    scored = [(k, traits[k], _bucket(traits[k])) for k in TRAIT_KEYS]
-    highs = [(k, v, b) for k, v, b in scored if b == "high"]
-    mediums = [(k, v, b) for k, v, b in scored if b == "medium"]
-
-    # Sort by value desc for determinism
-    highs.sort(key=lambda x: -x[1])
-    mediums.sort(key=lambda x: -x[1])
-
-    selected = highs[:3]
-    remaining = 5 - len(selected)
-    selected += mediums[:remaining]
-
-    # If still not 5, fill with lows
-    if len(selected) < 5:
-        lows = [(k, v, b) for k, v, b in scored if b == "low"]
-        lows.sort(key=lambda x: -x[1])
-        selected += lows[:5 - len(selected)]
-
-    # Build selected set for contradiction check
-    selected_set = {(k, b) for k, _, b in selected}
-
-    bullets = []
-    for trait_key, val, bkt in selected[:5]:
-        # Contradiction check
-        contras = CONTRADICTIONS.get((trait_key, bkt), [])
-        skip = any(c in selected_set for c in contras)
-        if skip:
-            continue
-
-        lib_key = f"{TRAIT_LIB_MAP[trait_key]}_{bkt}"
-        options = _LIB.get("persona", {}).get("bullets", {}).get(lib_key, [])
+    lines = []
+    for trait_key, val, bkt in scored:
+        if len(lines) >= 3:
+            break
+        lib_key = f"{BONDING_TRAIT_MAP[trait_key]}_{bkt}"
+        options = _LIB.get("persona", {}).get("bonding_lines", {}).get(lib_key, [])
         if options:
-            seed = _make_seed(seed_base, user_id, "persona", lib_key)
-            bullets.append(_pick_one(options, seed))
+            seed = _make_seed(seed_base, user_id, "bonding", lib_key)
+            lines.append(_pick_one(options, seed))
+    return lines
 
-    return bullets[:5]
 
-
-def _build_threat_bullets(attachment: str, seed_base: str) -> list:
-    """Select threat bullets by attachment type."""
-    sets = _RULES.get("persona", {}).get("threat_bullets_by_attachment", {}).get(attachment, [])
-    if not sets:
+def _build_stress_lines(attachment: str, seed_base: str, user_id: str) -> list:
+    """Pick 2-3 stress lines by attachment label."""
+    options = _LIB.get("persona", {}).get("stress_lines", {}).get(attachment, [])
+    if not options:
         return []
-    seed = _make_seed(seed_base, "threat", attachment)
-    chosen_set = _pick_one(sets, seed)
-    bullets = _LIB.get("persona", {}).get("when_threatened_bullets", {}).get(chosen_set, [])
-    return bullets
+    lines = []
+    for i, opt in enumerate(options[:3]):
+        seed = _make_seed(seed_base, user_id, "stress", str(i))
+        lines.append(_pick_one([opt] if isinstance(opt, str) else options, seed))
+    # Deduplicate
+    seen = set()
+    unique = []
+    for l in lines:
+        if l not in seen:
+            seen.add(l)
+            unique.append(l)
+    return unique[:3]
+
+
+def _build_attachment_line(attachment: str, seed_base: str, user_id: str) -> str:
+    """Pick 1 attachment line."""
+    options = _LIB.get("persona", {}).get("attachment_line", {}).get(attachment, [])
+    if isinstance(options, str):
+        return options
+    if not options:
+        return ""
+    return _pick_one(options, _make_seed(seed_base, user_id, "attach"))
 
 
 # ─── ATTRACTION BULLETS ───
