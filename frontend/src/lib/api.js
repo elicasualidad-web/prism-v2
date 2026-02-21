@@ -54,6 +54,9 @@ export const api = {
   getCircle: (id) => request(`/circles/${id}`),
   createThread: (circleId, data) => request(`/circles/${circleId}/threads`, { method: 'POST', body: JSON.stringify(data) }),
 
+  // User search
+  searchUsers: (q) => request(`/users/search?q=${encodeURIComponent(q)}&limit=20`),
+
   // Messages
   sendMessage: (convId, content) => request(`/messages/${convId}/send`, { method: 'POST', body: JSON.stringify({ content }) }),
   getMessages: (convId) => request(`/messages/${convId}`),
