@@ -350,7 +350,7 @@ def render_report(
 
     section_core = {
         "id": "core_polarity",
-        "title": "Core Polarity",
+        "title": "How you two relax",
         "lines": [l.replace("{A}", nameA).replace("{B}", nameB) for l in pol_lines],
         "capstone": capstone.replace("{A}", nameA).replace("{B}", nameB),
     }
@@ -393,7 +393,7 @@ def render_report(
 
     section_friction = {
         "id": "friction_pattern",
-        "title": "Core Friction Pattern",
+        "title": "The loop you'll accidentally repeat",
         "intro": fp_intro.replace("{A}", nameA).replace("{B}", nameB),
         "loop_type": loop_type,
         "steps": [s.replace("{A}", nameA).replace("{B}", nameB) for s in loop_steps],
@@ -415,7 +415,7 @@ def render_report(
 
     section_attraction = {
         "id": "attraction",
-        "title": "Where Attraction Comes From",
+        "title": "What the attraction is actually about",
         "intro": at_intro.replace("{A}", nameA).replace("{B}", nameB),
         "bullets": [b.replace("{A}", nameA).replace("{B}", nameB) for b in at_bullets],
         "capstone": at_capstone.replace("{A}", nameA).replace("{B}", nameB) if at_capstone else "",
@@ -427,7 +427,7 @@ def render_report(
     # --- 5. Scores ---
     section_scores = {
         "id": "scores",
-        "title": "Attachment Compatibility Score",
+        "title": "Quick read",
         "security": _label_security(security),
         "tension": _label_tension(I["attraction"]),
         "long_term": _label_long_term(lt_score),
@@ -446,7 +446,7 @@ def render_report(
 
     section_work = {
         "id": "make_it_work",
-        "title": "What Makes It Work",
+        "title": "If you want it to work, do this",
         "intro": miw_intro.replace("{A}", nameA).replace("{B}", nameB),
         "bullets": [b.replace("{A}", nameA).replace("{B}", nameB) for b in miw_bullets],
         "capstone": miw_capstone.replace("{A}", nameA).replace("{B}", nameB),
@@ -464,7 +464,7 @@ def render_report(
 
     section_break = {
         "id": "breaks_it",
-        "title": "What Breaks It",
+        "title": "The fastest way this dies",
         "intro": bi_intro.replace("{A}", nameA).replace("{B}", nameB),
         "bullets": [b.replace("{A}", nameA).replace("{B}", nameB) for b in bi_bullets],
         "capstone": bi_capstone.replace("{A}", nameA).replace("{B}", nameB) if bi_capstone else "",
@@ -507,7 +507,7 @@ def render_report(
 
     section_power = {
         "id": "power_dynamic",
-        "title": "Power Dynamic",
+        "title": "Who ends up carrying it",
         "lines": [l.replace("{A}", nameA).replace("{B}", nameB) for l in pd_lines] if isinstance(pd_lines, list) else [],
         "if_unstructured_intro": pd_unstruct_intro.replace("{A}", nameA).replace("{B}", nameB) if pd_unstruct_intro else "",
         "if_unstructured_bullets": [b.replace("{A}", nameA).replace("{B}", nameB) for b in pd_unstruct_bullets] if isinstance(pd_unstruct_bullets, list) else [],
@@ -535,7 +535,7 @@ def render_report(
 
     section_honest = {
         "id": "honest_read",
-        "title": "Brutally Honest Read",
+        "title": "The honest read",
         "intro": hr_intro.replace("{A}", nameA).replace("{B}", nameB) if hr_intro else "",
         "bullets": [b.replace("{A}", nameA).replace("{B}", nameB) for b in hr_bullets] if isinstance(hr_bullets, list) else [],
         "closer": hr_closer.replace("{A}", nameA).replace("{B}", nameB) if hr_closer else "",
@@ -549,7 +549,7 @@ def render_report(
 
     section_truth = {
         "id": "one_line_truth",
-        "title": "One-Line Truth",
+        "title": "One-line truth",
         "line": olt.replace("{A}", nameA).replace("{B}", nameB),
     }
     sections.append(section_truth)
