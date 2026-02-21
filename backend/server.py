@@ -466,6 +466,23 @@ async def get_compatibility(target_user_id: str, user=Depends(get_current_user))
         result["target_forces"] = None
         result["target_pillars"] = None
 
+    # Add Plutchik emotional weather
+    from interpretation import compute_traits, compute_attachment_label, compute_loop_type
+    pil_a = {"intimacy": my_pillars.get("intimacy_index", 50) if my_pillars else 50,
+             "friendship": my_pillars.get("friendship_index", 50) if my_pillars else 50,
+             "collaboration": my_pillars.get("collaboration_index", 50) if my_pillars else 50}
+    pil_b = {"intimacy": target_pillars.get("intimacy_index", 50) if target_pillars else 50,
+             "friendship": target_pillars.get("friendship_index", 50) if target_pillars else 50,
+             "collaboration": target_pillars.get("collaboration_index", 50) if target_pillars else 50}
+    traits_a = compute_traits(forces_a, pil_a)
+    traits_b = compute_traits(forces_b, pil_b)
+    att_a = compute_attachment_label(traits_a)
+    att_b = compute_attachment_label(traits_b)
+    pair_idx = {k: v for k, v in compat["indices"].items() if k != "compatibility_math_version"}
+    lt = compute_loop_type(pair_idx, traits_a, traits_b)
+    plutchik = compute_plutchik_pair_emotion(pair_idx, lt["type"], att_a, att_b)
+    result["plutchik"] = plutchik
+
     return result
 
 # ─── CONNECTION ROUTES ───
