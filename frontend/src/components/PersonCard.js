@@ -132,8 +132,8 @@ export default function PersonCard({ profile, user }) {
                   <div className="flex justify-between items-baseline mb-1">
                     <div className="flex items-center gap-2">
                       <span className="w-2 h-2 rounded-full" style={{ backgroundColor: PLANET_COLORS[f.planet] }} />
-                      <span className="text-sm font-medium text-[#2D2A26]">{f.planet}</span>
-                      <span className="text-[10px] text-[#8C8882]">{PLANET_MEANING[f.planet]}</span>
+                      <span className="text-sm font-medium text-[#2D2A26]">{PLANET_HUMAN[f.planet]}</span>
+                      <span className="text-[10px] text-[#8C8882]">({f.planet})</span>
                     </div>
                     <span className="text-sm font-mono text-[#2D2A26]">{f.value}</span>
                   </div>
