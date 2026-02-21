@@ -63,14 +63,8 @@ export default function Dashboard() {
             <p className="text-[#5C5852] mt-2">Here's what your profile says about how you connect.</p>
           </div>
           {pending.length > 0 && (
-            <Button
-              data-testid="pending-connections-btn"
-              variant="outline"
-              onClick={() => navigate('/connections?tab=pending')}
-              className="border-[#EAE5DD] rounded-lg gap-2"
-            >
-              <Bell className="w-4 h-4" strokeWidth={1.5} />
-              {pending.length} Pending
+            <Button data-testid="pending-connections-btn" variant="outline" onClick={() => navigate('/connections?tab=pending')} className="border-[#EAE5DD] rounded-lg gap-2 text-xs">
+              {pending.length} Pending Request{pending.length > 1 ? 's' : ''}
             </Button>
           )}
         </div>
