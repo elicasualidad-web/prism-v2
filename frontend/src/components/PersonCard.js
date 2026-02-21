@@ -65,9 +65,9 @@ export default function PersonCard({ profile, user }) {
   };
 
   const pillarData = [
-    { name: 'Intimacy drive', value: Math.round(pillars.intimacy_index || 0), color: '#F4B6B6', label: pillarLabel('intimacy', pillars.intimacy_index || 0) },
-    { name: 'Friendship cadence', value: Math.round(pillars.friendship_index || 0), color: '#B7D3F2', label: pillarLabel('friendship', pillars.friendship_index || 0) },
-    { name: 'Collaboration force', value: Math.round(pillars.collaboration_index || 0), color: '#BFD8C1', label: pillarLabel('collaboration', pillars.collaboration_index || 0) },
+    { name: 'Closeness', value: Math.round(pillars.intimacy_index || 0), color: '#F4B6B6', label: pillarLabel('intimacy', pillars.intimacy_index || 0) },
+    { name: 'Friendship pace', value: Math.round(pillars.friendship_index || 0), color: '#B7D3F2', label: pillarLabel('friendship', pillars.friendship_index || 0) },
+    { name: 'Build together', value: Math.round(pillars.collaboration_index || 0), color: '#BFD8C1', label: pillarLabel('collaboration', pillars.collaboration_index || 0) },
   ];
 
   const TIME_LABELS = {
