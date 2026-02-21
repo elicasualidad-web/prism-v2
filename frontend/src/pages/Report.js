@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { api } from '../lib/api';
 import Navigation from '../components/Navigation';
+import EmotionalWeather from '../components/EmotionalWeather';
 import { ArrowLeft, FileText } from 'lucide-react';
 
 const ACCENT_MAP = {
