@@ -2,6 +2,7 @@
  * MatchTypeProfile — Full UI pattern for a match type.
  * Shows: accent halo, tagline, radial meters, feels like, struggles, healthy tips, tone.
  */
+import ArchetypeSymbol from './ArchetypeSymbol';
 
 const ACCENT_MAP = {
   blush: '#E40303', peach: '#FF8C00', butter: '#F6E6A8', sage: '#2D9B2D',
@@ -43,7 +44,9 @@ export default function MatchTypeProfile({ matchInfo, matchName }) {
     <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl overflow-hidden prism-shadow" data-testid="match-type-profile">
       {/* Header with accent halo */}
       <div className="relative px-6 pt-8 pb-6 text-center" style={{ background: `radial-gradient(ellipse at center top, ${accent}25 0%, transparent 70%)` }}>
-        <div className="w-3 h-3 rounded-full mx-auto mb-4" style={{ backgroundColor: accent, boxShadow: `0 0 20px ${accent}60` }} />
+        <div className="flex justify-center mb-4">
+          <ArchetypeSymbol type={matchName} color={accent} size={32} />
+        </div>
         <h3 className="text-xl font-medium text-[#2D2A26] mb-1">{matchName}</h3>
         <p className="text-sm text-[#5C5852]">{matchInfo.tagline}</p>
         <p className="text-[10px] text-[#8C8882] mt-1 font-mono uppercase tracking-wider">Your dynamic right now</p>

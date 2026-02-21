@@ -2,6 +2,7 @@
  * PrismCard — the new match card format.
  * Dot meters, feels like, watch for, try this, conversation prompt, vedic lens.
  */
+import ArchetypeSymbol from './ArchetypeSymbol';
 
 const ACCENT_MAP = {
   blush: '#F4B6B6', peach: '#F6C8A8', butter: '#F6E6A8', sage: '#BFD8C1',
@@ -62,8 +63,9 @@ export default function PrismCard({ match, matchInfo, onClick }) {
 
       {/* Match Type */}
       <div className="mb-3">
-        <span className="inline-block px-3 py-1 rounded-full text-xs font-medium border"
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border"
           style={{ backgroundColor: accent + '25', borderColor: accent, color: '#2D2A26' }}>
+          <ArchetypeSymbol type={match.match?.primary_match_type} color={accent} size={14} />
           {match.match?.primary_match_type}
         </span>
       </div>
