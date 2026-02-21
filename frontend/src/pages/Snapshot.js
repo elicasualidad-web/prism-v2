@@ -62,9 +62,12 @@ export default function Snapshot() {
             <div key={i} className="w-6 h-1 rounded-full" style={{ backgroundColor: c, opacity: 0.7 }} />
           ))}
         </div>
-        <h1 className="text-2xl font-light text-[#2D2A26] tracking-tight">
-          Prism Compatibility Snapshot
-        </h1>
+        <div className="flex items-center justify-center gap-3 mb-2">
+          <img src="https://customer-assets.emergentagent.com/job_compatibility-engine/artifacts/ezpdn3r7_nossabossa87_logo_design_for_web_app_PRISM_minimalist_prism_sym_c4e9a91f-175e-4791-b458-380601301b0f.png" alt="Prism" className="h-10 w-10 object-contain" />
+          <h1 className="text-xl font-medium text-[#2D2A26] tracking-[0.2em] uppercase font-mono">
+            Compatibility Snapshot
+          </h1>
+        </div>
         <p className="text-sm text-[#8C8882] mt-1">Derived intelligence only — no raw birth data included</p>
       </div>
 
