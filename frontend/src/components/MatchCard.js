@@ -40,7 +40,10 @@ export default function MatchCard({ match, onClick }) {
             )}
           </div>
           <div>
-            <p className="font-medium text-[#2D2A26] text-sm">{match.display_name}</p>
+            <div className="flex items-center gap-1.5">
+              <p className="font-medium text-[#2D2A26] text-sm">{match.display_name}</p>
+              {match.is_celebrity && <span className="text-[8px] px-1.5 py-0.5 rounded bg-[#F4EFE7] text-[#8C8882] font-mono uppercase">public</span>}
+            </div>
             <p className="text-xs text-[#8C8882]">{match.city || ''}</p>
           </div>
         </div>
