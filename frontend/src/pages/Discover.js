@@ -18,6 +18,7 @@ export default function Discover() {
   const [mode, setMode] = useState(user?.primary_mode || 'intimacy');
   const [city, setCity] = useState('');
   const [minScore, setMinScore] = useState([0]);
+  const [sortBy, setSortBy] = useState('overall');
   const [showFilters, setShowFilters] = useState(false);
 
   const loadMatches = async () => {
