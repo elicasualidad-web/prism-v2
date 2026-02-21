@@ -9,8 +9,8 @@ const SIGN_SHORT = ['Ari','Tau','Gem','Can','Leo','Vir','Lib','Sco','Sag','Cap',
 const SIGN_GLYPHS = ['\u2648','\u2649','\u264A','\u264B','\u264C','\u264D','\u264E','\u264F','\u2650','\u2651','\u2652','\u2653'];
 
 const PLANET_COLORS = {
-  Sun: '#C4942E', Moon: '#6A9BC4', Mercury: '#7BA87A', Venus: '#C47A9E',
-  Mars: '#C47A5A', Jupiter: '#8A7AB8', Saturn: '#6A6E78', Rahu: '#5A62A0', Ketu: '#8A6AA0',
+  Sun: '#A07020', Moon: '#3878A8', Mercury: '#4A7848', Venus: '#A84878',
+  Mars: '#B85030', Jupiter: '#6850A0', Saturn: '#484E58', Rahu: '#3840A0', Ketu: '#684890',
 };
 
 const PLANET_GLYPHS = {
