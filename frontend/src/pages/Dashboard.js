@@ -113,12 +113,23 @@ export default function Dashboard() {
             <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-12 text-center prism-shadow">
               <Users className="w-10 h-10 text-[#8C8882] mx-auto mb-4" strokeWidth={1.5} />
               <h3 className="text-xl font-medium text-[#2D2A26] mb-2">
-                No matches yet
+                {showCelebs ? 'No celebrity matches yet' : 'Your circle starts here'}
               </h3>
-              <p className="text-sm text-[#5C5852] mb-4">Other users need to complete onboarding for matches to appear.</p>
-              <Button onClick={() => navigate('/discover')} className="bg-[#2D2A26] text-[#FAF8F4] rounded-lg">
-                Explore Discover
-              </Button>
+              <p className="text-sm text-[#5C5852] mb-4">
+                {showCelebs
+                  ? 'Celebrity profiles will appear here when you toggle them on.'
+                  : 'Connect with people to see your dynamics. Or explore celebrity profiles to see Prism in action.'}
+              </p>
+              <div className="flex items-center justify-center gap-3">
+                {!showCelebs && (
+                  <Button onClick={() => setShowCelebs(true)} variant="outline" className="border-[#EAE5DD] rounded-lg">
+                    Explore Celebrities
+                  </Button>
+                )}
+                <Button onClick={() => navigate('/discover')} className="bg-[#2D2A26] text-[#FAF8F4] rounded-lg">
+                  Discover People
+                </Button>
+              </div>
             </div>
           ) : (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
