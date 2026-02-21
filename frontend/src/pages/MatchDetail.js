@@ -25,6 +25,7 @@ export default function MatchDetail() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [connecting, setConnecting] = useState(false);
+  const [activeType, setActiveType] = useState(null); // for switching match type view
 
   useEffect(() => {
     api.getCompatibility(userId).then(setData).catch(e => {
