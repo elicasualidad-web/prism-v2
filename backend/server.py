@@ -7,10 +7,12 @@ import logging
 import uuid
 import httpx
 import hashlib
+import json
 from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict
 from typing import List, Optional
 from datetime import datetime, timezone, timedelta
+from cryptography.fernet import Fernet
 
 from prism_engine import (
     compute_full_profile, compute_full_compatibility,
