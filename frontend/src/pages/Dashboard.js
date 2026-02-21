@@ -4,7 +4,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { api } from '../lib/api';
 import Navigation from '../components/Navigation';
 import PersonCard from '../components/PersonCard';
-import MatchCard from '../components/MatchCard';
+import PrismCard from '../components/PrismCard';
 import { Button } from '../components/ui/button';
 import { Compass, Users, Bell } from 'lucide-react';
 import { toast } from 'sonner';
