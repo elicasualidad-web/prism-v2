@@ -7,6 +7,7 @@ import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
 import ArchetypeDeck from '../components/ArchetypeDeck';
 import ArchetypeSymbol from '../components/ArchetypeSymbol';
+import LensExplorer from '../components/LensExplorer';
 import { ArrowRight, LogIn } from 'lucide-react';
 import { toast } from 'sonner';
 
