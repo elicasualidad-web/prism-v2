@@ -257,7 +257,7 @@ const STATIC_SNAPSHOT = {
   person_b: { name: 'Them', initial: '?', picture: '' },
   match_type: null,
   tagline: null,
-  indices: { pull: 50, tension: 50, stability: 50, repair: 50 },
+  indices: { attraction: 50, friction: 50, stability: 50, reconnection: 50 },
   match_color: '#EAE5DD',
 };
 
