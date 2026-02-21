@@ -40,19 +40,14 @@ export default function MatchCard({ match, onClick }) {
         </div>
       </div>
 
-      {/* Match Type */}
+      {/* Match Type — primary only, prominent */}
       <div className="mb-3">
         <span className="inline-block px-3 py-1 rounded-full text-xs font-medium border" style={{ backgroundColor: color + '25', borderColor: color, color: '#2D2A26' }}>
           {match.match?.primary_match_type}
         </span>
-        {match.match?.secondary_match_type && match.match.secondary_match_type !== match.match.primary_match_type && (
-          <span className="inline-block ml-1.5 px-2 py-0.5 rounded-full text-[10px] border border-[#EAE5DD] text-[#8C8882]">
-            {match.match.secondary_match_type}
-          </span>
-        )}
       </div>
 
-      {/* Tagline */}
+      {/* Tagline — varied per type */}
       {match.match_tagline && (
         <p className="text-xs text-[#5C5852] italic mb-3">"{match.match_tagline}"</p>
       )}
