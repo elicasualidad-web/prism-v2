@@ -4,16 +4,17 @@ import { ChevronDown, ChevronUp } from 'lucide-react';
 const PLANETS = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn', 'Rahu', 'Ketu'];
 const PLANET_COLORS = { Sun: '#F4B6B6', Moon: '#F6C8A8', Mars: '#F6C8A8', Mercury: '#F6E6A8', Jupiter: '#BFD8C1', Venus: '#B7D3F2', Saturn: '#C9C3F5', Rahu: '#E2B6D5', Ketu: '#F4B6B6' };
 
-const PLANET_MEANING = {
-  Sun: 'Authority, direction, ego structure',
-  Moon: 'Emotional processing, receptivity, mood',
-  Mars: 'Activation, confrontation, desire',
-  Mercury: 'Communication, analysis, articulation',
-  Jupiter: 'Expansion, stability support, meaning',
-  Venus: 'Bonding, attraction, relational pull',
-  Saturn: 'Structure, discipline, delayed gratification',
-  Rahu: 'Intensity, obsession, boundary-pushing',
-  Ketu: 'Detachment, dissolution, past patterns',
+// Human-first names, planet as secondary ID
+const PLANET_HUMAN = {
+  Sun: 'Direction & Authority',
+  Moon: 'Emotional Processing',
+  Mars: 'Activation & Desire',
+  Mercury: 'Articulation & Analysis',
+  Jupiter: 'Expansion & Meaning',
+  Venus: 'Bonding & Attraction',
+  Saturn: 'Structure & Discipline',
+  Rahu: 'Intensity & Obsession',
+  Ketu: 'Detachment & Release',
 };
 
 function getStressMove(traits) {
