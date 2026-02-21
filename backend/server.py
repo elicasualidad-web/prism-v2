@@ -22,6 +22,7 @@ from prism_engine import (
 )
 from cities import search_cities
 from interpretation import render_report
+from plutchik import compute_plutchik_pair_emotion, EMOTION_COLORS, DYAD_LABELS, EMOTION_DRIVERS
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
