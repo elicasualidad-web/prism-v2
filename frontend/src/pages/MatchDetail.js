@@ -326,17 +326,31 @@ export default function MatchDetail() {
           </div>
         </div>
 
-        {/* About this dynamic */}
-        {match_info?.description && (
-          <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-8 prism-shadow mb-6">
-            <h3 className="text-xl font-normal text-[#2D2A26] mb-3">
-              What "{match.primary_match_type}" means
-            </h3>
-            <p className="text-[#5C5852] leading-relaxed">{match_info.description}</p>
-          </div>
-        )}
+        {/* About active type */}
+        {(() => {
+          const dt = activeType || match.primary_match_type;
+          const di = data.all_match_info?.[dt] || match_info || {};
+          return di?.description && (
+            <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-8 prism-shadow mb-6">
+              <h3 className="text-xl font-normal text-[#2D2A26] mb-3">What "{dt}" means</h3>
+              <p className="text-[#5C5852] leading-relaxed">{di.description}</p>
+            </div>
+          );
+        })()}
 
       </main>
     </div>
+  );
+}
+
+function TypePill({ name, label, active, color, onClick }) {
+  return (
+    <button onClick={onClick} className="flex items-center gap-2">
+      <span className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882]">{label}</span>
+      <span className={`px-4 py-2 rounded-full text-sm font-medium border transition-all ${active ? 'shadow-sm' : 'opacity-60 hover:opacity-100'}`}
+        style={{ backgroundColor: active ? color + '30' : 'transparent', borderColor: color, color: '#2D2A26' }}>
+        {name}
+      </span>
+    </button>
   );
 }
