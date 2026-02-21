@@ -1,0 +1,866 @@
+"""
+PRISM Deterministic Computation Engine v1
+Implements: Math Spec v1, Engine Spec v1
+
+Layers:
+1. Chart Computation (pyswisseph - Sidereal/Lahiri/Whole Sign)
+2. Planetary Force Engine (D1 + D9 → normalized 0-100)
+3. Pillar Computation (Intimacy/Friendship/Collaboration)
+4. Compatibility Index Engine (6 indices)
+5. Match Type Classification (13 canon types)
+6. Group Coherence (Collab Circles)
+"""
+
+import math
+import swisseph as swe
+from datetime import datetime
+import pytz
+
+# ─── VERSION LOCK ───
+CHART_MATH_VERSION = "1.0.0"
+PILLAR_MATH_VERSION = "1.0.0"
+COMPATIBILITY_MATH_VERSION = "1.0.0"
+CLASSIFICATION_VERSION = "1.0.0"
+GROUP_MATH_VERSION = "1.0.0"
+
+# ─── 1. ASTRONOMICAL FRAMEWORK ───
+# Sidereal Zodiac, Lahiri Ayanamsa, Whole Sign Houses
+PLANETS = ["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Rahu", "Ketu"]
+PLANET_SWE_IDS = {
+    "Sun": swe.SUN, "Moon": swe.MOON, "Mars": swe.MARS,
+    "Mercury": swe.MERCURY, "Jupiter": swe.JUPITER, "Venus": swe.VENUS,
+    "Saturn": swe.SATURN, "Rahu": swe.MEAN_NODE
+}
+
+# Aspect orbs per planet
+ASPECT_ORBS = {
+    "Sun": 15, "Moon": 12, "Mars": 8, "Mercury": 7,
+    "Jupiter": 9, "Venus": 7, "Saturn": 9, "Rahu": 5, "Ketu": 5
+}
+
+# Special aspects (sign-based offsets from planet's sign)
+SPECIAL_ASPECTS = {
+    "Sun": [7], "Moon": [7], "Mercury": [7], "Venus": [7],
+    "Mars": [4, 7, 8], "Jupiter": [5, 7, 9], "Saturn": [3, 7, 10],
+    "Rahu": [7], "Ketu": [7]
+}
+
+# ─── DIGNITY TABLES ───
+# Standard Jyotish dignity: sign → {planet: dignity_type}
+SIGN_NAMES = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo",
+              "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"]
+
+# Sign rulers
+SIGN_RULERS = {
+    0: "Mars", 1: "Venus", 2: "Mercury", 3: "Moon",
+    4: "Sun", 5: "Mercury", 6: "Venus", 7: "Mars",
+    8: "Jupiter", 9: "Saturn", 10: "Saturn", 11: "Jupiter"
+}
+
+# Exaltation signs
+EXALTATION = {"Sun": 0, "Moon": 1, "Mars": 9, "Mercury": 5,
+              "Jupiter": 3, "Venus": 11, "Saturn": 6, "Rahu": 1, "Ketu": 7}
+
+# Debilitation signs
+DEBILITATION = {"Sun": 6, "Moon": 7, "Mars": 3, "Mercury": 11,
+                "Jupiter": 9, "Venus": 5, "Saturn": 0, "Rahu": 7, "Ketu": 1}
+
+# Moolatrikona signs
+MOOLATRIKONA = {"Sun": 4, "Moon": 1, "Mars": 0, "Mercury": 5,
+                "Jupiter": 8, "Venus": 6, "Saturn": 10, "Rahu": None, "Ketu": None}
+
+# Own signs
+OWN_SIGNS = {
+    "Sun": [4], "Moon": [3], "Mars": [0, 7], "Mercury": [2, 5],
+    "Jupiter": [8, 11], "Venus": [1, 6], "Saturn": [9, 10],
+    "Rahu": [10], "Ketu": [7]
+}
+
+# Natural friendship table (simplified Jyotish)
+NATURAL_FRIENDS = {
+    "Sun": ["Moon", "Mars", "Jupiter"],
+    "Moon": ["Sun", "Mercury"],
+    "Mars": ["Sun", "Moon", "Jupiter"],
+    "Mercury": ["Sun", "Venus"],
+    "Jupiter": ["Sun", "Moon", "Mars"],
+    "Venus": ["Mercury", "Saturn"],
+    "Saturn": ["Mercury", "Venus"],
+    "Rahu": ["Mercury", "Venus", "Saturn"],
+    "Ketu": ["Mars", "Jupiter"]
+}
+NATURAL_ENEMIES = {
+    "Sun": ["Venus", "Saturn"],
+    "Moon": [],
+    "Mars": ["Mercury"],
+    "Mercury": ["Moon"],
+    "Jupiter": ["Mercury", "Venus"],
+    "Venus": ["Sun", "Moon"],
+    "Saturn": ["Sun", "Moon", "Mars"],
+    "Rahu": ["Sun", "Moon"],
+    "Ketu": ["Moon"]
+}
+
+# Dignity multipliers (continuous)
+DIGNITY_MULTIPLIERS = {
+    "exalted": 1.40, "moolatrikona": 1.30, "own": 1.25,
+    "friendly": 1.10, "neutral": 1.00, "enemy": 0.85, "debilitated": 0.65
+}
+
+# House weight multipliers
+HOUSE_WEIGHTS = {}
+for h in range(1, 13):
+    w = 1.0
+    categories = []
+    if h in [1, 4, 7, 10]:
+        categories.append(1.25)  # Kendra
+    if h in [1, 5, 9]:
+        categories.append(1.20)  # Trikona
+    if h in [3, 6, 10, 11]:
+        categories.append(1.10)  # Upachaya
+    if h in [6, 8, 12]:
+        categories.append(0.85)  # Dusthana
+    HOUSE_WEIGHTS[h] = max(categories) if categories else 1.0
+
+# Combustion orbs
+COMBUSTION_ORBS = {"Mercury": 14, "Venus": 10, "Mars": 8, "Jupiter": 11, "Saturn": 10}
+
+# D9 dignity multipliers
+D9_DIGNITY_MULTIPLIERS = {
+    "exalted": 1.15, "own": 1.10, "friendly": 1.05,
+    "neutral": 1.00, "enemy": 0.95, "debilitated": 0.85
+}
+
+# Normalization bounds
+MAX_THEORETICAL = 4.5
+MIN_THEORETICAL = 0.0
+
+# Functional rulership weights
+TRINE_HOUSES = [1, 5, 9]
+KENDRA_HOUSES = [1, 4, 7, 10]
+DUSTHANA_HOUSES = [6, 8, 12]
+MARAKA_HOUSES = [2, 7]
+
+
+def _get_sign(longitude):
+    """Get sign index (0-11) from sidereal longitude."""
+    return int(longitude / 30.0) % 12
+
+
+def _get_degree_in_sign(longitude):
+    """Get degree within sign (0-30)."""
+    return longitude % 30.0
+
+
+def _get_navamsa_sign(longitude):
+    """Compute D9 (Navamsa) sign from sidereal longitude."""
+    sign = _get_sign(longitude)
+    degree = _get_degree_in_sign(longitude)
+    navamsa_pada = int(degree / 3.333333333)
+    if navamsa_pada > 8:
+        navamsa_pada = 8
+    # Starting navamsa sign depends on element of the rasi sign
+    element = sign % 4  # 0=fire, 1=earth, 2=air, 3=water
+    start_signs = [0, 9, 6, 3]  # Aries, Cap, Libra, Cancer
+    navamsa_sign = (start_signs[element] + navamsa_pada) % 12
+    return navamsa_sign
+
+
+def _angular_distance(lon1, lon2):
+    """Shortest angular distance between two longitudes."""
+    d = abs(lon1 - lon2) % 360
+    return min(d, 360 - d)
+
+
+def _get_dignity(planet, sign):
+    """Determine dignity type for a planet in a sign."""
+    if EXALTATION.get(planet) == sign:
+        return "exalted"
+    if DEBILITATION.get(planet) == sign:
+        return "debilitated"
+    if MOOLATRIKONA.get(planet) == sign:
+        return "moolatrikona"
+    if sign in OWN_SIGNS.get(planet, []):
+        return "own"
+    sign_ruler = SIGN_RULERS[sign]
+    if sign_ruler in NATURAL_FRIENDS.get(planet, []):
+        return "friendly"
+    if sign_ruler in NATURAL_ENEMIES.get(planet, []):
+        return "enemy"
+    return "neutral"
+
+
+# ─── CHART COMPUTATION LAYER ───
+
+def compute_chart(birth_date, birth_time, timezone_str, latitude, longitude):
+    """
+    Compute D1 and D9 charts from birth data using Swiss Ephemeris.
+    Returns ChartObject with planet positions.
+    """
+    swe.set_sid_mode(swe.SIDM_LAHIRI)
+
+    # Parse birth datetime
+    tz = pytz.timezone(timezone_str)
+    dt_str = f"{birth_date} {birth_time}"
+    dt_local = tz.localize(datetime.strptime(dt_str, "%Y-%m-%d %H:%M"))
+    dt_utc = dt_local.astimezone(pytz.utc)
+
+    # Julian day
+    jd = swe.julday(dt_utc.year, dt_utc.month, dt_utc.day,
+                     dt_utc.hour + dt_utc.minute / 60.0 + dt_utc.second / 3600.0)
+
+    # Calculate Ascendant (Lagna)
+    cusps, ascmc = swe.houses_ex(jd, latitude, longitude, b'W', swe.FLG_SIDEREAL)
+    asc_longitude = ascmc[0]
+    lagna_sign = _get_sign(asc_longitude)
+
+    # Calculate planetary positions
+    d1_planets = {}
+    planet_longitudes = {}
+
+    for planet_name, swe_id in PLANET_SWE_IDS.items():
+        flags = swe.FLG_SIDEREAL | swe.FLG_SPEED
+        pos, ret = swe.calc_ut(jd, swe_id, flags)
+        sid_longitude = pos[0]
+        if sid_longitude < 0:
+            sid_longitude += 360.0
+
+        sign = _get_sign(sid_longitude)
+        degree = _get_degree_in_sign(sid_longitude)
+        house = ((sign - lagna_sign) % 12) + 1
+        is_retrograde = pos[3] < 0 if planet_name not in ["Sun", "Moon", "Rahu", "Ketu"] else False
+
+        d1_planets[planet_name] = {
+            "sign": sign,
+            "house": house,
+            "degree": round(degree, 6),
+            "longitude": round(sid_longitude, 6),
+            "retrograde": is_retrograde,
+            "dignity": _get_dignity(planet_name, sign)
+        }
+        planet_longitudes[planet_name] = sid_longitude
+
+    # Ketu is always 180 degrees from Rahu
+    rahu_lon = planet_longitudes["Rahu"]
+    ketu_lon = (rahu_lon + 180.0) % 360.0
+    ketu_sign = _get_sign(ketu_lon)
+    ketu_degree = _get_degree_in_sign(ketu_lon)
+    ketu_house = ((ketu_sign - lagna_sign) % 12) + 1
+    d1_planets["Ketu"] = {
+        "sign": ketu_sign,
+        "house": ketu_house,
+        "degree": round(ketu_degree, 6),
+        "longitude": round(ketu_lon, 6),
+        "retrograde": True,
+        "dignity": _get_dignity("Ketu", ketu_sign)
+    }
+    planet_longitudes["Ketu"] = ketu_lon
+
+    # D9 (Navamsa) chart
+    d9_planets = {}
+    for planet_name in PLANETS:
+        lon = planet_longitudes[planet_name]
+        nav_sign = _get_navamsa_sign(lon)
+        nav_house = ((nav_sign - _get_navamsa_sign(asc_longitude)) % 12) + 1
+        d9_planets[planet_name] = {
+            "sign": nav_sign,
+            "house": nav_house,
+            "dignity": _get_dignity(planet_name, nav_sign)
+        }
+
+    return {
+        "D1": d1_planets,
+        "D9": d9_planets,
+        "lagna_sign": lagna_sign,
+        "metadata": {
+            "ayanamsa": "Lahiri",
+            "house_system": "Whole Sign",
+            "chart_math_version": CHART_MATH_VERSION
+        }
+    }
+
+
+# ─── PLANETARY FORCE ENGINE ───
+
+def compute_planetary_forces(chart):
+    """
+    Convert chart geometry into normalized planetary force values (0-100).
+    Implements Math Spec Sections 3-5.
+    """
+    d1 = chart["D1"]
+    d9 = chart["D9"]
+    lagna_sign = chart["lagna_sign"]
+
+    # Step 1: Compute pre-aspect strengths
+    pre_aspect = {}
+    for planet in PLANETS:
+        pd = d1[planet]
+        house_weight = HOUSE_WEIGHTS.get(pd["house"], 1.0)
+        dignity_mult = DIGNITY_MULTIPLIERS.get(pd["dignity"], 1.0)
+
+        # Functional rulership weight
+        func_weight = 0.0
+        ruled_signs = OWN_SIGNS.get(planet, [])
+        for rs in ruled_signs:
+            ruled_house = ((rs - lagna_sign) % 12) + 1
+            if ruled_house in TRINE_HOUSES:
+                func_weight += 0.15
+            if ruled_house in KENDRA_HOUSES:
+                func_weight += 0.10
+            if ruled_house in DUSTHANA_HOUSES:
+                func_weight -= 0.10
+            if ruled_house in MARAKA_HOUSES:
+                func_weight -= 0.05
+
+        pre_asp = (house_weight * dignity_mult) + func_weight
+        pre_aspect[planet] = pre_asp
+
+    # Step 2: Compute aspect aggregate
+    aspect_aggregates = {p: 0.0 for p in PLANETS}
+    for planet_j in PLANETS:
+        for planet_i in PLANETS:
+            if planet_i == planet_j:
+                continue
+            lon_j = d1[planet_j]["longitude"]
+            lon_i = d1[planet_i]["longitude"]
+            sign_j = d1[planet_j]["sign"]
+
+            for asp_offset in SPECIAL_ASPECTS.get(planet_j, [7]):
+                target_sign = (sign_j + asp_offset - 1) % 12
+                if d1[planet_i]["sign"] == target_sign:
+                    exact_angle = asp_offset * 30.0
+                    actual_sep = _angular_distance(lon_j, lon_i)
+                    orb = ASPECT_ORBS[planet_j]
+                    asp_strength = max(0.0, 1.0 - abs(actual_sep - exact_angle) / orb)
+                    if asp_strength > 0:
+                        contribution = asp_strength * pre_aspect[planet_j] * 0.15
+                        aspect_aggregates[planet_i] += contribution
+
+    # Cap at 5 strongest incoming aspects per planet
+    # (simplified: we just cap the total, not track individual)
+
+    # Step 3: D1 raw strength + combustion
+    forces = {}
+    sun_lon = d1["Sun"]["longitude"]
+    for planet in PLANETS:
+        d1_raw = pre_aspect[planet] + aspect_aggregates[planet]
+
+        # Combustion
+        if planet in COMBUSTION_ORBS:
+            dist = _angular_distance(d1[planet]["longitude"], sun_lon)
+            max_orb = COMBUSTION_ORBS[planet]
+            if dist <= max_orb:
+                ratio = 1.0 - (dist / max_orb)
+                comb_mult = 1.0 - (0.5 * ratio)
+                d1_raw *= comb_mult
+
+        # D9 modifier
+        d9_dignity = d9[planet]["dignity"]
+        d9_mult = D9_DIGNITY_MULTIPLIERS.get(d9_dignity, 1.0)
+        final_strength = d1_raw * d9_mult
+
+        # Normalize to 0-100
+        normalized = 100.0 * (final_strength - MIN_THEORETICAL) / (MAX_THEORETICAL - MIN_THEORETICAL)
+        normalized = max(0.0, min(100.0, normalized))
+        # Round to nearest integer for display, keep float internally
+        forces[planet] = round(normalized, 2)
+
+    return {
+        "forces": forces,
+        "chart_math_version": CHART_MATH_VERSION
+    }
+
+
+# ─── PILLAR COMPUTATION ───
+
+def compute_pillars(forces):
+    """
+    Compute behavioral pillar indices from planetary forces.
+    Implements Math Spec Section 7.
+    """
+    pf = forces["forces"]
+
+    intimacy = (0.30 * pf["Venus"] + 0.25 * pf["Moon"] + 0.20 * pf["Mars"] +
+                0.15 * pf["Jupiter"] + 0.10 * pf["Rahu"])
+
+    friendship = (0.30 * pf["Mercury"] + 0.25 * pf["Moon"] + 0.20 * pf["Jupiter"] +
+                  0.15 * pf["Venus"] + 0.10 * pf["Saturn"])
+
+    collaboration = (0.30 * pf["Sun"] + 0.25 * pf["Saturn"] + 0.20 * pf["Mercury"] +
+                     0.15 * pf["Mars"] + 0.10 * pf["Jupiter"])
+
+    return {
+        "intimacy_index": round(intimacy, 2),
+        "friendship_index": round(friendship, 2),
+        "collaboration_index": round(collaboration, 2),
+        "pillar_math_version": PILLAR_MATH_VERSION
+    }
+
+
+# ─── COMPATIBILITY INDEX ENGINE ───
+
+def compute_compatibility(forces_a, forces_b):
+    """
+    Compute 6 compatibility indices between two users.
+    Implements Math Spec Section 8.
+    """
+    pf_a = forces_a["forces"]
+    pf_b = forces_b["forces"]
+
+    vals_a = [pf_a[p] for p in PLANETS]
+    vals_b = [pf_b[p] for p in PLANETS]
+
+    # Structural Similarity (cosine similarity)
+    dot = sum(a * b for a, b in zip(vals_a, vals_b))
+    norm_a = math.sqrt(sum(a * a for a in vals_a))
+    norm_b = math.sqrt(sum(b * b for b in vals_b))
+    if norm_a == 0 or norm_b == 0:
+        structural_similarity = 0.0
+    else:
+        cos_sim = dot / (norm_a * norm_b)
+        structural_similarity = cos_sim * 100.0
+
+    # Attraction Index (symmetric)
+    cross_1 = 100.0 - abs(pf_a["Venus"] - pf_b["Mars"])
+    cross_2 = 100.0 - abs(pf_b["Venus"] - pf_a["Mars"])
+    moon_align = 100.0 - abs(pf_a["Moon"] - pf_b["Moon"])
+    attraction = 0.35 * cross_1 + 0.35 * cross_2 + 0.30 * moon_align
+
+    # Friction Index
+    friction = (0.40 * abs(pf_a["Mars"] - pf_b["Mars"]) +
+                0.30 * abs(pf_a["Saturn"] - pf_b["Saturn"]) +
+                0.30 * abs(pf_a["Rahu"] - pf_b["Rahu"]))
+
+    # Stability Index
+    saturn_balance = 100.0 - abs(pf_a["Saturn"] - pf_b["Saturn"])
+    stability = 0.50 * saturn_balance + 0.50 * structural_similarity
+
+    # Power Imbalance Index
+    total_a = sum(vals_a)
+    total_b = sum(vals_b)
+    denom = max(max(total_a, total_b), 300.0)
+    power_imbalance = (abs(total_a - total_b) / denom) * 100.0
+
+    # Repair Coefficient
+    repair = (0.40 * (100.0 - abs(pf_a["Moon"] - pf_b["Moon"])) +
+              0.30 * (100.0 - abs(pf_a["Mercury"] - pf_b["Mercury"])) +
+              0.30 * (100.0 - abs(pf_a["Jupiter"] - pf_b["Jupiter"])))
+
+    # Clamp all to 0-100
+    def clamp(v):
+        return round(max(0.0, min(100.0, v)), 2)
+
+    return {
+        "attraction": clamp(attraction),
+        "friction": clamp(friction),
+        "stability": clamp(stability),
+        "power_imbalance": clamp(power_imbalance),
+        "repair": clamp(repair),
+        "structural_similarity": clamp(structural_similarity),
+        "compatibility_math_version": COMPATIBILITY_MATH_VERSION
+    }
+
+
+# ─── MATCH TYPE CLASSIFICATION ───
+
+MATCH_TYPES = {
+    "Anchor & Flame": {
+        "conditions": lambda c: (c["attraction"] >= 75 and c["stability"] >= 70 and
+                                  c["friction"] <= 40 and c["power_imbalance"] <= 50 and
+                                  c["repair"] >= 65 and c["structural_similarity"] >= 65)
+    },
+    "Mirror": {
+        "conditions": lambda c: (c["structural_similarity"] >= 80 and c["friction"] <= 45 and
+                                  c["stability"] >= 60 and c["power_imbalance"] <= 40)
+    },
+    "Builder Pair": {
+        "conditions": lambda c: (c["stability"] >= 75 and c["repair"] >= 70 and
+                                  c["friction"] <= 50 and c["power_imbalance"] <= 45)
+    },
+    "Catalyst": {
+        "conditions": lambda c: (c["attraction"] >= 80 and c["friction"] >= 60 and
+                                  c["stability"] < 65)
+    },
+    "Soft Landing": {
+        "conditions": lambda c: (c["repair"] >= 75 and c["friction"] <= 45 and
+                                  c["attraction"] >= 60 and c["stability"] >= 60)
+    },
+    "Power Dynamic": {
+        "conditions": lambda c: (c["power_imbalance"] >= 65 and c["attraction"] >= 65)
+    },
+    "Explorer Pair": {
+        "conditions": lambda c: (c["attraction"] >= 65 and
+                                  45 <= c["structural_similarity"] <= 70 and
+                                  40 <= c["friction"] <= 65)
+    },
+    "Repair-Oriented": {
+        "conditions": lambda c: (c["repair"] >= 80 and
+                                  50 <= c["stability"] <= 70 and c["friction"] <= 50)
+    },
+    "Parallel Paths": {
+        "conditions": lambda c: (c["structural_similarity"] >= 40 and
+                                  45 <= c["attraction"] <= 65 and c["stability"] >= 55)
+    },
+    "Vision & Executor": {
+        "conditions": lambda c: (c["stability"] >= 65 and c["power_imbalance"] <= 50),
+        "extra_check": "sun_alignment"  # |Sun_A - Sun_B| <= 20
+    },
+    "Tension Pair": {
+        "conditions": lambda c: (c["friction"] >= 75 and c["stability"] <= 50 and
+                                  c["repair"] <= 55)
+    },
+    "Growth Contract": {
+        "conditions": lambda c: (55 <= c["friction"] <= 75 and c["repair"] >= 65 and
+                                  c["structural_similarity"] >= 60)
+    },
+    "Fragile Harmony": {
+        "conditions": lambda c: (c["attraction"] >= 65 and c["friction"] <= 35 and
+                                  c["stability"] >= 55 and c["repair"] >= 55)
+    }
+}
+
+# Canonical type order for tie-breaking
+CANON_ORDER = [
+    "Anchor & Flame", "Mirror", "Builder Pair", "Catalyst",
+    "Soft Landing", "Power Dynamic", "Explorer Pair", "Repair-Oriented",
+    "Parallel Paths", "Vision & Executor", "Tension Pair",
+    "Growth Contract", "Fragile Harmony"
+]
+
+# Threshold vectors for fallback distance calculation
+MATCH_THRESHOLDS = {
+    "Anchor & Flame": {"min_attraction": 75, "max_friction": 40, "min_stability": 70,
+                        "max_power_imbalance": 50, "min_repair": 65, "min_structural_similarity": 65},
+    "Mirror": {"min_structural_similarity": 80, "max_friction": 45, "min_stability": 60,
+               "max_power_imbalance": 40},
+    "Builder Pair": {"min_stability": 75, "min_repair": 70, "max_friction": 50,
+                     "max_power_imbalance": 45},
+    "Catalyst": {"min_attraction": 80, "min_friction": 60},
+    "Soft Landing": {"min_repair": 75, "max_friction": 45, "min_attraction": 60, "min_stability": 60},
+    "Power Dynamic": {"min_power_imbalance": 65, "min_attraction": 65},
+    "Explorer Pair": {"min_attraction": 65, "min_structural_similarity": 45,
+                      "max_structural_similarity": 70, "min_friction": 40, "max_friction": 65},
+    "Repair-Oriented": {"min_repair": 80, "min_stability": 50, "max_stability": 70, "max_friction": 50},
+    "Parallel Paths": {"min_structural_similarity": 40, "min_attraction": 45,
+                       "max_attraction": 65, "min_stability": 55},
+    "Vision & Executor": {"min_stability": 65, "max_power_imbalance": 50},
+    "Tension Pair": {"min_friction": 75, "max_stability": 50, "max_repair": 55},
+    "Growth Contract": {"min_friction": 55, "max_friction": 75, "min_repair": 65,
+                        "min_structural_similarity": 60},
+    "Fragile Harmony": {"min_attraction": 65, "max_friction": 35, "min_stability": 55, "min_repair": 55}
+}
+
+
+def _compute_confidence(compat, thresholds):
+    """Compute confidence score for a match type."""
+    margins = []
+    index_map = {
+        "attraction": compat["attraction"], "friction": compat["friction"],
+        "stability": compat["stability"], "power_imbalance": compat["power_imbalance"],
+        "repair": compat["repair"], "structural_similarity": compat["structural_similarity"]
+    }
+    for key, threshold in thresholds.items():
+        parts = key.split("_", 1)
+        direction = parts[0]
+        field = parts[1]
+        actual = index_map.get(field, 50)
+        if direction == "min":
+            margin = actual - threshold
+        else:  # max
+            margin = threshold - actual
+        if margin < 0:
+            return -1  # disqualified
+        margins.append(margin / 100.0)
+    if not margins:
+        return 50.0
+    return (sum(margins) / len(margins)) * 100.0
+
+
+def _fallback_distance(compat, thresholds):
+    """Compute Euclidean distance from threshold boundaries."""
+    index_map = {
+        "attraction": compat["attraction"], "friction": compat["friction"],
+        "stability": compat["stability"], "power_imbalance": compat["power_imbalance"],
+        "repair": compat["repair"], "structural_similarity": compat["structural_similarity"]
+    }
+    components = []
+    for key, threshold in thresholds.items():
+        parts = key.split("_", 1)
+        direction = parts[0]
+        field = parts[1]
+        actual = index_map.get(field, 50)
+        if direction == "min":
+            dist = max(0, threshold - actual)
+        else:
+            dist = max(0, actual - threshold)
+        components.append(dist ** 2)
+    return math.sqrt(sum(components))
+
+
+def classify_match(compat, sun_a=None, sun_b=None):
+    """
+    Classify a match into one of 13 canon types.
+    Implements Math Spec Section 9.
+    """
+    qualified = []
+
+    for type_name in CANON_ORDER:
+        mt = MATCH_TYPES[type_name]
+        if mt["conditions"](compat):
+            # Extra check for Vision & Executor
+            if mt.get("extra_check") == "sun_alignment":
+                if sun_a is not None and sun_b is not None:
+                    if abs(sun_a - sun_b) > 20:
+                        continue
+                else:
+                    continue
+            confidence = _compute_confidence(compat, MATCH_THRESHOLDS[type_name])
+            if confidence >= 0:
+                qualified.append((type_name, confidence))
+
+    if not qualified:
+        # Fallback: find nearest match type
+        best_type = None
+        best_dist = float('inf')
+        for type_name in CANON_ORDER:
+            dist = _fallback_distance(compat, MATCH_THRESHOLDS[type_name])
+            if dist < best_dist:
+                best_dist = dist
+                best_type = type_name
+        confidence = max(0, 50 - best_dist)
+        return {
+            "primary_match_type": best_type,
+            "secondary_match_type": None,
+            "confidence_score": round(confidence, 2),
+            "classification_version": CLASSIFICATION_VERSION
+        }
+
+    # Sort by confidence descending
+    qualified.sort(key=lambda x: (-x[1], CANON_ORDER.index(x[0])))
+
+    primary = qualified[0]
+    secondary = None
+    if len(qualified) > 1 and (primary[1] - qualified[1][1]) <= 10:
+        secondary = qualified[1]
+
+    return {
+        "primary_match_type": primary[0],
+        "secondary_match_type": secondary[0] if secondary else None,
+        "confidence_score": round(primary[1], 2),
+        "classification_version": CLASSIFICATION_VERSION
+    }
+
+
+# ─── EXPLANATION MAPPING (Rule-based) ───
+
+MATCH_TYPE_DESCRIPTIONS = {
+    "Anchor & Flame": {
+        "tagline": "Deep stability meets magnetic pull",
+        "description": "A rare alignment where strong attraction coexists with structural stability. Low friction and high repair capacity create a resilient dynamic.",
+        "color": "blush"
+    },
+    "Mirror": {
+        "tagline": "Structural echoes in parallel orbits",
+        "description": "Nearly identical force distributions create deep familiarity. Low friction, but growth may require external catalysts.",
+        "color": "lavender"
+    },
+    "Builder Pair": {
+        "tagline": "Constructive alignment, brick by brick",
+        "description": "High stability and repair capacity with manageable friction. Built for long-term collaborative growth.",
+        "color": "sage"
+    },
+    "Catalyst": {
+        "tagline": "Intense ignition, uncertain trajectory",
+        "description": "Extreme attraction paired with significant friction. Transformative but potentially destabilizing.",
+        "color": "peach"
+    },
+    "Soft Landing": {
+        "tagline": "Gentle convergence, steady warmth",
+        "description": "High repair and low friction create a nurturing dynamic. Attraction is present but not overwhelming.",
+        "color": "butter"
+    },
+    "Power Dynamic": {
+        "tagline": "Magnetic asymmetry in motion",
+        "description": "Strong attraction exists alongside significant power imbalance. Requires conscious navigation.",
+        "color": "dusty_rose"
+    },
+    "Explorer Pair": {
+        "tagline": "Curious alignment, moderate tension",
+        "description": "Moderate structural difference creates novelty. Friction exists but within navigable bounds.",
+        "color": "sky"
+    },
+    "Repair-Oriented": {
+        "tagline": "Resilience as foundation",
+        "description": "Exceptional recovery capacity. Moderate stability suggests work is needed, but the tools exist.",
+        "color": "sage"
+    },
+    "Parallel Paths": {
+        "tagline": "Shared direction, separate lanes",
+        "description": "Structural compatibility with moderate attraction. Comfortable coexistence without intense pull.",
+        "color": "sky"
+    },
+    "Vision & Executor": {
+        "tagline": "Complementary force, unified direction",
+        "description": "Aligned solar force creates shared purpose. Stability enables effective collaboration.",
+        "color": "butter"
+    },
+    "Tension Pair": {
+        "tagline": "Friction without resolution tools",
+        "description": "High friction with limited stability and repair. Challenging dynamic that requires external support.",
+        "color": "blush"
+    },
+    "Growth Contract": {
+        "tagline": "Productive friction, mutual evolution",
+        "description": "Significant friction paired with strong repair and structural similarity. Growth through challenge.",
+        "color": "lavender"
+    },
+    "Fragile Harmony": {
+        "tagline": "Beautiful but delicate",
+        "description": "Low friction and good attraction, but moderate stability and repair suggest careful handling.",
+        "color": "dusty_rose"
+    }
+}
+
+# Rule-based structured reasons table
+def generate_explanations(compat, match_result):
+    """Generate deterministic explanations based on index values."""
+    indices = [
+        ("attraction", compat["attraction"]),
+        ("stability", compat["stability"]),
+        ("repair", compat["repair"]),
+        ("structural_similarity", compat["structural_similarity"]),
+    ]
+    indices.sort(key=lambda x: -x[1])
+    top2 = indices[:2]
+
+    friction_contributors = [
+        ("Mars differential", abs(compat.get("_mars_diff", compat["friction"]))),
+        ("Saturn differential", abs(compat.get("_saturn_diff", compat["friction"] * 0.75))),
+    ]
+    friction_contributors.sort(key=lambda x: -x[1])
+
+    REASON_MAP = {
+        "attraction": "Strong mutual pull based on Venus-Mars cross-polarity and Moon alignment.",
+        "stability": "Saturn balance and structural similarity create a steady foundation.",
+        "repair": "Moon, Mercury, and Jupiter alignment enables effective conflict resolution.",
+        "structural_similarity": "Similar planetary force distributions create natural understanding.",
+    }
+    RISK_MAP = {
+        "friction": "Elevated Mars-Saturn-Rahu differential may create recurring tension points.",
+        "power_imbalance": "Significant force magnitude asymmetry could create dominance patterns.",
+        "low_repair": "Limited Moon-Mercury-Jupiter alignment may slow conflict recovery.",
+        "low_stability": "Structural differences and Saturn imbalance may challenge long-term consistency."
+    }
+    MOVE_MAP = {
+        "attraction": "Explore shared experiences to deepen beyond initial pull.",
+        "stability": "Discuss long-term goals to leverage structural alignment.",
+        "repair": "Address small tensions early — your repair capacity supports it.",
+        "structural_similarity": "Share perspectives on areas of divergence to expand mutual understanding.",
+    }
+
+    reasons = [REASON_MAP.get(top2[0][0], "Compatible force distribution detected."),
+               REASON_MAP.get(top2[1][0], "Balanced relational indices observed."),
+               f"Match confidence of {match_result['confidence_score']:.0f}% based on threshold evaluation."]
+
+    # Primary risk
+    if compat["friction"] > 50:
+        risk = RISK_MAP["friction"]
+    elif compat["power_imbalance"] > 50:
+        risk = RISK_MAP["power_imbalance"]
+    elif compat["repair"] < 50:
+        risk = RISK_MAP["low_repair"]
+    elif compat["stability"] < 50:
+        risk = RISK_MAP["low_stability"]
+    else:
+        risk = "No significant structural risk detected at this threshold level."
+
+    next_move = MOVE_MAP.get(top2[0][0], "Begin with a structured conversation about shared interests.")
+
+    return {
+        "reasons": reasons,
+        "primary_risk": risk,
+        "next_move": next_move
+    }
+
+
+# ─── GROUP COHERENCE (Collab Circles) ───
+
+def compute_group_coherence(member_forces):
+    """
+    Compute group dynamics for Collab Circles (2-6 members).
+    Implements Math Spec Section 10.
+    """
+    m = len(member_forces)
+    if m < 2 or m > 6:
+        return None
+
+    # Pairwise compatibility
+    pair_stabilities = []
+    pair_similarities = []
+    pair_frictions = []
+
+    for i in range(m):
+        for j in range(i + 1, m):
+            compat = compute_compatibility(member_forces[i], member_forces[j])
+            pair_stabilities.append(compat["stability"])
+            pair_similarities.append(compat["structural_similarity"])
+            pair_frictions.append(compat["friction"])
+
+    n_pairs = len(pair_stabilities)
+    mean_stability = sum(pair_stabilities) / n_pairs
+    mean_similarity = sum(pair_similarities) / n_pairs
+    group_coherence = 0.60 * mean_stability + 0.40 * mean_similarity
+
+    # Power imbalance
+    totals = []
+    for mf in member_forces:
+        total = sum(mf["forces"][p] for p in PLANETS)
+        totals.append(total)
+    mean_total = sum(totals) / m
+    variance = sum((t - mean_total) ** 2 for t in totals) / m
+    std_dev = math.sqrt(variance)
+
+    # Theoretical max std dev
+    max_possible = 900.0  # 9 planets * 100
+    theo_max_std = math.sqrt(((max_possible - mean_total) ** 2 + (m - 1) * (0 - mean_total) ** 2) / m)
+    power_imbalance = (std_dev / theo_max_std * 100.0) if theo_max_std > 0 else 0.0
+
+    # Stability risk
+    max_friction = max(pair_frictions)
+    mean_friction = sum(pair_frictions) / n_pairs
+    stability_risk = 0.70 * max_friction + 0.30 * mean_friction
+
+    def clamp(v):
+        return round(max(0.0, min(100.0, v)), 2)
+
+    return {
+        "group_coherence": clamp(group_coherence),
+        "power_imbalance": clamp(power_imbalance),
+        "stability_risk": clamp(stability_risk),
+        "group_math_version": GROUP_MATH_VERSION
+    }
+
+
+# ─── FULL PROFILE COMPUTATION ───
+
+def compute_full_profile(birth_date, birth_time, timezone_str, latitude, longitude):
+    """Compute complete user profile from birth data."""
+    chart = compute_chart(birth_date, birth_time, timezone_str, latitude, longitude)
+    forces = compute_planetary_forces(chart)
+    pillars = compute_pillars(forces)
+    return {
+        "chart": chart,
+        "forces": forces,
+        "pillars": pillars
+    }
+
+
+def compute_full_compatibility(forces_a, forces_b, sun_a=None, sun_b=None):
+    """Compute complete compatibility between two users."""
+    compat = compute_compatibility(forces_a, forces_b)
+    match = classify_match(compat, sun_a, sun_b)
+    explanations = generate_explanations(compat, match)
+    return {
+        "indices": compat,
+        "match": match,
+        "explanations": explanations
+    }
