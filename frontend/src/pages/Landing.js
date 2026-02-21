@@ -6,6 +6,7 @@ import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
 import ArchetypeDeck from '../components/ArchetypeDeck';
+import ArchetypeSymbol from '../components/ArchetypeSymbol';
 import { ArrowRight, LogIn } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -312,8 +313,9 @@ function HeroSnapshot() {
           <span className="text-xs text-[#8C8882]">+</span>
           <PersonBubble name={d.person_b?.name} picture={d.person_b?.picture} initial={d.person_b?.initial} />
         </div>
-        <span className="px-3 py-1 rounded-full text-[10px] font-medium border text-[#2D2A26]"
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-medium border text-[#2D2A26]"
           style={{ backgroundColor: (d.match_color || '#EAE5DD') + '20', borderColor: (d.match_color || '#EAE5DD') + '60' }}>
+          <ArchetypeSymbol type={d.match_type} color={d.match_color || '#8C8882'} size={14} />
           {d.match_type || '—'}
         </span>
       </div>
