@@ -662,6 +662,54 @@ async def get_conversations(user=Depends(get_current_user)):
 async def get_match_types():
     return {name: MATCH_TYPE_DESCRIPTIONS.get(name, {}) for name in CANON_ORDER}
 
+# ─── INTERPRETATION REPORT ───
+
+@api_router.get("/interpretation/{target_user_id}")
+async def get_interpretation(target_user_id: str, user=Depends(get_current_user)):
+    """Generate full PRISM interpretation report for a pair."""
+    my_forces = await db.planetary_force_profiles.find_one({"user_id": user["user_id"]}, {"_id": 0})
+    target_forces = await db.planetary_force_profiles.find_one({"user_id": target_user_id}, {"_id": 0})
+    if not my_forces or not target_forces:
+        raise HTTPException(status_code=404, detail="Profile not found")
+
+    target_user = await db.users.find_one({"user_id": target_user_id}, {"_id": 0})
+    my_pillars = await db.pillar_profiles.find_one({"user_id": user["user_id"]}, {"_id": 0})
+    target_pillars = await db.pillar_profiles.find_one({"user_id": target_user_id}, {"_id": 0})
+
+    forces_a = {p: my_forces.get(p, 50) for p in PLANETS}
+    forces_b = {p: target_forces.get(p, 50) for p in PLANETS}
+
+    # Compute compatibility for match type
+    fa = {"forces": forces_a}
+    fb = {"forces": forces_b}
+    compat = compute_full_compatibility(fa, fb, forces_a.get("Sun"), forces_b.get("Sun"))
+
+    person_a = {
+        "user_id": user["user_id"],
+        "display_name": user.get("display_name", user.get("name", "")),
+        "planet_force": forces_a,
+        "pillars": {
+            "intimacy": my_pillars.get("intimacy_index", 50) if my_pillars else 50,
+            "friendship": my_pillars.get("friendship_index", 50) if my_pillars else 50,
+            "collaboration": my_pillars.get("collaboration_index", 50) if my_pillars else 50,
+        }
+    }
+    person_b = {
+        "user_id": target_user_id,
+        "display_name": target_user.get("display_name", target_user.get("name", "")),
+        "planet_force": forces_b,
+        "pillars": {
+            "intimacy": target_pillars.get("intimacy_index", 50) if target_pillars else 50,
+            "friendship": target_pillars.get("friendship_index", 50) if target_pillars else 50,
+            "collaboration": target_pillars.get("collaboration_index", 50) if target_pillars else 50,
+        }
+    }
+    pair_indices = {k: v for k, v in compat["indices"].items() if k != "compatibility_math_version"}
+    match_type = compat["match"]["primary_match_type"]
+
+    result = render_report(person_a, person_b, pair_indices, match_type)
+    return result
+
 # ─── SNAPSHOTS ───
 
 class SnapshotCreate(BaseModel):
