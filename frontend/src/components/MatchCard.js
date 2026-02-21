@@ -1,4 +1,4 @@
-import { UserPlus, Check, Clock } from 'lucide-react';
+import { UserPlus, Check, Clock, AlertTriangle } from 'lucide-react';
 import { Button } from './ui/button';
 
 const ACCENT_MAP = {
@@ -8,6 +8,7 @@ const ACCENT_MAP = {
 
 export default function MatchCard({ match, onClick }) {
   const color = ACCENT_MAP[match.match_color] || '#B7D3F2';
+  const timeAcc = match.time_accuracy;
   const connStatus = match.connection_status;
 
   return (
