@@ -220,3 +220,35 @@ export default function PersonCard({ profile, user }) {
     </div>
   );
 }
+
+function ChartLoader({ userId }) {
+  const [chartData, setChartData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [showForce, setShowForce] = useState(false);
+
+  useEffect(() => {
+    if (!userId) return;
+    fetch(`${process.env.REACT_APP_BACKEND_URL}/api/chart/${userId}`, { credentials: 'include' })
+      .then(r => r.ok ? r.json() : null)
+      .then(setChartData)
+      .catch(() => {})
+      .finally(() => setLoading(false));
+  }, [userId]);
+
+  if (loading) return <div className="flex justify-center py-8"><div className="w-5 h-5 border-2 border-[#2D2A26] border-t-transparent rounded-full animate-spin" /></div>;
+  if (!chartData) return <p className="text-xs text-[#8C8882] text-center py-4">Chart data unavailable.</p>;
+
+  return (
+    <div>
+      <div className="flex items-center gap-2 mb-2">
+        <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882]">Natal Chart</p>
+        <label className="flex items-center gap-1 text-[10px] text-[#8C8882] cursor-pointer">
+          <input type="checkbox" checked={showForce} onChange={e => setShowForce(e.target.checked)} className="w-3 h-3" />
+          Force overlay
+        </label>
+      </div>
+      <NatalChart chartData={chartData} size={420} showForceOverlay={showForce} />
+    </div>
+  );
+}
+
