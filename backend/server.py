@@ -862,6 +862,28 @@ async def get_snapshot(snapshot_id: str):
         raise HTTPException(status_code=404, detail="Snapshot not found")
     return snapshot
 
+# ─── USER SEARCH (for circles — any profile) ───
+
+@api_router.get("/users/search")
+async def search_users(q: str = "", limit: int = 20, user=Depends(get_current_user)):
+    """Search all onboarded users by name. For adding anyone to circles."""
+    if not q or len(q) < 1:
+        # Return recent users
+        users = await db.users.find(
+            {"onboarded": True, "user_id": {"$ne": user["user_id"]}},
+            {"_id": 0, "user_id": 1, "display_name": 1, "name": 1, "picture": 1, "city": 1}
+        ).sort("display_name", 1).to_list(limit)
+    else:
+        users = await db.users.find(
+            {"onboarded": True, "user_id": {"$ne": user["user_id"]},
+             "$or": [
+                 {"display_name": {"$regex": q, "$options": "i"}},
+                 {"name": {"$regex": q, "$options": "i"}},
+             ]},
+            {"_id": 0, "user_id": 1, "display_name": 1, "name": 1, "picture": 1, "city": 1}
+        ).to_list(limit)
+    return [{"user_id": u["user_id"], "display_name": u.get("display_name", u.get("name", "")), "picture": u.get("picture", ""), "city": u.get("city", "")} for u in users]
+
 # ─── HEALTH ───
 
 @api_router.get("/")
