@@ -1,5 +1,7 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
+import NatalChart from './NatalChart';
+import { api } from '../lib/api';
 
 const PLANETS = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn', 'Rahu', 'Ketu'];
 const PLANET_COLORS = { Sun: '#F4B6B6', Moon: '#F6C8A8', Mars: '#F6C8A8', Mercury: '#F6E6A8', Jupiter: '#BFD8C1', Venus: '#B7D3F2', Saturn: '#C9C3F5', Rahu: '#E2B6D5', Ketu: '#F4B6B6' };
