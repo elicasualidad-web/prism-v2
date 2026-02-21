@@ -78,8 +78,8 @@ export default function ArchetypeDeck() {
                     <h3 className="text-lg font-medium text-[#2D2A26] mb-1">{d.name}</h3>
                     <p className="text-xs text-[#5C5852] mb-4 leading-relaxed">{d.essence}</p>
 
-                    {/* 6 mini arc meters — 2 rows of 3 */}
-                    <div className="grid grid-cols-3 gap-x-4 gap-y-1.5 mb-4">
+                    {/* 7 mini arc meters */}
+                    <div className="grid grid-cols-4 gap-x-3 gap-y-1.5 mb-4">
                       {[
                         { l: 'Attraction', v: d.meters.a, c: '#F4B6B6' },
                         { l: 'Friction', v: d.meters.f, c: '#F6C8A8' },
@@ -87,6 +87,7 @@ export default function ArchetypeDeck() {
                         { l: 'Reconnect', v: d.meters.r, c: '#B7D3F2' },
                         { l: 'Similarity', v: d.meters.si, c: '#C9C3F5' },
                         { l: 'Balance', v: d.meters.b, c: '#E2B6D5' },
+                        { l: 'Alignment', v: d.meters.al, c: '#D4C89E' },
                       ].map(m => (
                         <div key={m.l} className="flex flex-col items-center">
                           <MiniMeter value={m.v} color={m.c} />
