@@ -18,13 +18,13 @@ const PLANET_HUMAN = {
 };
 
 function getStressMove(traits) {
-  if (!traits) return 'Unknown';
+  if (!traits) return 'Pattern unclear at this resolution.';
   const t = traits;
-  if ((t.AvoidanceDrive || 0) >= 60) return 'Withdraws — creates space, reduces contact, goes internal';
-  if ((t.ConfrontationDrive || 0) >= 60) return 'Confronts — escalates, demands clarity, pushes for resolution';
-  if ((t.ExclusivityNeed || 0) >= 60) return 'Pursues — seeks reassurance, monitors emotional signals, over-communicates';
-  if ((t.StructureNeed || 0) >= 60) return 'Structures — creates rules, imposes order, reduces ambiguity';
-  return 'Regulates — stays steady, processes internally, re-engages after cooldown';
+  if ((t.AvoidanceDrive || 0) >= 60) return 'Under pressure, space-seeking increases. Contact reduces. Processing tends to go internal.';
+  if ((t.ConfrontationDrive || 0) >= 60) return 'Under pressure, directness increases. Confrontation accelerates toward resolution.';
+  if ((t.ExclusivityNeed || 0) >= 60) return 'Under pressure, reassurance-seeking increases. Emotional monitoring intensifies.';
+  if ((t.StructureNeed || 0) >= 60) return 'Under pressure, structure-seeking increases. Ambiguity tolerance drops.';
+  return 'At baseline, regulation tends to hold. Processing stays internal. Re-engagement follows cooldown.';
 }
 
 export default function PersonCard({ profile, user }) {
