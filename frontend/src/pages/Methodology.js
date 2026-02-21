@@ -260,6 +260,122 @@ export default function Methodology() {
                 </p>
               </div>
             </Section>
+
+            <Section id="layer7" title="Layer 7 — Emotional Weather (Plutchik's Wheel)">
+              <div className="space-y-4 text-sm text-[#5C5852]">
+                <p>
+                  Every pair gets an <strong>emotional weather</strong> reading — a map of how the connection <em>feels</em>,
+                  not just how it scores. This layer translates compatibility indices into 8 core human emotions
+                  using <strong>Plutchik's Wheel of Emotions</strong>, a well-established framework from psychology.
+                </p>
+
+                <div className="bg-[#F4EFE7] rounded-xl p-4">
+                  <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-3">The 8 Emotions</p>
+                  <div className="grid grid-cols-4 gap-2">
+                    {[
+                      { name: 'Joy', color: '#F6E6A8', driver: 'Pull + Steadiness + Repair' },
+                      { name: 'Trust', color: '#BFD8C1', driver: 'Steadiness + Repair − Balance gap' },
+                      { name: 'Fear', color: '#C9C3F5', driver: 'Instability + low Repair' },
+                      { name: 'Surprise', color: '#B7D3F2', driver: 'Instability + Tension' },
+                      { name: 'Sadness', color: '#93B8E0', driver: 'Low Pull + low Similarity' },
+                      { name: 'Disgust', color: '#E2B6D5', driver: 'Balance gap + low Repair' },
+                      { name: 'Anger', color: '#F4B6B6', driver: 'Tension + Balance gap' },
+                      { name: 'Anticipation', color: '#F6C8A8', driver: 'Pull + Similarity' },
+                    ].map(e => (
+                      <div key={e.name} className="p-2 rounded-lg border border-[#EAE5DD] bg-[#FAF8F4]">
+                        <div className="flex items-center gap-1.5 mb-1">
+                          <span className="w-2 h-2 rounded-full" style={{ backgroundColor: e.color }} />
+                          <span className="text-xs font-medium text-[#2D2A26]">{e.name}</span>
+                        </div>
+                        <p className="text-[10px] text-[#8C8882]">{e.driver}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <p><strong>Two states are computed for every pair:</strong></p>
+                <div className="grid md:grid-cols-2 gap-3">
+                  <div className="bg-[#BFD8C1]/10 border border-[#BFD8C1]/20 rounded-xl p-4">
+                    <p className="text-xs font-medium text-[#2D2A26] mb-2">When it's working</p>
+                    <p className="text-xs text-[#5C5852]">
+                      How does the connection feel when things are going well? Which emotions dominate?
+                      Joy and Trust typically lead in stable pairs. Anticipation leads in newer dynamics.
+                    </p>
+                  </div>
+                  <div className="bg-[#F4B6B6]/8 border border-[#F4B6B6]/20 rounded-xl p-4">
+                    <p className="text-xs font-medium text-[#2D2A26] mb-2">Under stress</p>
+                    <p className="text-xs text-[#5C5852]">
+                      What happens emotionally when pressure hits? Fear, Anger, and Sadness rise.
+                      The pattern depends on attachment styles and conflict habits.
+                    </p>
+                  </div>
+                </div>
+
+                <p><strong>How each emotion is calculated:</strong></p>
+                <p>
+                  Each emotion score (0–100) is a weighted combination of your compatibility indices.
+                  For example, <strong>Joy</strong> is driven primarily by how strong the pull is, how stable the
+                  connection feels, and how well you recover — minus tension. <strong>Fear</strong> rises when
+                  stability drops, repair is weak, and the balance of power shifts.
+                </p>
+
+                <p><strong>What makes it shift:</strong></p>
+                <ul className="space-y-1.5 ml-1">
+                  <li className="flex items-start gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0 bg-[#F6C8A8]" />
+                    <strong>Conflict pattern</strong> — your friction loop type applies adjustments. A "hot-cold" dynamic
+                    boosts Surprise and Fear. A "high harmony" pair gets more Trust and Joy.
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0 bg-[#E2B6D5]" />
+                    <strong>Attachment styles</strong> — if one person leans anxious and the other avoidant, stress-state
+                    Fear and Sadness increase. If both are secure, stress emotions are dampened.
+                  </li>
+                </ul>
+
+                <p><strong>Emotional blends (dyads):</strong></p>
+                <p>
+                  When two adjacent emotions on Plutchik's Wheel are both strong, they form a <strong>blend</strong>.
+                  Joy + Trust = <strong>Love</strong>. Anger + Anticipation = <strong>Aggressiveness</strong>.
+                  Fear + Surprise = <strong>Awe</strong>. These blends tell you the <em>texture</em> of the
+                  emotional experience — not just the raw ingredients.
+                </p>
+
+                <div className="bg-[#F4EFE7] rounded-xl p-4">
+                  <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-2">The 8 Primary Blends</p>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+                    {[
+                      { blend: 'Love', formula: 'Joy + Trust' },
+                      { blend: 'Optimism', formula: 'Anticipation + Joy' },
+                      { blend: 'Submission', formula: 'Trust + Fear' },
+                      { blend: 'Awe', formula: 'Fear + Surprise' },
+                      { blend: 'Disapproval', formula: 'Surprise + Sadness' },
+                      { blend: 'Remorse', formula: 'Sadness + Disgust' },
+                      { blend: 'Contempt', formula: 'Disgust + Anger' },
+                      { blend: 'Aggressiveness', formula: 'Anger + Anticipation' },
+                    ].map(d => (
+                      <div key={d.blend} className="text-center p-2 rounded-lg border border-[#EAE5DD] bg-[#FAF8F4]">
+                        <p className="text-xs font-medium text-[#2D2A26]">{d.blend}</p>
+                        <p className="text-[10px] text-[#8C8882]">{d.formula}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <p>
+                  A blend only shows up when both emotions score <strong>40 or higher</strong>.
+                  This prevents weak signals from creating misleading labels.
+                  The top 2 blends per state are displayed.
+                </p>
+
+                <p>
+                  <strong>The result:</strong> instead of just numbers, you get an intuitive read —
+                  "When it's working, this feels like <em>Love + Optimism</em>.
+                  Under stress, it shifts toward <em>Sadness</em>."
+                  Same data, human translation.
+                </p>
+              </div>
+            </Section>
           </div>
         </div>
 
