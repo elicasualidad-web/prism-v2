@@ -366,15 +366,18 @@ function HeroSnapshot() {
         <p className="text-xs text-[#8C8882] mb-3">Sign in to see your dynamic.</p>
       )}
 
-      {/* Index bars */}
-      <div className="space-y-2">
+      {/* Index bars with tooltips */}
+      <div className="space-y-1.5">
         {bars.map(b => (
-          <div key={b.label} className="flex items-center gap-2">
-            <span className="text-[10px] text-[#8C8882] w-12 text-right">{b.label}</span>
+          <div key={b.label} className="flex items-center gap-1.5 group relative">
+            <span className="text-[9px] text-[#8C8882] w-16 text-right cursor-help border-b border-dotted border-transparent group-hover:border-[#8C8882]">{b.label}</span>
             <div className="flex-1 h-1.5 bg-[#EAE5DD] rounded-full overflow-hidden">
               <div className="h-full rounded-full transition-all duration-500" style={{ width: `${b.val}%`, backgroundColor: b.color }} />
             </div>
-            <span className="text-[10px] font-mono text-[#5C5852] w-6">{Math.round(b.val)}</span>
+            <span className="text-[9px] font-mono text-[#5C5852] w-5 text-right">{Math.round(b.val)}</span>
+            <div className="absolute left-16 -top-6 bg-[#2D2A26] text-[#FAF8F4] text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-20">
+              {b.tip}
+            </div>
           </div>
         ))}
       </div>
