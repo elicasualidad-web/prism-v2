@@ -66,23 +66,20 @@ export default function ArchetypeDeck() {
           }}>
           {DYNAMICS.map((d, i) => (
             <div key={d.name} className="snap-center flex-shrink-0" style={{ width: 300 }}>
-              <div className="relative" style={{ perspective: 800, height: 440 }}>
-                {/* Card container with flip */}
-                <div className="w-full h-full transition-transform duration-300"
+              <div className="relative" style={{ perspective: 800, height: 380 }}>
+                <div className={`w-full h-full transition-all duration-300 ${i === activeIdx ? 'scale-100' : 'scale-[0.92] opacity-70'}`}
                   style={{ transformStyle: 'preserve-3d', transform: flipped === i ? 'rotateY(180deg)' : 'rotateY(0)' }}>
 
                   {/* FRONT */}
-                  <div className="absolute inset-0 rounded-2xl border border-[#EAE5DD] bg-[#FAF8F4] p-5 cursor-pointer prism-shadow"
+                  <div className="absolute inset-0 rounded-2xl border border-[#EAE5DD] bg-[#FAF8F4] p-5 cursor-pointer prism-shadow flex flex-col"
                     style={{ backfaceVisibility: 'hidden' }}
                     onClick={() => setFlipped(flipped === i ? null : i)}>
-                    {/* Accent dot */}
-                    <div className="w-3 h-3 rounded-full mb-4" style={{ backgroundColor: d.color, boxShadow: `0 0 12px ${d.color}50` }} />
-                    {/* Name */}
+                    <div className="w-3 h-3 rounded-full mb-3" style={{ backgroundColor: d.color, boxShadow: `0 0 12px ${d.color}50` }} />
                     <h3 className="text-lg font-medium text-[#2D2A26] mb-1">{d.name}</h3>
-                    <p className="text-xs text-[#5C5852] italic mb-5">{d.essence}</p>
+                    <p className="text-xs text-[#5C5852] mb-4 leading-relaxed">{d.essence}</p>
 
-                    {/* 7 micro arc meters */}
-                    <div className="grid grid-cols-3 gap-x-4 gap-y-2 mb-5">
+                    {/* 6 mini arc meters — 2 rows of 3 */}
+                    <div className="grid grid-cols-3 gap-x-4 gap-y-1.5 mb-4">
                       {[
                         { l: 'Attraction', v: d.meters.a, c: '#F4B6B6' },
                         { l: 'Friction', v: d.meters.f, c: '#F6C8A8' },
@@ -93,47 +90,46 @@ export default function ArchetypeDeck() {
                       ].map(m => (
                         <div key={m.l} className="flex flex-col items-center">
                           <MiniMeter value={m.v} color={m.c} />
-                          <span className="text-[8px] text-[#8C8882] mt-0.5">{m.l}</span>
+                          <span className="text-[7px] text-[#8C8882] mt-0.5">{m.l}</span>
                         </div>
                       ))}
                     </div>
 
-                    {/* Vedic lens chip */}
-                    <div className="bg-[#F4EFE7] rounded-lg px-3 py-2 mt-auto">
-                      <p className="text-[8px] font-mono uppercase tracking-wider text-[#8C8882] mb-0.5">Vedic lens</p>
-                      <p className="text-[10px] text-[#5C5852]">{d.vedic}</p>
+                    {/* Conversation prompt as hook */}
+                    <div className="bg-[#F4EFE7] rounded-lg px-3 py-2.5 mt-auto">
+                      <p className="text-[10px] text-[#2D2A26] italic leading-relaxed">"{d.prompt}"</p>
                     </div>
 
-                    <p className="text-[9px] text-[#8C8882] text-center mt-3">Tap to flip</p>
+                    <p className="text-[8px] text-[#B0AAA2] text-center mt-2">Tap to explore</p>
                   </div>
 
                   {/* BACK */}
-                  <div className="absolute inset-0 rounded-2xl border border-[#EAE5DD] bg-[#FAF8F4] p-5 cursor-pointer prism-shadow"
+                  <div className="absolute inset-0 rounded-2xl border border-[#EAE5DD] bg-[#FAF8F4] p-5 cursor-pointer prism-shadow flex flex-col"
                     style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
                     onClick={() => setFlipped(null)}>
-                    <div className="w-3 h-3 rounded-full mb-3" style={{ backgroundColor: d.color }} />
+                    <div className="w-3 h-3 rounded-full mb-2" style={{ backgroundColor: d.color }} />
                     <h3 className="text-base font-medium text-[#2D2A26] mb-3">{d.name}</h3>
 
-                    <div className="space-y-3">
+                    <div className="space-y-3 flex-1">
                       <div>
-                        <p className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882] mb-1">Feels like</p>
+                        <p className="text-[8px] font-mono uppercase tracking-wider text-[#8C8882] mb-0.5">Feels like</p>
                         <p className="text-xs text-[#2D2A26]">{d.feels}</p>
                       </div>
                       <div>
-                        <p className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882] mb-1">Watch for</p>
+                        <p className="text-[8px] font-mono uppercase tracking-wider text-[#8C8882] mb-0.5">Watch for</p>
                         {d.watch.map((w, j) => <p key={j} className="text-[10px] text-[#5C5852]">· {w}</p>)}
                       </div>
                       <div>
-                        <p className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882] mb-1">Try this</p>
+                        <p className="text-[8px] font-mono uppercase tracking-wider text-[#8C8882] mb-0.5">Try this</p>
                         {d.tips.map((t, j) => <p key={j} className="text-[10px] text-[#5C5852]">· {t}</p>)}
                       </div>
-                      <div className="bg-[#F4EFE7] rounded-lg p-3">
-                        <p className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882] mb-1">Conversation prompt</p>
-                        <p className="text-[11px] text-[#2D2A26] italic">"{d.prompt}"</p>
+                      <div className="bg-[#F4EFE7] rounded-lg px-3 py-2">
+                        <p className="text-[8px] font-mono uppercase tracking-wider text-[#8C8882] mb-0.5">Vedic lens</p>
+                        <p className="text-[10px] text-[#5C5852]">{d.vedic}</p>
                       </div>
                     </div>
 
-                    <p className="text-[9px] text-[#8C8882] text-center mt-3">Tap to flip back</p>
+                    <p className="text-[8px] text-[#B0AAA2] text-center mt-2">Tap to flip back</p>
                   </div>
                 </div>
               </div>
