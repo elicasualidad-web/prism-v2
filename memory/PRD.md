@@ -98,8 +98,8 @@ Prism is a relationship intelligence platform. It takes birth data, runs it thro
 - [ ] Interaction Context Layer (switch mode per connection)
 
 ## Next Tasks
-1. Implement Snapshot sharing (derived-only intelligence cards)
-2. Add geolocation auto-fill for birth city coordinates
-3. Build Exposure policy enforcement at API layer
-4. Add daily match generation background job
-5. Refine match type visual identity with unique animations per type
+1. Convert archetype symbols to variations of a single master triangle
+2. Build unified symbolic language system across the app
+3. Design synastry (two-chart overlay) mode for natal chart view
+4. Implement birth data encryption at rest
+5. Add daily match generation background job
