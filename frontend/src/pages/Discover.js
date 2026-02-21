@@ -20,11 +20,12 @@ export default function Discover() {
   const [minScore, setMinScore] = useState([0]);
   const [sortBy, setSortBy] = useState('overall');
   const [showFilters, setShowFilters] = useState(false);
+  const [showCelebrities, setShowCelebrities] = useState(false);
 
   const loadMatches = async () => {
     setLoading(true);
     try {
-      const params = { mode, limit: 40, min_score: minScore[0] };
+      const params = { mode, limit: 40, min_score: minScore[0], show_celebrities: showCelebrities };
       if (city.trim()) params.city = city.trim();
       const data = await api.discover(params);
       setMatches(data);
