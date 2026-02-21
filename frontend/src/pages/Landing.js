@@ -236,9 +236,14 @@ export default function Landing() {
         <div className="max-w-4xl mx-auto text-center">
           <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-4">Computation Pipeline</p>
           <p className="text-sm text-[#2D2A26] mb-4">Birth Data → Chart → Force Vector → 6 Indices → Match Type → Loop → Report</p>
-          <button onClick={() => setShowPipeline(!showPipeline)} className="text-xs text-[#8C8882] hover:text-[#2D2A26] transition-colors underline underline-offset-4" data-testid="toggle-pipeline">
-            {showPipeline ? 'Hide technical details' : 'How it\'s computed'}
-          </button>
+          <div className="flex items-center justify-center gap-4">
+            <button onClick={() => setShowPipeline(!showPipeline)} className="text-xs text-[#8C8882] hover:text-[#2D2A26] transition-colors underline underline-offset-4" data-testid="toggle-pipeline">
+              {showPipeline ? 'Hide technical details' : 'How it\'s computed'}
+            </button>
+            <button onClick={() => navigate('/methodology')} className="text-xs text-[#2D2A26] hover:text-[#5C5852] transition-colors underline underline-offset-4 font-medium" data-testid="methodology-link">
+              Full methodology — what ancient system powers the engine
+            </button>
+          </div>
           {showPipeline && (
             <div className="grid md:grid-cols-4 gap-4 mt-6 text-left animate-fade-in">
               {[
