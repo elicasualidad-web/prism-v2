@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { api } from '../lib/api';
 import Navigation from '../components/Navigation';
 import EmotionalWeather from '../components/EmotionalWeather';
+import PlutchikWheel from '../components/PlutchikWheel';
 import { ArrowLeft, FileText } from 'lucide-react';
 
 const ACCENT_MAP = {
