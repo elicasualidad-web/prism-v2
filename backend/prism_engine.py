@@ -495,11 +495,11 @@ MATCH_TYPES = {
                                   c["friction"] <= 40 and c["power_imbalance"] <= 40)
     },
     "High Heat": {
-        "conditions": lambda c: (c["attraction"] >= 70 and c["friction"] >= 45 and
+        "conditions": lambda c: (c["attraction"] >= 65 and c["friction"] >= 55 and
                                   c["stability"] < 60)
     },
     "Feels Natural": {
-        "conditions": lambda c: (c["repair"] >= 75 and c["friction"] <= 35 and
+        "conditions": lambda c: (c["repair"] >= 65 and c["friction"] <= 45 and
                                   c["attraction"] >= 55 and c["stability"] >= 60)
     },
     "Uneven Ground": {
@@ -511,7 +511,7 @@ MATCH_TYPES = {
                                   35 <= c["friction"] <= 55)
     },
     "We Find Our Way Back": {
-        "conditions": lambda c: (c["repair"] >= 80 and
+        "conditions": lambda c: (c["repair"] >= 70 and
                                   45 <= c["stability"] <= 70 and c["friction"] <= 45)
     },
     "Side by Side": {
@@ -523,15 +523,15 @@ MATCH_TYPES = {
         "extra_check": "sun_alignment"  # |Sun_A - Sun_B| <= 20
     },
     "Tension Loop": {
-        "conditions": lambda c: (c["friction"] >= 50 and c["stability"] <= 50 and
+        "conditions": lambda c: (c["friction"] >= 65 and c["stability"] <= 45 and
                                   c["repair"] <= 65)
     },
     "We Grow Each Other": {
-        "conditions": lambda c: (40 <= c["friction"] <= 60 and c["repair"] >= 60 and
+        "conditions": lambda c: (45 <= c["friction"] <= 65 and c["repair"] >= 55 and
                                   c["structural_similarity"] >= 55)
     },
     "Handle with Care": {
-        "conditions": lambda c: (c["attraction"] >= 65 and c["friction"] <= 35 and
+        "conditions": lambda c: (c["attraction"] >= 55 and c["friction"] <= 50 and
                                   c["stability"] >= 55 and c["repair"] >= 55)
     }
 }
