@@ -1201,10 +1201,10 @@ async def get_random_celebrity_pair():
         "match_type": compat["match"]["primary_match_type"],
         "tagline": match_info.get("tagline", ""),
         "indices": {
-            "pull": round(compat["indices"]["attraction"], 0),
-            "tension": round(compat["indices"]["friction"], 0),
+            "attraction": round(compat["indices"]["attraction"], 0),
+            "friction": round(compat["indices"]["friction"], 0),
             "stability": round(compat["indices"]["stability"], 0),
-            "repair": round(compat["indices"]["repair"], 0),
+            "reconnection": round(compat["indices"]["repair"], 0),
         },
         "match_color": match_info.get("accent", "#EAE5DD"),
     }
