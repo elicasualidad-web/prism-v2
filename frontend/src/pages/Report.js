@@ -117,6 +117,7 @@ function ReportSection({ section: sec, index }) {
       )}
 
       {/* Psych Core */}
+      {/* Psych Core — Humanized: bonding + stress + attachment */}
       {sec.id === 'psych_core' && (
         <div className="space-y-8">
           {['persona_a', 'persona_b'].map(key => {
@@ -125,30 +126,31 @@ function ReportSection({ section: sec, index }) {
             return (
               <div key={key}>
                 <h3 className="text-lg font-medium text-[#2D2A26] mb-3">{p.name}</h3>
-                <ul className="space-y-1.5 mb-4">
-                  {p.bullets?.map((b, i) => (
-                    <li key={i} className="text-sm text-[#5C5852] flex items-start gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0" style={{ backgroundColor: color }} />
-                      {b}
-                    </li>
+                {/* How they bond */}
+                <ul className="space-y-2 mb-4">
+                  {p.bonding_lines?.map((b, i) => (
+                    <li key={i} className="text-sm text-[#5C5852] leading-relaxed">{b}</li>
                   ))}
                 </ul>
-                <div className="bg-[#F4EFE7] rounded-xl p-4 mb-3">
-                  <p className="text-xs font-mono uppercase tracking-wider text-[#8C8882] mb-1">Attachment Tendency</p>
-                  <p className="text-sm text-[#2D2A26]">{p.attachment_description}</p>
-                </div>
-                {p.threat_bullets?.length > 0 && (
-                  <div>
-                    <p className="text-xs font-mono uppercase tracking-wider text-[#8C8882] mb-2">When Threatened</p>
-                    <ul className="space-y-1">
-                      {p.threat_bullets.map((tb, i) => (
+                {/* Under stress */}
+                {p.stress_lines?.length > 0 && (
+                  <div className="mb-4">
+                    <p className="text-xs font-mono uppercase tracking-wider text-[#8C8882] mb-2">Under stress</p>
+                    <ul className="space-y-1.5">
+                      {p.stress_lines.map((sl, i) => (
                         <li key={i} className="text-sm text-[#5C5852] flex items-start gap-2">
-                          <span className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0 bg-[#F4B6B6]" />
-                          {tb.replace(/^[•\-]\s*/, '')}
+                          <span className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0 bg-[#F6C8A8]" />
+                          {sl}
                         </li>
                       ))}
                     </ul>
                   </div>
+                )}
+                {/* Attachment line */}
+                {p.attachment_line && (
+                  <p className="text-sm text-[#5C5852] italic pl-4 border-l-2 border-[#C9C3F5]">
+                    {p.attachment_line}
+                  </p>
                 )}
               </div>
             );
