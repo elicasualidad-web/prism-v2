@@ -72,8 +72,9 @@ module.exports = {
                         }
                 },
                 fontFamily: {
-                        serif: ['"Cormorant Garamond"', 'serif'],
-                        sans: ['"Manrope"', 'sans-serif'],
+                        serif: ['"Inter"', 'sans-serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
                 },
                 keyframes: {
                         'accordion-down': {
