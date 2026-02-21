@@ -42,7 +42,7 @@ export default function NatalChart({ chartData, size = 460, showForceOverlay = f
   const cy = size / 2;
   const outerR = size / 2 - 16;
   const signBandOuter = outerR;
-  const signBandInner = outerR - 34;
+  const signBandInner = outerR - 40;
   const planetR = signBandInner - 40;
   const innerR = signBandInner - 80;
 
