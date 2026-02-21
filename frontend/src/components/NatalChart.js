@@ -158,7 +158,7 @@ export default function NatalChart({ chartData, size = 460, showForceOverlay = f
           return (
             <g key={`sign-${i}`}>
               <text x={glyphPos.x} y={glyphPos.y} textAnchor="middle" dominantBaseline="middle"
-                fill={isAsc ? '#2D2A26' : '#8C8882'} fontSize={isAsc ? 13 : 11}
+                fill={isAsc ? '#2D2A26' : '#6A655E'} fontSize={isAsc ? 15 : 13}
                 fontWeight={isAsc ? '700' : '400'}>
                 {SIGN_GLYPHS[i]}
               </text>
