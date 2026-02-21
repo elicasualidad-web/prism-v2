@@ -837,12 +837,14 @@ def generate_explanations(compat, match_result):
         ("stability", compat["stability"]),
         ("repair", compat["repair"]),
         ("structural_similarity", compat["structural_similarity"]),
+        ("alignment", compat.get("alignment", 50)),
     ]
     indices.sort(key=lambda x: -x[1])
     top2 = indices[:2]
 
     REASON_MAP = {
         "attraction": "The pull between you tends to carry real weight — not surface chemistry, but something that holds.",
+        "alignment": "You tend to point in the same direction. Shared purpose runs deeper than shared habits.",
         "stability": "At its core, this connection is stable. When friction appears, the tendency is to find a way back.",
         "repair": "When friction surfaces, you tend to find your way back. That recovery capacity is one of your strengths.",
         "structural_similarity": "You process things similarly — which means less translating, more understanding. Notice where that similarity might also keep you comfortable.",
