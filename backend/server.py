@@ -588,8 +588,8 @@ async def get_pending_connections(user=Depends(get_current_user)):
 @api_router.post("/circles/create")
 async def create_circle(data: CircleCreate, user=Depends(get_current_user)):
     all_members = list(set([user["user_id"]] + data.member_ids))
-    if len(all_members) < 2 or len(all_members) > 6:
-        raise HTTPException(status_code=400, detail="Circle must have 2-6 members")
+    if len(all_members) < 2 or len(all_members) > 7:
+        raise HTTPException(status_code=400, detail="Circle must have 2-7 members")
     circle_id = f"circle_{uuid.uuid4().hex[:12]}"
     now = datetime.now(timezone.utc).isoformat()
     # Compute group coherence
