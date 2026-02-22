@@ -483,27 +483,23 @@ async def discover(user=Depends(get_current_user), mode: str = "intimacy",
             pillar_score = round((my_pillars.get(pillar_key, 50) + cand_pillars.get(pillar_key, 50)) / 2, 1)
         if pillar_score < min_score:
             continue
-        match_info = MATCH_TYPE_DESCRIPTIONS.get(compat["match"]["primary_match_type"], {})
-        # Check connection status
-        conn = await db.connections.find_one({
-            "$or": [
-                {"from_user": user["user_id"], "to_user": cand["user_id"]},
-                {"from_user": cand["user_id"], "to_user": user["user_id"]}
-            ]
-        }, {"_id": 0})
-        conn_status = conn["status"] if conn else None
-        # Get time accuracy
-        birth_info = await db.birth_data.find_one({"user_id": cand["user_id"]}, {"_id": 0})
-        time_accuracy = "exact"
-        if birth_info:
-            ta = birth_info.get("time_note", "exact")
-            if "range" in ta:
-                time_accuracy = "estimated"
-            elif "unknown" in ta or "noon" in ta:
-                time_accuracy = "unknown"
 
-        cand_exposure = cand.get("exposure_level", "dynamics")
-        is_connected = conn_status == "accepted"
+        is_celeb = cand.get("is_celebrity", False)
+        is_connected = cand["user_id"] in connected_ids
+        is_pending = cand["user_id"] in pending_ids
+        full_access = is_connected or is_celeb or is_admin
+
+        match_info = MATCH_TYPE_DESCRIPTIONS.get(compat["match"]["primary_match_type"], {})
+
+        # Connection status
+        if is_connected:
+            conn_status = "accepted"
+        elif is_pending:
+            conn_status = "pending"
+        else:
+            conn_status = None
+
+        # Base profile (always visible)
         result_item = {
             "user_id": cand["user_id"],
             "display_name": cand.get("display_name", cand.get("name", "")),
@@ -513,42 +509,78 @@ async def discover(user=Depends(get_current_user), mode: str = "intimacy",
             "sun_sign": SIGN_NAMES[cand_chart["sun_sign"]] if cand_chart else "",
             "moon_sign": SIGN_NAMES[cand_chart["moon_sign"]] if cand_chart else "",
             "pillar_score": pillar_score,
-            "compatibility": compat["indices"],
-            "match": compat["match"],
-            "match_color": match_info.get("color", "sky"),
-            "match_tagline": match_info.get("tagline", ""),
-            "match_info": match_info,
             "connection_status": conn_status,
-            "time_accuracy": time_accuracy,
-            "exposure_level": cand_exposure,
-            "is_celebrity": cand.get("is_celebrity", False),
+            "is_celebrity": is_celeb,
             "is_claimed": cand.get("claimed_by") is not None,
+            "profile_type": "full" if full_access else "public",
         }
-        # Apply exposure filter for vibe users
-        if cand_exposure == "vibe" and not is_connected:
-            result_item = apply_exposure_filter(result_item, "vibe")
-        # Compute compact Plutchik emotional weather (good state top 2 only)
-        from plutchik import compute_plutchik_pair_emotion
-        pair_idx = {k: v for k, v in compat["indices"].items() if k != "compatibility_math_version"}
-        plutchik_quick = compute_plutchik_pair_emotion(pair_idx, compat["match"].get("primary_match_type", "low_signal") if False else "low_signal")
-        # Use a simple loop type guess from indices for speed
-        _f = pair_idx.get("friction", 0)
-        _s = pair_idx.get("stability", 50)
-        _r = pair_idx.get("repair", 50)
-        _a = pair_idx.get("attraction", 50)
-        _sec = 0.60 * _s + 0.40 * _r
-        _lt = "low_signal"
-        if _f >= 50 and _r <= 55: _lt = "volatility"
-        elif _a >= 70 and _sec <= 60: _lt = "hot_cold"
-        elif _sec >= 75 and _f <= 35 and _r >= 65: _lt = "high_harmony"
-        elif pair_idx.get("power_imbalance", 0) >= 40: _lt = "power_strain"
-        elif pair_idx.get("structural_similarity", 50) >= 70 and _f >= 35: _lt = "mirror_amplification"
-        plutchik_data = compute_plutchik_pair_emotion(pair_idx, _lt)
-        result_item["emotional_weather"] = {
-            "good_top": plutchik_data["good_state"]["top"],
-            "stress_top": plutchik_data["stress_state"]["top"],
-            "good_dyads": plutchik_data["good_state"]["dyads"],
+
+        # Public profile: pillars + compatibility preview + teaser
+        if cand_pillars:
+            result_item["pillars"] = {
+                "closeness": round(cand_pillars.get("intimacy_index", 0), 1),
+                "friendship": round(cand_pillars.get("friendship_index", 0), 1),
+                "build": round(cand_pillars.get("collaboration_index", 0), 1),
+            }
+
+        # Compatibility preview (always shown — match type + chemistry label)
+        avg_score = (compat["indices"]["attraction"] + compat["indices"]["stability"] + compat["indices"]["repair"]) / 3
+        if avg_score >= 70:
+            chemistry_label = "High Chemistry"
+        elif avg_score >= 55:
+            chemistry_label = "Good Match"
+        elif avg_score >= 40:
+            chemistry_label = "Worth Exploring"
+        else:
+            chemistry_label = "Different Worlds"
+        result_item["preview"] = {
+            "match_type": compat["match"]["primary_match_type"],
+            "chemistry_label": chemistry_label,
+            "match_color": match_info.get("color", "sky"),
+            "match_accent": match_info.get("accent", "#EAE5DD"),
+            "tagline": match_info.get("tagline", ""),
         }
+
+        # Teaser indices (rounded to nearest 10, only 2 shown)
+        result_item["teaser"] = {
+            "attraction": round(compat["indices"]["attraction"] / 10) * 10,
+            "stability": round(compat["indices"]["stability"] / 10) * 10,
+        }
+
+        if full_access:
+            # Full compatibility data for connected users and celebrities
+            result_item["compatibility"] = compat["indices"]
+            result_item["match"] = compat["match"]
+            result_item["match_color"] = match_info.get("color", "sky")
+            result_item["match_tagline"] = match_info.get("tagline", "")
+            result_item["match_info"] = match_info
+            result_item["time_accuracy"] = "exact"
+            birth_info = await db.birth_data.find_one({"user_id": cand["user_id"]}, {"_id": 0})
+            if birth_info:
+                ta = birth_info.get("time_note", "exact")
+                if "range" in ta: result_item["time_accuracy"] = "estimated"
+                elif "unknown" in ta or "noon" in ta: result_item["time_accuracy"] = "unknown"
+            result_item["exposure_level"] = cand.get("exposure_level", "dynamics")
+            # Emotional weather
+            pair_idx = {k: v for k, v in compat["indices"].items() if k != "compatibility_math_version"}
+            _f = pair_idx.get("friction", 0)
+            _s = pair_idx.get("stability", 50)
+            _r = pair_idx.get("repair", 50)
+            _a = pair_idx.get("attraction", 50)
+            _sec = 0.60 * _s + 0.40 * _r
+            _lt = "low_signal"
+            if _f >= 50 and _r <= 55: _lt = "volatility"
+            elif _a >= 70 and _sec <= 60: _lt = "hot_cold"
+            elif _sec >= 75 and _f <= 35 and _r >= 65: _lt = "high_harmony"
+            elif pair_idx.get("power_imbalance", 0) >= 40: _lt = "power_strain"
+            elif pair_idx.get("structural_similarity", 50) >= 70 and _f >= 35: _lt = "mirror_amplification"
+            plutchik_data = compute_plutchik_pair_emotion(pair_idx, _lt)
+            result_item["emotional_weather"] = {
+                "good_top": plutchik_data["good_state"]["top"],
+                "stress_top": plutchik_data["stress_state"]["top"],
+                "good_dyads": plutchik_data["good_state"]["dyads"],
+            }
+
         results.append(result_item)
     # Deterministic sort: pillar score desc, stability desc, friction asc, structural_similarity desc, user_id asc
     results.sort(key=lambda r: (
