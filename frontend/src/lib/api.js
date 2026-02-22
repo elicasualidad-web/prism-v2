@@ -100,8 +100,10 @@ export const api = {
   getDeck: (deckId) => request(`/decks/${deckId}`),
   updateDeck: (deckId, data) => request(`/decks/${deckId}`, { method: 'PUT', body: JSON.stringify(data) }),
   deleteDeck: (deckId) => request(`/decks/${deckId}`, { method: 'DELETE' }),
-  addDeckMember: (deckId, userId, role) => request(`/decks/${deckId}/members`, { method: 'POST', body: JSON.stringify({ user_id: userId, role }) }),
-  removeDeckMember: (deckId, userId) => request(`/decks/${deckId}/members/${userId}`, { method: 'DELETE' }),
+  addDeckMember: (deckId, data) => request(`/decks/${deckId}/members`, { method: 'POST', body: JSON.stringify(data) }),
+  removeDeckMember: (deckId, memberId) => request(`/decks/${deckId}/members/${memberId}`, { method: 'DELETE' }),
+  addSubCircle: (deckId, name) => request(`/decks/${deckId}/sub-circles`, { method: 'POST', body: JSON.stringify({ name }) }),
+  removeSubCircle: (deckId, name) => request(`/decks/${deckId}/sub-circles/${encodeURIComponent(name)}`, { method: 'DELETE' }),
 
   // Reference
   getMatchTypes: () => request('/match-types'),
