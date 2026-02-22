@@ -105,11 +105,16 @@ Prism is a relationship intelligence platform. It takes birth data, runs it thro
 - [ ] Interaction Context Layer (switch mode per connection)
 - [ ] Convert archetype symbols to single master triangle variations
 - [ ] Unified symbolic language system
-- [ ] Synastry (two-chart overlay) mode
+- [x] ~~Synastry (two-chart overlay) mode~~ DONE
+
+## Feature Updates (Feb 22, 2026 - Phase 5)
+19. **Three-Lens Dial**: Triangular prism selector replacing flat pills everywhere (Landing, Dashboard, Discover). Click corners to switch Closeness/Friendship/Build. Animated indicator, scores, range labels.
+20. **Discover Lens Sorting**: LensDial in sidebar with "Sorting Discover by: [Lens]" indicator and live mode switching.
+21. **"Why This Score?" Breakdown**: Expandable planet driver breakdown per lens with sentence summary.
+22. **Synastry Chart**: Two-chart overlay on MatchDetail — blue (You) outer + red (Them) inner ring. Auto-detects conjunctions within 10°.
 
 ## Next Tasks
-1. Convert archetype symbols to variations of a single master triangle
-2. Build unified symbolic language system across the app
-3. Design synastry (two-chart overlay) mode for natal chart view
-4. Placeholder → Snapshot → Claim flow refinement
-5. Exposure policy enforcement at query layer
+1. Convert archetype symbols to single master triangle variations
+2. Build unified symbolic language system
+3. Snapshot → Claim flow refinement
+4. Exposure policy enforcement at query layer
