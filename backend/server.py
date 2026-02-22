@@ -2136,6 +2136,99 @@ async def delete_invite(invite_id: str):
     return {"ok": True, "status": "deleted"}
 
 
+
+# ─── COMPASS PHYSICS: Pairwise compatibility between deck members ───
+
+@api_router.get("/decks/{deck_id}/physics")
+async def get_deck_physics(deck_id: str, lens: str = "intimacy", user=Depends(get_current_user)):
+    """Compute all pairwise compatibility + forces for compass visualization."""
+    deck = await db.decks.find_one({"deck_id": deck_id, "owner_id": user["user_id"]}, {"_id": 0})
+    if not deck:
+        raise HTTPException(status_code=404, detail="Deck not found")
+
+    # Gather force profiles for all members (including owner)
+    member_forces = {}
+    member_pillars = {}
+    member_meta = {}
+
+    # Owner
+    owner_f = await db.planetary_force_profiles.find_one({"user_id": user["user_id"]}, {"_id": 0})
+    owner_p = await db.pillar_profiles.find_one({"user_id": user["user_id"]}, {"_id": 0})
+    if owner_f:
+        member_forces["_owner"] = {p: owner_f.get(p, 50) for p in PLANETS}
+        member_pillars["_owner"] = {"intimacy": owner_p.get("intimacy_index", 50) if owner_p else 50, "friendship": owner_p.get("friendship_index", 50) if owner_p else 50, "collaboration": owner_p.get("collaboration_index", 50) if owner_p else 50}
+        member_meta["_owner"] = {"display_name": user.get("display_name", user.get("name", "")), "is_ghost": False}
+
+    for m in deck.get("members", []):
+        mid = m.get("member_id")
+        if m.get("is_ghost"):
+            if m.get("birth_date"):
+                try:
+                    bt = m.get("birth_time") or "12:00"
+                    blat = float(m.get("latitude") or 0)
+                    blng = float(m.get("longitude") or 0)
+                    btz = m.get("timezone") or "UTC"
+                    gp = compute_full_profile(m["birth_date"], bt, btz, blat, blng)
+                    member_forces[mid] = gp["forces"]["forces"]
+                    member_pillars[mid] = {"intimacy": gp["pillars"].get("intimacy_index", 50), "friendship": gp["pillars"].get("friendship_index", 50), "collaboration": gp["pillars"].get("collaboration_index", 50)}
+                except Exception:
+                    continue
+            member_meta[mid] = {"display_name": m.get("name", "?"), "is_ghost": True, "role": m.get("role")}
+        else:
+            uf = await db.planetary_force_profiles.find_one({"user_id": m.get("user_id")}, {"_id": 0})
+            up = await db.pillar_profiles.find_one({"user_id": m.get("user_id")}, {"_id": 0})
+            if uf:
+                member_forces[mid] = {p: uf.get(p, 50) for p in PLANETS}
+                member_pillars[mid] = {"intimacy": up.get("intimacy_index", 50) if up else 50, "friendship": up.get("friendship_index", 50) if up else 50, "collaboration": up.get("collaboration_index", 50) if up else 50}
+            u = await db.users.find_one({"user_id": m.get("user_id")}, {"_id": 0})
+            member_meta[mid] = {"display_name": u.get("display_name", u.get("name", "")) if u else "?", "is_ghost": False, "role": m.get("role")}
+
+    # Compute all pairwise compatibility
+    ids_with_forces = [k for k in member_forces.keys()]
+    pairs = {}
+    for i in range(len(ids_with_forces)):
+        for j in range(i + 1, len(ids_with_forces)):
+            a_id, b_id = ids_with_forces[i], ids_with_forces[j]
+            fa = {"forces": member_forces[a_id]}
+            fb = {"forces": member_forces[b_id]}
+            compat = compute_full_compatibility(fa, fb, member_forces[a_id].get("Sun"), member_forces[b_id].get("Sun"))
+            match_info = MATCH_TYPE_DESCRIPTIONS.get(compat["match"]["primary_match_type"], {})
+            pair_key = f"{a_id}|{b_id}"
+            pairs[pair_key] = {
+                "attraction": round(compat["indices"]["attraction"], 1),
+                "friction": round(compat["indices"]["friction"], 1),
+                "stability": round(compat["indices"]["stability"], 1),
+                "repair": round(compat["indices"]["repair"], 1),
+                "similarity": round(compat["indices"]["structural_similarity"], 1),
+                "balance": round(compat["indices"]["power_imbalance"], 1),
+                "alignment": round(compat["indices"].get("alignment", 50), 1),
+                "match_type": compat["match"]["primary_match_type"],
+                "accent": match_info.get("accent", "#EAE5DD"),
+            }
+
+    # Compute positioning: distance from owner based on current lens
+    pillar_key = {"intimacy": "intimacy", "friendship": "friendship", "collaboration": "collaboration"}.get(lens, "intimacy")
+    positions = {}
+    for mid in ids_with_forces:
+        if mid == "_owner":
+            continue
+        pair_key_1 = f"_owner|{mid}"
+        pair_key_2 = f"{mid}|_owner"
+        pair = pairs.get(pair_key_1) or pairs.get(pair_key_2)
+        if pair:
+            # Distance = inverse of relevant score (higher compatibility = closer)
+            score = (pair["attraction"] + pair["stability"] + pair["repair"]) / 3
+            positions[mid] = {"distance": round(100 - score, 1), "heat": round(pair["attraction"], 1), "friction": round(pair["friction"], 1), "stability": round(pair["stability"], 1)}
+        else:
+            positions[mid] = {"distance": 80, "heat": 50, "friction": 50, "stability": 50}
+
+    return {
+        "members": member_meta,
+        "pairs": pairs,
+        "positions": positions,
+        "lens": lens,
+    }
+
 # ─── ENCRYPT EXISTING BIRTH DATA (one-time migration) ───
 
 @api_router.post("/admin/encrypt-birth-data")
