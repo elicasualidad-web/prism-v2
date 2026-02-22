@@ -156,14 +156,6 @@ export default function Compass() {
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-lg font-medium text-[#2D2A26]">{deckData.name}</h2>
                 <div className="flex gap-2">
-                  <button onClick={async () => {
-                    const r = await api.shareDeck(activeDeck);
-                    const url = `${window.location.origin}/shared/${r.share_id}`;
-                    await navigator.clipboard.writeText(url);
-                    toast.success('Share link copied!');
-                  }} className="text-xs text-[#5C5852] hover:text-[#2D2A26] transition-colors flex items-center gap-1" data-testid="share-deck-btn">
-                    <Share2 className="w-3.5 h-3.5" strokeWidth={1.5} /> Share
-                  </button>
                   <button onClick={() => setShowNewSub(true)} className="text-xs text-[#5C5852] hover:text-[#2D2A26] transition-colors">+ Sub-circle</button>
                   <button onClick={() => { api.deleteDeck(activeDeck); setActiveDeck(null); setDeckData(null); loadDecks(); }}
                     className="text-[#8C8882] hover:text-[#E40303] transition-colors" data-testid="delete-deck-btn">
