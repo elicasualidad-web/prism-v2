@@ -340,6 +340,3 @@ function CompassRings({ rings, center, onMemberClick }) {
     </div>
   );
 }
-
-const RING_LABELS = ['Inner Circle', 'Close', 'Outer'];
-const RING_COLORS = ['#E40303', '#1E7FCB', '#8C8882'];
