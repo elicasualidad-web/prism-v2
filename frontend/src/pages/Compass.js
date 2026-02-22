@@ -80,8 +80,8 @@ export default function Compass() {
 
   const handleAddGhost = async () => {
     if (!ghostName.trim()) return;
-    await api.addDeckMember(activeDeck, { name: ghostName.trim(), birth_date: ghostBirth || null, role: addRole, sub_circle: addSubCircle || null });
-    setGhostName(''); setGhostBirth(''); setShowAdd(false);
+    await api.addDeckMember(activeDeck, { name: ghostName.trim(), birth_date: ghostBirth || null, birth_time: ghostTime || null, role: addRole, sub_circle: addSubCircle || null });
+    setGhostName(''); setGhostBirth(''); setGhostTime(''); setShowAdd(false);
     loadDeck(activeDeck); toast.success('Ghost profile added');
   };
 
