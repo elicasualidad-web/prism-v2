@@ -331,6 +331,28 @@ export default function MatchDetail() {
           </div>
         </div>
 
+        {/* Synastry Chart */}
+        <div className="mb-6">
+          <Button data-testid="synastry-toggle" variant="outline" onClick={handleSynastry}
+            className="w-full border-[#EAE5DD] rounded-xl py-4 gap-2 text-sm mb-3">
+            <Layers className="w-4 h-4" strokeWidth={1.5} />
+            {showSynastry ? 'Hide Charts' : 'View Charts Together'} — Synastry Overlay
+          </Button>
+          {showSynastry && synastryData && (
+            <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 prism-shadow animate-fade-in">
+              <h3 className="text-xl font-normal text-[#2D2A26] mb-4">Synastry — Your Charts Overlaid</h3>
+              <p className="text-xs text-[#5C5852] mb-4">Both birth charts on one wheel. Conjunctions (same planet within 10°) are highlighted.</p>
+              <SynastryChart
+                chartA={synastryData.myChart}
+                chartB={synastryData.theirChart}
+                nameA={user?.display_name?.split(' ')[0] || 'You'}
+                nameB={target_user?.display_name?.split(' ')[0] || 'Them'}
+                size={520}
+              />
+            </div>
+          )}
+        </div>
+
         {/* What This Might Spark Between You */}
         <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-8 prism-shadow mb-6 animate-fade-in-delay-3">
           <h3 className="text-xl font-normal text-[#2D2A26] mb-5">
