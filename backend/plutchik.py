@@ -98,23 +98,23 @@ def compute_plutchik_pair_emotion(indices, loop_type, attach_a=None, attach_b=No
         "joy": _clamp(0.55*A + 0.25*stab + 0.20*rep - 0.25*F),
         "trust": _clamp(0.55*stab + 0.35*rep + 0.10*S - 0.35*P),
         "anticipation": _clamp(0.60*A + 0.25*S - 0.20*F - 0.10*P),
-        "surprise": _clamp(0.15*U + 0.10*F),
-        "fear": _clamp(0.35*U + 0.25*R + 0.20*P + 0.10*F - 0.25*rep),
-        "anger": _clamp(0.50*F + 0.20*P + 0.10*U - 0.20*rep),
-        "sadness": _clamp(0.30*U + 0.30*R + 0.20*(100-A) + 0.20*(100-S)),
-        "disgust": _clamp(0.40*P + 0.30*R + 0.20*F - 0.20*rep),
+        "surprise": _clamp(0.25*U + 0.15*F - 0.10*stab),
+        "fear": _clamp(0.30*U + 0.20*R + 0.20*P + 0.10*F - 0.30*rep),
+        "anger": _clamp(0.50*F + 0.20*P + 0.10*U - 0.25*rep),
+        "sadness": _clamp(0.25*R + 0.20*U + 0.10*(100-A) - 0.15*stab - 0.10*rep),
+        "disgust": _clamp(0.40*P + 0.25*R + 0.15*F - 0.25*rep),
     }
 
     # ─── 3.2 Stress-state base emotions ───
     stress_base = {
-        "fear": _clamp(0.45*U + 0.30*R + 0.20*P + 0.15*F),
-        "anger": _clamp(0.60*F + 0.25*P + 0.15*U - 0.10*rep),
-        "sadness": _clamp(0.40*R + 0.30*U + 0.20*(100-A) + 0.20*(100-S)),
-        "disgust": _clamp(0.50*P + 0.25*R + 0.20*F),
-        "surprise": _clamp(0.45*U + 0.25*F + 0.15*(100-S)),
-        "trust": _clamp(good_base["trust"] - 0.50*U - 0.35*R - 0.25*P - 0.20*F),
-        "joy": _clamp(good_base["joy"] - 0.45*U - 0.35*F - 0.25*R),
-        "anticipation": _clamp(0.55*A + 0.15*S + 0.10*F - 0.35*U),
+        "fear": _clamp(0.40*U + 0.25*R + 0.20*P + 0.15*F),
+        "anger": _clamp(0.55*F + 0.25*P + 0.15*U - 0.15*rep),
+        "sadness": _clamp(0.35*R + 0.25*U + 0.15*(100-A) - 0.10*stab),
+        "disgust": _clamp(0.45*P + 0.25*R + 0.20*F),
+        "surprise": _clamp(0.40*U + 0.25*F + 0.10*(100-S)),
+        "trust": _clamp(good_base["trust"] - 0.40*U - 0.30*R - 0.20*P - 0.15*F),
+        "joy": _clamp(good_base["joy"] - 0.35*U - 0.30*F - 0.20*R),
+        "anticipation": _clamp(0.50*A + 0.15*S + 0.10*F - 0.30*U),
     }
 
     # ─── 4) Loop-type overrides ───
