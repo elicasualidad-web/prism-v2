@@ -128,22 +128,22 @@ def compute_loop_type(pair_indices: dict, traits_a: dict, traits_b: dict) -> dic
         "CommunicationClarityGap": comm_gap,
     }
 
-    # First-match wins
-    if intimacy_gap >= 20 and autonomy_gap >= 20 and I["friction"] >= 55 and I["repair"] <= 60:
+    # First-match wins — relaxed thresholds for more variety
+    if intimacy_gap >= 15 and autonomy_gap >= 15 and I["friction"] >= 45 and I["repair"] <= 60:
         return {"type": "pursuer_withdrawer", "ctx": ctx}
-    if I["friction"] >= 70 and I["repair"] <= 55:
+    if I["friction"] >= 60 and I["repair"] <= 55:
         return {"type": "volatility", "ctx": ctx}
 
     security = 0.60 * I["stability"] + 0.40 * I["repair"]
-    if I["attraction"] >= 70 and security <= 60 and I["structural_similarity"] <= 60:
+    if I["attraction"] >= 60 and security <= 60 and I["structural_similarity"] <= 60:
         return {"type": "hot_cold", "ctx": ctx}
-    if I["power_imbalance"] >= 60 and I["friction"] >= 55:
+    if I["power_imbalance"] >= 45 and I["friction"] >= 40:
         return {"type": "power_strain", "ctx": ctx}
-    if security >= 70 and I["attraction"] <= 55:
+    if security >= 65 and I["attraction"] <= 55:
         return {"type": "over_structured", "ctx": ctx}
-    if security >= 75 and I["friction"] <= 45 and I["repair"] >= 65:
+    if security >= 65 and I["friction"] <= 40 and I["repair"] >= 55:
         return {"type": "high_harmony", "ctx": ctx}
-    if I["structural_similarity"] >= 80 and I["friction"] >= 60:
+    if I["structural_similarity"] >= 70 and I["friction"] >= 45:
         return {"type": "mirror_amplification", "ctx": ctx}
 
     return {"type": "low_signal", "ctx": ctx}
