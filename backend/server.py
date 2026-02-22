@@ -1876,6 +1876,61 @@ async def remove_sub_circle(deck_id: str, circle_name: str, user=Depends(get_cur
     await db.decks.update_one({"deck_id": deck_id}, {"$set": {"sub_circles": subs, "members": members, "updated_at": datetime.now(timezone.utc).isoformat()}})
     return {"ok": True}
 
+@api_router.post("/decks/{deck_id}/share")
+async def share_deck(deck_id: str, user=Depends(get_current_user)):
+    """Generate a shareable read-only link for a deck."""
+    deck = await db.decks.find_one({"deck_id": deck_id, "owner_id": user["user_id"]}, {"_id": 0})
+    if not deck:
+        raise HTTPException(status_code=404, detail="Deck not found")
+    existing = await db.shared_links.find_one({"deck_id": deck_id, "active": True}, {"_id": 0})
+    if existing:
+        return {"ok": True, "share_id": existing["share_id"]}
+    share_id = f"share_{uuid.uuid4().hex[:12]}"
+    now = datetime.now(timezone.utc).isoformat()
+    await db.shared_links.insert_one({
+        "share_id": share_id, "deck_id": deck_id,
+        "owner_id": user["user_id"], "owner_name": user.get("display_name", user.get("name", "")),
+        "active": True, "created_at": now,
+    })
+    return {"ok": True, "share_id": share_id}
+
+@api_router.get("/shared/{share_id}")
+async def get_shared_view(share_id: str):
+    """Public endpoint — no auth. Returns read-only deck/snapshot view with claim CTAs."""
+    link = await db.shared_links.find_one({"share_id": share_id, "active": True}, {"_id": 0})
+    if not link:
+        raise HTTPException(status_code=404, detail="Link not found or expired")
+    deck = await db.decks.find_one({"deck_id": link["deck_id"]}, {"_id": 0})
+    if not deck:
+        raise HTTPException(status_code=404, detail="Deck not found")
+    safe_members = []
+    for m in deck.get("members", []):
+        if m.get("is_ghost"):
+            safe_members.append({
+                "display_name": m.get("name", "?"), "role": m.get("role", "friend"),
+                "is_ghost": True, "sub_circle": m.get("sub_circle"),
+                "ring": ROLE_RING.get(m.get("role", "friend"), 2),
+            })
+        else:
+            u = await db.users.find_one({"user_id": m.get("user_id")}, {"_id": 0})
+            if u:
+                safe_members.append({
+                    "user_id": m.get("user_id"),
+                    "display_name": u.get("display_name", u.get("name", "")),
+                    "picture": u.get("picture", ""), "role": m.get("role", "friend"),
+                    "is_ghost": False, "sub_circle": m.get("sub_circle"),
+                    "ring": ROLE_RING.get(m.get("role", "friend"), 2),
+                })
+    owner = await db.users.find_one({"user_id": link["owner_id"]}, {"_id": 0})
+    return {
+        "share_id": share_id, "deck_name": deck.get("name", ""),
+        "owner_name": link.get("owner_name", ""),
+        "owner_picture": owner.get("picture", "") if owner else "",
+        "sub_circles": deck.get("sub_circles", []),
+        "members": safe_members, "member_count": len(safe_members),
+    }
+
+
 # ─── ENCRYPT EXISTING BIRTH DATA (one-time migration) ───
 
 @api_router.post("/admin/encrypt-birth-data")
