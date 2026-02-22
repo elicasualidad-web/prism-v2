@@ -372,3 +372,22 @@ function HeroWord({ word, tip }) {
   );
 }
 
+
+
+function PatternLine({ label, preview, detail }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div>
+      <button onClick={() => setOpen(!open)} className="w-full text-left flex items-start gap-2 group">
+        <span className="text-[10px] text-[#2D2A26] font-medium w-20 flex-shrink-0">{label}</span>
+        <span className="text-[10px] text-[#5C5852] flex-1">{preview}</span>
+        <span className="text-[9px] text-[#8C8882] group-hover:text-[#2D2A26] transition-colors flex-shrink-0">{open ? '−' : '+'}</span>
+      </button>
+      {open && (
+        <div className="mt-1.5 ml-[88px] animate-fade-in">
+          <p className="text-[9px] text-[#8C8882] leading-relaxed">{detail}</p>
+        </div>
+      )}
+    </div>
+  );
+}
