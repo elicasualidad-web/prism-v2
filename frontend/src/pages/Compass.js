@@ -37,6 +37,7 @@ export default function Compass() {
   const [addSubCircle, setAddSubCircle] = useState('');
   const [ghostName, setGhostName] = useState('');
   const [ghostBirth, setGhostBirth] = useState('');
+  const [ghostTime, setGhostTime] = useState('');
   const [showNewSub, setShowNewSub] = useState(false);
   const [newSubName, setNewSubName] = useState('');
 
