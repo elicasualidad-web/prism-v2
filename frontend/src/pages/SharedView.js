@@ -7,6 +7,17 @@ import { ArrowRight, Shield, Trash2, CheckCircle, Fingerprint, RefreshCw, Heart,
 
 const API = process.env.REACT_APP_BACKEND_URL;
 
+const LOOP_FLOWS = {
+  pursuer_withdrawer: ['Seek closeness', 'Other pulls away', 'Distance grows', 'Pursuit intensifies', 'Cycle repeats'],
+  volatility: ['Small trigger', 'Rapid escalation', 'High-intensity clash', 'Slow recovery', 'Tension rebuilds'],
+  hot_cold: ['Intense connection', 'Sudden distance', 'Confusion', 'Pull back', 'Repeat'],
+  high_harmony: ['Smooth flow', 'Comfort deepens', 'Edges soften', 'Avoidance hides', 'Autopilot risk'],
+  power_strain: ['One leads', 'Other adapts', 'Resentment builds', 'Silent friction', 'Eruption or withdrawal'],
+  mirror_amplification: ['Pattern activates', 'Both amplify', 'Blind spots align', 'No disruption', 'Pattern deepens'],
+  over_structured: ['Routine forms', 'Safety increases', 'Spontaneity drops', 'Flatness grows', 'Duty replaces desire'],
+  low_signal: ['Neutral state', 'Low activation', 'Neither pulls', 'Drift begins', 'Disconnection risk'],
+};
+
 export default function SharedView() {
   const { shareId } = useParams();
   const { login } = useAuth();
