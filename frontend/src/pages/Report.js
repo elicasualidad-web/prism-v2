@@ -4,31 +4,15 @@ import { api } from '../lib/api';
 import Navigation from '../components/Navigation';
 import EmotionalWeather from '../components/EmotionalWeather';
 import PlutchikWheel from '../components/PlutchikWheel';
-import { ArrowLeft, FileText } from 'lucide-react';
-
-const ACCENT_MAP = {
-  blush: '#E40303', peach: '#FF8C00', butter: '#F6E6A8', sage: '#2D9B2D',
-  sky: '#1E7FCB', lavender: '#6B3FA0', dusty_rose: '#D63384'
-};
-
-const SECTION_COLORS = {
-  core_polarity: '#C9C3F5',
-  psych_core: '#F4B6B6',
-  friction_pattern: '#F6C8A8',
-  attraction: '#E2B6D5',
-  scores: '#B7D3F2',
-  make_it_work: '#BFD8C1',
-  breaks_it: '#F4B6B6',
-  power_dynamic: '#F6E6A8',
-  honest_read: '#F6C8A8',
-  one_line_truth: '#C9C3F5',
-};
+import ArchetypeSymbol from '../components/ArchetypeSymbol';
+import { ArrowLeft } from 'lucide-react';
 
 export default function Report() {
   const { userId } = useParams();
   const navigate = useNavigate();
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [weatherMode, setWeatherMode] = useState('good');
 
   useEffect(() => {
     api.getInterpretation(userId)
@@ -47,289 +31,277 @@ export default function Report() {
 
   const rj = data.report_json;
   const sections = rj.sections;
+  const secMap = {};
+  sections.forEach(s => { secMap[s.id] = s; });
+
+  const nameA = secMap.psych_core?.persona_a?.name || 'Person A';
+  const nameB = secMap.psych_core?.persona_b?.name || 'Person B';
 
   return (
     <div className="min-h-screen bg-[#F6F3ED]" data-testid="report-page">
       <Navigation />
       <main className="max-w-3xl mx-auto px-6 py-8">
-        <button
-          data-testid="report-back-btn"
-          onClick={() => navigate(-1)}
-          className="flex items-center gap-2 text-[#5C5852] hover:text-[#2D2A26] mb-6 transition-colors"
-        >
+        <button data-testid="report-back-btn" onClick={() => navigate(-1)}
+          className="flex items-center gap-2 text-[#5C5852] hover:text-[#2D2A26] mb-8 transition-colors">
           <ArrowLeft className="w-4 h-4" strokeWidth={1.5} /> Back
         </button>
 
-        {/* Title */}
-        <div className="text-center mb-10 animate-fade-in">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F4EFE7] border border-[#EAE5DD] text-xs text-[#8C8882] font-mono uppercase tracking-wider mb-4">
-            <FileText className="w-3 h-3" strokeWidth={1.5} /> Full Report
-          </div>
-          <h1 className="text-3xl md:text-4xl font-light text-[#2D2A26] tracking-tight">
-            {rj.user_a && sections[1]?.persona_a?.name} <span className="text-[#8C8882]">x</span> {rj.user_b && sections[1]?.persona_b?.name}
+        {/* ═══ HERO: Names + One-Line Truth ═══ */}
+        <div className="text-center mb-4 animate-fade-in">
+          <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-3">Full Report</p>
+          <h1 className="text-3xl md:text-4xl font-light text-[#2D2A26] tracking-tight mb-2">
+            {nameA} <span className="text-[#8C8882] font-normal">×</span> {nameB}
           </h1>
-          <p className="text-sm text-[#5C5852] mt-2">
-            Core Mechanics + Psychological Profile + Attachment Map
-          </p>
-          <div className="flex justify-center gap-3 mt-3 text-xs text-[#8C8882]">
-            <span>Loop: <strong className="text-[#2D2A26]">{rj.loop_type?.replace(/_/g, ' ')}</strong></span>
-            <span>Polarity: <strong className="text-[#2D2A26]">{rj.polarity_key?.replace(/_/g, ' ')}</strong></span>
-          </div>
+          {rj.match_type && (
+            <div className="flex items-center justify-center gap-2 mb-6">
+              <ArchetypeSymbol type={rj.match_type} size={18} />
+              <span className="text-sm text-[#5C5852]">{rj.match_type}</span>
+            </div>
+          )}
         </div>
 
-        {/* Sections */}
-        {/* Emotional Weather + Plutchik Wheel */}
-        {data.plutchik && (
-          <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 md:p-8 prism-shadow mb-6 animate-fade-in">
-            <div className="flex items-center gap-3 mb-5">
-              <div className="w-2 h-8 rounded-full bg-[#F6E6A8]" />
-              <h2 className="text-xl font-medium text-[#2D2A26] tracking-tight">Emotional weather</h2>
+        {/* ONE-LINE TRUTH — hero treatment, not a card */}
+        {secMap.one_line_truth?.line && (
+          <div className="mb-12 animate-fade-in" data-testid="report-section-one_line_truth">
+            <div className="py-8 text-center">
+              <p className="text-xl md:text-2xl font-light text-[#2D2A26] leading-relaxed max-w-lg mx-auto">
+                {secMap.one_line_truth.line}
+              </p>
             </div>
-            <div className="grid md:grid-cols-2 gap-6">
-              {/* Left: Plutchik Wheel */}
+            <div className="w-16 h-px bg-[#2D2A26]/20 mx-auto" />
+          </div>
+        )}
+
+        {/* POLARITY AXIS — visual tension */}
+        {secMap.core_polarity && (
+          <div className="mb-10 animate-fade-in" data-testid="report-section-core_polarity">
+            <PolarityAxis
+              label={rj.polarity_key?.replace(/_/g, ' ')}
+              lines={secMap.core_polarity.lines}
+              capstone={secMap.core_polarity.capstone}
+              nameA={nameA}
+              nameB={nameB}
+            />
+          </div>
+        )}
+
+        {/* ═══ LAYER 1: DIAGNOSTIC ═══ */}
+        {/* Emotional Weather — interactive toggle */}
+        {data.plutchik && (
+          <div className="mb-8 animate-fade-in">
+            <div className="flex items-center justify-between mb-4">
+              <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#8C8882]">Emotional Weather</p>
+              <div className="flex gap-1">
+                <button onClick={() => setWeatherMode('good')}
+                  className={`px-3 py-1 rounded-full text-[10px] font-mono transition-all ${weatherMode === 'good' ? 'bg-[#BFD8C1] text-[#2D2A26]' : 'bg-[#F4EFE7] text-[#8C8882]'}`}>
+                  When it works
+                </button>
+                <button onClick={() => setWeatherMode('stress')}
+                  className={`px-3 py-1 rounded-full text-[10px] font-mono transition-all ${weatherMode === 'stress' ? 'bg-[#F4B6B6] text-[#2D2A26]' : 'bg-[#F4EFE7] text-[#8C8882]'}`}>
+                  Under stress
+                </button>
+              </div>
+            </div>
+            <div className="grid md:grid-cols-2 gap-4">
               <div className="flex justify-center">
                 <PlutchikWheel
-                  goodVector={data.plutchik.good_state?.vector}
-                  stressVector={data.plutchik.stress_state?.vector}
-                  size={260}
+                  goodVector={weatherMode === 'good' ? data.plutchik.good_state?.vector : null}
+                  stressVector={weatherMode === 'stress' ? data.plutchik.stress_state?.vector : null}
+                  size={240}
                 />
               </div>
-              {/* Right: Emotion bars + dyads */}
               <EmotionalWeather plutchik={data.plutchik} />
             </div>
           </div>
         )}
 
-        <div className="space-y-6">
-          {sections.map((sec, idx) => (
-            <ReportSection key={sec.id} section={sec} index={idx} />
-          ))}
+        {/* Scores — compact horizontal */}
+        {secMap.scores && (
+          <div className="flex gap-3 mb-10 animate-fade-in" data-testid="report-section-scores">
+            {[
+              { label: 'Safety', value: secMap.scores.security, raw: secMap.scores.raw?.security, color: '#2D9B2D' },
+              { label: 'Chemistry', value: secMap.scores.tension, color: '#D63384' },
+              { label: 'Long-term', value: secMap.scores.long_term, raw: secMap.scores.raw?.long_term, color: '#1E7FCB' },
+              { label: 'Recovery', value: secMap.scores.recovery, color: '#F5C518' },
+            ].map(s => (
+              <div key={s.label} className="flex-1 text-center py-3 rounded-xl border border-[#EAE5DD] bg-[#FAF8F4]">
+                <div className="text-lg font-medium text-[#2D2A26]">{s.value}</div>
+                <div className="text-[8px] font-mono uppercase tracking-wider text-[#8C8882]">{s.label}</div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* ═══ LAYER 2: PATTERN ═══ */}
+        {/* Psych Core — side by side, not cards */}
+        {secMap.psych_core && (
+          <div className="mb-10" data-testid="report-section-psych_core">
+            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#8C8882] mb-5">How each of you bonds</p>
+            <div className="grid md:grid-cols-2 gap-6">
+              {['persona_a', 'persona_b'].map(key => {
+                const p = secMap.psych_core[key];
+                if (!p) return null;
+                return (
+                  <div key={key}>
+                    <h3 className="text-lg font-medium text-[#2D2A26] mb-3">{p.name}</h3>
+                    {p.bonding_lines?.map((b, i) => (
+                      <p key={i} className="text-sm text-[#5C5852] leading-relaxed mb-1.5">{b}</p>
+                    ))}
+                    {p.stress_lines?.length > 0 && (
+                      <div className="mt-3 pl-3 border-l-2 border-[#F6C8A8]">
+                        <p className="text-[9px] font-mono uppercase text-[#8C8882] mb-1">Under stress</p>
+                        {p.stress_lines.map((sl, i) => (
+                          <p key={i} className="text-sm text-[#5C5852] mb-1">{sl}</p>
+                        ))}
+                      </div>
+                    )}
+                    {p.attachment_line && (
+                      <p className="text-xs text-[#8C8882] italic mt-3">{p.attachment_line}</p>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* Friction Pattern — numbered loop, no card */}
+        {secMap.friction_pattern && (
+          <div className="mb-10" data-testid="report-section-friction_pattern">
+            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#8C8882] mb-2">The loop</p>
+            <p className="text-sm text-[#5C5852] mb-4">{secMap.friction_pattern.intro}</p>
+            <div className="relative pl-8 space-y-4 mb-4">
+              <div className="absolute left-3 top-0 bottom-0 w-px bg-[#F6C8A8]/40" />
+              {secMap.friction_pattern.steps?.map((step, i) => (
+                <div key={i} className="relative">
+                  <div className="absolute -left-5 w-6 h-6 rounded-full bg-[#F6C8A8]/20 flex items-center justify-center text-[10px] font-mono text-[#5C5852]">{i + 1}</div>
+                  <p className="text-sm text-[#2D2A26]">{step.replace(/^\d+\.\s*\d*\.\s*/, '').replace(/^\t/, '')}</p>
+                </div>
+              ))}
+            </div>
+            {secMap.friction_pattern.tagline && (
+              <p className="text-sm text-[#5C5852] italic">{secMap.friction_pattern.tagline}</p>
+            )}
+          </div>
+        )}
+
+        {/* Attraction — full width, no container */}
+        {secMap.attraction && (
+          <div className="mb-10" data-testid="report-section-attraction">
+            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#8C8882] mb-2">What the attraction is about</p>
+            <p className="text-sm text-[#5C5852] mb-4">{secMap.attraction.intro}</p>
+            {secMap.attraction.bullets?.map((b, i) => (
+              <p key={i} className="text-sm text-[#2D2A26] mb-1.5 flex items-start gap-2">
+                <span className="w-1 h-1 rounded-full mt-2 flex-shrink-0 bg-[#E2B6D5]" />
+                {b.replace(/^[•\-]\s*/, '')}
+              </p>
+            ))}
+            {secMap.attraction.warning && (
+              <div className="mt-4 py-3 px-4 rounded-lg bg-[#F4B6B6]/10 border-l-2 border-[#E40303]">
+                <p className="text-sm text-[#2D2A26]">{secMap.attraction.warning}</p>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* ═══ LAYER 3: STRATEGIC — green vs red contrast ═══ */}
+        <div className="grid md:grid-cols-2 gap-0 mb-10 rounded-2xl overflow-hidden border border-[#EAE5DD]">
+          {/* Make it work — green */}
+          {secMap.make_it_work && (
+            <div className="p-6 bg-[#2D9B2D]/5" data-testid="report-section-make_it_work">
+              <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#2D9B2D] mb-3">What makes it work</p>
+              {secMap.make_it_work.intro && <p className="text-sm text-[#5C5852] mb-3">{secMap.make_it_work.intro}</p>}
+              {secMap.make_it_work.bullets?.map((b, i) => (
+                <p key={i} className="text-sm text-[#2D2A26] mb-1.5 flex items-start gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0 bg-[#2D9B2D]" />
+                  {b.replace(/^[•\-]\s*/, '')}
+                </p>
+              ))}
+              {secMap.make_it_work.capstone && (
+                <p className="text-xs text-[#2D9B2D] italic mt-3">{secMap.make_it_work.capstone}</p>
+              )}
+            </div>
+          )}
+          {/* Breaks it — red */}
+          {secMap.breaks_it && (
+            <div className="p-6 bg-[#E40303]/5 border-l border-[#EAE5DD]" data-testid="report-section-breaks_it">
+              <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#E40303] mb-3">What breaks it</p>
+              {secMap.breaks_it.intro && <p className="text-sm text-[#5C5852] mb-3">{secMap.breaks_it.intro}</p>}
+              {secMap.breaks_it.bullets?.map((b, i) => (
+                <p key={i} className="text-sm text-[#2D2A26] mb-1.5 flex items-start gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0 bg-[#E40303]" />
+                  {b.replace(/^[•\-]\s*/, '')}
+                </p>
+              ))}
+              {secMap.breaks_it.capstone && (
+                <p className="text-xs text-[#E40303] italic mt-3">{secMap.breaks_it.capstone}</p>
+              )}
+            </div>
+          )}
         </div>
+
+        {/* Power Dynamic — minimal, no card */}
+        {secMap.power_dynamic && (
+          <div className="mb-10" data-testid="report-section-power_dynamic">
+            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#8C8882] mb-2">Who carries it</p>
+            {secMap.power_dynamic.lines?.map((l, i) => (
+              <p key={i} className="text-sm text-[#2D2A26] leading-relaxed mb-1.5">{l}</p>
+            ))}
+          </div>
+        )}
+
+        {/* Honest Read — different texture */}
+        {secMap.honest_read && (
+          <div className="mb-10 py-6 border-t border-b border-[#EAE5DD]" data-testid="report-section-honest_read">
+            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#8C8882] mb-4">The honest read</p>
+            {secMap.honest_read.intro && <p className="text-sm text-[#5C5852] mb-3">{secMap.honest_read.intro}</p>}
+            {secMap.honest_read.bullets?.map((b, i) => (
+              <p key={i} className="text-sm text-[#2D2A26] leading-relaxed mb-2">{b.replace(/^[•\-]\s*/, '')}</p>
+            ))}
+            {secMap.honest_read.closer && (
+              <p className="text-sm text-[#5C5852] italic mt-4">{secMap.honest_read.closer}</p>
+            )}
+          </div>
+        )}
+
+        {/* Footer spacer */}
+        <div className="h-12" />
       </main>
     </div>
   );
 }
 
-function ReportSection({ section: sec, index }) {
-  const color = SECTION_COLORS[sec.id] || '#EAE5DD';
-  const delay = Math.min(index * 0.05, 0.3);
+/* Polarity Axis — visual tension between two poles */
+function PolarityAxis({ label, lines, capstone, nameA, nameB }) {
+  if (!label) return null;
+
+  const poles = label.split('vs').map(s => s.trim());
+  const poleA = poles[0] || 'A';
+  const poleB = poles[1] || 'B';
 
   return (
-    <div
-      className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 md:p-8 prism-shadow"
-      style={{ animationDelay: `${delay}s` }}
-      data-testid={`report-section-${sec.id}`}
-    >
-      {/* Section header */}
-      <div className="flex items-center gap-3 mb-5">
-        <div className="w-2 h-8 rounded-full" style={{ backgroundColor: color }} />
-        <h2 className="text-xl font-medium text-[#2D2A26] tracking-tight">
-          {sec.title}
-        </h2>
+    <div>
+      {/* Axis bar */}
+      <div className="relative mb-6">
+        <div className="h-px bg-[#2D2A26]/15 w-full" />
+        <div className="absolute left-0 top-1/2 -translate-y-1/2 flex items-center gap-2">
+          <div className="w-2 h-2 rounded-full bg-[#6B3FA0]" />
+          <span className="text-xs font-medium text-[#2D2A26] capitalize">{poleA}</span>
+          <span className="text-[10px] text-[#8C8882]">{nameA}</span>
+        </div>
+        <div className="absolute right-0 top-1/2 -translate-y-1/2 flex items-center gap-2">
+          <span className="text-[10px] text-[#8C8882]">{nameB}</span>
+          <span className="text-xs font-medium text-[#2D2A26] capitalize">{poleB}</span>
+          <div className="w-2 h-2 rounded-full bg-[#D63384]" />
+        </div>
       </div>
 
-      {/* Core Polarity */}
-      {sec.id === 'core_polarity' && (
-        <div>
-          {sec.lines?.map((l, i) => (
-            <p key={i} className="text-[#2D2A26] leading-relaxed mb-2">{l}</p>
-          ))}
-          {sec.capstone && (
-            <p className="text-[#5C5852] italic mt-4 pl-4 border-l-2 border-[#C9C3F5]">{sec.capstone}</p>
-          )}
-        </div>
-      )}
-
-      {/* Psych Core */}
-      {/* Psych Core — Humanized: bonding + stress + attachment */}
-      {sec.id === 'psych_core' && (
-        <div className="space-y-8">
-          {['persona_a', 'persona_b'].map(key => {
-            const p = sec[key];
-            if (!p) return null;
-            return (
-              <div key={key}>
-                <h3 className="text-lg font-medium text-[#2D2A26] mb-3">{p.name}</h3>
-                {/* How they bond */}
-                <ul className="space-y-2 mb-4">
-                  {p.bonding_lines?.map((b, i) => (
-                    <li key={i} className="text-sm text-[#5C5852] leading-relaxed">{b}</li>
-                  ))}
-                </ul>
-                {/* Under stress */}
-                {p.stress_lines?.length > 0 && (
-                  <div className="mb-4">
-                    <p className="text-xs font-mono uppercase tracking-wider text-[#8C8882] mb-2">Under stress</p>
-                    <ul className="space-y-1.5">
-                      {p.stress_lines.map((sl, i) => (
-                        <li key={i} className="text-sm text-[#5C5852] flex items-start gap-2">
-                          <span className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0 bg-[#F6C8A8]" />
-                          {sl}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-                {/* Attachment line */}
-                {p.attachment_line && (
-                  <p className="text-sm text-[#5C5852] italic pl-4 border-l-2 border-[#C9C3F5]">
-                    {p.attachment_line}
-                  </p>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      )}
-
-      {/* Friction Pattern */}
-      {sec.id === 'friction_pattern' && (
-        <div>
-          <p className="text-sm text-[#5C5852] mb-4">{sec.intro}</p>
-          <div className="bg-[#F4EFE7] rounded-xl p-5 mb-4">
-            <p className="text-xs font-mono uppercase tracking-wider text-[#8C8882] mb-3">
-              Loop: {sec.loop_type?.replace(/_/g, ' ')}
-            </p>
-            <ol className="space-y-2">
-              {sec.steps?.map((step, i) => (
-                <li key={i} className="text-sm text-[#2D2A26] flex items-start gap-3">
-                  <span className="flex-shrink-0 w-5 h-5 rounded-full bg-[#F6C8A8]/30 flex items-center justify-center text-xs text-[#5C5852] font-mono">
-                    {i + 1}
-                  </span>
-                  <span>{step.replace(/^\d+\.\s*\d*\.\s*/, '').replace(/^\t/, '')}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-          {sec.tagline && (
-            <p className="text-[#5C5852] italic text-sm pl-4 border-l-2 border-[#F6C8A8]">{sec.tagline}</p>
-          )}
-        </div>
-      )}
-
-      {/* Attraction */}
-      {sec.id === 'attraction' && (
-        <div>
-          <p className="text-sm text-[#5C5852] mb-4">{sec.intro}</p>
-          <ul className="space-y-1.5 mb-4">
-            {sec.bullets?.map((b, i) => (
-              <li key={i} className="text-sm text-[#5C5852] flex items-start gap-2">
-                <span className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0 bg-[#E2B6D5]" />
-                {b.replace(/^[•\-]\s*/, '')}
-              </li>
-            ))}
-          </ul>
-          {sec.capstone && <p className="text-sm text-[#2D2A26] mb-4">{sec.capstone}</p>}
-          {sec.magnetism_bullets?.length > 0 && (
-            <div className="bg-[#F4EFE7] rounded-xl p-4 mb-3">
-              <p className="text-xs font-mono uppercase tracking-wider text-[#8C8882] mb-2">Magnetism</p>
-              <ul className="space-y-1">
-                {sec.magnetism_bullets.map((b, i) => (
-                  <li key={i} className="text-sm text-[#5C5852] flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0 bg-[#E2B6D5]" />
-                    {b.replace(/^[•\-]\s*/, '')}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-          {sec.warning && (
-            <p className="text-sm font-medium text-[#2D2A26] mt-3 p-3 rounded-lg bg-[#F4B6B6]/15 border border-[#F4B6B6]/30">
-              {sec.warning}
-            </p>
-          )}
-        </div>
-      )}
-
-      {/* Scores — with numbers */}
-      {sec.id === 'scores' && (
-        <div className="grid grid-cols-2 gap-4">
-          {[
-            { label: 'Safety', value: sec.security, raw: sec.raw?.security, color: '#2D9B2D' },
-            { label: 'Chemistry', value: sec.tension, color: '#D63384' },
-            { label: 'Long-term', value: sec.long_term, raw: sec.raw?.long_term, color: '#1E7FCB' },
-            { label: 'Recovery', value: sec.recovery, color: '#F6E6A8' },
-          ].map(s => (
-            <div key={s.label} className="text-center p-4 rounded-xl border border-[#EAE5DD] bg-[#F6F3ED]">
-              <div className="text-xl font-medium text-[#2D2A26]">
-                {s.value}
-                {s.raw != null && <span className="text-sm font-mono text-[#8C8882] ml-1">({Math.round(s.raw)})</span>}
-              </div>
-              <div className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mt-1">{s.label}</div>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {/* Make It Work / Breaks It */}
-      {(sec.id === 'make_it_work' || sec.id === 'breaks_it') && (
-        <div>
-          {sec.intro && <p className="text-sm text-[#5C5852] mb-4">{sec.intro}</p>}
-          <ul className="space-y-1.5 mb-4">
-            {sec.bullets?.map((b, i) => (
-              <li key={i} className="text-sm text-[#5C5852] flex items-start gap-2">
-                <span className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0"
-                  style={{ backgroundColor: sec.id === 'make_it_work' ? '#2D9B2D' : '#E40303' }} />
-                {b.replace(/^[•\-]\s*/, '')}
-              </li>
-            ))}
-          </ul>
-          {sec.capstone && (
-            <p className="text-[#5C5852] italic text-sm pl-4 border-l-2"
-              style={{ borderColor: sec.id === 'make_it_work' ? '#2D9B2D' : '#E40303' }}>
-              {sec.capstone}
-            </p>
-          )}
-        </div>
-      )}
-
-      {/* Uneven Ground */}
-      {sec.id === 'power_dynamic' && (
-        <div>
-          {sec.lines?.map((l, i) => (
-            <p key={i} className="text-[#2D2A26] leading-relaxed mb-2">{l}</p>
-          ))}
-          {sec.if_unstructured_intro && (
-            <div className="mt-4">
-              <p className="text-sm text-[#5C5852] mb-2">{sec.if_unstructured_intro}</p>
-              <ul className="space-y-1.5">
-                {sec.if_unstructured_bullets?.map((b, i) => (
-                  <li key={i} className="text-sm text-[#5C5852] flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0 bg-[#F6E6A8]" />
-                    {b.replace(/^[•\-]\s*/, '')}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* Honest Read */}
-      {sec.id === 'honest_read' && (
-        <div>
-          {sec.intro && <p className="text-sm text-[#5C5852] mb-4">{sec.intro}</p>}
-          <ul className="space-y-1.5 mb-4">
-            {sec.bullets?.map((b, i) => (
-              <li key={i} className="text-sm text-[#5C5852] flex items-start gap-2">
-                <span className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0 bg-[#F6C8A8]" />
-                {b.replace(/^[•\-]\s*/, '')}
-              </li>
-            ))}
-          </ul>
-          {sec.closer && (
-            <p className="text-[#5C5852] italic text-sm pl-4 border-l-2 border-[#F6C8A8]">{sec.closer}</p>
-          )}
-        </div>
-      )}
-
-      {/* One-Line Truth */}
-      {sec.id === 'one_line_truth' && sec.line && (
-        <div className="bg-[#F4EFE7] rounded-xl p-6 text-center">
-          <p className="text-lg text-[#2D2A26] italic leading-relaxed">
-            "{sec.line}"
-          </p>
-        </div>
+      {/* Lines */}
+      {lines?.map((l, i) => (
+        <p key={i} className="text-sm text-[#5C5852] leading-relaxed mb-1.5">{l}</p>
+      ))}
+      {capstone && (
+        <p className="text-sm text-[#2D2A26] font-medium mt-3">{capstone}</p>
       )}
     </div>
   );
