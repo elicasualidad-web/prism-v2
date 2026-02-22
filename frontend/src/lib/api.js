@@ -59,7 +59,7 @@ export const api = {
   createThread: (circleId, data) => request(`/circles/${circleId}/threads`, { method: 'POST', body: JSON.stringify(data) }),
 
   // User search
-  searchUsers: (q) => request(`/users/search?q=${encodeURIComponent(q)}&limit=20`),
+  searchUsers: (q, scope = 'all') => request(`/users/search?q=${encodeURIComponent(q)}&limit=20&scope=${scope}`),
 
   // Profile claims
   claimProfile: (profileUserId, message) => request(`/profiles/${profileUserId}/claim`, { method: 'POST', body: JSON.stringify({ message }) }),
