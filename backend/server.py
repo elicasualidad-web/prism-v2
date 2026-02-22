@@ -1226,21 +1226,35 @@ async def get_snapshot(snapshot_id: str):
 # ─── USER SEARCH (for circles — any profile) ───
 
 @api_router.get("/users/search")
-async def search_users(q: str = "", limit: int = 20, user=Depends(get_current_user)):
-    """Search all onboarded users by name. For adding anyone to circles."""
+async def search_users(q: str = "", limit: int = 20, scope: str = "all", user=Depends(get_current_user)):
+    """Search users. scope=connected returns only accepted connections."""
+    # Get connected user IDs if scope is connected
+    if scope == "connected":
+        conns = await db.connections.find({
+            "$or": [{"from_user": user["user_id"]}, {"to_user": user["user_id"]}],
+            "status": "accepted"
+        }, {"_id": 0}).to_list(500)
+        connected_ids = set()
+        for c in conns:
+            connected_ids.add(c["to_user"] if c["from_user"] == user["user_id"] else c["from_user"])
+        if not connected_ids:
+            return []
+        base_query = {"onboarded": True, "user_id": {"$in": list(connected_ids)}}
+    else:
+        base_query = {"onboarded": True, "user_id": {"$ne": user["user_id"]}}
+
     if not q or len(q) < 1:
-        # Return recent users
         users = await db.users.find(
-            {"onboarded": True, "user_id": {"$ne": user["user_id"]}},
+            base_query,
             {"_id": 0, "user_id": 1, "display_name": 1, "name": 1, "picture": 1, "city": 1}
         ).sort("display_name", 1).to_list(limit)
     else:
+        search_query = {**base_query, "$or": [
+            {"display_name": {"$regex": q, "$options": "i"}},
+            {"name": {"$regex": q, "$options": "i"}},
+        ]}
         users = await db.users.find(
-            {"onboarded": True, "user_id": {"$ne": user["user_id"]},
-             "$or": [
-                 {"display_name": {"$regex": q, "$options": "i"}},
-                 {"name": {"$regex": q, "$options": "i"}},
-             ]},
+            search_query,
             {"_id": 0, "user_id": 1, "display_name": 1, "name": 1, "picture": 1, "city": 1}
         ).to_list(limit)
     return [{"user_id": u["user_id"], "display_name": u.get("display_name", u.get("name", "")), "picture": u.get("picture", ""), "city": u.get("city", "")} for u in users]
