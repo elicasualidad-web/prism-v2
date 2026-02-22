@@ -94,6 +94,15 @@ export const api = {
   // Daily matches
   getDailyMatches: () => request('/daily-matches'),
 
+  // Compass Decks
+  createDeck: (name) => request('/decks/create', { method: 'POST', body: JSON.stringify({ name }) }),
+  getDecks: () => request('/decks'),
+  getDeck: (deckId) => request(`/decks/${deckId}`),
+  updateDeck: (deckId, data) => request(`/decks/${deckId}`, { method: 'PUT', body: JSON.stringify(data) }),
+  deleteDeck: (deckId) => request(`/decks/${deckId}`, { method: 'DELETE' }),
+  addDeckMember: (deckId, userId, role) => request(`/decks/${deckId}/members`, { method: 'POST', body: JSON.stringify({ user_id: userId, role }) }),
+  removeDeckMember: (deckId, userId) => request(`/decks/${deckId}/members/${userId}`, { method: 'DELETE' }),
+
   // Reference
   getMatchTypes: () => request('/match-types'),
 };
