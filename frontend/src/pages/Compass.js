@@ -351,6 +351,15 @@ export default function Compass() {
             </Button>
           </div>
         ) : null}
+
+        {/* Location picker modal */}
+        {showMap && (
+          <LocationPicker
+            value={ghostLocation}
+            onChange={(loc) => { setGhostLocation(loc); setShowMap(false); }}
+            onClose={() => setShowMap(false)}
+          />
+        )}
       </main>
     </div>
   );
