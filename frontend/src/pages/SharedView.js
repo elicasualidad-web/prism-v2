@@ -136,34 +136,99 @@ export default function SharedView() {
               </div>
             )}
 
-            {/* Deeper patterns */}
-            <div className="grid md:grid-cols-2 gap-4 mb-5 animate-fade-in">
-              {/* Attachment */}
-              <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-4">
-                <div className="flex items-center gap-1.5 mb-2">
+            {/* ═══ DEEPER PATTERN — engine view ═══ */}
+            <div className="mb-5 animate-fade-in">
+              <p className="text-[9px] font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-5">The Deeper Pattern</p>
+
+              {/* Attachment with polarity */}
+              <div className="mb-6">
+                <div className="flex items-center gap-1.5 mb-3">
                   <Fingerprint className="w-3.5 h-3.5 text-[#6B3FA0]" strokeWidth={1.5} />
-                  <span className="text-[9px] font-mono uppercase text-[#8C8882]">Attachment</span>
+                  <span className="text-[9px] font-mono uppercase text-[#6B3FA0]">Attachment</span>
                 </div>
-                <div className="space-y-1.5">
+                <div className="grid grid-cols-2 gap-4 mb-3">
                   <div>
                     <p className="text-[10px] text-[#8C8882]">{data.inviter_name}</p>
-                    <p className="text-xs font-medium text-[#2D2A26]">{r.attachment_a?.label}</p>
+                    <p className="text-sm font-medium text-[#2D2A26]">{r.attachment_a?.label}</p>
+                    <p className="text-[10px] text-[#5C5852]">{r.attachment_a?.desc}</p>
                   </div>
                   <div>
                     <p className="text-[10px] text-[#8C8882]">{data.ghost_name}</p>
-                    <p className="text-xs font-medium text-[#2D2A26]">{r.attachment_b?.label}</p>
+                    <p className="text-sm font-medium text-[#2D2A26]">{r.attachment_b?.label}</p>
+                    <p className="text-[10px] text-[#5C5852]">{r.attachment_b?.desc}</p>
                   </div>
                 </div>
-              </div>
-              {/* Loop type */}
-              <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-4">
-                <div className="flex items-center gap-1.5 mb-2">
-                  <RefreshCw className="w-3.5 h-3.5 text-[#FF8C00]" strokeWidth={1.5} />
-                  <span className="text-[9px] font-mono uppercase text-[#8C8882]">Conflict pattern</span>
+                {/* Polarity axis */}
+                <div className="relative h-px bg-[#2D2A26]/15 mt-4 mb-1">
+                  <span className="absolute left-0 -top-4 text-[8px] text-[#6B3FA0]">Closeness</span>
+                  <span className="absolute right-0 -top-4 text-[8px] text-[#8C8882]">Space</span>
+                  <div className="absolute -top-1 w-2.5 h-2.5 rounded-full bg-[#6B3FA0]" style={{ left: `${r.attachment_a?.raw === 'anxious_leaning' ? 18 : r.attachment_a?.raw === 'secure_leaning' ? 45 : 72}%` }} />
+                  <div className="absolute -top-1 w-2.5 h-2.5 rounded-full border-2 border-[#6B3FA0] bg-[#F6F3ED]" style={{ left: `${r.attachment_b?.raw === 'anxious_leaning' ? 18 : r.attachment_b?.raw === 'secure_leaning' ? 45 : 72}%` }} />
                 </div>
-                <p className="text-xs font-medium text-[#2D2A26] capitalize mb-1">{r.loop_type?.replace(/_/g, ' ')}</p>
-                <p className="text-[10px] text-[#5C5852]">{r.loop_desc}</p>
+                {r.mechanics && (
+                  <div className="flex gap-3 text-[8px] font-mono text-[#8C8882] bg-[#F4EFE7] rounded-lg px-2.5 py-1.5 mt-4">
+                    <span>Gap <span className="text-[#2D2A26]">{r.mechanics.closeness_gap}</span></span>
+                    <span>Autonomy <span className="text-[#2D2A26]">{r.mechanics.autonomy_gap}</span></span>
+                  </div>
+                )}
               </div>
+
+              {/* Conflict loop with flow */}
+              <div className="mb-6">
+                <div className="flex items-center gap-1.5 mb-3">
+                  <RefreshCw className="w-3.5 h-3.5 text-[#FF8C00]" strokeWidth={1.5} />
+                  <span className="text-[9px] font-mono uppercase text-[#FF8C00]">Conflict Pattern</span>
+                </div>
+                <p className="text-lg font-light text-[#2D2A26] capitalize mb-2">{r.loop_type?.replace(/_/g, ' ')}</p>
+                <p className="text-xs text-[#5C5852] mb-3">{r.loop_desc}</p>
+                {/* Flow diagram */}
+                <div className="flex items-center gap-0 mb-3 overflow-x-auto">
+                  {(LOOP_FLOWS[r.loop_type] || LOOP_FLOWS.low_signal).map((step, i, arr) => (
+                    <div key={i} className="flex items-center flex-shrink-0">
+                      <span className="px-2 py-1 rounded text-[8px] bg-[#F4EFE7] text-[#2D2A26]">{step}</span>
+                      {i < arr.length - 1 && <span className="text-[#8C8882] mx-0.5 text-[9px]">→</span>}
+                    </div>
+                  ))}
+                </div>
+                {r.mechanics && (
+                  <div className="flex gap-3 text-[8px] font-mono text-[#8C8882] bg-[#F4EFE7] rounded-lg px-2.5 py-1.5">
+                    <span>Friction <span className="text-[#FF8C00]">{r.mechanics.friction}</span></span>
+                    <span>Repair delay <span className={r.mechanics.repair_delay === 'High' ? 'text-[#E40303]' : 'text-[#2D9B2D]'}>{r.mechanics.repair_delay}</span></span>
+                    <span>Escalation <span className={r.mechanics.escalation_risk === 'High' ? 'text-[#E40303]' : 'text-[#2D9B2D]'}>{r.mechanics.escalation_risk}</span></span>
+                  </div>
+                )}
+              </div>
+
+              {/* Power dynamic */}
+              {r.power_dynamic && (
+                <div className="mb-6">
+                  <div className="flex items-center gap-1.5 mb-3">
+                    <Scale className="w-3.5 h-3.5 text-[#D63384]" strokeWidth={1.5} />
+                    <span className="text-[9px] font-mono uppercase text-[#D63384]">Power Dynamic</span>
+                  </div>
+                  <p className="text-sm text-[#2D2A26] mb-3">{r.power_dynamic}</p>
+                  <div className="relative h-px bg-[#2D2A26]/15 mb-1">
+                    <span className="absolute left-0 -top-4 text-[8px] text-[#D63384]">{data.inviter_name}</span>
+                    <span className="absolute right-0 -top-4 text-[8px] text-[#8C8882]">{data.ghost_name}</span>
+                    <div className="absolute -top-1 w-2.5 h-2.5 rounded-full bg-[#D63384]" style={{ left: `${50 - (r.power_balance || 0) / 2}%` }} />
+                  </div>
+                </div>
+              )}
+
+              {/* Honest truth — system output */}
+              {r.honest_truth && (
+                <div className="py-5 border-t border-[#EAE5DD]">
+                  <p className="text-[8px] font-mono uppercase tracking-[0.3em] text-[#8C8882] text-center mb-3">System Read</p>
+                  <p className="text-center text-lg font-light text-[#2D2A26] leading-relaxed max-w-sm mx-auto">{r.honest_truth}</p>
+                  {r.mechanics && (
+                    <div className="flex justify-center gap-4 text-[8px] font-mono text-[#8C8882] mt-3">
+                      <span>Pull <span className="text-[#E40303]">{r.mechanics.attraction}</span></span>
+                      <span>Friction <span className="text-[#FF8C00]">{r.mechanics.friction}</span></span>
+                      <span>Ground <span className="text-[#2D9B2D]">{r.mechanics.stability}</span></span>
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
 
             {/* Watch for + Try this */}
