@@ -71,7 +71,7 @@ export default function Compass() {
   const handleSearch = async (q) => {
     setSearchQ(q);
     if (q.length < 1) { setSearchResults([]); return; }
-    const r = await api.searchUsers(q);
+    const r = await api.searchUsers(q, 'connected');
     setSearchResults(r);
   };
 
