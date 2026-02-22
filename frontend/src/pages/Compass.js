@@ -334,6 +334,18 @@ export default function Compass() {
                         <button onClick={() => handleRemove(m.member_id)} className="text-[#8C8882] hover:text-[#E40303] transition-colors p-1">
                           <X className="w-3 h-3" strokeWidth={1.5} />
                         </button>
+                        {m.is_ghost && (
+                          <button onClick={async () => {
+                            try {
+                              const r = await api.inviteGhost(activeDeck, m.member_id);
+                              const url = `${window.location.origin}/invite/${r.invite_id}`;
+                              await navigator.clipboard.writeText(url);
+                              toast.success('Invite link copied — send it to them!');
+                            } catch (e) { toast.error(e.message); }
+                          }} className="text-[#1E7FCB] hover:text-[#2D2A26] transition-colors p-1" data-testid={`invite-${m.member_id}`} title="Share invite link">
+                            <Send className="w-3 h-3" strokeWidth={1.5} />
+                          </button>
+                        )}
                       </div>
                     );
                   })}
