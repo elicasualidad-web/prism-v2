@@ -1864,6 +1864,43 @@ async def remove_deck_member(deck_id: str, member_id: str, user=Depends(get_curr
     await db.decks.update_one({"deck_id": deck_id}, {"$set": {"members": members, "updated_at": datetime.now(timezone.utc).isoformat()}})
     return {"ok": True}
 
+class GhostEdit(BaseModel):
+    name: Optional[str] = None
+    birth_date: Optional[str] = None
+    birth_time: Optional[str] = None
+    latitude: Optional[float] = None
+    longitude: Optional[float] = None
+    city: Optional[str] = None
+    timezone: Optional[str] = None
+    role: Optional[str] = None
+    sub_circle: Optional[str] = None
+
+@api_router.put("/decks/{deck_id}/members/{member_id}")
+async def edit_deck_member(deck_id: str, member_id: str, data: GhostEdit, user=Depends(get_current_user)):
+    deck = await db.decks.find_one({"deck_id": deck_id, "owner_id": user["user_id"]}, {"_id": 0})
+    if not deck:
+        raise HTTPException(status_code=404, detail="Deck not found")
+    members = deck.get("members", [])
+    found = False
+    for m in members:
+        if m.get("member_id") == member_id:
+            if data.name is not None: m["name"] = data.name
+            if data.birth_date is not None: m["birth_date"] = data.birth_date
+            if data.birth_time is not None: m["birth_time"] = data.birth_time
+            if data.latitude is not None: m["latitude"] = data.latitude
+            if data.longitude is not None: m["longitude"] = data.longitude
+            if data.city is not None: m["city"] = data.city
+            if data.timezone is not None: m["timezone"] = data.timezone
+            if data.role is not None: m["role"] = data.role
+            if data.sub_circle is not None: m["sub_circle"] = data.sub_circle if data.sub_circle.strip() else None
+            found = True
+            break
+    if not found:
+        raise HTTPException(status_code=404, detail="Member not found")
+    await db.decks.update_one({"deck_id": deck_id}, {"$set": {"members": members, "updated_at": datetime.now(timezone.utc).isoformat()}})
+    return {"ok": True}
+
+
 @api_router.post("/decks/{deck_id}/sub-circles")
 async def add_sub_circle(deck_id: str, data: SubCircleCreate, user=Depends(get_current_user)):
     deck = await db.decks.find_one({"deck_id": deck_id, "owner_id": user["user_id"]}, {"_id": 0})
