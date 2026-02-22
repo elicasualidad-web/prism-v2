@@ -409,6 +409,8 @@ function PhysicsMap({ members, positions, pairs, selected, onSelect, center, str
       {/* Nodes */}
       {placed.map(m => {
         const isSel = selected.includes(m.member_id);
+        const isHov = hoveredId === m.member_id;
+        const isFaded = hoveredId && !isHov && !isSel;
         const haloColor = stressMode
           ? (m.friction > 55 ? '#FF8C00' : m.friction > 35 ? '#E40303' : '#8C8882')
           : (m.heat > 65 ? '#E40303' : m.heat > 45 ? '#FF8C00' : '#2D9B2D');
@@ -416,17 +418,37 @@ function PhysicsMap({ members, positions, pairs, selected, onSelect, center, str
         const breathe = m.heat > 60 && !stressMode;
         const tense = stressMode && m.friction > 55;
 
+        // Predictive micro-insight for hover
+        const getPrediction = () => {
+          if (m.friction > 55 && m.stability < 50) return { text: 'Friction rising. Repair window narrowing.', type: 'risk' };
+          if (m.friction > 50) return { text: 'Tension building. Address before it loops.', type: 'risk' };
+          if (m.heat > 65 && m.friction < 30) return { text: 'High magnetism + low resistance.', type: 'opportunity' };
+          if (m.heat < 35 && m.stability > 60) return { text: 'Heat dropping. Risk of emotional flatness.', type: 'cooling' };
+          if (m.stability > 65 && m.friction < 35) return { text: 'Stable bond. Low near-term risk.', type: 'stable' };
+          return { text: 'Moderate dynamic. Direction depends on investment.', type: 'neutral' };
+        };
+        const getBestMove = () => {
+          if (m.friction > 55) return 'Give clarity. Avoid open-ended pressure.';
+          if (m.heat > 65 && m.friction < 30) return 'Invest time. This connection rewards attention.';
+          if (m.heat < 35) return 'Initiate. Small gesture reactivates the bond.';
+          if (m.stability > 70) return 'Introduce novelty. Comfort needs disruption.';
+          return 'Stay present. Consistency matters here.';
+        };
+        const pred = getPrediction();
+        const predColors = { risk: '#FF8C00', opportunity: '#6B3FA0', cooling: '#8C8882', stable: '#2D9B2D', neutral: '#5C5852' };
+
         return (
           <button key={m.member_id} onClick={() => onSelect(m.member_id)}
-            className={`absolute flex flex-col items-center group transition-all duration-500 ${tense ? 'animate-pulse' : ''}`}
-            style={{ left: m.x - ns / 2, top: m.y - ns / 2, zIndex: isSel ? 30 : 10 + Math.round(m.magnitude / 10) }}>
-            {/* Halo — breathing for high heat */}
-            <div className="rounded-full flex items-center justify-center transition-all duration-500"
+            onMouseEnter={() => setHoveredId(m.member_id)} onMouseLeave={() => setHoveredId(null)}
+            className={`absolute flex flex-col items-center transition-all duration-500 ${tense ? 'animate-pulse' : ''}`}
+            style={{ left: m.x - ns / 2, top: m.y - ns / 2, zIndex: isHov ? 40 : isSel ? 30 : 10 + Math.round(m.magnitude / 10), opacity: isFaded ? 0.3 : 1 }}>
+            {/* Halo */}
+            <div className="rounded-full flex items-center justify-center transition-all duration-300"
               style={{
-                width: ns, height: ns,
-                boxShadow: `0 0 ${isSel ? 20 : 8 + m.magnitude / 8}px ${haloColor}${isSel ? '70' : '35'}`,
-                backgroundColor: haloColor + (isSel ? '20' : '10'),
-                border: `${isSel ? 3 : 2}px ${m.is_ghost ? 'dashed' : 'solid'} ${isSel ? '#2D2A26' : haloColor + '70'}`,
+                width: isHov ? ns + 6 : ns, height: isHov ? ns + 6 : ns,
+                boxShadow: `0 0 ${isHov ? 24 : isSel ? 20 : 8 + m.magnitude / 8}px ${haloColor}${isHov ? '80' : isSel ? '70' : '35'}`,
+                backgroundColor: haloColor + (isHov ? '25' : isSel ? '20' : '10'),
+                border: `${isHov ? 3 : isSel ? 3 : 2}px ${m.is_ghost ? 'dashed' : 'solid'} ${isHov || isSel ? '#2D2A26' : haloColor + '70'}`,
                 animation: breathe ? 'pulse 3s ease-in-out infinite' : 'none',
               }}>
               <div className="rounded-full overflow-hidden bg-[#F4EFE7] flex items-center justify-center font-bold"
@@ -435,12 +457,29 @@ function PhysicsMap({ members, positions, pairs, selected, onSelect, center, str
               </div>
             </div>
             <span className="text-[7px] font-medium text-[#2D2A26] mt-0.5 max-w-[55px] truncate leading-tight">{m.display_name?.split(' ')[0]}</span>
-            {/* Tooltip */}
-            <div className="absolute -top-12 left-1/2 -translate-x-1/2 bg-[#2D2A26] text-[#FAF8F4] text-[8px] px-2.5 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-40 pointer-events-none">
-              <span className="font-medium">{m.display_name}</span>
-              {m.match_type && <span className="opacity-70"> · {m.match_type}</span>}
-              <br /><span className="opacity-50">Pull {Math.round(m.heat)} · Friction {Math.round(m.friction)} · Ground {Math.round(m.stability)}</span>
-            </div>
+
+            {/* Predictive hover card — balanced mix */}
+            {isHov && (
+              <div className="absolute left-1/2 -translate-x-1/2 bg-[#2D2A26] text-[#FAF8F4] rounded-xl px-3.5 py-3 z-50 pointer-events-none w-52 shadow-xl"
+                style={{ bottom: ns + 12 }}>
+                <p className="text-xs font-medium mb-1.5">{m.display_name}</p>
+                {/* Micro stats */}
+                <div className="flex gap-3 text-[9px] mb-2">
+                  <span>Close <span className="font-mono">{Math.round(100 - m.dist)}</span></span>
+                  <span>Heat <span className="font-mono">{Math.round(m.heat)}</span></span>
+                  <span>Fric <span className="font-mono">{Math.round(m.friction)}</span></span>
+                </div>
+                {/* Prediction line */}
+                <p className="text-[10px] mb-1.5" style={{ color: predColors[pred.type] }}>
+                  {pred.type === 'risk' && '! '}{pred.text}
+                </p>
+                {/* Best move */}
+                <div className="border-t border-[#FAF8F4]/15 pt-1.5">
+                  <p className="text-[8px] text-[#FAF8F4]/40 uppercase tracking-wider mb-0.5">Best move</p>
+                  <p className="text-[9px] text-[#FAF8F4]/80 italic">{getBestMove()}</p>
+                </div>
+              </div>
+            )}
           </button>
         );
       })}
