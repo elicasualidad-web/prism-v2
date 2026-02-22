@@ -103,6 +103,7 @@ export const api = {
   addDeckMember: (deckId, data) => request(`/decks/${deckId}/members`, { method: 'POST', body: JSON.stringify(data) }),
   removeDeckMember: (deckId, memberId) => request(`/decks/${deckId}/members/${memberId}`, { method: 'DELETE' }),
   editDeckMember: (deckId, memberId, data) => request(`/decks/${deckId}/members/${memberId}`, { method: 'PUT', body: JSON.stringify(data) }),
+  getDeckPhysics: (deckId, lens = 'intimacy') => request(`/decks/${deckId}/physics?lens=${lens}`),
   addSubCircle: (deckId, name) => request(`/decks/${deckId}/sub-circles`, { method: 'POST', body: JSON.stringify({ name }) }),
   removeSubCircle: (deckId, name) => request(`/decks/${deckId}/sub-circles/${encodeURIComponent(name)}`, { method: 'DELETE' }),
   inviteGhost: (deckId, memberId) => request(`/decks/${deckId}/members/${memberId}/invite`, { method: 'POST' }),
