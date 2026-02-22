@@ -104,6 +104,8 @@ export const api = {
   removeDeckMember: (deckId, memberId) => request(`/decks/${deckId}/members/${memberId}`, { method: 'DELETE' }),
   addSubCircle: (deckId, name) => request(`/decks/${deckId}/sub-circles`, { method: 'POST', body: JSON.stringify({ name }) }),
   removeSubCircle: (deckId, name) => request(`/decks/${deckId}/sub-circles/${encodeURIComponent(name)}`, { method: 'DELETE' }),
+  shareDeck: (deckId) => request(`/decks/${deckId}/share`, { method: 'POST' }),
+  getSharedView: (shareId) => request(`/shared/${shareId}`),
 
   // Reference
   getMatchTypes: () => request('/match-types'),
