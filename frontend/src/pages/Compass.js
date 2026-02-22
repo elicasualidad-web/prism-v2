@@ -250,9 +250,23 @@ export default function Compass() {
                       <div className="space-y-2">
                         <Input value={ghostName} onChange={e => setGhostName(e.target.value)} placeholder="Name *" data-testid="ghost-name"
                           className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-sm" />
-                        <Input type="date" value={ghostBirth} onChange={e => setGhostBirth(e.target.value)} data-testid="ghost-birth"
+                        <Input type="date" value={ghostBirth} onChange={e => setGhostBirth(e.target.value)} placeholder="Birth date" data-testid="ghost-birth"
                           className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-sm" />
-                        <p className="text-[9px] text-[#8C8882]">Placeholder profile until they claim it. Birth date is optional.</p>
+                        <div>
+                          <Input type="time" value={ghostTime} onChange={e => setGhostTime(e.target.value)} placeholder="Birth time" data-testid="ghost-time"
+                            className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-sm" />
+                          <p className="text-[9px] text-[#8C8882] mt-1 leading-relaxed">
+                            {ghostTime
+                              ? <span className="text-[#2D9B2D]">Exact time improves accuracy significantly.</span>
+                              : <span>Optional — but birth time is the single biggest factor in chart accuracy. Even an approximate time (e.g., "morning" or "around 3pm") is far better than none. Check birth certificates, baby books, or ask family.</span>
+                            }
+                          </p>
+                        </div>
+                        <div className="bg-[#F5C518]/8 border border-[#F5C518]/20 rounded-lg px-3 py-2">
+                          <p className="text-[9px] text-[#2D2A26] font-medium mb-0.5">Why birth time matters</p>
+                          <p className="text-[8px] text-[#5C5852] leading-relaxed">Birth time determines the Ascendant (rising sign) and house placements — which control how planetary forces express. Without it, Prism uses noon as a default, making Moon sign and house-dependent readings approximate.</p>
+                        </div>
+                        <p className="text-[8px] text-[#8C8882]">This is a placeholder profile until they claim it.</p>
                         <Button onClick={handleAddGhost} className="w-full bg-[#2D2A26] text-[#FAF8F4] rounded-lg text-xs" data-testid="add-ghost-btn">
                           <Ghost className="w-3 h-3 mr-1" strokeWidth={1.5} /> Create Ghost Profile
                         </Button>
