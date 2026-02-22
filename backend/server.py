@@ -782,14 +782,64 @@ async def get_compatibility(target_user_id: str, user=Depends(get_current_user))
     else:
         honest = f"This is a real dynamic — not perfect, not broken. What {my_name} and {their_name} do with it matters more than the numbers."
 
+    # Micro-mechanics — numerical signals for the engine view
+    closeness_gap = abs(traits_a.get("BondingDepth", 50) - traits_b.get("BondingDepth", 50))
+    autonomy_gap = abs(traits_a.get("AutonomyNeed", 50) - traits_b.get("AutonomyNeed", 50))
+    confrontation_a = traits_a.get("ConfrontationDrive", 50)
+    confrontation_b = traits_b.get("ConfrontationDrive", 50)
+    avoidance_a = traits_a.get("AvoidanceDrive", 50)
+    avoidance_b = traits_b.get("AvoidanceDrive", 50)
+    repair_cap_a = traits_a.get("RepairCapacity", 50)
+    repair_cap_b = traits_b.get("RepairCapacity", 50)
+    structure_gap = abs(traits_a.get("StructureNeed", 50) - traits_b.get("StructureNeed", 50))
+
+    repair_delay = "Low" if rep >= 65 else "Moderate" if rep >= 40 else "High"
+    escalation_risk = "High" if fric >= 60 and rep < 50 else "Moderate" if fric >= 40 else "Low"
+
+    # Stress-state versions
+    ATTACH_STRESS = {
+        "secure_leaning": "Stays grounded but may withdraw into silence.",
+        "anxious_leaning": "Escalates pursuit. Seeks reassurance harder.",
+        "avoidant_leaning": "Shuts down. Needs more space. Goes internal.",
+        "fearful_avoidant": "Oscillates between clinging and pushing away.",
+    }
+    LOOP_STRESS = {
+        "low_signal": "Under stress, the absence of a clear pattern means drift accelerates. Neither person knows what to fix.",
+        "volatility": "Under stress, escalation happens faster. Recovery takes longer. Small triggers become large fights.",
+        "hot_cold": "Under stress, the highs get higher and the lows get lower. The cycle tightens.",
+        "high_harmony": "Under stress, the calm surface cracks. Avoided tensions surface all at once.",
+        "pursuer_withdrawer": "Under stress, the pursuer gets louder. The withdrawer goes silent. The gap widens.",
+        "power_strain": "Under stress, the dominant person tightens control. The other person either submits or erupts.",
+        "mirror_amplification": "Under stress, your shared blind spots amplify. Both of you avoid the same thing — harder.",
+        "over_structured": "Under stress, rigidity increases. Spontaneity dies. The relationship feels like a duty.",
+    }
+
     result["deeper_patterns"] = {
-        "attachment_a": {"label": ATTACH_LABELS.get(att_a, att_a), "description": ATTACH_DESC.get(att_a, ""), "raw": att_a},
-        "attachment_b": {"label": ATTACH_LABELS.get(att_b, att_b), "description": ATTACH_DESC.get(att_b, ""), "raw": att_b},
-        "loop_type": {"type": lt["type"], "description": LOOP_DESC.get(lt["type"], "")},
+        "attachment_a": {"label": ATTACH_LABELS.get(att_a, att_a), "description": ATTACH_DESC.get(att_a, ""), "raw": att_a, "stress": ATTACH_STRESS.get(att_a, "")},
+        "attachment_b": {"label": ATTACH_LABELS.get(att_b, att_b), "description": ATTACH_DESC.get(att_b, ""), "raw": att_b, "stress": ATTACH_STRESS.get(att_b, "")},
+        "loop_type": {"type": lt["type"], "description": LOOP_DESC.get(lt["type"], ""), "stress": LOOP_STRESS.get(lt["type"], "")},
         "power_dynamic": power_text,
+        "power_balance": round(pi, 1),
         "what_strengthens": strengths,
         "what_weakens": risks,
         "honest_truth": honest,
+        "mechanics": {
+            "closeness_gap": round(closeness_gap, 1),
+            "autonomy_gap": round(autonomy_gap, 1),
+            "structure_gap": round(structure_gap, 1),
+            "confrontation": [round(confrontation_a, 1), round(confrontation_b, 1)],
+            "avoidance": [round(avoidance_a, 1), round(avoidance_b, 1)],
+            "repair_capacity": [round(repair_cap_a, 1), round(repair_cap_b, 1)],
+            "repair_delay": repair_delay,
+            "escalation_risk": escalation_risk,
+            "friction": round(fric, 1),
+            "stability": round(stab, 1),
+            "attraction": round(att, 1),
+            "repair": round(rep, 1),
+            "similarity": round(sim, 1),
+            "alignment": round(align, 1),
+            "balance": round(pi, 1),
+        },
     }
 
     return result
