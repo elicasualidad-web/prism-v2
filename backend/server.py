@@ -2089,7 +2089,8 @@ async def invite_ghost(deck_id: str, member_id: str, user=Depends(get_current_us
                     "confidence": confidence,
                     "has_birth_time": has_time,
                 }
-        except Exception:
+        except Exception as e:
+            logger.error(f"Invite report computation failed: {e}")
             pass
     await db.invites.insert_one({
         "invite_id": invite_id, "deck_id": deck_id, "member_id": member_id,
