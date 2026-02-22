@@ -113,22 +113,26 @@ export default function Landing() {
           <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-2 text-center">What Prism Reads</p>
           <p className="text-sm text-[#5C5852] mb-8 text-center">Every dynamic is measured across 7 dimensions, 3 behavioral lenses, and a deeper structural layer.</p>
 
-          {/* 7 Indices — visual row */}
+          {/* 7 Indices — with hover computation cards */}
           <div className="grid grid-cols-4 md:grid-cols-7 gap-3 mb-8">
             {[
-              { name: 'Attraction', tip: 'How strong the pull feels', color: '#E40303' },
-              { name: 'Friction', tip: 'How easily you trigger each other', color: '#FF8C00' },
-              { name: 'Stability', tip: 'How grounded the connection is', color: '#2D9B2D' },
-              { name: 'Reconnection', tip: 'How well you recover after friction', color: '#1E7FCB' },
-              { name: 'Similarity', tip: 'How alike your inner patterns are', color: '#6B3FA0' },
-              { name: 'Balance', tip: 'Whether the dynamic feels equal', color: '#D63384' },
-              { name: 'Alignment', tip: 'Do you want the same future?', color: '#F5C518' },
+              { name: 'Attraction', color: '#E40303', what: 'How strong the pull is between you', how: 'Venus↔Mars cross-resonance + Moon emotional alignment', reads: 'High = magnetic. Low = friendly but flat.' },
+              { name: 'Friction', color: '#FF8C00', what: 'How easily you trigger each other', how: 'Weighted divergence across all 9 planetary forces', reads: 'High = reactive dynamic. Low = smooth but possibly avoidant.' },
+              { name: 'Stability', color: '#2D9B2D', what: 'How grounded the connection feels', how: 'Saturn structural overlap + full-pattern similarity', reads: 'High = solid floor. Low = exciting but shaky.' },
+              { name: 'Reconnection', color: '#1E7FCB', what: 'How well you recover after conflict', how: 'Moon + Mercury + Jupiter alignment (emotional + verbal + philosophical repair)', reads: 'High = you find your way back. Low = wounds linger.' },
+              { name: 'Similarity', color: '#6B3FA0', what: 'How alike your inner patterns are', how: 'Pearson correlation of your 9-planet force vectors', reads: 'High = mirrors. Low = complementary or foreign.' },
+              { name: 'Balance', color: '#D63384', what: 'Whether the dynamic feels equal', how: 'Total force asymmetry between both people', reads: 'High imbalance = one person carries more.' },
+              { name: 'Alignment', color: '#F5C518', what: 'Do you want the same future?', how: 'Sun (purpose) + Jupiter (meaning) + Saturn (commitment) concordance', reads: 'High = same direction. Low = diverging paths.' },
             ].map(idx => (
               <div key={idx.name} className="group relative bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-3 text-center hover:border-[#2D2A26]/20 transition-colors cursor-help">
                 <div className="w-3 h-3 rounded-full mx-auto mb-2" style={{ backgroundColor: idx.color }} />
                 <p className="text-[10px] font-medium text-[#2D2A26]">{idx.name}</p>
-                <div className="absolute -top-8 left-1/2 -translate-x-1/2 bg-[#2D2A26] text-[#FAF8F4] text-[10px] px-2.5 py-1 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-10">
-                  {idx.tip}
+                {/* Hover card — what + how + reads */}
+                <div className="absolute left-1/2 -translate-x-1/2 bottom-full mb-2 w-56 bg-[#2D2A26] text-[#FAF8F4] rounded-xl p-3 opacity-0 group-hover:opacity-100 transition-opacity z-20 pointer-events-none text-left shadow-xl">
+                  <p className="text-[10px] font-medium mb-1.5">{idx.what}</p>
+                  <p className="text-[8px] text-[#FAF8F4]/50 uppercase tracking-wider mb-1">Computed from</p>
+                  <p className="text-[9px] text-[#FAF8F4]/80 mb-2">{idx.how}</p>
+                  <p className="text-[9px] text-[#FAF8F4]/60 italic">{idx.reads}</p>
                 </div>
               </div>
             ))}
