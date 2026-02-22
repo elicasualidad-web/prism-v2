@@ -1743,7 +1743,7 @@ async def get_deck(deck_id: str, user=Depends(get_current_user)):
                     match_info = MATCH_TYPE_DESCRIPTIONS.get(compat["match"]["primary_match_type"], {})
                     member_data["match_type"] = compat["match"]["primary_match_type"]
                     member_data["match_accent"] = match_info.get("accent", "#EAE5DD")
-                    member_data["confidence"] = "low"  # no birth time
+                    member_data["confidence"] = confidence
                 except Exception:
                     pass
             enriched.append(member_data)
