@@ -146,11 +146,21 @@ class DeckCreate(BaseModel):
     name: str
 
 class DeckMember(BaseModel):
-    user_id: str
+    user_id: Optional[str] = None  # null for ghost profiles
+    name: Optional[str] = None  # required for ghosts
+    birth_date: Optional[str] = None  # optional for ghosts
     role: str  # lover, family, friend, friend_of_friend, colleague
+    sub_circle: Optional[str] = None  # sub-circle name
+
+class GhostProfile(BaseModel):
+    name: str
+    birth_date: Optional[str] = None
 
 class DeckUpdate(BaseModel):
     name: Optional[str] = None
+
+class SubCircleCreate(BaseModel):
+    name: str
 
 # ─── AUTH HELPERS ───
 
