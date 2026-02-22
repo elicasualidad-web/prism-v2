@@ -29,6 +29,8 @@ export default function MatchDetail() {
   const [connecting, setConnecting] = useState(false);
   const [activeType, setActiveType] = useState(null);
   const [blocked, setBlocked] = useState(false);
+  const [showSynastry, setShowSynastry] = useState(false);
+  const [synastryData, setSynastryData] = useState(null);
 
   useEffect(() => {
     api.getCompatibility(userId).then(setData).catch(e => {
