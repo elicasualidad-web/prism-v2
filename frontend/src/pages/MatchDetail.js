@@ -405,6 +405,95 @@ export default function MatchDetail() {
           );
         })()}
 
+        {/* Deeper Patterns */}
+        {data.deeper_patterns && (
+          <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-8 prism-shadow mb-6 animate-fade-in" data-testid="deeper-patterns">
+            <h3 className="text-xl font-normal text-[#2D2A26] mb-6">The Deeper Pattern</h3>
+
+            {/* Attachment Styles */}
+            <div className="mb-6">
+              <div className="flex items-center gap-2 mb-3">
+                <Fingerprint className="w-4 h-4 text-[#6B3FA0]" strokeWidth={1.5} />
+                <span className="text-sm font-medium text-[#2D2A26] uppercase tracking-wide font-mono">Attachment Style</span>
+              </div>
+              <div className="grid md:grid-cols-2 gap-3">
+                <div className="p-4 rounded-xl bg-[#F6F3ED] border border-[#EAE5DD]">
+                  <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-1">{user?.display_name?.split(' ')[0] || 'You'}</p>
+                  <p className="text-sm font-medium text-[#2D2A26] mb-1">{data.deeper_patterns.attachment_a?.label}</p>
+                  <p className="text-xs text-[#5C5852]">{data.deeper_patterns.attachment_a?.description}</p>
+                </div>
+                <div className="p-4 rounded-xl bg-[#F6F3ED] border border-[#EAE5DD]">
+                  <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-1">{target_user?.display_name?.split(' ')[0] || 'Them'}</p>
+                  <p className="text-sm font-medium text-[#2D2A26] mb-1">{data.deeper_patterns.attachment_b?.label}</p>
+                  <p className="text-xs text-[#5C5852]">{data.deeper_patterns.attachment_b?.description}</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Conflict Loop */}
+            <div className="mb-6">
+              <div className="flex items-center gap-2 mb-3">
+                <RefreshCw className="w-4 h-4 text-[#FF8C00]" strokeWidth={1.5} />
+                <span className="text-sm font-medium text-[#2D2A26] uppercase tracking-wide font-mono">Conflict Pattern</span>
+              </div>
+              <div className="p-4 rounded-xl bg-[#FF8C00]/5 border border-[#FF8C00]/15">
+                <p className="text-sm font-medium text-[#2D2A26] mb-1 capitalize">{data.deeper_patterns.loop_type?.type?.replace(/_/g, ' ')}</p>
+                <p className="text-xs text-[#5C5852]">{data.deeper_patterns.loop_type?.description}</p>
+              </div>
+            </div>
+
+            {/* Power Dynamic */}
+            <div className="mb-6">
+              <div className="flex items-center gap-2 mb-3">
+                <Scale className="w-4 h-4 text-[#D63384]" strokeWidth={1.5} />
+                <span className="text-sm font-medium text-[#2D2A26] uppercase tracking-wide font-mono">Power Dynamic</span>
+              </div>
+              <p className="text-sm text-[#5C5852] pl-1">{data.deeper_patterns.power_dynamic}</p>
+            </div>
+
+            {/* What Strengthens / Weakens */}
+            <div className="grid md:grid-cols-2 gap-4 mb-6">
+              <div>
+                <div className="flex items-center gap-2 mb-3">
+                  <Shield className="w-4 h-4 text-[#2D9B2D]" strokeWidth={1.5} />
+                  <span className="text-sm font-medium text-[#2D2A26] uppercase tracking-wide font-mono">What Strengthens It</span>
+                </div>
+                <ul className="space-y-2">
+                  {data.deeper_patterns.what_strengthens?.map((s, i) => (
+                    <li key={i} className="text-sm text-[#5C5852] flex items-start gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0 bg-[#2D9B2D]" />
+                      {s}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <div className="flex items-center gap-2 mb-3">
+                  <Flame className="w-4 h-4 text-[#E40303]" strokeWidth={1.5} />
+                  <span className="text-sm font-medium text-[#2D2A26] uppercase tracking-wide font-mono">What Weakens It</span>
+                </div>
+                <ul className="space-y-2">
+                  {data.deeper_patterns.what_weakens?.map((s, i) => (
+                    <li key={i} className="text-sm text-[#5C5852] flex items-start gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0 bg-[#E40303]" />
+                      {s}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            {/* The Honest Truth */}
+            <div className="p-5 rounded-xl bg-[#2D2A26] text-[#FAF8F4]" data-testid="honest-truth">
+              <div className="flex items-center gap-2 mb-2">
+                <HeartIcon className="w-4 h-4 text-[#F6E6A8]" strokeWidth={1.5} />
+                <span className="text-sm font-medium uppercase tracking-wide font-mono">The Honest Truth</span>
+              </div>
+              <p className="text-sm leading-relaxed opacity-90">{data.deeper_patterns.honest_truth}</p>
+            </div>
+          </div>
+        )}
+
       </main>
     </div>
   );
