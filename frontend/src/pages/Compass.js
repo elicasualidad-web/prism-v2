@@ -39,6 +39,8 @@ export default function Compass() {
   const [ghostName, setGhostName] = useState('');
   const [ghostBirth, setGhostBirth] = useState('');
   const [ghostTime, setGhostTime] = useState('');
+  const [ghostLocation, setGhostLocation] = useState(null);
+  const [showMap, setShowMap] = useState(false);
   const [showNewSub, setShowNewSub] = useState(false);
   const [newSubName, setNewSubName] = useState('');
 
