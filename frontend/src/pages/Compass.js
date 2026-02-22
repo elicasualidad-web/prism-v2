@@ -309,44 +309,74 @@ export default function Compass() {
                 <div className="space-y-2 max-h-96 overflow-auto">
                   {members.map(m => {
                     const roleInfo = ROLES.find(r => r.value === m.role) || ROLES[2];
+                    const isEditing = editingId === m.member_id;
                     return (
-                      <div key={m.member_id} className="flex items-center gap-2 py-2 border-b border-[#EAE5DD] last:border-0" data-testid={`member-${m.member_id}`}>
-                        <div className={`w-8 h-8 rounded-full overflow-hidden flex items-center justify-center text-xs ${m.is_ghost ? 'border-2 border-dashed border-[#8C8882] bg-[#F6F3ED] text-[#8C8882]' : 'border border-[#EAE5DD] bg-[#F4EFE7] text-[#8C8882]'}`}>
-                          {m.picture ? <img src={m.picture} alt="" className="w-full h-full object-cover" /> : m.display_name?.charAt(0)}
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-1">
-                            <p className="text-sm font-medium text-[#2D2A26] truncate">{m.display_name}</p>
-                            {m.is_ghost && <Ghost className="w-3 h-3 text-[#8C8882]" strokeWidth={1.5} />}
-                            {!m.is_ghost && <CheckCircle className="w-3 h-3 text-[#2D9B2D]" strokeWidth={1.5} />}
+                      <div key={m.member_id} className="py-2 border-b border-[#EAE5DD] last:border-0" data-testid={`member-${m.member_id}`}>
+                        {isEditing ? (
+                          <div className="space-y-2 animate-fade-in">
+                            <Input value={editData.name || ''} onChange={e => setEditData({...editData, name: e.target.value})} placeholder="Name" className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-sm" />
+                            <Input type="date" value={editData.birth_date || ''} onChange={e => setEditData({...editData, birth_date: e.target.value})} className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-sm" />
+                            <Input type="time" value={editData.birth_time || ''} onChange={e => setEditData({...editData, birth_time: e.target.value})} className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-sm" />
+                            <Select value={editData.role || 'friend'} onValueChange={v => setEditData({...editData, role: v})}>
+                              <SelectTrigger className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-xs"><SelectValue /></SelectTrigger>
+                              <SelectContent className="bg-[#FAF8F4] border-[#EAE5DD]">{ROLES.map(r => <SelectItem key={r.value} value={r.value}>{r.label}</SelectItem>)}</SelectContent>
+                            </Select>
+                            <div className="flex gap-2">
+                              <Button size="sm" className="bg-[#2D2A26] text-[#FAF8F4] rounded-lg text-xs flex-1" onClick={async () => {
+                                await api.editDeckMember(activeDeck, m.member_id, editData);
+                                setEditingId(null); loadDeck(activeDeck); toast.success('Updated');
+                              }}>Save</Button>
+                              <Button size="sm" variant="outline" className="border-[#EAE5DD] rounded-lg text-xs" onClick={() => setEditingId(null)}>Cancel</Button>
+                            </div>
                           </div>
-                          <div className="flex items-center gap-1.5">
-                            <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: roleInfo.color }} />
-                            <span className="text-[10px] text-[#8C8882]">{roleInfo.label}</span>
-                            {m.sub_circle && <span className="text-[10px] text-[#8C8882]">· {m.sub_circle}</span>}
-                            {m.match_type && (
-                              <>
-                                <span className="text-[10px] text-[#EAE5DD]">·</span>
-                                <ArchetypeSymbol type={m.match_type} size={10} />
-                                <span className="text-[9px] text-[#8C8882]">{m.match_type}</span>
-                              </>
-                            )}
+                        ) : (
+                          <div className="flex items-center gap-2">
+                            <div className={`w-8 h-8 rounded-full overflow-hidden flex items-center justify-center text-xs ${m.is_ghost ? 'border-2 border-dashed border-[#8C8882] bg-[#F6F3ED] text-[#8C8882]' : 'border border-[#EAE5DD] bg-[#F4EFE7] text-[#8C8882]'}`}>
+                              {m.picture ? <img src={m.picture} alt="" className="w-full h-full object-cover" /> : m.display_name?.charAt(0)}
+                            </div>
+                            <div className="flex-1 min-w-0">
+                              <div className="flex items-center gap-1">
+                                <p className="text-sm font-medium text-[#2D2A26] truncate">{m.display_name}</p>
+                                {m.is_ghost && <Ghost className="w-3 h-3 text-[#8C8882]" strokeWidth={1.5} />}
+                                {!m.is_ghost && <CheckCircle className="w-3 h-3 text-[#2D9B2D]" strokeWidth={1.5} />}
+                              </div>
+                              <div className="flex items-center gap-1.5">
+                                <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: roleInfo.color }} />
+                                <span className="text-[10px] text-[#8C8882]">{roleInfo.label}</span>
+                                {m.sub_circle && <span className="text-[10px] text-[#8C8882]">· {m.sub_circle}</span>}
+                                {m.match_type && (
+                                  <>
+                                    <span className="text-[10px] text-[#EAE5DD]">·</span>
+                                    <ArchetypeSymbol type={m.match_type} size={10} />
+                                    <span className="text-[9px] text-[#8C8882]">{m.match_type}</span>
+                                  </>
+                                )}
+                              </div>
+                            </div>
+                            <div className="flex gap-0.5">
+                              {m.is_ghost && (
+                                <>
+                                  <button onClick={() => { setEditingId(m.member_id); setEditData({ name: m.display_name, birth_date: m.birth_date || '', birth_time: m.birth_time || '', role: m.role }); }}
+                                    className="text-[#8C8882] hover:text-[#2D2A26] transition-colors p-1" title="Edit">
+                                    <Pencil className="w-3 h-3" strokeWidth={1.5} />
+                                  </button>
+                                  <button onClick={async () => {
+                                    try {
+                                      const r = await api.inviteGhost(activeDeck, m.member_id);
+                                      const url = `${window.location.origin}/invite/${r.invite_id}`;
+                                      await navigator.clipboard.writeText(url);
+                                      toast.success('Invite link copied!');
+                                    } catch (e) { toast.error(e.message); }
+                                  }} className="text-[#1E7FCB] hover:text-[#2D2A26] transition-colors p-1" title="Share invite">
+                                    <Send className="w-3 h-3" strokeWidth={1.5} />
+                                  </button>
+                                </>
+                              )}
+                              <button onClick={() => handleRemove(m.member_id)} className="text-[#8C8882] hover:text-[#E40303] transition-colors p-1" title="Remove">
+                                <X className="w-3 h-3" strokeWidth={1.5} />
+                              </button>
+                            </div>
                           </div>
-                        </div>
-                        <button onClick={() => handleRemove(m.member_id)} className="text-[#8C8882] hover:text-[#E40303] transition-colors p-1">
-                          <X className="w-3 h-3" strokeWidth={1.5} />
-                        </button>
-                        {m.is_ghost && (
-                          <button onClick={async () => {
-                            try {
-                              const r = await api.inviteGhost(activeDeck, m.member_id);
-                              const url = `${window.location.origin}/invite/${r.invite_id}`;
-                              await navigator.clipboard.writeText(url);
-                              toast.success('Invite link copied — send it to them!');
-                            } catch (e) { toast.error(e.message); }
-                          }} className="text-[#1E7FCB] hover:text-[#2D2A26] transition-colors p-1" data-testid={`invite-${m.member_id}`} title="Share invite link">
-                            <Send className="w-3 h-3" strokeWidth={1.5} />
-                          </button>
                         )}
                       </div>
                     );
