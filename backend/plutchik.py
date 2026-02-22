@@ -34,7 +34,7 @@ LOOP_OVERRIDES = {
     "over_structured": {"joy": -10, "anticipation": -10, "trust": 5, "sadness": 5},
     "high_harmony": {"trust": 15, "joy": 10, "fear": -10, "anger": -10, "sadness": -5},
     "mirror_amplification": {"surprise": 10, "anger": 5, "fear": 5},  # trust handled specially
-    "low_signal": {"sadness": 20, "anticipation": -15, "joy": -10, "trust": -5},
+    "low_signal": {},  # neutral — no emotional push in any direction
 }
 
 # Mirror amplification special trust handling
