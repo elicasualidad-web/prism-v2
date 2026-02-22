@@ -633,6 +633,90 @@ async def get_compatibility(target_user_id: str, user=Depends(get_current_user))
     plutchik = compute_plutchik_pair_emotion(pair_idx, lt["type"], att_a, att_b)
     result["plutchik"] = plutchik
 
+    # Deeper patterns — surfaced directly
+    my_name = user.get("display_name", user.get("name", "You")).split(" ")[0]
+    their_name = target_user.get("display_name", target_user.get("name", "Them")).split(" ")[0]
+
+    ATTACH_LABELS = {
+        "secure_leaning": "Secure-leaning",
+        "anxious_leaning": "Anxious-leaning",
+        "avoidant_leaning": "Avoidant-leaning",
+        "fearful_avoidant": "Fearful-avoidant",
+    }
+    ATTACH_DESC = {
+        "secure_leaning": "Comfortable with closeness and space. Trusts the process.",
+        "anxious_leaning": "Needs reassurance. Monitors closeness. Feels distance quickly.",
+        "avoidant_leaning": "Needs space. Opens slowly. Pulls back under pressure.",
+        "fearful_avoidant": "Wants closeness but fears it. Push-pull pattern.",
+    }
+    LOOP_DESC = {
+        "low_signal": "No strong repeating loop detected. The dynamic stays relatively neutral.",
+        "volatility": "High friction + low repair → arguments escalate and resolution is slow.",
+        "hot_cold": "Strong attraction + weak stability → intense highs followed by sudden distance.",
+        "high_harmony": "High stability + high repair → smooth dynamic, but can drift into autopilot.",
+        "pursuer_withdrawer": "One person chases, the other retreats. The gap widens each cycle.",
+        "power_strain": "Significant power imbalance → one person sets the tone, the other adapts.",
+        "mirror_amplification": "High similarity → you amplify each other's patterns, good and bad.",
+        "over_structured": "High structure + low spontaneity → safe but potentially stale.",
+    }
+
+    # Power dynamic
+    pi = pair_idx.get("power_imbalance", 50)
+    if pi < 20:
+        power_text = "Even. Neither person dominates. Decisions tend to feel mutual."
+    elif pi < 40:
+        power_text = "Slight tilt. One person may lead more often, but it's manageable."
+    else:
+        power_text = "Uneven. One person likely sets the emotional temperature. The other adapts to keep peace."
+
+    # What strengthens / weakens
+    stab = pair_idx.get("stability", 50)
+    fric = pair_idx.get("friction", 50)
+    rep = pair_idx.get("repair", 50)
+    att = pair_idx.get("attraction", 50)
+    sim = pair_idx.get("structural_similarity", 50)
+    align = pair_idx.get("alignment", 50)
+
+    strengths = []
+    if stab >= 65: strengths.append("Strong structural stability — you don't shake easily.")
+    if rep >= 65: strengths.append("Good repair — you find your way back after conflict.")
+    if sim >= 70: strengths.append("High similarity — you understand each other without explaining.")
+    if align >= 65: strengths.append("Aligned futures — you're heading in the same direction.")
+    if att >= 70 and fric < 40: strengths.append("Strong pull with low friction — rare and valuable.")
+    if not strengths: strengths.append("The foundation exists, but it needs intentional attention to hold.")
+
+    risks = []
+    if fric >= 55: risks.append("Friction runs high — small triggers escalate if unchecked.")
+    if rep < 40: risks.append("Repair is slow — unresolved tension accumulates over time.")
+    if pi >= 40: risks.append("Power imbalance — one person carries more emotional weight.")
+    if sim >= 75 and fric < 25: risks.append("Too comfortable — avoidance can hide under easy agreement.")
+    if att >= 75 and stab < 45: risks.append("Intensity without grounding — the high is real but the floor is thin.")
+    if not risks: risks.append("No major structural risk detected, but all dynamics require ongoing awareness.")
+
+    # Honest truth
+    if att >= 70 and stab >= 65 and rep >= 60:
+        honest = f"This has real potential. {my_name} and {their_name} have chemistry that holds — not just sparks that fade."
+    elif fric >= 55 and rep < 45:
+        honest = f"The tension between {my_name} and {their_name} isn't going away. Without repair skills, it becomes the whole story."
+    elif sim >= 80:
+        honest = f"{my_name} and {their_name} are mirrors. That feels easy — until you both avoid the same hard conversation."
+    elif att < 40 and stab >= 60:
+        honest = f"This is stable but flat. {my_name} and {their_name} won't break — but they might quietly drift."
+    elif pi >= 45:
+        honest = f"One of you is doing more work. That's sustainable for a while, but not forever."
+    else:
+        honest = f"This is a real dynamic — not perfect, not broken. What {my_name} and {their_name} do with it matters more than the numbers."
+
+    result["deeper_patterns"] = {
+        "attachment_a": {"label": ATTACH_LABELS.get(att_a, att_a), "description": ATTACH_DESC.get(att_a, ""), "raw": att_a},
+        "attachment_b": {"label": ATTACH_LABELS.get(att_b, att_b), "description": ATTACH_DESC.get(att_b, ""), "raw": att_b},
+        "loop_type": {"type": lt["type"], "description": LOOP_DESC.get(lt["type"], "")},
+        "power_dynamic": power_text,
+        "what_strengthens": strengths,
+        "what_weakens": risks,
+        "honest_truth": honest,
+    }
+
     return result
 
 # ─── CONNECTION ROUTES ───
