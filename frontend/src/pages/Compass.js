@@ -43,6 +43,8 @@ export default function Compass() {
   const [showMap, setShowMap] = useState(false);
   const [showNewSub, setShowNewSub] = useState(false);
   const [newSubName, setNewSubName] = useState('');
+  const [editingId, setEditingId] = useState(null);
+  const [editData, setEditData] = useState({});
 
   const loadDecks = async () => {
     try {
