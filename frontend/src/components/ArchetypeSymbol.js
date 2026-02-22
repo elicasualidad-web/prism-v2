@@ -1,10 +1,13 @@
 /**
- * ArchetypeSymbol — Minimal geometric symbols for each of the 13 Prism relationship archetypes.
- * All symbols: thin-line stroke, no fill, rounded joins, derived from triangle/arc language.
- * Scales cleanly to 16px. Uses saturated stroke colors for visibility on light backgrounds.
+ * ArchetypeSymbol v2 — Master Triangle System.
+ * All 13 symbols are variations of one equilateral triangle.
+ * Same bounding box, same stroke weight, unified geometric language.
+ *
+ * Base triangle: points at (12,3), (3,21), (21,21)
+ * Each archetype modifies the interior or edges of this triangle.
  */
 
-/* Saturated stroke colors per archetype — pastels are invisible as thin strokes on light bg */
+/* Saturated stroke colors per archetype */
 const STROKE_MAP = {
   'Steady Heat': '#C9A830',
   'Same Rhythm': '#6BA577',
@@ -21,123 +24,72 @@ const STROKE_MAP = {
   'Handle with Care': '#B09DC0',
 };
 
+/* Base triangle path — shared by all */
+const BASE = "M 12 3 L 3 21 L 21 21 Z";
+
+/* Steady Heat: triangle + centered flame line rising from base */
 function SteadyHeat() {
-  return (
-    <g>
-      <polygon points="12,3 3,21 21,21" />
-      <line x1="12" y1="16" x2="12" y2="9" />
-    </g>
-  );
+  return (<g><path d={BASE} /><line x1="12" y1="17" x2="12" y2="10" /></g>);
 }
 
+/* Same Rhythm: triangle + two mirrored inner arcs */
 function SameRhythm() {
-  return (
-    <g>
-      <path d="M 3,10 Q 7,18 11,10" />
-      <path d="M 13,10 Q 17,18 21,10" />
-    </g>
-  );
+  return (<g><path d={BASE} /><path d="M 8,16 Q 10,11 12,16" /><path d="M 12,16 Q 14,11 16,16" /></g>);
 }
 
+/* Built Over Time: triangle + three stacked horizontal layers */
 function BuiltOverTime() {
-  return (
-    <g>
-      <line x1="4" y1="18" x2="20" y2="18" />
-      <line x1="6.5" y1="12" x2="17.5" y2="12" />
-      <line x1="9" y1="6" x2="15" y2="6" />
-    </g>
-  );
+  return (<g><path d={BASE} /><line x1="6" y1="18" x2="18" y2="18" /><line x1="7.5" y1="14" x2="16.5" y2="14" /><line x1="9" y1="10" x2="15" y2="10" /></g>);
 }
 
+/* High Heat: triangle + diagonal energy slash */
 function HighHeat() {
-  return (
-    <g>
-      <polygon points="12,3 3,21 21,21" />
-      <line x1="7" y1="18" x2="17" y2="6" />
-    </g>
-  );
+  return (<g><path d={BASE} /><line x1="7" y1="18" x2="17" y2="7" /></g>);
 }
 
+/* Feels Natural: triangle + soft inner vesica overlap */
 function FeelsNatural() {
-  return (
-    <g>
-      <path d="M 12,4 Q 2,12 12,20" />
-      <path d="M 12,4 Q 22,12 12,20" />
-    </g>
-  );
+  return (<g><path d={BASE} /><path d="M 9,17 Q 12,9 15,17" /><path d="M 9,17 Q 12,12 15,17" /></g>);
 }
 
+/* Uneven Ground: triangle with tilted base (rotated slightly) */
 function UnevenGround() {
-  return (
-    <g>
-      <line x1="3" y1="15" x2="21" y2="11" />
-      <line x1="3" y1="15" x2="12" y2="15" />
-    </g>
-  );
+  return (<g><path d="M 12 3 L 2 20 L 21 22 Z" /></g>);
 }
 
+/* Curious Together: triangle + two small inner triangles facing each other */
 function CuriousTogether() {
-  return (
-    <g>
-      <polygon points="3,7 3,17 10,12" />
-      <polygon points="21,7 21,17 14,12" />
-    </g>
-  );
+  return (<g><path d={BASE} /><path d="M 7,17 L 7,12 L 10.5,14.5 Z" /><path d="M 17,17 L 17,12 L 13.5,14.5 Z" /></g>);
 }
 
+/* We Find Our Way Back: triangle with gap at one vertex + bridge line */
 function WeFindOurWayBack() {
-  return (
-    <g>
-      <path d="M 16.5,4.5 A 8,8 0 1 0 19.5,8" />
-      <line x1="17.5" y1="5.5" x2="19" y2="7" />
-    </g>
-  );
+  return (<g><path d="M 12 3 L 3 21 L 9 21" /><path d="M 15 21 L 21 21 L 12 3" /><line x1="10" y1="20" x2="14" y2="20" strokeDasharray="2,1.5" /></g>);
 }
 
+/* Side by Side: two small triangles standing parallel */
 function SideBySide() {
-  return (
-    <g>
-      <line x1="9" y1="4" x2="9" y2="20" />
-      <line x1="15" y1="4" x2="15" y2="20" />
-    </g>
-  );
+  return (<g><path d="M 8 6 L 3 21 L 13 21 Z" /><path d="M 16 6 L 11 21 L 21 21 Z" /></g>);
 }
 
+/* Dreamer & Doer: triangle + vertical axis + horizontal cross (direction structured by action) */
 function DreamerAndDoer() {
-  return (
-    <g>
-      <polygon points="12,3 3,21 21,21" />
-      <line x1="12" y1="3" x2="12" y2="14" />
-      <line x1="8.5" y1="12" x2="15.5" y2="12" />
-    </g>
-  );
+  return (<g><path d={BASE} /><line x1="12" y1="3" x2="12" y2="15" /><line x1="8" y1="13" x2="16" y2="13" /></g>);
 }
 
+/* Tension Loop: triangle with a circular loop inside */
 function TensionLoop() {
-  return (
-    <g>
-      <polygon points="12,3 4.2,7.5 4.2,16.5 12,21 19.8,16.5 19.8,7.5" />
-      <line x1="19.8" y1="7.5" x2="22" y2="6" />
-    </g>
-  );
+  return (<g><path d={BASE} /><circle cx="12" cy="15" r="4" /><line x1="14.8" y1="12.2" x2="16" y2="11" /></g>);
 }
 
+/* We Grow Each Other: two overlapping triangles, second offset upward */
 function WeGrowEachOther() {
-  return (
-    <g>
-      <polygon points="6,21 12,10 18,21" />
-      <polygon points="6,17 12,6 18,17" />
-    </g>
-  );
+  return (<g><path d="M 12 8 L 5 21 L 19 21 Z" /><path d="M 12 3 L 7 15 L 17 15 Z" /></g>);
 }
 
+/* Handle with Care: triangle + small interior crack near base */
 function HandleWithCare() {
-  return (
-    <g>
-      <polygon points="12,3 3,21 21,21" />
-      <line x1="10" y1="19" x2="11.5" y2="15.5" />
-    </g>
-  );
+  return (<g><path d={BASE} /><path d="M 10 19 L 11 16 L 12 18 L 13 15.5" /></g>);
 }
 
 const SYMBOL_COMPONENTS = {
