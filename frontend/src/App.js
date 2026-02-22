@@ -55,6 +55,7 @@ function AppRouter() {
       <Route path="/circles" element={<ProtectedRoute><Circles /></ProtectedRoute>} />
       <Route path="/circles/:circleId" element={<ProtectedRoute><CircleDetail /></ProtectedRoute>} />
       <Route path="/threads/:threadId" element={<ProtectedRoute><ThreadDetail /></ProtectedRoute>} />
+      <Route path="/compass" element={<ProtectedRoute><Compass /></ProtectedRoute>} />
       <Route path="/messages" element={<ProtectedRoute><Messages /></ProtectedRoute>} />
       <Route path="/messages/:conversationId" element={<ProtectedRoute><Messages /></ProtectedRoute>} />
       <Route path="/settings" element={<ProtectedRoute><Settings /></ProtectedRoute>} />
