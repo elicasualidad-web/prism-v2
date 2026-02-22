@@ -2031,6 +2031,8 @@ async def invite_ghost(deck_id: str, member_id: str, user=Depends(get_current_us
                 lt = compute_loop_type(pair_idx, ta, tb)
                 plutchik_data = compute_plutchik_pair_emotion(pair_idx, lt["type"], att_a, att_b)
                 # Build full report
+                ATTACH_LABELS = {"secure_leaning": "Secure-leaning", "anxious_leaning": "Anxious-leaning", "avoidant_leaning": "Avoidant-leaning", "fearful_avoidant": "Fearful-avoidant"}
+                ATTACH_DESC = {"secure_leaning": "Comfortable with closeness and space.", "anxious_leaning": "Needs reassurance. Monitors closeness.", "avoidant_leaning": "Needs space. Opens slowly.", "fearful_avoidant": "Wants closeness but fears it."}
                 ATTACH_STRESS = {"secure_leaning": "Stays grounded but may withdraw into silence.", "anxious_leaning": "Escalates pursuit. Seeks reassurance harder.", "avoidant_leaning": "Shuts down. Needs more space.", "fearful_avoidant": "Oscillates between clinging and pushing away."}
                 LOOP_STRESS = {"low_signal": "Drift accelerates. Neither knows what to fix.", "volatility": "Escalation faster. Recovery longer.", "hot_cold": "Highs higher, lows lower. Cycle tightens.", "high_harmony": "Calm surface cracks. Avoided tensions surface.", "pursuer_withdrawer": "Pursuer louder. Withdrawer silent. Gap widens.", "power_strain": "Dominant tightens control. Other submits or erupts.", "mirror_amplification": "Shared blind spots amplify harder.", "over_structured": "Rigidity increases. Spontaneity dies."}
                 # Mechanics
