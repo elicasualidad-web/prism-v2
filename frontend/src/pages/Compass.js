@@ -275,6 +275,22 @@ export default function Compass() {
                           <p className="text-[9px] text-[#2D2A26] font-medium mb-0.5">Why birth time matters</p>
                           <p className="text-[8px] text-[#5C5852] leading-relaxed">Birth time determines the Ascendant (rising sign) and house placements — which control how planetary forces express. Without it, Prism uses noon as a default, making Moon sign and house-dependent readings approximate.</p>
                         </div>
+                        {/* Location */}
+                        <div>
+                          <button onClick={() => setShowMap(true)} data-testid="open-location-picker"
+                            className="w-full flex items-center gap-2 px-3 py-2 rounded-lg border border-[#EAE5DD] bg-[#F6F3ED] text-left hover:border-[#2D2A26]/30 transition-colors">
+                            <MapPin className="w-4 h-4 text-[#8C8882] flex-shrink-0" strokeWidth={1.5} />
+                            {ghostLocation?.city ? (
+                              <div>
+                                <span className="text-sm text-[#2D2A26]">{ghostLocation.city}</span>
+                                <span className="text-[10px] text-[#8C8882] ml-2">{ghostLocation.latitude}, {ghostLocation.longitude}</span>
+                              </div>
+                            ) : (
+                              <span className="text-sm text-[#8C8882]">Add birth location (optional)</span>
+                            )}
+                          </button>
+                          <p className="text-[8px] text-[#8C8882] mt-1">Location + time together give the most accurate chart. Even a general region helps.</p>
+                        </div>
                         <p className="text-[8px] text-[#8C8882]">This is a placeholder profile until they claim it.</p>
                         <Button onClick={handleAddGhost} className="w-full bg-[#2D2A26] text-[#FAF8F4] rounded-lg text-xs" data-testid="add-ghost-btn">
                           <Ghost className="w-3 h-3 mr-1" strokeWidth={1.5} /> Create Ghost Profile
