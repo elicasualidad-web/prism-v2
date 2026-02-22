@@ -78,6 +78,18 @@ export default function MatchDetail() {
     }
   };
 
+  const handleSynastry = async () => {
+    if (showSynastry) { setShowSynastry(false); return; }
+    try {
+      const [myChart, theirChart] = await Promise.all([
+        api.getChartData(user.user_id),
+        api.getChartData(userId),
+      ]);
+      setSynastryData({ myChart, theirChart });
+      setShowSynastry(true);
+    } catch (e) { toast.error('Could not load chart data'); }
+  };
+
   if (loading || !data) return (
     <div className="min-h-screen bg-[#F6F3ED] flex items-center justify-center">
       <div className="w-6 h-6 border-2 border-[#2D2A26] border-t-transparent rounded-full animate-spin" />
