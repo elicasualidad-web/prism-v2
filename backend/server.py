@@ -1738,8 +1738,18 @@ async def get_deck(deck_id: str, user=Depends(get_current_user)):
             if m.get("birth_date") and my_forces:
                 try:
                     bt = m.get("birth_time") or "12:00"
-                    confidence = "high" if m.get("birth_time") else "low"
-                    ghost_profile = compute_full_profile(m["birth_date"], bt, "UTC", 0.0, 0.0)
+                    blat = m.get("latitude") or 0.0
+                    blng = m.get("longitude") or 0.0
+                    btz = m.get("timezone") or "UTC"
+                    has_time = bool(m.get("birth_time"))
+                    has_loc = bool(m.get("latitude"))
+                    if has_time and has_loc:
+                        confidence = "high"
+                    elif has_time or has_loc:
+                        confidence = "medium"
+                    else:
+                        confidence = "low"
+                    ghost_profile = compute_full_profile(m["birth_date"], bt, btz, blat, blng)
                     gf = ghost_profile["forces"]["forces"]
                     fa = {"forces": {p: my_forces.get(p, 50) for p in PLANETS}}
                     fb = {"forces": gf}
