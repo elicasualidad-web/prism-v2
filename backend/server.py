@@ -146,12 +146,16 @@ class DeckCreate(BaseModel):
     name: str
 
 class DeckMember(BaseModel):
-    user_id: Optional[str] = None  # null for ghost profiles
-    name: Optional[str] = None  # required for ghosts
-    birth_date: Optional[str] = None  # optional for ghosts
-    birth_time: Optional[str] = None  # optional — hugely improves accuracy
-    role: str  # lover, family, friend, friend_of_friend, colleague
-    sub_circle: Optional[str] = None  # sub-circle name
+    user_id: Optional[str] = None
+    name: Optional[str] = None
+    birth_date: Optional[str] = None
+    birth_time: Optional[str] = None
+    latitude: Optional[float] = None
+    longitude: Optional[float] = None
+    city: Optional[str] = None
+    timezone: Optional[str] = None
+    role: str
+    sub_circle: Optional[str] = None
 
 class GhostProfile(BaseModel):
     name: str
