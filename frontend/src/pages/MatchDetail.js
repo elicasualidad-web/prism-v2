@@ -454,124 +454,151 @@ function TypePill({ name, label, active, color, onClick }) {
 }
 
 
-/* ═══ DEEPER PATTERN READER — fullscreen story mode, calmer mirror ═══ */
+/* ═══ DEEPER PATTERN READER — engine mode ═══ */
 function DeeperPatternReader({ dp, nameA, nameB, onClose }) {
+  const [stress, setStress] = useState(false);
+  const m = dp.mechanics || {};
+
+  // Loop flow steps
+  const LOOP_FLOWS = {
+    pursuer_withdrawer: ['One seeks closeness', 'Other pulls away', 'Distance grows', 'Pursuit intensifies', 'Cycle repeats'],
+    volatility: ['Small trigger', 'Rapid escalation', 'High-intensity clash', 'Slow recovery', 'Tension rebuilds'],
+    hot_cold: ['Intense connection', 'Sudden distance', 'Confusion', 'Magnetic pull back', 'Repeat'],
+    high_harmony: ['Smooth flow', 'Comfort deepens', 'Edges soften', 'Avoidance hides', 'Autopilot risk'],
+    power_strain: ['One leads', 'Other adapts', 'Resentment builds', 'Silent friction', 'Eruption or withdrawal'],
+    mirror_amplification: ['Shared pattern activates', 'Both amplify', 'Blind spots align', 'No one disrupts', 'Pattern deepens'],
+    over_structured: ['Routine forms', 'Safety increases', 'Spontaneity drops', 'Flatness grows', 'Duty replaces desire'],
+    low_signal: ['Neutral state', 'Low activation', 'Neither pulls', 'Drift begins', 'Disconnection risk'],
+  };
+  const flowSteps = LOOP_FLOWS[dp.loop_type?.type] || LOOP_FLOWS.low_signal;
+
+  const attachPos = (raw) => raw === 'anxious_leaning' ? 18 : raw === 'secure_leaning' ? 45 : raw === 'avoidant_leaning' ? 72 : 50;
+
   return (
     <div className="fixed inset-0 z-50 bg-[#F6F3ED] overflow-auto" data-testid="deeper-reader">
-      {/* Close */}
-      <button onClick={onClose} className="fixed top-6 right-6 z-50 text-[#8C8882] hover:text-[#2D2A26] transition-colors text-sm" data-testid="close-deeper">
-        Close
-      </button>
-
-      <div className="max-w-xl mx-auto px-6 py-16">
-        {/* Title */}
-        <div className="text-center mb-20">
-          <p className="text-[10px] font-mono uppercase tracking-[0.4em] text-[#8C8882] mb-4">The Deeper Pattern</p>
-          <h1 className="text-3xl font-light text-[#2D2A26] tracking-tight">{nameA} <span className="text-[#8C8882]">&</span> {nameB}</h1>
+      <div className="fixed top-0 left-0 right-0 z-50 bg-[#F6F3ED]/90 backdrop-blur-sm border-b border-[#EAE5DD]">
+        <div className="max-w-2xl mx-auto px-6 py-3 flex items-center justify-between">
+          <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#8C8882]">Deeper Pattern · {nameA} & {nameB}</p>
+          <div className="flex items-center gap-3">
+            <button onClick={() => setStress(!stress)}
+              className={`px-3 py-1 rounded-lg text-[10px] font-mono transition-all ${stress ? 'bg-[#E40303] text-[#FAF8F4]' : 'bg-[#F4EFE7] text-[#8C8882]'}`}>
+              {stress ? 'Under Stress' : 'Baseline'}
+            </button>
+            <button onClick={onClose} className="text-sm text-[#8C8882] hover:text-[#2D2A26]">Close</button>
+          </div>
         </div>
+      </div>
 
-        {/* ─── Section 1: How You Attach ─── */}
-        <div className="mb-24">
-          <p className="text-[9px] font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-6">How you attach</p>
-
-          <div className="grid grid-cols-2 gap-8 mb-6">
+      <div className="max-w-2xl mx-auto px-6 pt-20 pb-16">
+        {/* ─── ATTACHMENT ─── */}
+        <div className="mb-16">
+          <p className="text-[9px] font-mono uppercase tracking-[0.3em] text-[#6B3FA0] mb-6">Attachment</p>
+          <div className="grid grid-cols-2 gap-6 mb-4">
             <div>
-              <p className="text-xs text-[#8C8882] mb-1">{nameA}</p>
-              <p className="text-lg font-light text-[#2D2A26] mb-2">{dp.attachment_a?.label}</p>
-              <p className="text-sm text-[#5C5852] leading-relaxed">{dp.attachment_a?.description}</p>
+              <p className="text-[10px] text-[#8C8882] mb-0.5">{nameA}</p>
+              <p className="text-lg font-light text-[#2D2A26] mb-1">{dp.attachment_a?.label}</p>
+              <p className="text-sm text-[#5C5852] leading-relaxed">{stress ? dp.attachment_a?.stress : dp.attachment_a?.description}</p>
             </div>
             <div>
-              <p className="text-xs text-[#8C8882] mb-1">{nameB}</p>
-              <p className="text-lg font-light text-[#2D2A26] mb-2">{dp.attachment_b?.label}</p>
-              <p className="text-sm text-[#5C5852] leading-relaxed">{dp.attachment_b?.description}</p>
+              <p className="text-[10px] text-[#8C8882] mb-0.5">{nameB}</p>
+              <p className="text-lg font-light text-[#2D2A26] mb-1">{dp.attachment_b?.label}</p>
+              <p className="text-sm text-[#5C5852] leading-relaxed">{stress ? dp.attachment_b?.stress : dp.attachment_b?.description}</p>
             </div>
           </div>
-
           {/* Polarity axis */}
-          <div className="mt-8">
-            <div className="relative h-px bg-[#EAE5DD] my-6">
-              <span className="absolute left-0 -top-5 text-[10px] text-[#6B3FA0]">Closeness</span>
-              <span className="absolute right-0 -top-5 text-[10px] text-[#8C8882]">Space</span>
-              {/* Dot positions based on attachment */}
-              <div className="absolute -top-1.5 w-3 h-3 rounded-full bg-[#6B3FA0]"
-                style={{ left: dp.attachment_a?.raw === 'anxious_leaning' ? '15%' : dp.attachment_a?.raw === 'secure_leaning' ? '40%' : '70%' }} />
-              <div className="absolute -top-1.5 w-3 h-3 rounded-full border-2 border-[#6B3FA0] bg-[#F6F3ED]"
-                style={{ left: dp.attachment_b?.raw === 'anxious_leaning' ? '15%' : dp.attachment_b?.raw === 'secure_leaning' ? '40%' : '70%' }} />
-            </div>
-            <div className="flex justify-between text-[8px] text-[#8C8882]">
-              <span>{nameA} ●</span>
-              <span>{nameB} ○</span>
-            </div>
+          <div className="relative h-px bg-[#2D2A26]/15 mt-8 mb-2">
+            <span className="absolute left-0 -top-5 text-[9px] text-[#6B3FA0]">Closeness</span>
+            <span className="absolute right-0 -top-5 text-[9px] text-[#8C8882]">Space</span>
+            <div className="absolute -top-1.5 w-3 h-3 rounded-full bg-[#6B3FA0] transition-all duration-500" style={{ left: `${attachPos(dp.attachment_a?.raw)}%` }} />
+            <div className="absolute -top-1.5 w-3 h-3 rounded-full border-2 border-[#6B3FA0] bg-[#F6F3ED] transition-all duration-500" style={{ left: `${attachPos(dp.attachment_b?.raw)}%` }} />
+          </div>
+          <div className="flex justify-between text-[8px] text-[#8C8882] mb-4"><span>{nameA} ●</span><span>{nameB} ○</span></div>
+          {/* Mechanics row */}
+          <div className="flex gap-4 text-[9px] font-mono text-[#8C8882] bg-[#F4EFE7] rounded-lg px-3 py-2">
+            <span>Closeness gap <span className="text-[#2D2A26]">{m.closeness_gap}</span></span>
+            <span>Autonomy gap <span className="text-[#2D2A26]">{m.autonomy_gap}</span></span>
+            <span>Repair capacity <span className="text-[#2D2A26]">{m.repair_capacity?.[0]}</span> / <span className="text-[#2D2A26]">{m.repair_capacity?.[1]}</span></span>
           </div>
         </div>
 
-        {/* ─── Section 2: How You Fight ─── */}
-        <div className="mb-24">
-          <p className="text-[9px] font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-6">How you fight</p>
-
-          <p className="text-2xl font-light text-[#2D2A26] mb-4 capitalize">
-            {dp.loop_type?.type?.replace(/_/g, ' ')}
-          </p>
-          <p className="text-sm text-[#5C5852] leading-relaxed mb-6">{dp.loop_type?.description}</p>
-
-          {/* Polarity axis */}
-          <div className="relative h-px bg-[#EAE5DD] my-6">
-            <span className="absolute left-0 -top-5 text-[10px] text-[#FF8C00]">Direct</span>
-            <span className="absolute right-0 -top-5 text-[10px] text-[#8C8882]">Avoidant</span>
+        {/* ─── CONFLICT LOOP ─── */}
+        <div className="mb-16">
+          <p className="text-[9px] font-mono uppercase tracking-[0.3em] text-[#FF8C00] mb-4">Conflict Pattern</p>
+          <p className="text-2xl font-light text-[#2D2A26] mb-3 capitalize">{dp.loop_type?.type?.replace(/_/g, ' ')}</p>
+          <p className="text-sm text-[#5C5852] leading-relaxed mb-6">{stress ? dp.loop_type?.stress : dp.loop_type?.description}</p>
+          {/* Loop flow diagram */}
+          <div className="flex items-center gap-0 mb-4 overflow-x-auto">
+            {flowSteps.map((step, i) => (
+              <div key={i} className="flex items-center flex-shrink-0">
+                <div className={`px-3 py-1.5 rounded-lg text-[9px] text-center ${stress && i >= 2 ? 'bg-[#FF8C00]/10 text-[#FF8C00] border border-[#FF8C00]/20' : 'bg-[#F4EFE7] text-[#2D2A26]'}`}>
+                  {step}
+                </div>
+                {i < flowSteps.length - 1 && <span className="text-[#8C8882] mx-1 text-xs flex-shrink-0">→</span>}
+              </div>
+            ))}
+          </div>
+          {/* Mechanics row */}
+          <div className="flex gap-4 text-[9px] font-mono text-[#8C8882] bg-[#F4EFE7] rounded-lg px-3 py-2">
+            <span>Friction <span className="text-[#FF8C00]">{m.friction}</span></span>
+            <span>Repair delay <span className={m.repair_delay === 'High' ? 'text-[#E40303]' : m.repair_delay === 'Moderate' ? 'text-[#FF8C00]' : 'text-[#2D9B2D]'}>{m.repair_delay}</span></span>
+            <span>Escalation risk <span className={m.escalation_risk === 'High' ? 'text-[#E40303]' : m.escalation_risk === 'Moderate' ? 'text-[#FF8C00]' : 'text-[#2D9B2D]'}>{m.escalation_risk}</span></span>
           </div>
         </div>
 
-        {/* ─── Section 3: Who Leads ─── */}
-        <div className="mb-24">
-          <p className="text-[9px] font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-6">Who leads</p>
-
-          <p className="text-lg font-light text-[#2D2A26] leading-relaxed">{dp.power_dynamic}</p>
-
-          {/* Polarity axis */}
-          <div className="relative h-px bg-[#EAE5DD] my-8">
-            <span className="absolute left-0 -top-5 text-[10px] text-[#D63384]">Control</span>
-            <span className="absolute right-0 -top-5 text-[10px] text-[#8C8882]">Freedom</span>
+        {/* ─── POWER DYNAMIC ─── */}
+        <div className="mb-16">
+          <p className="text-[9px] font-mono uppercase tracking-[0.3em] text-[#D63384] mb-4">Power Dynamic</p>
+          <p className="text-lg font-light text-[#2D2A26] leading-relaxed mb-4">{dp.power_dynamic}</p>
+          {/* Power axis */}
+          <div className="relative h-px bg-[#2D2A26]/15 mt-6 mb-2">
+            <span className="absolute left-0 -top-5 text-[9px] text-[#D63384]">{nameA} leads</span>
+            <span className="absolute right-0 -top-5 text-[9px] text-[#8C8882]">{nameB} leads</span>
+            <div className="absolute -top-1.5 w-3 h-3 rounded-full bg-[#D63384] transition-all duration-500" style={{ left: `${50 - (dp.power_balance || 0) / 2}%` }} />
+          </div>
+          {/* Mechanics */}
+          <div className="flex gap-4 text-[9px] font-mono text-[#8C8882] bg-[#F4EFE7] rounded-lg px-3 py-2 mt-6">
+            <span>Balance <span className="text-[#2D2A26]">{m.balance}</span></span>
+            <span>Structure gap <span className="text-[#2D2A26]">{m.structure_gap}</span></span>
+            <span>Confrontation <span className="text-[#2D2A26]">{m.confrontation?.[0]}</span> / <span className="text-[#2D2A26]">{m.confrontation?.[1]}</span></span>
           </div>
         </div>
 
-        {/* ─── Section 4: What Keeps It Alive ─── */}
-        <div className="mb-24">
-          <p className="text-[9px] font-mono uppercase tracking-[0.3em] text-[#2D9B2D] mb-6">What keeps it alive</p>
-
-          <div className="space-y-4">
+        {/* ─── STRENGTHS / RISKS side by side ─── */}
+        <div className="grid grid-cols-2 gap-0 mb-16 rounded-xl overflow-hidden border border-[#EAE5DD]">
+          <div className="p-5 bg-[#2D9B2D]/5">
+            <p className="text-[9px] font-mono uppercase tracking-wider text-[#2D9B2D] mb-3">What holds</p>
             {dp.what_strengthens?.map((s, i) => (
-              <p key={i} className="text-sm text-[#2D2A26] leading-relaxed pl-4 border-l-2 border-[#2D9B2D]/30">{s}</p>
+              <p key={i} className="text-sm text-[#2D2A26] mb-2 flex items-start gap-2"><span className="w-1 h-1 rounded-full mt-2 bg-[#2D9B2D] flex-shrink-0" />{s}</p>
             ))}
           </div>
-        </div>
-
-        {/* ─── Section 5: What Slowly Kills It ─── */}
-        <div className="mb-24">
-          <p className="text-[9px] font-mono uppercase tracking-[0.3em] text-[#E40303] mb-6">What slowly kills it</p>
-
-          <div className="space-y-4">
+          <div className="p-5 bg-[#E40303]/5 border-l border-[#EAE5DD]">
+            <p className="text-[9px] font-mono uppercase tracking-wider text-[#E40303] mb-3">What breaks</p>
             {dp.what_weakens?.map((s, i) => (
-              <p key={i} className="text-sm text-[#2D2A26] leading-relaxed pl-4 border-l-2 border-[#E40303]/30">{s}</p>
+              <p key={i} className="text-sm text-[#2D2A26] mb-2 flex items-start gap-2"><span className="w-1 h-1 rounded-full mt-2 bg-[#E40303] flex-shrink-0" />{s}</p>
             ))}
           </div>
         </div>
 
-        {/* ─── Section 6: The Honest Truth ─── */}
-        <div className="mb-24 py-16">
-          <div className="w-8 h-px bg-[#2D2A26]/20 mx-auto mb-12" />
-
-          <p className="text-center text-2xl md:text-3xl font-light text-[#2D2A26] leading-relaxed max-w-md mx-auto">
+        {/* ─── HONEST TRUTH — system output ─── */}
+        <div className="mb-16">
+          <div className="w-full h-px bg-[#2D2A26]/10 mb-8" />
+          <p className="text-[8px] font-mono uppercase tracking-[0.4em] text-[#8C8882] text-center mb-4">System Read</p>
+          <p className="text-center text-2xl font-light text-[#2D2A26] leading-relaxed max-w-md mx-auto mb-6">
             {dp.honest_truth}
           </p>
-
-          <div className="w-8 h-px bg-[#2D2A26]/20 mx-auto mt-12" />
+          {/* Compact signal row */}
+          <div className="flex justify-center gap-6 text-[9px] font-mono text-[#8C8882]">
+            <span>Pull <span className="text-[#E40303]">{m.attraction}</span></span>
+            <span>Friction <span className="text-[#FF8C00]">{m.friction}</span></span>
+            <span>Ground <span className="text-[#2D9B2D]">{m.stability}</span></span>
+            <span>Repair <span className="text-[#1E7FCB]">{m.repair}</span></span>
+            <span>Align <span className="text-[#F5C518]">{m.alignment}</span></span>
+          </div>
+          <div className="w-full h-px bg-[#2D2A26]/10 mt-8" />
         </div>
 
-        {/* Close */}
-        <div className="text-center pb-12">
-          <button onClick={onClose} className="text-sm text-[#8C8882] hover:text-[#2D2A26] transition-colors">
-            Back to {nameA} × {nameB}
-          </button>
+        <div className="text-center pb-8">
+          <button onClick={onClose} className="text-sm text-[#8C8882] hover:text-[#2D2A26] transition-colors">Back to {nameA} × {nameB}</button>
         </div>
       </div>
     </div>
