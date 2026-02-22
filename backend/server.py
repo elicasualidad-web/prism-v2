@@ -142,6 +142,16 @@ class TaskCreate(BaseModel):
 class TaskUpdate(BaseModel):
     status: Optional[str] = None  # todo, in_progress, done
 
+class DeckCreate(BaseModel):
+    name: str
+
+class DeckMember(BaseModel):
+    user_id: str
+    role: str  # lover, family, friend, friend_of_friend, colleague
+
+class DeckUpdate(BaseModel):
+    name: Optional[str] = None
+
 # ─── AUTH HELPERS ───
 
 async def get_current_user(request: Request):
