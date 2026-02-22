@@ -1993,7 +1993,7 @@ async def get_invite(invite_id: str):
         "inviter_picture": invite.get("inviter_picture", ""),
         "ghost_name": invite.get("ghost_name", ""),
         "ghost_role": invite.get("ghost_role", "friend"),
-        "mini_report": invite.get("mini_report"),
+        "report": invite.get("report"),
     }
 
 @api_router.post("/invite/{invite_id}/claim")
