@@ -1723,6 +1723,7 @@ async def get_deck(deck_id: str, user=Depends(get_current_user)):
                 "sub_circle": m.get("sub_circle"),
                 "ring": ROLE_RING.get(m.get("role", "friend"), 2),
                 "birth_date": m.get("birth_date"),
+                "birth_time": m.get("birth_time"),
                 "picture": "",
                 "sun_sign": "",
                 "match_type": None,
@@ -1732,7 +1733,9 @@ async def get_deck(deck_id: str, user=Depends(get_current_user)):
             # If ghost has birth date, try to compute basic compatibility
             if m.get("birth_date") and my_forces:
                 try:
-                    ghost_profile = compute_full_profile(m["birth_date"], "12:00", "UTC", 0.0, 0.0)
+                    bt = m.get("birth_time") or "12:00"
+                    confidence = "high" if m.get("birth_time") else "low"
+                    ghost_profile = compute_full_profile(m["birth_date"], bt, "UTC", 0.0, 0.0)
                     gf = ghost_profile["forces"]["forces"]
                     fa = {"forces": {p: my_forces.get(p, 50) for p in PLANETS}}
                     fb = {"forces": gf}
