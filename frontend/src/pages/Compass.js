@@ -458,7 +458,7 @@ function CompassWheel({ members, subCircles, center, onMemberClick }) {
                 : <span>{m.display_name?.charAt(0)}</span>}
             </div>
             <span className="text-[7px] font-medium text-[#2D2A26] mt-0.5 max-w-[50px] truncate leading-tight">{m.display_name?.split(' ')[0]}</span>
-            {m.is_ghost && <span className="text-[6px] text-[#8C8882] italic">unclaimed</span>}
+            {m.is_ghost && <span className="text-[6px] text-[#8C8882] italic">{m.confidence === 'low' ? 'no birth time' : 'unclaimed'}</span>}
             {/* Tooltip */}
             <div className="absolute -top-12 left-1/2 -translate-x-1/2 bg-[#2D2A26] text-[#FAF8F4] text-[9px] px-2.5 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-30 pointer-events-none">
               <span>{m.display_name}</span>
