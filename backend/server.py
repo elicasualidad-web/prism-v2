@@ -1671,6 +1671,109 @@ async def get_daily_matches(user=Depends(get_current_user)):
     await db.daily_matches.insert_one({**doc})
     return doc
 
+# ─── COMPASS DECKS ───
+
+DECK_ROLES = ["lover", "family", "friend", "friend_of_friend", "colleague"]
+ROLE_RING = {"lover": 0, "family": 0, "friend": 1, "colleague": 1, "friend_of_friend": 2}
+
+@api_router.post("/decks/create")
+async def create_deck(data: DeckCreate, user=Depends(get_current_user)):
+    deck_id = f"deck_{uuid.uuid4().hex[:12]}"
+    now = datetime.now(timezone.utc).isoformat()
+    await db.decks.insert_one({
+        "deck_id": deck_id, "owner_id": user["user_id"],
+        "name": data.name, "members": [],
+        "created_at": now, "updated_at": now
+    })
+    return {"ok": True, "deck_id": deck_id}
+
+@api_router.get("/decks")
+async def get_decks(user=Depends(get_current_user)):
+    decks = await db.decks.find({"owner_id": user["user_id"]}, {"_id": 0}).to_list(50)
+    for deck in decks:
+        deck["member_count"] = len(deck.get("members", []))
+    return decks
+
+@api_router.get("/decks/{deck_id}")
+async def get_deck(deck_id: str, user=Depends(get_current_user)):
+    deck = await db.decks.find_one({"deck_id": deck_id, "owner_id": user["user_id"]}, {"_id": 0})
+    if not deck:
+        raise HTTPException(status_code=404, detail="Deck not found")
+    # Enrich members with profile + compatibility
+    my_forces = await db.planetary_force_profiles.find_one({"user_id": user["user_id"]}, {"_id": 0})
+    enriched = []
+    for m in deck.get("members", []):
+        u = await db.users.find_one({"user_id": m["user_id"]}, {"_id": 0})
+        if not u:
+            continue
+        chart = await db.chart_metadata.find_one({"user_id": m["user_id"]}, {"_id": 0})
+        member_data = {
+            "user_id": m["user_id"],
+            "role": m["role"],
+            "ring": ROLE_RING.get(m["role"], 2),
+            "display_name": u.get("display_name", u.get("name", "")),
+            "picture": u.get("picture", ""),
+            "sun_sign": SIGN_NAMES[chart["sun_sign"]] if chart else "",
+        }
+        # Compute compatibility preview
+        if my_forces:
+            mf = await db.planetary_force_profiles.find_one({"user_id": m["user_id"]}, {"_id": 0})
+            if mf:
+                fa = {"forces": {p: my_forces.get(p, 50) for p in PLANETS}}
+                fb = {"forces": {p: mf.get(p, 50) for p in PLANETS}}
+                compat = compute_full_compatibility(fa, fb, my_forces.get("Sun"), mf.get("Sun"))
+                match_info = MATCH_TYPE_DESCRIPTIONS.get(compat["match"]["primary_match_type"], {})
+                member_data["match_type"] = compat["match"]["primary_match_type"]
+                member_data["match_accent"] = match_info.get("accent", "#EAE5DD")
+        enriched.append(member_data)
+    deck["members"] = enriched
+    return deck
+
+@api_router.put("/decks/{deck_id}")
+async def update_deck(deck_id: str, data: DeckUpdate, user=Depends(get_current_user)):
+    deck = await db.decks.find_one({"deck_id": deck_id, "owner_id": user["user_id"]}, {"_id": 0})
+    if not deck:
+        raise HTTPException(status_code=404, detail="Deck not found")
+    updates = {"updated_at": datetime.now(timezone.utc).isoformat()}
+    if data.name:
+        updates["name"] = data.name
+    await db.decks.update_one({"deck_id": deck_id}, {"$set": updates})
+    return {"ok": True}
+
+@api_router.delete("/decks/{deck_id}")
+async def delete_deck(deck_id: str, user=Depends(get_current_user)):
+    result = await db.decks.delete_one({"deck_id": deck_id, "owner_id": user["user_id"]})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Deck not found")
+    return {"ok": True}
+
+@api_router.post("/decks/{deck_id}/members")
+async def add_deck_member(deck_id: str, data: DeckMember, user=Depends(get_current_user)):
+    deck = await db.decks.find_one({"deck_id": deck_id, "owner_id": user["user_id"]}, {"_id": 0})
+    if not deck:
+        raise HTTPException(status_code=404, detail="Deck not found")
+    members = deck.get("members", [])
+    # Check not already in deck
+    if any(m["user_id"] == data.user_id for m in members):
+        # Update role
+        for m in members:
+            if m["user_id"] == data.user_id:
+                m["role"] = data.role
+        await db.decks.update_one({"deck_id": deck_id}, {"$set": {"members": members, "updated_at": datetime.now(timezone.utc).isoformat()}})
+        return {"ok": True, "action": "updated"}
+    members.append({"user_id": data.user_id, "role": data.role})
+    await db.decks.update_one({"deck_id": deck_id}, {"$set": {"members": members, "updated_at": datetime.now(timezone.utc).isoformat()}})
+    return {"ok": True, "action": "added"}
+
+@api_router.delete("/decks/{deck_id}/members/{member_user_id}")
+async def remove_deck_member(deck_id: str, member_user_id: str, user=Depends(get_current_user)):
+    deck = await db.decks.find_one({"deck_id": deck_id, "owner_id": user["user_id"]}, {"_id": 0})
+    if not deck:
+        raise HTTPException(status_code=404, detail="Deck not found")
+    members = [m for m in deck.get("members", []) if m["user_id"] != member_user_id]
+    await db.decks.update_one({"deck_id": deck_id}, {"$set": {"members": members, "updated_at": datetime.now(timezone.utc).isoformat()}})
+    return {"ok": True}
+
 # ─── ENCRYPT EXISTING BIRTH DATA (one-time migration) ───
 
 @api_router.post("/admin/encrypt-birth-data")
