@@ -452,3 +452,128 @@ function TypePill({ name, label, active, color, onClick }) {
     </button>
   );
 }
+
+
+/* ═══ DEEPER PATTERN READER — fullscreen story mode, calmer mirror ═══ */
+function DeeperPatternReader({ dp, nameA, nameB, onClose }) {
+  return (
+    <div className="fixed inset-0 z-50 bg-[#F6F3ED] overflow-auto" data-testid="deeper-reader">
+      {/* Close */}
+      <button onClick={onClose} className="fixed top-6 right-6 z-50 text-[#8C8882] hover:text-[#2D2A26] transition-colors text-sm" data-testid="close-deeper">
+        Close
+      </button>
+
+      <div className="max-w-xl mx-auto px-6 py-16">
+        {/* Title */}
+        <div className="text-center mb-20">
+          <p className="text-[10px] font-mono uppercase tracking-[0.4em] text-[#8C8882] mb-4">The Deeper Pattern</p>
+          <h1 className="text-3xl font-light text-[#2D2A26] tracking-tight">{nameA} <span className="text-[#8C8882]">&</span> {nameB}</h1>
+        </div>
+
+        {/* ─── Section 1: How You Attach ─── */}
+        <div className="mb-24">
+          <p className="text-[9px] font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-6">How you attach</p>
+
+          <div className="grid grid-cols-2 gap-8 mb-6">
+            <div>
+              <p className="text-xs text-[#8C8882] mb-1">{nameA}</p>
+              <p className="text-lg font-light text-[#2D2A26] mb-2">{dp.attachment_a?.label}</p>
+              <p className="text-sm text-[#5C5852] leading-relaxed">{dp.attachment_a?.description}</p>
+            </div>
+            <div>
+              <p className="text-xs text-[#8C8882] mb-1">{nameB}</p>
+              <p className="text-lg font-light text-[#2D2A26] mb-2">{dp.attachment_b?.label}</p>
+              <p className="text-sm text-[#5C5852] leading-relaxed">{dp.attachment_b?.description}</p>
+            </div>
+          </div>
+
+          {/* Polarity axis */}
+          <div className="mt-8">
+            <div className="relative h-px bg-[#EAE5DD] my-6">
+              <span className="absolute left-0 -top-5 text-[10px] text-[#6B3FA0]">Closeness</span>
+              <span className="absolute right-0 -top-5 text-[10px] text-[#8C8882]">Space</span>
+              {/* Dot positions based on attachment */}
+              <div className="absolute -top-1.5 w-3 h-3 rounded-full bg-[#6B3FA0]"
+                style={{ left: dp.attachment_a?.raw === 'anxious_leaning' ? '15%' : dp.attachment_a?.raw === 'secure_leaning' ? '40%' : '70%' }} />
+              <div className="absolute -top-1.5 w-3 h-3 rounded-full border-2 border-[#6B3FA0] bg-[#F6F3ED]"
+                style={{ left: dp.attachment_b?.raw === 'anxious_leaning' ? '15%' : dp.attachment_b?.raw === 'secure_leaning' ? '40%' : '70%' }} />
+            </div>
+            <div className="flex justify-between text-[8px] text-[#8C8882]">
+              <span>{nameA} ●</span>
+              <span>{nameB} ○</span>
+            </div>
+          </div>
+        </div>
+
+        {/* ─── Section 2: How You Fight ─── */}
+        <div className="mb-24">
+          <p className="text-[9px] font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-6">How you fight</p>
+
+          <p className="text-2xl font-light text-[#2D2A26] mb-4 capitalize">
+            {dp.loop_type?.type?.replace(/_/g, ' ')}
+          </p>
+          <p className="text-sm text-[#5C5852] leading-relaxed mb-6">{dp.loop_type?.description}</p>
+
+          {/* Polarity axis */}
+          <div className="relative h-px bg-[#EAE5DD] my-6">
+            <span className="absolute left-0 -top-5 text-[10px] text-[#FF8C00]">Direct</span>
+            <span className="absolute right-0 -top-5 text-[10px] text-[#8C8882]">Avoidant</span>
+          </div>
+        </div>
+
+        {/* ─── Section 3: Who Leads ─── */}
+        <div className="mb-24">
+          <p className="text-[9px] font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-6">Who leads</p>
+
+          <p className="text-lg font-light text-[#2D2A26] leading-relaxed">{dp.power_dynamic}</p>
+
+          {/* Polarity axis */}
+          <div className="relative h-px bg-[#EAE5DD] my-8">
+            <span className="absolute left-0 -top-5 text-[10px] text-[#D63384]">Control</span>
+            <span className="absolute right-0 -top-5 text-[10px] text-[#8C8882]">Freedom</span>
+          </div>
+        </div>
+
+        {/* ─── Section 4: What Keeps It Alive ─── */}
+        <div className="mb-24">
+          <p className="text-[9px] font-mono uppercase tracking-[0.3em] text-[#2D9B2D] mb-6">What keeps it alive</p>
+
+          <div className="space-y-4">
+            {dp.what_strengthens?.map((s, i) => (
+              <p key={i} className="text-sm text-[#2D2A26] leading-relaxed pl-4 border-l-2 border-[#2D9B2D]/30">{s}</p>
+            ))}
+          </div>
+        </div>
+
+        {/* ─── Section 5: What Slowly Kills It ─── */}
+        <div className="mb-24">
+          <p className="text-[9px] font-mono uppercase tracking-[0.3em] text-[#E40303] mb-6">What slowly kills it</p>
+
+          <div className="space-y-4">
+            {dp.what_weakens?.map((s, i) => (
+              <p key={i} className="text-sm text-[#2D2A26] leading-relaxed pl-4 border-l-2 border-[#E40303]/30">{s}</p>
+            ))}
+          </div>
+        </div>
+
+        {/* ─── Section 6: The Honest Truth ─── */}
+        <div className="mb-24 py-16">
+          <div className="w-8 h-px bg-[#2D2A26]/20 mx-auto mb-12" />
+
+          <p className="text-center text-2xl md:text-3xl font-light text-[#2D2A26] leading-relaxed max-w-md mx-auto">
+            {dp.honest_truth}
+          </p>
+
+          <div className="w-8 h-px bg-[#2D2A26]/20 mx-auto mt-12" />
+        </div>
+
+        {/* Close */}
+        <div className="text-center pb-12">
+          <button onClick={onClose} className="text-sm text-[#8C8882] hover:text-[#2D2A26] transition-colors">
+            Back to {nameA} × {nameB}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
