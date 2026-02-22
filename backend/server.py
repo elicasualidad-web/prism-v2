@@ -1964,7 +1964,7 @@ async def invite_ghost(deck_id: str, member_id: str, user=Depends(get_current_us
         "inviter_picture": user.get("picture", ""),
         "ghost_name": member.get("name", ""),
         "ghost_role": member.get("role", "friend"),
-        "mini_report": mini_report,
+        "report": full_report,
         "status": "pending",
         "created_at": now,
         "expires_at": (datetime.now(timezone.utc) + timedelta(days=7)).isoformat(),
