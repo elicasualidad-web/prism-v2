@@ -1876,59 +1876,178 @@ async def remove_sub_circle(deck_id: str, circle_name: str, user=Depends(get_cur
     await db.decks.update_one({"deck_id": deck_id}, {"$set": {"sub_circles": subs, "members": members, "updated_at": datetime.now(timezone.utc).isoformat()}})
     return {"ok": True}
 
-@api_router.post("/decks/{deck_id}/share")
-async def share_deck(deck_id: str, user=Depends(get_current_user)):
-    """Generate a shareable read-only link for a deck."""
+@api_router.post("/decks/{deck_id}/members/{member_id}/invite")
+async def invite_ghost(deck_id: str, member_id: str, user=Depends(get_current_user)):
+    """Generate a private invite link for a ghost profile member."""
     deck = await db.decks.find_one({"deck_id": deck_id, "owner_id": user["user_id"]}, {"_id": 0})
     if not deck:
         raise HTTPException(status_code=404, detail="Deck not found")
-    existing = await db.shared_links.find_one({"deck_id": deck_id, "active": True}, {"_id": 0})
-    if existing:
-        return {"ok": True, "share_id": existing["share_id"]}
-    share_id = f"share_{uuid.uuid4().hex[:12]}"
-    now = datetime.now(timezone.utc).isoformat()
-    await db.shared_links.insert_one({
-        "share_id": share_id, "deck_id": deck_id,
-        "owner_id": user["user_id"], "owner_name": user.get("display_name", user.get("name", "")),
-        "active": True, "created_at": now,
-    })
-    return {"ok": True, "share_id": share_id}
-
-@api_router.get("/shared/{share_id}")
-async def get_shared_view(share_id: str):
-    """Public endpoint — no auth. Returns read-only deck/snapshot view with claim CTAs."""
-    link = await db.shared_links.find_one({"share_id": share_id, "active": True}, {"_id": 0})
-    if not link:
-        raise HTTPException(status_code=404, detail="Link not found or expired")
-    deck = await db.decks.find_one({"deck_id": link["deck_id"]}, {"_id": 0})
-    if not deck:
-        raise HTTPException(status_code=404, detail="Deck not found")
-    safe_members = []
+    member = None
     for m in deck.get("members", []):
-        if m.get("is_ghost"):
-            safe_members.append({
-                "display_name": m.get("name", "?"), "role": m.get("role", "friend"),
-                "is_ghost": True, "sub_circle": m.get("sub_circle"),
-                "ring": ROLE_RING.get(m.get("role", "friend"), 2),
-            })
-        else:
-            u = await db.users.find_one({"user_id": m.get("user_id")}, {"_id": 0})
-            if u:
-                safe_members.append({
-                    "user_id": m.get("user_id"),
-                    "display_name": u.get("display_name", u.get("name", "")),
-                    "picture": u.get("picture", ""), "role": m.get("role", "friend"),
-                    "is_ghost": False, "sub_circle": m.get("sub_circle"),
-                    "ring": ROLE_RING.get(m.get("role", "friend"), 2),
-                })
-    owner = await db.users.find_one({"user_id": link["owner_id"]}, {"_id": 0})
+        if m.get("member_id") == member_id and m.get("is_ghost"):
+            member = m
+            break
+    if not member:
+        raise HTTPException(status_code=404, detail="Ghost member not found")
+    # Check existing invite
+    existing = await db.invites.find_one({"member_id": member_id, "status": "pending"}, {"_id": 0})
+    if existing:
+        return {"ok": True, "invite_id": existing["invite_id"]}
+    invite_id = f"inv_{uuid.uuid4().hex[:12]}"
+    now = datetime.now(timezone.utc).isoformat()
+    # Compute mini compatibility report if ghost has birth data
+    mini_report = None
+    if member.get("birth_date"):
+        try:
+            my_forces = await db.planetary_force_profiles.find_one({"user_id": user["user_id"]}, {"_id": 0})
+            if my_forces:
+                bt = member.get("birth_time") or "12:00"
+                blat = member.get("latitude") or 0.0
+                blng = member.get("longitude") or 0.0
+                btz = member.get("timezone") or "UTC"
+                ghost_profile = compute_full_profile(member["birth_date"], bt, btz, blat, blng)
+                gf = ghost_profile["forces"]["forces"]
+                fa = {"forces": {p: my_forces.get(p, 50) for p in PLANETS}}
+                fb = {"forces": gf}
+                compat = compute_full_compatibility(fa, fb, my_forces.get("Sun"), gf.get("Sun"))
+                match_info = MATCH_TYPE_DESCRIPTIONS.get(compat["match"]["primary_match_type"], {})
+                mini_report = {
+                    "match_type": compat["match"]["primary_match_type"],
+                    "tagline": match_info.get("tagline", ""),
+                    "accent": match_info.get("accent", "#EAE5DD"),
+                    "attraction": round(compat["indices"]["attraction"]),
+                    "stability": round(compat["indices"]["stability"]),
+                    "friction": round(compat["indices"]["friction"]),
+                    "has_birth_time": bool(member.get("birth_time")),
+                }
+        except Exception:
+            pass
+    await db.invites.insert_one({
+        "invite_id": invite_id, "deck_id": deck_id, "member_id": member_id,
+        "inviter_id": user["user_id"],
+        "inviter_name": user.get("display_name", user.get("name", "")),
+        "inviter_picture": user.get("picture", ""),
+        "ghost_name": member.get("name", ""),
+        "ghost_role": member.get("role", "friend"),
+        "mini_report": mini_report,
+        "status": "pending",
+        "created_at": now,
+        "expires_at": (datetime.now(timezone.utc) + timedelta(days=7)).isoformat(),
+    })
+    return {"ok": True, "invite_id": invite_id}
+
+@api_router.get("/invite/{invite_id}")
+async def get_invite(invite_id: str):
+    """Public endpoint — no auth. Returns invite data for the claim page."""
+    invite = await db.invites.find_one({"invite_id": invite_id}, {"_id": 0})
+    if not invite:
+        raise HTTPException(status_code=404, detail="Invite not found")
+    if invite.get("status") != "pending":
+        return {"invite_id": invite_id, "status": invite["status"], "ghost_name": invite.get("ghost_name")}
+    expires = invite.get("expires_at", "")
+    if expires:
+        exp_dt = datetime.fromisoformat(expires)
+        if exp_dt.tzinfo is None:
+            exp_dt = exp_dt.replace(tzinfo=timezone.utc)
+        if exp_dt < datetime.now(timezone.utc):
+            return {"invite_id": invite_id, "status": "expired", "ghost_name": invite.get("ghost_name")}
     return {
-        "share_id": share_id, "deck_name": deck.get("name", ""),
-        "owner_name": link.get("owner_name", ""),
-        "owner_picture": owner.get("picture", "") if owner else "",
-        "sub_circles": deck.get("sub_circles", []),
-        "members": safe_members, "member_count": len(safe_members),
+        "invite_id": invite_id,
+        "status": "pending",
+        "inviter_name": invite.get("inviter_name", ""),
+        "inviter_picture": invite.get("inviter_picture", ""),
+        "ghost_name": invite.get("ghost_name", ""),
+        "ghost_role": invite.get("ghost_role", "friend"),
+        "mini_report": invite.get("mini_report"),
     }
+
+@api_router.post("/invite/{invite_id}/claim")
+async def claim_invite(invite_id: str, request: Request, response: Response):
+    """Claim a ghost profile — create account, delete ghost, become real user."""
+    invite = await db.invites.find_one({"invite_id": invite_id, "status": "pending"}, {"_id": 0})
+    if not invite:
+        raise HTTPException(status_code=404, detail="Invite not found or already used")
+    body = await request.json()
+    session_id = body.get("session_id")
+    if not session_id:
+        raise HTTPException(status_code=400, detail="session_id required")
+    async with httpx.AsyncClient() as http_client:
+        resp = await http_client.get(
+            "https://demobackend.emergentagent.com/auth/v1/env/oauth/session-data",
+            headers={"X-Session-ID": session_id}
+        )
+        if resp.status_code != 200:
+            raise HTTPException(status_code=401, detail="Invalid session")
+        auth_data = resp.json()
+    email = auth_data["email"]
+    name = auth_data.get("name", "")
+    picture = auth_data.get("picture", "")
+    session_token = auth_data["session_token"]
+    now = datetime.now(timezone.utc).isoformat()
+    # Create real user
+    user_id = f"user_{uuid.uuid4().hex[:12]}"
+    await db.users.update_one({"email": email}, {"$set": {
+        "user_id": user_id, "email": email, "name": name, "picture": picture,
+        "onboarded": False, "created_at": now, "updated_at": now,
+    }}, upsert=True)
+    user_doc = await db.users.find_one({"email": email}, {"_id": 0})
+    uid = user_doc["user_id"]
+    await db.user_sessions.delete_many({"user_id": uid})
+    await db.user_sessions.insert_one({
+        "user_id": uid, "session_token": session_token,
+        "expires_at": (datetime.now(timezone.utc) + timedelta(days=7)).isoformat(),
+        "created_at": now
+    })
+    response.set_cookie(key="session_token", value=session_token, httponly=True,
+                        secure=True, samesite="none", path="/", max_age=7*24*3600)
+    # Remove ghost from deck, add real user
+    deck = await db.decks.find_one({"deck_id": invite["deck_id"]}, {"_id": 0})
+    if deck:
+        members = [m for m in deck.get("members", []) if m.get("member_id") != invite["member_id"]]
+        members.append({"member_id": f"mem_{uuid.uuid4().hex[:8]}", "user_id": uid, "role": invite.get("ghost_role", "friend"), "is_ghost": False})
+        await db.decks.update_one({"deck_id": invite["deck_id"]}, {"$set": {"members": members, "updated_at": now}})
+    await db.invites.update_one({"invite_id": invite_id}, {"$set": {"status": "claimed", "claimed_by": email, "claimed_at": now}})
+    # Notify inviter
+    await create_notification(invite["inviter_id"], "invite_claimed",
+        f"{name or invite.get('ghost_name')} joined Prism",
+        f"{name or invite.get('ghost_name')} claimed their profile from your compass.",
+        {"user_id": uid})
+    return {"ok": True, "status": "claimed", "user": user_doc}
+
+@api_router.post("/invite/{invite_id}/consent")
+async def consent_invite(invite_id: str):
+    """Let the inviter keep the ghost profile (consent given)."""
+    invite = await db.invites.find_one({"invite_id": invite_id, "status": "pending"}, {"_id": 0})
+    if not invite:
+        raise HTTPException(status_code=404, detail="Invite not found or already used")
+    now = datetime.now(timezone.utc).isoformat()
+    await db.invites.update_one({"invite_id": invite_id}, {"$set": {"status": "consented", "consented_at": now}})
+    await db.consent_records.insert_one({
+        "invite_id": invite_id, "ghost_name": invite.get("ghost_name"),
+        "inviter_id": invite.get("inviter_id"), "scope": "basic",
+        "granted_at": now,
+    })
+    return {"ok": True, "status": "consented"}
+
+@api_router.post("/invite/{invite_id}/delete")
+async def delete_invite(invite_id: str):
+    """Delete the ghost profile entirely."""
+    invite = await db.invites.find_one({"invite_id": invite_id, "status": "pending"}, {"_id": 0})
+    if not invite:
+        raise HTTPException(status_code=404, detail="Invite not found or already used")
+    now = datetime.now(timezone.utc).isoformat()
+    # Remove ghost from deck
+    deck = await db.decks.find_one({"deck_id": invite["deck_id"]}, {"_id": 0})
+    if deck:
+        members = [m for m in deck.get("members", []) if m.get("member_id") != invite["member_id"]]
+        await db.decks.update_one({"deck_id": invite["deck_id"]}, {"$set": {"members": members, "updated_at": now}})
+    await db.invites.update_one({"invite_id": invite_id}, {"$set": {"status": "deleted", "deleted_at": now}})
+    # Notify inviter
+    await create_notification(invite["inviter_id"], "invite_deleted",
+        "Profile deleted by contact",
+        f"{invite.get('ghost_name', 'Someone')} requested deletion of their ghost profile.",
+        {})
+    return {"ok": True, "status": "deleted"}
 
 
 # ─── ENCRYPT EXISTING BIRTH DATA (one-time migration) ───
