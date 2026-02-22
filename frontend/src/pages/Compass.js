@@ -298,6 +298,7 @@ export default function Compass() {
 
 /* ═══ PHYSICS MAP v2 — auto-scaled, amplified forces, recentering ═══ */
 function PhysicsMap({ members, positions, pairs, selected, onSelect, center, stressMode }) {
+  const [hoveredId, setHoveredId] = useState(null);
   const size = 560;
   const cx = size / 2, cy = size / 2;
 
