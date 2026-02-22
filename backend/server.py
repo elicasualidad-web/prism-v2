@@ -442,6 +442,26 @@ async def discover(user=Depends(get_current_user), mode: str = "intimacy",
         query["city"] = city
     candidates = await db.users.find(query, {"_id": 0}).to_list(200)
 
+    # Get all accepted connections for this user
+    my_conns = await db.connections.find({
+        "$or": [{"from_user": user["user_id"]}, {"to_user": user["user_id"]}],
+        "status": "accepted"
+    }, {"_id": 0}).to_list(500)
+    connected_ids = set()
+    for conn in my_conns:
+        other = conn["to_user"] if conn["from_user"] == user["user_id"] else conn["from_user"]
+        connected_ids.add(other)
+
+    # Get all pending connections
+    pending_conns = await db.connections.find({
+        "$or": [{"from_user": user["user_id"]}, {"to_user": user["user_id"]}],
+        "status": "pending"
+    }, {"_id": 0}).to_list(500)
+    pending_ids = {}
+    for conn in pending_conns:
+        other = conn["to_user"] if conn["from_user"] == user["user_id"] else conn["from_user"]
+        pending_ids[other] = conn["status"]
+
     results = []
     for cand in candidates:
         if cand["user_id"] in blocked_ids:
