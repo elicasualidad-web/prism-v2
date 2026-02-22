@@ -1692,7 +1692,7 @@ async def create_deck(data: DeckCreate, user=Depends(get_current_user)):
     now = datetime.now(timezone.utc).isoformat()
     await db.decks.insert_one({
         "deck_id": deck_id, "owner_id": user["user_id"],
-        "name": data.name, "members": [],
+        "name": data.name, "members": [], "sub_circles": [],
         "created_at": now, "updated_at": now
     })
     return {"ok": True, "deck_id": deck_id}
@@ -1709,33 +1709,67 @@ async def get_deck(deck_id: str, user=Depends(get_current_user)):
     deck = await db.decks.find_one({"deck_id": deck_id, "owner_id": user["user_id"]}, {"_id": 0})
     if not deck:
         raise HTTPException(status_code=404, detail="Deck not found")
-    # Enrich members with profile + compatibility
     my_forces = await db.planetary_force_profiles.find_one({"user_id": user["user_id"]}, {"_id": 0})
     enriched = []
     for m in deck.get("members", []):
-        u = await db.users.find_one({"user_id": m["user_id"]}, {"_id": 0})
-        if not u:
-            continue
-        chart = await db.chart_metadata.find_one({"user_id": m["user_id"]}, {"_id": 0})
-        member_data = {
-            "user_id": m["user_id"],
-            "role": m["role"],
-            "ring": ROLE_RING.get(m["role"], 2),
-            "display_name": u.get("display_name", u.get("name", "")),
-            "picture": u.get("picture", ""),
-            "sun_sign": SIGN_NAMES[chart["sun_sign"]] if chart else "",
-        }
-        # Compute compatibility preview
-        if my_forces:
-            mf = await db.planetary_force_profiles.find_one({"user_id": m["user_id"]}, {"_id": 0})
-            if mf:
-                fa = {"forces": {p: my_forces.get(p, 50) for p in PLANETS}}
-                fb = {"forces": {p: mf.get(p, 50) for p in PLANETS}}
-                compat = compute_full_compatibility(fa, fb, my_forces.get("Sun"), mf.get("Sun"))
-                match_info = MATCH_TYPE_DESCRIPTIONS.get(compat["match"]["primary_match_type"], {})
-                member_data["match_type"] = compat["match"]["primary_match_type"]
-                member_data["match_accent"] = match_info.get("accent", "#EAE5DD")
-        enriched.append(member_data)
+        is_ghost = m.get("is_ghost", False)
+        if is_ghost:
+            member_data = {
+                "member_id": m.get("member_id"),
+                "display_name": m.get("name", "Unknown"),
+                "is_ghost": True,
+                "role": m.get("role", "friend"),
+                "sub_circle": m.get("sub_circle"),
+                "ring": ROLE_RING.get(m.get("role", "friend"), 2),
+                "birth_date": m.get("birth_date"),
+                "picture": "",
+                "sun_sign": "",
+                "match_type": None,
+                "match_accent": None,
+                "status": "unclaimed",
+            }
+            # If ghost has birth date, try to compute basic compatibility
+            if m.get("birth_date") and my_forces:
+                try:
+                    ghost_profile = compute_full_profile(m["birth_date"], "12:00", "UTC", 0.0, 0.0)
+                    gf = ghost_profile["forces"]["forces"]
+                    fa = {"forces": {p: my_forces.get(p, 50) for p in PLANETS}}
+                    fb = {"forces": gf}
+                    compat = compute_full_compatibility(fa, fb, my_forces.get("Sun"), gf.get("Sun"))
+                    match_info = MATCH_TYPE_DESCRIPTIONS.get(compat["match"]["primary_match_type"], {})
+                    member_data["match_type"] = compat["match"]["primary_match_type"]
+                    member_data["match_accent"] = match_info.get("accent", "#EAE5DD")
+                    member_data["confidence"] = "low"  # no birth time
+                except Exception:
+                    pass
+            enriched.append(member_data)
+        else:
+            u = await db.users.find_one({"user_id": m["user_id"]}, {"_id": 0})
+            if not u:
+                continue
+            chart = await db.chart_metadata.find_one({"user_id": m["user_id"]}, {"_id": 0})
+            member_data = {
+                "member_id": m.get("member_id", m["user_id"]),
+                "user_id": m["user_id"],
+                "display_name": u.get("display_name", u.get("name", "")),
+                "picture": u.get("picture", ""),
+                "sun_sign": SIGN_NAMES[chart["sun_sign"]] if chart else "",
+                "role": m.get("role", "friend"),
+                "sub_circle": m.get("sub_circle"),
+                "ring": ROLE_RING.get(m.get("role", "friend"), 2),
+                "is_ghost": False,
+                "status": "claimed",
+            }
+            if my_forces:
+                mf = await db.planetary_force_profiles.find_one({"user_id": m["user_id"]}, {"_id": 0})
+                if mf:
+                    fa = {"forces": {p: my_forces.get(p, 50) for p in PLANETS}}
+                    fb = {"forces": {p: mf.get(p, 50) for p in PLANETS}}
+                    compat = compute_full_compatibility(fa, fb, my_forces.get("Sun"), mf.get("Sun"))
+                    match_info = MATCH_TYPE_DESCRIPTIONS.get(compat["match"]["primary_match_type"], {})
+                    member_data["match_type"] = compat["match"]["primary_match_type"]
+                    member_data["match_accent"] = match_info.get("accent", "#EAE5DD")
+            enriched.append(member_data)
     deck["members"] = enriched
     return deck
 
@@ -1763,25 +1797,62 @@ async def add_deck_member(deck_id: str, data: DeckMember, user=Depends(get_curre
     if not deck:
         raise HTTPException(status_code=404, detail="Deck not found")
     members = deck.get("members", [])
-    # Check not already in deck
-    if any(m["user_id"] == data.user_id for m in members):
-        # Update role
-        for m in members:
-            if m["user_id"] == data.user_id:
-                m["role"] = data.role
-        await db.decks.update_one({"deck_id": deck_id}, {"$set": {"members": members, "updated_at": datetime.now(timezone.utc).isoformat()}})
-        return {"ok": True, "action": "updated"}
-    members.append({"user_id": data.user_id, "role": data.role})
+    member_id = f"mem_{uuid.uuid4().hex[:8]}"
+    if data.user_id:
+        # Real user — check not already in deck
+        existing = [m for m in members if m.get("user_id") == data.user_id]
+        if existing:
+            for m in members:
+                if m.get("user_id") == data.user_id:
+                    m["role"] = data.role
+                    if data.sub_circle is not None:
+                        m["sub_circle"] = data.sub_circle
+            await db.decks.update_one({"deck_id": deck_id}, {"$set": {"members": members, "updated_at": datetime.now(timezone.utc).isoformat()}})
+            return {"ok": True, "action": "updated"}
+        members.append({"member_id": member_id, "user_id": data.user_id, "role": data.role, "sub_circle": data.sub_circle, "is_ghost": False})
+    else:
+        # Ghost profile
+        members.append({
+            "member_id": member_id, "is_ghost": True,
+            "name": data.name, "birth_date": data.birth_date,
+            "role": data.role, "sub_circle": data.sub_circle,
+        })
     await db.decks.update_one({"deck_id": deck_id}, {"$set": {"members": members, "updated_at": datetime.now(timezone.utc).isoformat()}})
-    return {"ok": True, "action": "added"}
+    return {"ok": True, "action": "added", "member_id": member_id}
 
-@api_router.delete("/decks/{deck_id}/members/{member_user_id}")
-async def remove_deck_member(deck_id: str, member_user_id: str, user=Depends(get_current_user)):
+@api_router.delete("/decks/{deck_id}/members/{member_id}")
+async def remove_deck_member(deck_id: str, member_id: str, user=Depends(get_current_user)):
     deck = await db.decks.find_one({"deck_id": deck_id, "owner_id": user["user_id"]}, {"_id": 0})
     if not deck:
         raise HTTPException(status_code=404, detail="Deck not found")
-    members = [m for m in deck.get("members", []) if m["user_id"] != member_user_id]
+    members = [m for m in deck.get("members", []) if m.get("member_id") != member_id and m.get("user_id") != member_id]
     await db.decks.update_one({"deck_id": deck_id}, {"$set": {"members": members, "updated_at": datetime.now(timezone.utc).isoformat()}})
+    return {"ok": True}
+
+@api_router.post("/decks/{deck_id}/sub-circles")
+async def add_sub_circle(deck_id: str, data: SubCircleCreate, user=Depends(get_current_user)):
+    deck = await db.decks.find_one({"deck_id": deck_id, "owner_id": user["user_id"]}, {"_id": 0})
+    if not deck:
+        raise HTTPException(status_code=404, detail="Deck not found")
+    subs = deck.get("sub_circles", [])
+    if data.name in subs:
+        return {"ok": True, "action": "exists"}
+    subs.append(data.name)
+    await db.decks.update_one({"deck_id": deck_id}, {"$set": {"sub_circles": subs, "updated_at": datetime.now(timezone.utc).isoformat()}})
+    return {"ok": True, "action": "added"}
+
+@api_router.delete("/decks/{deck_id}/sub-circles/{circle_name}")
+async def remove_sub_circle(deck_id: str, circle_name: str, user=Depends(get_current_user)):
+    deck = await db.decks.find_one({"deck_id": deck_id, "owner_id": user["user_id"]}, {"_id": 0})
+    if not deck:
+        raise HTTPException(status_code=404, detail="Deck not found")
+    subs = [s for s in deck.get("sub_circles", []) if s != circle_name]
+    # Remove sub_circle assignment from members
+    members = deck.get("members", [])
+    for m in members:
+        if m.get("sub_circle") == circle_name:
+            m["sub_circle"] = None
+    await db.decks.update_one({"deck_id": deck_id}, {"$set": {"sub_circles": subs, "members": members, "updated_at": datetime.now(timezone.utc).isoformat()}})
     return {"ok": True}
 
 # ─── ENCRYPT EXISTING BIRTH DATA (one-time migration) ───
