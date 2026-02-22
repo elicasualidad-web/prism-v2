@@ -361,8 +361,21 @@ function PhysicsMap({ members, positions, pairs, selected, onSelect, center, str
 
         {/* Ambient connection lines (very faint, always visible) */}
         {ambientLines.map((a, i) => (
-          <line key={`amb-${i}`} x1={cx} y1={cy} x2={a.x} y2={a.y} stroke="#EAE5DD" strokeWidth="0.4" opacity="0.2" />
+          <line key={`amb-${i}`} x1={cx} y1={cy} x2={a.x} y2={a.y} stroke="#EAE5DD" strokeWidth="0.4" opacity={hoveredId ? 0.05 : 0.2} />
         ))}
+
+        {/* Hover connection highlight — show lines from hovered node to others */}
+        {hoveredId && placed.filter(m => m.member_id !== hoveredId).map((m, i) => {
+          const hov = placed.find(p => p.member_id === hoveredId);
+          if (!hov) return null;
+          const pair = pairs[`${hoveredId}|${m.member_id}`] || pairs[`${m.member_id}|${hoveredId}`]
+            || pairs[`_owner|${m.member_id}`] || pairs[`${m.member_id}|_owner`] || null;
+          if (!pair) return null;
+          const strength = (pair.attraction + pair.stability) / 2;
+          if (strength < 45) return null; // only show meaningful connections
+          const color = pair.friction > 50 ? '#FF8C00' : pair.attraction > 60 ? '#6B3FA0' : '#2D9B2D';
+          return <line key={`hov-${i}`} x1={hov.x} y1={hov.y} x2={m.x} y2={m.y} stroke={color} strokeWidth={1 + strength / 50} opacity={0.25} strokeLinecap="round" />;
+        })}
 
         {/* Force lines — amplified visibility */}
         {lines.map((l, i) => {
