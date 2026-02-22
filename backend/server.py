@@ -1895,11 +1895,12 @@ async def invite_ghost(deck_id: str, member_id: str, user=Depends(get_current_us
         return {"ok": True, "invite_id": existing["invite_id"]}
     invite_id = f"inv_{uuid.uuid4().hex[:12]}"
     now = datetime.now(timezone.utc).isoformat()
-    # Compute mini compatibility report if ghost has birth data
-    mini_report = None
+    # Compute FULL compatibility report if ghost has birth data
+    full_report = None
     if member.get("birth_date"):
         try:
             my_forces = await db.planetary_force_profiles.find_one({"user_id": user["user_id"]}, {"_id": 0})
+            my_pillars = await db.pillar_profiles.find_one({"user_id": user["user_id"]}, {"_id": 0})
             if my_forces:
                 bt = member.get("birth_time") or "12:00"
                 blat = member.get("latitude") or 0.0
@@ -1907,18 +1908,52 @@ async def invite_ghost(deck_id: str, member_id: str, user=Depends(get_current_us
                 btz = member.get("timezone") or "UTC"
                 ghost_profile = compute_full_profile(member["birth_date"], bt, btz, blat, blng)
                 gf = ghost_profile["forces"]["forces"]
+                gp = ghost_profile["pillars"]
                 fa = {"forces": {p: my_forces.get(p, 50) for p in PLANETS}}
                 fb = {"forces": gf}
                 compat = compute_full_compatibility(fa, fb, my_forces.get("Sun"), gf.get("Sun"))
                 match_info = MATCH_TYPE_DESCRIPTIONS.get(compat["match"]["primary_match_type"], {})
-                mini_report = {
+                has_time = bool(member.get("birth_time"))
+                has_loc = bool(member.get("latitude"))
+                confidence = "high" if has_time and has_loc else "medium" if has_time or has_loc else "low"
+                # Deeper patterns
+                from interpretation import compute_traits, compute_attachment_label, compute_loop_type
+                pil_a = {"intimacy": my_pillars.get("intimacy_index", 50) if my_pillars else 50,
+                         "friendship": my_pillars.get("friendship_index", 50) if my_pillars else 50,
+                         "collaboration": my_pillars.get("collaboration_index", 50) if my_pillars else 50}
+                pil_b = {"intimacy": gp.get("intimacy_index", 50), "friendship": gp.get("friendship_index", 50), "collaboration": gp.get("collaboration_index", 50)}
+                ta = compute_traits(fa["forces"], pil_a)
+                tb = compute_traits(fb["forces"], pil_b)
+                att_a = compute_attachment_label(ta)
+                att_b = compute_attachment_label(tb)
+                pair_idx = {k: v for k, v in compat["indices"].items() if k != "compatibility_math_version"}
+                lt = compute_loop_type(pair_idx, ta, tb)
+                plutchik_data = compute_plutchik_pair_emotion(pair_idx, lt["type"], att_a, att_b)
+                # Build full report
+                ATTACH_LABELS = {"secure_leaning": "Secure-leaning", "anxious_leaning": "Anxious-leaning", "avoidant_leaning": "Avoidant-leaning", "fearful_avoidant": "Fearful-avoidant"}
+                ATTACH_DESC = {"secure_leaning": "Comfortable with closeness and space.", "anxious_leaning": "Needs reassurance. Monitors closeness.", "avoidant_leaning": "Needs space. Opens slowly.", "fearful_avoidant": "Wants closeness but fears it."}
+                LOOP_DESC = {"low_signal": "No strong repeating loop detected.", "volatility": "High friction + low repair — arguments escalate.", "hot_cold": "Strong attraction + weak stability — intense highs, sudden distance.", "high_harmony": "Smooth dynamic, but can drift into autopilot.", "pursuer_withdrawer": "One chases, the other retreats.", "power_strain": "One person sets the tone, the other adapts.", "mirror_amplification": "You amplify each other's patterns.", "over_structured": "Safe but potentially stale."}
+                full_report = {
                     "match_type": compat["match"]["primary_match_type"],
+                    "secondary_type": compat["match"].get("secondary_match_type"),
                     "tagline": match_info.get("tagline", ""),
+                    "description": match_info.get("description", ""),
                     "accent": match_info.get("accent", "#EAE5DD"),
-                    "attraction": round(compat["indices"]["attraction"]),
-                    "stability": round(compat["indices"]["stability"]),
-                    "friction": round(compat["indices"]["friction"]),
-                    "has_birth_time": bool(member.get("birth_time")),
+                    "feels_like": match_info.get("feels_like", ""),
+                    "struggles": match_info.get("struggles", []),
+                    "healthy": match_info.get("healthy", []),
+                    "indices": {k: round(v, 1) for k, v in pair_idx.items()},
+                    "attachment_a": {"label": ATTACH_LABELS.get(att_a, att_a), "desc": ATTACH_DESC.get(att_a, "")},
+                    "attachment_b": {"label": ATTACH_LABELS.get(att_b, att_b), "desc": ATTACH_DESC.get(att_b, "")},
+                    "loop_type": lt["type"],
+                    "loop_desc": LOOP_DESC.get(lt["type"], ""),
+                    "emotional_weather": {
+                        "good_top": plutchik_data["good_state"]["top"],
+                        "stress_top": plutchik_data["stress_state"]["top"],
+                        "good_dyads": plutchik_data["good_state"]["dyads"],
+                    },
+                    "confidence": confidence,
+                    "has_birth_time": has_time,
                 }
         except Exception:
             pass
