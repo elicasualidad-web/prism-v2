@@ -1816,6 +1816,7 @@ async def add_deck_member(deck_id: str, data: DeckMember, user=Depends(get_curre
         members.append({
             "member_id": member_id, "is_ghost": True,
             "name": data.name, "birth_date": data.birth_date,
+            "birth_time": data.birth_time,
             "role": data.role, "sub_circle": data.sub_circle,
         })
     await db.decks.update_one({"deck_id": deck_id}, {"$set": {"members": members, "updated_at": datetime.now(timezone.utc).isoformat()}})
