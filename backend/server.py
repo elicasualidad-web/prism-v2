@@ -582,12 +582,10 @@ async def discover(user=Depends(get_current_user), mode: str = "intimacy",
             }
 
         results.append(result_item)
-    # Deterministic sort: pillar score desc, stability desc, friction asc, structural_similarity desc, user_id asc
+    # Deterministic sort: pillar score desc, then by teaser attraction desc
     results.sort(key=lambda r: (
         -(r.get("pillar_score") or 0),
-        -(r.get("compatibility", {}).get("stability") or 0),
-        (r.get("compatibility", {}).get("friction") or 100),
-        -(r.get("compatibility", {}).get("structural_similarity") or 0),
+        -(r.get("compatibility", r.get("teaser", {})).get("stability") or r.get("teaser", {}).get("stability", 0)),
         r.get("user_id", "")
     ))
     return results[:limit]
