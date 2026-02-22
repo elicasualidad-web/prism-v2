@@ -2031,9 +2031,27 @@ async def invite_ghost(deck_id: str, member_id: str, user=Depends(get_current_us
                 lt = compute_loop_type(pair_idx, ta, tb)
                 plutchik_data = compute_plutchik_pair_emotion(pair_idx, lt["type"], att_a, att_b)
                 # Build full report
-                ATTACH_LABELS = {"secure_leaning": "Secure-leaning", "anxious_leaning": "Anxious-leaning", "avoidant_leaning": "Avoidant-leaning", "fearful_avoidant": "Fearful-avoidant"}
-                ATTACH_DESC = {"secure_leaning": "Comfortable with closeness and space.", "anxious_leaning": "Needs reassurance. Monitors closeness.", "avoidant_leaning": "Needs space. Opens slowly.", "fearful_avoidant": "Wants closeness but fears it."}
-                LOOP_DESC = {"low_signal": "No strong repeating loop detected.", "volatility": "High friction + low repair — arguments escalate.", "hot_cold": "Strong attraction + weak stability — intense highs, sudden distance.", "high_harmony": "Smooth dynamic, but can drift into autopilot.", "pursuer_withdrawer": "One chases, the other retreats.", "power_strain": "One person sets the tone, the other adapts.", "mirror_amplification": "You amplify each other's patterns.", "over_structured": "Safe but potentially stale."}
+                ATTACH_STRESS = {"secure_leaning": "Stays grounded but may withdraw into silence.", "anxious_leaning": "Escalates pursuit. Seeks reassurance harder.", "avoidant_leaning": "Shuts down. Needs more space.", "fearful_avoidant": "Oscillates between clinging and pushing away."}
+                LOOP_STRESS = {"low_signal": "Drift accelerates. Neither knows what to fix.", "volatility": "Escalation faster. Recovery longer.", "hot_cold": "Highs higher, lows lower. Cycle tightens.", "high_harmony": "Calm surface cracks. Avoided tensions surface.", "pursuer_withdrawer": "Pursuer louder. Withdrawer silent. Gap widens.", "power_strain": "Dominant tightens control. Other submits or erupts.", "mirror_amplification": "Shared blind spots amplify harder.", "over_structured": "Rigidity increases. Spontaneity dies."}
+                # Mechanics
+                closeness_gap = round(abs(ta.get("BondingDepth", 50) - tb.get("BondingDepth", 50)), 1)
+                autonomy_gap = round(abs(ta.get("AutonomyNeed", 50) - tb.get("AutonomyNeed", 50)), 1)
+                fric = pair_idx.get("friction", 0)
+                stab = pair_idx.get("stability", 50)
+                rep = pair_idx.get("repair", 50)
+                pi = pair_idx.get("power_imbalance", 0)
+                repair_delay = "Low" if rep >= 65 else "Moderate" if rep >= 40 else "High"
+                escalation_risk = "High" if fric >= 60 and rep < 50 else "Moderate" if fric >= 40 else "Low"
+                if pi < 20: power_text = "Even. Neither person dominates."
+                elif pi < 40: power_text = "Slight tilt. One may lead more often."
+                else: power_text = "Uneven. One person sets the emotional temperature."
+                # Honest truth
+                att_val = pair_idx.get("attraction", 50)
+                if att_val >= 70 and stab >= 65 and rep >= 60: honest = f"This has real potential. Chemistry that holds."
+                elif fric >= 55 and rep < 45: honest = f"The tension isn't going away. Without repair skills, it becomes the whole story."
+                elif pair_idx.get("structural_similarity", 50) >= 80: honest = f"Mirrors. Easy — until you both avoid the same hard conversation."
+                elif att_val < 40 and stab >= 60: honest = f"Stable but flat. Won't break — but might quietly drift."
+                else: honest = f"A real dynamic — not perfect, not broken. What you do with it matters more than the numbers."
                 full_report = {
                     "match_type": compat["match"]["primary_match_type"],
                     "secondary_type": compat["match"].get("secondary_match_type"),
@@ -2044,10 +2062,25 @@ async def invite_ghost(deck_id: str, member_id: str, user=Depends(get_current_us
                     "struggles": match_info.get("struggles", []),
                     "healthy": match_info.get("healthy", []),
                     "indices": {k: round(v, 1) for k, v in pair_idx.items()},
-                    "attachment_a": {"label": ATTACH_LABELS.get(att_a, att_a), "desc": ATTACH_DESC.get(att_a, "")},
-                    "attachment_b": {"label": ATTACH_LABELS.get(att_b, att_b), "desc": ATTACH_DESC.get(att_b, "")},
+                    "attachment_a": {"label": ATTACH_LABELS.get(att_a, att_a), "desc": ATTACH_DESC.get(att_a, ""), "raw": att_a, "stress": ATTACH_STRESS.get(att_a, "")},
+                    "attachment_b": {"label": ATTACH_LABELS.get(att_b, att_b), "desc": ATTACH_DESC.get(att_b, ""), "raw": att_b, "stress": ATTACH_STRESS.get(att_b, "")},
                     "loop_type": lt["type"],
                     "loop_desc": LOOP_DESC.get(lt["type"], ""),
+                    "loop_stress": LOOP_STRESS.get(lt["type"], ""),
+                    "power_dynamic": power_text,
+                    "power_balance": round(pi, 1),
+                    "honest_truth": honest,
+                    "mechanics": {
+                        "closeness_gap": closeness_gap,
+                        "autonomy_gap": autonomy_gap,
+                        "friction": round(fric, 1),
+                        "stability": round(stab, 1),
+                        "repair": round(rep, 1),
+                        "attraction": round(att_val, 1),
+                        "alignment": round(pair_idx.get("alignment", 50), 1),
+                        "repair_delay": repair_delay,
+                        "escalation_risk": escalation_risk,
+                    },
                     "emotional_weather": {
                         "good_top": plutchik_data["good_state"]["top"],
                         "stress_top": plutchik_data["stress_state"]["top"],
