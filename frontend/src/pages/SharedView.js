@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import ArchetypeSymbol from '../components/ArchetypeSymbol';
 import { Button } from '../components/ui/button';
-import { ArrowRight, Shield, Trash2, CheckCircle, Fingerprint, RefreshCw, Heart } from 'lucide-react';
+import { ArrowRight, Shield, Trash2, CheckCircle, Fingerprint, RefreshCw, Heart, Scale } from 'lucide-react';
 
 const API = process.env.REACT_APP_BACKEND_URL;
 
