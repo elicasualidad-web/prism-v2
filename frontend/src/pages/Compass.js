@@ -296,107 +296,149 @@ export default function Compass() {
   );
 }
 
-/* ═══ PHYSICS MAP ═══ */
+/* ═══ PHYSICS MAP v2 — auto-scaled, amplified forces, recentering ═══ */
 function PhysicsMap({ members, positions, pairs, selected, onSelect, center, stressMode }) {
-  const size = 500;
+  const size = 560;
   const cx = size / 2, cy = size / 2;
-  const maxR = size / 2 - 40;
 
-  // Place nodes based on physics distance
+  // Auto-scale: find distance range and expand to fill 75% of canvas
+  const dists = Object.values(positions).map(p => p.distance);
+  const maxDist = Math.max(...dists, 30);
+  const scale = (size * 0.35) / maxDist; // nodes fill ~70% of radius
+
+  // Place nodes
   const placed = members.map((m, i) => {
     const mid = m.member_id;
     const pos = positions[mid];
-    const dist = pos ? (pos.distance / 100) * maxR : maxR * 0.7;
-    // Angle: distribute by index with role clustering
-    const roleAngles = { lover: 0, family: 72, friend: 144, colleague: 216, friend_of_friend: 288 };
-    const baseAngle = roleAngles[m.role] || 0;
+    const rawDist = pos ? pos.distance : maxDist * 0.8;
+    const dist = rawDist * scale + 40; // min 40px from center
+    // Angle: role clustering with organic spread
+    const roleAngles = { lover: -60, family: 10, friend: 120, colleague: 200, friend_of_friend: 280 };
+    const baseAngle = roleAngles[m.role] || (i * 137.5); // golden angle fallback
     const roleMembers = members.filter(x => x.role === m.role);
     const roleIdx = roleMembers.indexOf(m);
-    const spread = 60 / Math.max(roleMembers.length, 1);
-    const angle = ((baseAngle + roleIdx * spread - 90) * Math.PI) / 180;
-    return { ...m, x: cx + dist * Math.cos(angle), y: cy + dist * Math.sin(angle), dist, heat: pos?.heat || 50, friction: pos?.friction || 50, stability: pos?.stability || 50 };
+    const spread = Math.min(50, 180 / Math.max(roleMembers.length, 1));
+    const jitter = (roleIdx - roleMembers.length / 2) * spread;
+    const angle = ((baseAngle + jitter) * Math.PI) / 180;
+    const heat = pos?.heat || 50;
+    const friction = pos?.friction || 50;
+    const stability = pos?.stability || 50;
+    // Node size scales with magnitude
+    const magnitude = (heat + stability) / 2;
+    const nodeSize = 26 + (magnitude / 100) * 14; // 26-40px
+    return { ...m, x: cx + dist * Math.cos(angle), y: cy + dist * Math.sin(angle), dist, heat, friction, stability, nodeSize, magnitude };
   });
 
-  // Force lines between selected
+  // Force lines
   const lines = [];
   for (let i = 0; i < selected.length; i++) {
     for (let j = i + 1; j < selected.length; j++) {
       const a = placed.find(p => p.member_id === selected[i]);
       const b = placed.find(p => p.member_id === selected[j]);
-      const pair = pairs[`${selected[i]}|${selected[j]}`] || pairs[`${selected[j]}|${selected[i]}`]
-        || pairs[`_owner|${selected[i]}`] || pairs[`${selected[i]}|_owner`] || null;
-      if (a && b) lines.push({ x1: a.x, y1: a.y, x2: b.x, y2: b.y, pair, a: a.display_name, b: b.display_name });
+      const pair = pairs[`${selected[i]}|${selected[j]}`] || pairs[`${selected[j]}|${selected[i]}`] || null;
+      if (a && b) lines.push({ x1: a.x, y1: a.y, x2: b.x, y2: b.y, pair });
     }
   }
-  // Also draw lines from owner to selected
   if (selected.length === 1) {
     const s = placed.find(p => p.member_id === selected[0]);
     if (s) {
       const pair = pairs[`_owner|${selected[0]}`] || pairs[`${selected[0]}|_owner`] || null;
-      lines.push({ x1: cx, y1: cy, x2: s.x, y2: s.y, pair, a: 'You', b: s.display_name });
+      lines.push({ x1: cx, y1: cy, x2: s.x, y2: s.y, pair });
     }
   }
+
+  // Subtle ambient lines from center to all (very faint)
+  const ambientLines = placed.map(m => ({ x: m.x, y: m.y, heat: m.heat }));
 
   return (
     <div className="relative mx-auto" style={{ width: size, height: size }} data-testid="physics-map">
       <svg viewBox={`0 0 ${size} ${size}`} className="absolute inset-0 w-full h-full">
-        {/* Ring guides */}
-        {[0.33, 0.66, 1.0].map((r, i) => (
-          <circle key={i} cx={cx} cy={cy} r={maxR * r} fill="none" stroke="#EAE5DD" strokeWidth="0.5" strokeDasharray="4,8" />
+        {/* Subtle radial grid */}
+        {[0.25, 0.5, 0.75, 1.0].map((r, i) => (
+          <circle key={i} cx={cx} cy={cy} r={(size / 2 - 20) * r} fill="none" stroke="#EAE5DD" strokeWidth="0.3" opacity="0.5" />
         ))}
-        {/* Center ring */}
-        <circle cx={cx} cy={cy} r={24} fill="#FAF8F4" stroke="#2D2A26" strokeWidth="1.5" />
 
-        {/* Force lines */}
+        {/* Ambient connection lines (very faint, always visible) */}
+        {ambientLines.map((a, i) => (
+          <line key={`amb-${i}`} x1={cx} y1={cy} x2={a.x} y2={a.y} stroke="#EAE5DD" strokeWidth="0.4" opacity="0.2" />
+        ))}
+
+        {/* Force lines — amplified visibility */}
         {lines.map((l, i) => {
-          if (!l.pair) return <line key={i} x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} stroke="#EAE5DD" strokeWidth="1" />;
+          if (!l.pair) return <line key={`fl-${i}`} x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} stroke="#8C8882" strokeWidth="1.5" opacity="0.3" />;
           const { attraction, friction, stability } = l.pair;
-          // Dominant force determines line color
-          let color = '#2D9B2D'; // flow (stability dominant)
-          let width = 1.5;
+          let color, width, opacity, dasharray = '';
           if (stressMode) {
-            color = friction > 50 ? '#FF8C00' : '#E40303';
-            width = Math.max(1, friction / 30);
+            color = friction > 50 ? '#FF8C00' : friction > 30 ? '#E40303' : '#8C8882';
+            width = 2 + (friction / 25);
+            opacity = 0.7;
+            if (friction > 60) dasharray = '6,3';
           } else {
-            if (attraction > stability && attraction > friction) { color = '#6B3FA0'; width = Math.max(1, attraction / 40); }
-            else if (friction > stability) { color = '#FF8C00'; width = Math.max(1, friction / 40); }
-            else { width = Math.max(1, stability / 40); }
+            if (attraction > stability && attraction > friction) {
+              color = '#6B3FA0'; width = 2 + (attraction / 30); opacity = 0.6;
+            } else if (friction > stability && friction > 40) {
+              color = '#FF8C00'; width = 2 + (friction / 30); opacity = 0.6; dasharray = '8,4';
+            } else {
+              color = '#2D9B2D'; width = 2 + (stability / 30); opacity = 0.5;
+            }
           }
-          return <line key={i} x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} stroke={color} strokeWidth={width} opacity="0.5" strokeLinecap="round" />;
+          return <line key={`fl-${i}`} x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} stroke={color} strokeWidth={width} opacity={opacity} strokeLinecap="round" strokeDasharray={dasharray}>
+            {friction > 55 && <animate attributeName="opacity" values={`${opacity};${opacity * 0.5};${opacity}`} dur="2s" repeatCount="indefinite" />}
+          </line>;
         })}
+
+        {/* Center — You (larger, with pulse) */}
+        <circle cx={cx} cy={cy} r="22" fill="#FAF8F4" stroke="#2D2A26" strokeWidth="2.5">
+          <animate attributeName="r" values="22;23;22" dur="3s" repeatCount="indefinite" />
+        </circle>
+        <circle cx={cx} cy={cy} r="18" fill="none" stroke="#2D2A26" strokeWidth="0.5" opacity="0.2">
+          <animate attributeName="r" values="18;28;18" dur="4s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0.2;0;0.2" dur="4s" repeatCount="indefinite" />
+        </circle>
       </svg>
 
-      {/* Center — You */}
-      <div className="absolute flex flex-col items-center" style={{ left: cx - 14, top: cy - 14 }}>
-        <div className="w-7 h-7 rounded-full border-2 border-[#2D2A26] bg-[#F4EFE7] flex items-center justify-center overflow-hidden text-[10px] font-bold text-[#2D2A26]">
-          {center?.picture ? <img src={center.picture} alt="" className="w-full h-full object-cover" /> : 'Y'}
+      {/* Center avatar */}
+      <div className="absolute flex flex-col items-center z-10" style={{ left: cx - 16, top: cy - 16 }}>
+        <div className="w-8 h-8 rounded-full border-[3px] border-[#2D2A26] bg-[#F4EFE7] flex items-center justify-center overflow-hidden shadow-md">
+          {center?.picture ? <img src={center.picture} alt="" className="w-full h-full object-cover" />
+            : <span className="text-xs font-black text-[#2D2A26]">You</span>}
         </div>
       </div>
 
       {/* Nodes */}
       {placed.map(m => {
         const isSel = selected.includes(m.member_id);
-        const roleInfo = ROLES.find(r => r.value === m.role);
-        const haloColor = m.heat > 65 ? '#E40303' : m.heat > 45 ? '#FF8C00' : '#2D9B2D';
-        const haloSize = isSel ? 36 : 30;
-        const pulseClass = m.heat > 70 && !stressMode ? 'animate-pulse' : '';
-        const jitterClass = stressMode && m.friction > 60 ? 'animate-bounce' : '';
+        const haloColor = stressMode
+          ? (m.friction > 55 ? '#FF8C00' : m.friction > 35 ? '#E40303' : '#8C8882')
+          : (m.heat > 65 ? '#E40303' : m.heat > 45 ? '#FF8C00' : '#2D9B2D');
+        const ns = m.nodeSize;
+        const breathe = m.heat > 60 && !stressMode;
+        const tense = stressMode && m.friction > 55;
 
         return (
           <button key={m.member_id} onClick={() => onSelect(m.member_id)}
-            className={`absolute flex flex-col items-center transition-all duration-500 group ${jitterClass}`}
-            style={{ left: m.x - haloSize / 2, top: m.y - haloSize / 2, zIndex: isSel ? 20 : 10 }}>
-            {/* Halo */}
-            <div className={`rounded-full flex items-center justify-center ${pulseClass}`}
-              style={{ width: haloSize, height: haloSize, boxShadow: `0 0 ${isSel ? 12 : 6}px ${haloColor}${isSel ? '60' : '30'}`, backgroundColor: haloColor + '12', border: `2px ${m.is_ghost ? 'dashed' : 'solid'} ${isSel ? '#2D2A26' : haloColor + '60'}` }}>
-              <div className="w-5 h-5 rounded-full overflow-hidden bg-[#F4EFE7] flex items-center justify-center text-[8px] font-bold text-[#8C8882]">
+            className={`absolute flex flex-col items-center group transition-all duration-500 ${tense ? 'animate-pulse' : ''}`}
+            style={{ left: m.x - ns / 2, top: m.y - ns / 2, zIndex: isSel ? 30 : 10 + Math.round(m.magnitude / 10) }}>
+            {/* Halo — breathing for high heat */}
+            <div className="rounded-full flex items-center justify-center transition-all duration-500"
+              style={{
+                width: ns, height: ns,
+                boxShadow: `0 0 ${isSel ? 20 : 8 + m.magnitude / 8}px ${haloColor}${isSel ? '70' : '35'}`,
+                backgroundColor: haloColor + (isSel ? '20' : '10'),
+                border: `${isSel ? 3 : 2}px ${m.is_ghost ? 'dashed' : 'solid'} ${isSel ? '#2D2A26' : haloColor + '70'}`,
+                animation: breathe ? 'pulse 3s ease-in-out infinite' : 'none',
+              }}>
+              <div className="rounded-full overflow-hidden bg-[#F4EFE7] flex items-center justify-center font-bold"
+                style={{ width: ns * 0.65, height: ns * 0.65, fontSize: ns * 0.22, color: '#8C8882' }}>
                 {m.picture ? <img src={m.picture} alt="" className="w-full h-full object-cover" /> : m.display_name?.charAt(0)}
               </div>
             </div>
-            <span className="text-[7px] font-medium text-[#2D2A26] mt-0.5 max-w-[50px] truncate">{m.display_name?.split(' ')[0]}</span>
+            <span className="text-[7px] font-medium text-[#2D2A26] mt-0.5 max-w-[55px] truncate leading-tight">{m.display_name?.split(' ')[0]}</span>
             {/* Tooltip */}
-            <div className="absolute -top-10 left-1/2 -translate-x-1/2 bg-[#2D2A26] text-[#FAF8F4] text-[8px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-30 pointer-events-none">
-              {m.display_name}{m.match_type ? ` · ${m.match_type}` : ''}{m.is_ghost ? ' · Ghost' : ''}
+            <div className="absolute -top-12 left-1/2 -translate-x-1/2 bg-[#2D2A26] text-[#FAF8F4] text-[8px] px-2.5 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-40 pointer-events-none">
+              <span className="font-medium">{m.display_name}</span>
+              {m.match_type && <span className="opacity-70"> · {m.match_type}</span>}
+              <br /><span className="opacity-50">Pull {Math.round(m.heat)} · Friction {Math.round(m.friction)} · Ground {Math.round(m.stability)}</span>
             </div>
           </button>
         );
@@ -405,42 +447,55 @@ function PhysicsMap({ members, positions, pairs, selected, onSelect, center, str
   );
 }
 
-/* ═══ INSIGHT DOCK ═══ */
+/* ═══ INSIGHT DOCK v2 — predictive intelligence feed ═══ */
 function InsightDock({ insight, members, positions, user, navigate }) {
   if (!insight) {
-    // Default: top dynamics
     const sorted = Object.entries(positions).sort((a, b) => a[1].distance - b[1].distance);
     const closest = sorted.slice(0, 3);
-    const hottest = Object.entries(positions).sort((a, b) => b[1].heat - a[1].heat).slice(0, 2);
-    const strained = Object.entries(positions).filter(([, p]) => p.friction > 55).slice(0, 2);
+    const rising = Object.entries(positions).filter(([, p]) => p.friction > 50).sort((a, b) => b[1].friction - a[1].friction).slice(0, 3);
+    const cooling = Object.entries(positions).filter(([, p]) => p.heat < 35 && p.stability > 60).slice(0, 2);
+    const opportunity = Object.entries(positions).filter(([, p]) => p.heat > 60 && p.friction < 35).sort((a, b) => b[1].heat - a[1].heat).slice(0, 1);
 
     return (
       <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-4 prism-shadow" data-testid="insight-dock">
-        <p className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882] mb-3">Field Overview</p>
+        <p className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882] mb-3">Intelligence Feed</p>
+
+        {opportunity.length > 0 && (
+          <div className="mb-3 p-2.5 rounded-lg bg-[#6B3FA0]/5 border border-[#6B3FA0]/15">
+            <p className="text-[8px] font-mono uppercase text-[#6B3FA0] mb-1">Invest in</p>
+            {opportunity.map(([mid, pos]) => {
+              const m = members.find(x => x.member_id === mid);
+              return m ? <p key={mid} className="text-[10px] text-[#2D2A26]">{m.display_name} — <span className="text-[#6B3FA0]">high pull, low friction</span></p> : null;
+            })}
+          </div>
+        )}
+
         {closest.length > 0 && (
           <div className="mb-3">
-            <p className="text-[8px] text-[#2D9B2D] font-medium mb-1">Closest to you</p>
+            <p className="text-[8px] font-mono uppercase text-[#2D9B2D] mb-1">Strongest bonds</p>
             {closest.map(([mid, pos]) => {
               const m = members.find(x => x.member_id === mid);
-              return m ? <p key={mid} className="text-[10px] text-[#2D2A26] mb-0.5">{m.display_name} <span className="text-[#8C8882]">({Math.round(100 - pos.distance)})</span></p> : null;
+              return m ? <p key={mid} className="text-[10px] text-[#2D2A26] mb-0.5">{m.display_name} <span className="text-[#8C8882] text-[8px]">{Math.round(100 - pos.distance)} closeness</span></p> : null;
             })}
           </div>
         )}
-        {strained.length > 0 && (
-          <div className="mb-3">
-            <p className="text-[8px] text-[#FF8C00] font-medium mb-1">Rising tension</p>
-            {strained.map(([mid, pos]) => {
+
+        {rising.length > 0 && (
+          <div className="mb-3 p-2.5 rounded-lg bg-[#FF8C00]/5 border border-[#FF8C00]/15">
+            <p className="text-[8px] font-mono uppercase text-[#FF8C00] mb-1">Tension forming</p>
+            {rising.map(([mid, pos]) => {
               const m = members.find(x => x.member_id === mid);
-              return m ? <p key={mid} className="text-[10px] text-[#2D2A26] mb-0.5">{m.display_name} <span className="text-[#8C8882]">friction {Math.round(pos.friction)}</span></p> : null;
+              return m ? <p key={mid} className="text-[10px] text-[#2D2A26] mb-0.5">{m.display_name} — <span className="text-[#FF8C00]">friction {Math.round(pos.friction)}</span></p> : null;
             })}
           </div>
         )}
-        {hottest.length > 0 && (
+
+        {cooling.length > 0 && (
           <div>
-            <p className="text-[8px] text-[#E40303] font-medium mb-1">Highest heat</p>
-            {hottest.map(([mid, pos]) => {
+            <p className="text-[8px] font-mono uppercase text-[#8C8882] mb-1">Cooling off</p>
+            {cooling.map(([mid, pos]) => {
               const m = members.find(x => x.member_id === mid);
-              return m ? <p key={mid} className="text-[10px] text-[#2D2A26] mb-0.5">{m.display_name} <span className="text-[#8C8882]">attraction {Math.round(pos.heat)}</span></p> : null;
+              return m ? <p key={mid} className="text-[10px] text-[#5C5852] mb-0.5">{m.display_name} — stable but flat</p> : null;
             })}
           </div>
         )}
@@ -455,23 +510,31 @@ function InsightDock({ insight, members, positions, user, navigate }) {
         <p className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882] mb-2">You × {m?.display_name}</p>
         {p && (
           <>
-            <div className="flex items-center gap-1.5 mb-2">
-              <ArchetypeSymbol type={p.match_type} size={16} />
-              <span className="text-sm font-medium text-[#2D2A26]">{p.match_type}</span>
-            </div>
-            <div className="space-y-1 mb-3">
-              {[{ l: 'Pull', v: p.attraction, c: '#E40303' }, { l: 'Friction', v: p.friction, c: '#FF8C00' }, { l: 'Ground', v: p.stability, c: '#2D9B2D' }, { l: 'Repair', v: p.repair, c: '#1E7FCB' }].map(i => (
+            <div className="flex items-center gap-1.5 mb-3"><ArchetypeSymbol type={p.match_type} size={18} /><span className="text-sm font-medium text-[#2D2A26]">{p.match_type}</span></div>
+            <div className="space-y-1.5 mb-3">
+              {[{ l: 'Pull', v: p.attraction, c: '#E40303' }, { l: 'Friction', v: p.friction, c: '#FF8C00' }, { l: 'Ground', v: p.stability, c: '#2D9B2D' }, { l: 'Repair', v: p.repair, c: '#1E7FCB' }, { l: 'Align', v: p.alignment, c: '#F5C518' }].map(i => (
                 <div key={i.l} className="flex items-center gap-1.5">
                   <span className="text-[8px] text-[#8C8882] w-10 text-right">{i.l}</span>
-                  <div className="flex-1 h-1 bg-[#EAE5DD] rounded-full overflow-hidden"><div className="h-full rounded-full" style={{ width: `${i.v}%`, backgroundColor: i.c }} /></div>
-                  <span className="text-[8px] font-mono text-[#5C5852] w-4">{Math.round(i.v)}</span>
+                  <div className="flex-1 h-1.5 bg-[#EAE5DD] rounded-full overflow-hidden"><div className="h-full rounded-full transition-all duration-700" style={{ width: `${i.v}%`, backgroundColor: i.c }} /></div>
+                  <span className="text-[8px] font-mono text-[#5C5852] w-5 text-right">{Math.round(i.v)}</span>
                 </div>
               ))}
+            </div>
+            {/* Predictive insight */}
+            <div className="p-2.5 rounded-lg bg-[#F6F3ED] mb-2">
+              <p className="text-[8px] font-mono uppercase text-[#8C8882] mb-1">Predicted pattern</p>
+              <p className="text-[10px] text-[#2D2A26]">
+                {p.friction > 55 && p.repair < 50 ? 'Tension likely to escalate without intervention.'
+                  : p.attraction > 70 && p.stability < 50 ? 'High pull but thin ground — intensity may cycle.'
+                  : p.stability > 70 && p.friction < 30 ? 'Stable and calm — risk of drifting to autopilot.'
+                  : p.attraction > 60 && p.stability > 60 ? 'Strong foundation — likely to deepen over time.'
+                  : 'Moderate dynamic — direction depends on investment.'}
+              </p>
             </div>
             {m?.user_id && <button onClick={() => navigate(`/match/${m.user_id}`)} className="text-[10px] text-[#1E7FCB] hover:text-[#2D2A26] transition-colors">Full dynamic →</button>}
           </>
         )}
-        {!p && <p className="text-[10px] text-[#8C8882]">No birth data — cannot compute dynamics.</p>}
+        {!p && <p className="text-[10px] text-[#8C8882]">No birth data — add date/time to compute.</p>}
       </div>
     );
   }
@@ -484,18 +547,27 @@ function InsightDock({ insight, members, positions, user, navigate }) {
         <p className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882] mb-2">{m0?.display_name} × {m1?.display_name}</p>
         {p ? (
           <>
-            <div className="flex items-center gap-1.5 mb-2"><ArchetypeSymbol type={p.match_type} size={16} /><span className="text-sm font-medium text-[#2D2A26]">{p.match_type}</span></div>
-            <div className="space-y-1 mb-2">
-              {[{ l: 'Pull', v: p.attraction, c: '#E40303' }, { l: 'Friction', v: p.friction, c: '#FF8C00' }, { l: 'Ground', v: p.stability, c: '#2D9B2D' }].map(i => (
+            <div className="flex items-center gap-1.5 mb-3"><ArchetypeSymbol type={p.match_type} size={18} /><span className="text-sm font-medium text-[#2D2A26]">{p.match_type}</span></div>
+            <div className="space-y-1.5 mb-3">
+              {[{ l: 'Pull', v: p.attraction, c: '#E40303' }, { l: 'Friction', v: p.friction, c: '#FF8C00' }, { l: 'Ground', v: p.stability, c: '#2D9B2D' }, { l: 'Repair', v: p.repair, c: '#1E7FCB' }].map(i => (
                 <div key={i.l} className="flex items-center gap-1.5">
                   <span className="text-[8px] text-[#8C8882] w-10 text-right">{i.l}</span>
-                  <div className="flex-1 h-1 bg-[#EAE5DD] rounded-full overflow-hidden"><div className="h-full rounded-full" style={{ width: `${i.v}%`, backgroundColor: i.c }} /></div>
-                  <span className="text-[8px] font-mono text-[#5C5852] w-4">{Math.round(i.v)}</span>
+                  <div className="flex-1 h-1.5 bg-[#EAE5DD] rounded-full overflow-hidden"><div className="h-full rounded-full" style={{ width: `${i.v}%`, backgroundColor: i.c }} /></div>
+                  <span className="text-[8px] font-mono text-[#5C5852] w-5">{Math.round(i.v)}</span>
                 </div>
               ))}
             </div>
+            <div className="p-2.5 rounded-lg bg-[#F6F3ED]">
+              <p className="text-[8px] font-mono uppercase text-[#8C8882] mb-1">Between them</p>
+              <p className="text-[10px] text-[#2D2A26]">
+                {p.friction > 55 ? `High friction pair — may need a mediator.`
+                  : p.attraction > 70 ? `Strong mutual pull — likely to gravitate toward each other.`
+                  : p.stability > 70 ? `Solid bond — reliable pair in the group.`
+                  : `Neutral — neither strongly drawn nor repelled.`}
+              </p>
+            </div>
           </>
-        ) : <p className="text-[10px] text-[#8C8882]">Missing birth data for one or both.</p>}
+        ) : <p className="text-[10px] text-[#8C8882]">Missing data for this pair.</p>}
       </div>
     );
   }
@@ -509,19 +581,35 @@ function InsightDock({ insight, members, positions, user, navigate }) {
           {insight.pairs.map((p, i) => {
             const na = insight.members.find(m => m?.member_id === p.a)?.display_name || '?';
             const nb = insight.members.find(m => m?.member_id === p.b)?.display_name || '?';
+            const lineColor = p.friction > 50 ? '#FF8C00' : p.attraction > 60 ? '#6B3FA0' : '#2D9B2D';
             return (
-              <div key={i} className="p-2 rounded-lg bg-[#F6F3ED]">
-                <p className="text-[9px] text-[#2D2A26] font-medium mb-0.5">{na} × {nb}</p>
-                <div className="flex items-center gap-1.5">
-                  <ArchetypeSymbol type={p.match_type} size={12} />
-                  <span className="text-[9px] text-[#5C5852]">{p.match_type}</span>
-                  <span className="text-[8px] text-[#8C8882] ml-auto">A{Math.round(p.attraction)} F{Math.round(p.friction)} S{Math.round(p.stability)}</span>
+              <div key={i} className="p-2 rounded-lg" style={{ backgroundColor: lineColor + '08', borderLeft: `3px solid ${lineColor}` }}>
+                <p className="text-[9px] text-[#2D2A26] font-medium">{na} × {nb}</p>
+                <div className="flex items-center gap-1.5 mt-0.5">
+                  <ArchetypeSymbol type={p.match_type} size={11} />
+                  <span className="text-[8px] text-[#5C5852]">{p.match_type}</span>
+                  <span className="text-[7px] text-[#8C8882] ml-auto">A{Math.round(p.attraction)} F{Math.round(p.friction)} S{Math.round(p.stability)}</span>
                 </div>
               </div>
             );
           })}
+          {/* Group prediction */}
+          {insight.pairs.length >= 3 && (() => {
+            const avgFriction = insight.pairs.reduce((s, p) => s + (p.friction || 0), 0) / insight.pairs.length;
+            const avgStability = insight.pairs.reduce((s, p) => s + (p.stability || 0), 0) / insight.pairs.length;
+            return (
+              <div className="p-2 rounded-lg bg-[#F6F3ED] mt-1">
+                <p className="text-[8px] font-mono uppercase text-[#8C8882] mb-0.5">Group forecast</p>
+                <p className="text-[10px] text-[#2D2A26]">
+                  {avgFriction > 50 ? 'High collective tension — conflict likely without a stabilizer.'
+                    : avgStability > 65 ? 'Strong group cohesion — this constellation holds.'
+                    : 'Mixed dynamics — some pairs carry, some strain.'}
+                </p>
+              </div>
+            );
+          })()}
         </div>
-      ) : <p className="text-[10px] text-[#8C8882]">Select people with birth data to see dynamics.</p>}
+      ) : <p className="text-[10px] text-[#8C8882]">Select people with birth data.</p>}
     </div>
   );
 }
