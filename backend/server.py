@@ -149,6 +149,7 @@ class DeckMember(BaseModel):
     user_id: Optional[str] = None  # null for ghost profiles
     name: Optional[str] = None  # required for ghosts
     birth_date: Optional[str] = None  # optional for ghosts
+    birth_time: Optional[str] = None  # optional — hugely improves accuracy
     role: str  # lover, family, friend, friend_of_friend, colleague
     sub_circle: Optional[str] = None  # sub-circle name
 
