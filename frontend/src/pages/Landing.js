@@ -134,15 +134,19 @@ export default function Landing() {
             ))}
           </div>
 
-          {/* 3 Lenses (interactive) + Deeper Pattern */}
+          {/* 3 Lenses (interactive) + Deeper Pattern explained */}
           <div className="grid md:grid-cols-2 gap-4">
             <LensExplorer />
-            <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-4">
-              <p className="text-xs font-medium text-[#2D2A26] mb-2">The Deeper Pattern</p>
-              <div className="flex flex-wrap gap-2">
-                {['Attachment style', 'Conflict pattern', 'Power dynamic', 'What strengthens it', 'What weakens it', 'The honest truth'].map(p => (
-                  <span key={p} className="text-[10px] text-[#5C5852] px-2 py-1 rounded-full bg-[#F4EFE7]">{p}</span>
-                ))}
+            <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-5">
+              <p className="text-xs font-medium text-[#2D2A26] mb-3">The Deeper Pattern</p>
+              <p className="text-[10px] text-[#5C5852] leading-relaxed mb-4">
+                Beyond the 7 indices, Prism derives behavioral patterns from how your planetary forces interact. These aren't labels you choose — they're computed from the math.
+              </p>
+              <div className="space-y-3">
+                <PatternLine label="Attachment" preview="How you bond under pressure" detail="Computed from Venus + Moon + Saturn interaction. Produces: Secure-leaning, Anxious-leaning, Avoidant-leaning, or Fearful-avoidant." />
+                <PatternLine label="Conflict loop" preview="The fight you'll accidentally repeat" detail="Derived from friction × repair × structural similarity thresholds. 8 loop types: Volatility, Hot/Cold, Pursuer-Withdrawer, Power Strain, Mirror Amplification, High Harmony, Over-Structured, Low Signal." />
+                <PatternLine label="Power dynamic" preview="Who carries the emotional weight" detail="Computed from Sun + Mars + Saturn force balance between both people. Even small asymmetries compound over time." />
+                <PatternLine label="Honest truth" preview="The one line that captures the whole dynamic" detail="Generated from the full index combination — not a template. Each pair gets a unique read based on their specific tension pattern." />
               </div>
             </div>
           </div>
