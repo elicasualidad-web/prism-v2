@@ -12,7 +12,7 @@ import SynastryChart from '../components/SynastryChart';
 import { Button } from '../components/ui/button';
 import { Badge } from '../components/ui/badge';
 import { Progress } from '../components/ui/progress';
-import { ArrowLeft, UserPlus, MessageCircle, AlertTriangle, Lightbulb, Star, Share2, Clock, CheckCircle, Copy, ShieldOff, Layers } from 'lucide-react';
+import { ArrowLeft, UserPlus, MessageCircle, AlertTriangle, Lightbulb, Star, Share2, Clock, CheckCircle, Copy, ShieldOff, Layers, Fingerprint, RefreshCw, Scale, Shield, Flame, Heart as HeartIcon } from 'lucide-react';
 import { toast } from 'sonner';
 
 const ACCENT_MAP = {
