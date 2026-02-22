@@ -134,19 +134,40 @@ export default function Landing() {
             ))}
           </div>
 
-          {/* 3 Lenses (interactive) + Deeper Pattern explained */}
+          {/* 3 Lenses (interactive) + Deeper Pattern examples */}
           <div className="grid md:grid-cols-2 gap-4">
             <LensExplorer />
             <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-5">
-              <p className="text-xs font-medium text-[#2D2A26] mb-3">The Deeper Pattern</p>
-              <p className="text-[10px] text-[#5C5852] leading-relaxed mb-4">
-                Beyond the 7 indices, Prism derives behavioral patterns from how your planetary forces interact. These aren't labels you choose — they're computed from the math.
-              </p>
-              <div className="space-y-3">
-                <PatternLine label="Attachment" preview="How you bond under pressure" detail="Computed from Venus + Moon + Saturn interaction. Produces: Secure-leaning, Anxious-leaning, Avoidant-leaning, or Fearful-avoidant." />
-                <PatternLine label="Conflict loop" preview="The fight you'll accidentally repeat" detail="Derived from friction × repair × structural similarity thresholds. 8 loop types: Volatility, Hot/Cold, Pursuer-Withdrawer, Power Strain, Mirror Amplification, High Harmony, Over-Structured, Low Signal." />
-                <PatternLine label="Power dynamic" preview="Who carries the emotional weight" detail="Computed from Sun + Mars + Saturn force balance between both people. Even small asymmetries compound over time." />
-                <PatternLine label="Honest truth" preview="The one line that captures the whole dynamic" detail="Generated from the full index combination — not a template. Each pair gets a unique read based on their specific tension pattern." />
+              <p className="text-xs font-medium text-[#2D2A26] mb-1">The Deeper Pattern</p>
+              <p className="text-[10px] text-[#8C8882] mb-4">What the engine reveals beneath the numbers.</p>
+
+              <div className="space-y-4">
+                {/* Attachment example */}
+                <div>
+                  <p className="text-[9px] font-mono uppercase tracking-wider text-[#6B3FA0] mb-1">Attachment</p>
+                  <p className="text-sm text-[#2D2A26] leading-relaxed">
+                    "She bonds fast and monitors closeness. He needs space before he can open. Neither is wrong — but the gap creates a loop."
+                  </p>
+                  <p className="text-[9px] text-[#8C8882] mt-1">Anxious-leaning meets Avoidant-leaning</p>
+                </div>
+
+                {/* Conflict loop example */}
+                <div>
+                  <p className="text-[9px] font-mono uppercase tracking-wider text-[#FF8C00] mb-1">Conflict loop</p>
+                  <p className="text-sm text-[#2D2A26] leading-relaxed">
+                    "One pursues. The other withdraws. The distance triggers more pursuit. The cycle repeats until someone names it."
+                  </p>
+                  <p className="text-[9px] text-[#8C8882] mt-1">Pursuer-Withdrawer pattern</p>
+                </div>
+
+                {/* Honest truth example */}
+                <div className="pt-3 border-t border-[#EAE5DD]">
+                  <p className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882] mb-1">The honest truth</p>
+                  <p className="text-sm text-[#2D2A26] italic leading-relaxed">
+                    "This has real chemistry — but without pacing, intensity replaces depth."
+                  </p>
+                  <p className="text-[9px] text-[#8C8882] mt-1">Unique per pair. Not a template.</p>
+                </div>
               </div>
             </div>
           </div>
