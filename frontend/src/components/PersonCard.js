@@ -124,6 +124,20 @@ export default function PersonCard({ profile, user }) {
               <span className="w-2 h-2 rounded-full" style={{ backgroundColor: timeBadge.color }} />
               <span className="text-xs text-[#5C5852]">{timeBadge.label}</span>
             </div>
+            {/* Birth info — always visible */}
+            {profile.birth_info && (
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 mt-1.5">
+                {profile.birth_info.birth_date && (
+                  <span className="text-[11px] text-[#8C8882] font-mono">{profile.birth_info.birth_date}</span>
+                )}
+                {profile.birth_info.birth_time && (
+                  <span className="text-[11px] text-[#8C8882] font-mono">{profile.birth_info.birth_time}</span>
+                )}
+                {profile.birth_info.city && (
+                  <span className="text-[11px] text-[#8C8882]">{profile.birth_info.city}</span>
+                )}
+              </div>
+            )}
           </div>
         </div>
         {/* Chart details toggle */}
