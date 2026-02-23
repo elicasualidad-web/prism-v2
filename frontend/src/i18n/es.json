@@ -256,14 +256,6 @@
     "birth_time_accuracy": "Hora exacta = gráfico mucho más preciso",
     "birth_location": "Lugar de nacimiento"
   },
-  "dashboard": {
-    "people_near_you": "Personas Cerca de Ti",
-    "connect_to_see": "Conéctate con personas para verlas aquí",
-    "sorted_by_connect": "Ordenado por qué tan bien podrían conectar",
-    "celebrities_on": "Celebridades activadas",
-    "explore_celebrities": "Explorar Celebridades",
-    "discover_all": "Descubrir Todos"
-  },
   "person_card": {
     "strongest_signals": "Señales Más Fuertes",
     "quiet_areas": "Áreas Silenciosas",
