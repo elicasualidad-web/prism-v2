@@ -20,6 +20,7 @@ import ClaimProfile from './pages/ClaimProfile';
 import ThreadDetail from './pages/ThreadDetail';
 import Compass from './pages/Compass';
 import SharedView from './pages/SharedView';
+import ShareCard from './pages/ShareCard';
 import './App.css';
 
 function ProtectedRoute({ children }) {
