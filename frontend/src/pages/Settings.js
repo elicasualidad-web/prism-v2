@@ -24,6 +24,10 @@ export default function Settings() {
   const [photos, setPhotos] = useState([]);
   const [saving, setSaving] = useState(false);
   const [blockedUsers, setBlockedUsers] = useState([]);
+  const [currentPw, setCurrentPw] = useState('');
+  const [newPw, setNewPw] = useState('');
+  const [confirmPw, setConfirmPw] = useState('');
+  const [changingPw, setChangingPw] = useState(false);
   const fileRef = useRef(null);
 
   useEffect(() => {
