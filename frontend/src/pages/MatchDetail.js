@@ -510,7 +510,7 @@ function DeeperPatternReader({ dp, nameA, nameB, onClose }) {
       <div className="max-w-2xl mx-auto px-6 pt-20 pb-16">
         {/* ─── ATTACHMENT ─── */}
         <div className="mb-16">
-          <p className="text-[9px] font-mono uppercase tracking-[0.3em] text-[#6B3FA0] mb-6">Attachment</p>
+          <p className="text-[9px] font-mono uppercase tracking-[0.3em] text-[#6B3FA0] mb-6">{t('deeper.attachment')}</p>
           <div className="grid grid-cols-2 gap-6 mb-4">
             <div>
               <p className="text-[10px] text-[#8C8882] mb-0.5">{nameA}</p>
