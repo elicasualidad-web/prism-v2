@@ -45,7 +45,7 @@ export const api = {
   getSnapshot: (snapshotId) => request(`/snapshots/${snapshotId}`),
 
   // Interpretation
-  getInterpretation: (userId) => request(`/interpretation/${userId}`),
+  getInterpretation: (userId, lang) => request(`/interpretation/${userId}${lang ? `?lang=${lang}` : ''}`),
   getPairInterpretation: (userIdA, userIdB) => request(`/interpretation/pair/${userIdA}/${userIdB}`),
 
   // Chart
