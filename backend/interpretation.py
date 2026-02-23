@@ -234,42 +234,32 @@ def compute_mechanism_description(chart, forces, name):
     mercury_house_mech = PLANET_HOUSE_MECHANISMS.get("Mercury", {}).get(mercury_house, "")
     mars_house_mech = PLANET_HOUSE_MECHANISMS.get("Mars", {}).get(mars_house, "")
 
-    # Build stress description from chart specifics
+    # Build stress description — friend who sees clearly
     stress_lines = []
-
-    # Moon determines emotional processing under stress
-    stress_lines.append(f"Under pressure, {name} {moon_mech}.")
-
-    # Mars determines action pattern
+    stress_lines.append(f"When things get hard, {name} {moon_mech}.")
     if pf.get("Mars", 50) > 55:
-        stress_lines.append(f"When activated, {mars_mech}.")
+        stress_lines.append(f"Under pressure, {mars_mech}.")
     elif pf.get("Mars", 50) < 35:
-        stress_lines.append(f"Action slows under stress — {mars_mech} but with reduced force.")
-
-    # Saturn determines structural response
+        stress_lines.append(f"Energy drops under stress — still {mars_mech}, but with less force.")
     if pf.get("Saturn", 50) > 55:
-        stress_lines.append(f"Falls back on structure: {saturn_mech}.")
+        stress_lines.append(f"Falls back on what's familiar: {saturn_mech}.")
     elif pf.get("Saturn", 50) < 35:
-        stress_lines.append(f"Structure loosens under pressure — {saturn_mech} less reliably.")
-
-    # Mercury house adds processing specificity
+        stress_lines.append(f"Structure loosens when things get heavy — {saturn_mech}, but less reliably.")
     if mercury_house_mech:
         stress_lines.append(f"Mentally, {mercury_house_mech}.")
-
     descriptions["stress_lines"] = stress_lines[:3]
 
     # Bonding description — how this person connects
     bonding_lines = []
     bonding_lines.append(f"{name} {venus_mech}.")
     if sun_house_mech:
-        bonding_lines.append(f"Core identity: {sun_house_mech}.")
+        bonding_lines.append(f"At their core: {sun_house_mech}.")
     bonding_lines.append(f"Communicates by: {mercury_mech}.")
-
     descriptions["bonding_lines"] = bonding_lines[:3]
 
-    # Core mechanism — one sentence summary
+    # Core mechanism — one spoken sentence
     lagna_name = SIGN_NAMES[lagna]
-    descriptions["core_mechanism"] = f"{lagna_name} rising — {sun_mech}. Under load, {moon_mech}."
+    descriptions["core_mechanism"] = f"{lagna_name} rising. {sun_mech}. When things get hard, {moon_mech}."
 
     return descriptions
 
