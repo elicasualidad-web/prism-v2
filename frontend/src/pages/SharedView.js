@@ -232,7 +232,7 @@ export default function SharedView() {
                   <RefreshCw className="w-3.5 h-3.5 text-[#FF8C00]" strokeWidth={1.5} />
                   <span className="text-[9px] font-mono uppercase text-[#FF8C00]">Conflict Pattern</span>
                 </div>
-                <p className="text-lg font-light text-[#2D2A26] capitalize mb-2">{r.loop_type?.replace(/_/g, ' ')}</p>
+                <p className="text-lg font-light text-[#2D2A26] capitalize mb-2">{r.loop_type_display || r.loop_type?.replace(/_/g, ' ')}</p>
                 <p className="text-xs text-[#5C5852] mb-3">{r.loop_desc}</p>
                 {/* Flow diagram */}
                 <div className="flex items-center gap-0 mb-3 overflow-x-auto">
