@@ -15,8 +15,8 @@ import { ArrowLeft, UserPlus, MessageCircle, AlertTriangle, Lightbulb, Star, Clo
 import { toast } from 'sonner';
 
 const ACCENT_MAP = {
-  blush: '#C86A6A', peach: '#D98B5F', butter: '#C9A63B', sage: '#4F7A63',
-  sky: '#2F7C84', lavender: '#7A6FA8', dusty_rose: '#9A4E7A'
+  blush: '#E10600', peach: '#FF5A00', butter: '#FFD400', sage: '#7ED321',
+  sky: '#00C2D1', lavender: '#6A00FF', dusty_rose: '#E10098'
 };
 
 export default function MatchDetail() {
@@ -127,8 +127,8 @@ export default function MatchDetail() {
                 {target_user.time_accuracy && target_user.time_accuracy !== 'exact' && (
                   <div className="flex items-center gap-1 mt-1" data-testid="match-time-accuracy">
                     {target_user.time_accuracy === 'unknown'
-                      ? <AlertTriangle className="w-3 h-3 text-[#C86A6A]" strokeWidth={1.5} />
-                      : <Clock className="w-3 h-3 text-[#D98B5F]" strokeWidth={1.5} />}
+                      ? <AlertTriangle className="w-3 h-3 text-[#E10600]" strokeWidth={1.5} />
+                      : <Clock className="w-3 h-3 text-[#FF5A00]" strokeWidth={1.5} />}
                     <span className="text-xs" style={{ color: target_user.time_accuracy === 'unknown' ? '#E40303' : '#FF8C00' }}>
                       {target_user.time_accuracy === 'unknown' ? 'Unknown birth time — readings are approximate' : 'Estimated birth time — slight variation possible'}
                     </span>
@@ -288,15 +288,15 @@ export default function MatchDetail() {
             </h3>
             <div className="space-y-3.5">
               {[
-                { key: 'attraction', label: 'Attraction', color: '#C86A6A', tip: 'How strong the pull is between you' },
-                { key: 'stability', label: 'Stability', color: '#4F7A63', tip: 'How grounded the connection feels' },
-                { key: 'repair', label: 'Reconnection', color: '#2F7C84', tip: 'How well you recover after friction' },
-                { key: 'structural_similarity', label: 'Similarity', color: '#7A6FA8', tip: 'How alike your inner patterns are' },
-                { key: 'friction', label: 'Friction', color: '#D98B5F', tip: 'How easily you trigger each other' },
-                { key: 'power_imbalance', label: 'Power Balance', color: '#9A4E7A', tip: 'Whether the dynamic feels equal' },
-                { key: 'alignment', label: 'Alignment', color: '#C9A63B', tip: 'Do you want the same future?' },
-                { key: 'activation', label: 'Activation', color: '#3E6FA8', tip: 'How much energetic charge ignites between you' },
-                { key: 'containment', label: 'Containment', color: '#B89C84', tip: 'How much pressure this can hold before breaking' },
+                { key: 'attraction', label: 'Attraction', color: '#E10600', tip: 'How strong the pull is between you' },
+                { key: 'stability', label: 'Stability', color: '#7ED321', tip: 'How grounded the connection feels' },
+                { key: 'repair', label: 'Reconnection', color: '#00C2D1', tip: 'How well you recover after friction' },
+                { key: 'structural_similarity', label: 'Similarity', color: '#6A00FF', tip: 'How alike your inner patterns are' },
+                { key: 'friction', label: 'Friction', color: '#FF5A00', tip: 'How easily you trigger each other' },
+                { key: 'power_imbalance', label: 'Power Balance', color: '#E10098', tip: 'Whether the dynamic feels equal' },
+                { key: 'alignment', label: 'Alignment', color: '#FFD400', tip: 'Do you want the same future?' },
+                { key: 'activation', label: 'Activation', color: '#2E5BFF', tip: 'How much energetic charge ignites between you' },
+                { key: 'containment', label: 'Containment', color: '#00A651', tip: 'How much pressure this can hold before breaking' },
               ].map(idx => (
                 <div key={idx.key} className="group relative">
                   <div className="flex items-center justify-between mb-1">
@@ -374,7 +374,7 @@ export default function MatchDetail() {
             {/* What's working */}
             <div>
               <div className="flex items-center gap-2 mb-3">
-                <Star className="w-4 h-4 text-[#C9A63B]" strokeWidth={1.5} />
+                <Star className="w-4 h-4 text-[#FFD400]" strokeWidth={1.5} />
                 <span className="text-sm font-medium text-[#2D2A26] uppercase tracking-wide font-mono">What Feels Steady</span>
               </div>
               <ul className="space-y-2">
@@ -389,7 +389,7 @@ export default function MatchDetail() {
             {/* What to watch */}
             <div>
               <div className="flex items-center gap-2 mb-3">
-                <AlertTriangle className="w-4 h-4 text-[#D98B5F]" strokeWidth={1.5} />
+                <AlertTriangle className="w-4 h-4 text-[#FF5A00]" strokeWidth={1.5} />
                 <span className="text-sm font-medium text-[#2D2A26] uppercase tracking-wide font-mono">Where You Might Feel Tension</span>
               </div>
               <p className="text-sm text-[#5C5852] pl-6">{explanations.primary_risk}</p>
@@ -397,7 +397,7 @@ export default function MatchDetail() {
             {/* What to do */}
             <div>
               <div className="flex items-center gap-2 mb-3">
-                <Lightbulb className="w-4 h-4 text-[#2F7C84]" strokeWidth={1.5} />
+                <Lightbulb className="w-4 h-4 text-[#00C2D1]" strokeWidth={1.5} />
                 <span className="text-sm font-medium text-[#2D2A26] uppercase tracking-wide font-mono">What Helps You Reconnect</span>
               </div>
               <p className="text-sm text-[#5C5852] pl-6">{explanations.next_move}</p>
@@ -599,13 +599,13 @@ function DeeperPatternReader({ dp, nameA, nameB, onClose }) {
           </p>
           {/* Compact signal row */}
           <div className="flex justify-center flex-wrap gap-4 text-[9px] font-mono text-[#8C8882]">
-            <span>Pull <span style={{color:'#C86A6A'}}>{m.attraction}</span></span>
-            <span>Friction <span style={{color:'#D98B5F'}}>{m.friction}</span></span>
-            <span>Ground <span style={{color:'#4F7A63'}}>{m.stability}</span></span>
-            <span>Repair <span style={{color:'#2F7C84'}}>{m.repair}</span></span>
-            <span>Align <span style={{color:'#C9A63B'}}>{m.alignment}</span></span>
-            <span>Activ <span style={{color:'#3E6FA8'}}>{m.activation}</span></span>
-            <span>Contain <span style={{color:'#B89C84'}}>{m.containment}</span></span>
+            <span>Pull <span style={{color:'#E10600'}}>{m.attraction}</span></span>
+            <span>Friction <span style={{color:'#FF5A00'}}>{m.friction}</span></span>
+            <span>Ground <span style={{color:'#7ED321'}}>{m.stability}</span></span>
+            <span>Repair <span style={{color:'#00C2D1'}}>{m.repair}</span></span>
+            <span>Align <span style={{color:'#FFD400'}}>{m.alignment}</span></span>
+            <span>Activ <span style={{color:'#2E5BFF'}}>{m.activation}</span></span>
+            <span>Contain <span style={{color:'#00A651'}}>{m.containment}</span></span>
           </div>
           <div className="w-full h-px bg-[#2D2A26]/10 mt-8" />
         </div>

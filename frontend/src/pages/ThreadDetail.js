@@ -111,7 +111,7 @@ export default function ThreadDetail() {
         <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 prism-shadow mb-6">
           <div className="flex items-center gap-2 mb-2">
             <span className="px-2 py-0.5 rounded-full text-[10px] font-mono uppercase bg-[#F4EFE7] text-[#8C8882]">{TEMPLATE_LABELS[tpl] || tpl}</span>
-            <span className={`px-2 py-0.5 rounded-full text-[10px] font-mono uppercase ${thread.status === 'active' ? 'bg-[#4F7A63] text-[#2D2A26]' : 'bg-[#EAE5DD] text-[#8C8882]'}`}>{thread.status}</span>
+            <span className={`px-2 py-0.5 rounded-full text-[10px] font-mono uppercase ${thread.status === 'active' ? 'bg-[#7ED321] text-[#2D2A26]' : 'bg-[#EAE5DD] text-[#8C8882]'}`}>{thread.status}</span>
           </div>
           <h1 className="text-2xl font-normal text-[#2D2A26]" data-testid="thread-goal">{thread.goal}</h1>
         </div>

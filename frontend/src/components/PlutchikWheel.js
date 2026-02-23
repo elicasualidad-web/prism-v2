@@ -6,8 +6,8 @@
 const EMOTIONS_ORDER = ['joy', 'trust', 'fear', 'surprise', 'sadness', 'disgust', 'anger', 'anticipation'];
 
 const COLORS = {
-  joy: '#C9A63B', trust: '#4F7A63', fear: '#7A6FA8', surprise: '#2F7C84',
-  sadness: '#93B8E0', disgust: '#9A4E7A', anger: '#C86A6A', anticipation: '#D98B5F',
+  joy: '#FFD400', trust: '#7ED321', fear: '#6A00FF', surprise: '#00C2D1',
+  sadness: '#93B8E0', disgust: '#E10098', anger: '#E10600', anticipation: '#FF5A00',
 };
 
 const LABELS = {
@@ -73,7 +73,7 @@ export default function PlutchikWheel({ goodVector, stressVector, size = 280 }) 
           <path
             d={buildPath(stressVector)}
             fill="none"
-            stroke="#C86A6A"
+            stroke="#E10600"
             strokeWidth={1.5}
             strokeDasharray="4,3"
             opacity={0.7}
@@ -83,9 +83,9 @@ export default function PlutchikWheel({ goodVector, stressVector, size = 280 }) 
         {/* Good state (filled) */}
         <path
           d={buildPath(goodVector)}
-          fill="#4F7A63"
+          fill="#7ED321"
           fillOpacity={0.2}
-          stroke="#4F7A63"
+          stroke="#7ED321"
           strokeWidth={1.5}
         />
 
@@ -137,12 +137,12 @@ export default function PlutchikWheel({ goodVector, stressVector, size = 280 }) 
       {/* Legend */}
       <div className="flex items-center gap-4 mt-2">
         <div className="flex items-center gap-1.5">
-          <div className="w-4 h-[2px] bg-[#4F7A63] rounded" />
+          <div className="w-4 h-[2px] bg-[#7ED321] rounded" />
           <span className="text-[10px] text-[#8C8882]">Good state</span>
         </div>
         {stressVector && (
           <div className="flex items-center gap-1.5">
-            <div className="w-4 h-[2px] bg-[#C86A6A] rounded" style={{ borderTop: '1px dashed #C86A6A' }} />
+            <div className="w-4 h-[2px] bg-[#E10600] rounded" style={{ borderTop: '1px dashed #E10600' }} />
             <span className="text-[10px] text-[#8C8882]">Stress state</span>
           </div>
         )}

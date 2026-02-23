@@ -26,7 +26,7 @@ export default function ShareCard() {
       <nav className="bg-[#F6F3ED]/80 backdrop-blur-md border-b border-[#EAE5DD]">
         <div className="max-w-lg mx-auto px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <img src="https://customer-assets.emergentagent.com/job_78377fb4-d020-439f-9801-f81b39bfd530/artifacts/ynp1844j_image.png" alt="" className="h-7 w-7 object-contain rounded-lg" />
+            <img src="https://customer-assets.emergentagent.com/job_78377fb4-d020-439f-9801-f81b39bfd530/artifacts/k4re7kdu_image.png" alt="" className="h-7 w-7 object-contain rounded-lg" />
             <span className="text-sm font-medium tracking-[0.25em] uppercase text-[#2D2A26] font-mono">Prism</span>
           </div>
           <a href="/" className="bg-[#2D2A26] text-[#FAF8F4] px-4 py-2 rounded-lg text-sm flex items-center gap-2">

@@ -8,7 +8,7 @@ const PLANET_DATA = [
   { name: 'Sun', human: 'Direction & Authority', role: 'Governs ego structure, willpower, and sense of purpose. Determines how a person asserts identity in relationships.', color: '#E40303' },
   { name: 'Moon', human: 'Emotional Processing', role: 'Controls emotional receptivity, mood regulation, and subconscious patterns. Primary driver of attachment behavior.', color: '#FF8C00' },
   { name: 'Mars', human: 'Activation & Desire', role: 'Drives confrontation, physical desire, and assertive action. Determines how conflict is initiated and sustained.', color: '#FF8C00' },
-  { name: 'Mercury', human: 'Articulation & Analysis', role: 'Governs communication clarity, analytical processing, and information exchange. Key to repair capacity.', color: '#C9A63B' },
+  { name: 'Mercury', human: 'Articulation & Analysis', role: 'Governs communication clarity, analytical processing, and information exchange. Key to repair capacity.', color: '#FFD400' },
   { name: 'Jupiter', human: 'Expansion & Meaning', role: 'Controls growth orientation, meaning-making, and optimism. Stabilizes relationships through shared purpose.', color: '#2D9B2D' },
   { name: 'Venus', human: 'Bonding & Attraction', role: 'Primary driver of relational bonding, aesthetic attraction, and intimacy initiation. Core to the Intimacy pillar.', color: '#1E7FCB' },
   { name: 'Saturn', human: 'Structure & Discipline', role: 'Governs delayed gratification, boundary-setting, and long-term commitment capacity. Anchors stability.', color: '#6B3FA0' },
@@ -39,7 +39,7 @@ export default function Methodology() {
         <nav className="sticky top-0 z-50 bg-[#F6F3ED]/80 backdrop-blur-md border-b border-[#EAE5DD]">
           <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
             <button onClick={() => navigate('/')} className="flex items-center gap-2">
-              <img src="https://customer-assets.emergentagent.com/job_78377fb4-d020-439f-9801-f81b39bfd530/artifacts/ynp1844j_image.png" alt="Prism" className="h-8 w-8 object-contain rounded-lg" />
+              <img src="https://customer-assets.emergentagent.com/job_78377fb4-d020-439f-9801-f81b39bfd530/artifacts/k4re7kdu_image.png" alt="Prism" className="h-8 w-8 object-contain rounded-lg" />
               <span className="text-sm font-medium tracking-[0.25em] uppercase text-[#2D2A26] font-mono">Prism</span>
             </button>
             <button onClick={() => navigate(-1)} className="text-sm text-[#5C5852] hover:text-[#2D2A26]">Back</button>
@@ -67,7 +67,7 @@ export default function Methodology() {
         {/* Core Premise */}
         <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 md:p-8 prism-shadow mb-8 animate-fade-in-delay-1">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-2 h-8 rounded-full bg-[#7A6FA8]" />
+            <div className="w-2 h-8 rounded-full bg-[#6A00FF]" />
             <h2 className="text-lg font-medium text-[#2D2A26]">The Core Premise</h2>
           </div>
           <div className="space-y-3 text-sm text-[#5C5852] leading-relaxed">
@@ -88,21 +88,21 @@ export default function Methodology() {
         </div>
 
         {/* What Prism does NOT do */}
-        <div className="bg-[#C86A6A]/10 border border-[#C86A6A]/30 rounded-2xl p-6 mb-8 animate-fade-in-delay-2">
+        <div className="bg-[#E10600]/10 border border-[#E10600]/30 rounded-2xl p-6 mb-8 animate-fade-in-delay-2">
           <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-3">What Prism Does Not Do</p>
           <ul className="space-y-2 text-sm text-[#5C5852]">
-            <li className="flex items-start gap-2"><span className="text-[#C86A6A] mt-0.5">x</span> Predict the future or specific events</li>
-            <li className="flex items-start gap-2"><span className="text-[#C86A6A] mt-0.5">x</span> Use AI, machine learning, or adaptive algorithms</li>
-            <li className="flex items-start gap-2"><span className="text-[#C86A6A] mt-0.5">x</span> Generate horoscopes, daily readings, or mystical advice</li>
-            <li className="flex items-start gap-2"><span className="text-[#C86A6A] mt-0.5">x</span> Learn from user behavior or adjust weights dynamically</li>
-            <li className="flex items-start gap-2"><span className="text-[#C86A6A] mt-0.5">x</span> Expose raw birth data to anyone — ever</li>
+            <li className="flex items-start gap-2"><span className="text-[#E10600] mt-0.5">x</span> Predict the future or specific events</li>
+            <li className="flex items-start gap-2"><span className="text-[#E10600] mt-0.5">x</span> Use AI, machine learning, or adaptive algorithms</li>
+            <li className="flex items-start gap-2"><span className="text-[#E10600] mt-0.5">x</span> Generate horoscopes, daily readings, or mystical advice</li>
+            <li className="flex items-start gap-2"><span className="text-[#E10600] mt-0.5">x</span> Learn from user behavior or adjust weights dynamically</li>
+            <li className="flex items-start gap-2"><span className="text-[#E10600] mt-0.5">x</span> Expose raw birth data to anyone — ever</li>
           </ul>
         </div>
 
         {/* Computation Pipeline */}
         <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 md:p-8 prism-shadow mb-8">
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-2 h-8 rounded-full bg-[#2F7C84]" />
+            <div className="w-2 h-8 rounded-full bg-[#00C2D1]" />
             <h2 className="text-lg font-medium text-[#2D2A26]">Computation Pipeline</h2>
           </div>
 
@@ -278,7 +278,7 @@ export default function Methodology() {
                   <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-3">The 8 Emotions</p>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
                     {[
-                      { name: 'Joy', color: '#C9A63B', meaning: 'Feels good to be here.' },
+                      { name: 'Joy', color: '#FFD400', meaning: 'Feels good to be here.' },
                       { name: 'Trust', color: '#2D9B2D', meaning: 'Feels safe and steady.' },
                       { name: 'Fear', color: '#6B3FA0', meaning: 'Feels unstable or uncertain.' },
                       { name: 'Surprise', color: '#1E7FCB', meaning: 'Feels unpredictable or tense.' },
@@ -300,7 +300,7 @@ export default function Methodology() {
 
                 {/* Two states */}
                 <div className="grid md:grid-cols-2 gap-3">
-                  <div className="bg-[#4F7A63]/10 border border-[#4F7A63]/20 rounded-xl p-4">
+                  <div className="bg-[#7ED321]/10 border border-[#7ED321]/20 rounded-xl p-4">
                     <p className="text-sm font-medium text-[#2D2A26] mb-2">When it's working</p>
                     <p className="text-xs text-[#5C5852] leading-relaxed">
                       When things are going well, which emotions lead?
@@ -308,7 +308,7 @@ export default function Methodology() {
                       Newer or intense dynamics often show Anticipation.
                     </p>
                   </div>
-                  <div className="bg-[#C86A6A]/8 border border-[#C86A6A]/20 rounded-xl p-4">
+                  <div className="bg-[#E10600]/8 border border-[#E10600]/20 rounded-xl p-4">
                     <p className="text-sm font-medium text-[#2D2A26] mb-2">Under stress</p>
                     <p className="text-xs text-[#5C5852] leading-relaxed">
                       When pressure hits, which emotions rise?
@@ -324,11 +324,11 @@ export default function Methodology() {
                   <p className="mb-3">Emotional weather changes based on two things:</p>
                   <ul className="space-y-2">
                     <li className="flex items-start gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0 bg-[#D98B5F]" />
+                      <span className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0 bg-[#FF5A00]" />
                       <span><strong>Conflict habits</strong> — Some patterns create volatility. Others dampen it.</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0 bg-[#9A4E7A]" />
+                      <span className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0 bg-[#E10098]" />
                       <span><strong>Attachment style</strong> — Anxious pairings amplify stress emotions. Secure pairings stabilize them.</span>
                     </li>
                   </ul>
@@ -387,9 +387,9 @@ export default function Methodology() {
         </div>
 
         {/* Determinism guarantee */}
-        <div className="bg-[#4F7A63]/15 border border-[#4F7A63]/30 rounded-2xl p-6 mb-8">
+        <div className="bg-[#7ED321]/15 border border-[#7ED321]/30 rounded-2xl p-6 mb-8">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-2 h-8 rounded-full bg-[#4F7A63]" />
+            <div className="w-2 h-8 rounded-full bg-[#7ED321]" />
             <h2 className="text-lg font-medium text-[#2D2A26]">Determinism Guarantee</h2>
           </div>
           <div className="space-y-2 text-sm text-[#5C5852]">
@@ -406,7 +406,7 @@ export default function Methodology() {
         {/* Why Vedic */}
         <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 md:p-8 prism-shadow mb-8">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-2 h-8 rounded-full bg-[#C9A63B]" />
+            <div className="w-2 h-8 rounded-full bg-[#FFD400]" />
             <h2 className="text-lg font-medium text-[#2D2A26]">Why Vedic, Not Western?</h2>
           </div>
           <div className="space-y-3 text-sm text-[#5C5852]">
@@ -440,7 +440,7 @@ export default function Methodology() {
         {/* Language Governance */}
         <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 md:p-8 prism-shadow mb-8">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-2 h-8 rounded-full bg-[#D98B5F]" />
+            <div className="w-2 h-8 rounded-full bg-[#FF5A00]" />
             <h2 className="text-lg font-medium text-[#2D2A26]">How Prism Speaks</h2>
           </div>
           <div className="space-y-3 text-sm text-[#5C5852]">
@@ -449,7 +449,7 @@ export default function Methodology() {
               Prism presents structure, not identity. It reflects dominant expression, not fixed personality.
             </p>
             <div className="grid md:grid-cols-2 gap-3">
-              <div className="bg-[#4F7A63]/10 border border-[#4F7A63]/20 rounded-xl p-4">
+              <div className="bg-[#7ED321]/10 border border-[#7ED321]/20 rounded-xl p-4">
                 <p className="text-xs font-medium text-[#2D2A26] mb-2">Prism says</p>
                 <ul className="space-y-1 text-xs">
                   <li>"Friction is elevated."</li>
@@ -458,7 +458,7 @@ export default function Methodology() {
                   <li>"With pacing, volatility softens."</li>
                 </ul>
               </div>
-              <div className="bg-[#C86A6A]/8 border border-[#C86A6A]/20 rounded-xl p-4">
+              <div className="bg-[#E10600]/8 border border-[#E10600]/20 rounded-xl p-4">
                 <p className="text-xs font-medium text-[#2D2A26] mb-2">Prism never says</p>
                 <ul className="space-y-1 text-xs">
                   <li>"You are reactive."</li>

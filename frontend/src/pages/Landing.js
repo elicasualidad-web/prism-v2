@@ -43,7 +43,7 @@ export default function Landing() {
       <nav className="fixed top-0 w-full bg-[#F6F3ED]/80 backdrop-blur-md border-b border-[#EAE5DD] z-50">
         <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <img src="https://customer-assets.emergentagent.com/job_78377fb4-d020-439f-9801-f81b39bfd530/artifacts/ynp1844j_image.png" alt="Prism" className="h-8 w-8 object-contain rounded-lg" />
+            <img src="https://customer-assets.emergentagent.com/job_78377fb4-d020-439f-9801-f81b39bfd530/artifacts/k4re7kdu_image.png" alt="Prism" className="h-8 w-8 object-contain rounded-lg" />
             <span className="text-sm font-medium tracking-[0.25em] uppercase text-[#2D2A26] font-mono">Prism</span>
           </div>
           <div className="flex items-center gap-3">
@@ -118,15 +118,15 @@ export default function Landing() {
           {/* 7 Indices — with hover computation cards */}
           <div className="grid grid-cols-3 md:grid-cols-9 gap-3 mb-8">
             {[
-              { name: 'Attraction', color: '#C86A6A', what: 'How strong the pull is between you', how: 'Venus↔Mars cross-resonance + Moon emotional alignment', reads: 'High = magnetic. Low = friendly but flat.' },
-              { name: 'Friction', color: '#D98B5F', what: 'How easily you trigger each other', how: 'Weighted divergence across all 9 planetary forces', reads: 'High = reactive dynamic. Low = smooth but possibly avoidant.' },
-              { name: 'Stability', color: '#4F7A63', what: 'How grounded the connection feels', how: 'Saturn structural overlap + full-pattern similarity', reads: 'High = solid floor. Low = exciting but shaky.' },
-              { name: 'Reconnection', color: '#2F7C84', what: 'How well you recover after conflict', how: 'Moon + Mercury + Jupiter alignment (emotional + verbal + philosophical repair)', reads: 'High = you find your way back. Low = wounds linger.' },
-              { name: 'Similarity', color: '#7A6FA8', what: 'How alike your inner patterns are', how: 'Pearson correlation of your 9-planet force vectors', reads: 'High = mirrors. Low = complementary or foreign.' },
-              { name: 'Balance', color: '#9A4E7A', what: 'Whether the dynamic feels equal', how: 'Total force asymmetry between both people', reads: 'High imbalance = one person carries more.' },
-              { name: 'Alignment', color: '#C9A63B', what: 'Do you want the same future?', how: 'Sun (purpose) + Jupiter (meaning) + Saturn (commitment) concordance', reads: 'High = same direction. Low = diverging paths.' },
-              { name: 'Activation', color: '#3E6FA8', what: 'How much energetic charge ignites between you', how: 'Mars↔Mars high-high amplification + Venus↔Mars cross + Rahu↔Venus + element polarity', reads: 'High = electric, immediate. Low = quiet chemistry.' },
-              { name: 'Containment', color: '#B89C84', what: 'How much pressure can this hold before breaking', how: 'Saturn depth + repair capacity (Moon-Mercury-Jupiter) + structural similarity', reads: 'High = resilient under stress. Low = shatters when tested.' },
+              { name: 'Attraction', color: '#E10600', what: 'How strong the pull is between you', how: 'Venus↔Mars cross-resonance + Moon emotional alignment', reads: 'High = magnetic. Low = friendly but flat.' },
+              { name: 'Friction', color: '#FF5A00', what: 'How easily you trigger each other', how: 'Weighted divergence across all 9 planetary forces', reads: 'High = reactive dynamic. Low = smooth but possibly avoidant.' },
+              { name: 'Stability', color: '#7ED321', what: 'How grounded the connection feels', how: 'Saturn structural overlap + full-pattern similarity', reads: 'High = solid floor. Low = exciting but shaky.' },
+              { name: 'Reconnection', color: '#00C2D1', what: 'How well you recover after conflict', how: 'Moon + Mercury + Jupiter alignment (emotional + verbal + philosophical repair)', reads: 'High = you find your way back. Low = wounds linger.' },
+              { name: 'Similarity', color: '#6A00FF', what: 'How alike your inner patterns are', how: 'Pearson correlation of your 9-planet force vectors', reads: 'High = mirrors. Low = complementary or foreign.' },
+              { name: 'Balance', color: '#E10098', what: 'Whether the dynamic feels equal', how: 'Total force asymmetry between both people', reads: 'High imbalance = one person carries more.' },
+              { name: 'Alignment', color: '#FFD400', what: 'Do you want the same future?', how: 'Sun (purpose) + Jupiter (meaning) + Saturn (commitment) concordance', reads: 'High = same direction. Low = diverging paths.' },
+              { name: 'Activation', color: '#2E5BFF', what: 'How much energetic charge ignites between you', how: 'Mars↔Mars high-high amplification + Venus↔Mars cross + Rahu↔Venus + element polarity', reads: 'High = electric, immediate. Low = quiet chemistry.' },
+              { name: 'Containment', color: '#00A651', what: 'How much pressure can this hold before breaking', how: 'Saturn depth + repair capacity (Moon-Mercury-Jupiter) + structural similarity', reads: 'High = resilient under stress. Low = shatters when tested.' },
             ].map(idx => (
               <div key={idx.name} className="group relative bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-3 text-center hover:border-[#2D2A26]/20 transition-colors cursor-help">
                 <div className="w-3 h-3 rounded-full mx-auto mb-2" style={{ backgroundColor: idx.color }} />
@@ -312,15 +312,15 @@ function HeroSnapshot() {
   if (!d) return null;
 
   const bars = [
-    { label: 'Attraction', val: d.indices?.attraction || 0, color: '#C86A6A', tip: 'How strong the pull is between you' },
-    { label: 'Friction', val: d.indices?.friction || 0, color: '#D98B5F', tip: 'How easily you trigger each other' },
-    { label: 'Stability', val: d.indices?.stability || 0, color: '#4F7A63', tip: 'How grounded the connection feels' },
-    { label: 'Reconnection', val: d.indices?.reconnection || 0, color: '#2F7C84', tip: 'How well you recover after friction' },
-    { label: 'Similarity', val: d.indices?.similarity || 0, color: '#7A6FA8', tip: 'How alike your inner patterns are' },
-    { label: 'Balance', val: d.indices?.balance || 0, color: '#9A4E7A', tip: 'Whether the dynamic feels equal' },
-    { label: 'Alignment', val: d.indices?.alignment || 0, color: '#C9A63B', tip: 'Do you want the same future?' },
-    { label: 'Activation', val: d.indices?.activation || 0, color: '#3E6FA8', tip: 'How much energetic charge ignites' },
-    { label: 'Containment', val: d.indices?.containment || 0, color: '#B89C84', tip: 'How much pressure this can hold' },
+    { label: 'Attraction', val: d.indices?.attraction || 0, color: '#E10600', tip: 'How strong the pull is between you' },
+    { label: 'Friction', val: d.indices?.friction || 0, color: '#FF5A00', tip: 'How easily you trigger each other' },
+    { label: 'Stability', val: d.indices?.stability || 0, color: '#7ED321', tip: 'How grounded the connection feels' },
+    { label: 'Reconnection', val: d.indices?.reconnection || 0, color: '#00C2D1', tip: 'How well you recover after friction' },
+    { label: 'Similarity', val: d.indices?.similarity || 0, color: '#6A00FF', tip: 'How alike your inner patterns are' },
+    { label: 'Balance', val: d.indices?.balance || 0, color: '#E10098', tip: 'Whether the dynamic feels equal' },
+    { label: 'Alignment', val: d.indices?.alignment || 0, color: '#FFD400', tip: 'Do you want the same future?' },
+    { label: 'Activation', val: d.indices?.activation || 0, color: '#2E5BFF', tip: 'How much energetic charge ignites' },
+    { label: 'Containment', val: d.indices?.containment || 0, color: '#00A651', tip: 'How much pressure this can hold' },
   ];
 
   return (

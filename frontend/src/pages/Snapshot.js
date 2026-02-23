@@ -7,11 +7,11 @@ import { toast } from 'sonner';
 import { Toaster } from '../components/ui/sonner';
 
 const ACCENT_MAP = {
-  blush: '#E40303', peach: '#FF8C00', butter: '#C9A63B', sage: '#2D9B2D',
+  blush: '#E40303', peach: '#FF8C00', butter: '#FFD400', sage: '#2D9B2D',
   sky: '#1E7FCB', lavender: '#6B3FA0', dusty_rose: '#D63384'
 };
 
-const PASTEL_COLORS = ['#E40303', '#FF8C00', '#C9A63B', '#2D9B2D', '#1E7FCB', '#6B3FA0', '#D63384'];
+const PASTEL_COLORS = ['#E40303', '#FF8C00', '#FFD400', '#2D9B2D', '#1E7FCB', '#6B3FA0', '#D63384'];
 
 export default function Snapshot() {
   const { snapshotId } = useParams();
@@ -63,7 +63,7 @@ export default function Snapshot() {
           ))}
         </div>
         <div className="flex items-center justify-center gap-3 mb-2">
-          <img src="https://customer-assets.emergentagent.com/job_78377fb4-d020-439f-9801-f81b39bfd530/artifacts/ynp1844j_image.png" alt="Prism" className="h-10 w-10 object-contain rounded-lg" />
+          <img src="https://customer-assets.emergentagent.com/job_78377fb4-d020-439f-9801-f81b39bfd530/artifacts/k4re7kdu_image.png" alt="Prism" className="h-10 w-10 object-contain rounded-lg" />
           <h1 className="text-xl font-medium text-[#2D2A26] tracking-[0.2em] uppercase font-mono">
             Compatibility Snapshot
           </h1>

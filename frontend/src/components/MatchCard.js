@@ -6,7 +6,7 @@ const ACCENT_MAP = {
 };
 
 const EMO_COLORS = {
-  joy: '#C9A63B', trust: '#2D9B2D', fear: '#6B3FA0', surprise: '#1E7FCB',
+  joy: '#FFD400', trust: '#2D9B2D', fear: '#6B3FA0', surprise: '#1E7FCB',
   sadness: '#1E7FCB', disgust: '#D63384', anger: '#E40303', anticipation: '#FF8C00',
 };
 
@@ -92,12 +92,12 @@ export default function MatchCard({ match, onClick }) {
       <div className="flex items-center justify-between pt-2 border-t border-[#EAE5DD]">
         <div>
           {connStatus === 'pending' && (
-            <span className="text-[10px] text-[#D98B5F] flex items-center gap-1">
+            <span className="text-[10px] text-[#FF5A00] flex items-center gap-1">
               <Clock className="w-3 h-3" strokeWidth={1.5} /> Pending
             </span>
           )}
           {connStatus === 'accepted' && (
-            <span className="text-[10px] text-[#4F7A63] flex items-center gap-1">
+            <span className="text-[10px] text-[#7ED321] flex items-center gap-1">
               <Check className="w-3 h-3" strokeWidth={1.5} /> Connected
             </span>
           )}

@@ -81,7 +81,7 @@ export default function ClaimProfile() {
       <div className="w-full max-w-md">
         {/* Logo */}
         <div className="flex items-center justify-center gap-2 mb-8">
-          <img src="https://customer-assets.emergentagent.com/job_78377fb4-d020-439f-9801-f81b39bfd530/artifacts/ynp1844j_image.png" alt="Prism" className="h-8 w-8 object-contain rounded-lg" />
+          <img src="https://customer-assets.emergentagent.com/job_78377fb4-d020-439f-9801-f81b39bfd530/artifacts/k4re7kdu_image.png" alt="Prism" className="h-8 w-8 object-contain rounded-lg" />
           <span className="text-sm font-medium tracking-[0.25em] uppercase text-[#2D2A26] font-mono">Prism</span>
         </div>
 
@@ -121,7 +121,7 @@ export default function ClaimProfile() {
               </Button>
             </div>
           ) : profile.pending ? (
-            <div className="bg-[#C9A63B]/15 border border-[#C9A63B]/30 rounded-xl p-4">
+            <div className="bg-[#FFD400]/15 border border-[#FFD400]/30 rounded-xl p-4">
               <div className="flex items-center justify-center gap-2 text-[#5C5852] mb-2">
                 <Clock className="w-4 h-4" strokeWidth={1.5} />
                 <span className="text-sm font-medium">Claim submitted</span>
