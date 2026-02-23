@@ -50,9 +50,9 @@ export default function Landing() {
           </div>
           <div className="flex items-center gap-3">
             <Button data-testid="landing-email-login-toggle" variant="outline" onClick={() => setShowLogin(!showLogin)} className="border-[#EAE5DD] rounded-lg px-4 gap-2">
-              <LogIn className="w-4 h-4" strokeWidth={1.5} /> Log In
+              <LogIn className="w-4 h-4" strokeWidth={1.5} /> {t('landing.login')}
             </Button>
-            <span className="text-[9px] text-[#8C8882] font-mono">Invite only</span>
+            <span className="text-[9px] text-[#8C8882] font-mono">{t('landing.invite_only')}</span>
           </div>
         </div>
       </nav>
