@@ -292,12 +292,12 @@ def compute_mechanism_description(chart, forces, name, tone="direct", lang="en")
     mercury_house = mercury_data.get("house", 1)
     mars_house = mars_data.get("house", 1)
 
-    moon_mech = _get_mechanism("Moon", moon_sign, tone)
-    mars_mech = _get_mechanism("Mars", mars_sign, tone)
-    saturn_mech = _get_mechanism("Saturn", saturn_sign, tone)
-    sun_mech = _get_mechanism("Sun", sun_sign, tone)
-    mercury_mech = _get_mechanism("Mercury", mercury_sign, tone)
-    venus_mech = _get_mechanism("Venus", d1.get("Venus", {}).get("sign", 0), tone)
+    moon_mech = _get_mechanism("Moon", moon_sign, tone, lang)
+    mars_mech = _get_mechanism("Mars", mars_sign, tone, lang)
+    saturn_mech = _get_mechanism("Saturn", saturn_sign, tone, lang)
+    sun_mech = _get_mechanism("Sun", sun_sign, tone, lang)
+    mercury_mech = _get_mechanism("Mercury", mercury_sign, tone, lang)
+    venus_mech = _get_mechanism("Venus", d1.get("Venus", {}).get("sign", 0), tone, lang)
 
     # House-level precision
     sun_house_mech = PLANET_HOUSE_MECHANISMS.get("Sun", {}).get(sun_house, "")
