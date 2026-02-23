@@ -187,6 +187,10 @@
     "where_tension": "Where You Might Feel Tension",
     "what_helps": "What Helps You Reconnect"
   },
+  "match_profile": {
+    "when_struggles": "When it struggles",
+    "how_to_keep_healthy": "How to keep it healthy"
+  },
   "report": {
     "full_report": "Full Report",
     "emotional_weather": "Emotional Weather",
