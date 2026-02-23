@@ -160,7 +160,7 @@ export default function LensDial({ active, onChange, scores, forces, showPanel =
 
           {/* Used for */}
           <div className="flex items-center gap-2 px-2 py-1.5 rounded-lg bg-[#FAF8F4] mb-3">
-            <span className="text-[8px] font-mono uppercase text-[#8C8882]">Sorts by:</span>
+            <span className="text-[8px] font-mono uppercase text-[#8C8882]">{t('lens.sorts_by')}:</span>
             <span className="text-[10px] text-[#2D2A26] italic">"{lens.usedFor}"</span>
           </div>
 
