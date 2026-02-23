@@ -744,16 +744,16 @@ def render_report(
     sections.append(section_friction)
 
     # --- 4. Attraction ---
-    at_intro = _pick_one(_LIB["attraction"]["intro"], _make_seed(seed_base, "attraction_intro"))
+    at_intro = _pick_one(LIB["attraction"]["intro"], _make_seed(seed_base, "attraction_intro"))
     at_bullet_keys = _attraction_bullet_keys(loop_type, I["structural_similarity"])
     at_bullets = []
     for bk in at_bullet_keys:
-        bl = _LIB["attraction"]["bullets"].get(bk, [])
+        bl = LIB["attraction"]["bullets"].get(bk, [])
         at_bullets.extend(bl)
-    at_capstone = _pick_one(_LIB["attraction"].get("capstone", [""]), _make_seed(seed_base, "attraction_capstone"))
+    at_capstone = _pick_one(LIB["attraction"].get("capstone", [""]), _make_seed(seed_base, "attraction_capstone"))
     mag_bucket = "high" if I["attraction"] >= 70 else ("medium" if I["attraction"] >= 55 else "low")
-    mag_bullets = _LIB["attraction"]["magnetism_bullets"].get(mag_bucket, [])
-    at_warning = _pick_one(_LIB["attraction"]["warning"], _make_seed(seed_base, "attraction_warning"))
+    mag_bullets = LIB["attraction"]["magnetism_bullets"].get(mag_bucket, [])
+    at_warning = _pick_one(LIB["attraction"]["warning"], _make_seed(seed_base, "attraction_warning"))
 
     section_attraction = {
         "id": "attraction",
