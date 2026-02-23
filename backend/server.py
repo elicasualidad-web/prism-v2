@@ -401,6 +401,13 @@ async def update_profile(data: ProfileUpdate, user=Depends(get_current_user)):
         updates["interests"] = data.interests[:20]  # max 20 interests
     if data.picture is not None:
         updates["picture"] = data.picture
+    if data.username is not None:
+        import re
+        uname = data.username.strip().lower()
+        if re.match(r'^[a-z0-9_]{3,20}$', uname):
+            existing = await db.users.find_one({"username": uname, "user_id": {"$ne": user["user_id"]}}, {"_id": 0})
+            if not existing:
+                updates["username"] = uname
 
 @api_router.post("/profile/photos")
 async def add_photo(request: Request, user=Depends(get_current_user)):
