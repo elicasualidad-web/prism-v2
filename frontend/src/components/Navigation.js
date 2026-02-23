@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { api } from '../lib/api';
-import { Home, Compass, Users, Circle, Settings, GitCompare, Bell, Target } from 'lucide-react';
+import { Home, Compass, Users, Circle, Settings, Bell, Target } from 'lucide-react';
 
 const NAV_ITEMS = [
   { path: '/dashboard', label: 'Home', icon: Home },
