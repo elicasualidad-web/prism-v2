@@ -834,12 +834,12 @@ def render_report(
     elif I["structural_similarity"] <= 50:
         pd_key = "mutual_drift"
 
-    pd_lines = _LIB.get("power_dynamic", {}).get("lines", {}).get(pd_key, [])
-    pd_unstruct_intro_opts = _LIB.get("power_dynamic", {}).get("if_unstructured_intro", [])
+    pd_lines = LIB.get("power_dynamic", {}).get("lines", {}).get(pd_key, [])
+    pd_unstruct_intro_opts = LIB.get("power_dynamic", {}).get("if_unstructured_intro", [])
     pd_unstruct_intro = _pick_one(pd_unstruct_intro_opts, _make_seed(seed_base, "pd_intro")) if pd_unstruct_intro_opts else ""
 
     # Pick unstructured bullets key
-    pd_ub_keys = list(_LIB.get("power_dynamic", {}).get("if_unstructured_bullets", {}).keys())
+    pd_ub_keys = list(LIB.get("power_dynamic", {}).get("if_unstructured_bullets", {}).keys())
     pd_ub_key = pd_ub_keys[0] if pd_ub_keys else ""
     if pd_key in ("structure_vs_space", "control_vs_escape"):
         pd_ub_key = "control_escape"
@@ -849,7 +849,7 @@ def render_report(
         pd_ub_key = "drift"
     elif I["structural_similarity"] >= 70:
         pd_ub_key = "mirror"
-    pd_unstruct_bullets = _LIB.get("power_dynamic", {}).get("if_unstructured_bullets", {}).get(pd_ub_key, [])
+    pd_unstruct_bullets = LIB.get("power_dynamic", {}).get("if_unstructured_bullets", {}).get(pd_ub_key, [])
 
     section_power = {
         "id": "power_dynamic",
