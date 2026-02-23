@@ -249,7 +249,7 @@ export default function Landing() {
       </section>
 
       <footer className="py-5 px-6 border-t border-[#EAE5DD] text-center text-[10px] text-[#8C8882] font-mono uppercase tracking-wider">
-        Prism — Relationship clarity, before you need it
+        {t('landing_ext.footer')}
       </footer>
     </div>
   );
