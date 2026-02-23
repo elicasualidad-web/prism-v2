@@ -297,7 +297,7 @@ export default function Settings() {
               <Save className="w-4 h-4" strokeWidth={1.5} /> {saving ? t('common.loading') : t('settings.save')}
             </Button>
             <Button variant="outline" onClick={logout} className="border-[#EAE5DD] rounded-lg gap-2 text-[#5C5852]">
-              <LogOut className="w-4 h-4" strokeWidth={1.5} /> Sign Out
+              <LogOut className="w-4 h-4" strokeWidth={1.5} /> {t('settings.sign_out')}
             </Button>
           </div>
         </div>
