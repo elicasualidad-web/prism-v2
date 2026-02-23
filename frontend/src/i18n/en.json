@@ -232,7 +232,9 @@
     "align": "Align",
     "charge": "Charge",
     "resil": "Resil",
-    "back_to": "Back to"
+    "back_to": "Back to",
+    "meets": "meets",
+    "loop_prefix": "Loop"
   },
   "match_profile": {
     "when_struggles": "When it struggles",
