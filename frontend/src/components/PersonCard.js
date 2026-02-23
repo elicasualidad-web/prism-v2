@@ -32,6 +32,7 @@ function getStressMove(traits) {
 }
 
 export default function PersonCard({ profile, user }) {
+  const { t } = useI18n();
   const [showDetails, setShowDetails] = useState(false);
 
   if (!profile?.forces || !profile?.pillars) return null;
@@ -40,6 +41,27 @@ export default function PersonCard({ profile, user }) {
   const pillars = profile.pillars;
   const chartMeta = profile.chart_meta;
   const timeAccuracy = profile.time_accuracy || 'exact';
+
+  const PLANET_HUMAN = {
+    Sun: t('person_card.planets.Sun'),
+    Moon: t('person_card.planets.Moon'),
+    Mars: t('person_card.planets.Mars'),
+    Mercury: t('person_card.planets.Mercury'),
+    Jupiter: t('person_card.planets.Jupiter'),
+    Venus: t('person_card.planets.Venus'),
+    Saturn: t('person_card.planets.Saturn'),
+    Rahu: t('person_card.planets.Rahu'),
+    Ketu: t('person_card.planets.Ketu'),
+  };
+
+  const getStressMove = (tr) => {
+    if (!tr) return t('person_card.stress_unclear');
+    if ((tr.AvoidanceDrive || 0) >= 60) return t('person_card.stress_avoidance');
+    if ((tr.ConfrontationDrive || 0) >= 60) return t('person_card.stress_confrontation');
+    if ((tr.ExclusivityNeed || 0) >= 60) return t('person_card.stress_exclusivity');
+    if ((tr.StructureNeed || 0) >= 60) return t('person_card.stress_structure');
+    return t('person_card.stress_baseline');
+  };
 
   const SIGN_NAMES = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo',
     'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'];
