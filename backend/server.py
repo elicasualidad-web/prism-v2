@@ -741,7 +741,7 @@ async def discover(user=Depends(get_current_user), mode: str = "intimacy",
 # ─── COMPATIBILITY DETAIL ───
 
 @api_router.get("/compatibility/{target_user_id}")
-async def get_compatibility(target_user_id: str, user=Depends(get_current_user)):
+async def get_compatibility(target_user_id: str, user=Depends(get_current_user), lang: Optional[str] = None):
     my_forces = await db.planetary_force_profiles.find_one({"user_id": user["user_id"]}, {"_id": 0})
     target_forces = await db.planetary_force_profiles.find_one({"user_id": target_user_id}, {"_id": 0})
     if not my_forces or not target_forces:
