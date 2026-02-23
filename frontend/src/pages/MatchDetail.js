@@ -541,7 +541,7 @@ function DeeperPatternReader({ dp, nameA, nameB, onClose }) {
 
         {/* ─── CONFLICT LOOP ─── */}
         <div className="mb-16">
-          <p className="text-[9px] font-mono uppercase tracking-[0.3em] text-[#FF8C00] mb-4">Conflict Pattern</p>
+          <p className="text-[9px] font-mono uppercase tracking-[0.3em] text-[#FF8C00] mb-4">{t('deeper.conflict_pattern')}</p>
           <p className="text-2xl font-light text-[#2D2A26] mb-3 capitalize">{dp.loop_type?.display || dp.loop_type?.type?.replace(/_/g, ' ')}</p>
           <p className="text-sm text-[#5C5852] leading-relaxed mb-6">{stress ? dp.loop_type?.stress : dp.loop_type?.description}</p>
           {/* Loop flow diagram */}
