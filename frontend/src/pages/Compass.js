@@ -219,8 +219,8 @@ export default function Compass() {
                 >
                   <UserPlus className="w-3.5 h-3.5 flex-shrink-0" strokeWidth={1.5} />
                   <div className="text-left flex-1">
-                    <p className="text-[11px] font-medium">Add someone · Invite to Prism</p>
-                    <p className="text-[9px] text-[#FAF8F4]/60">Create their profile. Share a card.</p>
+                    <p className="text-[11px] font-medium">{t('compass.add_ghost_cta')}</p>
+                    <p className="text-[9px] text-[#FAF8F4]/60">{t('compass.add_ghost_sub')}</p>
                   </div>
                   <Share2 className="w-3 h-3 opacity-50" strokeWidth={1.5} />
                 </button>
