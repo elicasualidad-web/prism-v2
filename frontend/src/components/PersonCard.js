@@ -199,11 +199,11 @@ export default function PersonCard({ profile, user }) {
 
           {/* Best match insight */}
           <div className="bg-[#00C2D1]/10 border border-[#00C2D1]/30 rounded-xl p-4">
-            <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-2">Best Match Pattern</p>
+            <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-2">{t('person_card.best_match_pattern')}</p>
             <p className="text-sm text-[#2D2A26]">
               {top3[0]?.value > 60
-                ? `High ${PLANET_HUMAN[top3[0]?.planet]?.split(' ')[0]?.toLowerCase()} drive — pairs best with high repair + moderate friction partners.`
-                : `Balanced force distribution — pairs best with structurally similar profiles.`}
+                ? t('person_card.best_match_high', { planet: PLANET_HUMAN[top3[0]?.planet]?.split(' ')[0]?.toLowerCase() })
+                : t('person_card.best_match_balanced')}
             </p>
           </div>
         </div>
