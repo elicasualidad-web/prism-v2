@@ -23,9 +23,9 @@ const LENS_DATA = {
       ],
     },
     drivers: [
-      { planet: 'Venus', label: 'Bonding drive', weight: 'primary' },
-      { planet: 'Moon', label: 'Emotional access', weight: 'primary' },
-      { planet: 'Ketu', label: 'Letting go ability', weight: 'secondary' },
+      { planet: 'Venus', label: 'Bonding drive', driverKey: 'bonding_drive', weight: 'primary' },
+      { planet: 'Moon', label: 'Emotional access', driverKey: 'emotional_access', weight: 'primary' },
+      { planet: 'Ketu', label: 'Letting go ability', driverKey: 'letting_go', weight: 'secondary' },
     ],
     rangeLabels: { low: 'Space', mid: 'Balanced', high: 'Depth' },
   },
@@ -51,9 +51,9 @@ const LENS_DATA = {
       ],
     },
     drivers: [
-      { planet: 'Mercury', label: 'Communication ease', weight: 'primary' },
-      { planet: 'Jupiter', label: 'Openness & warmth', weight: 'primary' },
-      { planet: 'Moon', label: 'Emotional rhythm', weight: 'secondary' },
+      { planet: 'Mercury', label: 'Communication ease', driverKey: 'communication_ease', weight: 'primary' },
+      { planet: 'Jupiter', label: 'Openness & warmth', driverKey: 'openness_warmth', weight: 'primary' },
+      { planet: 'Moon', label: 'Emotional rhythm', driverKey: 'emotional_rhythm', weight: 'secondary' },
     ],
     rangeLabels: { low: 'Selective', mid: 'Balanced', high: 'Open' },
   },
@@ -79,9 +79,9 @@ const LENS_DATA = {
       ],
     },
     drivers: [
-      { planet: 'Saturn', label: 'Structure & discipline', weight: 'primary' },
-      { planet: 'Mars', label: 'Execution drive', weight: 'primary' },
-      { planet: 'Sun', label: 'Leadership', weight: 'secondary' },
+      { planet: 'Saturn', label: 'Structure & discipline', driverKey: 'structure_discipline', weight: 'primary' },
+      { planet: 'Mars', label: 'Execution drive', driverKey: 'execution_drive', weight: 'primary' },
+      { planet: 'Sun', label: 'Leadership', driverKey: 'leadership', weight: 'secondary' },
     ],
     rangeLabels: { low: 'Solo', mid: 'Flexible', high: 'Team' },
   },
@@ -91,6 +91,38 @@ function getRangeLabel(value, labels) {
   if (value <= 33) return labels.low;
   if (value <= 66) return labels.mid;
   return labels.high;
+}
+
+// Returns translated LENS_DATA using t() function
+function getTranslatedLensData(t) {
+  const keys = ['closeness', 'friendship', 'build'];
+  const result = {};
+  keys.forEach(key => {
+    const base = LENS_DATA[key];
+    result[key] = {
+      ...base,
+      name: t(`lens.${key}.name`, { defaultValue: base.name }),
+      subtitle: base.subtitle ? t(`lens.${key}.subtitle`, { defaultValue: base.subtitle }) : undefined,
+      definition: t(`lens.${key}.definition`, { defaultValue: base.definition }),
+      high: t(`lens.${key}.high`, { defaultValue: base.high }),
+      low: t(`lens.${key}.low`, { defaultValue: base.low }),
+      usedFor: t(`lens.${key}.used_for`, { defaultValue: base.usedFor }),
+      rangeLabels: {
+        low: t(`lens.${key}.range_low`, { defaultValue: base.rangeLabels.low }),
+        mid: t(`lens.${key}.range_mid`, { defaultValue: base.rangeLabels.mid }),
+        high: t(`lens.${key}.range_high`, { defaultValue: base.rangeLabels.high }),
+      },
+      examples: {
+        high: [0,1,2].map(i => t(`lens.${key}.ex_high.${i}`, { defaultValue: base.examples.high[i] || '' })).filter(Boolean),
+        low: [0,1,2].map(i => t(`lens.${key}.ex_low.${i}`, { defaultValue: base.examples.low[i] || '' })).filter(Boolean),
+      },
+      drivers: base.drivers.map(d => ({
+        ...d,
+        label: t(`person_card.driver_labels.${d.driverKey}`, { defaultValue: d.label }),
+      })),
+    };
+  });
+  return result;
 }
 
 export default function LensExplorer({ scores, forces }) {
@@ -107,4 +139,4 @@ export default function LensExplorer({ scores, forces }) {
   );
 }
 
-export { LENS_DATA, getRangeLabel };
+export { LENS_DATA, getRangeLabel, getTranslatedLensData };
