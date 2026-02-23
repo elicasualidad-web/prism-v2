@@ -1,0 +1,454 @@
+{
+  "es": {
+    "core_polarity": {
+      "lines": {
+        "depth_vs_space": [
+          "{A}: se relaja con cercanía y señales claras.",
+          "{B}: se relaja con espacio y poca presión."
+        ],
+        "certainty_vs_freedom": [
+          "{A}: se siente seguro/a cuando las cosas son claras y concretas.",
+          "{B}: se siente seguro/a cuando las cosas son flexibles y sin forzar."
+        ],
+        "structure_vs_flow": [
+          "{A}: la confianza crece con planes, rutinas y constancia.",
+          "{B}: la confianza crece con facilidad, espontaneidad y espacio para adaptarse."
+        ],
+        "direct_vs_diffuse": [
+          "{A}: quiere hablar y llegar a un punto concreto.",
+          "{B}: necesita tiempo — las respuestas llegan después de procesar."
+        ],
+        "intensity_vs_calm": [
+          "{A}: el vínculo viene con calor e intensidad.",
+          "{B}: el vínculo viene con calma y estabilidad."
+        ],
+        "mirror_amplification": [
+          "{A}: funcionan con un circuito emocional similar.",
+          "{B}: funcionan con un circuito emocional similar."
+        ],
+        "low_signal_drift": [
+          "{A}: no persigue — espera una señal clara.",
+          "{B}: no persigue — espera que sea fácil."
+        ]
+      },
+      "capstone": {
+        "pursuer_withdrawer": "Si nadie se regula, esto se convierte en perseguidor–esquivo muy rápido.",
+        "hot_cold": "Esto puede sentirse magnético… luego confuso… luego magnético otra vez.",
+        "mirror_amplification": "Hermoso cuando hay alineación — intenso cuando alguno está desregulado.",
+        "high_harmony": "Esto puede ser tranquilo, estable y fácil de reparar.",
+        "low_signal": "Si nadie toma la iniciativa, esto se desvanece en silencio.",
+        "power_strain": "Si no se estructura, se convierte en control contra libertad."
+      }
+    },
+    "friction_pattern": {
+      "intro": [
+        "Cuando esto sale mal, generalmente se ve así:",
+        "El patrón que hay que observar:",
+        "Este es el bucle que aparece bajo presión:"
+      ]
+    },
+    "loops": {
+      "steps": {
+        "pursuer_withdrawer": [
+          "1.\t{A} siente un cambio y pide claridad",
+          "2.\t{B} siente presión y se aleja",
+          "3.\t{A} siente la distancia y presiona más",
+          "4.\t{B} se retira aún más para respirar",
+          "",
+          "Se repite hasta que alguien nombra el patrón."
+        ],
+        "volatility": [
+          "1.\tUn pequeño detonante aparece",
+          "2.\tEl tono escala",
+          "3.\tSe sacan cosas del pasado",
+          "4.\tLa reparación se retrasa",
+          "",
+          "Se repite — y se vuelve más pesado con el tiempo."
+        ],
+        "hot_cold": [
+          "1.\tOcurre un momento intenso",
+          "2.\tLa distancia llega sin explicación",
+          "3.\tLa otra persona llena el vacío con suposiciones",
+          "4.\tLa reconexión vuelve a sentirse intensa",
+          "",
+          "Se repite — hasta que la ambigüedad agota a alguien."
+        ],
+        "power_strain": [
+          "1.\tUna persona marca el ritmo",
+          "2.\tLa otra resiste ser dirigida",
+          "3.\tControl versus libertad se convierte en el tema",
+          "",
+          "Se repite a menos que los límites sean explícitos."
+        ],
+        "over_structured": [
+          "1.\tTodo está organizado",
+          "2.\tPero el deseo y la ternura se desvanecen",
+          "3.\tUno quiere más chispa, el otro quiere más orden",
+          "",
+          "Se repite a menos que se alimente la intimidad a propósito."
+        ],
+        "high_harmony": [
+          "1.\tAparece la tensión",
+          "2.\tAmbos se mantienen presentes",
+          "3.\tLas necesidades se expresan claramente",
+          "4.\tLa reparación ocurre rápido",
+          "",
+          "Se repite — y la confianza crece."
+        ],
+        "mirror_amplification": [
+          "1.\tEl mismo detonante afecta a ambos",
+          "2.\tAmbos se protegen de la misma manera",
+          "3.\tNadie aporta la suavidad que falta",
+          "",
+          "Se repite hasta que alguien rompe el bucle."
+        ],
+        "low_signal": [
+          "1.\tEl contacto se mantiene inconsistente",
+          "2.\tLas señales siguen siendo vagas",
+          "3.\tNadie define la conexión",
+          "",
+          "Se repite hasta que se desvanece."
+        ]
+      },
+      "taglines": {
+        "pursuer_withdrawer": "Uno presiona, el otro desaparece — y ambos se sienten incomprendidos.",
+        "volatility": "Los detonantes son intensos y la reparación es lenta — esto escala rápido.",
+        "hot_cold": "Grandes momentos altos, bajos confusos. Química sin continuidad.",
+        "power_strain": "Uno lidera, el otro resiste. Se convierte en un tira y afloja.",
+        "over_structured": "Estable, pero puede volverse emocionalmente plano si nadie lo alimenta.",
+        "high_harmony": "Pocos detonantes, reparación sólida. Este es el modo fácil.",
+        "mirror_amplification": "El mismo circuito: puede impactar a ambos a la vez.",
+        "low_signal": "Esto no explota — simplemente se desvanece en silencio."
+      }
+    },
+    "attraction": {
+      "intro": [
+        "Lo que los une:",
+        "Por qué se siente magnético:",
+        "La atracción generalmente viene de:"
+      ],
+      "bullets": {
+        "complement_depth_space": [
+          "• {A} siente que {B} es fascinante pero difícil de descifrar.",
+          "• {B} siente que {A} es estabilizador/a — aunque a veces intenso/a."
+        ],
+        "stability_anchor": [
+          "• Una persona aporta estabilidad.",
+          "• La otra aporta vitalidad y chispa."
+        ],
+        "mystery_pull": [
+          "• La imprevisibilidad genera atracción (y también ansiedad).",
+          "• Las señales mixtas pueden intensificar el deseo — aunque no siempre sea sano."
+        ],
+        "shared_rhythm": [
+          "• El ritmo coincide — estar juntos se siente fácil.",
+          "• Un tempo similar hace que la conexión fluya de forma natural."
+        ],
+        "growth_edge": [
+          "• Cada uno representa un límite que el otro está aprendiendo a cruzar.",
+          "• Hay una sensación de 'esto podría transformarme'."
+        ],
+        "competence_respect": [
+          "• El respeto alimenta la atracción con el tiempo.",
+          "• La claridad y la competencia generan un deseo estable."
+        ]
+      },
+      "capstone": [
+        "El magnetismo puede ser real:",
+        "Hay atracción genuina aquí:",
+        "Esto no es imaginario — hay un vínculo:"
+      ],
+      "magnetism_bullets": {
+        "high": ["• carga fuerte", "• atracción física intensa", "• agarre psicológico poderoso"],
+        "medium": ["• calidez", "• curiosidad", "• picos de intensidad periódicos"],
+        "low": ["• comodidad", "• compañerismo", "• cercanía sin drama"]
+      },
+      "warning": [
+        "La química puede ser intensa aunque el sistema no sea estable.",
+        "La atracción no es lo mismo que la seguridad emocional.",
+        "Una fuerte atracción puede coexistir con una base débil."
+      ]
+    },
+    "make_it_work": {
+      "intro": [
+        "Si quieren que esto funcione:",
+        "Esto se vuelve viable cuando:",
+        "La solución es simple (pero no fácil):"
+      ],
+      "bullets": {
+        "pursuer_withdrawer": [
+          "• {B} responde más rápido en lugar de desaparecer.",
+          "• {A} pide claridad sin escalar.",
+          "• Acuerden tiempos: cuándo hablan, cuándo reparan.",
+          "• Sin pruebas. Sin silencios castigadores."
+        ],
+        "volatility": [
+          "• Pongan límites al conflicto (tiempo, tema, resultado esperado).",
+          "• Reparen en 24–48 horas — no 'algún día'.",
+          "• No acumulen peleas viejas."
+        ],
+        "hot_cold": [
+          "• Hagan explícito el ritmo (con qué frecuencia hablan, qué significa 'espacio').",
+          "• La distancia debe comunicarse, no improvisarse.",
+          "• La reconexión debe incluir reparación, no solo química."
+        ],
+        "power_strain": [
+          "• Conviertan el control en pedidos.",
+          "• Conviertan el espacio en un tiempo de calma con fecha de regreso.",
+          "• Hagan las decisiones negociables, no una competencia."
+        ],
+        "over_structured": [
+          "• Programen ternura y novedad a propósito.",
+          "• No dejen que el vínculo se convierta solo en logística."
+        ],
+        "high_harmony": [
+          "• Sigan nombrando las necesidades temprano.",
+          "• Mantengan pequeños rituales de reparación y apreciación."
+        ],
+        "mirror_amplification": [
+          "• Alguien debe romper el bucle primero.",
+          "• La reparación debe ser hábil, no reactiva."
+        ],
+        "low_signal": [
+          "• Una persona debe definir la intención y el ritmo.",
+          "• Hagan visible la inversión (tiempo, esfuerzo, constancia).",
+          "• Sin definición, esto se desvanece."
+        ]
+      },
+      "capstone": [
+        "El vínculo se estabiliza cuando ambos superan su reacción automática al estrés.",
+        "Esto solo funciona con regulación deliberada — no con buenas vibras.",
+        "La condición de éxito es la constancia, no la intensidad."
+      ]
+    },
+    "breaks_it": {
+      "intro": [
+        "Esto muere cuando:",
+        "Esto colapsa cuando:",
+        "El modo de falla es:"
+      ],
+      "bullets": {
+        "pursuer_withdrawer": [
+          "• {A} busca seguridad a través de la confrontación.",
+          "• {B} busca alivio a través de la distancia.",
+          "• Los tiempos siguen sin coincidir."
+        ],
+        "volatility": [
+          "• Los conflictos escalan sin límites.",
+          "• La reparación se sigue retrasando.",
+          "• El tono se convierte en un arma."
+        ],
+        "hot_cold": [
+          "• La distancia ocurre sin explicación.",
+          "• La reconexión ocurre sin reparación.",
+          "• La ambigüedad se vuelve crónica."
+        ],
+        "power_strain": [
+          "• El control se convierte en la estrategia de estabilización.",
+          "• El espacio se usa como castigo.",
+          "• Las decisiones se convierten en batallas."
+        ],
+        "over_structured": [
+          "• La relación se vuelve funcional pero emocionalmente vacía.",
+          "• El deseo es reemplazado por la rutina."
+        ],
+        "mirror_amplification": [
+          "• Ambos reflejan las mismas defensas.",
+          "• Nadie aporta suavidad."
+        ],
+        "low_signal": [
+          "• Nadie define la conexión.",
+          "• El esfuerzo se mantiene inconsistente.",
+          "• La inversión rara vez se hace explícita."
+        ],
+        "high_harmony": [
+          "• Evitar los temas difíciles hasta que se acumulan.",
+          "• Dar por sentada la facilidad."
+        ]
+      },
+      "capstone": {
+        "pursuer_withdrawer": "Si no nombran el patrón, el patrón gana.",
+        "volatility": "El conflicto no reparado se convierte en resentimiento.",
+        "hot_cold": "La distancia sin claridad destruye la confianza.",
+        "power_strain": "Los juegos de poder envenenan el vínculo.",
+        "over_structured": "El hambre emocional lo termina en silencio.",
+        "mirror_amplification": "Reflejarse sin reparación se vuelve brutal.",
+        "low_signal": "Poca intención = desvanecimiento.",
+        "high_harmony": "La complacencia es la amenaza."
+      }
+    },
+    "power_dynamic": {
+      "lines": {
+        "structure_vs_space": [
+          "{A} intenta estabilizar haciendo las cosas claras.",
+          "{B} intenta estabilizar tomando distancia."
+        ],
+        "control_vs_escape": [
+          "{A} se acerca cuando hay incertidumbre.",
+          "{B} se aleja cuando hay presión."
+        ],
+        "direct_vs_avoidant": [
+          "{A} quiere hablar.",
+          "{B} quiere tiempo antes de hablar."
+        ],
+        "mutual_stability": [
+          "Ninguno necesita dominar para sentirse seguro/a.",
+          "Esto puede mantenerse equilibrado si ambos siguen comprometidos."
+        ],
+        "mutual_drift": [
+          "Nadie define con fuerza la dirección.",
+          "Quien más se preocupa termina cargando con todo."
+        ]
+      },
+      "if_unstructured_intro": [
+        "Si nadie lo estructura:",
+        "Si lo dejan correr por instinto:",
+        "Si la evitación tiende a aumentar alrededor de esa conversación:"
+      ],
+      "if_unstructured_bullets": {
+        "control_escape": [
+          "• {A} se siente abandonado/a y escala",
+          "• {B} se siente presionado/a y desaparece",
+          "• el resentimiento crece en silencio"
+        ],
+        "mirror": [
+          "• ambos escalan de la misma manera",
+          "• ambos se ponen a la defensiva al mismo tiempo",
+          "• la reparación se retrasa"
+        ],
+        "drift": [
+          "• el esfuerzo se vuelve asimétrico",
+          "• uno define el ritmo haciendo menos",
+          "• se desvanece en silencio"
+        ],
+        "structure_flow": [
+          "• {A} se convierte en el/la gestor/a",
+          "• {B} se vuelve escurridizo/a",
+          "• el vínculo se convierte en una negociación"
+        ]
+      }
+    },
+    "honest_read": {
+      "intro": [
+        "La lectura honesta:",
+        "Sin rodeos:",
+        "En conclusión:"
+      ],
+      "bullets": {
+        "charged_unstable": [
+          "• atracción intensa",
+          "• alto potencial de conflicto",
+          "• la reparación importa mucho",
+          "• no es para personas sin esfuerzo"
+        ],
+        "stable_low_spark": [
+          "• seguro/a y estable",
+          "• poco drama",
+          "• la chispa necesita esfuerzo",
+          "• puede volverse rutinario si se ignora"
+        ],
+        "high_harmony": [
+          "• buena sintonía emocional",
+          "• reparación sólida",
+          "• pocos detonantes",
+          "• alta viabilidad a largo plazo"
+        ],
+        "power_strain": [
+          "• tensión entre control y libertad",
+          "• riesgo de resentimiento",
+          "• necesita límites claros",
+          "• los juegos de poder lo destruirán"
+        ],
+        "drift": [
+          "• nadie toma la iniciativa",
+          "• ritmo vago",
+          "• esfuerzo inconsistente",
+          "• se desvanece sin pelea"
+        ],
+        "mirror_amplification": [
+          "• vínculo rápido",
+          "• conflicto rápido",
+          "• las mismas defensas se reflejan",
+          "• requiere reparación madura"
+        ]
+      },
+      "closer": [
+        "Este no es un vínculo que termina en pelea. Es uno que se desvanece.",
+        "Esto es tranquilo — pero no confundas tranquilo con vivo.",
+        "Esto puede ser grandioso, pero solo si ambos se presentan.",
+        "Si alguien se relaja demasiado, el punto débil aparece rápido."
+      ]
+    },
+    "one_line_truth": {
+      "lines": {
+        "depth_vs_space": [
+          "{A} quiere cercanía; {B} quiere espacio para respirar.",
+          "{A} pide más; {B} pide distancia."
+        ],
+        "certainty_vs_freedom": [
+          "{A} quiere un sí o no; {B} quiere espacio para decidir.",
+          "{A} quiere nombrarlo; {B} quiere que se desarrolle."
+        ],
+        "structure_vs_flow": [
+          "{A} confía en los planes; {B} confía en la facilidad.",
+          "{A} quiere constancia; {B} quiere flexibilidad."
+        ],
+        "direct_vs_diffuse": [
+          "{A} resuelve hablando; {B} resuelve procesando primero.",
+          "{A} quiere la conversación ahora; {B} necesita tiempo."
+        ],
+        "high_harmony": [
+          "Pocos detonantes, reparación sólida — este es el modo fácil.",
+          "Esto funciona porque ambos pueden mantenerse presentes y reparar."
+        ],
+        "mirror_amplification": [
+          "Mismo circuito: hermoso cuando está regulado, brutal cuando no.",
+          "Esto refleja todo lo que no está sanado."
+        ],
+        "low_signal": [
+          "Si nadie lo define, se desvanece.",
+          "Buena vibra, poco impulso."
+        ],
+        "power_strain": [
+          "Uno intenta liderar; el otro intenta escapar.",
+          "Control versus libertad es la pelea."
+        ]
+      }
+    },
+    "charge_resilience": {
+      "labels": {
+        "high_high": "Alta Carga, Alta Resiliencia",
+        "high_low": "Alta Carga, Baja Resiliencia",
+        "low_high": "Baja Carga, Alta Resiliencia",
+        "low_low": "Baja Carga, Baja Resiliencia",
+        "moderate": "Carga Moderada, Resiliencia Moderada"
+      },
+      "descriptions": {
+        "high_high": "Hay energía real entre {A} y {B} — y suficiente estructura para sostenerla. Eso no es común. El riesgo no es el fuego. Es asumir que el contenedor nunca necesita mantenimiento.",
+        "high_low": "La química entre {A} y {B} es obvia. Lo que no está claro es si puede sobrevivir una prueba real. La energía está. La estructura no — todavía.",
+        "low_high": "La base entre {A} y {B} es sólida — pero silenciosa. Hay espacio para más. La comodidad es buena. Pero la comodidad sin chispa se convierte en rutina.",
+        "low_low": "Esto no tiene mucha energía, y tampoco tiene mucha estructura. Eso no significa que esté mal — significa que ambos necesitan decidir si quieren construir esto.",
+        "moderate": "No explosivo, no frágil. La dinámica entre {A} y {B} podría ir en cualquier dirección. Las pequeñas decisiones se acumulan aquí — lo que hagan en los próximos meses importa más que los números."
+      },
+      "best_moves": {
+        "high_high": "Pongan a prueba los límites a propósito, no por accidente. La intensidad controlada supera a la escalada accidental.",
+        "high_low": "Construyan confianza antes de probar la intensidad. Primero las reglas básicas.",
+        "low_high": "Hagan algo que ninguno haría normalmente. La disrupción no siempre es mala.",
+        "low_low": "Conversación honesta: ¿es esto algo en lo que ambos quieren invertir?",
+        "moderate": "Manténganse atentos. No se dejen llevar."
+      }
+    },
+    "scores": {
+      "High": "Alto",
+      "Medium-High": "Medio-Alto",
+      "Medium": "Moderado",
+      "Low-Medium": "Medio-Bajo",
+      "Low": "Bajo",
+      "Strong": "Fuerte",
+      "Moderate": "Moderado",
+      "Weak": "Débil",
+      "Fast": "Rápida",
+      "Slow": "Lenta"
+    }
+  }
+}
