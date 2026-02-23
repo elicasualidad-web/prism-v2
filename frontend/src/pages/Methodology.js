@@ -378,7 +378,7 @@ export default function Methodology() {
 
         {/* Technical refs */}
         <div className="text-xs text-[#8C8882] space-y-1 mb-8">
-          <p className="font-mono uppercase tracking-wider text-[10px] mb-2">Technical References</p>
+          <p className="font-mono uppercase tracking-wider text-[10px] mb-2">{t('methodology.refs_label')}</p>
           <p>Swiss Ephemeris: astro.com/swisseph — NASA JPL DE431, 0.001 arcsecond precision</p>
           <p>Lahiri Ayanamsa: Indian Calendar Reform Committee (1952), Spica-aligned</p>
           <p>House system: Whole Sign (Rashi = House), no quadrant subdivision</p>
