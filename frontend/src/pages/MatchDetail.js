@@ -604,8 +604,8 @@ function DeeperPatternReader({ dp, nameA, nameB, onClose }) {
             <span>Ground <span style={{color:'#FFD400'}}>{m.stability}</span></span>
             <span>Repair <span style={{color:'#00C2D1'}}>{m.repair}</span></span>
             <span>Align <span style={{color:'#FFD400'}}>{m.alignment}</span></span>
-            <span>Activ <span style={{color:'#2E5BFF'}}>{m.activation}</span></span>
-            <span>Contain <span style={{color:'#00A651'}}>{m.containment}</span></span>
+            <span>Charge <span style={{color:'#6A00FF'}}>{m.activation}</span></span>
+            <span>Resil <span style={{color:'#E10098'}}>{m.containment}</span></span>
           </div>
           <div className="w-full h-px bg-[#2D2A26]/10 mt-8" />
         </div>
