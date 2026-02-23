@@ -12,7 +12,6 @@ export default function Report() {
   const { userId } = useParams();
   const navigate = useNavigate();
   const { t, lang } = useI18n();
-  const { user } = useAuth();
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [weatherMode, setWeatherMode] = useState('good');
