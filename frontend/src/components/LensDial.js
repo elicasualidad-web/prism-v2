@@ -71,7 +71,7 @@ export default function LensDial({ active, onChange, scores, forces, showPanel =
           {/* Small dots at each inner position */}
           {LENS_KEYS.map(k => {
             const c = INNER[k];
-            const l = LENS_DATA[k];
+            const l = translatedLens[k];
             const isAct = active === k;
             return isAct ? null : (
               <circle key={k} cx={c.x} cy={c.y} r="3" fill={l.color + '30'} stroke={l.color + '50'} strokeWidth="0.5" />
