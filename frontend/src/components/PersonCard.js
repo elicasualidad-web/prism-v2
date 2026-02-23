@@ -224,7 +224,7 @@ export default function PersonCard({ profile, user }) {
 
           {/* All 9 forces grid (compact) */}
           <div>
-            <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-3">Force Profile</p>
+            <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-3">{t('person_card.force_profile')}</p>
             <div className="grid grid-cols-3 gap-2">
               {PLANETS.map(p => (
                 <div key={p} className="text-center px-2 py-2 rounded-lg border border-[#EAE5DD] bg-[#F6F3ED]">
