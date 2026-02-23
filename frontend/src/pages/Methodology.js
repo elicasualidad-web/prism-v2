@@ -99,7 +99,7 @@ export default function Methodology() {
         <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 md:p-8 prism-shadow mb-8">
           <div className="flex items-center gap-3 mb-6">
             <div className="w-2 h-8 rounded-full bg-[#00C2D1]" />
-            <h2 className="text-lg font-medium text-[#2D2A26]">The 9-Layer Pipeline</h2>
+            <h2 className="text-lg font-medium text-[#2D2A26]">{t('methodology.pipeline_title')}</h2>
           </div>
           <div className="space-y-0">
 
