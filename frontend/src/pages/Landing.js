@@ -207,7 +207,7 @@ export default function Landing() {
               {showPipeline ? 'Hide technical details' : 'How it\'s computed'}
             </button>
             <button onClick={() => navigate('/methodology')} className="text-xs text-[#2D2A26] hover:text-[#5C5852] transition-colors underline underline-offset-4 font-medium" data-testid="methodology-link">
-              How the engine actually works →
+              {t('landing.how_computed')} →
             </button>
           </div>
           {showPipeline && (
