@@ -155,7 +155,7 @@ export default function PersonCard({ profile, user }) {
         <div className="space-y-5">
           {/* Top 3 Drivers */}
           <div>
-            <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-3">Strongest Signals</p>
+            <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-3">{t('person_card.strongest_signals')}</p>
             <div className="space-y-2.5">
               {top3.map(f => (
                 <div key={f.planet}>
