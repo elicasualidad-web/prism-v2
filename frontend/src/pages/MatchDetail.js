@@ -121,8 +121,8 @@ export default function MatchDetail() {
                   {target_user.display_name}
                 </h1>
                 <div className="flex items-center gap-3 mt-1 text-sm text-[#5C5852]">
-                  {target_user.sun_sign && <span>{target_user.sun_sign} Sun</span>}
-                  {target_user.moon_sign && <span>{target_user.moon_sign} Moon</span>}
+                  {target_user.sun_sign && <span>{target_user.sun_sign} {t('match_detail.sun_label')}</span>}
+                  {target_user.moon_sign && <span>{target_user.moon_sign} {t('match_detail.moon_label')}</span>}
                   {target_user.city && <span>{target_user.city}</span>}
                 </div>
                 {/* Time accuracy badge */}
