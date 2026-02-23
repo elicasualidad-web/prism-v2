@@ -270,6 +270,22 @@ async def set_username(data: UsernameSet, user=Depends(get_current_user)):
 async def check_username(username: str):
     """Public — check if username is available."""
     username = username.strip().lower()
+
+class PasswordChange(BaseModel):
+    current_password: Optional[str] = None
+    new_password: str
+
+@api_router.post("/auth/change-password")
+async def change_password(data: PasswordChange, user=Depends(get_current_user)):
+    """Change password. Current password required if one exists."""
+    if user.get("password_hash"):
+        if not data.current_password or hash_password(data.current_password) != user["password_hash"]:
+            raise HTTPException(status_code=400, detail="Current password is incorrect.")
+    if len(data.new_password) < 6:
+        raise HTTPException(status_code=400, detail="Password must be at least 6 characters.")
+    await db.users.update_one({"user_id": user["user_id"]}, {"$set": {"password_hash": hash_password(data.new_password)}})
+    return {"ok": True}
+
     existing = await db.users.find_one({"username": username}, {"_id": 0, "user_id": 1})
     return {"available": existing is None}
 
