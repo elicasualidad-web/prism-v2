@@ -111,7 +111,7 @@ export default function Landing() {
       <section className="py-12 px-6">
         <div className="max-w-4xl mx-auto">
           <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-2 text-center">What Prism Reads</p>
-          <p className="text-sm text-[#5C5852] mb-8 text-center">Every dynamic is measured across 7 dimensions, 3 behavioral lenses, and a deeper structural layer.</p>
+          <p className="text-sm text-[#5C5852] mb-8 text-center">Every dynamic is measured across 9 dimensions, 3 behavioral lenses, and a deeper structural layer.</p>
 
           {/* 7 Indices — with hover computation cards */}
           <div className="grid grid-cols-4 md:grid-cols-7 gap-3 mb-8">
