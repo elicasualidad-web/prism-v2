@@ -496,13 +496,13 @@ function DeeperPatternReader({ dp, nameA, nameB, onClose }) {
     <div className="fixed inset-0 z-50 bg-[#F6F3ED] overflow-auto" data-testid="deeper-reader">
       <div className="fixed top-0 left-0 right-0 z-50 bg-[#F6F3ED]/90 backdrop-blur-sm border-b border-[#EAE5DD]">
         <div className="max-w-2xl mx-auto px-6 py-3 flex items-center justify-between">
-          <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#8C8882]">Deeper Pattern · {nameA} & {nameB}</p>
+          <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#8C8882]">{t('deeper.title')} · {nameA} & {nameB}</p>
           <div className="flex items-center gap-3">
             <button onClick={() => setStress(!stress)}
               className={`px-3 py-1 rounded-lg text-[10px] font-mono transition-all ${stress ? 'bg-[#E40303] text-[#FAF8F4]' : 'bg-[#F4EFE7] text-[#8C8882]'}`}>
-              {stress ? 'Under Stress' : 'Baseline'}
+              {stress ? t('deeper.under_stress') : t('deeper.baseline')}
             </button>
-            <button onClick={onClose} className="text-sm text-[#8C8882] hover:text-[#2D2A26]">Close</button>
+            <button onClick={onClose} className="text-sm text-[#8C8882] hover:text-[#2D2A26]">{t('deeper.close')}</button>
           </div>
         </div>
       </div>
