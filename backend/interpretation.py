@@ -536,9 +536,10 @@ def _build_bonding_lines(chart=None, forces=None, name="", seed_base="", user_id
     return lines[:3]
 
 
-def _build_attachment_line(attachment: str, seed_base: str, user_id: str) -> str:
-    """Pick 1 attachment line."""
-    options = _LIB.get("persona", {}).get("attachment_line", {}).get(attachment, [])
+def _build_attachment_line(attachment: str, seed_base: str, user_id: str, lang: str = "en") -> str:
+    """Pick 1 attachment line, using language-specific library if available."""
+    lib = _get_lib(lang)
+    options = lib.get("persona", {}).get("attachment_line", {}).get(attachment, [])
     if isinstance(options, str):
         return options
     if not options:
