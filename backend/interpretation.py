@@ -776,15 +776,18 @@ def render_report(
     sections.append(section_attraction)
 
     # --- 5. Scores (with Charge + Resilience) ---
+    _scores_trans = _lib_translations.get(lang, {}).get("scores", {})
+    def _t_score(val):
+        return _scores_trans.get(val, val)
     section_scores = {
         "id": "scores",
         "title": "Quick read",
-        "security": _label_security(security),
-        "tension": _label_tension(I["attraction"]),
-        "long_term": _label_long_term(lt_score),
-        "recovery": _label_recovery(I["repair"]),
-        "charge": "High" if charge_val >= 65 else "Moderate" if charge_val >= 40 else "Low",
-        "resilience": "High" if resilience_val >= 65 else "Moderate" if resilience_val >= 40 else "Low",
+        "security": _t_score(_label_security(security)),
+        "tension": _t_score(_label_tension(I["attraction"])),
+        "long_term": _t_score(_label_long_term(lt_score)),
+        "recovery": _t_score(_label_recovery(I["repair"])),
+        "charge": _t_score("High" if charge_val >= 65 else "Moderate" if charge_val >= 40 else "Low"),
+        "resilience": _t_score("High" if resilience_val >= 65 else "Moderate" if resilience_val >= 40 else "Low"),
         "raw": {
             "security": round(security, 1),
             "long_term": round(lt_score, 1),
