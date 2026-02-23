@@ -606,13 +606,13 @@ function DeeperPatternReader({ dp, nameA, nameB, onClose }) {
           </p>
           {/* Compact signal row */}
           <div className="flex justify-center flex-wrap gap-4 text-[9px] font-mono text-[#8C8882]">
-            <span>Pull <span style={{color:'#E10600'}}>{m.attraction}</span></span>
-            <span>Friction <span style={{color:'#FF5A00'}}>{m.friction}</span></span>
-            <span>Ground <span style={{color:'#FFD400'}}>{m.stability}</span></span>
-            <span>Repair <span style={{color:'#00C2D1'}}>{m.repair}</span></span>
-            <span>Align <span style={{color:'#FFD400'}}>{m.alignment}</span></span>
-            <span>Charge <span style={{color:'#6A00FF'}}>{m.charge}</span></span>
-            <span>Resil <span style={{color:'#E10098'}}>{m.resilience}</span></span>
+            <span>{t('deeper.pull')} <span style={{color:'#E10600'}}>{m.attraction}</span></span>
+            <span>{t('deeper.friction')} <span style={{color:'#FF5A00'}}>{m.friction}</span></span>
+            <span>{t('deeper.ground')} <span style={{color:'#FFD400'}}>{m.stability}</span></span>
+            <span>{t('deeper.repair')} <span style={{color:'#00C2D1'}}>{m.repair}</span></span>
+            <span>{t('deeper.align')} <span style={{color:'#FFD400'}}>{m.alignment}</span></span>
+            <span>{t('deeper.charge')} <span style={{color:'#6A00FF'}}>{m.charge}</span></span>
+            <span>{t('deeper.resil')} <span style={{color:'#E10098'}}>{m.resilience}</span></span>
           </div>
           <div className="w-full h-px bg-[#2D2A26]/10 mt-8" />
         </div>
