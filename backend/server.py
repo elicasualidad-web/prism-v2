@@ -1346,6 +1346,93 @@ async def reflect_conversation(conversation_id: str, request: Request, user=Depe
     })
     return {"ok": True}
 
+
+# ─── SHARE CARDS ───
+
+@api_router.post("/share/signature")
+async def create_signature_share(user=Depends(get_current_user)):
+    """Generate a shareable personal signature card."""
+    pillars = await db.pillar_profiles.find_one({"user_id": user["user_id"]}, {"_id": 0})
+    chart = await db.chart_metadata.find_one({"user_id": user["user_id"]}, {"_id": 0})
+    if not pillars:
+        raise HTTPException(status_code=400, detail="Complete onboarding first")
+    share_id = f"sig_{uuid.uuid4().hex[:12]}"
+    now = datetime.now(timezone.utc).isoformat()
+    await db.share_links.insert_one({
+        "share_id": share_id, "type": "signature", "owner_id": user["user_id"],
+        "owner_name": user.get("display_name", user.get("name", "")),
+        "owner_picture": user.get("picture", ""),
+        "data": {
+            "closeness": round(pillars.get("intimacy_index", 0), 1),
+            "friendship": round(pillars.get("friendship_index", 0), 1),
+            "build": round(pillars.get("collaboration_index", 0), 1),
+            "sun_sign": SIGN_NAMES[chart["sun_sign"]] if chart else "",
+        },
+        "visibility": "public_summary",
+        "created_at": now,
+    })
+    return {"ok": True, "share_id": share_id}
+
+@api_router.post("/share/dynamic")
+async def create_dynamic_share(request: Request, user=Depends(get_current_user)):
+    """Generate a shareable dynamic snapshot between two people."""
+    body = await request.json()
+    other_id = body.get("other_user_id")
+    if not other_id:
+        raise HTTPException(status_code=400, detail="other_user_id required")
+    my_forces = await db.planetary_force_profiles.find_one({"user_id": user["user_id"]}, {"_id": 0})
+    other_forces = await db.planetary_force_profiles.find_one({"user_id": other_id}, {"_id": 0})
+    if not my_forces or not other_forces:
+        raise HTTPException(status_code=400, detail="Profile data missing")
+    fa = {"forces": {p: my_forces.get(p, 50) for p in PLANETS}}
+    fb = {"forces": {p: other_forces.get(p, 50) for p in PLANETS}}
+    compat = compute_full_compatibility(fa, fb, my_forces.get("Sun"), other_forces.get("Sun"))
+    match_info = MATCH_TYPE_DESCRIPTIONS.get(compat["match"]["primary_match_type"], {})
+    other_user = await db.users.find_one({"user_id": other_id}, {"_id": 0})
+    share_id = f"dyn_{uuid.uuid4().hex[:12]}"
+    now = datetime.now(timezone.utc).isoformat()
+    await db.share_links.insert_one({
+        "share_id": share_id, "type": "dynamic", "owner_id": user["user_id"],
+        "owner_name": user.get("display_name", user.get("name", "")),
+        "other_name": other_user.get("display_name", other_user.get("name", "")) if other_user else "?",
+        "data": {
+            "match_type": compat["match"]["primary_match_type"],
+            "tagline": match_info.get("tagline", ""),
+            "attraction": round(compat["indices"]["attraction"], 1),
+            "friction": round(compat["indices"]["friction"], 1),
+            "stability": round(compat["indices"]["stability"], 1),
+        },
+        "visibility": "public_summary",
+        "created_at": now,
+    })
+    return {"ok": True, "share_id": share_id}
+
+@api_router.post("/share/insight")
+async def create_insight_share(request: Request, user=Depends(get_current_user)):
+    """Generate a shareable insight quote card."""
+    body = await request.json()
+    quote = body.get("quote", "")
+    if not quote:
+        raise HTTPException(status_code=400, detail="quote required")
+    share_id = f"ins_{uuid.uuid4().hex[:12]}"
+    now = datetime.now(timezone.utc).isoformat()
+    await db.share_links.insert_one({
+        "share_id": share_id, "type": "insight", "owner_id": user["user_id"],
+        "owner_name": user.get("display_name", user.get("name", "")),
+        "data": {"quote": quote[:280]},
+        "visibility": "public_summary",
+        "created_at": now,
+    })
+    return {"ok": True, "share_id": share_id}
+
+@api_router.get("/s/{share_id}")
+async def get_share_card(share_id: str):
+    """Public endpoint — returns share card data for rendering."""
+    card = await db.share_links.find_one({"share_id": share_id}, {"_id": 0})
+    if not card:
+        raise HTTPException(status_code=404, detail="Not found")
+    return card
+
 # ─── MATCH TYPE REFERENCE ───
 
 @api_router.get("/match-types")
