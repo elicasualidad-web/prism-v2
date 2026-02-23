@@ -174,7 +174,7 @@ export default function MatchDetail() {
                 onClick={() => navigate(`/connections?to=${userId}`)}
                 className="border-[#EAE5DD] rounded-lg gap-2"
               >
-                <MessageCircle className="w-4 h-4" strokeWidth={1.5} /> Message
+                <MessageCircle className="w-4 h-4" strokeWidth={1.5} /> {t('match_detail.message')}
               </Button>
               <Button
                 data-testid="match-connect-btn"
