@@ -456,10 +456,10 @@ def _build_bonding_lines(traits: dict, user_id: str, seed_base: str) -> list:
     return lines
 
 
-def _build_stress_lines(attachment: str, seed_base: str, user_id: str, chart=None, forces=None, name="", tone="direct") -> list:
+def _build_stress_lines(attachment, seed_base, user_id, chart=None, forces=None, name="", tone="direct", lang="en") -> list:
     """Build stress lines — chart-aware if data available, else fall back to templates."""
     if chart and forces and name:
-        mechs = compute_mechanism_description(chart, forces, name, tone=tone)
+        mechs = compute_mechanism_description(chart, forces, name, tone=tone, lang=lang)
         return mechs.get("stress_lines", [])
     # Fallback to generic templates
     options = _LIB.get("persona", {}).get("stress_lines", {}).get(attachment, [])
@@ -478,10 +478,10 @@ def _build_stress_lines(attachment: str, seed_base: str, user_id: str, chart=Non
     return unique[:3]
 
 
-def _build_bonding_lines(chart=None, forces=None, name="", seed_base="", user_id="", tone="direct") -> list:
+def _build_bonding_lines(chart=None, forces=None, name="", seed_base="", user_id="", tone="direct", lang="en") -> list:
     """Build bonding lines — chart-aware if data available."""
     if chart and forces and name:
-        mechs = compute_mechanism_description(chart, forces, name, tone=tone)
+        mechs = compute_mechanism_description(chart, forces, name, tone=tone, lang=lang)
         return mechs.get("bonding_lines", [])
     # Fallback
     options = _LIB.get("persona", {}).get("bonding_lines", [])
