@@ -1,0 +1,120 @@
+{
+  "summary": "Iteration 7: Full i18n verification after iteration 5+6 fixes. All 6 required test scenarios PASSED. LanguageSyncer auto-sync on login works correctly. SharedView ?lang=es param works. All core Spanish translations verified.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "Settings.js",
+        "issue": "Sign Out button shows English 'Sign Out' instead of Spanish 'Cerrar Sesión'. es.json has sign_out='Cerrar Sesión' but Settings page uses literal 'Sign Out' text, not t('settings.sign_out'). Also 'Update Password' action button is hardcoded in English.",
+        "selector": "button:has-text('Sign Out')",
+        "priority": "LOW"
+      },
+      {
+        "component": "MatchDetail.js line 417",
+        "issue": "Pre-existing (from iteration 6): 'About active type' section uses hardcoded English template: What \"{dt}\" means — where dt=match.primary_match_type (English key like 'Same Rhythm'). Should use displayName (Spanish) instead of dt.",
+        "selector": "[data-testid='match-detail-page'] h3",
+        "priority": "LOW"
+      }
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_results": {
+    "test_1_language_autosync": {
+      "status": "PASSED",
+      "description": "LanguageSyncer component in App.js (lines 42-50) correctly syncs DB language to I18nContext on login. After clearing localStorage and logging in as ali (DB lang=es), UI automatically shows Spanish. localStorage['prism-lang']='es' set automatically. Nav shows: Inicio, Descubrir, Brújula, Círculos, Mensajes, Ajustes.",
+      "evidence": "Dashboard shows 'Bienvenido, Ali' and 'Lo que tu perfil dice sobre cómo conectas.' in Spanish"
+    },
+    "test_2_discover_page": {
+      "status": "PASSED",
+      "description": "Discover page shows Spanish match type labels on all cards after auto-login as ali.",
+      "spanish_types_found": ["Mismo Ritmo", "Construido con el Tiempo", "Curiosos Juntos", "Manejar con Cuidado"],
+      "spanish_sort_options": ["Mejor General", "Alta Química", "Menor Fricción", "Mejor Reparación"],
+      "evidence": "Page title 'Descubrir', subtitle 'Quién encaja con tu sistema nervioso.' in Spanish"
+    },
+    "test_3_match_detail": {
+      "status": "PASSED",
+      "description": "MatchDetail TypePills: Primary='Mismo Ritmo', Secondary='Construido con el Tiempo', Third='Se Siente Natural'. All 13 shadow toggle types in Spanish. MatchTypeProfile h3 heading shows 'Mismo Ritmo' (Spanish).",
+      "all_13_types_spanish": ["Curiosos Juntos", "Mismo Ritmo", "Construido con el Tiempo", "Alta Intensidad", "Calor Constante", "Nos Hacemos Crecer", "Siempre Volvemos", "Lado a Lado", "Terreno Desigual", "Soñador y Hacedor", "Manejar con Cuidado", "Bucle de Tensión", "Se Siente Natural"],
+      "minor_note": "MatchDetail.js line 417 'What [English name] means' section still uses English match type key (pre-existing LOW issue)"
+    },
+    "test_4_deeper_pattern_reader": {
+      "status": "PASSED",
+      "description": "DeeperPatternReader opens correctly. Loop type heading shows 'Alta Armonía' in Spanish (big text in Conflict Pattern section). Attachment labels show 'Tendencia segura' in Spanish. Preview button shows 'Loop: Alta Armonía'.",
+      "evidence": "Preview button text: 'EL PATRÓN PROFUNDO / Tendencia segura meets Tendencia segura / Loop: Alta Armonía'"
+    },
+    "test_5_sharedview_lang_param": {
+      "status": "PASSED",
+      "description": "SharedView at /invite/inv_911a5241e118?lang=es with cleared localStorage sets lang=es in localStorage and loads Spanish UI. All t() strings show Spanish after ~6s translation load time.",
+      "spanish_elements_verified": {
+        "header": "HAS SIDO INVITADO/A A PRISM (via CSS uppercase on 'Has sido invitado/a a Prism')",
+        "match_type": "Calor Constante",
+        "loop_type": "Alta Armonía",
+        "attachment": "Tendencia segura",
+        "claim_button": "Reclamar y unirse a Prism",
+        "consent_button": "Dejar que lo conserven",
+        "delete_button": "Eliminar completamente",
+        "recommended_label": "Recomendado"
+      },
+      "note": "Initial load (<4s) may briefly show English 'YOU'VE BEEN INVITED TO PRISM' before es.json loads asynchronously. After 6s wait, all Spanish translations applied correctly. This is expected async loading behavior."
+    },
+    "test_6_settings_page": {
+      "status": "PASSED",
+      "description": "Settings page shows all required Spanish keys from es.json.",
+      "verified_keys": {
+        "settings.discovery_mode": "Modo de Descubrimiento",
+        "settings.exposure": "Visibilidad",
+        "settings.change_password": "Cambiar Contraseña",
+        "settings.blocked_users": "Usuarios Bloqueados",
+        "settings.no_blocked": "No has bloqueado a nadie.",
+        "settings.title": "Ajustes",
+        "settings.save": "Guardar",
+        "settings.bio": "Biografía",
+        "settings.interests": "Intereses",
+        "settings.voice_tone": "Tono de Voz",
+        "settings.tone_soft": "Suave",
+        "settings.tone_direct": "Directo",
+        "settings.tone_brutal": "Brutalmente Honesto"
+      },
+      "minor_issue": "'Sign Out' button not translated (shows English 'Sign Out', not 'Cerrar Sesión'). 'Update Password' action button also in English."
+    }
+  },
+  "test_report_links": [
+    "/app/test_reports/iteration_7.json"
+  ],
+  "action_items": [
+    "LOW: Settings.js - 'Sign Out' button should use t('settings.sign_out') instead of literal 'Sign Out' text",
+    "LOW: Settings.js - 'Update Password' button label should be translated",
+    "LOW: MatchDetail.js line 417 - About active type section heading: use displayName (translated) instead of dt (English key): change What \"{dt}\" means to What \"{displayName}\" means"
+  ],
+  "critical_code_review_comments": [
+    "LanguageSyncer in App.js correctly uses useEffect watching user.language and calls setLang() - implementation is clean and correct",
+    "SharedView ?lang=es has a timing issue on first load: translations load asynchronously (es.json via dynamic import), so there's a brief flash of English text before Spanish loads. This is expected React behavior but could be improved with a translation-ready gate or initial localStorage check in I18nProvider",
+    "MatchDetail.js line 417: const dt = activeType || match.primary_match_type - this uses the raw English key for the 'What X means' heading. Should use displayName = data.match_types_display?.[dt] || dt for the heading text"
+  ],
+  "updated_files": [],
+  "success_rate": {
+    "backend": "N/A (frontend-only testing)",
+    "frontend": "100% - All 6 required test scenarios passed. Minor LOW priority issues in Settings (Sign Out) and MatchDetail (What X means heading) noted but do not affect core i18n functionality."
+  },
+  "test_credentials": "ali@prism.local / prism_password_123 (language=es in DB), invite: inv_911a5241e118",
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "All i18n fixes from iterations 5 and 6 are verified and working. LanguageSyncer auto-sync works. SharedView ?lang=es works (needs 6s wait for translations to load). All 6 test scenarios from the review request passed. Remaining LOW priority items: (1) Settings 'Sign Out' button not translated, (2) MatchDetail 'What X means' section uses English type name instead of translated displayName.",
+  "rca_of_issues": {
+    "settings_sign_out_english": {
+      "file": "/app/frontend/src/pages/Settings.js",
+      "issue": "Sign Out button hardcoded as 'Sign Out' instead of using t('settings.sign_out'). Check Settings.js for the sign_out button and verify if it calls t() or uses literal string."
+    },
+    "match_detail_what_means_english": {
+      "file": "/app/frontend/src/pages/MatchDetail.js",
+      "line": 417,
+      "code": "What \"{dt}\" means",
+      "fix": "Change to: What \"{data.match_types_display?.[dt] || dt}\" means"
+    }
+  }
+}
