@@ -289,14 +289,14 @@ export default function MatchDetail() {
             <div className="space-y-3.5">
               {[
                 { key: 'attraction', label: 'Attraction', color: '#E10600', tip: 'How strong the pull is between you' },
-                { key: 'stability', label: 'Stability', color: '#7ED321', tip: 'How grounded the connection feels' },
-                { key: 'repair', label: 'Reconnection', color: '#00C2D1', tip: 'How well you recover after friction' },
-                { key: 'structural_similarity', label: 'Similarity', color: '#6A00FF', tip: 'How alike your inner patterns are' },
+                { key: 'stability', label: 'Stability', color: '#FFD400', tip: 'How grounded the connection feels' },
+                { key: 'repair', label: 'Reconnection', color: '#7ED321', tip: 'How well you recover after friction' },
+                { key: 'structural_similarity', label: 'Similarity', color: '#00A651', tip: 'How alike your inner patterns are' },
                 { key: 'friction', label: 'Friction', color: '#FF5A00', tip: 'How easily you trigger each other' },
-                { key: 'power_imbalance', label: 'Power Balance', color: '#E10098', tip: 'Whether the dynamic feels equal' },
-                { key: 'alignment', label: 'Alignment', color: '#FFD400', tip: 'Do you want the same future?' },
-                { key: 'activation', label: 'Activation', color: '#2E5BFF', tip: 'How much energetic charge ignites between you' },
-                { key: 'containment', label: 'Containment', color: '#00A651', tip: 'How much pressure this can hold before breaking' },
+                { key: 'power_imbalance', label: 'Power Balance', color: '#00C2D1', tip: 'Whether the dynamic feels equal' },
+                { key: 'alignment', label: 'Alignment', color: '#2E5BFF', tip: 'Do you want the same future?' },
+                { key: 'activation', label: 'Activation', color: '#6A00FF', tip: 'How much energetic charge ignites between you' },
+                { key: 'containment', label: 'Containment', color: '#E10098', tip: 'How much pressure this can hold before breaking' },
               ].map(idx => (
                 <div key={idx.key} className="group relative">
                   <div className="flex items-center justify-between mb-1">
@@ -601,7 +601,7 @@ function DeeperPatternReader({ dp, nameA, nameB, onClose }) {
           <div className="flex justify-center flex-wrap gap-4 text-[9px] font-mono text-[#8C8882]">
             <span>Pull <span style={{color:'#E10600'}}>{m.attraction}</span></span>
             <span>Friction <span style={{color:'#FF5A00'}}>{m.friction}</span></span>
-            <span>Ground <span style={{color:'#7ED321'}}>{m.stability}</span></span>
+            <span>Ground <span style={{color:'#FFD400'}}>{m.stability}</span></span>
             <span>Repair <span style={{color:'#00C2D1'}}>{m.repair}</span></span>
             <span>Align <span style={{color:'#FFD400'}}>{m.alignment}</span></span>
             <span>Activ <span style={{color:'#2E5BFF'}}>{m.activation}</span></span>

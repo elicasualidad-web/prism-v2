@@ -203,7 +203,7 @@ export default function PrismCard({ match, matchInfo, onClick, rank }) {
         {[
           { label: 'Repair', val: c.repair || 0, color: '#00C2D1' },
           { label: 'Similar', val: c.structural_similarity || 0, color: '#6A00FF' },
-          { label: 'Balance', val: c.power_imbalance || 0, color: '#E10098' },
+          { label: 'Balance', val: c.power_imbalance || 0, color: '#00C2D1' },
           { label: 'Align', val: c.alignment || 0, color: '#FFD400' },
           { label: 'Activ', val: c.activation || 0, color: '#2E5BFF' },
           { label: 'Contain', val: c.containment || 0, color: '#00A651' },
