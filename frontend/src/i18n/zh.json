@@ -54,7 +54,21 @@
     "tone_direct": "直接",
     "tone_brutal": "残酷诚实",
     "save": "保存",
-    "sign_out": "退出"
+    "sign_out": "退出",
+    "display_name": "名称",
+    "username": "用户名",
+    "bio": "简介",
+    "interests": "兴趣",
+    "tone_soft_desc": "温柔的镜子。注意边界。",
+    "tone_direct_desc": "看得清楚的朋友。无过滤，无戏剧。",
+    "tone_brutal_desc": "不废话。说别人不说的。",
+    "privacy_title": "隐私",
+    "privacy_desc": "您的出生数据已加密存储，永远不会被共享。",
+    "discovery_mode": "发现模式",
+    "exposure": "可见度",
+    "change_password": "更改密码",
+    "blocked_users": "已屏蔽用户",
+    "no_blocked": "您未屏蔽任何人。"
   },
   "indices": {
     "attraction": "吸引力",

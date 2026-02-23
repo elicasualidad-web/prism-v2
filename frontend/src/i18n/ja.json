@@ -54,7 +54,21 @@
     "tone_direct": "ダイレクト",
     "tone_brutal": "率直",
     "save": "保存",
-    "sign_out": "ログアウト"
+    "sign_out": "サインアウト",
+    "display_name": "名前",
+    "username": "ユーザー名",
+    "bio": "プロフィール",
+    "interests": "興味",
+    "tone_soft_desc": "柔らかな鏡。端に気を配る。",
+    "tone_direct_desc": "明確に見る友人。フィルターなし、ドラマなし。",
+    "tone_brutal_desc": "詰め物なし。他の人が言わないことを言う。",
+    "privacy_title": "プライバシー",
+    "privacy_desc": "生年月日データは暗号化されており、共有されることはありません。",
+    "discovery_mode": "発見モード",
+    "exposure": "可視性",
+    "change_password": "パスワード変更",
+    "blocked_users": "ブロックしたユーザー",
+    "no_blocked": "誰もブロックしていません。"
   },
   "indices": {
     "attraction": "引力",

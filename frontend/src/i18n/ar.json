@@ -54,7 +54,21 @@
     "tone_direct": "مباشر",
     "tone_brutal": "صريح بوحشية",
     "save": "حفظ",
-    "sign_out": "تسجيل الخروج"
+    "sign_out": "تسجيل الخروج",
+    "display_name": "الاسم",
+    "username": "اسم المستخدم",
+    "bio": "السيرة",
+    "interests": "الاهتمامات",
+    "tone_soft_desc": "مرآة لطيفة. حذرة مع الحدود.",
+    "tone_direct_desc": "صديق يرى بوضوح. بلا فلتر، بلا دراما.",
+    "tone_brutal_desc": "بلا حشو. يقول ما لا يقوله الآخرون.",
+    "privacy_title": "الخصوصية",
+    "privacy_desc": "بيانات ميلادك مشفرة ولن تُشارك أبداً.",
+    "discovery_mode": "وضع الاستكشاف",
+    "exposure": "الظهور",
+    "change_password": "تغيير كلمة المرور",
+    "blocked_users": "المستخدمون المحظورون",
+    "no_blocked": "لم تحظر أحداً."
   },
   "indices": {
     "attraction": "الجذب",

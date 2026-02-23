@@ -54,7 +54,21 @@
     "tone_direct": "Direkt",
     "tone_brutal": "Brutal ehrlich",
     "save": "Speichern",
-    "sign_out": "Abmelden"
+    "sign_out": "Abmelden",
+    "display_name": "Name",
+    "username": "Benutzername",
+    "bio": "Bio",
+    "interests": "Interessen",
+    "tone_soft_desc": "Sanfter Spiegel. Vorsichtig mit Grenzen.",
+    "tone_direct_desc": "Freund, der klar sieht. Ohne Filter, ohne Drama.",
+    "tone_brutal_desc": "Kein Füllstoff. Sagt, was andere nicht sagen.",
+    "privacy_title": "Datenschutz",
+    "privacy_desc": "Deine Geburtsdaten sind verschlüsselt gespeichert und werden niemals geteilt.",
+    "discovery_mode": "Entdeckungsmodus",
+    "exposure": "Sichtbarkeit",
+    "change_password": "Passwort ändern",
+    "blocked_users": "Blockierte Nutzer",
+    "no_blocked": "Du hast niemanden blockiert."
   },
   "indices": {
     "attraction": "Anziehung",

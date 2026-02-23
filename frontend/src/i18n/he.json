@@ -54,7 +54,21 @@
     "tone_direct": "ישיר",
     "tone_brutal": "כנה באכזריות",
     "save": "שמור",
-    "sign_out": "התנתק"
+    "sign_out": "התנתק",
+    "display_name": "שם",
+    "username": "שם משתמש",
+    "bio": "ביוגרפיה",
+    "interests": "תחומי עניין",
+    "tone_soft_desc": "מראה עדינה. זהירה עם גבולות.",
+    "tone_direct_desc": "חבר שרואה בבירור. ללא פילטר, ללא דרמה.",
+    "tone_brutal_desc": "ללא ממלא. אומר מה שאחרים לא אומרים.",
+    "privacy_title": "פרטיות",
+    "privacy_desc": "נתוני הלידה שלך מוצפנים ולעולם לא ייחשפו.",
+    "discovery_mode": "מצב גילוי",
+    "exposure": "חשיפה",
+    "change_password": "שינוי סיסמה",
+    "blocked_users": "משתמשים חסומים",
+    "no_blocked": "לא חסמת אף אחד."
   },
   "indices": {
     "attraction": "משיכה",
