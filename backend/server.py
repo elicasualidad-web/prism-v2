@@ -81,8 +81,11 @@ def decrypt_birth_data(data: dict) -> dict:
 # ─── MODELS ───
 
 class EmailLogin(BaseModel):
-    email: str
+    login: str  # email OR @username
     password: str
+
+class UsernameSet(BaseModel):
+    username: str
 
 def hash_password(pw: str) -> str:
     return hashlib.sha256(pw.encode()).hexdigest()
