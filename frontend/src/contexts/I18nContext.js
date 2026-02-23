@@ -70,7 +70,7 @@ export function I18nProvider({ children }) {
   };
 
   return (
-    <I18nContext.Provider value={{ lang, setLang, t, languages: LANGUAGES, ready, dir: LANGUAGES[lang]?.dir || 'ltr' }}>
+    <I18nContext.Provider value={{ lang, setLang, t, tRaw, languages: LANGUAGES, ready, dir: LANGUAGES[lang]?.dir || 'ltr' }}>
       {children}
     </I18nContext.Provider>
   );
