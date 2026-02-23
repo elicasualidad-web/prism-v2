@@ -87,9 +87,9 @@ export default function Discover() {
         <div className="flex items-start justify-between mb-8 animate-fade-in">
           <div>
             <h1 className="text-4xl font-normal text-[#2D2A26] tracking-tight">
-              Discover
+              {t('discover.title')}
             </h1>
-            <p className="text-[#5C5852] mt-1">Who fits your nervous system.</p>
+            <p className="text-[#5C5852] mt-1">{t('discover.subtitle')}</p>
           </div>
           <button data-testid="toggle-filters-btn" onClick={() => setShowFilters(!showFilters)}
             className="p-3 rounded-xl border border-[#EAE5DD] bg-[#FAF8F4] hover:bg-[#F4EFE7] transition-colors">
