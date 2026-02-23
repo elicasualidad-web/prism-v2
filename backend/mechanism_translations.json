@@ -1234,5 +1234,173 @@
         "يتحمل معاناة العالم وينهار تحتها"
       ]
     }
+  },
+  "houses": {
+    "Sun": {
+      "1": {
+        "es": "la identidad es visible — lidera desde sí mismo",
+        "pt": "a identidade é visível — lidera de si mesmo",
+        "ar": "الهوية واضحة للجميع — يقود من ذاته"
+      },
+      "2": {
+        "es": "invierte la identidad en recursos y seguridad",
+        "pt": "investe a identidade em recursos e segurança",
+        "ar": "يستثمر هويته في الموارد والأمان"
+      },
+      "3": {
+        "es": "se expresa a través de la comunicación y el aprendizaje",
+        "pt": "se expressa através de comunicação e aprendizado",
+        "ar": "يعبر من خلال التواصل والتعلم"
+      },
+      "4": {
+        "es": "arraiga la identidad en el hogar y el mundo interior",
+        "pt": "enraíza a identidade no lar e no mundo interior",
+        "ar": "يرسخ هويته في المنزل والعالم الداخلي"
+      },
+      "5": {
+        "es": "se expresa a través de la creatividad y la actuación",
+        "pt": "se expressa através de criatividade e performance",
+        "ar": "يعبر من خلال الإبداع والأداء"
+      },
+      "6": {
+        "es": "canaliza la identidad en servicio y resolución de problemas",
+        "pt": "canaliza a identidade em serviço e resolução de problemas",
+        "ar": "يوجه هويته في الخدمة وحل المشكلات"
+      },
+      "7": {
+        "es": "se define a sí mismo a través de las relaciones",
+        "pt": "define a si mesmo através de parcerias",
+        "ar": "يعرّف نفسه من خلال الشراكات"
+      },
+      "8": {
+        "es": "la identidad se transforma a través de la crisis y la profundidad",
+        "pt": "a identidade se transforma através de crise e profundidade",
+        "ar": "الهوية تتحول من خلال الأزمات والعمق"
+      },
+      "9": {
+        "es": "busca significado a través de la filosofía y la exploración",
+        "pt": "busca significado através de filosofia e exploração",
+        "ar": "يبحث عن المعنى من خلال الفلسفة والاستكشاف"
+      },
+      "10": {
+        "es": "la identidad se expresa a través de la carrera y el rol público",
+        "pt": "a identidade se expressa através de carreira e papel público",
+        "ar": "الهوية تعبر من خلال المهنة والدور العام"
+      },
+      "11": {
+        "es": "encuentra propósito en la comunidad y las redes",
+        "pt": "encontra propósito em comunidade e redes",
+        "ar": "يجد الهدف في المجتمع والشبكات"
+      },
+      "12": {
+        "es": "la identidad opera tras bambalinas — núcleo privado",
+        "pt": "a identidade opera nos bastidores — núcleo privado",
+        "ar": "الهوية تعمل خلف الكواليس — جوهر خاص"
+      }
+    },
+    "Mercury": {
+      "1": {
+        "es": "la mente siempre está encendida — piensa en voz alta",
+        "pt": "a mente está sempre ligada — pensa em voz alta",
+        "ar": "العقل دائماً يعمل — يفكر بصوت عالٍ"
+      },
+      "3": {
+        "es": "comunica constantemente, aprende a través del intercambio",
+        "pt": "comunica constantemente, aprende através de troca",
+        "ar": "يتواصل باستمرار، يتعلم من خلال التبادل"
+      },
+      "4": {
+        "es": "piensa sobre el hogar, la familia, los patrones internos",
+        "pt": "pensa sobre lar, família, padrões internos",
+        "ar": "يفكر في المنزل، العائلة، الأنماط الداخلية"
+      },
+      "5": {
+        "es": "pensador creativo, intelecto juguetón",
+        "pt": "pensador criativo, intelecto brincalhão",
+        "ar": "مفكر مبدع، ذكاء مرح"
+      },
+      "6": {
+        "es": "mente analítica enfocada en arreglar y optimizar",
+        "pt": "mente analítica focada em consertar e otimizar",
+        "ar": "عقل تحليلي يركز على الإصلاح والتحسين"
+      },
+      "7": {
+        "es": "piensa a través del diálogo y la asociación",
+        "pt": "pensa através de diálogo e parceria",
+        "ar": "يفكر من خلال الحوار والشراكة"
+      },
+      "8": {
+        "es": "mente investigadora — sondea capas ocultas",
+        "pt": "mente investigativa — sonda camadas ocultas",
+        "ar": "عقل تحقيقي — يسبر الطبقات الخفية"
+      },
+      "9": {
+        "es": "pensador filosófico, patrones de gran escala",
+        "pt": "pensador filosófico, padrões de grande escala",
+        "ar": "مفكر فلسفي، أنماط الصورة الكبيرة"
+      },
+      "10": {
+        "es": "pensador estratégico orientado al logro",
+        "pt": "pensador estratégico orientado para conquista",
+        "ar": "مفكر استراتيجي موجه نحو الإنجاز"
+      },
+      "11": {
+        "es": "piensa en redes y sistemas futuros",
+        "pt": "pensa em redes e sistemas futuros",
+        "ar": "يفكر في شبكات وأنظمة المستقبل"
+      },
+      "12": {
+        "es": "procesa internamente — la mente trabaja mejor en soledad",
+        "pt": "processa internamente — a mente funciona melhor na solidão",
+        "ar": "يعالج داخلياً — العقل يعمل أفضل في العزلة"
+      }
+    },
+    "Mars": {
+      "1": {
+        "es": "actúa directa y visiblemente",
+        "pt": "age direta e visivelmente",
+        "ar": "يتصرف بشكل مباشر وواضح"
+      },
+      "3": {
+        "es": "se afirma a través de palabras y decisiones rápidas",
+        "pt": "se afirma através de palavras e decisões rápidas",
+        "ar": "يؤكد نفسه من خلال الكلمات والقرارات السريعة"
+      },
+      "5": {
+        "es": "canaliza energía en la búsqueda creativa o romántica",
+        "pt": "canaliza energia em busca criativa ou romântica",
+        "ar": "يوجه الطاقة في السعي الإبداعي أو الرومانسي"
+      },
+      "6": {
+        "es": "impulsa hacia arreglar, servir, competir",
+        "pt": "impulsiona para consertar, servir, competir",
+        "ar": "يدفع نحو الإصلاح والخدمة والتنافس"
+      },
+      "7": {
+        "es": "se afirma dentro de las relaciones — puede crear fricción relacional",
+        "pt": "se afirma dentro de relacionamentos — pode criar fricção relacional",
+        "ar": "يؤكد نفسه داخل العلاقات — قد يخلق احتكاكاً علائقياً"
+      },
+      "8": {
+        "es": "impulsa hacia la transformación y el poder",
+        "pt": "impulsiona para transformação e poder",
+        "ar": "يدفع نحو التحول والقوة"
+      },
+      "10": {
+        "es": "canaliza ambición en carrera y autoridad",
+        "pt": "canaliza ambição em carreira e autoridade",
+        "ar": "يوجه الطموح في المهنة والسلطة"
+      },
+      "11": {
+        "es": "actúa por metas colectivas",
+        "pt": "age por metas coletivas",
+        "ar": "يتصرف من أجل أهداف جماعية"
+      },
+      "12": {
+        "es": "la energía se internaliza — actúa tras bambalinas o a través de patrones subconscientes",
+        "pt": "a energia é internalizada — age nos bastidores ou através de padrões subconscientes",
+        "ar": "الطاقة تتجه للداخل — يتصرف خلف الكواليس أو من خلال أنماط لاواعية"
+      }
+    }
   }
 }
