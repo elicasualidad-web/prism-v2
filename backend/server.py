@@ -414,7 +414,12 @@ async def get_my_profile(user=Depends(get_current_user)):
             time_accuracy = "unknown"
     return {
         "user": user, "forces": forces, "pillars": pillars,
-        "chart_meta": chart_meta, "time_accuracy": time_accuracy
+        "chart_meta": chart_meta, "time_accuracy": time_accuracy,
+        "birth_info": {
+            "birth_date": birth_info.get("birth_date") if birth_info else None,
+            "birth_time": birth_info.get("birth_time") if birth_info else None,
+            "city": birth_info.get("city") if birth_info else (user.get("city") if user else None),
+        } if birth_info else None
     }
 
 @api_router.put("/profile/update")
