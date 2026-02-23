@@ -192,7 +192,7 @@ export default function MatchDetail() {
                 className={`rounded-lg gap-2 text-xs ${blocked ? 'border-[#E40303] text-[#E40303]' : 'border-[#EAE5DD] text-[#8C8882]'}`}
               >
                 <ShieldOff className="w-3.5 h-3.5" strokeWidth={1.5} />
-                {blocked ? 'Unblock' : 'Block'}
+                {blocked ? t('match_detail.unblock') : t('match_detail.block')}
               </Button>
             </div>
           </div>
