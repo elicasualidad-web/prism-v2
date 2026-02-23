@@ -100,7 +100,7 @@ export default function MatchDetail() {
           onClick={() => navigate(-1)}
           className="flex items-center gap-2 text-[#5C5852] hover:text-[#2D2A26] mb-8 transition-colors"
         >
-          <ArrowLeft className="w-4 h-4" strokeWidth={1.5} /> Back
+          <ArrowLeft className="w-4 h-4" strokeWidth={1.5} /> {t('match_detail.back')}
         </button>
 
         {/* Header Card */}
