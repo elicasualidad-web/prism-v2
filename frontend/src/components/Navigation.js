@@ -77,10 +77,10 @@ export default function Navigation() {
             const isActive = pathname.startsWith(item.path);
             const Icon = item.icon;
             return (
-              <button key={item.path} data-testid={`nav-${item.label.toLowerCase()}`} onClick={() => navigate(item.path)}
+              <button key={item.path} data-testid={`nav-${t(item.key).toLowerCase()}`} onClick={() => navigate(item.path)}
                 className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${isActive ? 'bg-[#2D2A26] text-[#FAF8F4]' : 'text-[#5C5852] hover:bg-[#F4EFE7] hover:text-[#2D2A26]'}`}>
                 <Icon className="w-4 h-4" strokeWidth={1.5} />
-                {item.label}
+                {t(item.key)}
               </button>
             );
           })}
