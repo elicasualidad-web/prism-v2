@@ -304,6 +304,17 @@ def compute_mechanism_description(chart, forces, name, tone="direct", lang="en")
     mercury_house_mech = PLANET_HOUSE_MECHANISMS.get("Mercury", {}).get(mercury_house, "")
     mars_house_mech = PLANET_HOUSE_MECHANISMS.get("Mars", {}).get(mars_house, "")
 
+    # Translate house mechanisms if available
+    if lang != "en":
+        trans = _load_mech_translations()
+        houses = trans.get("houses", {})
+        t_sun = houses.get("Sun", {}).get(str(sun_house), {}).get(lang)
+        if t_sun: sun_house_mech = t_sun
+        t_merc = houses.get("Mercury", {}).get(str(mercury_house), {}).get(lang)
+        if t_merc: mercury_house_mech = t_merc
+        t_mars = houses.get("Mars", {}).get(str(mars_house), {}).get(lang)
+        if t_mars: mars_house_mech = t_mars
+
     # Template phrases by language
     TPL = {
         "en": {"stress": "When things get hard, {name} {mech}.", "activated": "Under pressure, {mech}.", "energy_drops": "Energy drops under stress — still {mech}, but with less force.", "fallback": "Falls back on what's familiar: {mech}.", "loosens": "Structure loosens when things get heavy — {mech}, but less reliably.", "mentally": "Mentally, {mech}.", "bond": "{name} {mech}.", "core": "At their core: {mech}.", "comm": "Communicates by: {mech}.", "rising": "{lagna} rising. {sun}. When things get hard, {moon}."},
