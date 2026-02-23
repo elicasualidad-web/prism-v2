@@ -165,7 +165,10 @@
     "explore_celebrities": "Explore Celebrities",
     "discover_all": "Discover All",
     "share_signature": "Share Signature",
-    "pending_requests": "Pending Request"
+    "pending_requests": "Pending Request",
+    "connect_to_see": "Connect with people to see them here",
+    "sorted_by_connect": "Sorted by how well you might connect",
+    "celebrities_on": "Celebrities On"
   },
   "match_detail": {
     "back": "Back",
