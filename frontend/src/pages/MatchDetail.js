@@ -223,13 +223,14 @@ export default function MatchDetail() {
                 <div className="flex flex-wrap gap-1.5">
                   {allTypes.filter(t => t.type !== match.primary_match_type && t.type !== match.secondary_match_type && t.type !== match.tertiary_match_type).map(t => (
                     <button key={t.type} onClick={() => setActiveType(t.type)}
-                      className={`px-2.5 py-1 rounded-full text-[10px] transition-all border ${
+                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] transition-all border ${
                         selected === t.type
                           ? 'border-[#2D2A26] bg-[#2D2A26] text-white'
                           : t.qualifies
                             ? 'border-[#EAE5DD] bg-[#FAF8F4] text-[#5C5852] hover:border-[#2D2A26]/40'
                             : 'border-[#EAE5DD] bg-transparent text-[#B0AAA2] hover:text-[#5C5852] hover:border-[#EAE5DD]'
                       }`}>
+                      <ArchetypeSymbol type={t.type} size={11} />
                       {t.type}
                     </button>
                   ))}
