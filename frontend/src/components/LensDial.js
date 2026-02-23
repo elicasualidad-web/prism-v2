@@ -193,7 +193,8 @@ export default function LensDial({ active, onChange, scores, forces, showPanel =
           {hasScores && forces && (
             <details className="group">
               <summary className="text-[9px] text-[#8C8882] hover:text-[#2D2A26] cursor-pointer transition-colors" data-testid={`dial-why-${active}`}>
-                Why this score?</summary>
+                {t('lens.why_this_score')}
+              </summary>
               <div className="mt-2 p-2.5 rounded-lg bg-[#FAF8F4] space-y-1 animate-fade-in">
                 {lens.drivers.map(d => (
                   <div key={d.planet} className="flex items-center justify-between">
