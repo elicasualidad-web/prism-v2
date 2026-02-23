@@ -207,7 +207,7 @@ export default function Compass() {
             {/* ═══ RIGHT: Insight Dock ═══ */}
             <div className="space-y-3">
               {/* Context-aware insight */}
-              <InsightDock insight={selectionInsight} members={members} positions={positions} user={user} navigate={navigate} />
+              <InsightDock insight={selectionInsight} members={members} positions={positions} user={user} navigate={navigate} onInviteGhost={handleInviteGhost} />
 
               {/* Add person — ghost invite as primary CTA */}
               <div className="space-y-2">
