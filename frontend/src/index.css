@@ -198,6 +198,27 @@ body::before {
 .dark polygon[stroke="#EAE5DD"] { stroke: #2A2E35 !important; }
 
 /* Dark mode: fix inline colored backgrounds with opacity */
+
+/* RTL Support for Arabic and Hebrew */
+[dir="rtl"] { direction: rtl; text-align: right; }
+[dir="rtl"] .text-left { text-align: right; }
+[dir="rtl"] .text-right { text-align: left; }
+[dir="rtl"] .ml-auto { margin-left: unset; margin-right: auto; }
+[dir="rtl"] .mr-auto { margin-right: unset; margin-left: auto; }
+[dir="rtl"] .pl-1, [dir="rtl"] .pl-2, [dir="rtl"] .pl-3, [dir="rtl"] .pl-4, [dir="rtl"] .pl-8 { padding-left: 0; padding-right: inherit; }
+[dir="rtl"] .pr-1, [dir="rtl"] .pr-2, [dir="rtl"] .pr-3, [dir="rtl"] .pr-4 { padding-right: 0; padding-left: inherit; }
+[dir="rtl"] .ml-1, [dir="rtl"] .ml-2, [dir="rtl"] .ml-3, [dir="rtl"] .ml-8 { margin-left: 0; margin-right: inherit; }
+[dir="rtl"] .mr-1, [dir="rtl"] .mr-2, [dir="rtl"] .mr-3 { margin-right: 0; margin-left: inherit; }
+[dir="rtl"] .left-0 { left: unset; right: 0; }
+[dir="rtl"] .right-0 { right: unset; left: 0; }
+[dir="rtl"] .border-l { border-left: none; border-right: 1px solid; border-right-color: inherit; }
+[dir="rtl"] .border-r { border-right: none; border-left: 1px solid; border-left-color: inherit; }
+[dir="rtl"] .border-l-2 { border-left: none; border-right: 2px solid; border-right-color: inherit; }
+[dir="rtl"] .rounded-l-full { border-radius: 0 9999px 9999px 0; }
+[dir="rtl"] .rounded-r-full { border-radius: 9999px 0 0 9999px; }
+[dir="rtl"] .flex-row { flex-direction: row-reverse; }
+[dir="rtl"] .space-x-1 > :not(:first-child), [dir="rtl"] .space-x-2 > :not(:first-child) { margin-left: 0; margin-right: 0.25rem; }
+[dir="rtl"] .gap-1, [dir="rtl"] .gap-2, [dir="rtl"] .gap-3 { direction: rtl; }
 .dark [style*="backgroundColor: #FAF8F4"],
 .dark [style*="background-color: #FAF8F4"] { background-color: var(--prism-surface) !important; }
 
