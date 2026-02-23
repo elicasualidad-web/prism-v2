@@ -24,6 +24,7 @@ const SORT_OPTIONS = [
 
 export default function Discover() {
   const { user } = useAuth();
+  const { t } = useI18n();
   const navigate = useNavigate();
   const [matches, setMatches] = useState([]);
   const [loading, setLoading] = useState(true);
