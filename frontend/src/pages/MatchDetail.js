@@ -233,7 +233,7 @@ export default function MatchDetail() {
                             : 'border-[#EAE5DD] bg-transparent text-[#B0AAA2] hover:text-[#5C5852] hover:border-[#EAE5DD]'
                       }`}>
                       <ArchetypeSymbol type={t.type} size={11} />
-                      {t.type}
+                      {(data.match_types_display && data.match_types_display[t.type]) || t.type}
                     </button>
                   ))}
                 </div>
