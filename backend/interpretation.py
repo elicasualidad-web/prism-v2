@@ -650,8 +650,8 @@ def render_report(
     bonding_b = _build_bonding_lines(chart=chart_b, forces=pf_b, name=nameB, seed_base=seed_base, user_id=person_b["user_id"], tone=tone, lang=lang)
     stress_a = _build_stress_lines(attach_a, seed_base, person_a["user_id"], chart=chart_a, forces=pf_a, name=nameA, tone=tone, lang=lang)
     stress_b = _build_stress_lines(attach_b, seed_base, person_b["user_id"], chart=chart_b, forces=pf_b, name=nameB, tone=tone, lang=lang)
-    attach_line_a = _build_attachment_line(attach_a, seed_base, person_a["user_id"])
-    attach_line_b = _build_attachment_line(attach_b, seed_base, person_b["user_id"])
+    attach_line_a = _build_attachment_line(attach_a, seed_base, person_a["user_id"], lang=lang)
+    attach_line_b = _build_attachment_line(attach_b, seed_base, person_b["user_id"], lang=lang)
 
     section_psych = {
         "id": "psych_core",
