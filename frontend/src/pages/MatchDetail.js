@@ -618,7 +618,7 @@ function DeeperPatternReader({ dp, nameA, nameB, onClose }) {
         </div>
 
         <div className="text-center pb-8">
-          <button onClick={onClose} className="text-sm text-[#8C8882] hover:text-[#2D2A26] transition-colors">Back to {nameA} × {nameB}</button>
+          <button onClick={onClose} className="text-sm text-[#8C8882] hover:text-[#2D2A26] transition-colors">{t('deeper.back_to')} {nameA} × {nameB}</button>
         </div>
       </div>
     </div>
