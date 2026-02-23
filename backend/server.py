@@ -44,27 +44,50 @@ def _ct(lang: str, section: str, key: str, fallback: str = "") -> str:
 
 
 def _translate_honest(text: str, lang: str) -> str:
-    """Try to find a translated version of the honest_truth. If not, return original."""
+    """Try to find a translated version of the honest_truth via substring matching."""
     if lang == "en" or not text:
         return text
     honest = _COMPAT_TRANS.get(lang, {}).get("honest", {})
-    # Find which key matches this text by checking against English
-    en_honest = _COMPAT_TRANS.get("en", {}).get("honest", {}) if "en" in _COMPAT_TRANS else {}
-    for k, v in en_honest.items():
-        if isinstance(v, str) and (text.startswith(v[:30]) or v[:30] in text):
-            return honest.get(k, text)
+    # Pattern matching against known English phrases
+    EN_PATTERNS = {
+        "heat_held": ["real heat here", "enough underneath to hold"],
+        "pull_structure": ["real potential", "real thing", "have the pull"],
+        "energy_no_ground": ["energy between", "survive a real test"],
+        "friction_no_repair": ["tension between", "isn't going to resolve"],
+        "high_similarity": ["understand each other easily", "avoid the same hard"],
+        "solid_quiet": ["solid but quiet", "slowly stop reaching"],
+        "ground_no_spark": ["spark isn't", "needs to be lit"],
+        "power_imbalance": ["carrying more", "carrying more than"],
+        "fallback": ["enough here", "run on autopilot", "could work"],
+    }
+    text_lower = text.lower()
+    for k, patterns in EN_PATTERNS.items():
+        if any(p.lower() in text_lower for p in patterns):
+            translated = honest.get(k, "")
+            if translated:
+                # Replace {A} and {B} placeholders if present
+                from re import sub
+                translated = sub(r'\{A\}', '', sub(r'\{B\}', '', translated)).strip()
+                return translated
     return text
 
 
 def _translate_power(text: str, lang: str) -> str:
-    """Try to find a translated version of the power_dynamic. If not, return original."""
+    """Try to find a translated version of the power_dynamic text."""
     if lang == "en" or not text:
         return text
     pd = _COMPAT_TRANS.get(lang, {}).get("power_dynamic", {})
-    en_pd = _COMPAT_TRANS.get("en", {}).get("power_dynamic", {}) if "en" in _COMPAT_TRANS else {}
-    for k, v in en_pd.items():
-        if isinstance(v, str) and (text.startswith(v[:20]) or v[:20] in text):
-            return pd.get(k, text)
+    EN_PATTERNS = {
+        "even": ["even.", "neither person dominates", "neither dominates"],
+        "slight": ["slight tilt", "might lead more often"],
+        "uneven": ["uneven.", "one person likely sets", "adapts to keep peace"],
+    }
+    text_lower = text.lower()
+    for k, patterns in EN_PATTERNS.items():
+        if any(p.lower() in text_lower for p in patterns):
+            translated = pd.get(k, "")
+            if translated:
+                return translated
     return text
 
 mongo_url = os.environ['MONGO_URL']
