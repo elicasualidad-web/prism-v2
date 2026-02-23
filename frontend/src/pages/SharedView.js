@@ -349,7 +349,7 @@ export default function SharedView() {
 
         {/* Three choices */}
         <div className="space-y-3 mb-8 animate-fade-in">
-          <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#8C8882] text-center mb-2">What do you want to do?</p>
+          <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#8C8882] text-center mb-2">{t('invite.what_do_you_want')}</p>
 
           {!showRegForm ? (
             <button onClick={() => setShowRegForm(true)} data-testid="invite-claim"
