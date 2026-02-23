@@ -916,23 +916,23 @@ async def get_compatibility(target_user_id: str, user=Depends(get_current_user),
 
     # Honest truth — friend who sees clearly
     if activ >= 65 and contain >= 65:
-        honest = f"There's real heat here — and enough underneath to hold it. {my_name} and {their_name} don't need to be careful. They need to be intentional."
+        honest = _ct(user_lang, "honest", "heat_held", f"There's real heat here — and enough underneath to hold it. {my_name} and {their_name} don't need to be careful. They need to be intentional.").replace("{A}", my_name).replace("{B}", their_name)
     elif activ >= 65 and contain < 40:
-        honest = f"The energy between {my_name} and {their_name} is obvious. Whether it can survive a real test isn't. Build the ground before you test the ceiling."
+        honest = _ct(user_lang, "honest", "energy_no_ground", f"The energy between {my_name} and {their_name} is obvious. Whether it can survive a real test isn't. Build the ground before you test the ceiling.").replace("{A}", my_name).replace("{B}", their_name)
     elif att >= 70 and stab >= 65 and rep >= 60:
-        honest = f"This could be the real thing. {my_name} and {their_name} have the pull and the structure. Most people don't get both."
+        honest = _ct(user_lang, "honest", "pull_structure", f"This could be the real thing. {my_name} and {their_name} have the pull and the structure. Most people don't get both.").replace("{A}", my_name).replace("{B}", their_name)
     elif fric >= 55 and rep < 45:
-        honest = f"There's tension between {my_name} and {their_name} that isn't going to resolve on its own. Without naming it, it becomes the whole relationship."
+        honest = _ct(user_lang, "honest", "friction_no_repair", f"There's tension between {my_name} and {their_name} that isn't going to resolve on its own. Without naming it, it becomes the whole relationship.").replace("{A}", my_name).replace("{B}", their_name)
     elif sim >= 80:
-        honest = f"{my_name} and {their_name} understand each other easily. That's a gift — until it means you both avoid the same hard conversation."
+        honest = _ct(user_lang, "honest", "high_similarity", f"{my_name} and {their_name} understand each other easily. That's a gift — until it means you both avoid the same hard conversation.").replace("{A}", my_name).replace("{B}", their_name)
     elif att < 40 and stab >= 60:
-        honest = f"This is solid but quiet. {my_name} and {their_name} won't crash. But they might slowly stop reaching for each other."
+        honest = _ct(user_lang, "honest", "solid_quiet", f"This is solid but quiet. {my_name} and {their_name} won't crash. But they might slowly stop reaching for each other.").replace("{A}", my_name).replace("{B}", their_name)
     elif contain >= 70 and activ < 30:
-        honest = f"The foundation is there. The spark isn't. {my_name} and {their_name} have something worth building on — but it needs to be lit, not just maintained."
+        honest = _ct(user_lang, "honest", "ground_no_spark", f"The foundation is there. The spark isn't. {my_name} and {their_name} have something worth building on — but it needs to be lit, not just maintained.").replace("{A}", my_name).replace("{B}", their_name)
     elif pi >= 45:
-        honest = f"One of you is carrying more than the other. That works for a while. It doesn't work forever."
+        honest = _ct(user_lang, "honest", "power_imbalance", "One of you is carrying more than the other. That works for a while. It doesn't work forever.")
     else:
-        honest = f"This could work. There's enough here. But it won't run on autopilot — it'll need intention from both of you."
+        honest = _ct(user_lang, "honest", "fallback", f"This could work. There's enough here. But it won't run on autopilot — it'll need intention from both of you.").replace("{A}", my_name).replace("{B}", their_name)
 
     # Micro-mechanics — numerical signals for the engine view
     closeness_gap = abs(traits_a.get("BondingDepth", 50) - traits_b.get("BondingDepth", 50))
