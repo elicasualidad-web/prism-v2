@@ -396,8 +396,12 @@ def _build_bonding_lines(traits: dict, user_id: str, seed_base: str) -> list:
     return lines
 
 
-def _build_stress_lines(attachment: str, seed_base: str, user_id: str) -> list:
-    """Pick 2-3 stress lines by attachment label."""
+def _build_stress_lines(attachment: str, seed_base: str, user_id: str, chart=None, forces=None, name="") -> list:
+    """Build stress lines — chart-aware if data available, else fall back to templates."""
+    if chart and forces and name:
+        mechs = compute_mechanism_description(chart, forces, name)
+        return mechs.get("stress_lines", [])
+    # Fallback to generic templates
     options = _LIB.get("persona", {}).get("stress_lines", {}).get(attachment, [])
     if not options:
         return []
@@ -405,7 +409,6 @@ def _build_stress_lines(attachment: str, seed_base: str, user_id: str) -> list:
     for i, opt in enumerate(options[:3]):
         seed = _make_seed(seed_base, user_id, "stress", str(i))
         lines.append(_pick_one([opt] if isinstance(opt, str) else options, seed))
-    # Deduplicate
     seen = set()
     unique = []
     for l in lines:
@@ -413,6 +416,22 @@ def _build_stress_lines(attachment: str, seed_base: str, user_id: str) -> list:
             seen.add(l)
             unique.append(l)
     return unique[:3]
+
+
+def _build_bonding_lines(chart=None, forces=None, name="", seed_base="", user_id="") -> list:
+    """Build bonding lines — chart-aware if data available."""
+    if chart and forces and name:
+        mechs = compute_mechanism_description(chart, forces, name)
+        return mechs.get("bonding_lines", [])
+    # Fallback
+    options = _LIB.get("persona", {}).get("bonding_lines", [])
+    if not options:
+        return []
+    lines = []
+    for i in range(min(3, len(options))):
+        seed = _make_seed(seed_base, user_id, "bond", str(i))
+        lines.append(_pick_one(options, seed))
+    return lines[:3]
 
 
 def _build_attachment_line(attachment: str, seed_base: str, user_id: str) -> str:
