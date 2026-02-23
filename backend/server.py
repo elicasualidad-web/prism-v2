@@ -1515,6 +1515,7 @@ async def get_interpretation(target_user_id: str, user=Depends(get_current_user)
         "user_id": target_user_id,
         "display_name": target_user.get("display_name", target_user.get("name", "")),
         "planet_force": forces_b,
+        "chart": chart_b,
         "pillars": {
             "intimacy": target_pillars.get("intimacy_index", 50) if target_pillars else 50,
             "friendship": target_pillars.get("friendship_index", 50) if target_pillars else 50,
