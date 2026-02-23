@@ -22,6 +22,7 @@ export default function Navigation() {
   const [notifs, setNotifs] = useState([]);
   const [showNotifs, setShowNotifs] = useState(false);
   const ref = useRef(null);
+  const { dark, toggle } = useTheme();
 
   useEffect(() => {
     api.getNotifications(10).then(d => {
