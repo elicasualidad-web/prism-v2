@@ -953,7 +953,7 @@ async def get_compatibility(target_user_id: str, user=Depends(get_current_user))
     result["deeper_patterns"] = {
         "attachment_a": {"label": ATTACH_LABELS.get(att_a, att_a), "description": ATTACH_DESC.get(att_a, ""), "raw": att_a, "stress": ATTACH_STRESS.get(att_a, "")},
         "attachment_b": {"label": ATTACH_LABELS.get(att_b, att_b), "description": ATTACH_DESC.get(att_b, ""), "raw": att_b, "stress": ATTACH_STRESS.get(att_b, "")},
-        "loop_type": {"type": lt["type"], "description": LOOP_DESC.get(lt["type"], ""), "stress": LOOP_STRESS.get(lt["type"], "")},
+        "loop_type": {"type": lt["type"], "display": t_loop(lt["type"], user_lang), "description": LOOP_DESC.get(lt["type"], ""), "stress": LOOP_STRESS.get(lt["type"], "")},
         "power_dynamic": power_text,
         "power_balance": round(pi, 1),
         "what_strengthens": strengths,
