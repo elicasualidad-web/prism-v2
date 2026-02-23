@@ -285,9 +285,9 @@ export default function SharedView() {
                   <p className="text-center text-lg font-light text-[#2D2A26] leading-relaxed max-w-sm mx-auto">{r.honest_truth}</p>
                   {r.mechanics && (
                     <div className="flex justify-center gap-4 text-[8px] font-mono text-[#8C8882] mt-3">
-                      <span>Pull <span className="text-[#E40303]">{r.mechanics.attraction}</span></span>
-                      <span>Friction <span className="text-[#FF8C00]">{r.mechanics.friction}</span></span>
-                      <span>Ground <span className="text-[#2D9B2D]">{r.mechanics.stability}</span></span>
+                      <span>{t('invite.pull_label')} <span className="text-[#E40303]">{r.mechanics.attraction}</span></span>
+                      <span>{t('invite.friction_label')} <span className="text-[#FF8C00]">{r.mechanics.friction}</span></span>
+                      <span>{t('invite.ground_label')} <span className="text-[#2D9B2D]">{r.mechanics.stability}</span></span>
                     </div>
                   )}
                 </div>
