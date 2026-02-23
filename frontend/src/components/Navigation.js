@@ -66,7 +66,7 @@ export default function Navigation() {
     <nav className="sticky top-0 z-50 bg-[#F6F3ED]/80 backdrop-blur-md border-b border-[#EAE5DD]" data-testid="main-nav">
       <div className="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between">
         <button data-testid="nav-logo" onClick={() => navigate('/dashboard')} className="flex items-center gap-2 hover:opacity-80 transition-opacity">
-          <img src="https://customer-assets.emergentagent.com/job_78377fb4-d020-439f-9801-f81b39bfd530/artifacts/j67l1qzq_image.png" alt="Prism" className="h-8 w-8 object-contain rounded-lg" />
+          <img src="https://customer-assets.emergentagent.com/job_78377fb4-d020-439f-9801-f81b39bfd530/artifacts/xs7iy8hw_image.png" alt="Prism" className="h-8 w-8 object-contain rounded-lg" />
           <span className="text-sm font-medium tracking-[0.25em] uppercase text-[#2D2A26] font-mono">Prism</span>
         </button>
 
