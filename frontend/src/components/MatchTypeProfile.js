@@ -3,6 +3,7 @@
  * Shows: accent halo, tagline, radial meters, feels like, struggles, healthy tips, tone.
  */
 import ArchetypeSymbol from './ArchetypeSymbol';
+import { useI18n } from '../contexts/I18nContext';
 
 const ACCENT_MAP = {
   blush: '#F4B6B6', peach: '#F6C8A8', butter: '#F6E6A8', sage: '#BFD8C1',
