@@ -18,10 +18,13 @@ export default function Connections() {
   const [conversations, setConversations] = useState([]);
   const [activeConv, setActiveConv] = useState(null);
   const [messages, setMessages] = useState([]);
+  const [context, setContext] = useState(null);
   const [newMsg, setNewMsg] = useState('');
   const [sending, setSending] = useState(false);
   const [loading, setLoading] = useState(true);
   const [defaultTab, setDefaultTab] = useState('messages');
+  const [repairMode, setRepairMode] = useState(false);
+  const [showReflect, setShowReflect] = useState(false);
   const messagesEnd = useRef(null);
 
   const load = async () => {
