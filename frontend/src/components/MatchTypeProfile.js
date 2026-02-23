@@ -28,9 +28,12 @@ function RadialMeter({ label, value, color, size = 72 }) {
   );
 }
 
-export default function MatchTypeProfile({ matchInfo, matchName }) {
+export default function MatchTypeProfile({ matchInfo, matchName, typeKey }) {
   const { t } = useI18n();
   if (!matchInfo || !matchName) return null;
+
+  // Use typeKey (English) for symbol lookup, matchName (translated) for display
+  const symbolKey = typeKey || matchName;
 
   const accent = matchInfo.accent || ACCENT_MAP[matchInfo.color] || '#EAE5DD';
   const meters = matchInfo.meters || { ease: 50, growth: 50, stability: 50 };
