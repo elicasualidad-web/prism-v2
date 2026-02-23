@@ -15,11 +15,11 @@ import { Search, SlidersHorizontal } from 'lucide-react';
 const MODE_MAP = { closeness: 'intimacy', friendship: 'friendship', build: 'collaboration' };
 const REVERSE_MAP = { intimacy: 'closeness', friendship: 'friendship', collaboration: 'build' };
 
-const SORT_OPTIONS = [
-  { key: 'overall', label: 'Best Overall', desc: 'Balanced across all signals' },
-  { key: 'chemistry', label: 'High Chemistry', desc: 'Strongest pull' },
-  { key: 'low_friction', label: 'Lowest Friction', desc: 'Smoothest dynamic' },
-  { key: 'best_repair', label: 'Best Repair', desc: 'Strongest recovery' },
+const SORT_OPTIONS_KEYS = [
+  { key: 'overall', labelKey: 'discover.best_overall' },
+  { key: 'chemistry', labelKey: 'discover.high_chemistry' },
+  { key: 'low_friction', labelKey: 'discover.lowest_friction' },
+  { key: 'best_repair', labelKey: 'discover.best_repair' },
 ];
 
 export default function Discover() {
