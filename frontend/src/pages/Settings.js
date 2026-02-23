@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { api } from '../lib/api';
 import Navigation from '../components/Navigation';
@@ -7,17 +7,21 @@ import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
 import { Textarea } from '../components/ui/textarea';
-import { LogOut, Save, ShieldOff } from 'lucide-react';
+import { LogOut, Save, ShieldOff, Camera, X, Plus } from 'lucide-react';
 import { toast } from 'sonner';
 
 export default function Settings() {
-  const { user, logout } = useAuth();
+  const { user, logout, refreshUser } = useAuth();
   const [displayName, setDisplayName] = useState('');
   const [primaryMode, setPrimaryMode] = useState('intimacy');
   const [exposureLevel, setExposureLevel] = useState('dynamics');
   const [bio, setBio] = useState('');
+  const [interests, setInterests] = useState([]);
+  const [newInterest, setNewInterest] = useState('');
+  const [photos, setPhotos] = useState([]);
   const [saving, setSaving] = useState(false);
   const [blockedUsers, setBlockedUsers] = useState([]);
+  const fileRef = useRef(null);
 
   useEffect(() => {
     if (user) {
@@ -25,6 +29,8 @@ export default function Settings() {
       setPrimaryMode(user.primary_mode || 'intimacy');
       setExposureLevel(user.exposure_level || 'dynamics');
       setBio(user.bio || '');
+      setInterests(user.interests || []);
+      setPhotos(user.photos || []);
     }
     api.getBlockedUsers().then(setBlockedUsers).catch(() => {});
   }, [user]);
@@ -32,118 +38,205 @@ export default function Settings() {
   const handleSave = async () => {
     setSaving(true);
     try {
-      await api.updateProfile({ display_name: displayName, primary_mode: primaryMode, exposure_level: exposureLevel, bio });
+      await api.updateProfile({ display_name: displayName, primary_mode: primaryMode, exposure_level: exposureLevel, bio, interests });
       toast.success('Profile updated');
+      if (refreshUser) refreshUser();
     } catch (e) { toast.error(e.message); }
     finally { setSaving(false); }
   };
 
-  const handleUnblock = async (userId) => {
+  const handlePhotoUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (file.size > 2 * 1024 * 1024) { toast.error('Max 2MB'); return; }
+    const reader = new FileReader();
+    reader.onload = async () => {
+      try {
+        const r = await api.uploadPhoto(reader.result);
+        setPhotos(r.photos);
+        toast.success('Photo added');
+      } catch (e) { toast.error(e.message); }
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleRemovePhoto = async (idx) => {
     try {
-      await api.unblockUser(userId);
-      setBlockedUsers(prev => prev.filter(u => u.user_id !== userId));
-      toast.success('User unblocked');
+      const r = await api.removePhoto(idx);
+      setPhotos(r.photos);
     } catch (e) { toast.error(e.message); }
+  };
+
+  const handleProfilePicChange = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async () => {
+      try {
+        await api.updateProfile({ picture: reader.result });
+        toast.success('Profile picture updated');
+        if (refreshUser) refreshUser();
+      } catch (e) { toast.error(e.message); }
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const addInterest = () => {
+    const t = newInterest.trim();
+    if (t && !interests.includes(t) && interests.length < 20) {
+      setInterests([...interests, t]);
+      setNewInterest('');
+    }
+  };
+
+  const handleUnblock = async (userId) => {
+    await api.unblockUser(userId);
+    setBlockedUsers(prev => prev.filter(u => u.user_id !== userId));
+    toast.success('Unblocked');
   };
 
   return (
     <div className="min-h-screen bg-[#F6F3ED]" data-testid="settings-page">
       <Navigation />
       <main className="max-w-2xl mx-auto px-6 py-8">
-        <h1 className="text-4xl font-normal text-[#2D2A26] tracking-tight mb-8 animate-fade-in">Settings</h1>
+        <h1 className="text-4xl font-normal text-[#2D2A26] tracking-tight mb-8">Settings</h1>
 
-        <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-8 prism-shadow space-y-6 animate-fade-in-delay-1">
-          <div>
-            <div className="flex items-center gap-4 mb-6">
-              <div className="w-16 h-16 rounded-2xl overflow-hidden border border-[#EAE5DD]">
-                {user?.picture ? (
-                  <img src={user.picture} alt="" className="w-full h-full object-cover" />
-                ) : (
-                  <div className="w-full h-full bg-[#F4EFE7] flex items-center justify-center text-xl text-[#8C8882]">{user?.name?.charAt(0)}</div>
-                )}
+        <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-8 prism-shadow space-y-6">
+          {/* Profile picture */}
+          <div className="flex items-center gap-5">
+            <div className="relative group">
+              <div className="w-20 h-20 rounded-2xl overflow-hidden border border-[#EAE5DD]">
+                {user?.picture ? <img src={user.picture} alt="" className="w-full h-full object-cover" />
+                  : <div className="w-full h-full bg-[#F4EFE7] flex items-center justify-center text-2xl text-[#8C8882]">{user?.name?.charAt(0)}</div>}
               </div>
-              <div>
-                <p className="font-medium text-[#2D2A26]">{user?.name}</p>
-                <p className="text-sm text-[#8C8882]">{user?.email}</p>
-              </div>
+              <label className="absolute inset-0 flex items-center justify-center bg-black/30 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
+                <Camera className="w-5 h-5 text-white" strokeWidth={1.5} />
+                <input type="file" accept="image/*" className="hidden" onChange={handleProfilePicChange} />
+              </label>
+            </div>
+            <div>
+              <p className="font-medium text-[#2D2A26]">{user?.name}</p>
+              <p className="text-sm text-[#8C8882]">{user?.email}</p>
+              <p className="text-[10px] text-[#8C8882] mt-1">Hover picture to change</p>
             </div>
           </div>
 
+          {/* Display name */}
           <div>
             <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">Display Name</Label>
-            <Input data-testid="settings-display-name" value={displayName} onChange={e => setDisplayName(e.target.value)} className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg" />
+            <Input value={displayName} onChange={e => setDisplayName(e.target.value)} className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg" />
           </div>
 
+          {/* Bio */}
           <div>
             <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">Bio</Label>
-            <Textarea data-testid="settings-bio" value={bio} onChange={e => setBio(e.target.value)} placeholder="A brief reflection..." className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg min-h-[80px]" />
+            <Textarea value={bio} onChange={e => setBio(e.target.value)} placeholder="A brief reflection..." className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg min-h-[80px]" />
           </div>
 
+          {/* Interests */}
           <div>
-            <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">Primary Discovery Mode</Label>
-            <Select value={primaryMode} onValueChange={setPrimaryMode}>
-              <SelectTrigger data-testid="settings-mode" className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg"><SelectValue /></SelectTrigger>
-              <SelectContent className="bg-[#FAF8F4] border-[#EAE5DD]">
-                <SelectItem value="intimacy">Intimacy</SelectItem>
-                <SelectItem value="friendship">Friendship</SelectItem>
-                <SelectItem value="collaboration">Collaboration</SelectItem>
-              </SelectContent>
-            </Select>
+            <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">Interests</Label>
+            <div className="flex flex-wrap gap-2 mb-2">
+              {interests.map((int, i) => (
+                <span key={i} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs bg-[#F4EFE7] text-[#2D2A26] border border-[#EAE5DD]">
+                  {int}
+                  <button onClick={() => setInterests(interests.filter((_, j) => j !== i))} className="text-[#8C8882] hover:text-[#E40303]">
+                    <X className="w-3 h-3" strokeWidth={2} />
+                  </button>
+                </span>
+              ))}
+            </div>
+            <div className="flex gap-2">
+              <Input value={newInterest} onChange={e => setNewInterest(e.target.value)} placeholder="Add interest..."
+                className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-sm flex-1"
+                onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); addInterest(); } }} />
+              <Button onClick={addInterest} variant="outline" size="sm" className="border-[#EAE5DD] rounded-lg">
+                <Plus className="w-4 h-4" strokeWidth={1.5} />
+              </Button>
+            </div>
           </div>
 
+          {/* Photos */}
           <div>
-            <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">Exposure Level</Label>
-            <Select value={exposureLevel} onValueChange={setExposureLevel}>
-              <SelectTrigger data-testid="settings-exposure" className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg"><SelectValue /></SelectTrigger>
-              <SelectContent className="bg-[#FAF8F4] border-[#EAE5DD]">
-                <SelectItem value="ghost">Ghost — Minimal visibility</SelectItem>
-                <SelectItem value="vibe">Vibe — Behavioral tendencies visible</SelectItem>
-                <SelectItem value="dynamics">Dynamics — Full derived intelligence</SelectItem>
-              </SelectContent>
-            </Select>
+            <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">Photos ({photos.length}/5)</Label>
+            <div className="flex gap-3 flex-wrap">
+              {photos.map((p, i) => (
+                <div key={i} className="relative w-20 h-20 rounded-xl overflow-hidden border border-[#EAE5DD] group">
+                  <img src={p} alt="" className="w-full h-full object-cover" />
+                  <button onClick={() => handleRemovePhoto(i)}
+                    className="absolute top-1 right-1 w-5 h-5 bg-black/50 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                    <X className="w-3 h-3 text-white" strokeWidth={2} />
+                  </button>
+                </div>
+              ))}
+              {photos.length < 5 && (
+                <label className="w-20 h-20 rounded-xl border-2 border-dashed border-[#EAE5DD] flex items-center justify-center cursor-pointer hover:border-[#2D2A26]/30 transition-colors">
+                  <Plus className="w-5 h-5 text-[#8C8882]" strokeWidth={1.5} />
+                  <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={handlePhotoUpload} />
+                </label>
+              )}
+            </div>
           </div>
 
-          <div className="flex gap-3 pt-4">
-            <Button data-testid="settings-save-btn" onClick={handleSave} disabled={saving} className="flex-1 bg-[#2D2A26] text-[#FAF8F4] rounded-lg gap-2">
-              <Save className="w-4 h-4" strokeWidth={1.5} /> {saving ? 'Saving...' : 'Save Changes'}
+          {/* Mode + Exposure */}
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">Discovery Mode</Label>
+              <Select value={primaryMode} onValueChange={setPrimaryMode}>
+                <SelectTrigger className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg"><SelectValue /></SelectTrigger>
+                <SelectContent className="bg-[#FAF8F4] border-[#EAE5DD]">
+                  <SelectItem value="intimacy">Intimacy</SelectItem>
+                  <SelectItem value="friendship">Friendship</SelectItem>
+                  <SelectItem value="collaboration">Collaboration</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div>
+              <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">Exposure</Label>
+              <Select value={exposureLevel} onValueChange={setExposureLevel}>
+                <SelectTrigger className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg"><SelectValue /></SelectTrigger>
+                <SelectContent className="bg-[#FAF8F4] border-[#EAE5DD]">
+                  <SelectItem value="ghost">Ghost</SelectItem>
+                  <SelectItem value="vibe">Vibe</SelectItem>
+                  <SelectItem value="dynamics">Dynamics</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+
+          {/* Save + Logout */}
+          <div className="flex gap-3 pt-2">
+            <Button onClick={handleSave} disabled={saving} className="flex-1 bg-[#2D2A26] text-[#FAF8F4] rounded-lg gap-2">
+              <Save className="w-4 h-4" strokeWidth={1.5} /> {saving ? 'Saving...' : 'Save'}
             </Button>
-            <Button data-testid="settings-logout-btn" variant="outline" onClick={logout} className="border-[#EAE5DD] rounded-lg gap-2 text-[#5C5852]">
+            <Button variant="outline" onClick={logout} className="border-[#EAE5DD] rounded-lg gap-2 text-[#5C5852]">
               <LogOut className="w-4 h-4" strokeWidth={1.5} /> Sign Out
             </Button>
           </div>
         </div>
 
-        {/* Blocked Users */}
-        <div className="mt-6 bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 prism-shadow" data-testid="blocked-users-section">
+        {/* Blocked users */}
+        <div className="mt-6 bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 prism-shadow">
           <div className="flex items-center gap-2 mb-4">
             <ShieldOff className="w-4 h-4 text-[#8C8882]" strokeWidth={1.5} />
             <h3 className="text-sm font-medium text-[#2D2A26]">Blocked Users</h3>
           </div>
-          {blockedUsers.length === 0 ? (
-            <p className="text-sm text-[#8C8882]">No blocked users.</p>
-          ) : (
-            <div className="space-y-3">
+          {blockedUsers.length === 0 ? <p className="text-sm text-[#8C8882]">No blocked users.</p> : (
+            <div className="space-y-2">
               {blockedUsers.map(u => (
-                <div key={u.user_id} className="flex items-center justify-between py-2 border-b border-[#EAE5DD] last:border-0" data-testid={`blocked-user-${u.user_id}`}>
-                  <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg overflow-hidden border border-[#EAE5DD] bg-[#F4EFE7] flex items-center justify-center text-xs text-[#8C8882]">
-                      {u.picture ? <img src={u.picture} alt="" className="w-full h-full object-cover" /> : u.display_name?.charAt(0)}
-                    </div>
-                    <span className="text-sm text-[#2D2A26]">{u.display_name}</span>
-                  </div>
-                  <Button variant="outline" size="sm" onClick={() => handleUnblock(u.user_id)} className="text-xs border-[#EAE5DD] rounded-lg" data-testid={`unblock-${u.user_id}`}>
-                    Unblock
-                  </Button>
+                <div key={u.user_id} className="flex items-center justify-between py-2 border-b border-[#EAE5DD] last:border-0">
+                  <span className="text-sm text-[#2D2A26]">{u.display_name}</span>
+                  <Button variant="outline" size="sm" onClick={() => handleUnblock(u.user_id)} className="text-xs border-[#EAE5DD] rounded-lg">Unblock</Button>
                 </div>
               ))}
             </div>
           )}
         </div>
 
-        {/* Privacy Notice */}
+        {/* Privacy */}
         <div className="mt-6 bg-[#F4EFE7] border border-[#EAE5DD] rounded-xl p-6 text-sm text-[#5C5852]">
           <p className="font-medium text-[#2D2A26] mb-2">Privacy & Data</p>
-          <p>Your raw birth data is encrypted at rest (AES-256) and never shared. Only derived behavioral intelligence is visible to others, controlled by your exposure settings.</p>
+          <p>Your raw birth data is encrypted at rest (AES-256) and never shared. Only derived behavioral intelligence is visible to others.</p>
         </div>
       </main>
     </div>
