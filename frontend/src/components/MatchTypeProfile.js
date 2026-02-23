@@ -29,6 +29,7 @@ function RadialMeter({ label, value, color, size = 72 }) {
 }
 
 export default function MatchTypeProfile({ matchInfo, matchName }) {
+  const { t } = useI18n();
   if (!matchInfo || !matchName) return null;
 
   const accent = matchInfo.accent || ACCENT_MAP[matchInfo.color] || '#EAE5DD';
