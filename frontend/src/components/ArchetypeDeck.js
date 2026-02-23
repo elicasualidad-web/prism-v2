@@ -65,7 +65,7 @@ export default function ArchetypeDeck() {
                   <div className="flex gap-0.5 mb-2">
                     {[d.meters.a, d.meters.f, d.meters.s, d.meters.r, d.meters.si, d.meters.b, d.meters.al, d.meters.ac || 50, d.meters.co || 50].map((v, j) => (
                       <div key={j} className="flex-1 h-1.5 bg-[#EAE5DD] rounded-full overflow-hidden">
-                        <div className="h-full rounded-full" style={{ width: `${v}%`, backgroundColor: ['#E10600','#FF5A00','#7ED321','#00C2D1','#6A00FF','#E10098','#FFD400','#2E5BFF','#00A651'][j] }} />
+                        <div className="h-full rounded-full" style={{ width: `${v}%`, backgroundColor: ['#E10600','#FF5A00','#FFD400','#7ED321','#00A651','#00C2D1','#2E5BFF','#6A00FF','#E10098'][j] }} />
                       </div>
                     ))}
                   </div>
