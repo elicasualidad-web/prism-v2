@@ -32,6 +32,7 @@ export default function Settings() {
       setUsername(user.username || '');
       setPrimaryMode(user.primary_mode || 'intimacy');
       setExposureLevel(user.exposure_level || 'dynamics');
+      setTone(user.tone || 'direct');
       setBio(user.bio || '');
       setInterests(user.interests || []);
       setPhotos(user.photos || []);
