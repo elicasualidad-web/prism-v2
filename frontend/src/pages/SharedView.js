@@ -333,8 +333,8 @@ export default function SharedView() {
             {/* Confidence note */}
             {!r.has_birth_time && (
               <div className="bg-[#F5C518]/8 border border-[#F5C518]/20 rounded-lg px-4 py-3 mb-5 animate-fade-in">
-                <p className="text-xs text-[#2D2A26]">This reading is approximate — your birth time wasn't provided.</p>
-                <p className="text-[10px] text-[#5C5852] mt-0.5">Claim your profile and verify your birth time for a fully accurate chart.</p>
+                <p className="text-xs text-[#2D2A26]">{t('invite.reading_approx')}</p>
+                <p className="text-[10px] text-[#5C5852] mt-0.5">{t('invite.verify_birth')}</p>
               </div>
             )}
           </>
