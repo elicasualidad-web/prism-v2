@@ -75,6 +75,8 @@ export const api = {
   startConversation: (userId) => request(`/messages/start/${userId}`, { method: 'POST' }),
   sendMessage: (convId, content) => request(`/messages/${convId}/send`, { method: 'POST', body: JSON.stringify({ content }) }),
   getMessages: (convId) => request(`/messages/${convId}`),
+  getConversationContext: (convId) => request(`/messages/${convId}/context`),
+  reflectConversation: (convId, feeling) => request(`/messages/${convId}/reflect`, { method: 'POST', body: JSON.stringify({ feeling }) }),
   getConversations: () => request('/conversations'),
 
   // Blocks
