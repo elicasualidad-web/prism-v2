@@ -126,7 +126,7 @@ export default function Landing() {
               { name: 'Balance', color: '#00C2D1', what: 'Whether the dynamic feels equal', how: 'Total force asymmetry between both people', reads: 'High imbalance = one person carries more.' },
               { name: 'Alignment', color: '#2E5BFF', what: 'Do you want the same future?', how: 'Sun (purpose) + Jupiter (meaning) + Saturn (commitment) concordance', reads: 'High = same direction. Low = diverging paths.' },
               { name: 'Charge', color: '#6A00FF', what: 'How much energetic charge ignites between you', how: 'Mars↔Mars high-high amplification + Venus↔Mars cross + Rahu↔Venus + element polarity', reads: 'High = electric, immediate. Low = quiet chemistry.' },
-              { name: 'Resilience', color: '#E10098', what: 'How much pressure can this hold before breaking', how: 'Saturn depth + repair capacity (Moon-Mercury-Jupiter) + structural similarity', reads: 'High = resilient under stress. Low = shatters when tested.' },
+              { name: 'Resilience', color: '#E10098', what: 'How much pressure can this hold before breaking', how: 'Saturn depth (raw structural mass) + Moon depth (emotional floor) + friction absorption + Ketu alignment (release capacity)', reads: 'High = resilient under stress. Low = shatters when tested.' },
             ].map(idx => (
               <div key={idx.name} className="group relative bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-3 text-center hover:border-[#2D2A26]/20 transition-colors cursor-help">
                 <div className="w-3 h-3 rounded-full mx-auto mb-2" style={{ backgroundColor: idx.color }} />
