@@ -95,11 +95,10 @@ export default function Landing() {
                 <HeroWord word="Resilience" tip="How much pressure this can hold" />
               </h1>
               <p className="text-sm md:text-base text-[#5C5852] leading-relaxed mb-6">
-                The dynamic beneath the spark —<br />
-                rooted in Vedic astrological geometry.
+                {t('landing.subtitle')}
               </p>
               <Button data-testid="landing-get-started-btn" onClick={login} size="lg" className="bg-[#2D2A26] text-[#FAF8F4] hover:bg-[#2D2A26]/90 rounded-lg px-8 py-5 text-sm gap-2">
-                See Your Dynamic <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+                {t('landing.cta')} <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
               </Button>
             </div>
 
