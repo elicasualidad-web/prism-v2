@@ -1,0 +1,92 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "discover": "Descubrir",
+    "compass": "Brújula",
+    "circles": "Círculos",
+    "messages": "Mensajes",
+    "settings": "Ajustes"
+  },
+  "landing": {
+    "tagline": "Mira cómo realmente funcionan juntos",
+    "subtitle": "La dinámica debajo de la chispa — enraizada en geometría astrológica védica.",
+    "cta": "Ver Tu Dinámica",
+    "login": "Iniciar Sesión",
+    "invite_only": "Solo por invitación",
+    "what_prism_reads": "Lo Que Prism Lee",
+    "dimensions": "Cada dinámica se mide en 9 dimensiones, 3 lentes conductuales, y una capa estructural más profunda.",
+    "the_13_dynamics": "Las 13 Dinámicas",
+    "dynamics_subtitle": "Un vocabulario compartido para cómo las relaciones tienden a moverse.",
+    "deeper_pattern": "El Patrón Profundo",
+    "deeper_subtitle": "Lo que aparece cuando el motor mira más de cerca."
+  },
+  "discover": {
+    "title": "Descubrir",
+    "subtitle": "Quién encaja con tu sistema nervioso.",
+    "sorting_by": "Ordenando por",
+    "best_overall": "Mejor General",
+    "high_chemistry": "Alta Química",
+    "lowest_friction": "Menor Fricción",
+    "best_repair": "Mejor Reparación",
+    "show_celebrities": "Mostrar Celebridades",
+    "people": "personas",
+    "connect": "Conectar",
+    "connect_to_unlock": "El patrón completo se desbloquea al conectarse"
+  },
+  "compass": {
+    "title": "Brújula",
+    "subtitle": "Tu campo relacional. Haz clic en personas para ver fuerzas entre ellas.",
+    "new_deck": "Nuevo Mazo",
+    "add_person": "Agregar Persona",
+    "intelligence_feed": "Inteligencia en Tiempo Real",
+    "invest_in": "Invertir en",
+    "strongest_bonds": "Vínculos más fuertes",
+    "tension_forming": "Tensión formándose",
+    "baseline": "Base",
+    "under_stress": "Bajo Estrés"
+  },
+  "settings": {
+    "title": "Ajustes",
+    "display_name": "Nombre",
+    "username": "Usuario",
+    "bio": "Biografía",
+    "interests": "Intereses",
+    "voice_tone": "Tono de Voz",
+    "tone_soft": "Suave",
+    "tone_soft_desc": "Espejo gentil. Cuidadoso con los bordes.",
+    "tone_direct": "Directo",
+    "tone_direct_desc": "Amigo que ve claro. Sin filtro, sin drama.",
+    "tone_brutal": "Brutalmente Honesto",
+    "tone_brutal_desc": "Sin relleno. Dice lo que otros no.",
+    "save": "Guardar",
+    "sign_out": "Cerrar Sesión",
+    "privacy_title": "Privacidad y Datos",
+    "privacy_desc": "Tus datos de nacimiento están cifrados en reposo (AES-256) y nunca se comparten."
+  },
+  "indices": {
+    "attraction": "Atracción",
+    "friction": "Fricción",
+    "stability": "Estabilidad",
+    "reconnection": "Reconexión",
+    "similarity": "Similitud",
+    "balance": "Equilibrio",
+    "alignment": "Alineación",
+    "charge": "Carga",
+    "resilience": "Resiliencia"
+  },
+  "lenses": {
+    "closeness": "Cercanía",
+    "friendship": "Amistad",
+    "build": "Construir Juntos"
+  },
+  "common": {
+    "back": "Atrás",
+    "close": "Cerrar",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "create": "Crear",
+    "delete": "Eliminar",
+    "send": "Enviar",
+    "loading": "Cargando..."
+  }
+}
