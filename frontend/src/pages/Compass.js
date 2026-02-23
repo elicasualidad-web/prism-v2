@@ -589,8 +589,7 @@ function InsightDock({ insight, members, positions, user, navigate, onInviteGhos
             <button
               onClick={async () => {
                 try {
-                  const r = await insight.onInvite?.(m.member_id);
-                  toast.success('Invite link copied!');
+                  await onInviteGhost?.(m.member_id);
                 } catch {}
               }}
               className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#2D2A26] text-[#FAF8F4] text-[10px] font-medium hover:bg-[#2D2A26]/90 transition-all"
