@@ -1203,13 +1203,12 @@ async def get_conversations(user=Depends(get_current_user)):
     return conversations
 
 
+
 @api_router.get("/messages/{conversation_id}/context")
 async def get_conversation_context(conversation_id: str, user=Depends(get_current_user)):
-    """Get dynamic context for a conversation — compatibility, prompts, tone."""
-    # Find other user
+    """Full dynamic context: Wave + Vibe + Drawer + Prompts + Repair."""
     conv = await db.conversations.find_one({"conversation_id": conversation_id}, {"_id": 0})
     if not conv:
-        # Try connection-based conversation
         conn = await db.connections.find_one({"connection_id": conversation_id}, {"_id": 0})
         if not conn:
             return {"context": None}
@@ -1222,6 +1221,8 @@ async def get_conversation_context(conversation_id: str, user=Depends(get_curren
     if not my_forces or not other_forces:
         return {"context": None}
 
+    my_pillars = await db.pillar_profiles.find_one({"user_id": user["user_id"]}, {"_id": 0})
+    other_pillars = await db.pillar_profiles.find_one({"user_id": other_id}, {"_id": 0})
     fa = {"forces": {p: my_forces.get(p, 50) for p in PLANETS}}
     fb = {"forces": {p: other_forces.get(p, 50) for p in PLANETS}}
     compat = compute_full_compatibility(fa, fb, my_forces.get("Sun"), other_forces.get("Sun"))
@@ -1233,74 +1234,104 @@ async def get_conversation_context(conversation_id: str, user=Depends(get_curren
     rep = idx.get("repair", 50)
     att = idx.get("attraction", 50)
     sim = idx.get("structural_similarity", 50)
+    bal = idx.get("power_imbalance", 0)
+    align = idx.get("alignment", 50)
 
-    # Emotional tone
-    if fric > 55 and rep < 45:
-        tone = "high_activation"
-        tone_label = "High activation — be intentional"
-        tone_color = "#FF8C00"
-    elif fric > 45:
-        tone = "warm"
-        tone_label = "Warm — potential for both depth and friction"
-        tone_color = "#F5C518"
-    elif stab > 65 and fric < 30:
-        tone = "calm"
-        tone_label = "Calm — low reactivity"
-        tone_color = "#2D9B2D"
+    # ─── WAVE ───
+    heat_score = att * 0.6 + fric * 0.4
+    stability_score = stab * 0.6 + rep * 0.4
+    if heat_score > 65 and stability_score < 50:
+        wave, wave_label = "volatile", "Volatile"
+    elif heat_score > 55:
+        wave, wave_label = "rising", "Rising"
+    elif heat_score < 35 and stability_score > 60:
+        wave, wave_label = "cooling", "Cooling"
     else:
-        tone = "neutral"
-        tone_label = "Neutral — direction depends on intent"
-        tone_color = "#8C8882"
+        wave, wave_label = "steady", "Steady"
 
-    # Engine-generated prompts based on dynamic
-    prompts = []
-    if fric > 55:
-        prompts.append("What do you need from me right now that I might be missing?")
-        prompts.append("Can we slow this down and name what's actually bothering us?")
-    elif att > 65 and stab > 60:
-        prompts.append("What's one thing about us that you think most people wouldn't guess?")
-        prompts.append("When do you feel most seen by me?")
-    elif sim > 70:
-        prompts.append("What's one thing we both avoid talking about?")
-        prompts.append("Are we actually challenging each other, or just agreeing?")
-    elif att < 40 and stab > 60:
-        prompts.append("When did we last actually surprise each other?")
-        prompts.append("What would make this feel more alive?")
-    elif rep > 65:
-        prompts.append("What's the last thing that annoyed you that you didn't say?")
-        prompts.append("What do you wish I understood better about how you process things?")
-    else:
-        prompts.append("What's on your mind lately that has nothing to do with us?")
-        prompts.append("What does a good day look like for you right now?")
+    WAVE_COLORS = {"volatile": "#E40303", "rising": "#FF8C00", "cooling": "#8C8882", "steady": "#2D9B2D"}
 
-    # Repair prompts (available when friction is high)
-    repair_prompts = []
-    if fric > 45:
-        repair_prompts = [
-            "Lead with curiosity, not certainty.",
-            "Name the feeling before the argument.",
-            "Ask what they need instead of defending what you did.",
-        ]
+    # ─── VIBE (16 taxonomy) ───
+    VIBES = {
+        "clear_warm": {"label": "Clear & Warm", "desc": "Easy emotional access. Low noise.", "color": "#2D9B2D"},
+        "magnetic_unclear": {"label": "Magnetic / Unclear", "desc": "Strong pull but the shape is undefined.", "color": "#6B3FA0"},
+        "tense_unsaid": {"label": "Tense / Unsaid things", "desc": "Something present but not named.", "color": "#FF8C00"},
+        "magnetic_fragile": {"label": "Magnetic but fragile", "desc": "High pull, thin floor.", "color": "#E40303"},
+        "comfortable_flat": {"label": "Comfortable / Flat", "desc": "Safe but not growing.", "color": "#8C8882"},
+        "playful_light": {"label": "Playful & Light", "desc": "Low stakes. Good for reconnection.", "color": "#F5C518"},
+        "deep_aligned": {"label": "Deep & Aligned", "desc": "Same direction, same depth.", "color": "#1E7FCB"},
+        "charged_unresolved": {"label": "Charged / Unresolved", "desc": "Energy high but the issue lingers.", "color": "#D63384"},
+        "cautious_guarded": {"label": "Cautious / Guarded", "desc": "Both holding back.", "color": "#8C8882"},
+        "open_exploratory": {"label": "Open & Exploratory", "desc": "Curiosity is leading.", "color": "#6B3FA0"},
+        "warm_stable": {"label": "Warm & Stable", "desc": "The best kind of ordinary.", "color": "#2D9B2D"},
+        "intense_consuming": {"label": "Intense / Consuming", "desc": "All-in energy. Check sustainability.", "color": "#E40303"},
+        "distant_polite": {"label": "Distant / Polite", "desc": "Connected on paper. Disconnected in practice.", "color": "#8C8882"},
+        "rebuilding": {"label": "Rebuilding", "desc": "After a rupture. Repair in progress.", "color": "#1E7FCB"},
+        "mirrored": {"label": "Mirrored", "desc": "You reflect each other — including blind spots.", "color": "#6B3FA0"},
+        "grounded_intentional": {"label": "Grounded & Intentional", "desc": "Both present. Both choosing this.", "color": "#2D9B2D"},
+    }
+    if att > 70 and stab < 45: vibe_key = "magnetic_fragile"
+    elif att > 65 and stab > 60 and fric < 30: vibe_key = "deep_aligned"
+    elif att > 60 and fric > 50: vibe_key = "charged_unresolved"
+    elif fric > 55 and rep < 45: vibe_key = "tense_unsaid"
+    elif att > 60 and sim < 50: vibe_key = "magnetic_unclear"
+    elif stab > 70 and att < 40: vibe_key = "comfortable_flat"
+    elif att > 60 and fric < 30 and stab > 55: vibe_key = "clear_warm"
+    elif sim > 75: vibe_key = "mirrored"
+    elif att < 35 and stab > 55: vibe_key = "distant_polite"
+    elif rep > 65 and fric > 40: vibe_key = "rebuilding"
+    elif att > 50 and fric < 40 and stab > 50: vibe_key = "warm_stable"
+    elif att > 55 and sim > 60 and fric < 45: vibe_key = "open_exploratory"
+    elif att > 70 and fric > 40: vibe_key = "intense_consuming"
+    elif stab > 65 and align > 60: vibe_key = "grounded_intentional"
+    elif att < 45 and fric < 35: vibe_key = "playful_light"
+    else: vibe_key = "cautious_guarded"
+    vibe = VIBES[vibe_key]
+
+    # ─── LOOP RISK ───
+    from interpretation import compute_traits, compute_attachment_label, compute_loop_type
+    pil_a = {"intimacy": my_pillars.get("intimacy_index", 50) if my_pillars else 50, "friendship": my_pillars.get("friendship_index", 50) if my_pillars else 50, "collaboration": my_pillars.get("collaboration_index", 50) if my_pillars else 50}
+    pil_b = {"intimacy": other_pillars.get("intimacy_index", 50) if other_pillars else 50, "friendship": other_pillars.get("friendship_index", 50) if other_pillars else 50, "collaboration": other_pillars.get("collaboration_index", 50) if other_pillars else 50}
+    ta = compute_traits(fa["forces"], pil_a)
+    tb = compute_traits(fb["forces"], pil_b)
+    att_label_a = compute_attachment_label(ta)
+    att_label_b = compute_attachment_label(tb)
+    lt = compute_loop_type(idx, ta, tb)
+    loop_risk = "High" if lt["type"] in ("volatility", "pursuer_withdrawer", "power_strain") else "Medium" if lt["type"] in ("hot_cold", "mirror_amplification") else "Low"
+
+    # ─── BEST MOVE ───
+    if fric > 55 and rep < 50: best_move = "Name the tension directly. Avoiding it accelerates the loop."
+    elif fric > 45: best_move = "Clarify the boundary, then give room."
+    elif att > 65 and stab < 50: best_move = "Slow the intensity. Ground it in something real."
+    elif stab > 70 and att < 40: best_move = "Introduce something unexpected. Comfort needs disruption."
+    elif sim > 75: best_move = "Challenge each other. Agreement without friction leads to drift."
+    elif att > 60 and stab > 60: best_move = "Invest depth. This dynamic rewards attention."
+    else: best_move = "Stay present. Small, consistent signals matter more than grand gestures."
+
+    # ─── PROMPTS ───
+    if fric > 55: prompts = ["What do you need from me right now that I might be missing?", "Can we slow this down and name what's actually bothering us?"]
+    elif att > 65 and stab > 60: prompts = ["What's one thing about us that most people wouldn't guess?", "When do you feel most seen by me?"]
+    elif sim > 70: prompts = ["What's one thing we both avoid talking about?", "Are we challenging each other, or just agreeing?"]
+    elif att < 40 and stab > 60: prompts = ["When did we last surprise each other?", "What would make this feel more alive?"]
+    elif rep > 65: prompts = ["What's the last thing that annoyed you that you didn't say?", "What do you wish I understood better?"]
+    else: prompts = ["What's on your mind lately?", "What does a good day look like for you right now?"]
+
+    repair_prompts = ["Lead with curiosity, not certainty.", "Name the feeling before the argument.", "Ask what they need instead of defending what you did."] if fric > 45 else []
 
     other_user = await db.users.find_one({"user_id": other_id}, {"_id": 0})
-
-    return {
-        "context": {
-            "other_user_id": other_id,
-            "other_name": other_user.get("display_name", other_user.get("name", "")) if other_user else "?",
-            "match_type": compat["match"]["primary_match_type"],
-            "match_accent": match_info.get("accent", "#EAE5DD"),
-            "attraction": round(att, 1),
-            "friction": round(fric, 1),
-            "stability": round(stab, 1),
-            "tone": tone,
-            "tone_label": tone_label,
-            "tone_color": tone_color,
-            "prompts": prompts,
-            "repair_prompts": repair_prompts,
-            "needs_repair": fric > 50,
-        }
-    }
+    return {"context": {
+        "other_user_id": other_id,
+        "other_name": other_user.get("display_name", other_user.get("name", "")) if other_user else "?",
+        "match_type": compat["match"]["primary_match_type"],
+        "match_accent": match_info.get("accent", "#EAE5DD"),
+        "wave": wave, "wave_label": wave_label, "wave_color": WAVE_COLORS.get(wave, "#8C8882"),
+        "vibe": vibe_key, "vibe_label": vibe["label"], "vibe_desc": vibe["desc"], "vibe_color": vibe["color"],
+        "attraction": round(att, 1), "friction": round(fric, 1), "stability": round(stab, 1),
+        "repair": round(rep, 1), "similarity": round(sim, 1), "alignment": round(align, 1), "balance": round(bal, 1),
+        "loop_type": lt["type"], "loop_risk": loop_risk,
+        "attachment_a": att_label_a, "attachment_b": att_label_b,
+        "best_move": best_move, "prompts": prompts, "repair_prompts": repair_prompts, "needs_repair": fric > 50,
+    }}
 
 @api_router.post("/messages/{conversation_id}/reflect")
 async def reflect_conversation(conversation_id: str, request: Request, user=Depends(get_current_user)):
