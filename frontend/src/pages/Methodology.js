@@ -107,7 +107,7 @@ export default function Methodology() {
               <div className="space-y-3 text-sm text-[#5C5852]">
                 <p>Computes <strong>D1 (Rashi)</strong> and <strong>D9 (Navamsa)</strong> charts using the <strong>Swiss Ephemeris</strong> — NASA JPL DE431, accurate to 0.001 arcseconds.</p>
                 <div className="bg-[#F4EFE7] rounded-xl p-4">
-                  <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-3">Configuration Lock</p>
+                  <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-3">{t('methodology.config_lock')}</p>
                   <div className="grid grid-cols-3 gap-3">
                     {[
                       { label: 'Sidereal Zodiac', desc: 'Fixed to actual star positions' },
