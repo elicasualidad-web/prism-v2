@@ -179,7 +179,7 @@ export default function LensDial({ active, onChange, scores, forces, showPanel =
             </div>
           ) : (
             <div className="mb-3">
-              <p className="text-[8px] font-mono uppercase text-[#8C8882] mb-1.5">What it sounds like</p>
+              <p className="text-[8px] font-mono uppercase text-[#8C8882] mb-1.5">{t('lens.what_it_sounds_like')}</p>
               {lens.examples.high.slice(0, 2).map((ex, i) => (
                 <p key={i} className="text-[10px] text-[#5C5852] italic flex items-start gap-1.5 mb-1">
                   <span className="w-1 h-1 rounded-full mt-1 flex-shrink-0" style={{ backgroundColor: lens.color }} />
