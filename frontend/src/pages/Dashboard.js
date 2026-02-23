@@ -17,7 +17,6 @@ export default function Dashboard() {
   const navigate = useNavigate();
   const [profile, setProfile] = useState(null);
   const [dailyMatches, setDailyMatches] = useState([]);
-  const [dailyPicks, setDailyPicks] = useState([]);
   const [pending, setPending] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showCelebs, setShowCelebs] = useState(false);
