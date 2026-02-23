@@ -256,6 +256,20 @@ export default function Settings() {
 
           {/* Change Password */}
           <div>
+            <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">Language</Label>
+            <div className="grid grid-cols-4 gap-2 mb-4">
+              {Object.entries(LANGUAGES).map(([code, info]) => (
+                <button key={code} onClick={() => setLang(code)}
+                  className={`p-2 rounded-xl border text-center transition-all ${lang === code ? 'border-[#2D2A26] bg-[#2D2A26] text-[#FAF8F4]' : 'border-[#EAE5DD] bg-[#F6F3ED] text-[#2D2A26] hover:border-[#2D2A26]/30'}`}>
+                  <p className={`text-xs font-medium ${lang === code ? '' : ''}`}>{info.native}</p>
+                  <p className={`text-[8px] ${lang === code ? 'text-[#FAF8F4]/60' : 'text-[#8C8882]'}`}>{info.name}</p>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Change Password - old */}
+          <div>
             <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">Change Password</Label>
             <div className="space-y-2">
               <Input type="password" value={currentPw} onChange={e => setCurrentPw(e.target.value)} placeholder="Current password" className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg" />
