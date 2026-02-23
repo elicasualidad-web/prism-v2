@@ -52,8 +52,8 @@ export default function SharedView() {
   if (result || (data && data.status !== 'pending')) {
     const status = result || data?.status;
     const msgs = {
-      claimed: { icon: CheckCircle, color: '#BFD8C1', title: 'Profile claimed', desc: "You're now on Prism. Complete your profile to see your full dynamics." },
-      consented: { icon: Shield, color: '#B7D3F2', title: 'Consent recorded', desc: `${data?.inviter_name || 'Your friend'} can keep your profile. You can change this anytime.` },
+      claimed: { icon: CheckCircle, color: '#4F7A63', title: 'Profile claimed', desc: "You're now on Prism. Complete your profile to see your full dynamics." },
+      consented: { icon: Shield, color: '#2F7C84', title: 'Consent recorded', desc: `${data?.inviter_name || 'Your friend'} can keep your profile. You can change this anytime.` },
       deleted: { icon: Trash2, color: '#8C8882', title: 'Profile deleted', desc: 'Your ghost profile has been removed.' },
     };
     const m = msgs[status] || { icon: Trash2, color: '#8C8882', title: 'Unavailable', desc: 'This invite is no longer available.' };
@@ -115,15 +115,15 @@ export default function SharedView() {
               <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-3">How you two move together</p>
               <div className="space-y-3">
                 {[
-                  { label: 'Attraction', val: idx.attraction, color: '#F4B6B6' },
-                  { label: 'Friction', val: idx.friction, color: '#F6C8A8' },
-                  { label: 'Stability', val: idx.stability, color: '#BFD8C1' },
-                  { label: 'Reconnection', val: idx.repair, color: '#B7D3F2' },
-                  { label: 'Similarity', val: idx.structural_similarity, color: '#C9C3F5' },
-                  { label: 'Balance', val: idx.power_imbalance, color: '#E2B6D5' },
-                  { label: 'Alignment', val: idx.alignment, color: '#F6E6A8' },
-                  { label: 'Activation', val: idx.activation, color: '#AFCFD0' },
-                  { label: 'Containment', val: idx.containment, color: '#D8C8B8' },
+                  { label: 'Attraction', val: idx.attraction, color: '#C86A6A' },
+                  { label: 'Friction', val: idx.friction, color: '#D98B5F' },
+                  { label: 'Stability', val: idx.stability, color: '#4F7A63' },
+                  { label: 'Reconnection', val: idx.repair, color: '#2F7C84' },
+                  { label: 'Similarity', val: idx.structural_similarity, color: '#7A6FA8' },
+                  { label: 'Balance', val: idx.power_imbalance, color: '#9A4E7A' },
+                  { label: 'Alignment', val: idx.alignment, color: '#C9A63B' },
+                  { label: 'Activation', val: idx.activation, color: '#3E6FA8' },
+                  { label: 'Containment', val: idx.containment, color: '#B89C84' },
                 ].map(i => (
                   <div key={i.label} className="flex items-center gap-2">
                     <span className="text-[10px] text-[#8C8882] w-20 text-right">{i.label}</span>
@@ -267,12 +267,12 @@ export default function SharedView() {
               <div className="mb-5 animate-fade-in">
                 <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-2">Emotional weather</p>
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="p-3 rounded-lg bg-[#BFD8C1]/10 border border-[#BFD8C1]/20">
+                  <div className="p-3 rounded-lg bg-[#4F7A63]/10 border border-[#4F7A63]/20">
                     <p className="text-[9px] text-[#8C8882] mb-1">When it works</p>
                     <p className="text-sm text-[#2D2A26]">{r.emotional_weather.good_top?.map(e => e[0]).join(' + ')}</p>
                     {r.emotional_weather.good_dyads?.length > 0 && <p className="text-[10px] text-[#5C5852] mt-1">Feels like: {r.emotional_weather.good_dyads.map(d => d[0]).join(', ')}</p>}
                   </div>
-                  <div className="p-3 rounded-lg bg-[#F4B6B6]/10 border border-[#F4B6B6]/20">
+                  <div className="p-3 rounded-lg bg-[#C86A6A]/10 border border-[#C86A6A]/20">
                     <p className="text-[9px] text-[#8C8882] mb-1">Under stress</p>
                     <p className="text-sm text-[#2D2A26]">{r.emotional_weather.stress_top?.map(e => e[0]).join(' + ')}</p>
                   </div>

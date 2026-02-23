@@ -121,7 +121,7 @@ export default function ClaimProfile() {
               </Button>
             </div>
           ) : profile.pending ? (
-            <div className="bg-[#F6E6A8]/15 border border-[#F6E6A8]/30 rounded-xl p-4">
+            <div className="bg-[#C9A63B]/15 border border-[#C9A63B]/30 rounded-xl p-4">
               <div className="flex items-center justify-center gap-2 text-[#5C5852] mb-2">
                 <Clock className="w-4 h-4" strokeWidth={1.5} />
                 <span className="text-sm font-medium">Claim submitted</span>

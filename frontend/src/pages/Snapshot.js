@@ -7,11 +7,11 @@ import { toast } from 'sonner';
 import { Toaster } from '../components/ui/sonner';
 
 const ACCENT_MAP = {
-  blush: '#E40303', peach: '#FF8C00', butter: '#F6E6A8', sage: '#2D9B2D',
+  blush: '#E40303', peach: '#FF8C00', butter: '#C9A63B', sage: '#2D9B2D',
   sky: '#1E7FCB', lavender: '#6B3FA0', dusty_rose: '#D63384'
 };
 
-const PASTEL_COLORS = ['#E40303', '#FF8C00', '#F6E6A8', '#2D9B2D', '#1E7FCB', '#6B3FA0', '#D63384'];
+const PASTEL_COLORS = ['#E40303', '#FF8C00', '#C9A63B', '#2D9B2D', '#1E7FCB', '#6B3FA0', '#D63384'];
 
 export default function Snapshot() {
   const { snapshotId } = useParams();

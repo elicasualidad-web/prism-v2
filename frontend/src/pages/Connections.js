@@ -377,7 +377,7 @@ export default function Connections() {
                       </div>
                     </div>
                     <div className="flex gap-2">
-                      <Button size="sm" onClick={() => handleAccept(conn.connection_id)} className="bg-[#BFD8C1] text-[#2D2A26] hover:bg-[#BFD8C1]/80 rounded-lg gap-1">
+                      <Button size="sm" onClick={() => handleAccept(conn.connection_id)} className="bg-[#4F7A63] text-[#2D2A26] hover:bg-[#4F7A63]/80 rounded-lg gap-1">
                         <Check className="w-4 h-4" strokeWidth={1.5} /> Accept
                       </Button>
                       <Button size="sm" variant="outline" onClick={() => handleDecline(conn.connection_id)} className="border-[#EAE5DD] rounded-lg gap-1">

@@ -64,9 +64,9 @@ export default function CircleDetail() {
           <>
             {/* Group Scores */}
             <div className="grid md:grid-cols-3 gap-4 mb-6 animate-fade-in-delay-1">
-              <ScoreCard label="Coherence" value={Math.round(coh.group_coherence)} desc={coh.group_coherence >= 70 ? 'Strong — this group holds together well' : coh.group_coherence >= 50 ? 'Moderate — works with effort' : 'Low — needs intentional structure'} color="#BFD8C1" />
-              <ScoreCard label="Balance" value={Math.round(coh.power_imbalance)} desc={coh.power_imbalance < 20 ? 'Even — no one dominates' : coh.power_imbalance < 40 ? 'Slight asymmetry — manageable' : 'Uneven — one person likely sets the tone'} color="#C9C3F5" inverted />
-              <ScoreCard label="Tension Risk" value={Math.round(coh.stability_risk)} desc={coh.stability_risk >= 45 ? 'High — at least one pair runs hot' : coh.stability_risk >= 25 ? 'Moderate — friction exists but manageable' : 'Low — the group stays calm'} color="#F6C8A8" inverted />
+              <ScoreCard label="Coherence" value={Math.round(coh.group_coherence)} desc={coh.group_coherence >= 70 ? 'Strong — this group holds together well' : coh.group_coherence >= 50 ? 'Moderate — works with effort' : 'Low — needs intentional structure'} color="#4F7A63" />
+              <ScoreCard label="Balance" value={Math.round(coh.power_imbalance)} desc={coh.power_imbalance < 20 ? 'Even — no one dominates' : coh.power_imbalance < 40 ? 'Slight asymmetry — manageable' : 'Uneven — one person likely sets the tone'} color="#7A6FA8" inverted />
+              <ScoreCard label="Tension Risk" value={Math.round(coh.stability_risk)} desc={coh.stability_risk >= 45 ? 'High — at least one pair runs hot' : coh.stability_risk >= 25 ? 'Moderate — friction exists but manageable' : 'Low — the group stays calm'} color="#D98B5F" inverted />
             </div>
 
             {/* Group averages */}
@@ -94,13 +94,13 @@ export default function CircleDetail() {
               <h3 className="text-lg font-medium text-[#2D2A26] mb-4">Key Relationships</h3>
               <div className="space-y-4">
                 {coh.strongest_bond && (
-                  <EdgeCard label="Strongest Bond" desc="These two hold the group together." personA={coh.strongest_bond.person_a} personB={coh.strongest_bond.person_b} metrics={{ stability: coh.strongest_bond.stability, repair: coh.strongest_bond.repair, attraction: coh.strongest_bond.attraction }} color="#BFD8C1" />
+                  <EdgeCard label="Strongest Bond" desc="These two hold the group together." personA={coh.strongest_bond.person_a} personB={coh.strongest_bond.person_b} metrics={{ stability: coh.strongest_bond.stability, repair: coh.strongest_bond.repair, attraction: coh.strongest_bond.attraction }} color="#4F7A63" />
                 )}
                 {coh.hottest_edge && (
-                  <EdgeCard label="Hottest Edge" desc="This pair is most likely to clash." personA={coh.hottest_edge.person_a} personB={coh.hottest_edge.person_b} metrics={{ friction: coh.hottest_edge.friction, stability: coh.hottest_edge.stability, repair: coh.hottest_edge.repair }} color="#F6C8A8" />
+                  <EdgeCard label="Hottest Edge" desc="This pair is most likely to clash." personA={coh.hottest_edge.person_a} personB={coh.hottest_edge.person_b} metrics={{ friction: coh.hottest_edge.friction, stability: coh.hottest_edge.stability, repair: coh.hottest_edge.repair }} color="#D98B5F" />
                 )}
                 {coh.weakest_repair && (
-                  <EdgeCard label="Slowest Recovery" desc="When these two fight, it takes the longest to recover." personA={coh.weakest_repair.person_a} personB={coh.weakest_repair.person_b} metrics={{ repair: coh.weakest_repair.repair, friction: coh.weakest_repair.friction }} color="#E2B6D5" />
+                  <EdgeCard label="Slowest Recovery" desc="When these two fight, it takes the longest to recover." personA={coh.weakest_repair.person_a} personB={coh.weakest_repair.person_b} metrics={{ repair: coh.weakest_repair.repair, friction: coh.weakest_repair.friction }} color="#9A4E7A" />
                 )}
               </div>
             </div>
@@ -110,14 +110,14 @@ export default function CircleDetail() {
               <h3 className="text-lg font-medium text-[#2D2A26] mb-4">Who Does What</h3>
               <div className="grid md:grid-cols-2 gap-4 mb-5">
                 {coh.stabilizer && (
-                  <div className="p-4 rounded-xl bg-[#BFD8C1]/10 border border-[#BFD8C1]/30">
+                  <div className="p-4 rounded-xl bg-[#4F7A63]/10 border border-[#4F7A63]/30">
                     <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-1">The Anchor</p>
                     <p className="text-sm font-medium text-[#2D2A26]">{coh.stabilizer}</p>
                     <p className="text-xs text-[#5C5852] mt-1">Highest average steadiness with everyone. The person the group unconsciously relies on.</p>
                   </div>
                 )}
                 {coh.activator && (
-                  <div className="p-4 rounded-xl bg-[#F6C8A8]/10 border border-[#F6C8A8]/30">
+                  <div className="p-4 rounded-xl bg-[#D98B5F]/10 border border-[#D98B5F]/30">
                     <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-1">The Spark</p>
                     <p className="text-sm font-medium text-[#2D2A26]">{coh.activator}</p>
                     <p className="text-xs text-[#5C5852] mt-1">Highest average tension with everyone. Energizes the group — but also triggers it.</p>
@@ -136,14 +136,14 @@ export default function CircleDetail() {
                         <div className="flex-1 flex items-center gap-2">
                           <span className="text-[9px] text-[#8C8882] w-10 text-right">Steady</span>
                           <div className="flex-1 h-1.5 bg-[#EAE5DD] rounded-full overflow-hidden">
-                            <div className="h-full rounded-full bg-[#BFD8C1]" style={{ width: `${mr.avg_stability}%` }} />
+                            <div className="h-full rounded-full bg-[#4F7A63]" style={{ width: `${mr.avg_stability}%` }} />
                           </div>
                           <span className="text-[9px] font-mono text-[#5C5852] w-5">{Math.round(mr.avg_stability)}</span>
                         </div>
                         <div className="flex-1 flex items-center gap-2">
                           <span className="text-[9px] text-[#8C8882] w-10 text-right">Tension</span>
                           <div className="flex-1 h-1.5 bg-[#EAE5DD] rounded-full overflow-hidden">
-                            <div className="h-full rounded-full bg-[#F6C8A8]" style={{ width: `${mr.avg_friction}%` }} />
+                            <div className="h-full rounded-full bg-[#D98B5F]" style={{ width: `${mr.avg_friction}%` }} />
                           </div>
                           <span className="text-[9px] font-mono text-[#5C5852] w-5">{Math.round(mr.avg_friction)}</span>
                         </div>
@@ -182,7 +182,7 @@ export default function CircleDetail() {
                         <p className="text-sm font-medium text-[#2D2A26]">{t.goal}</p>
                         <div className="flex items-center gap-2 mt-1">
                           <span className="text-[10px] font-mono uppercase text-[#8C8882]">{t.template}</span>
-                          <span className={`text-[10px] px-1.5 py-0.5 rounded ${t.status === 'active' ? 'bg-[#BFD8C1]/30 text-[#2D9B2D]' : 'bg-[#EAE5DD] text-[#8C8882]'}`}>{t.status}</span>
+                          <span className={`text-[10px] px-1.5 py-0.5 rounded ${t.status === 'active' ? 'bg-[#4F7A63]/30 text-[#2D9B2D]' : 'bg-[#EAE5DD] text-[#8C8882]'}`}>{t.status}</span>
                         </div>
                       </div>
                       <ArrowLeft className="w-4 h-4 text-[#8C8882] rotate-180" strokeWidth={1.5} />

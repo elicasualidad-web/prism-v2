@@ -5,7 +5,7 @@
 import ArchetypeSymbol from './ArchetypeSymbol';
 
 const ACCENT_MAP = {
-  blush: '#E40303', peach: '#FF8C00', butter: '#F6E6A8', sage: '#2D9B2D',
+  blush: '#E40303', peach: '#FF8C00', butter: '#C9A63B', sage: '#2D9B2D',
   sky: '#1E7FCB', lavender: '#6B3FA0', dusty_rose: '#D63384',
 };
 

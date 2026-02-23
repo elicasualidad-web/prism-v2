@@ -7,8 +7,8 @@ import ArchetypeSymbol from './ArchetypeSymbol';
 import { Lock, UserPlus } from 'lucide-react';
 
 const ACCENT_MAP = {
-  blush: '#F4B6B6', peach: '#F6C8A8', butter: '#F6E6A8', sage: '#BFD8C1',
-  sky: '#B7D3F2', lavender: '#C9C3F5', dusty_rose: '#E2B6D5',
+  blush: '#C86A6A', peach: '#D98B5F', butter: '#C9A63B', sage: '#4F7A63',
+  sky: '#2F7C84', lavender: '#7A6FA8', dusty_rose: '#9A4E7A',
 };
 
 const CHEM_COLORS = {
@@ -120,7 +120,7 @@ export default function PrismCard({ match, matchInfo, onClick, rank }) {
             Full pattern unlocks when connected
           </span>
           {match.connection_status === 'pending' ? (
-            <span className="text-[9px] text-[#F6C8A8] font-medium">Pending</span>
+            <span className="text-[9px] text-[#D98B5F] font-medium">Pending</span>
           ) : !match.connection_status && (
             <span className="flex items-center gap-1 text-[9px] text-[#2D2A26] font-medium">
               <UserPlus className="w-3 h-3" strokeWidth={1.5} /> Connect
@@ -201,12 +201,12 @@ export default function PrismCard({ match, matchInfo, onClick, rank }) {
       {/* Secondary indices — compact row */}
       <div className="flex gap-1 mb-3">
         {[
-          { label: 'Repair', val: c.repair || 0, color: '#B7D3F2' },
-          { label: 'Similar', val: c.structural_similarity || 0, color: '#C9C3F5' },
-          { label: 'Balance', val: c.power_imbalance || 0, color: '#E2B6D5' },
-          { label: 'Align', val: c.alignment || 0, color: '#F6E6A8' },
-          { label: 'Activ', val: c.activation || 0, color: '#AFCFD0' },
-          { label: 'Contain', val: c.containment || 0, color: '#D8C8B8' },
+          { label: 'Repair', val: c.repair || 0, color: '#2F7C84' },
+          { label: 'Similar', val: c.structural_similarity || 0, color: '#7A6FA8' },
+          { label: 'Balance', val: c.power_imbalance || 0, color: '#9A4E7A' },
+          { label: 'Align', val: c.alignment || 0, color: '#C9A63B' },
+          { label: 'Activ', val: c.activation || 0, color: '#3E6FA8' },
+          { label: 'Contain', val: c.containment || 0, color: '#B89C84' },
         ].map(idx => (
           <div key={idx.label} className="flex-1 text-center py-1 rounded-lg bg-[#F6F3ED]">
             <div className="text-[7px] text-[#8C8882]">{idx.label}</div>
@@ -230,12 +230,12 @@ export default function PrismCard({ match, matchInfo, onClick, rank }) {
       {/* Footer */}
       <div className="flex items-center justify-between pt-2 border-t border-[#EAE5DD]">
         <div>
-          {match.connection_status === 'accepted' && <span className="text-[9px] text-[#BFD8C1]">Connected</span>}
-          {match.connection_status === 'pending' && <span className="text-[9px] text-[#F6C8A8]">Pending</span>}
+          {match.connection_status === 'accepted' && <span className="text-[9px] text-[#4F7A63]">Connected</span>}
+          {match.connection_status === 'pending' && <span className="text-[9px] text-[#D98B5F]">Pending</span>}
           {!match.connection_status && <span className="text-[9px] text-[#8C8882]">Not connected</span>}
         </div>
         {match.time_accuracy && match.time_accuracy !== 'exact' && (
-          <span className="text-[9px] text-[#F6C8A8]">{match.time_accuracy === 'unknown' ? 'Limited' : 'Estimated'}</span>
+          <span className="text-[9px] text-[#D98B5F]">{match.time_accuracy === 'unknown' ? 'Limited' : 'Estimated'}</span>
         )}
       </div>
     </div>

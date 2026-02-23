@@ -130,7 +130,7 @@ export default function Compare() {
             {report.plutchik && (
               <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 prism-shadow">
                 <div className="flex items-center gap-3 mb-5">
-                  <div className="w-2 h-8 rounded-full bg-[#F6E6A8]" />
+                  <div className="w-2 h-8 rounded-full bg-[#C9A63B]" />
                   <h3 className="text-lg font-medium text-[#2D2A26]">Emotional weather</h3>
                 </div>
                 <div className="grid md:grid-cols-2 gap-6">
@@ -218,7 +218,7 @@ function PersonPicker({ label, person, setPerson, search, setSearch, results }) 
 
 // Simplified report section renderer (reused from Report.js patterns)
 function ReportSection({ section: sec }) {
-  const COLORS = { core_polarity: '#C9C3F5', psych_core: '#F4B6B6', friction_pattern: '#F6C8A8', attraction: '#E2B6D5', scores: '#B7D3F2', make_it_work: '#BFD8C1', breaks_it: '#F4B6B6', power_dynamic: '#F6E6A8', honest_read: '#F6C8A8', one_line_truth: '#C9C3F5' };
+  const COLORS = { core_polarity: '#7A6FA8', psych_core: '#C86A6A', friction_pattern: '#D98B5F', attraction: '#9A4E7A', scores: '#2F7C84', make_it_work: '#4F7A63', breaks_it: '#C86A6A', power_dynamic: '#C9A63B', honest_read: '#D98B5F', one_line_truth: '#7A6FA8' };
   const color = COLORS[sec.id] || '#EAE5DD';
 
   return (
@@ -231,7 +231,7 @@ function ReportSection({ section: sec }) {
       {sec.id === 'core_polarity' && (
         <div>
           {sec.lines?.map((l, i) => <p key={i} className="text-sm text-[#2D2A26] mb-1">{l}</p>)}
-          {sec.capstone && <p className="text-sm text-[#5C5852] italic mt-3 pl-3 border-l-2 border-[#C9C3F5]">{sec.capstone}</p>}
+          {sec.capstone && <p className="text-sm text-[#5C5852] italic mt-3 pl-3 border-l-2 border-[#7A6FA8]">{sec.capstone}</p>}
         </div>
       )}
 
@@ -280,7 +280,7 @@ function ReportSection({ section: sec }) {
           {sec.lines?.map((l, i) => <p key={i} className="text-sm text-[#2D2A26] mb-1">{l}</p>)}
           {sec.capstone && <p className="text-sm text-[#5C5852] italic mt-2">{sec.capstone}</p>}
           {sec.closer && <p className="text-sm text-[#5C5852] italic mt-2">{sec.closer}</p>}
-          {sec.warning && <p className="text-xs text-[#2D2A26] mt-2 p-2 rounded-lg bg-[#F4B6B6]/10 border border-[#F4B6B6]/20">{sec.warning}</p>}
+          {sec.warning && <p className="text-xs text-[#2D2A26] mt-2 p-2 rounded-lg bg-[#C86A6A]/10 border border-[#C86A6A]/20">{sec.warning}</p>}
           {sec.magnetism_bullets?.map((b, i) => <p key={i} className="text-xs text-[#5C5852]">· {b.replace(/^[•\-]\s*/, '')}</p>)}
           {sec.if_unstructured_intro && <p className="text-xs text-[#5C5852] mt-2">{sec.if_unstructured_intro}</p>}
           {sec.if_unstructured_bullets?.map((b, i) => <p key={i} className="text-xs text-[#5C5852]">· {b.replace(/^[•\-]\s*/, '')}</p>)}

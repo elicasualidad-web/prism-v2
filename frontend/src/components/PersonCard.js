@@ -5,7 +5,7 @@ import LensExplorer from './LensExplorer';
 import { api } from '../lib/api';
 
 const PLANETS = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn', 'Rahu', 'Ketu'];
-const PLANET_COLORS = { Sun: '#E40303', Moon: '#FF8C00', Mars: '#FF8C00', Mercury: '#F6E6A8', Jupiter: '#2D9B2D', Venus: '#1E7FCB', Saturn: '#6B3FA0', Rahu: '#D63384', Ketu: '#E40303' };
+const PLANET_COLORS = { Sun: '#E40303', Moon: '#FF8C00', Mars: '#FF8C00', Mercury: '#C9A63B', Jupiter: '#2D9B2D', Venus: '#1E7FCB', Saturn: '#6B3FA0', Rahu: '#D63384', Ketu: '#E40303' };
 
 // Human-first names, planet as secondary ID
 const PLANET_HUMAN = {
@@ -75,7 +75,7 @@ export default function PersonCard({ profile, user }) {
 
   const TIME_LABELS = {
     exact: { label: 'Exact birth time', sub: 'Highest precision', color: '#2D9B2D' },
-    estimated: { label: 'Estimated birth time', sub: 'Wider error margins on house placements', color: '#F6E6A8' },
+    estimated: { label: 'Estimated birth time', sub: 'Wider error margins on house placements', color: '#C9A63B' },
     unknown: { label: 'Unknown birth time', sub: 'Moon sign and house-dependent forces may be inaccurate', color: '#E40303' },
   };
   const timeBadge = TIME_LABELS[timeAccuracy];
@@ -175,7 +175,7 @@ export default function PersonCard({ profile, user }) {
           </div>
 
           {/* Best match insight */}
-          <div className="bg-[#B7D3F2]/10 border border-[#B7D3F2]/30 rounded-xl p-4">
+          <div className="bg-[#2F7C84]/10 border border-[#2F7C84]/30 rounded-xl p-4">
             <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-2">Best Match Pattern</p>
             <p className="text-sm text-[#2D2A26]">
               {top3[0]?.value > 60

@@ -93,11 +93,11 @@ export default function Report() {
               <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#8C8882]">Emotional Weather</p>
               <div className="flex gap-1">
                 <button onClick={() => setWeatherMode('good')}
-                  className={`px-3 py-1 rounded-full text-[10px] font-mono transition-all ${weatherMode === 'good' ? 'bg-[#BFD8C1] text-[#2D2A26]' : 'bg-[#F4EFE7] text-[#8C8882]'}`}>
+                  className={`px-3 py-1 rounded-full text-[10px] font-mono transition-all ${weatherMode === 'good' ? 'bg-[#4F7A63] text-[#2D2A26]' : 'bg-[#F4EFE7] text-[#8C8882]'}`}>
                   When it works
                 </button>
                 <button onClick={() => setWeatherMode('stress')}
-                  className={`px-3 py-1 rounded-full text-[10px] font-mono transition-all ${weatherMode === 'stress' ? 'bg-[#F4B6B6] text-[#2D2A26]' : 'bg-[#F4EFE7] text-[#8C8882]'}`}>
+                  className={`px-3 py-1 rounded-full text-[10px] font-mono transition-all ${weatherMode === 'stress' ? 'bg-[#C86A6A] text-[#2D2A26]' : 'bg-[#F4EFE7] text-[#8C8882]'}`}>
                   Under stress
                 </button>
               </div>
@@ -148,7 +148,7 @@ export default function Report() {
                       <p key={i} className="text-sm text-[#5C5852] leading-relaxed mb-1.5">{b}</p>
                     ))}
                     {p.stress_lines?.length > 0 && (
-                      <div className="mt-3 pl-3 border-l-2 border-[#F6C8A8]">
+                      <div className="mt-3 pl-3 border-l-2 border-[#D98B5F]">
                         <p className="text-[9px] font-mono uppercase text-[#8C8882] mb-1">Under stress</p>
                         {p.stress_lines.map((sl, i) => (
                           <p key={i} className="text-sm text-[#5C5852] mb-1">{sl}</p>
@@ -171,10 +171,10 @@ export default function Report() {
             <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#8C8882] mb-2">The loop</p>
             <p className="text-sm text-[#5C5852] mb-4">{secMap.friction_pattern.intro}</p>
             <div className="relative pl-8 space-y-4 mb-4">
-              <div className="absolute left-3 top-0 bottom-0 w-px bg-[#F6C8A8]/40" />
+              <div className="absolute left-3 top-0 bottom-0 w-px bg-[#D98B5F]/40" />
               {secMap.friction_pattern.steps?.map((step, i) => (
                 <div key={i} className="relative">
-                  <div className="absolute -left-5 w-6 h-6 rounded-full bg-[#F6C8A8]/20 flex items-center justify-center text-[10px] font-mono text-[#5C5852]">{i + 1}</div>
+                  <div className="absolute -left-5 w-6 h-6 rounded-full bg-[#D98B5F]/20 flex items-center justify-center text-[10px] font-mono text-[#5C5852]">{i + 1}</div>
                   <p className="text-sm text-[#2D2A26]">{step.replace(/^\d+\.\s*\d*\.\s*/, '').replace(/^\t/, '')}</p>
                 </div>
               ))}
@@ -192,12 +192,12 @@ export default function Report() {
             <p className="text-sm text-[#5C5852] mb-4">{secMap.attraction.intro}</p>
             {secMap.attraction.bullets?.map((b, i) => (
               <p key={i} className="text-sm text-[#2D2A26] mb-1.5 flex items-start gap-2">
-                <span className="w-1 h-1 rounded-full mt-2 flex-shrink-0 bg-[#E2B6D5]" />
+                <span className="w-1 h-1 rounded-full mt-2 flex-shrink-0 bg-[#9A4E7A]" />
                 {b.replace(/^[•\-]\s*/, '')}
               </p>
             ))}
             {secMap.attraction.warning && (
-              <div className="mt-4 py-3 px-4 rounded-lg bg-[#F4B6B6]/10 border-l-2 border-[#E40303]">
+              <div className="mt-4 py-3 px-4 rounded-lg bg-[#C86A6A]/10 border-l-2 border-[#E40303]">
                 <p className="text-sm text-[#2D2A26]">{secMap.attraction.warning}</p>
               </div>
             )}

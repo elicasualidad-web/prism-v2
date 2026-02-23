@@ -1,6 +1,6 @@
 const EMOTION_COLORS = {
-  joy: '#F6E6A8', trust: '#BFD8C1', fear: '#C9C3F5', surprise: '#B7D3F2',
-  sadness: '#B7D3F2', disgust: '#E2B6D5', anger: '#F4B6B6', anticipation: '#F6C8A8',
+  joy: '#C9A63B', trust: '#4F7A63', fear: '#7A6FA8', surprise: '#2F7C84',
+  sadness: '#2F7C84', disgust: '#9A4E7A', anger: '#C86A6A', anticipation: '#D98B5F',
 };
 
 const EMOTION_LABELS = {
@@ -52,7 +52,7 @@ function StateBlock({ label, state, isStress = false }) {
   const emotions = ['joy', 'trust', 'anticipation', 'fear', 'anger', 'sadness', 'surprise', 'disgust'];
 
   return (
-    <div className={`rounded-xl p-4 ${isStress ? 'bg-[#F4B6B6]/8 border border-[#F4B6B6]/20' : 'bg-[#BFD8C1]/10 border border-[#BFD8C1]/20'}`}>
+    <div className={`rounded-xl p-4 ${isStress ? 'bg-[#C86A6A]/8 border border-[#C86A6A]/20' : 'bg-[#4F7A63]/10 border border-[#4F7A63]/20'}`}>
       <div className="flex items-center justify-between mb-3">
         <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882]">{label}</p>
         {/* Top emotions summary */}

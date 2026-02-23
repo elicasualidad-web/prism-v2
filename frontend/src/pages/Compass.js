@@ -565,7 +565,7 @@ function InsightDock({ insight, members, positions, user, navigate }) {
           <>
             <div className="flex items-center gap-1.5 mb-3"><ArchetypeSymbol type={p.match_type} size={18} /><span className="text-sm font-medium text-[#2D2A26]">{p.match_type}</span></div>
             <div className="space-y-1.5 mb-3">
-              {[{ l: 'Pull', v: p.attraction, c: '#F4B6B6' }, { l: 'Friction', v: p.friction, c: '#F6C8A8' }, { l: 'Ground', v: p.stability, c: '#BFD8C1' }, { l: 'Repair', v: p.repair, c: '#B7D3F2' }, { l: 'Align', v: p.alignment, c: '#F6E6A8' }].map(i => (
+              {[{ l: 'Pull', v: p.attraction, c: '#C86A6A' }, { l: 'Friction', v: p.friction, c: '#D98B5F' }, { l: 'Ground', v: p.stability, c: '#4F7A63' }, { l: 'Repair', v: p.repair, c: '#2F7C84' }, { l: 'Align', v: p.alignment, c: '#C9A63B' }].map(i => (
                 <div key={i.l} className="flex items-center gap-1.5">
                   <span className="text-[8px] text-[#8C8882] w-10 text-right">{i.l}</span>
                   <div className="flex-1 h-1.5 bg-[#EAE5DD] rounded-full overflow-hidden"><div className="h-full rounded-full transition-all duration-700" style={{ width: `${i.v}%`, backgroundColor: i.c }} /></div>
@@ -602,7 +602,7 @@ function InsightDock({ insight, members, positions, user, navigate }) {
           <>
             <div className="flex items-center gap-1.5 mb-3"><ArchetypeSymbol type={p.match_type} size={18} /><span className="text-sm font-medium text-[#2D2A26]">{p.match_type}</span></div>
             <div className="space-y-1.5 mb-3">
-              {[{ l: 'Pull', v: p.attraction, c: '#F4B6B6' }, { l: 'Friction', v: p.friction, c: '#F6C8A8' }, { l: 'Ground', v: p.stability, c: '#BFD8C1' }, { l: 'Repair', v: p.repair, c: '#B7D3F2' }].map(i => (
+              {[{ l: 'Pull', v: p.attraction, c: '#C86A6A' }, { l: 'Friction', v: p.friction, c: '#D98B5F' }, { l: 'Ground', v: p.stability, c: '#4F7A63' }, { l: 'Repair', v: p.repair, c: '#2F7C84' }].map(i => (
                 <div key={i.l} className="flex items-center gap-1.5">
                   <span className="text-[8px] text-[#8C8882] w-10 text-right">{i.l}</span>
                   <div className="flex-1 h-1.5 bg-[#EAE5DD] rounded-full overflow-hidden"><div className="h-full rounded-full" style={{ width: `${i.v}%`, backgroundColor: i.c }} /></div>

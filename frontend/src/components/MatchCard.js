@@ -1,12 +1,12 @@
 import { UserPlus, Check, Clock, AlertTriangle, Ban } from 'lucide-react';
 
 const ACCENT_MAP = {
-  blush: '#E40303', peach: '#FF8C00', butter: '#F6E6A8', sage: '#2D9B2D',
+  blush: '#E40303', peach: '#FF8C00', butter: '#C9A63B', sage: '#2D9B2D',
   sky: '#1E7FCB', lavender: '#6B3FA0', dusty_rose: '#D63384'
 };
 
 const EMO_COLORS = {
-  joy: '#F6E6A8', trust: '#2D9B2D', fear: '#6B3FA0', surprise: '#1E7FCB',
+  joy: '#C9A63B', trust: '#2D9B2D', fear: '#6B3FA0', surprise: '#1E7FCB',
   sadness: '#1E7FCB', disgust: '#D63384', anger: '#E40303', anticipation: '#FF8C00',
 };
 
@@ -92,12 +92,12 @@ export default function MatchCard({ match, onClick }) {
       <div className="flex items-center justify-between pt-2 border-t border-[#EAE5DD]">
         <div>
           {connStatus === 'pending' && (
-            <span className="text-[10px] text-[#F6C8A8] flex items-center gap-1">
+            <span className="text-[10px] text-[#D98B5F] flex items-center gap-1">
               <Clock className="w-3 h-3" strokeWidth={1.5} /> Pending
             </span>
           )}
           {connStatus === 'accepted' && (
-            <span className="text-[10px] text-[#BFD8C1] flex items-center gap-1">
+            <span className="text-[10px] text-[#4F7A63] flex items-center gap-1">
               <Check className="w-3 h-3" strokeWidth={1.5} /> Connected
             </span>
           )}

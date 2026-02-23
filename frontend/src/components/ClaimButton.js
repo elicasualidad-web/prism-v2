@@ -27,7 +27,7 @@ export default function ClaimButton({ profileUserId }) {
 
   if (status.is_claimed) {
     return (
-      <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#BFD8C1]/15 border border-[#BFD8C1]/30 text-xs text-[#2D2A26]" data-testid="claim-owned">
+      <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#4F7A63]/15 border border-[#4F7A63]/30 text-xs text-[#2D2A26]" data-testid="claim-owned">
         <Check className="w-3 h-3" strokeWidth={2} /> Claimed
       </div>
     );
