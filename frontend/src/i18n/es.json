@@ -139,5 +139,19 @@
     "birth_date": "Fecha de Nacimiento",
     "birth_time": "Hora de Nacimiento",
     "continue": "Continuar"
+  },
+  "invite": {
+    "invited_to_prism": "Has sido invitado/a a Prism",
+    "added_as": "te agregó como",
+    "created_profile": "Crearon un perfil para",
+    "and_thats_you": "— y eres tú.",
+    "claim_join": "Reclamar y unirse a Prism",
+    "recommended": "Recomendado",
+    "let_keep": "Dejar que lo conserven",
+    "delete_completely": "Eliminar completamente",
+    "consent_first": "Prism es primero el consentimiento. Este perfil existe porque {{name}} se preocupa por entender la relación — tú controlas lo que pasa después.",
+    "create_account": "Crea tu cuenta en Prism",
+    "birth_time_accuracy": "Hora exacta = gráfico mucho más preciso",
+    "birth_location": "Lugar de nacimiento"
   }
 }
