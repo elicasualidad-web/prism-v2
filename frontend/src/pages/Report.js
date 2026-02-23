@@ -208,7 +208,7 @@ export default function Report() {
         {/* Friction Pattern — numbered loop, no card */}
         {secMap.friction_pattern && (
           <div className="mb-10" data-testid="report-section-friction_pattern">
-            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#8C8882] mb-2">The loop</p>
+            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#8C8882] mb-2">{t('report.the_loop')}</p>
             <p className="text-sm text-[#5C5852] mb-4">{secMap.friction_pattern.intro}</p>
             <div className="relative pl-8 space-y-4 mb-4">
               <div className="absolute left-3 top-0 bottom-0 w-px bg-[#FF5A00]/40" />
