@@ -430,7 +430,7 @@ export default function MatchDetail() {
               className="w-full bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-8 prism-shadow text-center hover:border-[#2D2A26]/20 transition-all group">
               <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-3">{t('match_detail.deeper_pattern')}</p>
               <p className="text-lg font-light text-[#2D2A26] mb-2">
-                {data.deeper_patterns.attachment_a?.label} meets {data.deeper_patterns.attachment_b?.label}
+                {data.deeper_patterns.attachment_a?.label} {t('deeper.meets')} {data.deeper_patterns.attachment_b?.label}
               </p>
               <p className="text-xs text-[#5C5852] italic mb-4">
                 {data.deeper_patterns.loop_type?.type !== 'low_signal'
