@@ -39,12 +39,14 @@ function ProtectedRoute({ children }) {
   return children;
 }
 
-// Syncs DB language preference to I18nContext on login
+// Syncs DB language preference to I18nContext on login (only if no local preference set)
 function LanguageSyncer() {
   const { user } = useAuth();
   const { setLang } = useI18n();
   useEffect(() => {
-    if (user?.language) setLang(user.language);
+    if (user?.language && !localStorage.getItem('prism-lang')) {
+      setLang(user.language);
+    }
   }, [user?.language]); // eslint-disable-line react-hooks/exhaustive-deps
   return null;
 }
