@@ -153,7 +153,7 @@ export default function LensDial({ active, onChange, scores, forces, showPanel =
             </div>
             <div className={`rounded-lg px-3 py-2 bg-[#FAF8F4] ${!isHigh && hasScores ? 'ring-1' : ''}`}
               style={{ ringColor: !isHigh && hasScores ? lens.color + '40' : 'transparent' }}>
-              <p className="text-[8px] font-mono uppercase text-[#8C8882] mb-0.5">Low</p>
+              <p className="text-[8px] font-mono uppercase text-[#8C8882] mb-0.5">{t('lens.low_label')}</p>
               <p className="text-[10px] text-[#2D2A26]">{lens.low}</p>
             </div>
           </div>
