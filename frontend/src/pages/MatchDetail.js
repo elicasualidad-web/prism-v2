@@ -359,7 +359,7 @@ export default function MatchDetail() {
           {showSynastry && synastryData && (
             <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 prism-shadow animate-fade-in">
               <h3 className="text-xl font-normal text-[#2D2A26] mb-4">{t("match_detail.synastry_title")}</h3>
-              <p className="text-xs text-[#5C5852] mb-4">Both birth charts on one wheel. Conjunctions (same planet within 10°) are highlighted.</p>
+              <p className="text-xs text-[#5C5852] mb-4">{t('match_detail.synastry_desc')}</p>
               <SynastryChart
                 chartA={synastryData.myChart}
                 chartB={synastryData.theirChart}
