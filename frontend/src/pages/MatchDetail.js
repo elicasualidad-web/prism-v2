@@ -35,11 +35,11 @@ export default function MatchDetail() {
   const [showDeeper, setShowDeeper] = useState(false);
 
   useEffect(() => {
-    api.getCompatibility(userId).then(setData).catch(e => {
+    api.getCompatibility(userId, lang).then(setData).catch(e => {
       toast.error('Failed to load compatibility');
       navigate('/discover');
     }).finally(() => setLoading(false));
-  }, [userId, navigate]);
+  }, [userId, lang, navigate]);
 
   const handleConnect = async () => {
     setConnecting(true);
