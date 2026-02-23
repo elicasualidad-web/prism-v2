@@ -141,7 +141,7 @@ export default function Methodology() {
               </div>
             </Section>
 
-            <Section id="layer3" title="Layer 3 — Structural Signature (V2)">
+            <Section id="layer3" title={t('methodology.layer3')}>
               <div className="space-y-3 text-sm text-[#5C5852]">
                 <p>Per-user geometric fingerprint computed from chart + forces:</p>
                 <div className="grid md:grid-cols-2 gap-3">
