@@ -136,16 +136,78 @@ export default function Connections() {
               <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl overflow-hidden flex flex-col">
                 {activeConv && activeConvData ? (
                   <>
-                    <div className="px-4 py-3 border-b border-[#EAE5DD] flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-lg overflow-hidden border border-[#EAE5DD] bg-[#F4EFE7] flex items-center justify-center text-xs text-[#8C8882]">
-                        {activeConvData.other_user?.picture ? <img src={activeConvData.other_user.picture} alt="" className="w-full h-full object-cover" /> : activeConvData.other_user?.display_name?.charAt(0)}
+                    {/* Header with dynamic context */}
+                    <div className="px-4 py-2.5 border-b border-[#EAE5DD]">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                          <div className="w-8 h-8 rounded-lg overflow-hidden border border-[#EAE5DD] bg-[#F4EFE7] flex items-center justify-center text-xs text-[#8C8882]">
+                            {activeConvData.other_user?.picture ? <img src={activeConvData.other_user.picture} alt="" className="w-full h-full object-cover" /> : activeConvData.other_user?.display_name?.charAt(0)}
+                          </div>
+                          <div>
+                            <p className="text-sm font-medium text-[#2D2A26] cursor-pointer hover:underline" onClick={() => navigate(`/match/${activeConvData.other_user?.user_id}`)}>
+                              {activeConvData.other_user?.display_name}
+                            </p>
+                            {context && (
+                              <div className="flex items-center gap-1.5">
+                                <ArchetypeSymbol type={context.match_type} size={10} />
+                                <span className="text-[9px] text-[#8C8882]">{context.match_type}</span>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                        {/* Tone indicator + Repair toggle */}
+                        <div className="flex items-center gap-2">
+                          {context?.tone && (
+                            <span className="flex items-center gap-1 px-2 py-0.5 rounded-full text-[8px] font-mono" style={{ backgroundColor: context.tone_color + '15', color: context.tone_color }}>
+                              <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: context.tone_color }} />
+                              {context.tone === 'calm' ? 'Calm' : context.tone === 'warm' ? 'Warm' : context.tone === 'high_activation' ? 'Active' : 'Neutral'}
+                            </span>
+                          )}
+                          {context?.needs_repair && (
+                            <button onClick={() => setRepairMode(!repairMode)}
+                              className={`flex items-center gap-1 px-2 py-0.5 rounded-full text-[8px] font-mono transition-all ${repairMode ? 'bg-[#6B3FA0] text-[#FAF8F4]' : 'bg-[#F4EFE7] text-[#8C8882]'}`}>
+                              <ShieldCheck className="w-3 h-3" strokeWidth={1.5} /> Repair
+                            </button>
+                          )}
+                        </div>
                       </div>
-                      <p className="text-sm font-medium text-[#2D2A26] cursor-pointer hover:underline" onClick={() => navigate(`/match/${activeConvData.other_user?.user_id}`)}>
-                        {activeConvData.other_user?.display_name}
-                      </p>
+                      {/* Polarity bar */}
+                      {context && (
+                        <div className="flex gap-0.5 h-1 mt-2 rounded-full overflow-hidden">
+                          <div className="rounded-l-full" style={{ width: `${context.attraction}%`, backgroundColor: '#E40303' }} />
+                          <div style={{ width: `${context.friction}%`, backgroundColor: '#FF8C00' }} />
+                          <div className="rounded-r-full" style={{ width: `${context.stability}%`, backgroundColor: '#2D9B2D' }} />
+                        </div>
+                      )}
                     </div>
+
+                    {/* Repair mode banner */}
+                    {repairMode && context?.repair_prompts?.length > 0 && (
+                      <div className="px-4 py-2 bg-[#6B3FA0]/5 border-b border-[#6B3FA0]/10">
+                        <p className="text-[8px] font-mono uppercase text-[#6B3FA0] mb-1">Repair guidance</p>
+                        {context.repair_prompts.map((rp, i) => (
+                          <p key={i} className="text-[10px] text-[#5C5852] mb-0.5">· {rp}</p>
+                        ))}
+                      </div>
+                    )}
+
+                    {/* Messages */}
                     <div className="flex-1 overflow-auto p-4 space-y-2">
-                      {messages.length === 0 && <p className="text-sm text-[#8C8882] text-center py-8">Start the conversation.</p>}
+                      {messages.length === 0 && context?.prompts?.length > 0 && (
+                        <div className="text-center py-6">
+                          <Sparkles className="w-5 h-5 text-[#8C8882] mx-auto mb-2" strokeWidth={1.5} />
+                          <p className="text-[10px] text-[#8C8882] mb-3">Start with a prompt from your dynamic:</p>
+                          <div className="space-y-1.5">
+                            {context.prompts.map((p, i) => (
+                              <button key={i} onClick={() => setNewMsg(p)}
+                                className="block mx-auto px-3 py-1.5 rounded-lg bg-[#F4EFE7] text-[10px] text-[#5C5852] hover:bg-[#EAE5DD] transition-colors italic">
+                                "{p}"
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                      {messages.length === 0 && !context && <p className="text-sm text-[#8C8882] text-center py-8">Start the conversation.</p>}
                       {messages.map(msg => {
                         const isMe = msg.sender_id === user?.user_id;
                         return (
@@ -161,6 +223,40 @@ export default function Connections() {
                       })}
                       <div ref={messagesEnd} />
                     </div>
+
+                    {/* Reflection prompt (after 5+ messages) */}
+                    {messages.length >= 5 && !showReflect && (
+                      <div className="px-4 py-2 border-t border-[#EAE5DD] bg-[#F4EFE7]/50">
+                        <button onClick={() => setShowReflect(true)} className="text-[9px] text-[#8C8882] hover:text-[#2D2A26] transition-colors">
+                          How did this conversation feel? →
+                        </button>
+                      </div>
+                    )}
+                    {showReflect && (
+                      <div className="px-4 py-3 border-t border-[#EAE5DD] bg-[#F4EFE7]/50">
+                        <p className="text-[9px] text-[#8C8882] mb-2">How did that feel?</p>
+                        <div className="flex gap-2">
+                          {[
+                            { key: 'closer', label: 'Closer', color: '#2D9B2D' },
+                            { key: 'energizing', label: 'Energizing', color: '#6B3FA0' },
+                            { key: 'tense', label: 'Tense', color: '#FF8C00' },
+                            { key: 'flat', label: 'Flat', color: '#8C8882' },
+                          ].map(f => (
+                            <button key={f.key} onClick={async () => {
+                              await api.reflectConversation(activeConv, f.key);
+                              setShowReflect(false);
+                              toast.success('Reflection saved');
+                            }}
+                              className="px-2.5 py-1 rounded-full text-[10px] font-medium border transition-all hover:scale-105"
+                              style={{ borderColor: f.color + '40', color: f.color, backgroundColor: f.color + '08' }}>
+                              {f.label}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Input */}
                     <form onSubmit={handleSend} className="flex gap-2 p-3 border-t border-[#EAE5DD]">
                       <Input value={newMsg} onChange={e => setNewMsg(e.target.value)} placeholder="Type a message..."
                         className="flex-1 bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-sm" />
