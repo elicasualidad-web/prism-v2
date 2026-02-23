@@ -234,18 +234,40 @@ PLANET_HOUSE_MECHANISMS = {
 
 TONE_INDEX = {"soft": 0, "direct": 1, "brutal": 2}
 
-def _get_mechanism(planet, sign, tone="direct"):
-    """Get mechanism text for planet-in-sign with tone."""
+# Load mechanism translations
+import os as _os
+_MECH_TRANSLATIONS = None
+def _load_mech_translations():
+    global _MECH_TRANSLATIONS
+    if _MECH_TRANSLATIONS is None:
+        path = _os.path.join(_os.path.dirname(__file__), 'mechanism_translations.json')
+        try:
+            with open(path, 'r', encoding='utf-8') as f:
+                import json as _json
+                _MECH_TRANSLATIONS = _json.load(f)
+        except Exception:
+            _MECH_TRANSLATIONS = {}
+    return _MECH_TRANSLATIONS
+
+def _get_mechanism(planet, sign, tone="direct", lang="en"):
+    """Get mechanism text for planet-in-sign with tone and language."""
     idx = TONE_INDEX.get(tone, 1)
+    # Try translated version first
+    if lang != "en":
+        trans = _load_mech_translations()
+        entry = trans.get(planet, {}).get(str(sign), {}).get(lang)
+        if entry and isinstance(entry, list) and len(entry) > idx:
+            return entry[idx]
+    # Fallback to English
     entry = PLANET_SIGN_MECHANISMS.get(planet, {}).get(sign)
     if entry is None:
         return "operates in their own way"
     if isinstance(entry, tuple):
         return entry[min(idx, len(entry) - 1)]
-    return entry  # fallback for non-tuple entries
+    return entry
 
 
-def compute_mechanism_description(chart, forces, name, tone="direct"):
+def compute_mechanism_description(chart, forces, name, tone="direct", lang="en"):
     """Generate chart-aware mechanism descriptions for a person."""
     pf = forces.get("forces", forces)
     d1 = chart.get("D1", {})
