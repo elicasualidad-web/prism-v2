@@ -1128,9 +1128,9 @@ def compute_full_profile(birth_date, birth_time, timezone_str, latitude, longitu
     }
 
 
-def compute_full_compatibility(forces_a, forces_b, sun_a=None, sun_b=None):
+def compute_full_compatibility(forces_a, forces_b, sun_a=None, sun_b=None, sig_a=None, sig_b=None):
     """Compute complete compatibility between two users."""
-    compat = compute_compatibility(forces_a, forces_b)
+    compat = compute_compatibility(forces_a, forces_b, sig_a, sig_b)
     match = classify_match(compat, sun_a, sun_b)
     explanations = generate_explanations(compat, match)
     return {
