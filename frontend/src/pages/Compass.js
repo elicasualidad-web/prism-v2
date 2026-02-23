@@ -231,7 +231,7 @@ export default function Compass() {
                   className="w-full flex items-center gap-2 border border-[#EAE5DD] bg-[#FAF8F4] rounded-xl px-3 py-2 text-xs text-[#5C5852] hover:border-[#2D2A26]/30 hover:text-[#2D2A26] transition-all"
                 >
                   <Search className="w-3 h-3 flex-shrink-0" strokeWidth={1.5} />
-                  <span>Add existing Prism user</span>
+                  <span>{t('compass.add_user')}</span>
                 </button>
 
                 {showAdd && (
