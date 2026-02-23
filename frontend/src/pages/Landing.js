@@ -204,11 +204,11 @@ export default function Landing() {
       {/* Pipeline — collapsed by default */}
       <section className="py-12 px-6">
         <div className="max-w-4xl mx-auto text-center">
-          <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-4">How It Works</p>
-          <p className="text-sm text-[#2D2A26] mb-4">Your birth data → your profile → your dynamic with anyone</p>
+          <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-4">{t('landing_ext.how_it_works')}</p>
+          <p className="text-sm text-[#2D2A26] mb-4">{t('landing_ext.how_it_works_flow')}</p>
           <div className="flex items-center justify-center gap-4">
             <button onClick={() => setShowPipeline(!showPipeline)} className="text-xs text-[#8C8882] hover:text-[#2D2A26] transition-colors underline underline-offset-4" data-testid="toggle-pipeline">
-              {showPipeline ? 'Hide technical details' : 'How it\'s computed'}
+              {showPipeline ? t('landing_ext.hide_technical') : t('landing_ext.how_computed_short')}
             </button>
             <button onClick={() => navigate('/methodology')} className="text-xs text-[#2D2A26] hover:text-[#5C5852] transition-colors underline underline-offset-4 font-medium" data-testid="methodology-link">
               {t('landing.how_computed')} →
