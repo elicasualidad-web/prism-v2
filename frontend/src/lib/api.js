@@ -17,6 +17,7 @@ export const api = {
   // Auth
   setUsername: (username) => request('/auth/set-username', { method: 'POST', body: JSON.stringify({ username }) }),
   checkUsername: (username) => request(`/auth/check-username/${username}`),
+  changePassword: (currentPassword, newPassword) => request('/auth/change-password', { method: 'POST', body: JSON.stringify({ current_password: currentPassword, new_password: newPassword }) }),
   exchangeSession: (sessionId) => request('/auth/session', { method: 'POST', body: JSON.stringify({ session_id: sessionId }) }),
   emailLogin: (login, password) => request('/auth/login', { method: 'POST', body: JSON.stringify({ login, password }) }),
   getMe: () => request('/auth/me'),
