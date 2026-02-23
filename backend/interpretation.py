@@ -694,27 +694,36 @@ def render_report(
     # --- 2c. Charge × Resilience Diagnostic (NEW) ---
     charge_val = I.get("charge", 50)
     resilience_val = I.get("resilience", 50)
-    
+    cr_trans = _lib_translations.get(lang, {}).get("charge_resilience", {})
+    cr_labels = cr_trans.get("labels", {})
+    cr_descs = cr_trans.get("descriptions", {})
+    cr_moves = cr_trans.get("best_moves", {})
+
     if charge_val >= 60 and resilience_val >= 60:
-        cr_label = "High Charge, High Resilience"
-        cr_desc = f"There's real energy between {nameA} and {nameB} — and enough structure to hold it. That's not common. The risk isn't the fire. It's assuming the container never needs maintenance."
-        cr_move = "Test the limits on purpose, not by accident. Controlled intensity beats accidental escalation."
+        _cr_key = "high_high"
+        cr_label = cr_labels.get(_cr_key, "High Charge, High Resilience")
+        cr_desc = cr_descs.get(_cr_key, f"There's real energy between {nameA} and {nameB} — and enough structure to hold it. That's not common. The risk isn't the fire. It's assuming the container never needs maintenance.").replace("{A}", nameA).replace("{B}", nameB)
+        cr_move = cr_moves.get(_cr_key, "Test the limits on purpose, not by accident. Controlled intensity beats accidental escalation.")
     elif charge_val >= 60 and resilience_val < 45:
-        cr_label = "High Charge, Low Resilience"
-        cr_desc = f"The chemistry between {nameA} and {nameB} is obvious. What's less clear is whether it can survive a real test. The energy is there. The structure isn't — yet."
-        cr_move = "Build trust before testing intensity. Ground rules first."
+        _cr_key = "high_low"
+        cr_label = cr_labels.get(_cr_key, "High Charge, Low Resilience")
+        cr_desc = cr_descs.get(_cr_key, f"The chemistry between {nameA} and {nameB} is obvious. What's less clear is whether it can survive a real test. The energy is there. The structure isn't — yet.").replace("{A}", nameA).replace("{B}", nameB)
+        cr_move = cr_moves.get(_cr_key, "Build trust before testing intensity. Ground rules first.")
     elif charge_val < 35 and resilience_val >= 60:
-        cr_label = "Low Charge, High Resilience"
-        cr_desc = f"The foundation between {nameA} and {nameB} is solid — but it's quiet. There's room for more than this. Comfort is good. But comfort without spark becomes routine."
-        cr_move = "Do something neither of you would normally do. Disruption isn't always bad."
+        _cr_key = "low_high"
+        cr_label = cr_labels.get(_cr_key, "Low Charge, High Resilience")
+        cr_desc = cr_descs.get(_cr_key, f"The foundation between {nameA} and {nameB} is solid — but it's quiet. There's room for more than this. Comfort is good. But comfort without spark becomes routine.").replace("{A}", nameA).replace("{B}", nameB)
+        cr_move = cr_moves.get(_cr_key, "Do something neither of you would normally do. Disruption isn't always bad.")
     elif charge_val < 35 and resilience_val < 45:
-        cr_label = "Low Charge, Low Resilience"
-        cr_desc = f"This doesn't have a lot of energy, and it doesn't have a lot of structure either. That doesn't mean it's wrong — it means both people need to decide if they want to build this."
-        cr_move = "Honest conversation: is this something you both want to invest in?"
+        _cr_key = "low_low"
+        cr_label = cr_labels.get(_cr_key, "Low Charge, Low Resilience")
+        cr_desc = cr_descs.get(_cr_key, f"This doesn't have a lot of energy, and it doesn't have a lot of structure either. That doesn't mean it's wrong — it means both people need to decide if they want to build this.").replace("{A}", nameA).replace("{B}", nameB)
+        cr_move = cr_moves.get(_cr_key, "Honest conversation: is this something you both want to invest in?")
     else:
-        cr_label = "Moderate Charge, Moderate Resilience"
-        cr_desc = f"Not explosive, not fragile. The dynamic between {nameA} and {nameB} could go either way. Small choices compound here — what you do in the next few months matters more than the numbers."
-        cr_move = "Stay attentive. Don't coast."
+        _cr_key = "moderate"
+        cr_label = cr_labels.get(_cr_key, "Moderate Charge, Moderate Resilience")
+        cr_desc = cr_descs.get(_cr_key, f"Not explosive, not fragile. The dynamic between {nameA} and {nameB} could go either way. Small choices compound here — what you do in the next few months matters more than the numbers.").replace("{A}", nameA).replace("{B}", nameB)
+        cr_move = cr_moves.get(_cr_key, "Stay attentive. Don't coast.")
 
     section_charge_resilience = {
         "id": "charge_resilience",
