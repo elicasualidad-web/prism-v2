@@ -861,7 +861,7 @@ def render_report(
     sections.append(section_power)
 
     # --- 9. Honest Read (enriched with Charge × Resilience) ---
-    hr_intro_opts = _LIB.get("honest_read", {}).get("intro", [])
+    hr_intro_opts = LIB.get("honest_read", {}).get("intro", [])
     hr_intro = _pick_one(hr_intro_opts, _make_seed(seed_base, "hr_intro")) if hr_intro_opts else ""
 
     hr_bullet_key = "drift"
