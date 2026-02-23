@@ -249,7 +249,7 @@ export default function Compass() {
                       </div>
                     ) : (
                       <div className="space-y-1.5">
-                        <p className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882]">Their details</p>
+                        <p className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882]">{t('compass.their_details')}</p>
                         <Input value={ghostName} onChange={e => setGhostName(e.target.value)} placeholder="Name *" className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-xs" />
                         <Input type="date" value={ghostBirth} onChange={e => setGhostBirth(e.target.value)} className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-xs" />
                         <Input type="time" value={ghostTime} onChange={e => setGhostTime(e.target.value)} className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-xs" />
