@@ -374,7 +374,7 @@ function HeroSnapshot() {
       {/* Index bars with tooltips */}
       <div className="space-y-1.5">
         {bars.map(b => {
-          const tipObj = t(`landing_ext.indices.${b.key}`, { defaultValue: '' });
+          const tipObj = tRaw(`landing_ext.indices.${b.key}`) || {};
           return (
             <div key={b.key} className="flex items-center gap-1.5 group relative">
               <span className="text-[9px] text-[#8C8882] w-16 text-right cursor-help border-b border-dotted border-transparent group-hover:border-[#8C8882]">{t(`indices.${b.key.toLowerCase()}`, {defaultValue: b.key})}</span>
