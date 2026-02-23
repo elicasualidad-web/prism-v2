@@ -67,6 +67,16 @@ export default function Dashboard() {
               {pending.length} Pending Request{pending.length > 1 ? 's' : ''}
             </Button>
           )}
+          <Button variant="outline" onClick={async () => {
+            try {
+              const r = await api.createSignatureShare();
+              const url = `${window.location.origin}/s/${r.share_id}`;
+              await navigator.clipboard.writeText(url);
+              toast.success('Signature link copied — share it!');
+            } catch (e) { toast.error(e.message); }
+          }} className="border-[#EAE5DD] rounded-lg gap-2 text-xs" data-testid="share-signature-btn">
+            Share Signature
+          </Button>
         </div>
 
         {/* PersonCard */}
