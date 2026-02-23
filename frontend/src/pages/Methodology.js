@@ -162,7 +162,7 @@ export default function Methodology() {
               </div>
             </Section>
 
-            <Section id="planets" title="The 9 Planetary Forces">
+            <Section id="planets" title={t('methodology.layer2')}>
               <div className="space-y-3">
                 {PLANET_DATA.map(p => (
                   <div key={p.name} className="flex items-start gap-3 p-3 rounded-lg border border-[#EAE5DD] bg-[#F6F3ED]">
