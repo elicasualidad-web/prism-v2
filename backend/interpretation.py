@@ -786,9 +786,9 @@ def render_report(
     sections.append(section_scores)
 
     # --- 6. Make It Work ---
-    miw_intro = _pick_one(_LIB["make_it_work"]["intro"], _make_seed(seed_base, "miw_intro"))
-    miw_bullets = _LIB["make_it_work"]["bullets"].get(loop_type, _LIB["make_it_work"]["bullets"].get("low_signal", []))
-    miw_capstone = _pick_one(_LIB["make_it_work"]["capstone"], _make_seed(seed_base, "miw_capstone"))
+    miw_intro = _pick_one(LIB["make_it_work"]["intro"], _make_seed(seed_base, "miw_intro"))
+    miw_bullets = LIB["make_it_work"]["bullets"].get(loop_type, LIB["make_it_work"]["bullets"].get("low_signal", []))
+    miw_capstone = _pick_one(LIB["make_it_work"]["capstone"], _make_seed(seed_base, "miw_capstone"))
 
     section_work = {
         "id": "make_it_work",
