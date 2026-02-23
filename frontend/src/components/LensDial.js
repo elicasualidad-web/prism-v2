@@ -48,7 +48,7 @@ export default function LensDial({ active, onChange, scores, forces, showPanel =
             const c = CORNERS[k];
             return (
               <line key={k} x1={pos.x} y1={pos.y} x2={c.x} y2={c.y}
-                stroke="#EAE5DD" strokeWidth="0.8" strokeDasharray="3,3" />
+                stroke="currentColor" className="text-[#EAE5DD]" strokeWidth="0.8" strokeDasharray="3,3" />
             );
           })}
           {/* Active indicator — animated circle */}
