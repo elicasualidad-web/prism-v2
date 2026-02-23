@@ -93,6 +93,7 @@ export default function Methodology() {
             ]).map((item, i) => (
               <li key={i} className="flex items-start gap-2"><span className="text-[#E10600] mt-0.5">x</span> {item}</li>
             ))}
+          </ul>
         </div>
 
         {/* 9-Layer Pipeline */}
