@@ -84,10 +84,10 @@ export default function PersonCard({ profile, user }) {
   const stressMove = getStressMove(traits);
 
   const pillarLabel = (name, val) => {
-    if (val >= 60) return 'high-demand';
-    if (val >= 40) return 'moderate';
-    if (val >= 25) return 'low-demand';
-    return 'minimal';
+    if (val >= 60) return t('person_card.high_demand');
+    if (val >= 40) return t('person_card.moderate');
+    if (val >= 25) return t('person_card.low_demand');
+    return t('person_card.minimal');
   };
 
   const pillarData = [
