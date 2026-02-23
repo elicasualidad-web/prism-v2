@@ -121,12 +121,12 @@ export default function Report() {
         {secMap.scores && (
           <div className="flex flex-wrap gap-3 mb-10 animate-fade-in" data-testid="report-section-scores">
             {[
-              { label: 'Safety', value: secMap.scores.security, color: '#FFD400' },
-              { label: 'Chemistry', value: secMap.scores.tension, color: '#E10600' },
-              { label: 'Long-term', value: secMap.scores.long_term, color: '#2E5BFF' },
-              { label: 'Recovery', value: secMap.scores.recovery, color: '#7ED321' },
-              { label: 'Charge', value: secMap.scores.charge, color: '#6A00FF' },
-              { label: 'Resilience', value: secMap.scores.resilience, color: '#E10098' },
+              { label: t('report.safety'), value: secMap.scores.security, color: '#FFD400' },
+              { label: t('report.chemistry'), value: secMap.scores.tension, color: '#E10600' },
+              { label: t('report.long_term'), value: secMap.scores.long_term, color: '#2E5BFF' },
+              { label: t('report.recovery'), value: secMap.scores.recovery, color: '#7ED321' },
+              { label: t('indices.charge'), value: secMap.scores.charge, color: '#6A00FF' },
+              { label: t('indices.resilience'), value: secMap.scores.resilience, color: '#E10098' },
             ].map(s => (
               <div key={s.label} className="flex-1 min-w-[80px] text-center py-3 rounded-xl border border-[#EAE5DD] bg-[#FAF8F4]">
                 <div className="text-lg font-medium text-[#2D2A26]">{s.value}</div>
