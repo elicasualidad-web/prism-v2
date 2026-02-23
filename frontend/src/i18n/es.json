@@ -186,7 +186,26 @@
     "best_move": "Mejor movimiento",
     "the_loop": "El patrón de conflicto",
     "what_attraction_about": "De qué trata la atracción",
-    "weather_note": "Cuando el clima cambia, ese suele ser el momento de hacer una pausa. No para arreglarlo — solo para notarlo."
+    "weather_note": "Cuando el clima cambia, ese suele ser el momento de hacer una pausa. No para arreglarlo — solo para notarlo.",
+    "safety": "Seguridad",
+    "chemistry": "Química",
+    "long_term": "Largo plazo",
+    "recovery": "Recuperación"
+  },
+  "emotions": {
+    "joy": "alegría", "trust": "confianza", "fear": "miedo", "surprise": "sorpresa",
+    "sadness": "tristeza", "disgust": "asco", "anger": "enojo", "anticipation": "anticipación",
+    "dyads": {
+      "love": "amor", "submission": "sumisión", "awe": "asombro", "disapproval": "desaprobación",
+      "remorse": "remordimiento", "contempt": "desprecio", "aggressiveness": "agresividad", "optimism": "optimismo"
+    },
+    "feels_like": "Se siente como",
+    "grounded_in": "arraigado en",
+    "and": "y",
+    "shifts_toward": "Se inclina hacia",
+    "driven_by": "impulsado por",
+    "tends_to_rise": "tiende a subir",
+    "alongside": "junto con"
   },
   "connections_page": {
     "title": "Mensajes",
