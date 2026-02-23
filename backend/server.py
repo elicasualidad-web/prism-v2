@@ -1597,6 +1597,9 @@ async def get_interpretation(target_user_id: str, user=Depends(get_current_user)
     user_lang = lang if lang in ("en", "es", "pt", "ar", "he", "de", "ja", "zh") else user.get("language", "en")
     result = render_report(person_a, person_b, pair_indices, match_type, tone=user_tone, lang=user_lang)
 
+    # Add translated match type display to report_json
+    result["report_json"]["match_type_display"] = t_match_type(match_type, user_lang)
+
     # Compute Plutchik emotional profile
     loop_type = result["report_json"]["loop_type"]
     attach_a = result["report_json"]["attachment_a"]
