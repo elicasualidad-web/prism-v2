@@ -117,18 +117,56 @@ export default function Report() {
 
         {/* Scores — compact horizontal */}
         {secMap.scores && (
-          <div className="flex gap-3 mb-10 animate-fade-in" data-testid="report-section-scores">
+          <div className="flex flex-wrap gap-3 mb-10 animate-fade-in" data-testid="report-section-scores">
             {[
-              { label: 'Safety', value: secMap.scores.security, raw: secMap.scores.raw?.security, color: '#2D9B2D' },
-              { label: 'Chemistry', value: secMap.scores.tension, color: '#D63384' },
-              { label: 'Long-term', value: secMap.scores.long_term, raw: secMap.scores.raw?.long_term, color: '#1E7FCB' },
-              { label: 'Recovery', value: secMap.scores.recovery, color: '#F5C518' },
+              { label: 'Safety', value: secMap.scores.security, color: '#FFD400' },
+              { label: 'Chemistry', value: secMap.scores.tension, color: '#E10600' },
+              { label: 'Long-term', value: secMap.scores.long_term, color: '#2E5BFF' },
+              { label: 'Recovery', value: secMap.scores.recovery, color: '#7ED321' },
+              { label: 'Charge', value: secMap.scores.charge, color: '#6A00FF' },
+              { label: 'Resilience', value: secMap.scores.resilience, color: '#E10098' },
             ].map(s => (
-              <div key={s.label} className="flex-1 text-center py-3 rounded-xl border border-[#EAE5DD] bg-[#FAF8F4]">
+              <div key={s.label} className="flex-1 min-w-[80px] text-center py-3 rounded-xl border border-[#EAE5DD] bg-[#FAF8F4]">
                 <div className="text-lg font-medium text-[#2D2A26]">{s.value}</div>
                 <div className="text-[8px] font-mono uppercase tracking-wider text-[#8C8882]">{s.label}</div>
               </div>
             ))}
+          </div>
+        )}
+
+        {/* Charge × Resilience diagnostic */}
+        {secMap.charge_resilience && (
+          <div className="mb-10 animate-fade-in" data-testid="report-section-charge-resilience">
+            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#8C8882] mb-2">Charge × Resilience</p>
+            <div className="flex items-center gap-4 mb-3">
+              <span className="text-sm font-medium text-[#2D2A26]">{secMap.charge_resilience.label}</span>
+              <span className="text-[10px] font-mono text-[#8C8882]">
+                <span style={{color:'#6A00FF'}}>{secMap.charge_resilience.charge}</span> × <span style={{color:'#E10098'}}>{secMap.charge_resilience.resilience}</span>
+              </span>
+            </div>
+            <p className="text-sm text-[#5C5852] leading-relaxed mb-3">{secMap.charge_resilience.description}</p>
+            <div className="p-3 rounded-lg bg-[#F4EFE7]">
+              <p className="text-[9px] font-mono uppercase text-[#8C8882] mb-1">Best move</p>
+              <p className="text-sm text-[#2D2A26]">{secMap.charge_resilience.best_move}</p>
+            </div>
+          </div>
+        )}
+
+        {/* Core Mechanisms */}
+        {secMap.mechanisms && (
+          <div className="mb-10 animate-fade-in" data-testid="report-section-mechanisms">
+            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#8C8882] mb-4">How the system works</p>
+            <div className="grid md:grid-cols-2 gap-4">
+              {['persona_a', 'persona_b'].map(key => {
+                const p = secMap.mechanisms[key];
+                return p?.core_mechanism ? (
+                  <div key={key} className="p-3 rounded-lg bg-[#F4EFE7]">
+                    <p className="text-[10px] text-[#8C8882] mb-1">{p.name}</p>
+                    <p className="text-sm text-[#2D2A26]">{p.core_mechanism}</p>
+                  </div>
+                ) : null;
+              })}
+            </div>
           </div>
         )}
 
