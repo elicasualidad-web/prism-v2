@@ -17,11 +17,11 @@ const INNER = {
   build: { x: 75, y: 68 },
 };
 
-// Label positions — outside the triangle edges
+// Label positions — outside the triangle edges, pushed further out
 const LABEL_POS = {
-  closeness: { left: '50%', top: '-8px', transform: 'translateX(-50%)' },
-  friendship: { left: '-12px', bottom: '-12px' },
-  build: { right: '-12px', bottom: '-12px' },
+  closeness: { left: '50%', top: '-18px', transform: 'translateX(-50%)' },
+  friendship: { left: '-20px', bottom: '-18px' },
+  build: { right: '-20px', bottom: '-18px' },
 };
 
 const ICONS = { closeness: Heart, friendship: Sparkles, build: Blocks };
