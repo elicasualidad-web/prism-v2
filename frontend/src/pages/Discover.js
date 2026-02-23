@@ -77,7 +77,7 @@ export default function Discover() {
     return (b.pillar_score || 0) - (a.pillar_score || 0);
   });
 
-  const activeSortInfo = SORT_OPTIONS.find(s => s.key === sortBy);
+  const activeSortInfo = SORT_OPTIONS_KEYS.find(s => s.key === sortBy);
 
   return (
     <div className="min-h-screen bg-[#F6F3ED]" data-testid="discover-page">
@@ -136,14 +136,14 @@ export default function Discover() {
 
             {/* Sort options */}
             <div className="space-y-1.5">
-              {SORT_OPTIONS.map(s => (
+              {SORT_OPTIONS_KEYS.map(s => (
                 <button key={s.key} data-testid={`sort-${s.key}`} onClick={() => handleSort(s.key)}
                   className={`w-full text-left px-3 py-2 rounded-lg text-xs transition-all duration-200 ${
                     sortBy === s.key
                       ? 'bg-[#2D2A26] text-[#FAF8F4]'
                       : 'text-[#5C5852] hover:bg-[#F4EFE7]'
                   }`}>
-                  {s.label}
+                  {t(s.labelKey)}
                 </button>
               ))}
             </div>
@@ -161,7 +161,7 @@ export default function Discover() {
             <div className="flex items-center gap-3 mb-4">
               <span className="text-xs text-[#8C8882]">{sorted.length} people</span>
               <span className="text-[#EAE5DD]">·</span>
-              <span className="text-xs text-[#5C5852]">{activeSortInfo?.desc}</span>
+              <span className="text-xs text-[#5C5852]">{activeSortInfo?.labelKey ? t(activeSortInfo.labelKey) : ''}</span>
             </div>
 
             {loading ? (
