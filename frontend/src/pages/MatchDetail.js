@@ -414,7 +414,7 @@ export default function MatchDetail() {
           const di = data.all_match_info?.[dt] || match_info || {};
           return di?.description && (
             <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-8 prism-shadow mb-6">
-              <h3 className="text-xl font-normal text-[#2D2A26] mb-3">What "{dt}" means</h3>
+              <h3 className="text-xl font-normal text-[#2D2A26] mb-3">What "{data.match_types_display?.[dt] || dt}" means</h3>
               <p className="text-[#5C5852] leading-relaxed">{di.description}</p>
             </div>
           );
