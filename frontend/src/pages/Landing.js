@@ -61,18 +61,18 @@ export default function Landing() {
 
       {showLogin && (
         <div className="fixed top-[65px] right-6 z-50 w-80 bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 prism-shadow-lg animate-fade-in">
-          <h3 className="text-lg font-medium text-[#2D2A26] mb-4">Sign In</h3>
+          <h3 className="text-lg font-medium text-[#2D2A26] mb-4">{t('landing_ext.login_form.sign_in')}</h3>
           <form onSubmit={handleEmailLogin} className="space-y-3">
             <div>
-              <Label className="text-xs font-medium text-[#5C5852] mb-1 block">Email</Label>
-              <Input data-testid="login-email" type="text" value={email} onChange={e => setEmail(e.target.value)} placeholder="@username or email" className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-sm" />
+              <Label className="text-xs font-medium text-[#5C5852] mb-1 block">{t('landing_ext.login_form.email')}</Label>
+              <Input data-testid="login-email" type="text" value={email} onChange={e => setEmail(e.target.value)} placeholder={t('landing_ext.login_form.email_placeholder')} className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-sm" />
             </div>
             <div>
-              <Label className="text-xs font-medium text-[#5C5852] mb-1 block">Password</Label>
-              <Input data-testid="login-password" type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Enter password" className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-sm" />
+              <Label className="text-xs font-medium text-[#5C5852] mb-1 block">{t('landing_ext.login_form.password')}</Label>
+              <Input data-testid="login-password" type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder={t('landing_ext.login_form.password_placeholder')} className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-sm" />
             </div>
             <Button data-testid="login-submit-btn" type="submit" disabled={loggingIn} className="w-full bg-[#2D2A26] text-[#FAF8F4] hover:bg-[#2D2A26]/90 rounded-lg text-sm">
-              {loggingIn ? 'Signing in...' : 'Sign In'}
+              {loggingIn ? t('landing_ext.login_form.signing_in') : t('landing_ext.login_form.sign_in')}
             </Button>
           </form>
         </div>
