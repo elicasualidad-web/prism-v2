@@ -85,6 +85,11 @@ export default function Navigation() {
         </div>
 
         <div className="hidden md:flex items-center gap-3">
+          {/* Theme toggle */}
+          <button onClick={toggle} className="p-2 rounded-lg text-[#5C5852] hover:bg-[#F4EFE7] hover:text-[#2D2A26] transition-colors" data-testid="theme-toggle">
+            {dark ? <Sun className="w-4 h-4" strokeWidth={1.5} /> : <Moon className="w-4 h-4" strokeWidth={1.5} />}
+          </button>
+
           {/* Notification bell */}
           <div ref={ref} className="relative">
             <button data-testid="nav-notifications" onClick={() => setShowNotifs(!showNotifs)}
