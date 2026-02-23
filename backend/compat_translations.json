@@ -1,0 +1,125 @@
+{
+  "es": {
+    "attach_desc": {
+      "secure_leaning": "Cómodo/a con la cercanía y el espacio. Confía en el proceso.",
+      "anxious_leaning": "Necesita seguridad. Monitorea la cercanía. Siente la distancia rápidamente.",
+      "avoidant_leaning": "Necesita espacio. Se abre lentamente. Se retrae bajo presión.",
+      "fearful_avoidant": "Quiere cercanía pero le teme. Patrón de atracción-repulsión."
+    },
+    "attach_stress": {
+      "secure_leaning": "Se mantiene estable pero puede retirarse al silencio.",
+      "anxious_leaning": "Escala la búsqueda. Pide más seguridad.",
+      "avoidant_leaning": "Se cierra. Necesita más espacio. Se interioriza.",
+      "fearful_avoidant": "Oscila entre aferrarse y alejar. Ciclo intenso."
+    },
+    "loop_desc": {
+      "low_signal": "No se detecta un bucle repetitivo fuerte. La dinámica se mantiene relativamente neutral.",
+      "volatility": "Alta fricción + baja reparación → los conflictos escalan y la resolución es lenta.",
+      "hot_cold": "Fuerte atracción + poca estabilidad → momentos de alta intensidad seguidos de distancia repentina.",
+      "high_harmony": "Alta estabilidad + alta reparación → dinámica fluida, pero puede caer en el piloto automático.",
+      "pursuer_withdrawer": "Una persona persigue, la otra se retira. La brecha se amplía en cada ciclo.",
+      "power_strain": "Desequilibrio de poder significativo → una persona marca el tono, la otra se adapta.",
+      "mirror_amplification": "Alta similitud → amplifican los patrones del otro, lo bueno y lo malo.",
+      "over_structured": "Alta estructura + baja espontaneidad → seguro pero potencialmente rutinario."
+    },
+    "loop_stress": {
+      "low_signal": "Bajo estrés, la ausencia de un patrón claro acelera la deriva. Ninguno sabe qué arreglar.",
+      "volatility": "Bajo estrés, la escalada ocurre más rápido. La recuperación tarda más. Los detonantes pequeños se convierten en grandes peleas.",
+      "hot_cold": "Bajo estrés, los altos son más altos y los bajos más bajos. El ciclo se aprieta.",
+      "high_harmony": "Bajo estrés, la calma superficial se rompe. Las tensiones evitadas salen todas a la vez.",
+      "pursuer_withdrawer": "Bajo estrés, quien persigue se vuelve más intenso. Quien se retira guarda silencio. La brecha se amplía.",
+      "power_strain": "Bajo estrés, la persona dominante aprieta el control. La otra cede o explota.",
+      "mirror_amplification": "Bajo estrés, los puntos ciegos compartidos se amplifican. Ambos evitan lo mismo — con más fuerza.",
+      "over_structured": "Bajo estrés, la rigidez aumenta. La espontaneidad desaparece. La relación se siente como una obligación."
+    },
+    "power_dynamic": {
+      "even": "Equilibrado. Ninguno domina. Las decisiones tienden a sentirse mutuas.",
+      "slight": "Ligero desequilibrio. Una persona puede liderar más seguido, pero es manejable.",
+      "uneven": "Desequilibrado. Una persona probablemente establece la temperatura emocional. La otra se adapta para mantener la paz."
+    },
+    "strengths": {
+      "stability": "Estabilidad estructural sólida — no se sacuden fácilmente.",
+      "repair": "Buena capacidad de reparación — encuentran el camino de vuelta después de un conflicto.",
+      "similarity": "Alta similitud — se entienden sin necesidad de explicar.",
+      "alignment": "Futuros alineados — van en la misma dirección.",
+      "pull_low_friction": "Fuerte atracción con baja fricción — raro y valioso.",
+      "resilience": "Alta resiliencia — esta dinámica puede absorber presión sin romperse.",
+      "charge_resilience": "Alta carga con alta resiliencia — eléctrico pero estructuralmente sólido.",
+      "fallback": "La base existe, pero necesita atención intencional para sostenerse."
+    },
+    "risks": {
+      "friction": "La fricción es alta — los pequeños detonantes escalan si no se controlan.",
+      "repair": "La reparación es lenta — la tensión no resuelta se acumula con el tiempo.",
+      "power": "Desequilibrio de poder — una persona carga con más peso emocional.",
+      "comfortable": "Demasiado cómodos — la evitación puede esconderse bajo el acuerdo fácil.",
+      "charge_no_resilience": "Alta carga, baja resiliencia — la carga no tiene a dónde ir de forma segura.",
+      "intensity_no_ground": "Intensidad sin anclaje — los momentos altos son reales pero el piso es delgado.",
+      "fallback": "No se detecta riesgo estructural mayor, pero toda dinámica requiere atención constante."
+    },
+    "honest": {
+      "heat_held": "Hay calor real aquí — y suficiente base para sostenerlo. {A} y {B} no necesitan ser cuidadosos. Necesitan ser intencionales.",
+      "energy_no_ground": "La energía entre {A} y {B} es obvia. Si puede sobrevivir una prueba real, aún está por verse. Construyan la base antes de probar el techo.",
+      "pull_structure": "Esto podría ser algo real. {A} y {B} tienen la atracción y la estructura. La mayoría no consigue las dos.",
+      "friction_no_repair": "Hay tensión entre {A} y {B} que no se resolverá sola. Sin nombrarlo, se convierte en toda la relación.",
+      "high_similarity": "{A} y {B} se entienden con facilidad. Es un regalo — hasta que significa que ambos evitan la misma conversación difícil.",
+      "solid_quiet": "Esto es sólido pero silencioso. {A} y {B} no se van a quebrar. Pero podrían ir dejando de buscarse poco a poco.",
+      "ground_no_spark": "La base está. La chispa no. {A} y {B} tienen algo por lo que vale la pena construir — pero hay que encenderlo, no solo mantenerlo.",
+      "power_imbalance": "Uno está cargando más que el otro. Eso funciona por un tiempo. No funciona para siempre.",
+      "fallback": "Esto podría funcionar. Hay suficiente. Pero no va a correr solo — necesitará intención de ambos."
+    },
+    "match_type_desc": {
+      "Steady Heat": {
+        "tagline": "La atracción es real — y también lo es la base que la sostiene.",
+        "description": "Las parejas de Calor Constante prosperan cuando ninguno da por sentada la calidez. La atracción se mantiene — pero solo si ambos siguen apareciendo."
+      },
+      "Same Rhythm": {
+        "tagline": "No tienes que explicarte. Solo encajas.",
+        "description": "Las parejas de Mismo Ritmo se entienden sin esfuerzo. La sintonía se siente obvia desde el principio — y ese flujo vale la pena protegerlo."
+      },
+      "Built Over Time": {
+        "tagline": "Esto no fue inmediato. Por eso dura.",
+        "description": "Las parejas de Construido con el Tiempo se vuelven más fuertes con el tiempo. La confianza crece con la constancia y el seguimiento."
+      },
+      "High Heat": {
+        "tagline": "Intenso desde el principio. Sin excusas.",
+        "description": "Las parejas de Alta Intensidad operan con alta energía y alto riesgo. La atracción es obvia. La pregunta es si hay suficiente estructura para sostenerla."
+      },
+      "Feels Natural": {
+        "tagline": "Sin esfuerzo. Sin actuación. Solo presencia.",
+        "description": "Las parejas de Se Siente Natural no tienen que trabajar para conectar. La facilidad es el punto — y es real."
+      },
+      "Uneven Ground": {
+        "tagline": "Algo aquí vale la pena, pero necesita estructura.",
+        "description": "Las parejas de Terreno Desigual tienen una dinámica que podría funcionar — pero necesita honestidad sobre el desequilibrio."
+      },
+      "Curious Together": {
+        "tagline": "No se entienden del todo — y eso es el atractivo.",
+        "description": "Las parejas de Curiosos Juntos se mantienen interesantes porque se mantienen diferentes. La tensión entre ellos genera conexión."
+      },
+      "We Find Our Way Back": {
+        "tagline": "Pueden divergir. Siempre regresan.",
+        "description": "Las parejas de Siempre Volvemos tienen una capacidad especial para reparar. No evitan el conflicto — lo atraviesan."
+      },
+      "Side by Side": {
+        "tagline": "No necesitan ser intensos. Solo presentes.",
+        "description": "Las parejas de Lado a Lado construyen a través de la presencia constante. La profundidad viene de la constancia, no de los momentos."
+      },
+      "Dreamer & Doer": {
+        "tagline": "Uno imagina. El otro ejecuta. Juntos construyen.",
+        "description": "Las parejas de Soñador y Hacedor se complementan en formas que ninguno podría lograr solo. La diferencia es la fortaleza."
+      },
+      "Tension Loop": {
+        "tagline": "El ciclo existe. Nombrarlo es el trabajo.",
+        "description": "Las parejas de Bucle de Tensión tienen un patrón que se repite. Reconocerlo es el primer paso para cambiarlo."
+      },
+      "We Grow Each Other": {
+        "tagline": "Esto no es fácil. Por eso cambia.",
+        "description": "Las parejas de Nos Hacemos Crecer se desafían mutuamente. La incomodidad es el mecanismo de crecimiento."
+      },
+      "Handle with Care": {
+        "tagline": "Hay algo aquí — pero necesita delicadeza.",
+        "description": "Las parejas de Manejar con Cuidado tienen una dinámica frágil pero real. La clave es la intención."
+      }
+    }
+  }
+}
