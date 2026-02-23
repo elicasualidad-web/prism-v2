@@ -361,7 +361,7 @@ function PhysicsMap({ members, positions, pairs, selected, onSelect, center, str
 
         {/* Ambient connection lines (very faint, always visible) */}
         {ambientLines.map((a, i) => (
-          <line key={`amb-${i}`} x1={cx} y1={cy} x2={a.x} y2={a.y} stroke="#EAE5DD" strokeWidth="0.4" opacity={hoveredId ? 0.05 : 0.2} />
+          <line key={`amb-${i}`} x1={cx} y1={cy} x2={a.x} y2={a.y} stroke="currentColor" className="text-[#EAE5DD]" strokeWidth="0.4" opacity={hoveredId ? 0.05 : 0.2} />
         ))}
 
         {/* Hover connection highlight — show lines from hovered node to others */}
