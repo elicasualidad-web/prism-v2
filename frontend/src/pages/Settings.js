@@ -130,6 +130,26 @@ export default function Settings() {
             <Input value={displayName} onChange={e => setDisplayName(e.target.value)} className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg" />
           </div>
 
+          {/* Username */}
+          <div>
+            <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">Username</Label>
+            <div className="flex gap-2 items-center">
+              <span className="text-sm text-[#8C8882]">@</span>
+              <Input value={username} onChange={async (e) => {
+                const v = e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, '');
+                setUsername(v);
+                if (v.length >= 3) {
+                  const r = await api.checkUsername(v);
+                  setUsernameAvailable(r.available || v === user?.username);
+                } else { setUsernameAvailable(null); }
+              }} placeholder="your_username" className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg flex-1" maxLength={20} />
+              {usernameAvailable === true && <span className="text-xs text-[#7ED321]">Available</span>}
+              {usernameAvailable === false && <span className="text-xs text-[#E10600]">Taken</span>}
+            </div>
+            <p className="text-[9px] text-[#8C8882] mt-1">3-20 chars. Letters, numbers, underscores. Used for login and profile URL.</p>
+            {!user?.username && <p className="text-[9px] text-[#FF5A00] mt-1">Set your username to enable @username login.</p>}
+          </div>
+
           {/* Bio */}
           <div>
             <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">Bio</Label>
