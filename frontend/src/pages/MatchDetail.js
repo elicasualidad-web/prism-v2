@@ -584,7 +584,7 @@ function DeeperPatternReader({ dp, nameA, nameB, onClose }) {
         {/* ─── STRENGTHS / RISKS side by side ─── */}
         <div className="grid grid-cols-2 gap-0 mb-16 rounded-xl overflow-hidden border border-[#EAE5DD]">
           <div className="p-5 bg-[#2D9B2D]/5">
-            <p className="text-[9px] font-mono uppercase tracking-wider text-[#2D9B2D] mb-3">What holds</p>
+            <p className="text-[9px] font-mono uppercase tracking-wider text-[#2D9B2D] mb-3">{t('deeper.what_holds')}</p>
             {dp.what_strengthens?.map((s, i) => (
               <p key={i} className="text-sm text-[#2D2A26] mb-2 flex items-start gap-2"><span className="w-1 h-1 rounded-full mt-2 bg-[#2D9B2D] flex-shrink-0" />{s}</p>
             ))}
