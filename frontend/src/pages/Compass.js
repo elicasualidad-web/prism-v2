@@ -495,7 +495,7 @@ function PhysicsMap({ members, positions, pairs, selected, onSelect, center, str
     </div>
   );
 }
-function InsightDock({ insight, members, positions, user, navigate }) {
+function InsightDock({ insight, members, positions, user, navigate, onInviteGhost }) {
   if (!insight) {
     const sorted = Object.entries(positions).sort((a, b) => a[1].distance - b[1].distance);
     const closest = sorted.slice(0, 3);
