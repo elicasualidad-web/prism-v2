@@ -88,21 +88,14 @@ export default function LensDial({ active, onChange, scores, forces, showPanel =
           />
         </svg>
 
-        {/* Corner labels — clickable */}
+
+        {/* Corner labels — outside the triangle */}
         {LENS_KEYS.map(key => {
-          const c = CORNERS[key];
           const l = LENS_DATA[key];
           const LIcon = ICONS[key];
           const isActive = active === key;
           const isHov = hovering === key;
           const s = scores?.[key];
-
-          // Position offsets for labels
-          const labelStyle = {
-            closeness: { left: '50%', top: '-2px', transform: 'translateX(-50%)' },
-            friendship: { left: '-4px', bottom: '-4px' },
-            build: { right: '-4px', bottom: '-4px' },
-          };
 
           return (
             <button
@@ -111,8 +104,8 @@ export default function LensDial({ active, onChange, scores, forces, showPanel =
               onMouseEnter={() => setHovering(key)}
               onMouseLeave={() => setHovering(null)}
               data-testid={`dial-${key}`}
-              className={`absolute flex flex-col items-center gap-0.5 transition-all duration-300 ${isActive ? 'scale-110' : isHov ? 'scale-105' : 'opacity-70 hover:opacity-100'}`}
-              style={labelStyle[key]}
+              className={`absolute flex flex-col items-center gap-0.5 transition-all duration-300 ${isActive ? 'scale-110' : isHov ? 'scale-105' : 'opacity-60 hover:opacity-100'}`}
+              style={LABEL_POS[key]}
             >
               <LIcon className="w-4 h-4" strokeWidth={1.5} style={{ color: isActive ? l.color : '#8C8882' }} />
               <span className={`text-[10px] font-medium ${isActive ? 'text-[#2D2A26]' : 'text-[#8C8882]'}`}>
