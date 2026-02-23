@@ -1,0 +1,129 @@
+{
+  "summary": "i18n content translation testing. Found 2 critical backend bugs (fixed) and 5+ frontend integration bugs where backend returns translated fields but frontend uses raw English fields. Settings→Save→Discover/MatchDetail/SharedView Spanish content flow tested end-to-end.",
+  "backend_issues": {
+    "critical": [
+      {
+        "endpoint": "PUT /api/profile/update",
+        "issue": "FIXED: DB save code was completely missing from update_profile function body. The save logic (db.users.update_one) was accidentally placed as unreachable dead code inside upload_photo function (after a return statement). Language and all profile fields were never persisted to DB. Fixed by adding save + return logic to update_profile.",
+        "priority": "CRITICAL"
+      },
+      {
+        "endpoint": "GET /api/compatibility/{user_id}",
+        "issue": "FIXED: UnboundLocalError - user_lang referenced at line ~812 before assignment at line ~844. Caused 520 error on all MatchDetail loads. Fixed by moving user_lang = user.get('language','en') before the result dict construction.",
+        "priority": "CRITICAL"
+      }
+    ],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "PrismCard.js",
+        "issue": "Line 30: const matchType = isPublic ? preview.match_type : match.match?.primary_match_type — Uses raw English type 'Same Rhythm', 'Curious Together' instead of translated preview.match_type_display ('Mismo Ritmo', 'Curiosos Juntos'). Backend correctly returns match_type_display but it's ignored.",
+        "selector": "[data-testid^='prism-card-'] .text-sm.font-medium",
+        "priority": "HIGH"
+      },
+      {
+        "component": "MatchDetail.js TypePills",
+        "issue": "TypePill uses name={match.primary_match_type} (raw English key 'Curious Together') for display. match_display field is returned by backend in Spanish ('Curiosos Juntos') but never used. All TypePills (primary, secondary, tertiary, shadow buttons) show English match type names.",
+        "selector": "[data-testid='match-detail-page'] TypePill",
+        "priority": "HIGH"
+      },
+      {
+        "component": "MatchDetail.js DeeperPatternReader (line 540)",
+        "issue": "Loop type title uses dp.loop_type?.type?.replace(/_/g, ' ') with CSS capitalize → shows 'Hot Cold'. Should use dp.loop_type?.display which returns 'Caliente / Frío' (Spanish). The display field IS returned from backend.",
+        "selector": "[data-testid='deeper-reader'] .text-2xl.font-light.capitalize",
+        "priority": "HIGH"
+      },
+      {
+        "component": "MatchDetail.js Deeper Preview Button (line 432-434)",
+        "issue": "Loop type in the preview button also uses dp.loop_type?.type?.replace(/_/g, ' ') → 'hot cold'. Should use dp.loop_type?.display.",
+        "selector": "[data-testid='open-deeper'] .text-xs.italic",
+        "priority": "MEDIUM"
+      },
+      {
+        "component": "SharedView.js (line 141)",
+        "issue": "Match type shows r.match_type ('Steady Heat') instead of r.match_type_display ('Calor Constante'). Backend correctly returns match_type_display with lang=es but frontend ignores it.",
+        "selector": "[data-testid='invite-page'] .text-sm.text-[#5C5852]",
+        "priority": "HIGH"
+      },
+      {
+        "component": "SharedView.js (line 235)",
+        "issue": "Loop type shows r.loop_type?.replace(/_/g, ' ') with CSS capitalize → 'High Harmony' instead of r.loop_type_display → 'Alta Armonía'.",
+        "selector": "[data-testid='invite-page'] .text-lg.capitalize",
+        "priority": "HIGH"
+      }
+    ],
+    "integration_issues": [
+      {
+        "flow": "SharedView ?lang=es URL param",
+        "issue": "SharedView.js uses lang from I18nContext (localStorage) NOT from URL ?lang= query param. Navigating to /invite/{id}?lang=es shows English because localStorage doesn't have 'es'. useEffect dep array is [shareId] not [shareId, lang], so language changes don't re-fetch. The ?lang=es URL intent is ignored.",
+        "affected_selectors": ["SharedView useEffect line 45-51"]
+      }
+    ],
+    "design_issues": [
+      {
+        "screen": "Settings page (Spanish)",
+        "issues": [
+          "settings.discovery_mode shows as raw key (missing es.json translation)",
+          "settings.exposure shows as raw key (missing es.json translation)",
+          "settings.change_password shows as raw key (missing es.json translation)",
+          "settings.blocked_users shows as raw key (missing es.json translation)",
+          "settings.no_blocked shows as raw key (missing es.json translation)"
+        ]
+      },
+      {
+        "screen": "SharedView page (Spanish)",
+        "issues": [
+          "INVITE.INVITED_TO_PRISM shows as raw key — invite.invited_to_prism missing from es.json"
+        ]
+      }
+    ]
+  },
+  "test_report_links": [
+    "/app/test_reports/iteration_5.json"
+  ],
+  "action_items": [
+    "PrismCard.js line 30: Change preview.match_type → preview.match_type_display || preview.match_type for public card match type display",
+    "MatchDetail.js: Use match_display for primary TypePill display text (not the key). Consider adding displayName prop to TypePill. For secondary/tertiary, may need all_match_display map from backend or frontend translation.",
+    "MatchDetail.js line 540 (DeeperPatternReader): Change dp.loop_type?.type?.replace(/_/g, ' ') → dp.loop_type?.display || dp.loop_type?.type?.replace(/_/g, ' ')",
+    "MatchDetail.js line 432-434: Same loop_type?.type fix for deeper preview button",
+    "SharedView.js line 141: Change r.match_type → r.match_type_display || r.match_type",
+    "SharedView.js line 235: Change r.loop_type?.replace(/_/g, ' ') → r.loop_type_display || r.loop_type?.replace(/_/g, ' ')",
+    "SharedView.js: Add lang to useEffect dependency array [shareId, lang] AND optionally read ?lang= URL query param via useSearchParams() for public invite links",
+    "es.json: Add missing keys: settings.discovery_mode, settings.exposure, settings.change_password, settings.blocked_users, settings.no_blocked, invite.invited_to_prism, and other invite.* keys"
+  ],
+  "critical_code_review_comments": [
+    "FIXED: PUT /api/profile/update function had no DB save — all profile updates (language, tone, bio, interests, etc.) were silently discarded. Root cause: save code block was accidentally placed after return statement in upload_photo function.",
+    "FIXED: GET /api/compatibility/{user_id} had user_lang defined at line ~844 but used at line ~812 — caused UnboundLocalError (HTTP 520) for ALL MatchDetail loads.",
+    "Pattern: Backend correctly returns translated fields (match_type_display, loop_type.display, match_display) but frontend consistently uses the raw English fields. Multiple components need fixing.",
+    "SharedView: useEffect depends on [shareId] only, missing [lang] — any language change after mount won't re-fetch translated data.",
+    "SharedView: The documented behavior '?lang=es appended to URL' doesn't work as the URL query param is not read. Only localStorage lang is used."
+  ],
+  "updated_files": [
+    "/app/backend/server.py (fixed update_profile missing save, fixed user_lang UnboundLocalError in get_compatibility)"
+  ],
+  "success_rate": {
+    "backend": "100% (after fixes - both critical bugs fixed)",
+    "frontend": "40% (navigation/UI labels work in Spanish, attachment labels work in DeeperPatternReader and SharedView; but match type labels and loop type labels are in English across Discover, MatchDetail TypePills, DeeperPatternReader loop, SharedView match type and loop type)"
+  },
+  "test_credentials": "ali@prism.local / prism_password_123",
+  "seed_data_creation": "None - used existing invite inv_911a5241e118 for SharedView testing. Used user_04b1978c512c (Brian) for MatchDetail testing.",
+  "retest_needed": true,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Two critical backend bugs were fixed in this iteration. The i18n flow is partially working: Settings saves language, backend returns Spanish translations, but frontend doesn't display them for match types and loop types. The 6 frontend fixes listed in action_items are all simple field name changes (match_type→match_type_display, loop_type.type→loop_type.display). After E1 makes those fixes, retest: Discover cards, MatchDetail TypePills, DeeperPatternReader loop type heading, SharedView match type and loop type.",
+  "rca_of_the_issues": {
+    "backend_bug_1": {
+      "issue": "update_profile saves nothing to DB",
+      "root_cause": "The code block that calls db.users.update_one() was placed AFTER the return statement of upload_photo function (unreachable dead code) instead of at the end of update_profile function. The update_profile function was missing the save+return logic entirely.",
+      "reproduction": "PATCH/PUT /api/profile/update with any payload → returns null, nothing saved to DB",
+      "fix_applied": "Added if updates: ... await db.users.update_one(...); updated = await db.users.find_one(...); return updated at end of update_profile function. Removed orphaned dead code from upload_photo."
+    },
+    "backend_bug_2": {
+      "issue": "compatibility endpoint returns 520 (UnboundLocalError)",
+      "root_cause": "user_lang = user.get('language', 'en') was defined at line ~844 but referenced at line ~812 in the result dict literal. In Python, this causes UnboundLocalError at runtime because the assignment happens after the reference.",
+      "reproduction": "GET /api/compatibility/{any_user_id} → HTTP 520 empty body",
+      "fix_applied": "Moved user_lang = user.get('language', 'en') to immediately after is_connected assignment (~line 790), before the result dict is built. Removed duplicate assignment at old location."
+    }
+  }
+}
