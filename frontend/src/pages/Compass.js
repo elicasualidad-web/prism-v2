@@ -484,7 +484,7 @@ function PhysicsMap({ members, positions, pairs, selected, onSelect, center, str
                 <p className="text-[10px] mb-1.5" style={{ color: pred.c }}>{pred.t}</p>
                 <div className="border-t border-[#FAF8F4]/15 pt-1.5">
                   {m.is_ghost ? (
-                    <p className="text-[9px] text-[#FAF8F4]/70 flex items-center gap-1"><Share2 className="w-2.5 h-2.5" /> Click to see dynamic · invite from sidebar</p>
+                    <p className="text-[9px] text-[#FAF8F4]/70 flex items-center gap-1"><Share2 className="w-2.5 h-2.5" /> {t('compass.invite_from_sidebar')}</p>
                   ) : (
                     <><p className="text-[8px] text-[#FAF8F4]/40 uppercase mb-0.5">Best move</p><p className="text-[9px] text-[#FAF8F4]/80 italic">{move}</p></>
                   )}
