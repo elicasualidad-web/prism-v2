@@ -39,12 +39,13 @@ function ProtectedRoute({ children }) {
   return children;
 }
 
-// Syncs DB language preference to I18nContext on login (only if no local preference set)
+// Syncs DB language preference to I18nContext on login
+// Only syncs if: current UI is default English AND user's DB has a non-English preference
 function LanguageSyncer() {
   const { user } = useAuth();
-  const { setLang } = useI18n();
+  const { lang, setLang } = useI18n();
   useEffect(() => {
-    if (user?.language && !localStorage.getItem('prism-lang')) {
+    if (user?.language && user.language !== 'en' && lang === 'en') {
       setLang(user.language);
     }
   }, [user?.language]); // eslint-disable-line react-hooks/exhaustive-deps
