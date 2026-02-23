@@ -43,12 +43,9 @@ function ProtectedRoute({ children }) {
 function LanguageSyncer() {
   const { user } = useAuth();
   const { setLang } = useI18n();
-  const prevLang = user?.language;
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const stableLang = prevLang;
-  if (stableLang) {
-    // Intentionally minimal - just sync when user.language exists
-  }
+  useEffect(() => {
+    if (user?.language) setLang(user.language);
+  }, [user?.language]); // eslint-disable-line react-hooks/exhaustive-deps
   return null;
 }
 
