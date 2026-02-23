@@ -807,12 +807,17 @@ async def get_compatibility(target_user_id: str, user=Depends(get_current_user))
     sim = pair_idx.get("structural_similarity", 50)
     align = pair_idx.get("alignment", 50)
 
+    activ = pair_idx.get("activation", 50)
+    contain = pair_idx.get("containment", 50)
+
     strengths = []
     if stab >= 65: strengths.append("Strong structural stability — you don't shake easily.")
     if rep >= 65: strengths.append("Good repair — you find your way back after conflict.")
     if sim >= 70: strengths.append("High similarity — you understand each other without explaining.")
     if align >= 65: strengths.append("Aligned futures — you're heading in the same direction.")
     if att >= 70 and fric < 40: strengths.append("Strong pull with low friction — rare and valuable.")
+    if contain >= 65: strengths.append("High containment — this dynamic can absorb pressure without cracking.")
+    if activ >= 60 and contain >= 60: strengths.append("High activation meets high containment — electric but structurally sound.")
     if not strengths: strengths.append("The foundation exists, but it needs intentional attention to hold.")
 
     risks = []
@@ -820,11 +825,16 @@ async def get_compatibility(target_user_id: str, user=Depends(get_current_user))
     if rep < 40: risks.append("Repair is slow — unresolved tension accumulates over time.")
     if pi >= 40: risks.append("Power imbalance — one person carries more emotional weight.")
     if sim >= 75 and fric < 25: risks.append("Too comfortable — avoidance can hide under easy agreement.")
+    if activ >= 65 and contain < 40: risks.append("High activation, low containment — the charge has nowhere safe to go.")
     if att >= 75 and stab < 45: risks.append("Intensity without grounding — the high is real but the floor is thin.")
     if not risks: risks.append("No major structural risk detected, but all dynamics require ongoing awareness.")
 
-    # Honest truth
-    if att >= 70 and stab >= 65 and rep >= 60:
+    # Honest truth — now uses activation × containment
+    if activ >= 65 and contain >= 65:
+        honest = f"This is volatile chemistry inside a strong container. {my_name} and {their_name} can handle the fire — if they stay intentional."
+    elif activ >= 65 and contain < 40:
+        honest = f"The charge between {my_name} and {their_name} is real — but the structure can't hold it yet. Build the container before testing the limits."
+    elif att >= 70 and stab >= 65 and rep >= 60:
         honest = f"This has real potential. {my_name} and {their_name} have chemistry that holds — not just sparks that fade."
     elif fric >= 55 and rep < 45:
         honest = f"The tension between {my_name} and {their_name} isn't going away. Without repair skills, it becomes the whole story."
@@ -832,6 +842,8 @@ async def get_compatibility(target_user_id: str, user=Depends(get_current_user))
         honest = f"{my_name} and {their_name} are mirrors. That feels easy — until you both avoid the same hard conversation."
     elif att < 40 and stab >= 60:
         honest = f"This is stable but flat. {my_name} and {their_name} won't break — but they might quietly drift."
+    elif contain >= 70 and activ < 30:
+        honest = f"Strong container, low charge. {my_name} and {their_name} have the structure for something deep — but need to light it."
     elif pi >= 45:
         honest = f"One of you is doing more work. That's sustainable for a while, but not forever."
     else:
