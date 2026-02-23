@@ -63,7 +63,7 @@ export default function Landing() {
           <form onSubmit={handleEmailLogin} className="space-y-3">
             <div>
               <Label className="text-xs font-medium text-[#5C5852] mb-1 block">Email</Label>
-              <Input data-testid="login-email" type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="ali@prism.local" className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-sm" />
+              <Input data-testid="login-email" type="text" value={email} onChange={e => setEmail(e.target.value)} placeholder="@username or email" className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-sm" />
             </div>
             <div>
               <Label className="text-xs font-medium text-[#5C5852] mb-1 block">Password</Label>
