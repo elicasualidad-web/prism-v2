@@ -1589,7 +1589,8 @@ async def get_interpretation(target_user_id: str, user=Depends(get_current_user)
     match_type = compat["match"]["primary_match_type"]
 
     user_tone = user.get("tone", "direct")
-    result = render_report(person_a, person_b, pair_indices, match_type, tone=user_tone)
+    user_lang = user.get("language", "en")
+    result = render_report(person_a, person_b, pair_indices, match_type, tone=user_tone, lang=user_lang)
 
     # Compute Plutchik emotional profile
     loop_type = result["report_json"]["loop_type"]
