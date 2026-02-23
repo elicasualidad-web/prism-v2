@@ -39,9 +39,9 @@ export default function LensDial({ active, onChange, scores, forces, showPanel =
   return (
     <div data-testid="lens-dial">
       {/* Triangle selector */}
-      <div className="relative mx-auto" style={{ width: 220, height: 200 }} data-testid="lens-triangle">
+      <div className="relative mx-auto" style={{ width: 230, height: 210 }} data-testid="lens-triangle">
         {/* Triangle shape — SVG */}
-        <svg viewBox="0 0 100 90" className="absolute" style={{ left: 10, top: 15, width: 200, height: 170 }}>
+        <svg viewBox="0 0 100 90" className="absolute" style={{ left: 15, top: 25, width: 200, height: 170 }}>
           {/* Triangle outline */}
           <polygon
             points="50,5 5,85 95,85"
