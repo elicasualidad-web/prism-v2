@@ -429,6 +429,8 @@ async def update_profile(data: ProfileUpdate, user=Depends(get_current_user)):
                 updates["username"] = uname
     if data.tone is not None and data.tone in ("soft", "direct", "brutal"):
         updates["tone"] = data.tone
+    if data.language is not None and data.language in ("en", "es", "pt", "ar", "he", "de", "ja", "zh"):
+        updates["language"] = data.language
 
 @api_router.post("/profile/photos")
 async def add_photo(request: Request, user=Depends(get_current_user)):
