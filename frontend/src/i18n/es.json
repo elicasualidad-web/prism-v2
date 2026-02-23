@@ -88,5 +88,51 @@
     "delete": "Eliminar",
     "send": "Enviar",
     "loading": "Cargando..."
+  },
+  "dashboard": {
+    "welcome": "Bienvenido, {{name}}",
+    "subtitle": "Lo que tu perfil dice sobre cómo conectas.",
+    "todays_picks": "Selecciones de Hoy",
+    "refreshes_daily": "Se actualiza diariamente",
+    "share_signature": "Compartir Firma"
+  },
+  "match_detail": {
+    "back": "Atrás",
+    "full_report": "Reporte Completo",
+    "message": "Mensaje",
+    "connect": "Conectar",
+    "block": "Bloquear",
+    "unblock": "Desbloquear",
+    "deeper_pattern": "El Patrón Profundo",
+    "read_full": "Leer el patrón completo"
+  },
+  "report": {
+    "full_report": "Reporte Completo",
+    "emotional_weather": "Clima Emocional",
+    "when_works": "Cuando funciona",
+    "under_stress": "Bajo estrés",
+    "honest_read": "La lectura honesta",
+    "system_read": "Lectura del Sistema"
+  },
+  "connections_page": {
+    "title": "Mensajes",
+    "conversations": "Conversaciones",
+    "connections": "Conexiones",
+    "pending": "Pendientes",
+    "type_message": "Escribe un mensaje...",
+    "accept": "Aceptar",
+    "closer": "Más cerca",
+    "tense": "Tenso",
+    "flat": "Plano"
+  },
+  "circles": {
+    "title": "Círculos",
+    "create": "Crear Círculo"
+  },
+  "onboarding": {
+    "title": "Completa Tu Perfil",
+    "birth_date": "Fecha de Nacimiento",
+    "birth_time": "Hora de Nacimiento",
+    "continue": "Continuar"
   }
 }

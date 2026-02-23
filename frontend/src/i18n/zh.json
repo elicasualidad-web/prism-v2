@@ -1,10 +1,89 @@
 {
-  "nav": { "home": "首页", "discover": "发现", "compass": "罗盘", "circles": "圈子", "messages": "消息", "settings": "设置" },
-  "landing": { "tagline": "看看你们实际上如何相处", "subtitle": "火花背后的动态——根植于吠陀占星几何学。", "cta": "查看你的动态", "login": "登录", "invite_only": "仅限邀请", "deeper_pattern": "深层模式", "deeper_subtitle": "当引擎深入观察时会发现什么。" },
-  "discover": { "title": "发现", "subtitle": "谁适合你的神经系统。", "connect": "连接", "connect_to_unlock": "连接后解锁完整模式" },
-  "compass": { "title": "罗盘", "subtitle": "你的关系场。点击人物查看之间的力量。", "baseline": "基线", "under_stress": "压力下" },
-  "settings": { "title": "设置", "voice_tone": "语音语调", "tone_soft": "温和", "tone_direct": "直接", "tone_brutal": "残酷诚实", "save": "保存", "sign_out": "退出" },
-  "indices": { "attraction": "吸引力", "friction": "摩擦", "stability": "稳定性", "reconnection": "重新连接", "similarity": "相似性", "balance": "平衡", "alignment": "对齐", "charge": "电荷", "resilience": "韧性" },
-  "lenses": { "closeness": "亲密度", "friendship": "友谊", "build": "共同建设" },
-  "common": { "back": "返回", "close": "关闭", "save": "保存", "cancel": "取消", "send": "发送", "loading": "加载中..." }
+  "nav": {
+    "home": "首页",
+    "discover": "发现",
+    "compass": "罗盘",
+    "circles": "圈子",
+    "messages": "消息",
+    "settings": "设置"
+  },
+  "landing": {
+    "tagline": "看看你们实际上如何相处",
+    "subtitle": "火花背后的动态——根植于吠陀占星几何学。",
+    "cta": "查看你的动态",
+    "login": "登录",
+    "invite_only": "仅限邀请",
+    "deeper_pattern": "深层模式",
+    "deeper_subtitle": "当引擎深入观察时会发现什么。"
+  },
+  "discover": {
+    "title": "发现",
+    "subtitle": "谁适合你的神经系统。",
+    "connect": "连接",
+    "connect_to_unlock": "连接后解锁完整模式"
+  },
+  "compass": {
+    "title": "罗盘",
+    "subtitle": "你的关系场。点击人物查看之间的力量。",
+    "baseline": "基线",
+    "under_stress": "压力下"
+  },
+  "settings": {
+    "title": "设置",
+    "voice_tone": "语音语调",
+    "tone_soft": "温和",
+    "tone_direct": "直接",
+    "tone_brutal": "残酷诚实",
+    "save": "保存",
+    "sign_out": "退出"
+  },
+  "indices": {
+    "attraction": "吸引力",
+    "friction": "摩擦",
+    "stability": "稳定性",
+    "reconnection": "重新连接",
+    "similarity": "相似性",
+    "balance": "平衡",
+    "alignment": "对齐",
+    "charge": "电荷",
+    "resilience": "韧性"
+  },
+  "lenses": {
+    "closeness": "亲密度",
+    "friendship": "友谊",
+    "build": "共同建设"
+  },
+  "common": {
+    "back": "返回",
+    "close": "关闭",
+    "save": "保存",
+    "cancel": "取消",
+    "send": "发送",
+    "loading": "加载中..."
+  },
+  "dashboard": {
+    "welcome": "欢迎回来，{{name}}",
+    "todays_picks": "今日推荐",
+    "share_signature": "分享签名"
+  },
+  "match_detail": {
+    "back": "返回",
+    "full_report": "完整报告",
+    "message": "消息",
+    "connect": "连接",
+    "deeper_pattern": "深层模式"
+  },
+  "connections_page": {
+    "title": "消息",
+    "conversations": "对话",
+    "type_message": "输入消息..."
+  },
+  "circles": {
+    "title": "圈子",
+    "create": "创建圈子"
+  },
+  "onboarding": {
+    "title": "完善你的资料",
+    "continue": "继续"
+  }
 }

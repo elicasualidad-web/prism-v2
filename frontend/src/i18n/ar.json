@@ -1,10 +1,89 @@
 {
-  "nav": { "home": "الرئيسية", "discover": "اكتشف", "compass": "البوصلة", "circles": "الدوائر", "messages": "الرسائل", "settings": "الإعدادات" },
-  "landing": { "tagline": "شاهد كيف تعملون معاً فعلاً", "subtitle": "الديناميكية خلف الشرارة — مبنية على الهندسة الفلكية الفيدية.", "cta": "اكتشف ديناميكيتك", "login": "تسجيل الدخول", "invite_only": "بدعوة فقط", "deeper_pattern": "النمط العميق", "deeper_subtitle": "ما يظهر عندما يدقق المحرك أكثر." },
-  "discover": { "title": "اكتشف", "subtitle": "من يناسب جهازك العصبي.", "connect": "تواصل", "connect_to_unlock": "النمط الكامل يُفتح عند الاتصال" },
-  "compass": { "title": "البوصلة", "subtitle": "حقلك العلائقي. انقر على الأشخاص لرؤية القوى بينهم.", "baseline": "الأساس", "under_stress": "تحت الضغط" },
-  "settings": { "title": "الإعدادات", "voice_tone": "نبرة الصوت", "tone_soft": "لطيف", "tone_direct": "مباشر", "tone_brutal": "صريح بوحشية", "save": "حفظ", "sign_out": "تسجيل الخروج" },
-  "indices": { "attraction": "الجذب", "friction": "الاحتكاك", "stability": "الاستقرار", "reconnection": "إعادة التواصل", "similarity": "التشابه", "balance": "التوازن", "alignment": "التوافق", "charge": "الشحنة", "resilience": "المرونة" },
-  "lenses": { "closeness": "القرب", "friendship": "الصداقة", "build": "البناء معاً" },
-  "common": { "back": "رجوع", "close": "إغلاق", "save": "حفظ", "cancel": "إلغاء", "send": "إرسال", "loading": "جاري التحميل..." }
+  "nav": {
+    "home": "الرئيسية",
+    "discover": "اكتشف",
+    "compass": "البوصلة",
+    "circles": "الدوائر",
+    "messages": "الرسائل",
+    "settings": "الإعدادات"
+  },
+  "landing": {
+    "tagline": "شاهد كيف تعملون معاً فعلاً",
+    "subtitle": "الديناميكية خلف الشرارة — مبنية على الهندسة الفلكية الفيدية.",
+    "cta": "اكتشف ديناميكيتك",
+    "login": "تسجيل الدخول",
+    "invite_only": "بدعوة فقط",
+    "deeper_pattern": "النمط العميق",
+    "deeper_subtitle": "ما يظهر عندما يدقق المحرك أكثر."
+  },
+  "discover": {
+    "title": "اكتشف",
+    "subtitle": "من يناسب جهازك العصبي.",
+    "connect": "تواصل",
+    "connect_to_unlock": "النمط الكامل يُفتح عند الاتصال"
+  },
+  "compass": {
+    "title": "البوصلة",
+    "subtitle": "حقلك العلائقي. انقر على الأشخاص لرؤية القوى بينهم.",
+    "baseline": "الأساس",
+    "under_stress": "تحت الضغط"
+  },
+  "settings": {
+    "title": "الإعدادات",
+    "voice_tone": "نبرة الصوت",
+    "tone_soft": "لطيف",
+    "tone_direct": "مباشر",
+    "tone_brutal": "صريح بوحشية",
+    "save": "حفظ",
+    "sign_out": "تسجيل الخروج"
+  },
+  "indices": {
+    "attraction": "الجذب",
+    "friction": "الاحتكاك",
+    "stability": "الاستقرار",
+    "reconnection": "إعادة التواصل",
+    "similarity": "التشابه",
+    "balance": "التوازن",
+    "alignment": "التوافق",
+    "charge": "الشحنة",
+    "resilience": "المرونة"
+  },
+  "lenses": {
+    "closeness": "القرب",
+    "friendship": "الصداقة",
+    "build": "البناء معاً"
+  },
+  "common": {
+    "back": "رجوع",
+    "close": "إغلاق",
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "send": "إرسال",
+    "loading": "جاري التحميل..."
+  },
+  "dashboard": {
+    "welcome": "مرحباً، {{name}}",
+    "todays_picks": "اختيارات اليوم",
+    "share_signature": "مشاركة التوقيع"
+  },
+  "match_detail": {
+    "back": "رجوع",
+    "full_report": "التقرير الكامل",
+    "message": "رسالة",
+    "connect": "تواصل",
+    "deeper_pattern": "النمط العميق"
+  },
+  "connections_page": {
+    "title": "الرسائل",
+    "conversations": "المحادثات",
+    "type_message": "اكتب رسالة..."
+  },
+  "circles": {
+    "title": "الدوائر",
+    "create": "إنشاء دائرة"
+  },
+  "onboarding": {
+    "title": "أكمل ملفك الشخصي",
+    "continue": "متابعة"
+  }
 }

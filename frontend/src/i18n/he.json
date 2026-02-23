@@ -1,10 +1,89 @@
 {
-  "nav": { "home": "בית", "discover": "גלה", "compass": "מצפן", "circles": "מעגלים", "messages": "הודעות", "settings": "הגדרות" },
-  "landing": { "tagline": "ראו איך אתם באמת עובדים ביחד", "subtitle": "הדינמיקה מאחורי הניצוץ — מבוססת על גאומטריה אסטרולוגית ודית.", "cta": "ראה את הדינמיקה שלך", "login": "התחבר", "invite_only": "בהזמנה בלבד", "deeper_pattern": "הדפוס העמוק", "deeper_subtitle": "מה מתגלה כשהמנוע מסתכל מקרוב יותר." },
-  "discover": { "title": "גלה", "subtitle": "מי מתאים למערכת העצבים שלך.", "connect": "התחבר", "connect_to_unlock": "הדפוס המלא נפתח בחיבור" },
-  "compass": { "title": "מצפן", "subtitle": "השדה היחסי שלך. לחץ על אנשים לראות כוחות ביניהם.", "baseline": "בסיס", "under_stress": "תחת לחץ" },
-  "settings": { "title": "הגדרות", "voice_tone": "טון דיבור", "tone_soft": "רך", "tone_direct": "ישיר", "tone_brutal": "כנה באכזריות", "save": "שמור", "sign_out": "התנתק" },
-  "indices": { "attraction": "משיכה", "friction": "חיכוך", "stability": "יציבות", "reconnection": "התחברות מחדש", "similarity": "דמיון", "balance": "איזון", "alignment": "התאמה", "charge": "מטען", "resilience": "חוסן" },
-  "lenses": { "closeness": "קרבה", "friendship": "חברות", "build": "בנייה ביחד" },
-  "common": { "back": "חזרה", "close": "סגור", "save": "שמור", "cancel": "ביטול", "send": "שלח", "loading": "טוען..." }
+  "nav": {
+    "home": "בית",
+    "discover": "גלה",
+    "compass": "מצפן",
+    "circles": "מעגלים",
+    "messages": "הודעות",
+    "settings": "הגדרות"
+  },
+  "landing": {
+    "tagline": "ראו איך אתם באמת עובדים ביחד",
+    "subtitle": "הדינמיקה מאחורי הניצוץ — מבוססת על גאומטריה אסטרולוגית ודית.",
+    "cta": "ראה את הדינמיקה שלך",
+    "login": "התחבר",
+    "invite_only": "בהזמנה בלבד",
+    "deeper_pattern": "הדפוס העמוק",
+    "deeper_subtitle": "מה מתגלה כשהמנוע מסתכל מקרוב יותר."
+  },
+  "discover": {
+    "title": "גלה",
+    "subtitle": "מי מתאים למערכת העצבים שלך.",
+    "connect": "התחבר",
+    "connect_to_unlock": "הדפוס המלא נפתח בחיבור"
+  },
+  "compass": {
+    "title": "מצפן",
+    "subtitle": "השדה היחסי שלך. לחץ על אנשים לראות כוחות ביניהם.",
+    "baseline": "בסיס",
+    "under_stress": "תחת לחץ"
+  },
+  "settings": {
+    "title": "הגדרות",
+    "voice_tone": "טון דיבור",
+    "tone_soft": "רך",
+    "tone_direct": "ישיר",
+    "tone_brutal": "כנה באכזריות",
+    "save": "שמור",
+    "sign_out": "התנתק"
+  },
+  "indices": {
+    "attraction": "משיכה",
+    "friction": "חיכוך",
+    "stability": "יציבות",
+    "reconnection": "התחברות מחדש",
+    "similarity": "דמיון",
+    "balance": "איזון",
+    "alignment": "התאמה",
+    "charge": "מטען",
+    "resilience": "חוסן"
+  },
+  "lenses": {
+    "closeness": "קרבה",
+    "friendship": "חברות",
+    "build": "בנייה ביחד"
+  },
+  "common": {
+    "back": "חזרה",
+    "close": "סגור",
+    "save": "שמור",
+    "cancel": "ביטול",
+    "send": "שלח",
+    "loading": "טוען..."
+  },
+  "dashboard": {
+    "welcome": "ברוך שובך, {{name}}",
+    "todays_picks": "הבחירות של היום",
+    "share_signature": "שתף חתימה"
+  },
+  "match_detail": {
+    "back": "חזרה",
+    "full_report": "דוח מלא",
+    "message": "הודעה",
+    "connect": "התחבר",
+    "deeper_pattern": "הדפוס העמוק"
+  },
+  "connections_page": {
+    "title": "הודעות",
+    "conversations": "שיחות",
+    "type_message": "כתוב הודעה..."
+  },
+  "circles": {
+    "title": "מעגלים",
+    "create": "צור מעגל"
+  },
+  "onboarding": {
+    "title": "השלם את הפרופיל",
+    "continue": "המשך"
+  }
 }
