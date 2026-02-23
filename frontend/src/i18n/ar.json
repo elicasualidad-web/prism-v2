@@ -487,7 +487,11 @@
   },
   "match_profile": {
     "when_struggles": "عندما يواجه صعوبات",
-    "how_to_keep_healthy": "كيف تحافظ عليه صحياً"
+    "how_to_keep_healthy": "كيف تحافظ عليه صحياً",
+    "talk_about": "تحدث عن",
+    "does_feel_true": "هل يبدو ذلك صحيحاً لكليكما؟",
+    "currently_leaning": "يميل حالياً نحو:",
+    "your_dynamic_now": "ديناميكيتك الآن"
   },
   "report": {
     "full_report": "التقرير الكامل",

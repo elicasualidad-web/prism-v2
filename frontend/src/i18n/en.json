@@ -242,11 +242,14 @@
   "match_profile": {
     "when_struggles": "When it struggles",
     "how_to_keep_healthy": "How to keep it healthy",
-    "your_dynamic_now": "Your dynamic right now",
+    "your_dynamic_now": "YOUR DYNAMIC RIGHT NOW",
     "ease": "Ease",
     "growth": "Growth",
     "stability": "Stability",
-    "what_this_feels_like": "What this feels like"
+    "what_this_feels_like": "What this feels like",
+    "talk_about": "Talk about",
+    "does_feel_true": "Does that feel true to both of you?",
+    "currently_leaning": "Currently leaning toward:"
   },
   "report": {
     "full_report": "Full Report",
@@ -271,11 +274,23 @@
     "recovery": "Recovery"
   },
   "emotions": {
-    "joy": "joy", "trust": "trust", "fear": "fear", "surprise": "surprise",
-    "sadness": "sadness", "disgust": "disgust", "anger": "anger", "anticipation": "anticipation",
+    "joy": "joy",
+    "trust": "trust",
+    "fear": "fear",
+    "surprise": "surprise",
+    "sadness": "sadness",
+    "disgust": "disgust",
+    "anger": "anger",
+    "anticipation": "anticipation",
     "dyads": {
-      "love": "love", "submission": "submission", "awe": "awe", "disapproval": "disapproval",
-      "remorse": "remorse", "contempt": "contempt", "aggressiveness": "aggressiveness", "optimism": "optimism"
+      "love": "love",
+      "submission": "submission",
+      "awe": "awe",
+      "disapproval": "disapproval",
+      "remorse": "remorse",
+      "contempt": "contempt",
+      "aggressiveness": "aggressiveness",
+      "optimism": "optimism"
     },
     "feels_like": "Feels like",
     "grounded_in": "grounded in",
@@ -413,9 +428,19 @@
       "high": "Bonds fast, wants emotional depth, drawn to vulnerability.",
       "low": "Needs space, opens slowly, protects inner world.",
       "used_for": "Who feels safe to go deep with",
-      "range_low": "Space", "range_mid": "Balanced", "range_high": "Depth",
-      "ex_high": ["I prefer 1:1 time over group hangs.", "I bond through vulnerability.", "I feel distant if it stays surface-level."],
-      "ex_low": ["I need alone time to recharge after closeness.", "I show care through actions, not words.", "Too much too fast makes me pull back."]
+      "range_low": "Space",
+      "range_mid": "Balanced",
+      "range_high": "Depth",
+      "ex_high": [
+        "I prefer 1:1 time over group hangs.",
+        "I bond through vulnerability.",
+        "I feel distant if it stays surface-level."
+      ],
+      "ex_low": [
+        "I need alone time to recharge after closeness.",
+        "I show care through actions, not words.",
+        "Too much too fast makes me pull back."
+      ]
     },
     "friendship": {
       "name": "Friendship",
@@ -424,9 +449,19 @@
       "high": "Quick to warm up, socially fluid, easy rapport.",
       "low": "Selective with energy, slow to trust, fewer but deeper.",
       "used_for": "Who you'll actually enjoy spending time with",
-      "range_low": "Selective", "range_mid": "Balanced", "range_high": "Open",
-      "ex_high": ["I make friends easily in new environments.", "I enjoy loose, spontaneous plans.", "I energize around people."],
-      "ex_low": ["My inner circle is small and intentional.", "I take months to really trust someone.", "I prefer quality time over social frequency."]
+      "range_low": "Selective",
+      "range_mid": "Balanced",
+      "range_high": "Open",
+      "ex_high": [
+        "I make friends easily in new environments.",
+        "I enjoy loose, spontaneous plans.",
+        "I energize around people."
+      ],
+      "ex_low": [
+        "My inner circle is small and intentional.",
+        "I take months to really trust someone.",
+        "I prefer quality time over social frequency."
+      ]
     },
     "build": {
       "name": "Build",
@@ -435,9 +470,19 @@
       "high": "Natural team player, co-creates well, shares the load.",
       "low": "Prefers solo execution, needs clear role separation.",
       "used_for": "Who you can actually build something with",
-      "range_low": "Solo", "range_mid": "Flexible", "range_high": "Team",
-      "ex_high": ["I thrive on shared projects and goals.", "I delegate naturally and trust the team.", "Collaboration energizes me."],
-      "ex_low": ["I do my best work alone.", "I need clear ownership and boundaries.", "Group decisions slow me down."]
+      "range_low": "Solo",
+      "range_mid": "Flexible",
+      "range_high": "Team",
+      "ex_high": [
+        "I thrive on shared projects and goals.",
+        "I delegate naturally and trust the team.",
+        "Collaboration energizes me."
+      ],
+      "ex_low": [
+        "I do my best work alone.",
+        "I need clear ownership and boundaries.",
+        "Group decisions slow me down."
+      ]
     }
   },
   "landing_ext": {
@@ -479,31 +524,223 @@
     "see_dynamic": "See Your Dynamic",
     "footer": "Prism — Relationship clarity, before you need it",
     "indices": {
-      "Attraction": { "what": "How strong the pull is between you", "how": "Venus↔Mars cross-resonance + Moon emotional alignment", "reads": "High = magnetic. Low = friendly but flat." },
-      "Friction": { "what": "How easily you trigger each other", "how": "Weighted divergence across all 9 planetary forces", "reads": "High = reactive dynamic. Low = smooth but possibly avoidant." },
-      "Stability": { "what": "How grounded the connection feels", "how": "Saturn structural overlap + full-pattern similarity", "reads": "High = solid floor. Low = exciting but shaky." },
-      "Reconnection": { "what": "How well you recover after conflict", "how": "Moon + Mercury + Jupiter alignment", "reads": "High = you find your way back. Low = wounds linger." },
-      "Similarity": { "what": "How alike your inner patterns are", "how": "Pearson correlation of your 9-planet force vectors", "reads": "High = mirrors. Low = complementary or foreign." },
-      "Balance": { "what": "Whether the dynamic feels equal", "how": "Total force asymmetry between both people", "reads": "High imbalance = one person carries more." },
-      "Alignment": { "what": "Do you want the same future?", "how": "Sun + Jupiter + Saturn + Ketu concordance", "reads": "High = same direction. Low = diverging paths." },
-      "Charge": { "what": "How much energetic charge ignites between you", "how": "Mars↔Mars amplification + Venus↔Mars + Rahu↔Venus + element polarity", "reads": "High = electric, immediate. Low = quiet chemistry." },
-      "Resilience": { "what": "How much pressure this can hold before breaking", "how": "Saturn depth + Moon depth + friction absorption + Ketu alignment", "reads": "High = resilient under stress. Low = shatters when tested." }
+      "Attraction": {
+        "what": "How strong the pull is between you",
+        "how": "Venus↔Mars cross-resonance + Moon emotional alignment",
+        "reads": "High = magnetic. Low = friendly but flat."
+      },
+      "Friction": {
+        "what": "How easily you trigger each other",
+        "how": "Weighted divergence across all 9 planetary forces",
+        "reads": "High = reactive dynamic. Low = smooth but possibly avoidant."
+      },
+      "Stability": {
+        "what": "How grounded the connection feels",
+        "how": "Saturn structural overlap + full-pattern similarity",
+        "reads": "High = solid floor. Low = exciting but shaky."
+      },
+      "Reconnection": {
+        "what": "How well you recover after conflict",
+        "how": "Moon + Mercury + Jupiter alignment",
+        "reads": "High = you find your way back. Low = wounds linger."
+      },
+      "Similarity": {
+        "what": "How alike your inner patterns are",
+        "how": "Pearson correlation of your 9-planet force vectors",
+        "reads": "High = mirrors. Low = complementary or foreign."
+      },
+      "Balance": {
+        "what": "Whether the dynamic feels equal",
+        "how": "Total force asymmetry between both people",
+        "reads": "High imbalance = one person carries more."
+      },
+      "Alignment": {
+        "what": "Do you want the same future?",
+        "how": "Sun + Jupiter + Saturn + Ketu concordance",
+        "reads": "High = same direction. Low = diverging paths."
+      },
+      "Charge": {
+        "what": "How much energetic charge ignites between you",
+        "how": "Mars↔Mars amplification + Venus↔Mars + Rahu↔Venus + element polarity",
+        "reads": "High = electric, immediate. Low = quiet chemistry."
+      },
+      "Resilience": {
+        "what": "How much pressure this can hold before breaking",
+        "how": "Saturn depth + Moon depth + friction absorption + Ketu alignment",
+        "reads": "High = resilient under stress. Low = shatters when tested."
+      }
     }
   },
   "dynamics": {
-    "Steady Heat": { "essence": "The pull is real — and so is the ground beneath it.", "feels": "Alive and grounded at the same time.", "watch": ["Taking it for granted", "Letting effort quietly fade"], "tips": ["Keep small rituals alive", "Address tension early"], "prompt": "What keeps us steady when life gets busy?" },
-    "Same Rhythm": { "essence": "You move through the world in similar ways.", "feels": "Few explanations needed. You just get it.", "watch": ["Shared avoidance", "Comfort replacing growth"], "tips": ["Introduce novelty intentionally", "Let one person disrupt the pattern"], "prompt": "Where are we too similar?" },
-    "Built Over Time": { "essence": "Not loud at the start — but still standing later.", "feels": "Reliable. Quiet. Lasting.", "watch": ["Routine turning automatic", "Avoiding new energy"], "tips": ["Plan small adventures", "Create intentional growth moments"], "prompt": "What would stretch us right now?" },
-    "High Heat": { "essence": "You feel everything with this person.", "feels": "Magnetic. Electric. Fast-moving.", "watch": ["Escalation loops", "Burnout from intensity"], "tips": ["Create cooldown space", "Separate heat from depth"], "prompt": "How do we cool down well?" },
-    "Feels Natural": { "essence": "Nothing forced. Nothing performed.", "feels": "Safe without effort. Comfortable and kind.", "watch": ["Avoiding hard topics", "Peace replacing honesty"], "tips": ["Surface small tensions early", "Practice vulnerability deliberately"], "prompt": "What haven't we said yet?" },
-    "Uneven Ground": { "essence": "The pull is there — but it tilts.", "feels": "One person carries more. The dynamic tilts.", "watch": ["Quiet resentment", "Fixed roles forming"], "tips": ["Rotate initiative", "Check emotional load openly"], "prompt": "Does this feel equal to both of us?" },
-    "Curious Together": { "essence": "You don't fully get each other — and that's the draw.", "feels": "Exciting. Exploratory. Not yet defined.", "watch": ["Drifting without clarity", "Avoiding definition"], "tips": ["Have the 'what is this?' conversation", "Agree on pacing"], "prompt": "What are we becoming?" },
-    "We Find Our Way Back": { "essence": "It breaks — and you fix it. Every time.", "feels": "Resilient. You always reconnect.", "watch": ["Repeating the same fight", "Exhaustion from cycles"], "tips": ["Interrupt patterns early", "Focus on prevention, not just repair"], "prompt": "What keeps bringing us back?" },
-    "Side by Side": { "essence": "Comfortable together. Not consumed by it.", "feels": "Compatible. Calm. Functional.", "watch": ["Emotional distance", "Coexistence over connection"], "tips": ["Schedule intentional closeness", "Deepen shared experiences"], "prompt": "Are we truly connecting?" },
-    "Dreamer & Doer": { "essence": "You move toward the same future — in different ways.", "feels": "Building together. Clear direction.", "watch": ["Roles becoming fixed", "One leading too long"], "tips": ["Rotate initiative", "Celebrate both contributions"], "prompt": "What are we building right now?" },
-    "Tension Loop": { "essence": "The same conversation keeps circling back.", "feels": "Pull mixed with instability.", "watch": ["Escalation without resolution", "Opponent framing"], "tips": ["Pause before reacting", "Seek perspective if needed"], "prompt": "What are we repeating?" },
-    "We Grow Each Other": { "essence": "Uncomfortable — in a way that makes you better.", "feels": "Stimulating. Expanding. Alive.", "watch": ["Growth becoming exhausting", "Pace mismatch"], "tips": ["Align speed", "Balance challenge with rest"], "prompt": "Is this growth mutual?" },
-    "Handle with Care": { "essence": "Beautiful — if you're honest with it.", "feels": "Light. Harmonious. Gentle.", "watch": ["Avoiding hard conversations", "Surface harmony"], "tips": ["Allow small disagreements", "Speak before tension builds"], "prompt": "What are we protecting by staying quiet?" }
+    "Steady Heat": {
+      "essence": "The pull is real — and so is the ground beneath it.",
+      "feels": "Alive and grounded at the same time.",
+      "watch": [
+        "Taking it for granted",
+        "Letting effort quietly fade"
+      ],
+      "tips": [
+        "Keep small rituals alive",
+        "Address tension early"
+      ],
+      "prompt": "What keeps us steady when life gets busy?"
+    },
+    "Same Rhythm": {
+      "essence": "You move through the world in similar ways.",
+      "feels": "Few explanations needed. You just get it.",
+      "watch": [
+        "Shared avoidance",
+        "Comfort replacing growth"
+      ],
+      "tips": [
+        "Introduce novelty intentionally",
+        "Let one person disrupt the pattern"
+      ],
+      "prompt": "Where are we too similar?"
+    },
+    "Built Over Time": {
+      "essence": "Not loud at the start — but still standing later.",
+      "feels": "Reliable. Quiet. Lasting.",
+      "watch": [
+        "Routine turning automatic",
+        "Avoiding new energy"
+      ],
+      "tips": [
+        "Plan small adventures",
+        "Create intentional growth moments"
+      ],
+      "prompt": "What would stretch us right now?"
+    },
+    "High Heat": {
+      "essence": "You feel everything with this person.",
+      "feels": "Magnetic. Electric. Fast-moving.",
+      "watch": [
+        "Escalation loops",
+        "Burnout from intensity"
+      ],
+      "tips": [
+        "Create cooldown space",
+        "Separate heat from depth"
+      ],
+      "prompt": "How do we cool down well?"
+    },
+    "Feels Natural": {
+      "essence": "Nothing forced. Nothing performed.",
+      "feels": "Safe without effort. Comfortable and kind.",
+      "watch": [
+        "Avoiding hard topics",
+        "Peace replacing honesty"
+      ],
+      "tips": [
+        "Surface small tensions early",
+        "Practice vulnerability deliberately"
+      ],
+      "prompt": "What haven't we said yet?"
+    },
+    "Uneven Ground": {
+      "essence": "The pull is there — but it tilts.",
+      "feels": "One person carries more. The dynamic tilts.",
+      "watch": [
+        "Quiet resentment",
+        "Fixed roles forming"
+      ],
+      "tips": [
+        "Rotate initiative",
+        "Check emotional load openly"
+      ],
+      "prompt": "Does this feel equal to both of us?"
+    },
+    "Curious Together": {
+      "essence": "You don't fully get each other — and that's the draw.",
+      "feels": "Exciting. Exploratory. Not yet defined.",
+      "watch": [
+        "Drifting without clarity",
+        "Avoiding definition"
+      ],
+      "tips": [
+        "Have the 'what is this?' conversation",
+        "Agree on pacing"
+      ],
+      "prompt": "What are we becoming?"
+    },
+    "We Find Our Way Back": {
+      "essence": "It breaks — and you fix it. Every time.",
+      "feels": "Resilient. You always reconnect.",
+      "watch": [
+        "Repeating the same fight",
+        "Exhaustion from cycles"
+      ],
+      "tips": [
+        "Interrupt patterns early",
+        "Focus on prevention, not just repair"
+      ],
+      "prompt": "What keeps bringing us back?"
+    },
+    "Side by Side": {
+      "essence": "Comfortable together. Not consumed by it.",
+      "feels": "Compatible. Calm. Functional.",
+      "watch": [
+        "Emotional distance",
+        "Coexistence over connection"
+      ],
+      "tips": [
+        "Schedule intentional closeness",
+        "Deepen shared experiences"
+      ],
+      "prompt": "Are we truly connecting?"
+    },
+    "Dreamer & Doer": {
+      "essence": "You move toward the same future — in different ways.",
+      "feels": "Building together. Clear direction.",
+      "watch": [
+        "Roles becoming fixed",
+        "One leading too long"
+      ],
+      "tips": [
+        "Rotate initiative",
+        "Celebrate both contributions"
+      ],
+      "prompt": "What are we building right now?"
+    },
+    "Tension Loop": {
+      "essence": "The same conversation keeps circling back.",
+      "feels": "Pull mixed with instability.",
+      "watch": [
+        "Escalation without resolution",
+        "Opponent framing"
+      ],
+      "tips": [
+        "Pause before reacting",
+        "Seek perspective if needed"
+      ],
+      "prompt": "What are we repeating?"
+    },
+    "We Grow Each Other": {
+      "essence": "Uncomfortable — in a way that makes you better.",
+      "feels": "Stimulating. Expanding. Alive.",
+      "watch": [
+        "Growth becoming exhausting",
+        "Pace mismatch"
+      ],
+      "tips": [
+        "Align speed",
+        "Balance challenge with rest"
+      ],
+      "prompt": "Is this growth mutual?"
+    },
+    "Handle with Care": {
+      "essence": "Beautiful — if you're honest with it.",
+      "feels": "Light. Harmonious. Gentle.",
+      "watch": [
+        "Avoiding hard conversations",
+        "Surface harmony"
+      ],
+      "tips": [
+        "Allow small disagreements",
+        "Speak before tension builds"
+      ],
+      "prompt": "What are we protecting by staying quiet?"
+    }
   },
   "methodology": {
     "back": "Back",
@@ -515,7 +752,13 @@
     "core_text2": "This is not 'planets cause behavior.' It's: 'the astronomical configuration at birth correlates with a deterministic set of behavioral force vectors.'",
     "core_text3": "Prism extracts these vectors, normalizes them into 0–100 force values, computes structural signatures, and runs 9-index compatibility mathematics. The astrology is the input layer. The output is pure mechanics.",
     "not_do_label": "What Prism Does Not Do",
-    "not_do": ["Predict the future or specific events", "Use AI, machine learning, or adaptive algorithms", "Generate horoscopes, daily readings, or mystical advice", "Learn from user behavior or adjust weights dynamically", "Expose raw birth data to anyone — ever"],
+    "not_do": [
+      "Predict the future or specific events",
+      "Use AI, machine learning, or adaptive algorithms",
+      "Generate horoscopes, daily readings, or mystical advice",
+      "Learn from user behavior or adjust weights dynamically",
+      "Expose raw birth data to anyone — ever"
+    ],
     "pipeline_title": "The 9-Layer Pipeline",
     "layer1": "Layer 1 — Chart Computation",
     "layer2": "Layer 2 — Planetary Force Engine",

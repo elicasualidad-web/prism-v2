@@ -193,11 +193,14 @@
   "match_profile": {
     "when_struggles": "Cuando tiene dificultades",
     "how_to_keep_healthy": "Cómo mantenerlo saludable",
-    "your_dynamic_now": "Tu dinámica ahora",
+    "your_dynamic_now": "TU DINÁMICA AHORA MISMO",
     "ease": "Facilidad",
     "growth": "Crecimiento",
     "stability": "Estabilidad",
-    "what_this_feels_like": "Cómo se siente esto"
+    "what_this_feels_like": "Cómo se siente esto",
+    "talk_about": "Hablar de",
+    "does_feel_true": "¿Eso se siente cierto para ambos?",
+    "currently_leaning": "Actualmente inclinándose hacia:"
   },
   "report": {
     "full_report": "Reporte Completo",

@@ -487,7 +487,11 @@
   },
   "match_profile": {
     "when_struggles": "困難なとき",
-    "how_to_keep_healthy": "健全に保つ方法"
+    "how_to_keep_healthy": "健全に保つ方法",
+    "talk_about": "話し合うこと",
+    "does_feel_true": "これは二人にとって真実に感じますか？",
+    "currently_leaning": "現在傾いているのは：",
+    "your_dynamic_now": "今のあなたたちのダイナミクス"
   },
   "report": {
     "full_report": "完全レポート",

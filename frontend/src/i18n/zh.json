@@ -487,7 +487,11 @@
   },
   "match_profile": {
     "when_struggles": "当遇到困难时",
-    "how_to_keep_healthy": "如何保持健康"
+    "how_to_keep_healthy": "如何保持健康",
+    "talk_about": "谈论",
+    "does_feel_true": "这对你们两个来说感觉真实吗？",
+    "currently_leaning": "目前倾向于：",
+    "your_dynamic_now": "你们现在的动力"
   },
   "report": {
     "full_report": "完整报告",

@@ -487,7 +487,11 @@
   },
   "match_profile": {
     "when_struggles": "כשזה מתקשה",
-    "how_to_keep_healthy": "איך לשמור בריאות"
+    "how_to_keep_healthy": "איך לשמור בריאות",
+    "talk_about": "לדבר על",
+    "does_feel_true": "האם זה מרגיש נכון לשניכם?",
+    "currently_leaning": "נוטה כרגע לכיוון:",
+    "your_dynamic_now": "הדינמיקה שלכם עכשיו"
   },
   "report": {
     "full_report": "דוח מלא",
