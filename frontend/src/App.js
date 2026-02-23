@@ -102,6 +102,7 @@ function App() {
       <ThemeProvider>
         <I18nProvider>
           <AuthProvider>
+          <LanguageSyncer />
           <AppRouter />
           <Toaster position="bottom-right" richColors />
         </AuthProvider>
