@@ -313,7 +313,7 @@ export default function Compass() {
                             data-testid={`invite-ghost-${m.member_id}`}
                           >
                             <Share2 className="w-2.5 h-2.5" strokeWidth={2} />
-                            Copy invite link
+                            {t('compass.copy_invite_link')}
                           </button>
                         )}
                       </div>
