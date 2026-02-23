@@ -684,9 +684,11 @@ async def get_compatibility(target_user_id: str, user=Depends(get_current_user))
     target_chart = await db.chart_metadata.find_one({"user_id": target_user_id}, {"_id": 0})
     my_pillars = await db.pillar_profiles.find_one({"user_id": user["user_id"]}, {"_id": 0})
     my_chart = await db.chart_metadata.find_one({"user_id": user["user_id"]}, {"_id": 0})
+    my_sig = await db.structural_signatures.find_one({"user_id": user["user_id"]}, {"_id": 0})
+    target_sig = await db.structural_signatures.find_one({"user_id": target_user_id}, {"_id": 0})
     forces_a = {"forces": {p: my_forces.get(p, 50) for p in PLANETS}}
     forces_b = {"forces": {p: target_forces.get(p, 50) for p in PLANETS}}
-    compat = compute_full_compatibility(forces_a, forces_b, my_forces.get("Sun"), target_forces.get("Sun"))
+    compat = compute_full_compatibility(forces_a, forces_b, my_forces.get("Sun"), target_forces.get("Sun"), my_sig, target_sig)
     match_info = MATCH_TYPE_DESCRIPTIONS.get(compat["match"]["primary_match_type"], {})
     secondary_info = MATCH_TYPE_DESCRIPTIONS.get(compat["match"].get("secondary_match_type"), {})
     # Time accuracy
