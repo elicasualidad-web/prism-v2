@@ -565,7 +565,7 @@ function DeeperPatternReader({ dp, nameA, nameB, onClose }) {
 
         {/* ─── POWER DYNAMIC ─── */}
         <div className="mb-16">
-          <p className="text-[9px] font-mono uppercase tracking-[0.3em] text-[#D63384] mb-4">Power Dynamic</p>
+          <p className="text-[9px] font-mono uppercase tracking-[0.3em] text-[#D63384] mb-4">{t('deeper.power_dynamic')}</p>
           <p className="text-lg font-light text-[#2D2A26] leading-relaxed mb-4">{dp.power_dynamic}</p>
           {/* Power axis */}
           <div className="relative h-px bg-[#2D2A26]/15 mt-6 mb-2">
