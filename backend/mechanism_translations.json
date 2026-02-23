@@ -413,126 +413,414 @@
   },
   "Venus": {
     "0": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "se conecta a través de la emoción y la novedad",
+        "se vincula a través de la emoción — necesita que las cosas sigan siendo interesantes",
+        "se aburre fácil — persigue la novedad y la confunde con amor"
+      ],
+      "pt": [
+        "se conecta através de emoção e novidade",
+        "se conecta através de excitação — precisa que as coisas continuem interessantes",
+        "se entedia fácil — persegue novidade e confunde com amor"
+      ],
+      "ar": [
+        "يتواصل من خلال الإثارة والجدة",
+        "يتواصل من خلال الإثارة — يحتاج أن تبقى الأشياء مثيرة",
+        "يمل بسهولة — يطارد الجدة ويخلطها بالحب"
+      ]
     },
     "1": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "muestra cariño siendo confiable y presente",
+        "muestra amor con consistencia y estar ahí",
+        "posesivo — confunde lealtad con propiedad"
+      ],
+      "pt": [
+        "mostra carinho sendo confiável e presente",
+        "mostra amor com consistência e presença",
+        "possessivo — confunde lealdade com posse"
+      ],
+      "ar": [
+        "يُظهر الاهتمام بالموثوقية والحضور",
+        "يُظهر الحب بالثبات والتواجد",
+        "تملكي — يخلط بين الولاء والملكية"
+      ]
     },
     "2": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "se conecta a través de la conversación y la chispa mental",
+        "se conecta a través de la conversación — necesita estimulación mental para sentirse cerca",
+        "habla de intimidad más de lo que realmente la practica"
+      ],
+      "pt": [
+        "se conecta através de conversa e faísca mental",
+        "se conecta através de conversa — precisa de estímulo mental para se sentir perto",
+        "fala sobre intimidade mais do que realmente a pratica"
+      ],
+      "ar": [
+        "يتواصل من خلال المحادثة والشرارة الذهنية",
+        "يتواصل من خلال المحادثة — يحتاج تحفيز ذهني ليشعر بالقرب",
+        "يتحدث عن الحميمية أكثر مما يمارسها فعلاً"
+      ]
     },
     "3": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "cuida naturalmente y crea seguridad emocional",
+        "se vincula cuidando a las personas — cuida instintivamente",
+        "sofoca — no puede amar sin controlar el entorno"
+      ],
+      "pt": [
+        "cuida naturalmente e cria segurança emocional",
+        "se conecta cuidando das pessoas — cuida instintivamente",
+        "sufoca — não consegue amar sem controlar o ambiente"
+      ],
+      "ar": [
+        "يرعى بشكل طبيعي ويخلق أماناً عاطفياً",
+        "يتواصل برعاية الناس — يرعى بالفطرة",
+        "يخنق — لا يستطيع الحب بدون السيطرة على البيئة"
+      ]
     },
     "4": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "cálido, generoso y afectuoso",
+        "ama con calidez y quiere calidez de vuelta — necesita sentirse apreciado",
+        "hambriento de atención en el amor — la apreciación nunca es suficiente"
+      ],
+      "pt": [
+        "caloroso, generoso e afetuoso",
+        "ama com calor e quer calor de volta — precisa se sentir apreciado",
+        "faminto de atenção no amor — a apreciação nunca é suficiente"
+      ],
+      "ar": [
+        "دافئ وكريم وعاطفي",
+        "يحب بدفء ويريد دفئاً بالمقابل — يحتاج أن يشعر بالتقدير",
+        "جائع للاهتمام في الحب — التقدير لا يكفي أبداً"
+      ]
     },
     "5": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "muestra amor haciendo cosas útiles y prácticas",
+        "muestra cariño haciendo cosas — actos de servicio, no grandes gestos",
+        "muestra amor arreglándote — quieras o no"
+      ],
+      "pt": [
+        "mostra amor fazendo coisas úteis e práticas",
+        "mostra carinho fazendo coisas — atos de serviço, não grandes gestos",
+        "mostra amor te consertando — quer você queira ou não"
+      ],
+      "ar": [
+        "يُظهر الحب بفعل أشياء مفيدة وعملية",
+        "يُظهر الاهتمام بالأفعال — خدمات، ليس إيماءات كبيرة",
+        "يُظهر الحب بإصلاحك — سواء أردت ذلك أم لا"
+      ]
     },
     "6": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "valora alianzas hermosas y equilibradas",
+        "quiere que la relación se sienta equilibrada y hermosa",
+        "idealiza las relaciones — no puede manejar que sean desordenadas"
+      ],
+      "pt": [
+        "valoriza parcerias bonitas e equilibradas",
+        "quer que a parceria se sinta equilibrada e bonita",
+        "idealiza relacionamentos — não consegue lidar com a bagunça"
+      ],
+      "ar": [
+        "يقدر الشراكات الجميلة والمتوازنة",
+        "يريد أن تكون الشراكة متوازنة وجميلة",
+        "يمثل العلاقات — لا يستطيع التعامل مع فوضاها"
+      ]
     },
     "7": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "se vincula a través de la profundidad y honestidad emocional",
+        "se vincula a través de la intensidad y honestidad emocional — lo superficial no funciona",
+        "consumidor en el amor — los límites desaparecen"
+      ],
+      "pt": [
+        "se conecta através de profundidade e honestidade emocional",
+        "se conecta através de intensidade e honestidade emocional — superficial não funciona",
+        "consumidor no amor — limites desaparecem"
+      ],
+      "ar": [
+        "يتواصل من خلال العمق والصدق العاطفي",
+        "يتواصل من خلال الكثافة والصدق العاطفي — السطحي لا يعمل",
+        "مستهلك في الحب — الحدود تختفي"
+      ]
     },
     "8": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "se conecta a través del significado compartido y nuevas experiencias",
+        "se conecta a través del significado compartido y experiencias nuevas",
+        "fóbico al compromiso — siempre mirando al próximo horizonte"
+      ],
+      "pt": [
+        "se conecta através de significado compartilhado e novas experiências",
+        "se conecta através de significado compartilhado e experiências novas",
+        "fóbico a compromisso — sempre olhando o próximo horizonte"
+      ],
+      "ar": [
+        "يتواصل من خلال المعنى المشترك والتجارب الجديدة",
+        "يتواصل من خلال المعنى المشترك والتجارب الجديدة",
+        "يخاف الالتزام — ينظر دائماً للأفق التالي"
+      ]
     },
     "9": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "toma las relaciones en serio y valora el esfuerzo",
+        "toma las relaciones en serio — respeta el esfuerzo y la ambición",
+        "frío en el amor — el respeto no es lo mismo que la calidez"
+      ],
+      "pt": [
+        "leva relacionamentos a sério e valoriza esforço",
+        "leva relacionamentos a sério — respeita esforço e ambição",
+        "frio no amor — respeito não é o mesmo que calor"
+      ],
+      "ar": [
+        "يأخذ العلاقات بجدية ويقدر الجهد",
+        "يأخذ العلاقات بجدية — يحترم الجهد والطموح",
+        "بارد في الحب — الاحترام ليس نفس الدفء"
+      ]
     },
     "10": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "valora la amistad y la independencia en la intimidad",
+        "se vincula a través de la amistad primero — necesita independencia intelectual incluso en la intimidad",
+        "emocionalmente distante y lo llama independencia"
+      ],
+      "pt": [
+        "valoriza amizade e independência na intimidade",
+        "se conecta através de amizade primeiro — precisa de independência intelectual mesmo na intimidade",
+        "emocionalmente distante e chama de independência"
+      ],
+      "ar": [
+        "يقدر الصداقة والاستقلالية في الحميمية",
+        "يتواصل من خلال الصداقة أولاً — يحتاج استقلالية فكرية حتى في الحميمية",
+        "بعيد عاطفياً ويسميه استقلالية"
+      ]
     },
     "11": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "ama a través de la compasión profunda y la empatía",
+        "ama a través de la compasión — a veces se pierde en la otra persona",
+        "sin límites en el amor — da hasta que no queda nada"
+      ],
+      "pt": [
+        "ama através de compaixão profunda e empatia",
+        "ama através de compaixão — às vezes se perde na outra pessoa",
+        "sem limites no amor — dá até não sobrar nada"
+      ],
+      "ar": [
+        "يحب من خلال الرحمة العميقة والتعاطف",
+        "يحب من خلال الرحمة — أحياناً يفقد نفسه في الشخص الآخر",
+        "بلا حدود في الحب — يعطي حتى لا يبقى شيء"
+      ]
     }
   },
   "Mars": {
     "0": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "actúa con energía rápida e iniciativa",
+        "actúa primero, piensa después — alta velocidad de activación",
+        "impulsivo — deja daño y sigue adelante"
+      ],
+      "pt": [
+        "age com energia rápida e iniciativa",
+        "age primeiro, pensa depois — alta velocidade de ativação",
+        "impulsivo — deixa danos e segue em frente"
+      ],
+      "ar": [
+        "يتصرف بطاقة سريعة ومبادرة",
+        "يتصرف أولاً، يفكر لاحقاً — سرعة تفعيل عالية",
+        "اندفاعي — يترك أضراراً ويمضي"
+      ]
     },
     "1": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "actúa con fuerza constante y persistente",
+        "lento para empezar, difícil de detener una vez en movimiento",
+        "energía de bulldozer — no se ajusta, solo empuja"
+      ],
+      "pt": [
+        "age com força constante e persistente",
+        "lento para começar, difícil de parar uma vez em movimento",
+        "energia de bulldozer — não se ajusta, apenas empurra"
+      ],
+      "ar": [
+        "يتصرف بقوة ثابتة ومستمرة",
+        "بطيء البدء، صعب الإيقاف بعد البدء",
+        "طاقة جرافة — لا يتكيف، فقط يدفع"
+      ]
     },
     "2": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "canaliza energía en comunicación y debate",
+        "discute con palabras, no con acciones",
+        "pelea sucio con palabras y lo llama discusión"
+      ],
+      "pt": [
+        "canaliza energia em comunicação e debate",
+        "discute com palavras, não com ações",
+        "briga sujo com palavras e chama de discussão"
+      ],
+      "ar": [
+        "يوجه الطاقة في التواصل والنقاش",
+        "يجادل بالكلمات، ليس بالأفعال",
+        "يقاتل بقذارة بالكلمات ويسميها نقاش"
+      ]
     },
     "3": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "tiende hacia la resistencia silenciosa",
+        "defiende yendo en silencio — resistencia pasiva, no confrontación",
+        "se enfurruña en vez de pelear — convierte el silencio en arma"
+      ],
+      "pt": [
+        "tende para resistência silenciosa",
+        "defende ficando quieto — resistência passiva, não confronto",
+        "emburra em vez de brigar — transforma silêncio em arma"
+      ],
+      "ar": [
+        "يميل نحو المقاومة الصامتة",
+        "يدافع بالصمت — مقاومة سلبية، ليس مواجهة",
+        "يتجهم بدل القتال — يحول الصمت لسلاح"
+      ]
     },
     "4": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "se afirma con calidez y confianza",
+        "se afirma con confianza — puede sentirse como mucho si no estás listo",
+        "domina cada habitación y piensa que es carisma"
+      ],
+      "pt": [
+        "se afirma com calor e confiança",
+        "se afirma com confiança — pode parecer muito se não estiver pronto",
+        "domina cada sala e acha que é carisma"
+      ],
+      "ar": [
+        "يؤكد ذاته بدفء وثقة",
+        "يؤكد بثقة — قد يبدو كثيراً إن لم تكن مستعداً",
+        "يسيطر على كل غرفة ويظن أنها كاريزما"
+      ]
     },
     "5": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "canaliza energía en resolver y mejorar",
+        "canaliza energía en arreglar, resolver, mejorar",
+        "no puede dejar de arreglar cosas — incluyendo personas que no pidieron"
+      ],
+      "pt": [
+        "canaliza energia em resolver e melhorar",
+        "canaliza energia em consertar, resolver, melhorar",
+        "não consegue parar de consertar coisas — incluindo pessoas que não pediram"
+      ],
+      "ar": [
+        "يوجه الطاقة في الحل والتحسين",
+        "يوجه الطاقة في الإصلاح والحل والتحسين",
+        "لا يستطيع التوقف عن إصلاح الأشياء — بما فيها الناس الذين لم يطلبوا"
+      ]
     },
     "6": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "empuja por justicia",
+        "empuja por justicia — pelea por principios, no ego",
+        "pasivo-agresivo sobre justicia — nunca enojado directamente"
+      ],
+      "pt": [
+        "empurra por justiça",
+        "empurra por justiça — briga por princípios, não ego",
+        "passivo-agressivo sobre justiça — nunca diretamente irritado"
+      ],
+      "ar": [
+        "يدفع من أجل العدالة",
+        "يدفع من أجل العدالة — يقاتل للمبادئ، ليس الأنا",
+        "عدواني سلبي بشأن العدالة — لا يغضب مباشرة أبداً"
+      ]
     },
     "7": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "actúa con profundidad estratégica e intensidad",
+        "cuando actúa, es estratégico e intenso",
+        "calculador — todo es un movimiento de poder"
+      ],
+      "pt": [
+        "age com profundidade estratégica e intensidade",
+        "quando age, é estratégico e intenso",
+        "calculista — tudo é um movimento de poder"
+      ],
+      "ar": [
+        "يتصرف بعمق استراتيجي وكثافة",
+        "عندما يتصرف، يكون استراتيجياً ومكثفاً",
+        "حسابي — كل شيء خطوة قوة"
+      ]
     },
     "8": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "lucha por creencias y principios",
+        "lucha por lo que cree — no siempre práctico",
+        "santurrón — piensa que la convicción excusa todo"
+      ],
+      "pt": [
+        "luta por crenças e princípios",
+        "luta pelo que acredita — nem sempre prático",
+        "moralista — acha que convicção desculpa tudo"
+      ],
+      "ar": [
+        "يقاتل من أجل المعتقدات والمبادئ",
+        "يقاتل لما يؤمن به — ليس دائماً عملياً",
+        "متعصب — يظن أن القناعة تبرر كل شيء"
+      ]
     },
     "9": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "trabaja con disciplina y espera lo mismo",
+        "trabaja duro y espera lo mismo — disciplinado pero exigente",
+        "adicto al trabajo que juzga a todos los que no lo son"
+      ],
+      "pt": [
+        "trabalha com disciplina e espera o mesmo",
+        "trabalha duro e espera o mesmo — disciplinado mas exigente",
+        "viciado em trabalho que julga todos que não são"
+      ],
+      "ar": [
+        "يعمل بانضباط ويتوقع نفس الشيء",
+        "يعمل بجد ويتوقع نفس الشيء — منضبط لكن متطلب",
+        "مدمن عمل يحكم على كل من ليس كذلك"
+      ]
     },
     "10": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "toma acción independiente y no convencional",
+        "hace las cosas a su manera — no sigue el camino esperado",
+        "rebelde por el gusto de serlo — rechaza estructura incluso cuando ayuda"
+      ],
+      "pt": [
+        "toma ação independente e não convencional",
+        "faz as coisas do seu jeito — não segue o caminho esperado",
+        "rebelde pelo gosto — rejeita estrutura mesmo quando ajuda"
+      ],
+      "ar": [
+        "يتخذ إجراءات مستقلة وغير تقليدية",
+        "يفعل الأشياء بطريقته — لا يتبع المسار المتوقع",
+        "متمرد لأجل التمرد — يرفض البنية حتى عندما تساعد"
+      ]
     },
     "11": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "pone energía hacia ideales y causas mayores",
+        "pone energía en ideales — puede sacrificar necesidades personales por una causa mayor",
+        "energía de mártir — se sacrifica y resiente que nadie pidió"
+      ],
+      "pt": [
+        "coloca energia em ideais e causas maiores",
+        "coloca energia em ideais — pode sacrificar necessidades pessoais por algo maior",
+        "energia de mártir — se sacrifica e se ressente que ninguém pediu"
+      ],
+      "ar": [
+        "يضع الطاقة في المثل والقضايا الأكبر",
+        "يضع الطاقة في المثل — قد يضحي بالاحتياجات الشخصية لصورة أكبر",
+        "طاقة شهيد — يضحي بنفسه ويستاء أن لا أحد طلب"
+      ]
     }
   },
   "Mercury": {
