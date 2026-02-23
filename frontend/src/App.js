@@ -87,9 +87,10 @@ function PublicRoute({ children }) {
 function App() {
   return (
     <BrowserRouter>
-      <AuthProvider>
-        <AppRouter />
-        <Toaster position="bottom-right" richColors />
+      <ThemeProvider>
+        <AuthProvider>
+          <AppRouter />
+          <Toaster position="bottom-right" richColors />
       </AuthProvider>
     </BrowserRouter>
   );
