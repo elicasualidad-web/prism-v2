@@ -47,7 +47,7 @@ export default function Discover() {
   const loadMatches = async () => {
     setLoading(true);
     try {
-      const params = { mode, limit: 40, min_score: minScore[0], show_celebrities: showCelebrities };
+      const params = { mode, limit: 40, min_score: minScore[0], show_celebrities: showCelebrities, lang };
       if (city.trim()) params.city = city.trim();
       setMatches(await api.discover(params));
     } catch (e) { console.error(e); }
