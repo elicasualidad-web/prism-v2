@@ -265,6 +265,7 @@ const STATIC_SNAPSHOT = {
 };
 
 function HeroSnapshot() {
+  const { t } = useI18n();
   const [data, setData] = useState(STATIC_SNAPSHOT);
   const [isStatic, setIsStatic] = useState(true);
   const [fading, setFading] = useState(false);
