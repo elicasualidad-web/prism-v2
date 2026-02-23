@@ -208,16 +208,18 @@ export default function Landing() {
               {showPipeline ? 'Hide technical details' : 'How it\'s computed'}
             </button>
             <button onClick={() => navigate('/methodology')} className="text-xs text-[#2D2A26] hover:text-[#5C5852] transition-colors underline underline-offset-4 font-medium" data-testid="methodology-link">
-              The science behind it — what ancient system powers Prism
+              How the engine actually works →
             </button>
           </div>
           {showPipeline && (
-            <div className="grid md:grid-cols-4 gap-4 mt-6 text-left animate-fade-in">
+            <div className="grid md:grid-cols-3 gap-4 mt-6 text-left animate-fade-in">
               {[
-                { step: '01', title: 'Input', desc: 'Date, exact time, coordinates. Encrypted at rest. Never exposed.' },
-                { step: '02', title: 'Chart Engine', desc: 'Swiss Ephemeris. Sidereal zodiac, Lahiri ayanamsa, whole sign houses. D1 + D9 charts.' },
-                { step: '03', title: 'Force Vector', desc: '9 planetary forces normalized 0-100. House weights, dignity, aspects, D9 modifier.' },
-                { step: '04', title: 'Output', desc: '6 indices via Pearson correlation + weighted divergence. 13-type threshold classifier. 8 loop types.' },
+                { step: '01', title: 'Your birth data goes in', desc: 'Date, time, coordinates. Encrypted the moment you enter it. We never see it, store it readable, or share it with anyone.' },
+                { step: '02', title: 'Two charts get computed', desc: 'Swiss Ephemeris plots your sky — same engine NASA uses. Sidereal zodiac, Lahiri ayanamsa. D1 for personality, D9 for depth.' },
+                { step: '03', title: '9 forces are extracted', desc: 'Each planet gets a strength score (0-100) based on where it sits, how comfortable it is there, and what other planets are doing to it.' },
+                { step: '04', title: 'Your structural signature forms', desc: 'How much fire, earth, air, water you carry. Whether your drive matches your restraint. The shape of your internal system.' },
+                { step: '05', title: '9 indices reveal the dynamic', desc: 'Attraction, Friction, Stability, Reconnection, Similarity, Balance, Alignment, Charge, Resilience. Each measures something the others can\'t.' },
+                { step: '06', title: 'The pattern gets named', desc: '13 relationship archetypes. 8 conflict loops. 4 attachment styles. Chart-aware mechanism descriptions. One honest truth per pair.' },
               ].map((s, i) => (
                 <div key={i} className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-4 prism-shadow">
                   <span className="text-[10px] font-mono text-[#8C8882]">{s.step}</span>
