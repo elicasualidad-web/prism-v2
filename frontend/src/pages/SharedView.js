@@ -342,9 +342,9 @@ export default function SharedView() {
 
         {/* Data transparency */}
         <div className="bg-[#F4EFE7] border border-[#EAE5DD] rounded-xl p-4 mb-8 text-sm text-[#5C5852] animate-fade-in">
-          <p className="font-medium text-[#2D2A26] mb-1">What {data.inviter_name} stored:</p>
-          <p className="text-xs">Name: {data.ghost_name} · Role: {data.ghost_role}{r ? ' · Birth date provided' : ''}</p>
-          <p className="text-[10px] text-[#8C8882] mt-1">No raw birth data is ever shared publicly.</p>
+          <p className="font-medium text-[#2D2A26] mb-1">{t('invite.what_stored', { name: data.inviter_name })}</p>
+          <p className="text-xs">Name: {data.ghost_name} · {t('invite.role_label')}{data.ghost_role}{r ? ` · ${t('invite.birth_provided')}` : ''}</p>
+          <p className="text-[10px] text-[#8C8882] mt-1">{t('invite.no_raw_shared')}</p>
         </div>
 
         {/* Three choices */}
