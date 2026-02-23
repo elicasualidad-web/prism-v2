@@ -290,19 +290,19 @@ export default function MatchDetail() {
         <div className="grid md:grid-cols-2 gap-6 mb-6">
           <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 prism-shadow animate-fade-in-delay-1">
             <h3 className="text-xl font-normal text-[#2D2A26] mb-5">
-              How You Move Together
+              {t('match_detail.how_you_move')}
             </h3>
             <div className="space-y-3.5">
               {[
-                { key: 'attraction', label: 'Attraction', color: '#E10600', tip: 'How strong the pull is between you' },
-                { key: 'stability', label: 'Stability', color: '#FFD400', tip: 'How grounded the connection feels' },
-                { key: 'repair', label: 'Reconnection', color: '#7ED321', tip: 'How well you recover after friction' },
-                { key: 'structural_similarity', label: 'Similarity', color: '#00A651', tip: 'How alike your inner patterns are' },
-                { key: 'friction', label: 'Friction', color: '#FF5A00', tip: 'How easily you trigger each other' },
-                { key: 'power_imbalance', label: 'Power Balance', color: '#00C2D1', tip: 'Whether the dynamic feels equal' },
-                { key: 'alignment', label: 'Alignment', color: '#2E5BFF', tip: 'Do you want the same future?' },
-                { key: 'charge', label: 'Charge', color: '#6A00FF', tip: 'How much energetic charge ignites between you' },
-                { key: 'resilience', label: 'Resilience', color: '#E10098', tip: 'How much pressure this can hold before breaking' },
+                { key: 'attraction', label: t('indices.attraction'), color: '#E10600', tip: 'How strong the pull is between you' },
+                { key: 'stability', label: t('indices.stability'), color: '#FFD400', tip: 'How grounded the connection feels' },
+                { key: 'repair', label: t('indices.reconnection'), color: '#7ED321', tip: 'How well you recover after friction' },
+                { key: 'structural_similarity', label: t('indices.similarity'), color: '#00A651', tip: 'How alike your inner patterns are' },
+                { key: 'friction', label: t('indices.friction'), color: '#FF5A00', tip: 'How easily you trigger each other' },
+                { key: 'power_imbalance', label: t('indices.balance'), color: '#00C2D1', tip: 'Whether the dynamic feels equal' },
+                { key: 'alignment', label: t('indices.alignment'), color: '#2E5BFF', tip: 'Do you want the same future?' },
+                { key: 'charge', label: t('indices.charge'), color: '#6A00FF', tip: 'How much energetic charge ignites between you' },
+                { key: 'resilience', label: t('indices.resilience'), color: '#E10098', tip: 'How much pressure this can hold before breaking' },
               ].map(idx => (
                 <div key={idx.key} className="group relative">
                   <div className="flex items-center justify-between mb-1">
