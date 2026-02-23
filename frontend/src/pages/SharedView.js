@@ -305,7 +305,7 @@ export default function SharedView() {
                 )}
                 {r.struggles?.length > 0 && (
                   <div className="p-4 bg-[#E40303]/5 border-l border-[#EAE5DD]">
-                    <p className="text-[9px] font-mono uppercase text-[#E40303] mb-2">Watch for</p>
+                    <p className="text-[9px] font-mono uppercase text-[#E40303] mb-2">{t('invite.watch_for')}</p>
                     {r.struggles.map((s, i) => <p key={i} className="text-[11px] text-[#2D2A26] mb-1 flex items-start gap-1.5"><span className="w-1 h-1 rounded-full mt-1.5 bg-[#E40303] flex-shrink-0" />{s}</p>)}
                   </div>
                 )}
