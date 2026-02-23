@@ -434,7 +434,7 @@ export default function MatchDetail() {
               </p>
               <p className="text-xs text-[#5C5852] italic mb-4">
                 {data.deeper_patterns.loop_type?.type !== 'low_signal'
-                  ? `Loop: ${data.deeper_patterns.loop_type?.display || data.deeper_patterns.loop_type?.type?.replace(/_/g, ' ')}`
+                  ? `${t('deeper.loop_prefix')}: ${data.deeper_patterns.loop_type?.display || data.deeper_patterns.loop_type?.type?.replace(/_/g, ' ')}`
                   : data.deeper_patterns.power_dynamic?.split('.')[0]}
               </p>
               <span className="text-xs text-[#8C8882] group-hover:text-[#2D2A26] transition-colors">{t('match_detail.read_full')} →</span>
