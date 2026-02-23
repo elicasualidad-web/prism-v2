@@ -42,6 +42,31 @@ def _ct(lang: str, section: str, key: str, fallback: str = "") -> str:
     """Get a compatibility translation string."""
     return _COMPAT_TRANS.get(lang, {}).get(section, {}).get(key, fallback)
 
+
+def _translate_honest(text: str, lang: str) -> str:
+    """Try to find a translated version of the honest_truth. If not, return original."""
+    if lang == "en" or not text:
+        return text
+    honest = _COMPAT_TRANS.get(lang, {}).get("honest", {})
+    # Find which key matches this text by checking against English
+    en_honest = _COMPAT_TRANS.get("en", {}).get("honest", {}) if "en" in _COMPAT_TRANS else {}
+    for k, v in en_honest.items():
+        if isinstance(v, str) and (text.startswith(v[:30]) or v[:30] in text):
+            return honest.get(k, text)
+    return text
+
+
+def _translate_power(text: str, lang: str) -> str:
+    """Try to find a translated version of the power_dynamic. If not, return original."""
+    if lang == "en" or not text:
+        return text
+    pd = _COMPAT_TRANS.get(lang, {}).get("power_dynamic", {})
+    en_pd = _COMPAT_TRANS.get("en", {}).get("power_dynamic", {}) if "en" in _COMPAT_TRANS else {}
+    for k, v in en_pd.items():
+        if isinstance(v, str) and (text.startswith(v[:20]) or v[:20] in text):
+            return pd.get(k, text)
+    return text
+
 mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
