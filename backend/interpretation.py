@@ -751,15 +751,16 @@ def render_report(
     }
     sections.append(section_power)
 
-    # --- 9. Honest Read ---
+    # --- 9. Honest Read (enriched with Charge × Resilience) ---
     hr_intro_opts = _LIB.get("honest_read", {}).get("intro", [])
     hr_intro = _pick_one(hr_intro_opts, _make_seed(seed_base, "hr_intro")) if hr_intro_opts else ""
 
-    # Determine honest read bullet key
     hr_bullet_key = "drift"
-    if I["friction"] >= 55 and I["attraction"] >= 65:
+    if charge_val >= 60 and resilience_val < 45:
         hr_bullet_key = "charged_unstable"
-    elif I["stability"] >= 65 and I["attraction"] <= 55:
+    elif charge_val >= 55 and I["friction"] >= 55:
+        hr_bullet_key = "charged_unstable"
+    elif I["stability"] >= 65 and charge_val <= 35:
         hr_bullet_key = "stable_low_spark"
     elif security >= 75 and I["friction"] <= 45:
         hr_bullet_key = "high_harmony"
