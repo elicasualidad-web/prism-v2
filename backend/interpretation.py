@@ -607,8 +607,8 @@ def render_report(
     sections.append(section_psych)
 
     # --- 2b. Chart Mechanisms (NEW — detailed per-person engine-level) ---
-    mech_a = compute_mechanism_description(chart_a, pf_a, nameA) if chart_a else None
-    mech_b = compute_mechanism_description(chart_b, pf_b, nameB) if chart_b else None
+    mech_a = compute_mechanism_description(chart_a, pf_a, nameA, tone=tone) if chart_a else None
+    mech_b = compute_mechanism_description(chart_b, pf_b, nameB, tone=tone) if chart_b else None
 
     if mech_a or mech_b:
         section_mechanisms = {
