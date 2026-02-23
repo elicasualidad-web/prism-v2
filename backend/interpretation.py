@@ -800,9 +800,9 @@ def render_report(
     sections.append(section_work)
 
     # --- 7. Breaks It ---
-    bi_intro = _pick_one(_LIB["breaks_it"]["intro"], _make_seed(seed_base, "bi_intro"))
-    bi_bullets = _LIB["breaks_it"]["bullets"].get(loop_type, _LIB["breaks_it"]["bullets"].get("low_signal", []))
-    bi_capstone_opts = _LIB["breaks_it"]["capstone"].get(loop_type, _LIB["breaks_it"]["capstone"].get("low_signal", [""]))
+    bi_intro = _pick_one(LIB["breaks_it"]["intro"], _make_seed(seed_base, "bi_intro"))
+    bi_bullets = LIB["breaks_it"]["bullets"].get(loop_type, LIB["breaks_it"]["bullets"].get("low_signal", []))
+    bi_capstone_opts = LIB["breaks_it"]["capstone"].get(loop_type, LIB["breaks_it"]["capstone"].get("low_signal", [""]))
     if isinstance(bi_capstone_opts, list):
         bi_capstone = _pick_one(bi_capstone_opts, _make_seed(seed_base, "bi_capstone"))
     else:
