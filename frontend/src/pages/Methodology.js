@@ -83,7 +83,7 @@ export default function Methodology() {
         <div className="bg-[#E10600]/10 border border-[#E10600]/30 rounded-2xl p-6 mb-8 animate-fade-in-delay-2">
           <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-3">{t('methodology.not_do_label')}</p>
           <ul className="space-y-2 text-sm text-[#5C5852]">
-            {(t('methodology.not_do', { defaultValue: [] }) || [
+            {(tRaw('methodology.not_do') || [
               'Predict the future or specific events',
               'Use AI, machine learning, or adaptive algorithms',
               'Generate horoscopes, daily readings, or mystical advice',
