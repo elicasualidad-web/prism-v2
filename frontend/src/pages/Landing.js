@@ -18,7 +18,7 @@ const API_BASE = process.env.REACT_APP_BACKEND_URL;
 
 export default function Landing() {
   const { login, setUser } = useAuth();
-  const { t } = useI18n();
+  const { t, tRaw } = useI18n();
   const navigate = useNavigate();
   const [showLogin, setShowLogin] = useState(false);
   const [email, setEmail] = useState('');
@@ -265,7 +265,7 @@ const STATIC_SNAPSHOT = {
 };
 
 function HeroSnapshot() {
-  const { t } = useI18n();
+  const { t, tRaw } = useI18n();
   const [data, setData] = useState(STATIC_SNAPSHOT);
   const [isStatic, setIsStatic] = useState(true);
   const [fading, setFading] = useState(false);
