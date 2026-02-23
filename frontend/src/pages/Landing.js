@@ -114,7 +114,7 @@ export default function Landing() {
           <p className="text-sm text-[#5C5852] mb-8 text-center">Every dynamic is measured across 9 dimensions, 3 behavioral lenses, and a deeper structural layer.</p>
 
           {/* 7 Indices — with hover computation cards */}
-          <div className="grid grid-cols-4 md:grid-cols-7 gap-3 mb-8">
+          <div className="grid grid-cols-3 md:grid-cols-9 gap-3 mb-8">
             {[
               { name: 'Attraction', color: '#E40303', what: 'How strong the pull is between you', how: 'Venus↔Mars cross-resonance + Moon emotional alignment', reads: 'High = magnetic. Low = friendly but flat.' },
               { name: 'Friction', color: '#FF8C00', what: 'How easily you trigger each other', how: 'Weighted divergence across all 9 planetary forces', reads: 'High = reactive dynamic. Low = smooth but possibly avoidant.' },
