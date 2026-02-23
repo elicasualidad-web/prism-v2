@@ -201,12 +201,12 @@ export default function PrismCard({ match, matchInfo, onClick, rank }) {
       {/* Secondary indices — compact row */}
       <div className="flex gap-1 mb-3">
         {[
-          { label: 'Repair', val: c.repair || 0, color: '#1E7FCB' },
-          { label: 'Similar', val: c.structural_similarity || 0, color: '#6B3FA0' },
-          { label: 'Balance', val: c.power_imbalance || 0, color: '#D63384' },
-          { label: 'Align', val: c.alignment || 0, color: '#F5C518' },
-          { label: 'Activ', val: c.activation || 0, color: '#FF4500' },
-          { label: 'Contain', val: c.containment || 0, color: '#4A90D9' },
+          { label: 'Repair', val: c.repair || 0, color: '#B7D3F2' },
+          { label: 'Similar', val: c.structural_similarity || 0, color: '#C9C3F5' },
+          { label: 'Balance', val: c.power_imbalance || 0, color: '#E2B6D5' },
+          { label: 'Align', val: c.alignment || 0, color: '#F6E6A8' },
+          { label: 'Activ', val: c.activation || 0, color: '#AFCFD0' },
+          { label: 'Contain', val: c.containment || 0, color: '#D8C8B8' },
         ].map(idx => (
           <div key={idx.label} className="flex-1 text-center py-1 rounded-lg bg-[#F6F3ED]">
             <div className="text-[7px] text-[#8C8882]">{idx.label}</div>
