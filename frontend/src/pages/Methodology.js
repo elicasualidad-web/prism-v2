@@ -168,7 +168,7 @@ export default function Methodology() {
                   <div key={p.name} className="flex items-start gap-3 p-3 rounded-lg border border-[#EAE5DD] bg-[#F6F3ED]">
                     <span className="w-2.5 h-2.5 rounded-full mt-1 flex-shrink-0" style={{ backgroundColor: p.color }} />
                     <div>
-                      <p className="text-sm font-medium text-[#2D2A26]">{p.human} <span className="text-[10px] text-[#8C8882] font-mono">({p.name})</span></p>
+                      <p className="text-sm font-medium text-[#2D2A26]">{t(`person_card.planets.${p.name}`, { defaultValue: p.human })} <span className="text-[10px] text-[#8C8882] font-mono">({p.name})</span></p>
                       <p className="text-xs text-[#5C5852] mt-0.5">{p.role}</p>
                     </div>
                   </div>
