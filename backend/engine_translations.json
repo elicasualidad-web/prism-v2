@@ -1,0 +1,57 @@
+{
+  "match_types": {
+    "Steady Heat": { "en": "Steady Heat", "es": "Calor Constante", "pt": "Calor Estável", "ar": "حرارة ثابتة", "he": "חום יציב", "de": "Stetige Wärme", "ja": "安定した熱", "zh": "稳定之火" },
+    "Same Rhythm": { "en": "Same Rhythm", "es": "Mismo Ritmo", "pt": "Mesmo Ritmo", "ar": "نفس الإيقاع", "he": "אותו קצב", "de": "Gleicher Rhythmus", "ja": "同じリズム", "zh": "同频共振" },
+    "Built Over Time": { "en": "Built Over Time", "es": "Construido con el Tiempo", "pt": "Construído com o Tempo", "ar": "بُني مع الوقت", "he": "נבנה עם הזמן", "de": "Mit der Zeit gebaut", "ja": "時間をかけて築く", "zh": "日积月累" },
+    "High Heat": { "en": "High Heat", "es": "Alta Intensidad", "pt": "Alta Intensidade", "ar": "حرارة عالية", "he": "חום גבוה", "de": "Hohe Hitze", "ja": "強烈な熱", "zh": "烈焰" },
+    "Feels Natural": { "en": "Feels Natural", "es": "Se Siente Natural", "pt": "Parece Natural", "ar": "يبدو طبيعياً", "he": "מרגיש טבעי", "de": "Fühlt sich natürlich an", "ja": "自然体", "zh": "自然流畅" },
+    "Uneven Ground": { "en": "Uneven Ground", "es": "Terreno Desigual", "pt": "Terreno Irregular", "ar": "أرض غير مستوية", "he": "קרקע לא יציבה", "de": "Unebener Boden", "ja": "不均衡な地盤", "zh": "不平之路" },
+    "Curious Together": { "en": "Curious Together", "es": "Curiosos Juntos", "pt": "Curiosos Juntos", "ar": "فضوليون معاً", "he": "סקרנים יחד", "de": "Gemeinsam neugierig", "ja": "共に探求", "zh": "共同好奇" },
+    "We Find Our Way Back": { "en": "We Find Our Way Back", "es": "Siempre Volvemos", "pt": "Sempre Voltamos", "ar": "نجد طريق العودة", "he": "תמיד חוזרים", "de": "Wir finden zurück", "ja": "いつも戻ってくる", "zh": "终会回归" },
+    "Side by Side": { "en": "Side by Side", "es": "Lado a Lado", "pt": "Lado a Lado", "ar": "جنباً إلى جنب", "he": "צד אל צד", "de": "Seite an Seite", "ja": "並んで歩く", "zh": "并肩同行" },
+    "Dreamer & Doer": { "en": "Dreamer & Doer", "es": "Soñador y Hacedor", "pt": "Sonhador e Realizador", "ar": "الحالم والمنفذ", "he": "חולם ועושה", "de": "Träumer & Macher", "ja": "夢想家と実行者", "zh": "梦想家与实干家" },
+    "Tension Loop": { "en": "Tension Loop", "es": "Bucle de Tensión", "pt": "Ciclo de Tensão", "ar": "حلقة التوتر", "he": "לולאת מתח", "de": "Spannungsschleife", "ja": "緊張のループ", "zh": "张力循环" },
+    "We Grow Each Other": { "en": "We Grow Each Other", "es": "Nos Hacemos Crecer", "pt": "Crescemos Juntos", "ar": "ننمو معاً", "he": "מצמיחים זה את זה", "de": "Wir wachsen aneinander", "ja": "互いに成長", "zh": "共同成长" },
+    "Handle with Care": { "en": "Handle with Care", "es": "Manejar con Cuidado", "pt": "Tratar com Cuidado", "ar": "تعامل بحذر", "he": "לטפל בזהירות", "de": "Mit Vorsicht behandeln", "ja": "丁寧に扱う", "zh": "小心呵护" }
+  },
+  "vibes": {
+    "clear_warm": { "en": "Clear & Warm", "es": "Claro y Cálido", "pt": "Claro e Quente", "ar": "واضح ودافئ", "he": "בהיר וחם", "de": "Klar & Warm", "ja": "明るく温かい", "zh": "清晰温暖" },
+    "magnetic_unclear": { "en": "Magnetic / Unclear", "es": "Magnético / Incierto", "pt": "Magnético / Indefinido", "ar": "مغناطيسي / غامض", "he": "מגנטי / לא ברור", "de": "Magnetisch / Unklar", "ja": "磁力的 / 不明瞭", "zh": "磁性吸引 / 模糊" },
+    "tense_unsaid": { "en": "Tense / Unsaid things", "es": "Tenso / Cosas sin decir", "pt": "Tenso / Coisas não ditas", "ar": "متوتر / أشياء غير معلنة", "he": "מתוח / דברים שלא נאמרו", "de": "Angespannt / Ungesagtes", "ja": "緊張 / 言えないこと", "zh": "紧张 / 未说之事" },
+    "magnetic_fragile": { "en": "Magnetic but fragile", "es": "Magnético pero frágil", "pt": "Magnético mas frágil", "ar": "مغناطيسي لكن هش", "he": "מגנטי אך שביר", "de": "Magnetisch aber zerbrechlich", "ja": "磁力的だが脆い", "zh": "吸引却脆弱" },
+    "comfortable_flat": { "en": "Comfortable / Flat", "es": "Cómodo / Plano", "pt": "Confortável / Plano", "ar": "مريح / مسطح", "he": "נוח / שטוח", "de": "Bequem / Flach", "ja": "快適 / 平坦", "zh": "舒适却平淡" },
+    "playful_light": { "en": "Playful & Light", "es": "Juguetón y Ligero", "pt": "Leve e Divertido", "ar": "مرح وخفيف", "he": "שובב וקליל", "de": "Verspielt & Leicht", "ja": "遊び心 / 軽やか", "zh": "轻松愉快" },
+    "deep_aligned": { "en": "Deep & Aligned", "es": "Profundo y Alineado", "pt": "Profundo e Alinhado", "ar": "عميق ومتوافق", "he": "עמוק ומיושר", "de": "Tief & Ausgerichtet", "ja": "深く整合", "zh": "深度契合" },
+    "charged_unresolved": { "en": "Charged / Unresolved", "es": "Cargado / Sin resolver", "pt": "Carregado / Sem resolver", "ar": "مشحون / غير محلول", "he": "טעון / לא פתור", "de": "Geladen / Ungelöst", "ja": "充電 / 未解決", "zh": "蓄势待发" },
+    "cautious_guarded": { "en": "Cautious / Guarded", "es": "Cauteloso / En guardia", "pt": "Cauteloso / Na defensiva", "ar": "حذر / متحفظ", "he": "זהיר / שמור", "de": "Vorsichtig / Bewacht", "ja": "慎重 / 警戒", "zh": "谨慎防备" },
+    "open_exploratory": { "en": "Open & Exploratory", "es": "Abierto y Exploratorio", "pt": "Aberto e Exploratório", "ar": "منفتح واستكشافي", "he": "פתוח וחוקרני", "de": "Offen & Erforschend", "ja": "開放的 / 探求的", "zh": "开放探索" },
+    "warm_stable": { "en": "Warm & Stable", "es": "Cálido y Estable", "pt": "Quente e Estável", "ar": "دافئ ومستقر", "he": "חם ויציב", "de": "Warm & Stabil", "ja": "温かく安定", "zh": "温暖稳定" },
+    "intense_consuming": { "en": "Intense / Consuming", "es": "Intenso / Consumidor", "pt": "Intenso / Consumidor", "ar": "مكثف / مستهلك", "he": "אינטנסיבי / בולע", "de": "Intensiv / Verzehrend", "ja": "激しい / 圧倒的", "zh": "强烈灼热" },
+    "distant_polite": { "en": "Distant / Polite", "es": "Distante / Cortés", "pt": "Distante / Educado", "ar": "بعيد / مهذب", "he": "מרוחק / מנומס", "de": "Distanziert / Höflich", "ja": "距離感 / 礼儀的", "zh": "客气疏远" },
+    "rebuilding": { "en": "Rebuilding", "es": "Reconstruyendo", "pt": "Reconstruindo", "ar": "إعادة بناء", "he": "בשיקום", "de": "Wiederaufbau", "ja": "再構築中", "zh": "重建中" },
+    "mirrored": { "en": "Mirrored", "es": "Espejado", "pt": "Espelhado", "ar": "منعكس", "he": "משתקף", "de": "Gespiegelt", "ja": "鏡像", "zh": "镜像" },
+    "grounded_intentional": { "en": "Grounded & Intentional", "es": "Anclado e Intencional", "pt": "Ancorado e Intencional", "ar": "مؤسس ومتعمد", "he": "מעוגן ומכוון", "de": "Geerdet & Bewusst", "ja": "地に足がついた", "zh": "脚踏实地" }
+  },
+  "attachment": {
+    "secure_leaning": { "en": "Secure-leaning", "es": "Tendencia segura", "pt": "Tendência segura", "ar": "ميل آمن", "he": "נטייה בטוחה", "de": "Sicher-orientiert", "ja": "安定傾向", "zh": "安全倾向" },
+    "anxious_leaning": { "en": "Anxious-leaning", "es": "Tendencia ansiosa", "pt": "Tendência ansiosa", "ar": "ميل قلق", "he": "נטייה חרדתית", "de": "Ängstlich-orientiert", "ja": "不安傾向", "zh": "焦虑倾向" },
+    "avoidant_leaning": { "en": "Avoidant-leaning", "es": "Tendencia evitativa", "pt": "Tendência evitativa", "ar": "ميل تجنبي", "he": "נטייה נמנעת", "de": "Vermeidend-orientiert", "ja": "回避傾向", "zh": "回避倾向" },
+    "fearful_avoidant": { "en": "Fearful-avoidant", "es": "Evitativo temeroso", "pt": "Evitativo medroso", "ar": "تجنبي خائف", "he": "נמנע-מפוחד", "de": "Ängstlich-vermeidend", "ja": "恐怖回避型", "zh": "恐惧回避型" }
+  },
+  "loops": {
+    "pursuer_withdrawer": { "en": "Pursuer-Withdrawer", "es": "Perseguidor-Retirado", "pt": "Perseguidor-Retraído", "ar": "مطارد-منسحب", "he": "רודף-נסוג", "de": "Verfolger-Rückzieher", "ja": "追跡者-撤退者", "zh": "追逐-退缩" },
+    "volatility": { "en": "Volatility", "es": "Volatilidad", "pt": "Volatilidade", "ar": "تقلب", "he": "תנודתיות", "de": "Volatilität", "ja": "不安定性", "zh": "波动性" },
+    "hot_cold": { "en": "Hot / Cold", "es": "Caliente / Frío", "pt": "Quente / Frio", "ar": "ساخن / بارد", "he": "חם / קר", "de": "Heiß / Kalt", "ja": "熱い / 冷たい", "zh": "忽冷忽热" },
+    "high_harmony": { "en": "High Harmony", "es": "Alta Armonía", "pt": "Alta Harmonia", "ar": "انسجام عالي", "he": "הרמוניה גבוהה", "de": "Hohe Harmonie", "ja": "高調和", "zh": "高度和谐" },
+    "power_strain": { "en": "Power Strain", "es": "Tensión de Poder", "pt": "Tensão de Poder", "ar": "توتر السلطة", "he": "מתח כוח", "de": "Machtspannung", "ja": "権力の歪み", "zh": "权力紧张" },
+    "mirror_amplification": { "en": "Mirror Amplification", "es": "Amplificación Espejo", "pt": "Amplificação Espelho", "ar": "تضخيم المرآة", "he": "הגברת מראה", "de": "Spiegelverstärkung", "ja": "鏡面増幅", "zh": "镜像放大" },
+    "over_structured": { "en": "Over-Structured", "es": "Sobre-estructurado", "pt": "Super-estruturado", "ar": "مفرط التنظيم", "he": "מובנה יתר", "de": "Überstrukturiert", "ja": "過度構造化", "zh": "过度结构化" },
+    "low_signal": { "en": "Low Signal", "es": "Señal Baja", "pt": "Sinal Baixo", "ar": "إشارة ضعيفة", "he": "אות חלש", "de": "Schwaches Signal", "ja": "低信号", "zh": "低信号" }
+  },
+  "wave": {
+    "steady": { "en": "Steady", "es": "Estable", "pt": "Estável", "ar": "مستقر", "he": "יציב", "de": "Stetig", "ja": "安定", "zh": "稳定" },
+    "rising": { "en": "Rising", "es": "En ascenso", "pt": "Subindo", "ar": "صاعد", "he": "עולה", "de": "Steigend", "ja": "上昇中", "zh": "上升" },
+    "volatile": { "en": "Volatile", "es": "Volátil", "pt": "Volátil", "ar": "متقلب", "he": "תנודתי", "de": "Volatil", "ja": "不安定", "zh": "波动" },
+    "cooling": { "en": "Cooling", "es": "Enfriándose", "pt": "Esfriando", "ar": "يبرد", "he": "מתקרר", "de": "Abkühlend", "ja": "冷却中", "zh": "冷却" }
+  }
+}
