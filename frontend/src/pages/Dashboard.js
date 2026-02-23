@@ -166,7 +166,7 @@ export default function Dashboard() {
               <div className="flex items-center justify-center gap-3">
                 {!showCelebs && (
                   <Button onClick={() => setShowCelebs(true)} variant="outline" className="border-[#EAE5DD] rounded-lg">
-                    Explore Celebrities
+                    {t('dashboard.explore_celebrities')}
                   </Button>
                 )}
                 <Button onClick={() => navigate('/discover')} className="bg-[#2D2A26] text-[#FAF8F4] rounded-lg">
