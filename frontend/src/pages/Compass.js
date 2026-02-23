@@ -588,8 +588,8 @@ function InsightDock({ insight, members, positions, user, navigate, onInviteGhos
         {!p && !m?.is_ghost && <p className="text-[10px] text-[#8C8882]">No birth data — add date/time to compute.</p>}
         {m?.is_ghost && (
           <div className="mt-3 p-3 rounded-xl border-2 border-dashed border-[#2D2A26]/20 bg-[#2D2A26]/3 space-y-2">
-            <p className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882]">{m.display_name} isn't on Prism yet</p>
-            <p className="text-[10px] text-[#5C5852]">Send them an invite card — they'll see this dynamic when they join.</p>
+            <p className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882]">{m.display_name} {t('compass.ghost_not_joined')}</p>
+            <p className="text-[10px] text-[#5C5852]">{t('compass.invite_card_desc')}</p>
             <button
               onClick={async () => {
                 try {
