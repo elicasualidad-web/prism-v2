@@ -25,6 +25,7 @@ const LOOP_FLOWS = {
 export default function SharedView() {
   const { shareId } = useParams();
   const { login } = useAuth();
+  const { t, lang } = useI18n();
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [acting, setActing] = useState(false);
