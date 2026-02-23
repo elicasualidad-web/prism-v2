@@ -122,6 +122,8 @@ export default function SharedView() {
                   { label: 'Similarity', val: idx.structural_similarity, color: '#6B3FA0' },
                   { label: 'Balance', val: idx.power_imbalance, color: '#D63384' },
                   { label: 'Alignment', val: idx.alignment, color: '#F5C518' },
+                  { label: 'Activation', val: idx.activation, color: '#FF4500' },
+                  { label: 'Containment', val: idx.containment, color: '#4A90D9' },
                 ].map(i => (
                   <div key={i.label} className="flex items-center gap-2">
                     <span className="text-[10px] text-[#8C8882] w-20 text-right">{i.label}</span>
