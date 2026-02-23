@@ -45,7 +45,7 @@ export default function Report() {
       <main className="max-w-3xl mx-auto px-6 py-8">
         <button data-testid="report-back-btn" onClick={() => navigate(-1)}
           className="flex items-center gap-2 text-[#5C5852] hover:text-[#2D2A26] mb-8 transition-colors">
-          <ArrowLeft className="w-4 h-4" strokeWidth={1.5} /> Back
+          <ArrowLeft className="w-4 h-4" strokeWidth={1.5} /> {t('common.back')}
         </button>
 
         {/* ═══ HERO: Names + One-Line Truth ═══ */}
