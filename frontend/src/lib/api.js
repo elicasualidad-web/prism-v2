@@ -24,6 +24,9 @@ export const api = {
   onboard: (data) => request('/profile/onboard', { method: 'POST', body: JSON.stringify(data) }),
   getMyProfile: () => request('/profile/me'),
   updateProfile: (data) => request('/profile/update', { method: 'PUT', body: JSON.stringify(data) }),
+  addPhoto: (url) => request('/profile/photos', { method: 'POST', body: JSON.stringify({ url }) }),
+  uploadPhoto: (dataUrl) => request('/profile/upload-photo', { method: 'POST', body: JSON.stringify({ data_url: dataUrl }) }),
+  removePhoto: (index) => request(`/profile/photos/${index}`, { method: 'DELETE' }),
 
   // Discover
   discover: (params) => {
