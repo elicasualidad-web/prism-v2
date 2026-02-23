@@ -149,7 +149,6 @@ export default function MatchDetail() {
               </div>
             </div>
             <div className="flex items-center gap-2 flex-wrap">
-              <ClaimButton profileUserId={userId} />
               <Button
                 data-testid="match-report-btn"
                 variant="outline"
@@ -159,12 +158,12 @@ export default function MatchDetail() {
                 <Star className="w-4 h-4" strokeWidth={1.5} /> Full Report
               </Button>
               <Button
-                data-testid="match-share-btn"
+                data-testid="match-message-btn"
                 variant="outline"
-                onClick={handleShare}
+                onClick={() => navigate(`/messages?to=${userId}`)}
                 className="border-[#EAE5DD] rounded-lg gap-2"
               >
-                <Share2 className="w-4 h-4" strokeWidth={1.5} /> Share
+                <MessageCircle className="w-4 h-4" strokeWidth={1.5} /> Message
               </Button>
               <Button
                 data-testid="match-connect-btn"
