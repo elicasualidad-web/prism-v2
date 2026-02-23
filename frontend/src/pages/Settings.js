@@ -294,7 +294,7 @@ export default function Settings() {
           {/* Save + Logout */}
           <div className="flex gap-3 pt-2">
             <Button onClick={handleSave} disabled={saving} className="flex-1 bg-[#2D2A26] text-[#FAF8F4] rounded-lg gap-2">
-              <Save className="w-4 h-4" strokeWidth={1.5} /> {saving ? 'Saving...' : 'Save'}
+              <Save className="w-4 h-4" strokeWidth={1.5} /> {saving ? t('common.loading') : t('settings.save')}
             </Button>
             <Button variant="outline" onClick={logout} className="border-[#EAE5DD] rounded-lg gap-2 text-[#5C5852]">
               <LogOut className="w-4 h-4" strokeWidth={1.5} /> Sign Out
