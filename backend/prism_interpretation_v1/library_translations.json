@@ -644,6 +644,21 @@
         "low_low": "Conversa honesta: isso é algo em que ambos querem investir?",
         "moderate": "Mantenham-se atentos. Não se acomodem."
       }
+    },
+    "scores": {
+      "High": "Alto",
+      "Medium-High": "Médio-Alto",
+      "Medium": "Moderado",
+      "Medium-Low": "Médio-Baixo",
+      "Low-Medium": "Médio-Baixo",
+      "Low": "Baixo",
+      "Strong": "Forte",
+      "Moderate": "Moderado",
+      "Conditional": "Condicional",
+      "Weak": "Fraco",
+      "Fast": "Rápido",
+      "Slow": "Lento",
+      "Very Slow": "Muito Lento"
     }
   }
 }
