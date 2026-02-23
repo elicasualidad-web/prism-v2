@@ -51,7 +51,22 @@ Prism is a relationship intelligence platform. It takes birth data, runs it thro
 
 ---
 
-## Features by Phase
+## What's Been Implemented
+
+### Session: Feb 23, 2026 — i18n Full Content Translation
+- **Backend critical bug fixes**: 
+  - Fixed `update_profile` function not saving any data to DB (save code was dead code after `return` in `upload_photo`)
+  - Fixed `compatibility` endpoint `UnboundLocalError` (`user_lang` used before assignment) causing HTTP 520 on all MatchDetail loads
+- **Frontend i18n fixes**:
+  - `PrismCard.js`: All discover cards (public and full-profile) now show translated match type labels
+  - `MatchDetail.js`: TypePill `displayName` prop added; primary/secondary/tertiary/all 13 shadow toggles use translated names; MatchTypeProfile heading and "What X means" heading translated; loop type in DeeperPatternReader and preview button uses `display` field
+  - `SharedView.js`: Match type and loop type labels use `_display` fields; useEffect dep includes `lang`; reads `?lang=` URL param via `useSearchParams()` to override language for public invite links
+  - `App.js`: Added `LanguageSyncer` component — syncs user's DB language preference to I18nContext on every login (no manual setting change needed)
+  - `es.json`: Added `settings.discovery_mode/exposure/change_password/blocked_users/no_blocked`, full `invite.*` section, `match_detail.synastry_title`, `settings.sign_out`
+  - `Settings.js`: Sign Out button now uses `t('settings.sign_out')`
+- **Backend**: `compatibility` endpoint returns `secondary_display`, `tertiary_display`, `match_types_display` (all 13 types); invite endpoint always adds `match_type_display` and `loop_type_display` to report
+
+
 
 ### Phase 1-3: Core + Identity
 - Engine, auth, onboarding, all pages
