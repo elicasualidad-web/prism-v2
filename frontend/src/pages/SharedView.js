@@ -366,31 +366,31 @@ export default function SharedView() {
               <p className="text-sm font-medium text-[#2D2A26] mb-4">{t('invite.create_account')}</p>
               <div className="space-y-3">
                 <div>
-                  <Label className="text-xs text-[#2D2A26] mb-1 block">Username *</Label>
+                  <Label className="text-xs text-[#2D2A26] mb-1 block">{t('invite.username_label')}</Label>
                   <div className="flex items-center gap-2">
                     <span className="text-sm text-[#8C8882]">@</span>
                     <Input value={regUsername} onChange={e => setRegUsername(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ''))} placeholder="your_username" className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-sm flex-1" maxLength={20} />
                   </div>
                 </div>
                 <div>
-                  <Label className="text-xs text-[#2D2A26] mb-1 block">Email *</Label>
+                  <Label className="text-xs text-[#2D2A26] mb-1 block">{t('invite.email_label')}</Label>
                   <Input type="email" value={regEmail} onChange={e => setRegEmail(e.target.value)} placeholder="you@email.com" className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-sm" />
                 </div>
                 <div>
-                  <Label className="text-xs text-[#2D2A26] mb-1 block">Password *</Label>
+                  <Label className="text-xs text-[#2D2A26] mb-1 block">{t('invite.password_label')}</Label>
                   <Input type="password" value={regPassword} onChange={e => setRegPassword(e.target.value)} placeholder="Min 6 characters" className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-sm" />
                 </div>
                 <div>
-                  <Label className="text-xs text-[#2D2A26] mb-1 block">Your name</Label>
+                  <Label className="text-xs text-[#2D2A26] mb-1 block">{t('invite.name_label')}</Label>
                   <Input value={regName} onChange={e => setRegName(e.target.value)} placeholder={data?.ghost_name || "Your name"} className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-sm" />
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <Label className="text-xs text-[#2D2A26] mb-1 block">Birth date</Label>
+                    <Label className="text-xs text-[#2D2A26] mb-1 block">{t('invite.birth_date_label')}</Label>
                     <Input type="date" value={regBirthDate} onChange={e => setRegBirthDate(e.target.value)} className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-sm" />
                   </div>
                   <div>
-                    <Label className="text-xs text-[#2D2A26] mb-1 block">Birth time</Label>
+                    <Label className="text-xs text-[#2D2A26] mb-1 block">{t('invite.birth_time_label')}</Label>
                     <Input type="time" value={regBirthTime} onChange={e => setRegBirthTime(e.target.value)} className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-sm" />
                     <p className="text-[8px] text-[#8C8882] mt-0.5">{t('invite.birth_time_accuracy')}</p>
                   </div>
