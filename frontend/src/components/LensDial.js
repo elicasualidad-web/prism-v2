@@ -207,7 +207,7 @@ export default function LensDial({ active, onChange, scores, forces, showPanel =
                   </div>
                 ))}
                 <p className="text-[9px] text-[#8C8882] pt-1 border-t border-[#EAE5DD]">
-                  {lens.drivers.filter(d => d.weight === 'primary').map(d => d.planet).join(' + ')} shape your {lens.name.toLowerCase()} style.
+                  {lens.drivers.filter(d => d.weight === 'primary').map(d => d.planet).join(' + ')} {t('lens.shape_your_style', { lens: lens.name.toLowerCase() })}
                 </p>
               </div>
             </details>
