@@ -417,6 +417,11 @@ export default function SharedView() {
         </div>
 
         {showLocPicker && <LocationPicker value={regLocation} onChange={loc => { setRegLocation(loc); setShowLocPicker(false); }} onClose={() => setShowLocPicker(false)} />}
+
+        <p className="text-center text-[10px] text-[#8C8882] leading-relaxed max-w-sm mx-auto">
+          Prism is consent-first. This profile exists because {data.inviter_name} cares about understanding the relationship — you control what happens next.
+        </p>
+      </main>
     </div>
   );
 }
