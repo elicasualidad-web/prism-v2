@@ -600,7 +600,7 @@ function InsightDock({ insight, members, positions, user, navigate, onInviteGhos
               data-testid="insight-invite-ghost"
             >
               <Share2 className="w-3.5 h-3.5" strokeWidth={2} />
-              Copy Invite Card Link
+              {t('compass.copy_invite_card')}
             </button>
           </div>
         )}
