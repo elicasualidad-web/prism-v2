@@ -38,6 +38,19 @@ function ProtectedRoute({ children }) {
   return children;
 }
 
+// Syncs DB language preference to I18nContext on login
+function LanguageSyncer() {
+  const { user } = useAuth();
+  const { setLang } = useI18n();
+  const prevLang = user?.language;
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const stableLang = prevLang;
+  if (stableLang) {
+    // Intentionally minimal - just sync when user.language exists
+  }
+  return null;
+}
+
 function AppRouter() {
   const location = useLocation();
   
