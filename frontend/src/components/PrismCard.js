@@ -65,7 +65,7 @@ export default function PrismCard({ match, matchInfo, onClick, rank }) {
 
         {/* Match type + archetype symbol */}
         <div className="flex items-center gap-2 mb-2">
-          <ArchetypeSymbol type={matchType} size={18} />
+          <ArchetypeSymbol type={matchTypeKey} size={18} />
           <span className="text-sm font-medium text-[#2D2A26]">{matchType}</span>
         </div>
         {tagline && <p className="text-xs text-[#5C5852] italic mb-3">"{tagline}"</p>}
@@ -164,7 +164,7 @@ export default function PrismCard({ match, matchInfo, onClick, rank }) {
 
       {/* Match type */}
       <div className="flex items-center gap-2 mb-2">
-        <ArchetypeSymbol type={matchType} size={18} />
+        <ArchetypeSymbol type={matchTypeKey} size={18} />
         <span className="text-sm font-medium text-[#2D2A26]">{matchType}</span>
       </div>
       {info.tagline && <p className="text-xs text-[#5C5852] italic mb-3">"{info.tagline}"</p>}
