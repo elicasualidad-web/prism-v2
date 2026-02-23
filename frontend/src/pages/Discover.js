@@ -128,7 +128,7 @@ export default function Discover() {
               <LensDial active={lensKey} onChange={setLensKey} scores={scores} showPanel={false} />
             </div>
             <div className="text-center">
-              <p className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882]">Sorting by</p>
+              <p className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882]">{t('discover.sorting_by')}</p>
               <p className="text-sm font-medium transition-colors duration-300" style={{ color: lens.color }}>
                 {lens.name}{lens.subtitle ? ` ${lens.subtitle}` : ''}
               </p>
