@@ -227,6 +227,16 @@ export default function Connections() {
                       </div>
                     )}
 
+                    {/* Repair mode banner */}
+                    {repairMode && context?.repair_prompts?.length > 0 && (
+                      <div className="px-4 py-2 bg-[#6B3FA0]/5 border-b border-[#6B3FA0]/10">
+                        <p className="text-[8px] font-mono uppercase text-[#6B3FA0] mb-1">Repair guidance</p>
+                        {context.repair_prompts.map((rp, i) => (
+                          <p key={i} className="text-[10px] text-[#5C5852] mb-0.5">· {rp}</p>
+                        ))}
+                      </div>
+                    )}
+
                     {/* Messages */}
                     <div className="flex-1 overflow-auto p-4 space-y-2">
                       {messages.length === 0 && context?.prompts?.length > 0 && (
