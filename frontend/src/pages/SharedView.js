@@ -52,8 +52,8 @@ export default function SharedView() {
   if (result || (data && data.status !== 'pending')) {
     const status = result || data?.status;
     const msgs = {
-      claimed: { icon: CheckCircle, color: '#2D9B2D', title: 'Profile claimed', desc: "You're now on Prism. Complete your profile to see your full dynamics." },
-      consented: { icon: Shield, color: '#1E7FCB', title: 'Consent recorded', desc: `${data?.inviter_name || 'Your friend'} can keep your profile. You can change this anytime.` },
+      claimed: { icon: CheckCircle, color: '#BFD8C1', title: 'Profile claimed', desc: "You're now on Prism. Complete your profile to see your full dynamics." },
+      consented: { icon: Shield, color: '#B7D3F2', title: 'Consent recorded', desc: `${data?.inviter_name || 'Your friend'} can keep your profile. You can change this anytime.` },
       deleted: { icon: Trash2, color: '#8C8882', title: 'Profile deleted', desc: 'Your ghost profile has been removed.' },
     };
     const m = msgs[status] || { icon: Trash2, color: '#8C8882', title: 'Unavailable', desc: 'This invite is no longer available.' };
@@ -115,15 +115,15 @@ export default function SharedView() {
               <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-3">How you two move together</p>
               <div className="space-y-3">
                 {[
-                  { label: 'Attraction', val: idx.attraction, color: '#E40303' },
-                  { label: 'Friction', val: idx.friction, color: '#FF8C00' },
-                  { label: 'Stability', val: idx.stability, color: '#2D9B2D' },
-                  { label: 'Reconnection', val: idx.repair, color: '#1E7FCB' },
-                  { label: 'Similarity', val: idx.structural_similarity, color: '#6B3FA0' },
-                  { label: 'Balance', val: idx.power_imbalance, color: '#D63384' },
-                  { label: 'Alignment', val: idx.alignment, color: '#F5C518' },
-                  { label: 'Activation', val: idx.activation, color: '#FF4500' },
-                  { label: 'Containment', val: idx.containment, color: '#4A90D9' },
+                  { label: 'Attraction', val: idx.attraction, color: '#F4B6B6' },
+                  { label: 'Friction', val: idx.friction, color: '#F6C8A8' },
+                  { label: 'Stability', val: idx.stability, color: '#BFD8C1' },
+                  { label: 'Reconnection', val: idx.repair, color: '#B7D3F2' },
+                  { label: 'Similarity', val: idx.structural_similarity, color: '#C9C3F5' },
+                  { label: 'Balance', val: idx.power_imbalance, color: '#E2B6D5' },
+                  { label: 'Alignment', val: idx.alignment, color: '#F6E6A8' },
+                  { label: 'Activation', val: idx.activation, color: '#AFCFD0' },
+                  { label: 'Containment', val: idx.containment, color: '#D8C8B8' },
                 ].map(i => (
                   <div key={i.label} className="flex items-center gap-2">
                     <span className="text-[10px] text-[#8C8882] w-20 text-right">{i.label}</span>
