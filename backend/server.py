@@ -859,20 +859,20 @@ async def get_compatibility(target_user_id: str, user=Depends(get_current_user),
 
     ATTACH_LABELS = {k: t_attachment(k, user_lang) for k in ["secure_leaning", "anxious_leaning", "avoidant_leaning", "fearful_avoidant"]}
     ATTACH_DESC = {
-        "secure_leaning": "Comfortable with closeness and space. Trusts the process.",
-        "anxious_leaning": "Needs reassurance. Monitors closeness. Feels distance quickly.",
-        "avoidant_leaning": "Needs space. Opens slowly. Pulls back under pressure.",
-        "fearful_avoidant": "Wants closeness but fears it. Push-pull pattern.",
+        "secure_leaning": _ct(user_lang, "attach_desc", "secure_leaning", "Comfortable with closeness and space. Trusts the process."),
+        "anxious_leaning": _ct(user_lang, "attach_desc", "anxious_leaning", "Needs reassurance. Monitors closeness. Feels distance quickly."),
+        "avoidant_leaning": _ct(user_lang, "attach_desc", "avoidant_leaning", "Needs space. Opens slowly. Pulls back under pressure."),
+        "fearful_avoidant": _ct(user_lang, "attach_desc", "fearful_avoidant", "Wants closeness but fears it. Push-pull pattern."),
     }
     LOOP_DESC = {
-        "low_signal": "No strong repeating loop detected. The dynamic stays relatively neutral.",
-        "volatility": "High friction + low repair → arguments escalate and resolution is slow.",
-        "hot_cold": "Strong attraction + weak stability → intense highs followed by sudden distance.",
-        "high_harmony": "High stability + high repair → smooth dynamic, but can drift into autopilot.",
-        "pursuer_withdrawer": "One person chases, the other retreats. The gap widens each cycle.",
-        "power_strain": "Significant power imbalance → one person sets the tone, the other adapts.",
-        "mirror_amplification": "High similarity → you amplify each other's patterns, good and bad.",
-        "over_structured": "High structure + low spontaneity → safe but potentially stale.",
+        "low_signal": _ct(user_lang, "loop_desc", "low_signal", "No strong repeating loop detected. The dynamic stays relatively neutral."),
+        "volatility": _ct(user_lang, "loop_desc", "volatility", "High friction + low repair → arguments escalate and resolution is slow."),
+        "hot_cold": _ct(user_lang, "loop_desc", "hot_cold", "Strong attraction + weak stability → intense highs followed by sudden distance."),
+        "high_harmony": _ct(user_lang, "loop_desc", "high_harmony", "High stability + high repair → smooth dynamic, but can drift into autopilot."),
+        "pursuer_withdrawer": _ct(user_lang, "loop_desc", "pursuer_withdrawer", "One person chases, the other retreats. The gap widens each cycle."),
+        "power_strain": _ct(user_lang, "loop_desc", "power_strain", "Significant power imbalance → one person sets the tone, the other adapts."),
+        "mirror_amplification": _ct(user_lang, "loop_desc", "mirror_amplification", "High similarity → you amplify each other's patterns, good and bad."),
+        "over_structured": _ct(user_lang, "loop_desc", "over_structured", "High structure + low spontaneity → safe but potentially stale."),
     }
 
     # Power dynamic
