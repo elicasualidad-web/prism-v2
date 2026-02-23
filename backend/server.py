@@ -443,8 +443,7 @@ async def update_profile(data: ProfileUpdate, user=Depends(get_current_user)):
             existing = await db.users.find_one({"username": uname, "user_id": {"$ne": user["user_id"]}}, {"_id": 0})
             if not existing:
                 updates["username"] = uname
-    if data.tone is not None and data.tone in ("soft", "direct", "brutal"):
-        updates["tone"] = data.tone
+    # tone removed from user settings
     if data.language is not None and data.language in ("en", "es", "pt", "ar", "he", "de", "ja", "zh"):
         updates["language"] = data.language
     if updates:
