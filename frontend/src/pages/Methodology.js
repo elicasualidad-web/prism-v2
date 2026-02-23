@@ -221,7 +221,7 @@ export default function Methodology() {
                   ))}
                 </div>
                 <div className="bg-[#F4EFE7] rounded-xl p-4 mt-3">
-                  <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-2">Overlap Audit</p>
+                  <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-2">{t('methodology.overlap_audit')}</p>
                   <p className="text-xs text-[#5C5852]">No HIGH overlaps. 3 MODERATE (intentional, different purpose): Friction↔Resilience (inverse relationship), Stability↔Alignment (share Saturn), Reconnection↔Alignment (share Jupiter). All 9 indices produce meaningfully different information.</p>
                 </div>
               </div>
