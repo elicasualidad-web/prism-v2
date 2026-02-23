@@ -137,8 +137,8 @@ export default function Connections() {
               <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl overflow-hidden flex flex-col">
                 {activeConv && activeConvData ? (
                   <>
-                    {/* Header with dynamic context */}
-                    <div className="px-4 py-2.5 border-b border-[#EAE5DD]">
+                    {/* ═══ HEADER: Wave Bar + Vibe Dot ═══ */}
+                    <div className="px-4 py-2 border-b border-[#EAE5DD]">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-3">
                           <div className="w-8 h-8 rounded-lg overflow-hidden border border-[#EAE5DD] bg-[#F4EFE7] flex items-center justify-center text-xs text-[#8C8882]">
@@ -151,44 +151,79 @@ export default function Connections() {
                             {context && (
                               <div className="flex items-center gap-1.5">
                                 <ArchetypeSymbol type={context.match_type} size={10} />
-                                <span className="text-[9px] text-[#8C8882]">{context.match_type}</span>
+                                <span className="text-[8px] text-[#8C8882]">{context.match_type}</span>
                               </div>
                             )}
                           </div>
                         </div>
-                        {/* Tone indicator + Repair toggle */}
                         <div className="flex items-center gap-2">
-                          {context?.tone && (
-                            <span className="flex items-center gap-1 px-2 py-0.5 rounded-full text-[8px] font-mono" style={{ backgroundColor: context.tone_color + '15', color: context.tone_color }}>
-                              <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: context.tone_color }} />
-                              {context.tone === 'calm' ? 'Calm' : context.tone === 'warm' ? 'Warm' : context.tone === 'high_activation' ? 'Active' : 'Neutral'}
-                            </span>
+                          {/* Vibe Dot */}
+                          {context?.vibe_label && (
+                            <div className="group relative">
+                              <span className="flex items-center gap-1 px-2 py-0.5 rounded-full text-[8px] font-medium cursor-help" style={{ backgroundColor: context.vibe_color + '15', color: context.vibe_color }}>
+                                <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: context.vibe_color }} />
+                                {context.vibe_label}
+                              </span>
+                              <div className="absolute right-0 top-full mt-1 bg-[#2D2A26] text-[#FAF8F4] text-[9px] px-2.5 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity z-20 w-44 pointer-events-none">
+                                {context.vibe_desc}
+                              </div>
+                            </div>
                           )}
+                          {/* Repair toggle */}
                           {context?.needs_repair && (
                             <button onClick={() => setRepairMode(!repairMode)}
                               className={`flex items-center gap-1 px-2 py-0.5 rounded-full text-[8px] font-mono transition-all ${repairMode ? 'bg-[#6B3FA0] text-[#FAF8F4]' : 'bg-[#F4EFE7] text-[#8C8882]'}`}>
                               <ShieldCheck className="w-3 h-3" strokeWidth={1.5} /> Repair
                             </button>
                           )}
+                          {/* Drawer toggle */}
+                          {context && (
+                            <button onClick={() => setShowDrawer(!showDrawer)} className="text-[#8C8882] hover:text-[#2D2A26] transition-colors">
+                              <Activity className="w-4 h-4" strokeWidth={1.5} />
+                            </button>
+                          )}
                         </div>
                       </div>
-                      {/* Polarity bar */}
+                      {/* Wave Bar */}
                       {context && (
-                        <div className="flex gap-0.5 h-1 mt-2 rounded-full overflow-hidden">
-                          <div className="rounded-l-full" style={{ width: `${context.attraction}%`, backgroundColor: '#E40303' }} />
-                          <div style={{ width: `${context.friction}%`, backgroundColor: '#FF8C00' }} />
-                          <div className="rounded-r-full" style={{ width: `${context.stability}%`, backgroundColor: '#2D9B2D' }} />
+                        <div className="flex items-center gap-2 mt-1.5">
+                          <div className="flex-1 flex gap-0.5 h-1 rounded-full overflow-hidden">
+                            <div className="rounded-l-full" style={{ width: `${context.attraction}%`, backgroundColor: '#E40303' }} />
+                            <div style={{ width: `${context.friction}%`, backgroundColor: '#FF8C00' }} />
+                            <div className="rounded-r-full" style={{ width: `${context.stability}%`, backgroundColor: '#2D9B2D' }} />
+                          </div>
+                          <span className="text-[7px] font-mono px-1.5 py-0.5 rounded" style={{ backgroundColor: context.wave_color + '15', color: context.wave_color }}>
+                            {context.wave_label}
+                          </span>
                         </div>
                       )}
                     </div>
 
-                    {/* Repair mode banner */}
-                    {repairMode && context?.repair_prompts?.length > 0 && (
-                      <div className="px-4 py-2 bg-[#6B3FA0]/5 border-b border-[#6B3FA0]/10">
-                        <p className="text-[8px] font-mono uppercase text-[#6B3FA0] mb-1">Repair guidance</p>
-                        {context.repair_prompts.map((rp, i) => (
-                          <p key={i} className="text-[10px] text-[#5C5852] mb-0.5">· {rp}</p>
-                        ))}
+                    {/* ═══ DYNAMIC DRAWER (slide from right) ═══ */}
+                    {showDrawer && context && (
+                      <div className="border-b border-[#EAE5DD] bg-[#F6F3ED] p-3 animate-fade-in">
+                        <div className="flex items-center justify-between mb-2">
+                          <p className="text-[8px] font-mono uppercase tracking-wider text-[#8C8882]">Dynamic Radar</p>
+                          <button onClick={() => setShowDrawer(false)} className="text-[#8C8882]"><X className="w-3 h-3" strokeWidth={1.5} /></button>
+                        </div>
+                        {/* 3 main signals */}
+                        <div className="grid grid-cols-3 gap-2 mb-2">
+                          {[{ l: 'Heat', v: context.attraction, c: '#E40303' }, { l: 'Friction', v: context.friction, c: '#FF8C00' }, { l: 'Repair', v: context.repair, c: '#1E7FCB' }].map(s => (
+                            <div key={s.l} className="text-center py-1.5 rounded-lg bg-[#FAF8F4]">
+                              <div className="text-sm font-mono font-medium" style={{ color: s.c }}>{Math.round(s.v)}</div>
+                              <div className="text-[7px] text-[#8C8882]">{s.l}</div>
+                            </div>
+                          ))}
+                        </div>
+                        <div className="flex items-center justify-between text-[8px] mb-2">
+                          <span className="text-[#8C8882]">Loop: <span className="text-[#2D2A26] capitalize">{context.loop_type?.replace(/_/g, ' ')}</span></span>
+                          <span className={`font-mono ${context.loop_risk === 'High' ? 'text-[#E40303]' : context.loop_risk === 'Medium' ? 'text-[#FF8C00]' : 'text-[#2D9B2D]'}`}>Risk: {context.loop_risk}</span>
+                        </div>
+                        {/* Best move */}
+                        <div className="p-2 rounded-lg bg-[#FAF8F4] border border-[#EAE5DD]">
+                          <p className="text-[7px] font-mono uppercase text-[#8C8882] mb-0.5">Best move</p>
+                          <p className="text-[10px] text-[#2D2A26]">{context.best_move}</p>
+                        </div>
                       </div>
                     )}
 
