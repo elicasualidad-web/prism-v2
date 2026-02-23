@@ -2,7 +2,7 @@
 
 ## Problem Statement
 
-Prism is a relationship intelligence platform. It takes birth data, runs it through a deterministic Vedic astrology engine, and outputs behavioral profiles, compatibility mechanics, friction patterns, alignment scores, and communication guidance. Not a swipe app. A relationship operating system.
+Prism is a relationship intelligence platform. It takes birth data, runs it through a deterministic Vedic astrology engine, and outputs behavioral profiles, compatibility mechanics, friction patterns, alignment scores, and communication guidance. A relationship operating system.
 
 ## Architecture
 
@@ -13,92 +13,96 @@ Prism is a relationship intelligence platform. It takes birth data, runs it thro
 - **Encryption**: AES-256 Fernet for birth data at rest
 - **Computation**: Fully deterministic. No AI/ML.
 
-## Computation Engine — V2
+---
+
+## Engine V2 Specification
 
 ### Per-User Computation
-1. **Chart** — D1 (Rasi) + D9 (Navamsa) via Swiss Ephemeris, Sidereal/Lahiri
-2. **9 Planetary Forces** — House weight × dignity × aspects × combustion × D9 modifier → normalized 0-100
-3. **Structural Signature** — Element vector (fire/earth/air/water), modality vector (cardinal/fixed/mutable), axis delta (Sun-Moon), internal tension (Mars-Saturn)
-4. **3 Behavioral Pillars** — Closeness (Venus+Moon), Friendship (Mercury+Moon), Build (Sun+Saturn)
+1. **Chart**: D1 (Rasi) + D9 (Navamsa) via Swiss Ephemeris, Sidereal/Lahiri/Whole Sign
+2. **9 Planetary Forces**: 0-100 per planet. house_weight × dignity × aspects × combustion × D9_modifier
+3. **Structural Signature**: element_vector[4], modality_vector[3], axis_delta, internal_tension
+4. **3 Pillars**: Closeness (Venus+Moon), Friendship (Mercury+Moon), Build (Sun+Saturn)
 
 ### Per-Pair Computation
 5. **9 Compatibility Indices**:
-   - Attraction (#E10600) — Venus↔Mars cross + Moon alignment
-   - Friction (#FF5A00) — Weighted Σ|Δplanet| across all 9
-   - Stability (#FFD400) — Saturn alignment + Similarity
-   - Reconnection (#7ED321) — Moon + Mercury + Jupiter alignment
-   - Similarity (#00A651) — Pearson correlation of force vectors
-   - Balance (#00C2D1) — Total force asymmetry
-   - Alignment (#2E5BFF) — Sun + Jupiter + Saturn + Ketu concordance
-   - Charge (#6A00FF) — Mars↔Mars amplification + Venus↔Mars + Rahu↔Venus + element charge from structural signature
-   - Resilience (#E10098) — Saturn depth + Moon depth + (100-Friction) + Ketu alignment. Zero overlap with Stability.
 
-6. **13 Match Type Classification** — Threshold-based, all 9 indices used including Charge + Resilience
-7. **Deeper Patterns** — Attachment (4 types), Conflict Loop (8 types), Power Dynamic, Honest Truth
-8. **Emotional Weather** — Plutchik 8 emotions, 16-vibe taxonomy
+| # | Index | Field | Color | Components |
+|---|-------|-------|-------|------------|
+| 1 | Attraction | `attraction` | #E10600 | Venus↔Mars cross + Moon alignment |
+| 2 | Friction | `friction` | #FF5A00 | Weighted Σ\|Δplanet\| × 2.5 |
+| 3 | Stability | `stability` | #FFD400 | Saturn alignment + Similarity |
+| 4 | Reconnection | `repair` | #7ED321 | Moon + Mercury + Jupiter alignment |
+| 5 | Similarity | `structural_similarity` | #00A651 | Pearson correlation of force vectors |
+| 6 | Balance | `power_imbalance` | #00C2D1 | Total force asymmetry |
+| 7 | Alignment | `alignment` | #2E5BFF | Sun + Jupiter + Saturn + Ketu |
+| 8 | Charge | `charge` | #6A00FF | Mars↔Mars + Venus↔Mars + Rahu↔Venus + element_charge |
+| 9 | Resilience | `resilience` | #E10098 | Saturn_depth + Moon_depth + (100−Friction) + Ketu_align |
 
-### Overlap Audit (V2)
-- No HIGH overlaps
-- 3 MODERATE: Friction↔Resilience (intentional inverse), Stability↔Alignment (Saturn, different purpose), Reconnection↔Alignment (Jupiter, different purpose)
-- All 9 indices produce meaningfully different information
+**Overlap audit**: No HIGH. 3 MODERATE (intentional, different purpose).
 
-## Features Implemented
+6. **13 Match Types**: All use 9 indices. Charge + Resilience differentiate:
+   - High Heat (Charge≥45, Resilience<55) vs Steady Heat (Resilience≥50)
+   - Tension Loop (Charge≥40, Resilience<50) vs We Grow Each Other (Resilience≥45)
+   - Side by Side (Charge<55) vs Curious Together (Charge≥30)
 
-### Phase 1-3 — Core + Identity
-- Full computation engine, auth, onboarding, dashboard, discover, match detail
-- Connections, circles, messaging, settings
+7. **Deeper Patterns**: 13 traits → attachment (4) + conflict loop (8) + power + honest truth
+8. **Emotional Weather**: Plutchik 8 emotions + 16-vibe taxonomy
+9. **Group Coherence**: Pairwise aggregation + role identification
+
+---
+
+## Features by Phase
+
+### Phase 1-3: Core + Identity
+- Engine, auth, onboarding, all pages
 - Archetype deck, natal chart, emotional weather, profile claiming
-- 13 master-triangle archetype symbols
+- 13 master-triangle symbols
 
-### Phase 4 — Safety
-- Birth data encryption (AES-256), block functionality, notification system
-- Circle threads (polls/tasks), daily match generation
-- Public/private profile separation (connected = full, others = preview + teaser)
+### Phase 4: Safety
+- AES-256 encryption, blocks, notifications, threads, daily matches
+- Public/private profile separation
 
-### Phase 5 — Interactive Intelligence
-- Three-Lens Dial (triangular prism selector)
-- Synastry chart overlay
-- Deeper pattern story-driven reader (engine mode: polarity axes, loop flow diagrams, mechanics rows, stress toggle)
-- Report page redesign (hero truth, progressive narrative)
+### Phase 5: Interactive Intelligence
+- Three-Lens Dial, synastry chart, deeper pattern engine reader
+- Report redesign, discover polarity-first
 
-### Phase 6 — Social Layer
-- Compass: physics-based relationship map with predictive intelligence
-  - Node positioning by compatibility, heat halos, force lines
-  - Pair-centric, triangulation, group selection
-  - Predictive hover cards (diagnostic + emotional + strategic)
-  - Intelligence feed (invest in, strongest bonds, tension forming, cooling off)
-- Ghost profiles with birth data, location picker (Leaflet/OpenStreetMap)
-- Ghost → real user invite flow (full compatibility report + 3 consent choices)
-- Wave + Vibe messaging layer (16-vibe taxonomy, repair mode, check-in, reflection)
-- Share cards (Signature, Dynamic, Insight) for social distribution
+### Phase 6: Social Layer
+- Compass: physics-based predictive relationship map
+- Ghost profiles + invite flow with full engine report
+- Wave + Vibe messaging (16 vibes, repair mode, check-in, reflection)
+- Share cards (Signature, Dynamic, Insight)
+- Photos (5 max), interests, bio
 
-### Phase 7 — Engine V2
-- 2 new indices: Charge (activation/ignition) + Resilience (containment/pressure tolerance)
-- Structural Signature layer (element/modality/axis/tension per user)
-- All 13 match types recalculated with 9 indices
-- Resilience rewritten with zero Stability overlap
-- Night mode (full dark theme)
+### Phase 7: Engine V2
+- Charge + Resilience indices (zero overlap with existing)
+- Structural Signature layer
+- 13 match types recalculated with 9 indices
+- Neon spectrum colors, night mode
+
+---
 
 ## Design System
 
 ### Index Colors (Neon Spectrum)
-1. Attraction — Electric Red #E10600
-2. Friction — Flame Orange #FF5A00
-3. Stability — Solar Yellow #FFD400
-4. Reconnection — Neon Lime #7ED321
-5. Similarity — Emerald #00A651
-6. Balance — Aqua Cyan #00C2D1
-7. Alignment — Royal Blue #2E5BFF
-8. Charge — Violet #6A00FF
-9. Resilience — Hot Magenta #E10098
+| # | Index | Color Name | Hex |
+|---|-------|-----------|-----|
+| 1 | Attraction | Electric Red | #E10600 |
+| 2 | Friction | Flame Orange | #FF5A00 |
+| 3 | Stability | Solar Yellow | #FFD400 |
+| 4 | Reconnection | Neon Lime | #7ED321 |
+| 5 | Similarity | Emerald | #00A651 |
+| 6 | Balance | Aqua Cyan | #00C2D1 |
+| 7 | Alignment | Royal Blue | #2E5BFF |
+| 8 | Charge | Violet | #6A00FF |
+| 9 | Resilience | Hot Magenta | #E10098 |
 
 ### Archetype Accents
-Pastel palette (Blush, Peach, Butter, Sage, Sky, Lavender, Dusty Rose) — separate from index colors.
+Pastel palette: Blush #F4B6B6, Peach #F6C8A8, Butter #F6E6A8, Sage #BFD8C1, Sky #B7D3F2, Lavender #C9C3F5, Dusty Rose #E2B6D5
 
 ### Visual Language
-- 13 master-triangle geometric symbols
-- Three-Lens Dial (triangular selector)
-- Polarity tension bars (Pull/Friction/Ground)
-- Physics-based compass with heat halos and force lines
-- Story-driven deeper pattern reader with engine mode
-- Night mode: warm charcoal tones (#121418 base)
+- 13 master-triangle geometric symbols (all derived from one equilateral triangle)
+- Three-Lens Dial (triangular selector with inner indicator, outer labels)
+- Polarity tension bars (Pull/Friction/Ground gradient)
+- Physics compass with heat halos and force lines
+- Story-driven deeper pattern reader with engine mode (polarity axes, loop flow diagrams, mechanics rows, stress toggle)
+- Night mode: warm charcoal (#121418 base, #1A1D22 surface)
