@@ -3,6 +3,7 @@ import { ChevronDown, ChevronUp } from 'lucide-react';
 import NatalChart from './NatalChart';
 import LensExplorer from './LensExplorer';
 import { api } from '../lib/api';
+import { useI18n } from '../contexts/I18nContext';
 
 const PLANETS = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn', 'Rahu', 'Ketu'];
 const PLANET_COLORS = { Sun: '#E40303', Moon: '#FF8C00', Mars: '#FF8C00', Mercury: '#FFD400', Jupiter: '#2D9B2D', Venus: '#1E7FCB', Saturn: '#6B3FA0', Rahu: '#D63384', Ketu: '#E40303' };
