@@ -23,7 +23,7 @@ from prism_engine import (
     CLASSIFICATION_VERSION, GROUP_MATH_VERSION
 )
 from cities import search_cities
-from interpretation import render_report
+from engine_i18n import t_match_type, t_vibe, t_attachment, t_loop, t_wave
 from plutchik import compute_plutchik_pair_emotion, EMOTION_COLORS, DYAD_LABELS, EMOTION_DRIVERS
 
 ROOT_DIR = Path(__file__).parent
