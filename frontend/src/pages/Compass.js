@@ -8,7 +8,7 @@ import ArchetypeSymbol from '../components/ArchetypeSymbol';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
-import { Plus, Trash2, Users, X, Ghost, CheckCircle, Search, MapPin, Send, Pencil, Heart, Sparkles, Blocks } from 'lucide-react';
+import { Plus, Trash2, Users, X, Ghost, CheckCircle, Search, MapPin, Send, Pencil, Heart, Sparkles, Blocks, Share2, UserPlus } from 'lucide-react';
 import LocationPicker from '../components/LocationPicker';
 import { toast } from 'sonner';
 
