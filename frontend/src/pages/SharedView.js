@@ -201,7 +201,7 @@ export default function SharedView() {
 
             {/* ═══ DEEPER PATTERN — engine view ═══ */}
             <div className="mb-5 animate-fade-in">
-              <p className="text-[9px] font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-5">The Deeper Pattern</p>
+              <p className="text-[9px] font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-5">{t('invite.deeper_pattern')}</p>
 
               {/* Attachment with polarity */}
               <div className="mb-6">
