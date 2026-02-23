@@ -1116,10 +1116,12 @@ def compute_full_profile(birth_date, birth_time, timezone_str, latitude, longitu
     chart = compute_chart(birth_date, birth_time, timezone_str, latitude, longitude)
     forces = compute_planetary_forces(chart)
     pillars = compute_pillars(forces)
+    signature = compute_structural_signature(chart, forces)
     return {
         "chart": chart,
         "forces": forces,
-        "pillars": pillars
+        "pillars": pillars,
+        "signature": signature,
     }
 
 
