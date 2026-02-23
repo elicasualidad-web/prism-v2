@@ -43,7 +43,7 @@ export default function SharedView() {
   const [result, setResult] = useState(null);
 
   useEffect(() => {
-    fetch(`${API}/api/invite/${shareId}`)
+    fetch(`${API}/api/invite/${shareId}?lang=${lang}`)
       .then(r => { if (!r.ok) throw new Error('Not found'); return r.json(); })
       .then(setData)
       .catch(() => setData({ status: 'not_found' }))
