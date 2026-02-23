@@ -27,6 +27,17 @@ export default function SharedView() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [acting, setActing] = useState(false);
+  const [showRegForm, setShowRegForm] = useState(false);
+  const [regUsername, setRegUsername] = useState("");
+  const [regEmail, setRegEmail] = useState("");
+  const [regPassword, setRegPassword] = useState("");
+  const [regName, setRegName] = useState("");
+  const [regBirthDate, setRegBirthDate] = useState("");
+  const [regBirthTime, setRegBirthTime] = useState("");
+  const [regLocation, setRegLocation] = useState(null);
+  const [showLocPicker, setShowLocPicker] = useState(false);
+  const [claiming, setClaiming] = useState(false);
+  const [regError, setRegError] = useState("");
   const [result, setResult] = useState(null);
 
   useEffect(() => {
@@ -43,6 +54,30 @@ export default function SharedView() {
     finally { setActing(false); }
   };
 
+  const navigate = useNavigate();
+  const handleClaim = async () => {
+    setRegError("");
+    setClaiming(true);
+    try {
+      const resp = await fetch(`${API}/api/invite/${shareId}/claim`, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+          username: regUsername, email: regEmail, password: regPassword,
+          name: regName || data?.ghost_name,
+          birth_date: regBirthDate || null, birth_time: regBirthTime || null,
+          latitude: regLocation?.latitude, longitude: regLocation?.longitude,
+          city: regLocation?.city || "", timezone: regLocation?.timezone || "UTC",
+        }),
+      });
+      const d = await resp.json();
+      if (!resp.ok) { setRegError(d.detail || "Registration failed"); return; }
+      setResult("claimed");
+      if (d.onboarded) { setTimeout(() => navigate("/dashboard"), 1500); }
+      else { setTimeout(() => navigate("/onboarding"), 1500); }
+    } catch (e) { setRegError("Something went wrong."); }
+    finally { setClaiming(false); }
+  };
   const handleDelete = async () => {
     setActing(true);
     try { await fetch(`${API}/api/invite/${shareId}/delete`, { method: 'POST' }); setResult('deleted'); } catch { setResult('error'); }
@@ -304,15 +339,63 @@ export default function SharedView() {
         <div className="space-y-3 mb-8 animate-fade-in">
           <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#8C8882] text-center mb-2">What do you want to do?</p>
 
-          <button onClick={login} data-testid="invite-claim"
-            className="w-full p-5 rounded-2xl border-2 border-[#2D2A26] bg-[#2D2A26] text-[#FAF8F4] text-left hover:bg-[#2D2A26]/90 transition-colors">
-            <div className="flex items-center gap-3 mb-1">
-              <ArrowRight className="w-5 h-5" strokeWidth={1.5} />
-              <span className="text-sm font-medium">Claim & join Prism</span>
-              <span className="ml-auto text-[10px] text-[#FAF8F4]/50">Recommended</span>
+          {!showRegForm ? (
+            <button onClick={() => setShowRegForm(true)} data-testid="invite-claim"
+              className="w-full p-5 rounded-2xl border-2 border-[#2D2A26] bg-[#2D2A26] text-[#FAF8F4] text-left hover:bg-[#2D2A26]/90 transition-colors">
+              <div className="flex items-center gap-3 mb-1">
+                <ArrowRight className="w-5 h-5" strokeWidth={1.5} />
+                <span className="text-sm font-medium">Claim & join Prism</span>
+                <span className="ml-auto text-[10px] text-[#FAF8F4]/50">Recommended</span>
+              </div>
+              <p className="text-xs text-[#FAF8F4]/70 ml-8">Create your account, verify your birth data, get full accuracy.</p>
+            </button>
+          ) : (
+            <div className="p-5 rounded-2xl border-2 border-[#2D2A26] bg-[#FAF8F4] animate-fade-in" data-testid="claim-form">
+              <p className="text-sm font-medium text-[#2D2A26] mb-4">Create your Prism account</p>
+              <div className="space-y-3">
+                <div>
+                  <Label className="text-xs text-[#2D2A26] mb-1 block">Username *</Label>
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm text-[#8C8882]">@</span>
+                    <Input value={regUsername} onChange={e => setRegUsername(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ''))} placeholder="your_username" className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-sm flex-1" maxLength={20} />
+                  </div>
+                </div>
+                <div>
+                  <Label className="text-xs text-[#2D2A26] mb-1 block">Email *</Label>
+                  <Input type="email" value={regEmail} onChange={e => setRegEmail(e.target.value)} placeholder="you@email.com" className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-sm" />
+                </div>
+                <div>
+                  <Label className="text-xs text-[#2D2A26] mb-1 block">Password *</Label>
+                  <Input type="password" value={regPassword} onChange={e => setRegPassword(e.target.value)} placeholder="Min 6 characters" className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-sm" />
+                </div>
+                <div>
+                  <Label className="text-xs text-[#2D2A26] mb-1 block">Your name</Label>
+                  <Input value={regName} onChange={e => setRegName(e.target.value)} placeholder={data?.ghost_name || "Your name"} className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-sm" />
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <Label className="text-xs text-[#2D2A26] mb-1 block">Birth date</Label>
+                    <Input type="date" value={regBirthDate} onChange={e => setRegBirthDate(e.target.value)} className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-sm" />
+                  </div>
+                  <div>
+                    <Label className="text-xs text-[#2D2A26] mb-1 block">Birth time</Label>
+                    <Input type="time" value={regBirthTime} onChange={e => setRegBirthTime(e.target.value)} className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-sm" />
+                    <p className="text-[8px] text-[#8C8882] mt-0.5">Exact time = much more accurate chart</p>
+                  </div>
+                </div>
+                <div>
+                  <button onClick={() => setShowLocPicker(true)} className="w-full flex items-center gap-2 px-3 py-2 rounded-lg border border-[#EAE5DD] bg-[#F6F3ED] text-left text-sm">
+                    <MapPin className="w-4 h-4 text-[#8C8882]" strokeWidth={1.5} />
+                    {regLocation?.city ? <span className="text-[#2D2A26]">{regLocation.city}</span> : <span className="text-[#8C8882]">Birth location</span>}
+                  </button>
+                </div>
+                {regError && <p className="text-xs text-[#E10600]">{regError}</p>}
+                <Button onClick={handleClaim} disabled={claiming} className="w-full bg-[#2D2A26] text-[#FAF8F4] rounded-lg py-3">
+                  {claiming ? 'Creating account...' : 'Claim & join Prism'}
+                </Button>
+              </div>
             </div>
-            <p className="text-xs text-[#FAF8F4]/70 ml-8">Create your account, verify your data, get full accuracy. The ghost becomes your real profile.</p>
-          </button>
+          )}
 
           <button onClick={handleConsent} disabled={acting} data-testid="invite-consent"
             className="w-full p-5 rounded-2xl border border-[#EAE5DD] bg-[#FAF8F4] text-left hover:border-[#2D2A26]/30 transition-colors">
@@ -324,7 +407,7 @@ export default function SharedView() {
           </button>
 
           <button onClick={handleDelete} disabled={acting} data-testid="invite-delete"
-            className="w-full p-5 rounded-2xl border border-[#EAE5DD] bg-[#FAF8F4] text-left hover:border-[#E40303]/30 transition-colors">
+            className="w-full p-5 rounded-2xl border border-[#EAE5DD] bg-[#FAF8F4] text-left hover:border-[#E10600]/30 transition-colors">
             <div className="flex items-center gap-3 mb-1">
               <Trash2 className="w-5 h-5 text-[#8C8882]" strokeWidth={1.5} />
               <span className="text-sm font-medium text-[#2D2A26]">Delete completely</span>
@@ -333,10 +416,7 @@ export default function SharedView() {
           </button>
         </div>
 
-        <p className="text-center text-[10px] text-[#8C8882] leading-relaxed max-w-sm mx-auto">
-          Prism is consent-first. This profile exists because {data.inviter_name} cares about understanding the relationship — you control what happens next.
-        </p>
-      </main>
+        {showLocPicker && <LocationPicker value={regLocation} onChange={loc => { setRegLocation(loc); setShowLocPicker(false); }} onClose={() => setShowLocPicker(false)} />}
     </div>
   );
 }
