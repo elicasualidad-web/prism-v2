@@ -53,7 +53,15 @@ Prism is a relationship intelligence platform. It takes birth data, runs it thro
 
 ## What's Been Implemented
 
-### Session: Feb 23, 2026 — Dashboard Full Translation (ES + PT)
+### Session: Feb 23, 2026 — Landing Page + Methodology Full i18n + Language Picker
+- **LanguagePicker component**: Created `LanguagePicker.js` with 8-language dropdown (Globe icon), added to Landing page navbar and Methodology page navbar (for non-registered users)
+- **Landing page fully translated** (8 languages): Login form, hero snapshot labels (Your Dynamic/Celebrity/Illustrative), 9 indices hover cards (what/how/reads), deeper pattern examples, pipeline section, CTA section, footer
+- **ArchetypeDeck (13 dynamics)**: Refactored to use `tRaw()` for dynamic content — name, essence, feels, watch[], tips[], prompt all translated per language  
+- **Methodology page**: Key headers and sections translated — title, subtitle, Core Premise, Not Do list, pipeline title, all 9 layer section titles, Determinism, Prism Speaks, Epistemic Honesty, refs label, overlap audit, config lock
+- **i18n files**: Added `landing_ext.*`, `dynamics.*`, `methodology.*` sections to all 8 language files (en, es, pt, de, ar, he, ja, zh)
+- **I18nContext**: Added `tRaw()` helper for non-string values (arrays, objects)
+
+
 - **PersonCard.js**: All hardcoded strings use `t()` — section headers (Strongest Signals→Señales, Quiet Areas→Áreas Silenciosas, Under Pressure→Bajo Presión, Best Match Pattern, How You Show Up, Force Profile), planet human names (PLANET_HUMAN), stress move descriptions, time accuracy labels, pillar demand labels, chart toggle
 - **LensExplorer.js**: Added `getTranslatedLensData(t)` function that returns fully translated LENS_DATA — name, definition, high/low descriptions, usedFor, range labels, example sentences, driver labels for all 3 lenses
 - **LensDial.js**: Uses `getTranslatedLensData(t)`, all UI labels translated (High→Alto, Low→Bajo, Sorts by→Ordena por, Sounds like you, Why this score?)
