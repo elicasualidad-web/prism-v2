@@ -28,6 +28,7 @@ export default function Settings() {
   useEffect(() => {
     if (user) {
       setDisplayName(user.display_name || user.name || '');
+      setUsername(user.username || '');
       setPrimaryMode(user.primary_mode || 'intimacy');
       setExposureLevel(user.exposure_level || 'dynamics');
       setBio(user.bio || '');
