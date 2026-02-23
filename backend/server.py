@@ -65,9 +65,7 @@ def _translate_honest(text: str, lang: str) -> str:
         if any(p.lower() in text_lower for p in patterns):
             translated = honest.get(k, "")
             if translated:
-                # Replace {A} and {B} placeholders if present
-                from re import sub
-                translated = sub(r'\{A\}', '', sub(r'\{B\}', '', translated)).strip()
+                # Keep {A} and {B} placeholders for name substitution later
                 return translated
     return text
 
