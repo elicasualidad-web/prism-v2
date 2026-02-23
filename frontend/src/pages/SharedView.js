@@ -267,7 +267,7 @@ export default function SharedView() {
                 <div className="mb-6">
                   <div className="flex items-center gap-1.5 mb-3">
                     <Scale className="w-3.5 h-3.5 text-[#D63384]" strokeWidth={1.5} />
-                    <span className="text-[9px] font-mono uppercase text-[#D63384]">Power Dynamic</span>
+                    <span className="text-[9px] font-mono uppercase text-[#D63384]">{t('invite.power_dynamic')}</span>
                   </div>
                   <p className="text-sm text-[#2D2A26] mb-3">{r.power_dynamic}</p>
                   <div className="relative h-px bg-[#2D2A26]/15 mb-1">
