@@ -661,7 +661,7 @@ def render_report(
     }
     sections.append(section_attraction)
 
-    # --- 5. Scores ---
+    # --- 5. Scores (with Charge + Resilience) ---
     section_scores = {
         "id": "scores",
         "title": "Quick read",
@@ -669,9 +669,13 @@ def render_report(
         "tension": _label_tension(I["attraction"]),
         "long_term": _label_long_term(lt_score),
         "recovery": _label_recovery(I["repair"]),
+        "charge": "High" if charge_val >= 65 else "Moderate" if charge_val >= 40 else "Low",
+        "resilience": "High" if resilience_val >= 65 else "Moderate" if resilience_val >= 40 else "Low",
         "raw": {
             "security": round(security, 1),
             "long_term": round(lt_score, 1),
+            "charge": round(charge_val, 1),
+            "resilience": round(resilience_val, 1),
         }
     }
     sections.append(section_scores)
