@@ -894,6 +894,8 @@ async def get_compatibility(target_user_id: str, user=Depends(get_current_user))
             "similarity": round(sim, 1),
             "alignment": round(align, 1),
             "balance": round(pi, 1),
+            "activation": round(pair_idx.get("activation", 50), 1),
+            "containment": round(pair_idx.get("containment", 50), 1),
         },
     }
 
