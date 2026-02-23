@@ -94,7 +94,7 @@ export default function LensDial({ active, onChange, scores, forces, showPanel =
 
         {/* Corner labels — outside the triangle */}
         {LENS_KEYS.map(key => {
-          const l = LENS_DATA[key];
+          const l = translatedLens[key];
           const LIcon = ICONS[key];
           const isActive = active === key;
           const isHov = hovering === key;
