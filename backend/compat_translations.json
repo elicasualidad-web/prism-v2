@@ -237,5 +237,189 @@
         "healthy": ["Permitir pequeñas tensiones", "Hablar pronto, no tarde", "Construir tolerancia al conflicto juntos"]
       }
     }
+  },
+  "pt": {
+    "attach_desc": {
+      "secure_leaning": "Confortável com proximidade e espaço. Confia no processo.",
+      "anxious_leaning": "Precisa de reasseguramento. Monitora a proximidade. Sente a distância rapidamente.",
+      "avoidant_leaning": "Precisa de espaço. Abre-se lentamente. Recua sob pressão.",
+      "fearful_avoidant": "Quer proximidade mas a teme. Padrão de atração-repulsão."
+    },
+    "attach_stress": {
+      "secure_leaning": "Mantém-se estável mas pode se recolher ao silêncio.",
+      "anxious_leaning": "Intensifica a busca. Pede mais reasseguramento.",
+      "avoidant_leaning": "Fecha-se. Precisa de mais espaço. Interioriza-se.",
+      "fearful_avoidant": "Oscila entre se agarrar e se afastar. Ciclo intenso."
+    },
+    "loop_desc": {
+      "low_signal": "Nenhum ciclo repetitivo forte detectado. A dinâmica permanece relativamente neutra.",
+      "volatility": "Alta fricção + baixo reparo → discussões escalam e a resolução é lenta.",
+      "hot_cold": "Forte atração + pouca estabilidade → momentos de alta intensidade seguidos de distância repentina.",
+      "high_harmony": "Alta estabilidade + alto reparo → dinâmica fluida, mas pode entrar no piloto automático.",
+      "pursuer_withdrawer": "Uma pessoa persegue, a outra recua. A lacuna se amplia a cada ciclo.",
+      "power_strain": "Desequilíbrio de poder significativo → uma pessoa define o tom, a outra se adapta.",
+      "mirror_amplification": "Alta similaridade → amplificam os padrões um do outro, os bons e os ruins.",
+      "over_structured": "Alta estrutura + baixa espontaneidade → seguro, mas potencialmente monótono."
+    },
+    "loop_stress": {
+      "low_signal": "Sob estresse, a ausência de um padrão claro acelera a deriva. Nenhum dos dois sabe o que consertar.",
+      "volatility": "Sob estresse, a escalada acontece mais rápido. A recuperação demora mais. Pequenos gatilhos viram grandes brigas.",
+      "hot_cold": "Sob estresse, os altos ficam mais altos e os baixos mais baixos. O ciclo se intensifica.",
+      "high_harmony": "Sob estresse, a calma superficial se rompe. Tensões evitadas surgem de uma vez.",
+      "pursuer_withdrawer": "Sob estresse, quem persegue fica mais intenso. Quem recua silencia. A lacuna se amplia.",
+      "power_strain": "Sob estresse, a pessoa dominante aperta o controle. A outra cede ou explode.",
+      "mirror_amplification": "Sob estresse, os pontos cegos compartilhados se amplificam. Ambos evitam a mesma coisa — com mais força.",
+      "over_structured": "Sob estresse, a rigidez aumenta. A espontaneidade desaparece. O relacionamento parece uma obrigação."
+    },
+    "power_dynamic": {
+      "even": "Equilibrado. Nenhum domina. As decisões tendem a parecer mútuas.",
+      "slight": "Leve desequilíbrio. Uma pessoa pode liderar com mais frequência, mas é gerenciável.",
+      "uneven": "Desequilibrado. Uma pessoa provavelmente define a temperatura emocional. A outra se adapta para manter a paz."
+    },
+    "strengths": {
+      "stability": "Estabilidade estrutural sólida — não se abatem facilmente.",
+      "repair": "Bom reparo — encontram o caminho de volta após o conflito.",
+      "similarity": "Alta similaridade — entendem um ao outro sem precisar explicar.",
+      "alignment": "Futuros alinhados — estão indo na mesma direção.",
+      "pull_low_friction": "Forte atração com baixa fricção — raro e valioso.",
+      "resilience": "Alta resiliência — essa dinâmica consegue absorver pressão sem quebrar.",
+      "charge_resilience": "Alta carga com alta resiliência — elétrico mas estruturalmente sólido.",
+      "fallback": "A base existe, mas precisa de atenção intencional para se sustentar."
+    },
+    "risks": {
+      "friction": "A fricção é alta — pequenos gatilhos escalam se não forem verificados.",
+      "repair": "O reparo é lento — a tensão não resolvida se acumula com o tempo.",
+      "power": "Desequilíbrio de poder — uma pessoa carrega mais peso emocional.",
+      "comfortable": "Confortáveis demais — a evitação pode se esconder sob o acordo fácil.",
+      "charge_no_resilience": "Alta carga, baixa resiliência — a carga não tem para onde ir com segurança.",
+      "intensity_no_ground": "Intensidade sem ancoragem — os momentos altos são reais mas o chão é fino.",
+      "fallback": "Nenhum risco estrutural maior detectado, mas toda dinâmica requer atenção contínua."
+    },
+    "honest": {
+      "heat_held": "Há calor real aqui — e base suficiente para sustentá-lo. {A} e {B} não precisam ser cuidadosos. Precisam ser intencionais.",
+      "energy_no_ground": "A energia entre {A} e {B} é óbvia. Se consegue sobreviver a um teste real, ainda está por ver. Construam a base antes de testar o teto.",
+      "pull_structure": "Isso pode ser algo real. {A} e {B} têm a atração e a estrutura. A maioria não consegue as duas.",
+      "friction_no_repair": "Há tensão entre {A} e {B} que não vai se resolver sozinha. Sem nomeá-la, ela se torna o relacionamento todo.",
+      "high_similarity": "{A} e {B} se entendem facilmente. Isso é um presente — até significar que ambos evitam a mesma conversa difícil.",
+      "solid_quiet": "Isso é sólido mas silencioso. {A} e {B} não vão quebrar. Mas podem ir parando de se procurar aos poucos.",
+      "ground_no_spark": "A base está. A centelha não. {A} e {B} têm algo pelo qual vale a pena construir — mas precisa ser aceso, não apenas mantido.",
+      "power_imbalance": "Um de vocês está carregando mais do que o outro. Isso funciona por um tempo. Não funciona para sempre.",
+      "fallback": "Isso pode funcionar. Há o suficiente aqui. Mas não vai rodar sozinho — vai precisar de intenção de ambos."
+    },
+    "scores": {
+      "High": "Alto",
+      "Medium-High": "Médio-Alto",
+      "Medium": "Moderado",
+      "Low-Medium": "Médio-Baixo",
+      "Low": "Baixo",
+      "Strong": "Forte",
+      "Moderate": "Moderado",
+      "Weak": "Fraco",
+      "Fast": "Rápido",
+      "Slow": "Lento"
+    },
+    "loop_flows": {
+      "pursuer_withdrawer": ["Um busca proximidade", "O outro se afasta", "A distância cresce", "A busca se intensifica", "O ciclo se repete"],
+      "volatility": ["Pequeno gatilho", "Escalada rápida", "Confronto intenso", "Recuperação lenta", "A tensão volta"],
+      "hot_cold": ["Conexão intensa", "Distância repentina", "Confusão", "Atração de volta", "Repete"],
+      "high_harmony": ["Fluxo suave", "O conforto aprofunda", "As arestas se suavizam", "A evitação se esconde", "Risco de piloto automático"],
+      "power_strain": ["Um lidera", "O outro se adapta", "O ressentimento cresce", "Fricção silenciosa", "Erupção ou retirada"],
+      "mirror_amplification": ["O padrão se ativa", "Ambos amplificam", "Pontos cegos se alinham", "Ninguém interrompe", "O padrão se aprofunda"],
+      "over_structured": ["A rotina se forma", "A segurança aumenta", "A espontaneidade cai", "A monotonia cresce", "O dever substitui o desejo"],
+      "low_signal": ["Estado neutro", "Baixa ativação", "Nenhum puxa", "A deriva começa", "Risco de desconexão"]
+    },
+    "match_type_desc": {
+      "Steady Heat": {
+        "tagline": "A atração é real — e também a base que a sustenta.",
+        "description": "Casais de Calor Estável prosperam quando nenhum dá a quentura por garantida. A atração se mantém — mas só se ambos continuarem aparecendo.",
+        "feels_like": "Vivo e com os pés no chão ao mesmo tempo.",
+        "struggles": ["O esforço diminui gradualmente", "A estabilidade é dada por garantida"],
+        "healthy": ["Manter pequenos rituais", "Tratar a tensão cedo", "Continuar escolhendo um ao outro deliberadamente"]
+      },
+      "Same Rhythm": {
+        "tagline": "Não precisa se explicar. Simplesmente encaixa.",
+        "description": "Casais de Mesmo Ritmo se entendem sem esforço. A sintonia parece óbvia desde o início — e esse fluxo vale a pena proteger.",
+        "feels_like": "Entendimento sem muita explicação.",
+        "struggles": ["Os padrões de evitação se espelham", "O crescimento estagna por excesso de similaridade"],
+        "healthy": ["Introduzir novidade deliberadamente", "Revezar na liderança", "Convidar contraste gentil"]
+      },
+      "Built Over Time": {
+        "tagline": "Não foi imediato. Por isso dura.",
+        "description": "Casais de Construído com o Tempo ficam mais fortes ao longo do tempo. A confiança cresce com constância e comprometimento.",
+        "feels_like": "Confiável. Silencioso. Duradouro.",
+        "struggles": ["A rotina vira piloto automático", "Nenhum inicia nova energia"],
+        "healthy": ["Planejar aventuras juntos", "Manter a curiosidade viva", "Adicionar pequenos riscos"]
+      },
+      "High Heat": {
+        "tagline": "Intenso desde o início. Sem desculpas.",
+        "description": "Casais de Alta Intensidade operam com alta energia e alto risco. A atração é óbvia. A questão é se há estrutura suficiente para sustentá-la.",
+        "feels_like": "Magnético. Elétrico. Vivo.",
+        "struggles": ["A escalada substitui a resolução", "Uma pessoa fica sobrecarregada"],
+        "healthy": ["Estabelecer limites cedo", "Acalmar antes de reparar", "Não confundir intensidade com profundidade"]
+      },
+      "Feels Natural": {
+        "tagline": "Sem esforço. Sem performance. Só presença.",
+        "description": "Casais de Parece Natural não precisam trabalhar para se conectar. A facilidade é o ponto — e é real.",
+        "feels_like": "Confortável. Gentil. Fluido.",
+        "struggles": ["Conversas difíceis ficam sem ser ditas", "A paz substitui a honestidade"],
+        "healthy": ["Praticar pequenos desentendimentos", "Trazer verdades incômodas suavemente", "Não evitar clareza"]
+      },
+      "Uneven Ground": {
+        "tagline": "Algo aqui vale a pena, mas precisa de estrutura.",
+        "description": "Casais de Terreno Desigual têm uma dinâmica que pode funcionar — mas precisa de honestidade sobre o desequilíbrio.",
+        "feels_like": "Forte atração — mas um lado carrega mais.",
+        "struggles": ["O ressentimento cresce silenciosamente", "As decisões se inclinam repetidamente"],
+        "healthy": ["Nomear o desequilíbrio", "Revezar a liderança", "Verificar a carga emocional regularmente"]
+      },
+      "Curious Together": {
+        "tagline": "Não se entendem completamente — e isso é o atrativo.",
+        "description": "Casais de Curiosos Juntos continuam interessantes porque continuam diferentes. A tensão entre eles gera conexão.",
+        "feels_like": "Empolgante. Aberto. Indefinido.",
+        "struggles": ["A ambiguidade dura tempo demais", "Ninguém define o vínculo"],
+        "healthy": ["Ter uma conversa definidora cedo", "Combinar pontos de revisão", "Esclarecer expectativas"]
+      },
+      "We Find Our Way Back": {
+        "tagline": "Podem divergir. Sempre voltam.",
+        "description": "Casais de Sempre Voltamos têm uma capacidade especial de reparar. Não evitam o conflito — o atravessam.",
+        "feels_like": "Resiliente. Sempre se reconectam.",
+        "struggles": ["Os mesmos problemas se repetem", "O reparo fica exaustivo com o tempo"],
+        "healthy": ["Prevenir padrões cedo", "Desacelerar a escalada", "Quebrar ciclos conscientemente"]
+      },
+      "Side by Side": {
+        "tagline": "Não precisam ser intensos. Só presentes.",
+        "description": "Casais de Lado a Lado constroem através da presença constante. A profundidade vem da constância, não dos momentos.",
+        "feels_like": "Companheirismo estável. Impulso tranquilo.",
+        "struggles": ["A distância emocional cresce silenciosamente", "A independência substitui a conexão"],
+        "healthy": ["Programar momentos de encontro deliberados", "Compartilhar vulnerabilidade intencionalmente", "Manter-se emocionalmente engajados"]
+      },
+      "Dreamer & Doer": {
+        "tagline": "Um imagina. O outro executa. Juntos constroem.",
+        "description": "Casais de Sonhador e Realizador se complementam de formas que nenhum conseguiria sozinho. A diferença é a força.",
+        "feels_like": "Impulso compartilhado. Direção clara.",
+        "struggles": ["Os papéis ficam fixos", "A liderança para de rodar"],
+        "healthy": ["Revezar a iniciativa", "Celebrar ambas as contribuições", "Manter a parceria equilibrada"]
+      },
+      "Tension Loop": {
+        "tagline": "O ciclo existe. Nomeá-lo é o trabalho.",
+        "description": "Casais de Ciclo de Tensão têm um padrão que se repete. Reconhecê-lo é o primeiro passo para mudá-lo.",
+        "feels_like": "Atração misturada com instabilidade.",
+        "struggles": ["As discussões escalam previsivelmente", "Começam a se ver como adversários"],
+        "healthy": ["Pausar antes de escalar", "Buscar perspectiva externa quando necessário", "Construir novos padrões intencionalmente"]
+      },
+      "We Grow Each Other": {
+        "tagline": "Não é fácil. Por isso muda.",
+        "description": "Casais de Crescemos Juntos se desafiam mutuamente. O desconforto é o mecanismo de crescimento.",
+        "feels_like": "Estimulante. Expansivo. Vivo.",
+        "struggles": ["O crescimento fica exaustivo", "O ritmo parece descombinado"],
+        "healthy": ["Alinhar o ritmo de crescimento", "Construir períodos de descanso", "Tornar a fricção de apoio, não adversarial"]
+      },
+      "Handle with Care": {
+        "tagline": "Há algo aqui — mas precisa de cuidado.",
+        "description": "Casais de Tratar com Cuidado têm uma dinâmica frágil mas real. A chave é a intenção.",
+        "feels_like": "Leve. Gentil. Harmonioso.",
+        "struggles": ["Evitar conflito mascara problemas reais", "A paz superficial esconde distância crescente"],
+        "healthy": ["Permitir pequenas tensões", "Falar cedo, não tarde", "Construir tolerância ao conflito juntos"]
+      }
+    }
   }
 }
