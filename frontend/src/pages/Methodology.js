@@ -82,14 +82,17 @@ export default function Methodology() {
 
         {/* What Prism does NOT do */}
         <div className="bg-[#E10600]/10 border border-[#E10600]/30 rounded-2xl p-6 mb-8 animate-fade-in-delay-2">
-          <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-3">What Prism Does Not Do</p>
+          <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-3">{t('methodology.not_do_label')}</p>
           <ul className="space-y-2 text-sm text-[#5C5852]">
-            <li className="flex items-start gap-2"><span className="text-[#E10600] mt-0.5">x</span> Predict the future or specific events</li>
-            <li className="flex items-start gap-2"><span className="text-[#E10600] mt-0.5">x</span> Use AI, machine learning, or adaptive algorithms</li>
-            <li className="flex items-start gap-2"><span className="text-[#E10600] mt-0.5">x</span> Generate horoscopes, daily readings, or mystical advice</li>
-            <li className="flex items-start gap-2"><span className="text-[#E10600] mt-0.5">x</span> Learn from user behavior or adjust weights dynamically</li>
-            <li className="flex items-start gap-2"><span className="text-[#E10600] mt-0.5">x</span> Expose raw birth data to anyone — ever</li>
-          </ul>
+            {(t('methodology.not_do', { defaultValue: [] }) || [
+              'Predict the future or specific events',
+              'Use AI, machine learning, or adaptive algorithms',
+              'Generate horoscopes, daily readings, or mystical advice',
+              'Learn from user behavior or adjust weights dynamically',
+              'Expose raw birth data to anyone — ever'
+            ]).map((item, i) => (
+              <li key={i} className="flex items-start gap-2"><span className="text-[#E10600] mt-0.5">x</span> {item}</li>
+            ))}
         </div>
 
         {/* 9-Layer Pipeline */}
