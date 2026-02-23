@@ -50,6 +50,7 @@ export default function Landing() {
             <span className="text-sm font-medium tracking-[0.25em] uppercase text-[#2D2A26] font-mono">Prism</span>
           </div>
           <div className="flex items-center gap-3">
+            <LanguagePicker />
             <Button data-testid="landing-email-login-toggle" variant="outline" onClick={() => setShowLogin(!showLogin)} className="border-[#EAE5DD] rounded-lg px-4 gap-2">
               <LogIn className="w-4 h-4" strokeWidth={1.5} /> {t('landing.login')}
             </Button>
