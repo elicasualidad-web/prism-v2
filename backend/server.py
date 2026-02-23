@@ -813,8 +813,8 @@ async def get_compatibility(target_user_id: str, user=Depends(get_current_user))
     sim = pair_idx.get("structural_similarity", 50)
     align = pair_idx.get("alignment", 50)
 
-    activ = pair_idx.get("activation", 50)
-    contain = pair_idx.get("containment", 50)
+    activ = pair_idx.get("charge", 50)
+    contain = pair_idx.get("resilience", 50)
 
     strengths = []
     if stab >= 65: strengths.append("Strong structural stability — you don't shake easily.")
@@ -822,8 +822,8 @@ async def get_compatibility(target_user_id: str, user=Depends(get_current_user))
     if sim >= 70: strengths.append("High similarity — you understand each other without explaining.")
     if align >= 65: strengths.append("Aligned futures — you're heading in the same direction.")
     if att >= 70 and fric < 40: strengths.append("Strong pull with low friction — rare and valuable.")
-    if contain >= 65: strengths.append("High containment — this dynamic can absorb pressure without cracking.")
-    if activ >= 60 and contain >= 60: strengths.append("High activation meets high containment — electric but structurally sound.")
+    if contain >= 65: strengths.append("High resilience — this dynamic can absorb pressure without cracking.")
+    if activ >= 60 and contain >= 60: strengths.append("High charge meets high resilience — electric but structurally sound.")
     if not strengths: strengths.append("The foundation exists, but it needs intentional attention to hold.")
 
     risks = []
@@ -831,11 +831,11 @@ async def get_compatibility(target_user_id: str, user=Depends(get_current_user))
     if rep < 40: risks.append("Repair is slow — unresolved tension accumulates over time.")
     if pi >= 40: risks.append("Power imbalance — one person carries more emotional weight.")
     if sim >= 75 and fric < 25: risks.append("Too comfortable — avoidance can hide under easy agreement.")
-    if activ >= 65 and contain < 40: risks.append("High activation, low containment — the charge has nowhere safe to go.")
+    if activ >= 65 and contain < 40: risks.append("High charge, low resilience — the charge has nowhere safe to go.")
     if att >= 75 and stab < 45: risks.append("Intensity without grounding — the high is real but the floor is thin.")
     if not risks: risks.append("No major structural risk detected, but all dynamics require ongoing awareness.")
 
-    # Honest truth — now uses activation × containment
+    # Honest truth — now uses charge × resilience
     if activ >= 65 and contain >= 65:
         honest = f"This is volatile chemistry inside a strong container. {my_name} and {their_name} can handle the fire — if they stay intentional."
     elif activ >= 65 and contain < 40:
@@ -912,8 +912,8 @@ async def get_compatibility(target_user_id: str, user=Depends(get_current_user))
             "similarity": round(sim, 1),
             "alignment": round(align, 1),
             "balance": round(pi, 1),
-            "activation": round(pair_idx.get("activation", 50), 1),
-            "containment": round(pair_idx.get("containment", 50), 1),
+            "charge": round(pair_idx.get("charge", 50), 1),
+            "resilience": round(pair_idx.get("resilience", 50), 1),
         },
     }
 
@@ -1862,8 +1862,8 @@ async def get_random_celebrity_pair():
             "similarity": round(compat["indices"]["structural_similarity"], 0),
             "balance": round(compat["indices"]["power_imbalance"], 0),
             "alignment": round(compat["indices"].get("alignment", 50), 0),
-            "activation": round(compat["indices"].get("activation", 50), 0),
-            "containment": round(compat["indices"].get("containment", 50), 0),
+            "charge": round(compat["indices"].get("charge", 50), 0),
+            "resilience": round(compat["indices"].get("resilience", 50), 0),
         },
         "match_color": match_info.get("accent", "#EAE5DD"),
     }
