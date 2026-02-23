@@ -2658,6 +2658,8 @@ async def get_deck_physics(deck_id: str, lens: str = "intimacy", user=Depends(ge
                 "similarity": round(compat["indices"]["structural_similarity"], 1),
                 "balance": round(compat["indices"]["power_imbalance"], 1),
                 "alignment": round(compat["indices"].get("alignment", 50), 1),
+                "charge": round(compat["indices"].get("charge", 50), 1),
+                "resilience": round(compat["indices"].get("resilience", 50), 1),
                 "match_type": compat["match"]["primary_match_type"],
                 "accent": match_info.get("accent", "#EAE5DD"),
             }
