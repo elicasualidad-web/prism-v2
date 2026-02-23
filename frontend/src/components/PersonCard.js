@@ -211,7 +211,7 @@ export default function PersonCard({ profile, user }) {
         {/* Right: Interactive Lens Explorer */}
         <div className="space-y-5">
           <div>
-            <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-3">How You Show Up</p>
+            <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-3">{t('person_card.how_you_show_up')}</p>
             <LensExplorer
               scores={{
                 closeness: pillars.intimacy_index || 0,
