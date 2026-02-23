@@ -1856,6 +1856,8 @@ async def get_random_celebrity_pair():
             "similarity": round(compat["indices"]["structural_similarity"], 0),
             "balance": round(compat["indices"]["power_imbalance"], 0),
             "alignment": round(compat["indices"].get("alignment", 50), 0),
+            "activation": round(compat["indices"].get("activation", 50), 0),
+            "containment": round(compat["indices"].get("containment", 50), 0),
         },
         "match_color": match_info.get("accent", "#EAE5DD"),
     }
