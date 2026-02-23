@@ -176,7 +176,7 @@ export default function Report() {
         {/* Psych Core — side by side, not cards */}
         {secMap.psych_core && (
           <div className="mb-10" data-testid="report-section-psych_core">
-            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#8C8882] mb-5">How each of you bonds</p>
+            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#8C8882] mb-5">{t("report.how_each_bonds")}</p>
             <div className="grid md:grid-cols-2 gap-6">
               {['persona_a', 'persona_b'].map(key => {
                 const p = secMap.psych_core[key];
@@ -249,7 +249,7 @@ export default function Report() {
           {/* Make it work — green */}
           {secMap.make_it_work && (
             <div className="p-6 bg-[#2D9B2D]/5" data-testid="report-section-make_it_work">
-              <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#2D9B2D] mb-3">What makes it work</p>
+              <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#2D9B2D] mb-3">{t("report.what_makes_work")}</p>
               {secMap.make_it_work.intro && <p className="text-sm text-[#5C5852] mb-3">{secMap.make_it_work.intro}</p>}
               {secMap.make_it_work.bullets?.map((b, i) => (
                 <p key={i} className="text-sm text-[#2D2A26] mb-1.5 flex items-start gap-2">
@@ -265,7 +265,7 @@ export default function Report() {
           {/* Breaks it — red */}
           {secMap.breaks_it && (
             <div className="p-6 bg-[#E40303]/5 border-l border-[#EAE5DD]" data-testid="report-section-breaks_it">
-              <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#E40303] mb-3">What breaks it</p>
+              <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#E40303] mb-3">{t("report.what_breaks")}</p>
               {secMap.breaks_it.intro && <p className="text-sm text-[#5C5852] mb-3">{secMap.breaks_it.intro}</p>}
               {secMap.breaks_it.bullets?.map((b, i) => (
                 <p key={i} className="text-sm text-[#2D2A26] mb-1.5 flex items-start gap-2">
@@ -283,7 +283,7 @@ export default function Report() {
         {/* Power Dynamic — minimal, no card */}
         {secMap.power_dynamic && (
           <div className="mb-10" data-testid="report-section-power_dynamic">
-            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#8C8882] mb-2">Who carries it</p>
+            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#8C8882] mb-2">{t("report.who_carries")}</p>
             {secMap.power_dynamic.lines?.map((l, i) => (
               <p key={i} className="text-sm text-[#2D2A26] leading-relaxed mb-1.5">{l}</p>
             ))}
