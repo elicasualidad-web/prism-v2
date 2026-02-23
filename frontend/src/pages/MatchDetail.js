@@ -183,7 +183,7 @@ export default function MatchDetail() {
                 className="bg-[#2D2A26] text-[#FAF8F4] rounded-lg gap-2"
               >
                 <UserPlus className="w-4 h-4" strokeWidth={1.5} />
-                {connecting ? 'Sending...' : 'Connect'}
+                {connecting ? t('match_detail.sending') : t('match_detail.connect')}
               </Button>
               <Button
                 data-testid="match-block-btn"
