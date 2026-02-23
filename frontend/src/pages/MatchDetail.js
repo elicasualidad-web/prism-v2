@@ -6,7 +6,6 @@ import Navigation from '../components/Navigation';
 import CompatibilityRadar from '../components/CompatibilityRadar';
 import EmotionalWeather from '../components/EmotionalWeather';
 import MatchTypeProfile from '../components/MatchTypeProfile';
-import ClaimButton from '../components/ClaimButton';
 import ArchetypeSymbol from '../components/ArchetypeSymbol';
 import SynastryChart from '../components/SynastryChart';
 import { Button } from '../components/ui/button';
