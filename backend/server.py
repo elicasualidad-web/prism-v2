@@ -2545,7 +2545,7 @@ async def invite_ghost(deck_id: str, member_id: str, user=Depends(get_current_us
     return {"ok": True, "invite_id": invite_id}
 
 @api_router.get("/invite/{invite_id}")
-async def get_invite(invite_id: str):
+async def get_invite(invite_id: str, lang: str = "en"):
     """Public endpoint — no auth. Returns invite data for the claim page."""
     invite = await db.invites.find_one({"invite_id": invite_id}, {"_id": 0})
     if not invite:
