@@ -599,13 +599,13 @@ function DeeperPatternReader({ dp, nameA, nameB, onClose }) {
           </p>
           {/* Compact signal row */}
           <div className="flex justify-center flex-wrap gap-4 text-[9px] font-mono text-[#8C8882]">
-            <span>Pull <span className="text-[#E40303]">{m.attraction}</span></span>
-            <span>Friction <span className="text-[#FF8C00]">{m.friction}</span></span>
-            <span>Ground <span className="text-[#2D9B2D]">{m.stability}</span></span>
-            <span>Repair <span className="text-[#1E7FCB]">{m.repair}</span></span>
-            <span>Align <span className="text-[#F5C518]">{m.alignment}</span></span>
-            <span>Activ <span className="text-[#FF4500]">{m.activation}</span></span>
-            <span>Contain <span className="text-[#4A90D9]">{m.containment}</span></span>
+            <span>Pull <span style={{color:'#F4B6B6'}}>{m.attraction}</span></span>
+            <span>Friction <span style={{color:'#F6C8A8'}}>{m.friction}</span></span>
+            <span>Ground <span style={{color:'#BFD8C1'}}>{m.stability}</span></span>
+            <span>Repair <span style={{color:'#B7D3F2'}}>{m.repair}</span></span>
+            <span>Align <span style={{color:'#F6E6A8'}}>{m.alignment}</span></span>
+            <span>Activ <span style={{color:'#AFCFD0'}}>{m.activation}</span></span>
+            <span>Contain <span style={{color:'#D8C8B8'}}>{m.containment}</span></span>
           </div>
           <div className="w-full h-px bg-[#2D2A26]/10 mt-8" />
         </div>
