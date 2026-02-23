@@ -103,7 +103,7 @@ export default function Methodology() {
           </div>
           <div className="space-y-0">
 
-            <Section id="layer1" title="Layer 1 — Chart Computation">
+            <Section id="layer1" title={t('methodology.layer1')}>
               <div className="space-y-3 text-sm text-[#5C5852]">
                 <p>Computes <strong>D1 (Rashi)</strong> and <strong>D9 (Navamsa)</strong> charts using the <strong>Swiss Ephemeris</strong> — NASA JPL DE431, accurate to 0.001 arcseconds.</p>
                 <div className="bg-[#F4EFE7] rounded-xl p-4">
