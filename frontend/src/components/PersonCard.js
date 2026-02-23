@@ -177,7 +177,7 @@ export default function PersonCard({ profile, user }) {
 
           {/* Top 2 Risks (lowest forces) */}
           <div>
-            <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-3">Quiet Areas</p>
+            <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-3">{t('person_card.quiet_areas')}</p>
             <div className="space-y-2">
               {bottom2.map(f => (
                 <div key={f.planet} className="flex justify-between items-center">
