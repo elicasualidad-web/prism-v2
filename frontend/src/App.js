@@ -89,7 +89,8 @@ function App() {
   return (
     <BrowserRouter>
       <ThemeProvider>
-        <AuthProvider>
+        <I18nProvider>
+          <AuthProvider>
           <AppRouter />
           <Toaster position="bottom-right" richColors />
         </AuthProvider>
