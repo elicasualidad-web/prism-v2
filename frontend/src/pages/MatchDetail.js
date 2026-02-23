@@ -288,15 +288,15 @@ export default function MatchDetail() {
             </h3>
             <div className="space-y-3.5">
               {[
-                { key: 'attraction', label: 'Attraction', color: '#E40303', tip: 'How strong the pull is between you' },
-                { key: 'stability', label: 'Stability', color: '#2D9B2D', tip: 'How grounded the connection feels' },
-                { key: 'repair', label: 'Reconnection', color: '#1E7FCB', tip: 'How well you recover after friction' },
-                { key: 'structural_similarity', label: 'Similarity', color: '#6B3FA0', tip: 'How alike your inner patterns are' },
-                { key: 'friction', label: 'Friction', color: '#FF8C00', tip: 'How easily you trigger each other' },
-                { key: 'power_imbalance', label: 'Power Balance', color: '#D63384', tip: 'Whether the dynamic feels equal' },
-                { key: 'alignment', label: 'Alignment', color: '#F5C518', tip: 'Do you want the same future?' },
-                { key: 'activation', label: 'Activation', color: '#FF4500', tip: 'How much energetic charge ignites between you' },
-                { key: 'containment', label: 'Containment', color: '#4A90D9', tip: 'How much pressure this can hold before breaking' },
+                { key: 'attraction', label: 'Attraction', color: '#F4B6B6', tip: 'How strong the pull is between you' },
+                { key: 'stability', label: 'Stability', color: '#BFD8C1', tip: 'How grounded the connection feels' },
+                { key: 'repair', label: 'Reconnection', color: '#B7D3F2', tip: 'How well you recover after friction' },
+                { key: 'structural_similarity', label: 'Similarity', color: '#C9C3F5', tip: 'How alike your inner patterns are' },
+                { key: 'friction', label: 'Friction', color: '#F6C8A8', tip: 'How easily you trigger each other' },
+                { key: 'power_imbalance', label: 'Power Balance', color: '#E2B6D5', tip: 'Whether the dynamic feels equal' },
+                { key: 'alignment', label: 'Alignment', color: '#F6E6A8', tip: 'Do you want the same future?' },
+                { key: 'activation', label: 'Activation', color: '#AFCFD0', tip: 'How much energetic charge ignites between you' },
+                { key: 'containment', label: 'Containment', color: '#D8C8B8', tip: 'How much pressure this can hold before breaking' },
               ].map(idx => (
                 <div key={idx.key} className="group relative">
                   <div className="flex items-center justify-between mb-1">
