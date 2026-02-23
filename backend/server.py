@@ -1202,6 +1202,119 @@ async def get_conversations(user=Depends(get_current_user)):
             })
     return conversations
 
+
+@api_router.get("/messages/{conversation_id}/context")
+async def get_conversation_context(conversation_id: str, user=Depends(get_current_user)):
+    """Get dynamic context for a conversation — compatibility, prompts, tone."""
+    # Find other user
+    conv = await db.conversations.find_one({"conversation_id": conversation_id}, {"_id": 0})
+    if not conv:
+        # Try connection-based conversation
+        conn = await db.connections.find_one({"connection_id": conversation_id}, {"_id": 0})
+        if not conn:
+            return {"context": None}
+        other_id = conn["to_user"] if conn["from_user"] == user["user_id"] else conn["from_user"]
+    else:
+        other_id = conv["user_b"] if conv["user_a"] == user["user_id"] else conv["user_a"]
+
+    my_forces = await db.planetary_force_profiles.find_one({"user_id": user["user_id"]}, {"_id": 0})
+    other_forces = await db.planetary_force_profiles.find_one({"user_id": other_id}, {"_id": 0})
+    if not my_forces or not other_forces:
+        return {"context": None}
+
+    fa = {"forces": {p: my_forces.get(p, 50) for p in PLANETS}}
+    fb = {"forces": {p: other_forces.get(p, 50) for p in PLANETS}}
+    compat = compute_full_compatibility(fa, fb, my_forces.get("Sun"), other_forces.get("Sun"))
+    match_info = MATCH_TYPE_DESCRIPTIONS.get(compat["match"]["primary_match_type"], {})
+    idx = {k: v for k, v in compat["indices"].items() if k != "compatibility_math_version"}
+
+    fric = idx.get("friction", 0)
+    stab = idx.get("stability", 50)
+    rep = idx.get("repair", 50)
+    att = idx.get("attraction", 50)
+    sim = idx.get("structural_similarity", 50)
+
+    # Emotional tone
+    if fric > 55 and rep < 45:
+        tone = "high_activation"
+        tone_label = "High activation — be intentional"
+        tone_color = "#FF8C00"
+    elif fric > 45:
+        tone = "warm"
+        tone_label = "Warm — potential for both depth and friction"
+        tone_color = "#F5C518"
+    elif stab > 65 and fric < 30:
+        tone = "calm"
+        tone_label = "Calm — low reactivity"
+        tone_color = "#2D9B2D"
+    else:
+        tone = "neutral"
+        tone_label = "Neutral — direction depends on intent"
+        tone_color = "#8C8882"
+
+    # Engine-generated prompts based on dynamic
+    prompts = []
+    if fric > 55:
+        prompts.append("What do you need from me right now that I might be missing?")
+        prompts.append("Can we slow this down and name what's actually bothering us?")
+    elif att > 65 and stab > 60:
+        prompts.append("What's one thing about us that you think most people wouldn't guess?")
+        prompts.append("When do you feel most seen by me?")
+    elif sim > 70:
+        prompts.append("What's one thing we both avoid talking about?")
+        prompts.append("Are we actually challenging each other, or just agreeing?")
+    elif att < 40 and stab > 60:
+        prompts.append("When did we last actually surprise each other?")
+        prompts.append("What would make this feel more alive?")
+    elif rep > 65:
+        prompts.append("What's the last thing that annoyed you that you didn't say?")
+        prompts.append("What do you wish I understood better about how you process things?")
+    else:
+        prompts.append("What's on your mind lately that has nothing to do with us?")
+        prompts.append("What does a good day look like for you right now?")
+
+    # Repair prompts (available when friction is high)
+    repair_prompts = []
+    if fric > 45:
+        repair_prompts = [
+            "Lead with curiosity, not certainty.",
+            "Name the feeling before the argument.",
+            "Ask what they need instead of defending what you did.",
+        ]
+
+    other_user = await db.users.find_one({"user_id": other_id}, {"_id": 0})
+
+    return {
+        "context": {
+            "other_user_id": other_id,
+            "other_name": other_user.get("display_name", other_user.get("name", "")) if other_user else "?",
+            "match_type": compat["match"]["primary_match_type"],
+            "match_accent": match_info.get("accent", "#EAE5DD"),
+            "attraction": round(att, 1),
+            "friction": round(fric, 1),
+            "stability": round(stab, 1),
+            "tone": tone,
+            "tone_label": tone_label,
+            "tone_color": tone_color,
+            "prompts": prompts,
+            "repair_prompts": repair_prompts,
+            "needs_repair": fric > 50,
+        }
+    }
+
+@api_router.post("/messages/{conversation_id}/reflect")
+async def reflect_conversation(conversation_id: str, request: Request, user=Depends(get_current_user)):
+    """Post-conversation reflection — feeds temporal data."""
+    body = await request.json()
+    feeling = body.get("feeling")  # closer, tense, flat, energizing
+    await db.reflections.insert_one({
+        "conversation_id": conversation_id,
+        "user_id": user["user_id"],
+        "feeling": feeling,
+        "created_at": datetime.now(timezone.utc).isoformat()
+    })
+    return {"ok": True}
+
 # ─── MATCH TYPE REFERENCE ───
 
 @api_router.get("/match-types")
