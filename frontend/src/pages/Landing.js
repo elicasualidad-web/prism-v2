@@ -310,15 +310,15 @@ function HeroSnapshot() {
   if (!d) return null;
 
   const bars = [
-    { label: 'Attraction', val: d.indices?.attraction || 0, color: '#E40303', tip: 'How strong the pull is between you' },
-    { label: 'Friction', val: d.indices?.friction || 0, color: '#FF8C00', tip: 'How easily you trigger each other' },
-    { label: 'Stability', val: d.indices?.stability || 0, color: '#2D9B2D', tip: 'How grounded the connection feels' },
-    { label: 'Reconnection', val: d.indices?.reconnection || 0, color: '#1E7FCB', tip: 'How well you recover after friction' },
-    { label: 'Similarity', val: d.indices?.similarity || 0, color: '#6B3FA0', tip: 'How alike your inner patterns are' },
-    { label: 'Balance', val: d.indices?.balance || 0, color: '#D63384', tip: 'Whether the dynamic feels equal' },
-    { label: 'Alignment', val: d.indices?.alignment || 0, color: '#F5C518', tip: 'Do you want the same future?' },
-    { label: 'Activation', val: d.indices?.activation || 0, color: '#FF4500', tip: 'How much energetic charge ignites' },
-    { label: 'Containment', val: d.indices?.containment || 0, color: '#4A90D9', tip: 'How much pressure this can hold' },
+    { label: 'Attraction', val: d.indices?.attraction || 0, color: '#F4B6B6', tip: 'How strong the pull is between you' },
+    { label: 'Friction', val: d.indices?.friction || 0, color: '#F6C8A8', tip: 'How easily you trigger each other' },
+    { label: 'Stability', val: d.indices?.stability || 0, color: '#BFD8C1', tip: 'How grounded the connection feels' },
+    { label: 'Reconnection', val: d.indices?.reconnection || 0, color: '#B7D3F2', tip: 'How well you recover after friction' },
+    { label: 'Similarity', val: d.indices?.similarity || 0, color: '#C9C3F5', tip: 'How alike your inner patterns are' },
+    { label: 'Balance', val: d.indices?.balance || 0, color: '#E2B6D5', tip: 'Whether the dynamic feels equal' },
+    { label: 'Alignment', val: d.indices?.alignment || 0, color: '#F6E6A8', tip: 'Do you want the same future?' },
+    { label: 'Activation', val: d.indices?.activation || 0, color: '#AFCFD0', tip: 'How much energetic charge ignites' },
+    { label: 'Containment', val: d.indices?.containment || 0, color: '#D8C8B8', tip: 'How much pressure this can hold' },
   ];
 
   return (
