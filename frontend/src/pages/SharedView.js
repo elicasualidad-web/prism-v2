@@ -189,7 +189,7 @@ export default function SharedView() {
             {/* Feels like + description */}
             {r.feels_like && (
               <div className="mb-5 animate-fade-in">
-                <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-1">What this feels like</p>
+                <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-1">{t('invite.what_feels_like')}</p>
                 <p className="text-sm text-[#2D2A26]">{r.feels_like}</p>
               </div>
             )}
