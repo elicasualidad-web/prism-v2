@@ -45,7 +45,19 @@
     "title": "コンパス",
     "subtitle": "あなたの関係フィールド。人をクリックして力を見る。",
     "baseline": "ベースライン",
-    "under_stress": "ストレス下"
+    "under_stress": "ストレス下",
+    "add_ghost_cta": "誰かを追加 · Prismに招待",
+    "add_ghost_sub": "プロフィールを作成。カードをシェア。",
+    "add_user": "既存のPrismユーザーを追加",
+    "their_details": "詳細情報",
+    "ghost_hint": "作成後、シェアアイコンをクリックして招待状を送信",
+    "not_on_prism": "Prism未登録",
+    "not_on_prism_tooltip": "Prism未登録",
+    "copy_invite_link": "招待リンクをコピー",
+    "invite_from_sidebar": "クリックでダイナミクス確認 · サイドバーから招待",
+    "ghost_not_joined": "まだPrismにいません",
+    "invite_card_desc": "招待カードを送る — 参加後にこのダイナミクスが見えます。",
+    "copy_invite_card": "招待カードリンクをコピー"
   },
   "settings": {
     "title": "設定",

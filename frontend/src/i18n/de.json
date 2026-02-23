@@ -45,7 +45,19 @@
     "title": "Kompass",
     "subtitle": "Dein Beziehungsfeld. Klicke auf Personen, um Kräfte zu sehen.",
     "baseline": "Basis",
-    "under_stress": "Unter Stress"
+    "under_stress": "Unter Stress",
+    "add_ghost_cta": "Jemanden hinzufügen · Zu Prism einladen",
+    "add_ghost_sub": "Erstelle ihr Profil. Teile eine Karte.",
+    "add_user": "Bestehenden Prism-Nutzer hinzufügen",
+    "their_details": "Ihre Details",
+    "ghost_hint": "Nach dem Erstellen auf das Teilen-Symbol klicken, um eine Einladung zu senden",
+    "not_on_prism": "nicht auf prism",
+    "not_on_prism_tooltip": "Nicht auf Prism",
+    "copy_invite_link": "Einladungslink kopieren",
+    "invite_from_sidebar": "Klicken für Dynamik · Einladen aus der Seitenleiste",
+    "ghost_not_joined": "ist noch nicht auf Prism",
+    "invite_card_desc": "Schick ihnen eine Einladungskarte — sie werden diese Dynamik sehen, wenn sie beitreten.",
+    "copy_invite_card": "Einladungslink kopieren"
   },
   "settings": {
     "title": "Einstellungen",

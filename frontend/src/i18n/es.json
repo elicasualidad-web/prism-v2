@@ -58,7 +58,19 @@
     "strongest_bonds": "Vínculos más fuertes",
     "tension_forming": "Tensión formándose",
     "baseline": "Base",
-    "under_stress": "Bajo Estrés"
+    "under_stress": "Bajo Estrés",
+    "add_ghost_cta": "Agregar alguien · Invitar a Prism",
+    "add_ghost_sub": "Crea su perfil. Comparte una tarjeta.",
+    "add_user": "Agregar usuario existente de Prism",
+    "their_details": "Sus datos",
+    "ghost_hint": "Después de crear, haz clic en el ícono de compartir para enviar una invitación",
+    "not_on_prism": "no está en prism",
+    "not_on_prism_tooltip": "No está en Prism",
+    "copy_invite_link": "Copiar enlace de invitación",
+    "invite_from_sidebar": "Clic para ver dinámica · invitar desde la barra",
+    "ghost_not_joined": "aún no está en Prism",
+    "invite_card_desc": "Envíales una tarjeta de invitación — verán esta dinámica cuando se unan.",
+    "copy_invite_card": "Copiar Enlace de Invitación"
   },
   "settings": {
     "title": "Ajustes",

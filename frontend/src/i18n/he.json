@@ -45,7 +45,19 @@
     "title": "מצפן",
     "subtitle": "השדה היחסי שלך. לחץ על אנשים לראות כוחות ביניהם.",
     "baseline": "בסיס",
-    "under_stress": "תחת לחץ"
+    "under_stress": "תחת לחץ",
+    "add_ghost_cta": "הוסף מישהו · הזמן ל-Prism",
+    "add_ghost_sub": "צור את הפרופיל שלהם. שתף כרטיס.",
+    "add_user": "הוסף משתמש Prism קיים",
+    "their_details": "הפרטים שלהם",
+    "ghost_hint": "לאחר יצירה, לחץ על סמל השיתוף לשלוח הזמנה",
+    "not_on_prism": "לא ב-prism",
+    "not_on_prism_tooltip": "לא על Prism",
+    "copy_invite_link": "העתק קישור הזמנה",
+    "invite_from_sidebar": "לחץ לראות דינמיקה · הזמן מהסרגל הצדדי",
+    "ghost_not_joined": "עדיין לא על Prism",
+    "invite_card_desc": "שלח להם כרטיס הזמנה — הם יראו את הדינמיקה הזו כשיצטרפו.",
+    "copy_invite_card": "העתק קישור כרטיס ההזמנה"
   },
   "settings": {
     "title": "הגדרות",

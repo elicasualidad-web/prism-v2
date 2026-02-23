@@ -45,7 +45,19 @@
     "title": "البوصلة",
     "subtitle": "حقلك العلائقي. انقر على الأشخاص لرؤية القوى بينهم.",
     "baseline": "الأساس",
-    "under_stress": "تحت الضغط"
+    "under_stress": "تحت الضغط",
+    "add_ghost_cta": "إضافة شخص · الدعوة إلى Prism",
+    "add_ghost_sub": "أنشئ ملفه الشخصي. شارك بطاقة.",
+    "add_user": "إضافة مستخدم Prism موجود",
+    "their_details": "تفاصيله",
+    "ghost_hint": "بعد الإنشاء، انقر على أيقونة المشاركة لإرسال الدعوة",
+    "not_on_prism": "ليس على prism",
+    "not_on_prism_tooltip": "غير موجود على Prism",
+    "copy_invite_link": "نسخ رابط الدعوة",
+    "invite_from_sidebar": "انقر لرؤية الديناميكية · الدعوة من الشريط الجانبي",
+    "ghost_not_joined": "ليس على Prism بعد",
+    "invite_card_desc": "أرسل لهم بطاقة دعوة — سيرون هذه الديناميكية عند انضمامهم.",
+    "copy_invite_card": "نسخ رابط بطاقة الدعوة"
   },
   "settings": {
     "title": "الإعدادات",

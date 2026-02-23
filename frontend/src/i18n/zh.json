@@ -45,7 +45,19 @@
     "title": "罗盘",
     "subtitle": "你的关系场。点击人物查看之间的力量。",
     "baseline": "基线",
-    "under_stress": "压力下"
+    "under_stress": "压力下",
+    "add_ghost_cta": "添加某人 · 邀请加入Prism",
+    "add_ghost_sub": "创建他们的档案。分享一张卡片。",
+    "add_user": "添加现有Prism用户",
+    "their_details": "他们的信息",
+    "ghost_hint": "创建后，点击分享图标发送邀请",
+    "not_on_prism": "不在prism上",
+    "not_on_prism_tooltip": "不在Prism上",
+    "copy_invite_link": "复制邀请链接",
+    "invite_from_sidebar": "点击查看动力 · 从侧边栏邀请",
+    "ghost_not_joined": "还不在Prism上",
+    "invite_card_desc": "发送邀请卡给他们 — 加入后他们将看到此动力。",
+    "copy_invite_card": "复制邀请卡链接"
   },
   "settings": {
     "title": "设置",

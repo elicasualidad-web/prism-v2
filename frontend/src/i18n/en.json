@@ -72,7 +72,19 @@
     "cooling_off": "Cooling off",
     "baseline": "Baseline",
     "under_stress": "Under Stress",
-    "click_to_select": "click to select · double-click to focus"
+    "click_to_select": "click to select · double-click to focus",
+    "add_ghost_cta": "Add someone · Invite to Prism",
+    "add_ghost_sub": "Create their profile. Share a card.",
+    "add_user": "Add existing Prism user",
+    "their_details": "Their details",
+    "ghost_hint": "After creating, click the share icon to send them an invite card",
+    "not_on_prism": "not on prism",
+    "not_on_prism_tooltip": "Not on Prism",
+    "copy_invite_link": "Copy invite link",
+    "invite_from_sidebar": "Click to see dynamic · invite from sidebar",
+    "ghost_not_joined": "isn't on Prism yet",
+    "invite_card_desc": "Send them an invite card — they'll see this dynamic when they join.",
+    "copy_invite_card": "Copy Invite Card Link"
   },
   "settings": {
     "title": "Settings",
