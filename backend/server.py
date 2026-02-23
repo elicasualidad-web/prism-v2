@@ -835,13 +835,9 @@ async def get_compatibility(target_user_id: str, user=Depends(get_current_user))
     # Deeper patterns — surfaced directly
     my_name = user.get("display_name", user.get("name", "You")).split(" ")[0]
     their_name = target_user.get("display_name", target_user.get("name", "Them")).split(" ")[0]
+    user_lang = user.get("language", "en")
 
-    ATTACH_LABELS = {
-        "secure_leaning": "Secure-leaning",
-        "anxious_leaning": "Anxious-leaning",
-        "avoidant_leaning": "Avoidant-leaning",
-        "fearful_avoidant": "Fearful-avoidant",
-    }
+    ATTACH_LABELS = {k: t_attachment(k, user_lang) for k in ["secure_leaning", "anxious_leaning", "avoidant_leaning", "fearful_avoidant"]}
     ATTACH_DESC = {
         "secure_leaning": "Comfortable with closeness and space. Trusts the process.",
         "anxious_leaning": "Needs reassurance. Monitors closeness. Feels distance quickly.",
