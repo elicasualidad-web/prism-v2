@@ -442,9 +442,12 @@ export default function SharedView() {
 function InviteNav() {
   return (
     <nav className="bg-[#F6F3ED]/80 backdrop-blur-md border-b border-[#EAE5DD]">
-      <div className="max-w-2xl mx-auto px-6 py-4 flex items-center gap-2">
-        <img src="https://customer-assets.emergentagent.com/job_78377fb4-d020-439f-9801-f81b39bfd530/artifacts/k4re7kdu_image.png" alt="Prism" className="h-8 w-8 object-contain rounded-lg" />
-        <span className="text-sm font-medium tracking-[0.25em] uppercase text-[#2D2A26] font-mono">Prism</span>
+      <div className="max-w-2xl mx-auto px-6 py-4 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <img src="https://customer-assets.emergentagent.com/job_78377fb4-d020-439f-9801-f81b39bfd530/artifacts/k4re7kdu_image.png" alt="Prism" className="h-8 w-8 object-contain rounded-lg" />
+          <span className="text-sm font-medium tracking-[0.25em] uppercase text-[#2D2A26] font-mono">Prism</span>
+        </div>
+        <LanguagePicker />
       </div>
     </nav>
   );
