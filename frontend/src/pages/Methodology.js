@@ -2,7 +2,9 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ChevronDown, ChevronUp, ArrowLeft } from 'lucide-react';
 import Navigation from '../components/Navigation';
+import LanguagePicker from '../components/LanguagePicker';
 import { useAuth } from '../contexts/AuthContext';
+import { useI18n } from '../contexts/I18nContext';
 
 const PLANET_DATA = [
   { name: 'Sun', human: 'Direction & Authority', role: 'Governs ego structure, willpower, and sense of purpose. Determines how a person asserts identity in relationships.', color: '#E10600' },
