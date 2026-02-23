@@ -471,7 +471,7 @@ function PhysicsMap({ members, positions, pairs, selected, onSelect, center, str
             </div>
             <span className="text-[7px] font-medium text-[#2D2A26] mt-0.5 max-w-[55px] truncate">{m.display_name?.split(' ')[0]}</span>
             {m.is_ghost && !isHov && !isSel && (
-              <span className="text-[6px] font-mono text-[#8C8882] bg-[#EAE5DD] px-1 rounded-full">invite</span>
+              <span className="text-[6px] font-mono text-[#8C8882] bg-[#EAE5DD] px-1 rounded-full">{t('compass.not_on_prism')}</span>
             )}
             {isRec && <span className="text-[6px] text-[#6A00FF]">focused</span>}
             {isHov && (
