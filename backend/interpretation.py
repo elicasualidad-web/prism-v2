@@ -728,10 +728,10 @@ def render_report(
     sections.append(section_charge_resilience)
 
     # --- 3. Friction Pattern ---
-    fp_intro_opts = _LIB["friction_pattern"]["intro"]
+    fp_intro_opts = LIB["friction_pattern"]["intro"]
     fp_intro = _pick_one(fp_intro_opts, _make_seed(seed_base, "friction_intro"))
-    loop_steps = _LIB["loops"]["steps"].get(loop_type, [])
-    loop_tagline = _LIB["loops"]["taglines"].get(loop_type, "")
+    loop_steps = LIB["loops"]["steps"].get(loop_type, [])
+    loop_tagline = LIB["loops"]["taglines"].get(loop_type, "")
 
     section_friction = {
         "id": "friction_pattern",
