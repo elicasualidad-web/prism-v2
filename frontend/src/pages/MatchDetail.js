@@ -148,7 +148,7 @@ export default function MatchDetail() {
               <Button
                 data-testid="match-message-btn"
                 variant="outline"
-                onClick={() => navigate(`/messages?to=${userId}`)}
+                onClick={() => navigate(`/connections?to=${userId}`)}
                 className="border-[#EAE5DD] rounded-lg gap-2"
               >
                 <MessageCircle className="w-4 h-4" strokeWidth={1.5} /> Message
