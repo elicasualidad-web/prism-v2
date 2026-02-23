@@ -569,8 +569,8 @@ function DeeperPatternReader({ dp, nameA, nameB, onClose }) {
           <p className="text-lg font-light text-[#2D2A26] leading-relaxed mb-4">{dp.power_dynamic}</p>
           {/* Power axis */}
           <div className="relative h-px bg-[#2D2A26]/15 mt-6 mb-2">
-            <span className="absolute left-0 -top-5 text-[9px] text-[#D63384]">{nameA} leads</span>
-            <span className="absolute right-0 -top-5 text-[9px] text-[#8C8882]">{nameB} leads</span>
+            <span className="absolute left-0 -top-5 text-[9px] text-[#D63384]">{nameA} {t('deeper.leads')}</span>
+            <span className="absolute right-0 -top-5 text-[9px] text-[#8C8882]">{nameB} {t('deeper.leads')}</span>
             <div className="absolute -top-1.5 w-3 h-3 rounded-full bg-[#D63384] transition-all duration-500" style={{ left: `${50 - (dp.power_balance || 0) / 2}%` }} />
           </div>
           {/* Mechanics */}
