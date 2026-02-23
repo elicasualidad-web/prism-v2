@@ -17,6 +17,7 @@ export default function Settings() {
   const [usernameAvailable, setUsernameAvailable] = useState(null);
   const [primaryMode, setPrimaryMode] = useState('intimacy');
   const [exposureLevel, setExposureLevel] = useState('dynamics');
+  const [tone, setTone] = useState('direct');
   const [bio, setBio] = useState('');
   const [interests, setInterests] = useState([]);
   const [newInterest, setNewInterest] = useState('');
