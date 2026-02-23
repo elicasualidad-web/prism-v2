@@ -50,9 +50,7 @@ export default function Landing() {
             <Button data-testid="landing-email-login-toggle" variant="outline" onClick={() => setShowLogin(!showLogin)} className="border-[#EAE5DD] rounded-lg px-4 gap-2">
               <LogIn className="w-4 h-4" strokeWidth={1.5} /> Log In
             </Button>
-            <Button data-testid="landing-login-btn" onClick={login} className="bg-[#2D2A26] text-[#FAF8F4] hover:bg-[#2D2A26]/90 rounded-lg px-6">
-              Sign In with Google
-            </Button>
+            <span className="text-[9px] text-[#8C8882] font-mono">Invite only</span>
           </div>
         </div>
       </nav>
