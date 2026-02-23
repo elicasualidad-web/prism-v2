@@ -43,13 +43,22 @@ export default function SharedView() {
   const [regError, setRegError] = useState("");
   const [result, setResult] = useState(null);
 
+  // If URL has ?lang=, use it to override and set the app language
   useEffect(() => {
-    fetch(`${API}/api/invite/${shareId}?lang=${lang}`)
+    const urlLang = searchParams.get('lang');
+    if (urlLang && urlLang !== lang) setLang(urlLang);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Effective lang: URL param overrides context
+  const effectiveLang = searchParams.get('lang') || lang;
+
+  useEffect(() => {
+    fetch(`${API}/api/invite/${shareId}?lang=${effectiveLang}`)
       .then(r => { if (!r.ok) throw new Error('Not found'); return r.json(); })
       .then(setData)
       .catch(() => setData({ status: 'not_found' }))
       .finally(() => setLoading(false));
-  }, [shareId, lang]);
+  }, [shareId, effectiveLang]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleConsent = async () => {
     setActing(true);
