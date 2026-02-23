@@ -891,7 +891,7 @@ def render_report(
 
     # --- 10. One-Line Truth ---
     olt_key = polarity if polarity != "low_signal_drift" else "low_signal"
-    olt_lines = _LIB.get("one_line_truth", {}).get("lines", {}).get(olt_key, [])
+    olt_lines = LIB.get("one_line_truth", {}).get("lines", {}).get(olt_key, [])
     olt = _pick_one(olt_lines, _make_seed(seed_base, "one_line_truth")) if olt_lines else ""
 
     section_truth = {
