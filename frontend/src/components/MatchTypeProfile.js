@@ -71,7 +71,7 @@ export default function MatchTypeProfile({ matchInfo, matchName }) {
         {/* When It Struggles */}
         {matchInfo.struggles?.length > 0 && (
           <div>
-            <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-2">When it struggles</p>
+            <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-2">{t('match_profile.when_struggles')}</p>
             <ul className="space-y-1.5">
               {matchInfo.struggles.map((s, i) => (
                 <li key={i} className="text-sm text-[#5C5852] flex items-start gap-2">
