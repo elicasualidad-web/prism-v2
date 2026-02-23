@@ -354,7 +354,7 @@ export default function MatchDetail() {
           <Button data-testid="synastry-toggle" variant="outline" onClick={handleSynastry}
             className="w-full border-[#EAE5DD] rounded-xl py-4 gap-2 text-sm mb-3">
             <Layers className="w-4 h-4" strokeWidth={1.5} />
-            {showSynastry ? 'Hide Charts' : 'View Charts Together'} — Synastry Overlay
+            {showSynastry ? t('match_detail.hide_charts') : t('match_detail.synastry_toggle')}
           </Button>
           {showSynastry && synastryData && (
             <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 prism-shadow animate-fade-in">
