@@ -479,7 +479,7 @@ def compute_axis_similarity(sig_a, sig_b):
 
 # ─── COMPATIBILITY INDEX ENGINE ───
 
-def compute_compatibility(forces_a, forces_b):
+def compute_compatibility(forces_a, forces_b, sig_a=None, sig_b=None):
     """
     Compute 6 compatibility indices between two users.
     v1.1: Improved formulas for full-range output.
