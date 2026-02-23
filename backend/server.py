@@ -825,7 +825,11 @@ async def get_compatibility(target_user_id: str, user=Depends(get_current_user),
         "secondary_display": t_match_type(compat["match"]["secondary_match_type"], user_lang) if compat["match"].get("secondary_match_type") else None,
         "tertiary_display": t_match_type(compat["match"]["tertiary_match_type"], user_lang) if compat["match"].get("tertiary_match_type") else None,
         "match_types_display": {k: t_match_type(k, user_lang) for k in MATCH_TYPE_DESCRIPTIONS.keys()},
-        "match_info": match_info,
+        "match_info": {
+            **match_info,
+            "tagline": _ct(user_lang, "match_type_desc", compat["match"]["primary_match_type"], {}).get("tagline", match_info.get("tagline", "")),
+            "description": _ct(user_lang, "match_type_desc", compat["match"]["primary_match_type"], {}).get("description", match_info.get("description", "")),
+        },
         "secondary_info": secondary_info if secondary_info else None,
         "all_match_info": {name: desc for name, desc in MATCH_TYPE_DESCRIPTIONS.items()},
         "explanations": compat["explanations"]
