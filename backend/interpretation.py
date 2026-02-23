@@ -567,6 +567,61 @@ def render_report(
     }
     sections.append(section_psych)
 
+    # --- 2b. Chart Mechanisms (NEW — detailed per-person engine-level) ---
+    mech_a = compute_mechanism_description(chart_a, pf_a, nameA) if chart_a else None
+    mech_b = compute_mechanism_description(chart_b, pf_b, nameB) if chart_b else None
+
+    if mech_a or mech_b:
+        section_mechanisms = {
+            "id": "mechanisms",
+            "title": "How the system actually works",
+            "persona_a": {
+                "name": nameA,
+                "core_mechanism": mech_a.get("core_mechanism", "") if mech_a else "",
+            },
+            "persona_b": {
+                "name": nameB,
+                "core_mechanism": mech_b.get("core_mechanism", "") if mech_b else "",
+            },
+        }
+        sections.append(section_mechanisms)
+
+    # --- 2c. Charge × Resilience Diagnostic (NEW) ---
+    charge_val = I.get("charge", 50)
+    resilience_val = I.get("resilience", 50)
+    
+    if charge_val >= 60 and resilience_val >= 60:
+        cr_label = "High Charge, High Resilience"
+        cr_desc = f"Electric energy inside a strong container. {nameA} and {nameB} generate real heat — and the structure holds it. This is rare. The risk is assuming the container is invincible."
+        cr_move = "Test the limits deliberately, not accidentally. Introduce controlled intensity."
+    elif charge_val >= 60 and resilience_val < 45:
+        cr_label = "High Charge, Low Resilience"
+        cr_desc = f"The ignition between {nameA} and {nameB} is real — but the structure can't hold it yet. Intensity will either forge the bond or shatter it."
+        cr_move = "Build the container before testing the voltage. Ground rules first, fire second."
+    elif charge_val < 35 and resilience_val >= 60:
+        cr_label = "Low Charge, High Resilience"
+        cr_desc = f"Strong container, low spark. {nameA} and {nameB} have the structure for something deep — but need to light it. Comfort without charge becomes stagnation."
+        cr_move = "Introduce disruption. Plan something neither of you would normally do."
+    elif charge_val < 35 and resilience_val < 45:
+        cr_label = "Low Charge, Low Resilience"
+        cr_desc = f"Low energy and fragile structure. This needs intentional investment from both sides, or it fades without either person noticing."
+        cr_move = "Decide if this is worth building. If yes, start with small, consistent signals."
+    else:
+        cr_label = "Moderate Charge, Moderate Resilience"
+        cr_desc = f"Neither explosive nor fragile. The dynamic between {nameA} and {nameB} has room to grow in either direction. What you invest determines what it becomes."
+        cr_move = "Stay attentive. This is the zone where small choices compound."
+
+    section_charge_resilience = {
+        "id": "charge_resilience",
+        "title": "Charge × Resilience",
+        "label": cr_label,
+        "charge": round(charge_val, 1),
+        "resilience": round(resilience_val, 1),
+        "description": cr_desc,
+        "best_move": cr_move,
+    }
+    sections.append(section_charge_resilience)
+
     # --- 3. Friction Pattern ---
     fp_intro_opts = _LIB["friction_pattern"]["intro"]
     fp_intro = _pick_one(fp_intro_opts, _make_seed(seed_base, "friction_intro"))
