@@ -134,7 +134,7 @@ export default function SharedView() {
             {data.inviter_picture && <img src={data.inviter_picture} alt="" className="w-12 h-12 rounded-full border-2 border-[#EAE5DD]" />}
             <div className="text-left">
               <p className="text-lg font-medium text-[#2D2A26]">{data.inviter_name}</p>
-              <p className="text-xs text-[#8C8882]">added you as <span className="text-[#2D2A26] font-medium capitalize">{data.ghost_role}</span></p>
+              <p className="text-xs text-[#8C8882]">{t('invite.added_as')} <span className="text-[#2D2A26] font-medium capitalize">{data.ghost_role}</span></p>
             </div>
           </div>
         </div>
