@@ -683,6 +683,7 @@ async def discover(user=Depends(get_current_user), mode: str = "intimacy",
             chemistry_label = "Different Worlds"
         result_item["preview"] = {
             "match_type": compat["match"]["primary_match_type"],
+            "match_type_display": t_match_type(compat["match"]["primary_match_type"], disc_lang),
             "chemistry_label": chemistry_label,
             "match_color": match_info.get("color", "sky"),
             "match_accent": match_info.get("accent", "#EAE5DD"),
