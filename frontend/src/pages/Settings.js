@@ -252,6 +252,29 @@ export default function Settings() {
             </div>
           </div>
 
+          {/* Change Password */}
+          <div>
+            <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">Change Password</Label>
+            <div className="space-y-2">
+              <Input type="password" value={currentPw} onChange={e => setCurrentPw(e.target.value)} placeholder="Current password" className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg" />
+              <Input type="password" value={newPw} onChange={e => setNewPw(e.target.value)} placeholder="New password (min 6 chars)" className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg" />
+              <Input type="password" value={confirmPw} onChange={e => setConfirmPw(e.target.value)} placeholder="Confirm new password" className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg" />
+              <Button onClick={async () => {
+                if (newPw.length < 6) { toast.error('Min 6 characters'); return; }
+                if (newPw !== confirmPw) { toast.error('Passwords don\'t match'); return; }
+                setChangingPw(true);
+                try {
+                  await api.changePassword(currentPw, newPw);
+                  toast.success('Password changed');
+                  setCurrentPw(''); setNewPw(''); setConfirmPw('');
+                } catch (e) { toast.error(e.message); }
+                finally { setChangingPw(false); }
+              }} disabled={changingPw || !newPw || newPw !== confirmPw} variant="outline" className="border-[#EAE5DD] rounded-lg text-xs w-full">
+                {changingPw ? 'Changing...' : 'Update Password'}
+              </Button>
+            </div>
+          </div>
+
           {/* Save + Logout */}
           <div className="flex gap-3 pt-2">
             <Button onClick={handleSave} disabled={saving} className="flex-1 bg-[#2D2A26] text-[#FAF8F4] rounded-lg gap-2">
