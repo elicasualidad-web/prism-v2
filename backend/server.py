@@ -27,6 +27,9 @@ from engine_i18n import t_match_type, t_vibe, t_attachment, t_loop, t_wave
 from plutchik import compute_plutchik_pair_emotion, EMOTION_COLORS, DYAD_LABELS, EMOTION_DRIVERS
 from interpretation import render_report
 
+ROOT_DIR = Path(__file__).parent
+load_dotenv(ROOT_DIR / '.env')
+
 # Load compatibility content translations
 import json as _json
 _COMPAT_TRANS_PATH = ROOT_DIR / "compat_translations.json"
@@ -38,9 +41,6 @@ if _COMPAT_TRANS_PATH.exists():
 def _ct(lang: str, section: str, key: str, fallback: str = "") -> str:
     """Get a compatibility translation string."""
     return _COMPAT_TRANS.get(lang, {}).get(section, {}).get(key, fallback)
-
-ROOT_DIR = Path(__file__).parent
-load_dotenv(ROOT_DIR / '.env')
 
 mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
