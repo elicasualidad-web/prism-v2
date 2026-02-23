@@ -379,7 +379,7 @@
     "stress_structure": "Under pressure, structure-seeking increases. Ambiguity tolerance drops.",
     "stress_baseline": "At baseline, regulation tends to hold. Processing stays internal. Re-engagement follows cooldown.",
     "stress_unclear": "Pattern unclear at this resolution.",
-    "best_match_high": "High {planet} drive — pairs best with high repair + moderate friction partners.",
+    "best_match_high": "High {{planet}} drive — pairs best with high repair + moderate friction partners.",
     "best_match_balanced": "Balanced force distribution — pairs best with structurally similar profiles.",
     "planets": {
       "Sun": "Direction & Authority",
