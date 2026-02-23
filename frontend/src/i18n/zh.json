@@ -14,7 +14,26 @@
     "login": "登录",
     "invite_only": "仅限邀请",
     "deeper_pattern": "深层模式",
-    "deeper_subtitle": "当引擎深入观察时会发现什么。"
+    "deeper_subtitle": "当引擎深入观察时会发现什么。",
+    "what_prism_reads": "Prism读取的内容",
+    "dimensions": "每种动力在9个维度、3个行为视角和更深的结构层中被测量。",
+    "the_13_dynamics": "13种动力",
+    "dynamics_subtitle": "描述关系如何运动的共同词汇。",
+    "how_computed": "引擎如何实际运作",
+    "pipeline": {
+      "step1_title": "输入您的出生数据",
+      "step1_desc": "日期、时间、坐标。输入时立即加密。",
+      "step2_title": "计算两个星盘",
+      "step2_desc": "Swiss Ephemeris绘制您的天空 — 与NASA使用的同一引擎。",
+      "step3_title": "提取9个力量",
+      "step3_desc": "每颗行星根据其位置获得力量分数（0-100）。",
+      "step4_title": "形成您的结构签名",
+      "step4_desc": "您携带的火、土、气、水的量。您内部系统的形状。",
+      "step5_title": "9个指数揭示动力",
+      "step5_desc": "吸引力、摩擦、稳定性、重新连接、相似性、平衡、对齐、电荷、韧性。",
+      "step6_title": "模式被命名",
+      "step6_desc": "13种关系原型。8种冲突循环。4种依恋风格。每对的诚实真相。"
+    }
   },
   "discover": {
     "title": "发现",

@@ -14,7 +14,26 @@
     "login": "Anmelden",
     "invite_only": "Nur mit Einladung",
     "deeper_pattern": "Das tiefere Muster",
-    "deeper_subtitle": "Was zum Vorschein kommt, wenn die Engine genauer hinschaut."
+    "deeper_subtitle": "Was zum Vorschein kommt, wenn die Engine genauer hinschaut.",
+    "what_prism_reads": "Was Prism liest",
+    "dimensions": "Jede Dynamik wird über 9 Dimensionen, 3 Verhaltensperspektiven und eine tiefere strukturelle Schicht gemessen.",
+    "the_13_dynamics": "Die 13 Dynamiken",
+    "dynamics_subtitle": "Ein gemeinsames Vokabular dafür, wie sich Beziehungen tendenziell entwickeln.",
+    "how_computed": "Wie der Motor tatsächlich funktioniert",
+    "pipeline": {
+      "step1_title": "Deine Geburtsdaten gehen rein",
+      "step1_desc": "Datum, Uhrzeit, Koordinaten. Verschlüsselt, sobald du sie eingibst.",
+      "step2_title": "Zwei Karten werden berechnet",
+      "step2_desc": "Swiss Ephemeris plottet deinen Himmel — derselbe Motor wie bei der NASA.",
+      "step3_title": "9 Kräfte werden extrahiert",
+      "step3_desc": "Jeder Planet erhält eine Kraftpunktzahl (0-100) basierend auf seiner Position.",
+      "step4_title": "Deine Struktursignatur entsteht",
+      "step4_desc": "Wie viel Feuer, Erde, Luft, Wasser du trägst. Die Form deines inneren Systems.",
+      "step5_title": "9 Indizes enthüllen die Dynamik",
+      "step5_desc": "Anziehung, Reibung, Stabilität, Wiederverbindung, Ähnlichkeit, Balance, Ausrichtung, Ladung, Resilienz.",
+      "step6_title": "Das Muster wird benannt",
+      "step6_desc": "13 Beziehungsarchetypen. 8 Konfliktschleifen. 4 Bindungsstile. Ehrliche Wahrheit pro Paar."
+    }
   },
   "discover": {
     "title": "Entdecken",
