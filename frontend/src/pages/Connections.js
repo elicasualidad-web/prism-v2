@@ -6,7 +6,8 @@ import Navigation from '../components/Navigation';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
-import { Check, X, UserPlus, MessageCircle, Send } from 'lucide-react';
+import { Check, X, UserPlus, MessageCircle, Send, Sparkles, ShieldCheck, Heart } from 'lucide-react';
+import ArchetypeSymbol from '../components/ArchetypeSymbol';
 import { toast } from 'sonner';
 
 export default function Connections() {
