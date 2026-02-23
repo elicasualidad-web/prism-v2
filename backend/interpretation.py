@@ -876,8 +876,8 @@ def render_report(
     elif I["power_imbalance"] >= 55:
         hr_bullet_key = "power_strain"
 
-    hr_bullets = _LIB.get("honest_read", {}).get("bullets", {}).get(hr_bullet_key, [])
-    hr_closer_opts = _LIB.get("honest_read", {}).get("closer", [])
+    hr_bullets = LIB.get("honest_read", {}).get("bullets", {}).get(hr_bullet_key, [])
+    hr_closer_opts = LIB.get("honest_read", {}).get("closer", [])
     hr_closer = _pick_one(hr_closer_opts, _make_seed(seed_base, "hr_closer")) if hr_closer_opts else ""
 
     section_honest = {
