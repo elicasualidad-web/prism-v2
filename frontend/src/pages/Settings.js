@@ -13,7 +13,7 @@ import { useI18n, LANGUAGES } from '../contexts/I18nContext';
 
 export default function Settings() {
   const { user, logout, refreshUser } = useAuth();
-  const { lang, setLang } = useI18n();
+  const { lang, setLang, t } = useI18n();
   const [displayName, setDisplayName] = useState('');
   const [username, setUsername] = useState('');
   const [usernameAvailable, setUsernameAvailable] = useState(null);
