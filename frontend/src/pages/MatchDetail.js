@@ -23,7 +23,7 @@ const ACCENT_MAP = {
 export default function MatchDetail() {
   const { userId } = useParams();
   const { user } = useAuth();
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const navigate = useNavigate();
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
