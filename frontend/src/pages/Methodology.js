@@ -45,7 +45,10 @@ export default function Methodology() {
               <img src="https://customer-assets.emergentagent.com/job_78377fb4-d020-439f-9801-f81b39bfd530/artifacts/k4re7kdu_image.png" alt="Prism" className="h-8 w-8 object-contain rounded-lg" />
               <span className="text-sm font-medium tracking-[0.25em] uppercase text-[#2D2A26] font-mono">Prism</span>
             </button>
-            <button onClick={() => navigate(-1)} className="text-sm text-[#5C5852] hover:text-[#2D2A26]">Back</button>
+            <div className="flex items-center gap-3">
+              <LanguagePicker />
+              <button onClick={() => navigate(-1)} className="text-sm text-[#5C5852] hover:text-[#2D2A26]">{t('methodology.back')}</button>
+            </div>
           </div>
         </nav>
       )}
