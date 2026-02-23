@@ -1,0 +1,10 @@
+{
+  "nav": { "home": "Start", "discover": "Entdecken", "compass": "Kompass", "circles": "Kreise", "messages": "Nachrichten", "settings": "Einstellungen" },
+  "landing": { "tagline": "Sieh, wie ihr wirklich zusammen funktioniert", "subtitle": "Die Dynamik hinter dem Funken — verwurzelt in vedischer astrologischer Geometrie.", "cta": "Deine Dynamik sehen", "login": "Anmelden", "invite_only": "Nur mit Einladung", "deeper_pattern": "Das tiefere Muster", "deeper_subtitle": "Was zum Vorschein kommt, wenn die Engine genauer hinschaut." },
+  "discover": { "title": "Entdecken", "subtitle": "Wer passt zu deinem Nervensystem.", "connect": "Verbinden", "connect_to_unlock": "Vollständiges Muster nach Verbindung freigeschaltet" },
+  "compass": { "title": "Kompass", "subtitle": "Dein Beziehungsfeld. Klicke auf Personen, um Kräfte zu sehen.", "baseline": "Basis", "under_stress": "Unter Stress" },
+  "settings": { "title": "Einstellungen", "voice_tone": "Stimmton", "tone_soft": "Sanft", "tone_direct": "Direkt", "tone_brutal": "Brutal ehrlich", "save": "Speichern", "sign_out": "Abmelden" },
+  "indices": { "attraction": "Anziehung", "friction": "Reibung", "stability": "Stabilität", "reconnection": "Wiederverbindung", "similarity": "Ähnlichkeit", "balance": "Balance", "alignment": "Ausrichtung", "charge": "Ladung", "resilience": "Resilienz" },
+  "lenses": { "closeness": "Nähe", "friendship": "Freundschaft", "build": "Gemeinsam Aufbauen" },
+  "common": { "back": "Zurück", "close": "Schließen", "save": "Speichern", "cancel": "Abbrechen", "send": "Senden", "loading": "Laden..." }
+}
