@@ -27,7 +27,7 @@ export default function SharedView() {
   const { shareId } = useParams();
   const [searchParams] = useSearchParams();
   const { login } = useAuth();
-  const { t, lang, setLang } = useI18n();
+  const { t, lang, setLang, tRaw } = useI18n();
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [acting, setActing] = useState(false);
