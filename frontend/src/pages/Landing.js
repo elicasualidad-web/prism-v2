@@ -116,15 +116,15 @@ export default function Landing() {
           {/* 7 Indices — with hover computation cards */}
           <div className="grid grid-cols-3 md:grid-cols-9 gap-3 mb-8">
             {[
-              { name: 'Attraction', color: '#E40303', what: 'How strong the pull is between you', how: 'Venus↔Mars cross-resonance + Moon emotional alignment', reads: 'High = magnetic. Low = friendly but flat.' },
-              { name: 'Friction', color: '#FF8C00', what: 'How easily you trigger each other', how: 'Weighted divergence across all 9 planetary forces', reads: 'High = reactive dynamic. Low = smooth but possibly avoidant.' },
-              { name: 'Stability', color: '#2D9B2D', what: 'How grounded the connection feels', how: 'Saturn structural overlap + full-pattern similarity', reads: 'High = solid floor. Low = exciting but shaky.' },
-              { name: 'Reconnection', color: '#1E7FCB', what: 'How well you recover after conflict', how: 'Moon + Mercury + Jupiter alignment (emotional + verbal + philosophical repair)', reads: 'High = you find your way back. Low = wounds linger.' },
-              { name: 'Similarity', color: '#6B3FA0', what: 'How alike your inner patterns are', how: 'Pearson correlation of your 9-planet force vectors', reads: 'High = mirrors. Low = complementary or foreign.' },
-              { name: 'Balance', color: '#D63384', what: 'Whether the dynamic feels equal', how: 'Total force asymmetry between both people', reads: 'High imbalance = one person carries more.' },
-              { name: 'Alignment', color: '#F5C518', what: 'Do you want the same future?', how: 'Sun (purpose) + Jupiter (meaning) + Saturn (commitment) concordance', reads: 'High = same direction. Low = diverging paths.' },
-              { name: 'Activation', color: '#FF4500', what: 'How much energetic charge ignites between you', how: 'Mars↔Mars high-high amplification + Venus↔Mars cross + Rahu↔Venus + element polarity', reads: 'High = electric, immediate. Low = quiet chemistry.' },
-              { name: 'Containment', color: '#4A90D9', what: 'How much pressure can this hold before breaking', how: 'Saturn depth + repair capacity (Moon-Mercury-Jupiter) + structural similarity', reads: 'High = resilient under stress. Low = shatters when tested.' },
+              { name: 'Attraction', color: '#F4B6B6', what: 'How strong the pull is between you', how: 'Venus↔Mars cross-resonance + Moon emotional alignment', reads: 'High = magnetic. Low = friendly but flat.' },
+              { name: 'Friction', color: '#F6C8A8', what: 'How easily you trigger each other', how: 'Weighted divergence across all 9 planetary forces', reads: 'High = reactive dynamic. Low = smooth but possibly avoidant.' },
+              { name: 'Stability', color: '#BFD8C1', what: 'How grounded the connection feels', how: 'Saturn structural overlap + full-pattern similarity', reads: 'High = solid floor. Low = exciting but shaky.' },
+              { name: 'Reconnection', color: '#B7D3F2', what: 'How well you recover after conflict', how: 'Moon + Mercury + Jupiter alignment (emotional + verbal + philosophical repair)', reads: 'High = you find your way back. Low = wounds linger.' },
+              { name: 'Similarity', color: '#C9C3F5', what: 'How alike your inner patterns are', how: 'Pearson correlation of your 9-planet force vectors', reads: 'High = mirrors. Low = complementary or foreign.' },
+              { name: 'Balance', color: '#E2B6D5', what: 'Whether the dynamic feels equal', how: 'Total force asymmetry between both people', reads: 'High imbalance = one person carries more.' },
+              { name: 'Alignment', color: '#F6E6A8', what: 'Do you want the same future?', how: 'Sun (purpose) + Jupiter (meaning) + Saturn (commitment) concordance', reads: 'High = same direction. Low = diverging paths.' },
+              { name: 'Activation', color: '#AFCFD0', what: 'How much energetic charge ignites between you', how: 'Mars↔Mars high-high amplification + Venus↔Mars cross + Rahu↔Venus + element polarity', reads: 'High = electric, immediate. Low = quiet chemistry.' },
+              { name: 'Containment', color: '#D8C8B8', what: 'How much pressure can this hold before breaking', how: 'Saturn depth + repair capacity (Moon-Mercury-Jupiter) + structural similarity', reads: 'High = resilient under stress. Low = shatters when tested.' },
             ].map(idx => (
               <div key={idx.name} className="group relative bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-3 text-center hover:border-[#2D2A26]/20 transition-colors cursor-help">
                 <div className="w-3 h-3 rounded-full mx-auto mb-2" style={{ backgroundColor: idx.color }} />
