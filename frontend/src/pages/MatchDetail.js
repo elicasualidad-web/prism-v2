@@ -274,7 +274,10 @@ export default function MatchDetail() {
         {/* Match Type Full Profile Card — uses active type */}
         {(() => {
           const displayType = activeType || match.primary_match_type;
-          const displayInfo = data.all_match_info?.[displayType] || match_info || {};
+          // Use translated match_info for primary type, fall back to all_match_info for others
+          const displayInfo = (!activeType || activeType === match.primary_match_type)
+            ? (data.match_info || data.all_match_info?.[displayType] || match_info || {})
+            : (data.all_match_info?.[displayType] || match_info || {});
           const displayName = data.match_types_display?.[displayType] || displayType;
           return displayInfo && (
             <div className="mb-6 animate-fade-in-delay-1">
