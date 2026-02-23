@@ -53,7 +53,14 @@ Prism is a relationship intelligence platform. It takes birth data, runs it thro
 
 ## What's Been Implemented
 
-### Session: Feb 23, 2026 — Full ES+PT Translation (Match & Report)
+### Session: Feb 23, 2026 — Dashboard Full Translation (ES + PT)
+- **PersonCard.js**: All hardcoded strings use `t()` — section headers (Strongest Signals→Señales, Quiet Areas→Áreas Silenciosas, Under Pressure→Bajo Presión, Best Match Pattern, How You Show Up, Force Profile), planet human names (PLANET_HUMAN), stress move descriptions, time accuracy labels, pillar demand labels, chart toggle
+- **LensExplorer.js**: Added `getTranslatedLensData(t)` function that returns fully translated LENS_DATA — name, definition, high/low descriptions, usedFor, range labels, example sentences, driver labels for all 3 lenses
+- **LensDial.js**: Uses `getTranslatedLensData(t)`, all UI labels translated (High→Alto, Low→Bajo, Sorts by→Ordena por, Sounds like you, Why this score?)
+- **Dashboard.js**: People Near You, Sorted by, Celebrities, Discover All — all use `t()`
+- **`en.json`/`es.json`/`pt.json`**: Added `person_card` and `lens` sections with all translations; fixed duplicate `dashboard` key issues
+
+
 - **MatchDetail.js**: All hardcoded English strings replaced with `t()` — buttons, emotional weather, section headers, index labels, DeeperPatternReader (attachment/loop/power/strengths/signal labels, mechanics row, back button)
 - **Report.js**: Score labels (Safety→`t('report.safety')`, Chemistry, Long-term, Recovery) use `t()`
 - **`pt.json`**: Complete rewrite with all sections: nav, landing, discover, compass, settings, indices, common, dashboard, match_detail, deeper, match_profile, report, emotions, connections_page, circles, onboarding, invite
