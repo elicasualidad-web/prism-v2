@@ -99,7 +99,13 @@
     "subtitle": "Lo que tu perfil dice sobre cómo conectas.",
     "todays_picks": "Selecciones de Hoy",
     "refreshes_daily": "Se actualiza diariamente",
-    "share_signature": "Compartir Firma"
+    "share_signature": "Compartir Firma",
+    "people_near_you": "Personas Cerca de Ti",
+    "connect_to_see": "Conéctate con personas para verlas aquí",
+    "sorted_by_connect": "Ordenado por qué tan bien podrían conectar",
+    "celebrities_on": "Celebridades activadas",
+    "explore_celebrities": "Explorar Celebridades",
+    "discover_all": "Descubrir Todos"
   },
   "match_detail": {
     "back": "Atrás",
