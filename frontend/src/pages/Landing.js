@@ -17,6 +17,7 @@ const API_BASE = process.env.REACT_APP_BACKEND_URL;
 
 export default function Landing() {
   const { login, setUser } = useAuth();
+  const { t } = useI18n();
   const navigate = useNavigate();
   const [showLogin, setShowLogin] = useState(false);
   const [email, setEmail] = useState('');
