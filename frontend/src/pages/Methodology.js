@@ -125,7 +125,7 @@ export default function Methodology() {
               </div>
             </Section>
 
-            <Section id="layer2" title="Layer 2 — Planetary Force Engine">
+            <Section id="layer2" title={t('methodology.layer2')}>
               <div className="space-y-3 text-sm text-[#5C5852]">
                 <p>Chart geometry → <strong>9-dimensional force vector</strong> (0–100 per planet).</p>
                 <div className="bg-[#F4EFE7] rounded-xl p-4 font-mono text-xs space-y-1 text-[#5C5852]">
