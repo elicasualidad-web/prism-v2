@@ -50,8 +50,8 @@ export default function Settings() {
     setSaving(true);
     try {
       await api.updateProfile({ display_name: displayName, primary_mode: primaryMode, exposure_level: exposureLevel, bio, interests, username: username || undefined, tone, language: lang });
-      toast.success('Profile updated');
-      if (refreshUser) refreshUser();
+      await refreshUser(); // update user state so tone/lang changes propagate immediately
+      toast.success(t('settings.save') + ' ✓');
     } catch (e) { toast.error(e.message); }
     finally { setSaving(false); }
   };
