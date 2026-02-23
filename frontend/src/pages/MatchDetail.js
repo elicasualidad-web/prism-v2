@@ -557,9 +557,9 @@ function DeeperPatternReader({ dp, nameA, nameB, onClose }) {
           </div>
           {/* Mechanics row */}
           <div className="flex gap-4 text-[9px] font-mono text-[#8C8882] bg-[#F4EFE7] rounded-lg px-3 py-2">
-            <span>Friction <span className="text-[#FF8C00]">{m.friction}</span></span>
-            <span>Repair delay <span className={m.repair_delay === 'High' ? 'text-[#E40303]' : m.repair_delay === 'Moderate' ? 'text-[#FF8C00]' : 'text-[#2D9B2D]'}>{m.repair_delay}</span></span>
-            <span>Escalation risk <span className={m.escalation_risk === 'High' ? 'text-[#E40303]' : m.escalation_risk === 'Moderate' ? 'text-[#FF8C00]' : 'text-[#2D9B2D]'}>{m.escalation_risk}</span></span>
+            <span>{t('deeper.friction')} <span className="text-[#FF8C00]">{m.friction}</span></span>
+            <span>{t('deeper.repair_delay')} <span className={m.repair_delay === 'High' ? 'text-[#E40303]' : m.repair_delay === 'Moderate' ? 'text-[#FF8C00]' : 'text-[#2D9B2D]'}>{m.repair_delay}</span></span>
+            <span>{t('deeper.escalation_risk')} <span className={m.escalation_risk === 'High' ? 'text-[#E40303]' : m.escalation_risk === 'Moderate' ? 'text-[#FF8C00]' : 'text-[#2D9B2D]'}>{m.escalation_risk}</span></span>
           </div>
         </div>
 
