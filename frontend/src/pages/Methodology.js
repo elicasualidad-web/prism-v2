@@ -352,7 +352,7 @@ export default function Methodology() {
                 </ul>
               </div>
               <div className="bg-[#E10600]/8 border border-[#E10600]/20 rounded-xl p-4">
-                <p className="text-xs font-medium text-[#2D2A26] mb-2">Prism never says</p>
+                <p className="text-xs font-medium text-[#2D2A26] mb-2">{t('methodology.prism_never')}</p>
                 <ul className="space-y-1 text-xs">
                   <li>"You are emotionally unavailable."</li>
                   <li>"This relationship will fail."</li>
