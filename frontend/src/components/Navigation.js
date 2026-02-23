@@ -1,23 +1,25 @@
 import { useState, useEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
+import { useI18n } from '../contexts/I18nContext';
 import { api } from '../lib/api';
 import { Home, Compass, Users, Circle, Settings, Bell, Target, Moon, Sun } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
 
 const NAV_ITEMS = [
-  { path: '/dashboard', label: 'Home', icon: Home },
-  { path: '/discover', label: 'Discover', icon: Compass },
-  { path: '/compass', label: 'Compass', icon: Target },
-  { path: '/circles', label: 'Circles', icon: Circle },
-  { path: '/connections', label: 'Messages', icon: Users },
-  { path: '/settings', label: 'Settings', icon: Settings },
+  { path: '/dashboard', key: 'nav.home', icon: Home },
+  { path: '/discover', key: 'nav.discover', icon: Compass },
+  { path: '/compass', key: 'nav.compass', icon: Target },
+  { path: '/circles', key: 'nav.circles', icon: Circle },
+  { path: '/connections', key: 'nav.messages', icon: Users },
+  { path: '/settings', key: 'nav.settings', icon: Settings },
 ];
 
 export default function Navigation() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const { user } = useAuth();
+  const { t } = useI18n();
   const [unread, setUnread] = useState(0);
   const [notifs, setNotifs] = useState([]);
   const [showNotifs, setShowNotifs] = useState(false);
