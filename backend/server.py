@@ -837,6 +837,7 @@ async def get_compatibility(target_user_id: str, user=Depends(get_current_user),
             "feels_like": _ct(user_lang, "match_type_desc", compat["match"]["primary_match_type"], {}).get("feels_like", match_info.get("feels_like", "")),
             "struggles": _ct(user_lang, "match_type_desc", compat["match"]["primary_match_type"], {}).get("struggles", match_info.get("struggles", [])),
             "healthy": _ct(user_lang, "match_type_desc", compat["match"]["primary_match_type"], {}).get("healthy", match_info.get("healthy", [])),
+            "talk_about": _ct(user_lang, "match_type_desc", compat["match"]["primary_match_type"], {}).get("talk_about", match_info.get("talk_about", [])),
         },
         "secondary_info": secondary_info if secondary_info else None,
         "all_match_info": {
