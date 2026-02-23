@@ -1,6 +1,7 @@
 import { useState, useRef } from 'react';
 import { Heart, Sparkles, Blocks } from 'lucide-react';
-import { LENS_DATA, getRangeLabel } from './LensExplorer';
+import { LENS_DATA, getRangeLabel, getTranslatedLensData } from './LensExplorer';
+import { useI18n } from '../contexts/I18nContext';
 
 const LENS_KEYS = ['closeness', 'friendship', 'build'];
 
