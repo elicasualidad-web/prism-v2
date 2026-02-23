@@ -44,22 +44,21 @@ export default function SharedView() {
   const [regError, setRegError] = useState("");
   const [result, setResult] = useState(null);
 
-  // If URL has ?lang=, use it to override and set the app language
+  // If URL has ?lang=, apply it to the language picker on first load
   useEffect(() => {
     const urlLang = searchParams.get('lang');
     if (urlLang && urlLang !== lang) setLang(urlLang);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Effective lang: URL param overrides context
-  const effectiveLang = searchParams.get('lang') || lang;
-
+  // Re-fetch when lang changes (via picker or URL) 
   useEffect(() => {
-    fetch(`${API}/api/invite/${shareId}?lang=${effectiveLang}`)
+    setLoading(true);
+    fetch(`${API}/api/invite/${shareId}?lang=${lang}`)
       .then(r => { if (!r.ok) throw new Error('Not found'); return r.json(); })
       .then(setData)
       .catch(() => setData({ status: 'not_found' }))
       .finally(() => setLoading(false));
-  }, [shareId, effectiveLang]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [shareId, lang]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleConsent = async () => {
     setActing(true);
