@@ -1,9 +1,12 @@
 import { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import ArchetypeSymbol from '../components/ArchetypeSymbol';
 import { Button } from '../components/ui/button';
-import { ArrowRight, Shield, Trash2, CheckCircle, Fingerprint, RefreshCw, Heart, Scale } from 'lucide-react';
+import { Input } from '../components/ui/input';
+import { Label } from '../components/ui/label';
+import { ArrowRight, Shield, Trash2, CheckCircle, Fingerprint, RefreshCw, Heart, Scale, MapPin } from 'lucide-react';
+import LocationPicker from '../components/LocationPicker';
 
 const API = process.env.REACT_APP_BACKEND_URL;
 
