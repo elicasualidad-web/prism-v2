@@ -59,6 +59,8 @@ export default function Connections() {
   useEffect(() => {
     if (activeConv) {
       api.getMessages(activeConv).then(setMessages);
+      api.getConversationContext(activeConv).then(d => setContext(d.context)).catch(() => {});
+      setRepairMode(false); setShowReflect(false);
       const interval = setInterval(() => api.getMessages(activeConv).then(setMessages), 5000);
       return () => clearInterval(interval);
     }
