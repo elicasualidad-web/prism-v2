@@ -110,7 +110,7 @@ export default function Settings() {
     <div className="min-h-screen bg-[#F6F3ED]" data-testid="settings-page">
       <Navigation />
       <main className="max-w-2xl mx-auto px-6 py-8">
-        <h1 className="text-4xl font-normal text-[#2D2A26] tracking-tight mb-8">Settings</h1>
+        <h1 className="text-4xl font-normal text-[#2D2A26] tracking-tight mb-8">{t('settings.title')}</h1>
 
         <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-8 prism-shadow space-y-6">
           {/* Profile picture */}
