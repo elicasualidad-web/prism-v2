@@ -414,19 +414,11 @@ export default function MatchDetail() {
         {/* About active type */}
         {(() => {
           const dt = activeType || match.primary_match_type;
-          // Use translated match_info for primary type (description is translated by backend)
-          const isPrimary = !activeType || activeType === match.primary_match_type;
-          const di = isPrimary
-            ? (data.match_info || data.all_match_info?.[dt] || match_info || {})
-            : (data.all_match_info?.[dt] || match_info || {});
-          // For secondary/tertiary types, get translated description if available
-          const translatedDesc = isPrimary
-            ? di.description
-            : (data.all_match_info_translated?.[dt]?.description || di.description);
-          return translatedDesc && (
+          const di = data.all_match_info?.[dt] || match_info || {};
+          return di?.description && (
             <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-8 prism-shadow mb-6">
               <h3 className="text-xl font-normal text-[#2D2A26] mb-3">{t('match_detail.what_means', {name: data.match_types_display?.[dt] || dt})}</h3>
-              <p className="text-[#5C5852] leading-relaxed">{translatedDesc}</p>
+              <p className="text-[#5C5852] leading-relaxed">{di.description}</p>
             </div>
           );
         })()}
