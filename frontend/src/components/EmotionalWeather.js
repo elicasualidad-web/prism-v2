@@ -1,3 +1,5 @@
+import { useI18n } from '../contexts/I18nContext';
+
 const EMOTION_COLORS = {
   joy: '#FFD400', trust: '#7ED321', fear: '#6A00FF', surprise: '#00C2D1',
   sadness: '#00C2D1', disgust: '#E10098', anger: '#E10600', anticipation: '#FF5A00',
@@ -14,6 +16,7 @@ const DYAD_HUMAN = {
 };
 
 export default function EmotionalWeather({ plutchik, compact = false }) {
+  const { t } = useI18n();
   if (!plutchik) return null;
 
   const { good_state, stress_state } = plutchik;
@@ -36,9 +39,9 @@ export default function EmotionalWeather({ plutchik, compact = false }) {
   // Full version for report/detail
   return (
     <div className="space-y-4" data-testid="emotional-weather-full">
-      <StateBlock label="When things feel good" state={good_state} />
-      <StateBlock label="When things get tense" state={stress_state} isStress />
-      <p className="text-xs text-[#8C8882] italic pt-1">When the weather shifts, that's often the moment to check in. Not to fix — just to notice.</p>
+      <StateBlock label={t('report.when_works')} state={good_state} />
+      <StateBlock label={t('report.under_stress')} state={stress_state} isStress />
+      <p className="text-xs text-[#8C8882] italic pt-1">{t('report.weather_note')}</p>
     </div>
   );
 }
