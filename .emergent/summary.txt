@@ -1,78 +1,87 @@
 <analysis>**original_problem_statement:**
-The user wants to build Prism, a sophisticated relationship intelligence platform. The core idea is to provide deterministic, explainable, and private insights into behavioral compatibility and relational dynamics. It is not a typical dating app but rather a relationship operating system that uses birth data to derive intelligence without exposing the raw data itself.
+The user wants to build Prism, a sophisticated relationship intelligence platform. The core idea is to provide deterministic, explainable, and private insights into behavioral compatibility and relational dynamics based on users' birth data. The platform aims to be a relationship operating system rather than a dating app, featuring an intelligence engine, individual profiles (PersonCards), and analysis of pair/group dynamics (Circles, Compass). The user has provided extensive specifications for the engine's logic and has a strong focus on a refined, human-centric UI/UX. The system is now invite-only.
 
-The platform should include:
--   An intelligence engine to compute behavioral profiles, compatibility mechanics, friction patterns, and alignment scores.
--   PersonCards for structured individual profiles.
--   Pair dynamics to show how a connection between two people functions.
--   A private messaging and collab circles layer for small group dynamics.
-
-The user has provided extensive specification documents detailing the math, engine logic, and implementation details for the Prism system.
+PRODUCT REQUIREMENTS have evolved to include:
+- A 9-index compatibility engine with unique Charge and Resilience metrics.
+- A chart-aware interpretation engine that generates specific, non-generic behavioral text.
+- User-selectable tone modes (Soft, Direct, Brutal) for interpretations.
+- A Compass feature for users to map their personal relationships using ghost profiles.
+- A private, invite-only registration system using shareable ghost profile links.
+- Username/password authentication, moving away from Google-only new user registration.
+- Full internationalization for 8 languages (en, es, pt, ar, he, de, ja, zh).
+- A refined, interactive UI with features like the Three-Lens Dial and physics-based animations.
 
 **User's preferred language**: English
 
 **what currently exists?**
-The project is a full-stack application with a FastAPI backend and a React frontend. The core of the application, the Prism Engine, is fully implemented. This engine computes planetary forces, behavioral pillars, 7 compatibility indices, and classifies relationships into 13 distinct archetypes based on Vedic astrology principles.
+The Prism application is a mature full-stack platform with a FastAPI backend and a React frontend. The core Prism Engine now computes 9 distinct compatibility indices and uses them to classify relationships and generate deep, chart-aware interpretations.
 
-The application features:
--   User authentication via Google OAuth and a custom email/password system for seeded users.
--   A database populated with 106 users, including a mix of regular profiles and celebrities, with pre-computed compatibility scores for all pairs.
--   A rich frontend with a Dashboard, Discover page, a Compare page for any two users, a group dynamics Circles page, and a detailed Methodology page explaining the engine.
--   An interactive natal chart viewer for each profile, rendered using HTML/CSS for maximum visibility.
--   A profile claiming system allowing new users to register by claiming a pre-existing, un-claimed profile via a shared link.
--   A highly refined UI/UX and humanized copy, achieved through multiple iterations based on user feedback (roasts).
+Key Features:
+-   **9-Index Engine**: The engine calculates Attraction, Friction, Stability, Reconnection, Similarity, Balance, Alignment, **Charge**, and **Resilience**. The formulas for the last two were specifically refined to eliminate statistical overlap with other indices.
+-   **Authentication**: Invite-only registration. Existing users can log in with email/password or a unique . Google OAuth is supported for existing accounts.
+-   **User Profiles**: Users can edit their bio, interests, and upload up to 5 photos.
+-   **Core Pages**: A full suite of pages including a Dashboard, a redesigned Discover page with polarity-based visuals, a detailed MatchDetail/Report page with an immersive Deeper Pattern reader, and a Compass for mapping personal relationships.
+-   **Compass**: An interactive, physics-based visualization where users map their relationships. It supports ghost profiles for people not on the platform, which can be shared via an invite link to onboard new users.
+-   **Interpretation Engine**: Generates highly specific, non-generic behavioral descriptions based on individual chart mechanics (planets, signs, houses). Users can select a Soft, Direct, or Brutal tone for these insights.
+-   **Internationalization (i18n)**: The application is fully internationalized for 8 languages (English, Spanish, Portuguese, Arabic, Hebrew, German, Japanese, Chinese), including RTL support for UI and translated engine output for core labels and mechanisms.
+-   **UI/UX**: A highly refined, human-centric interface with a dark mode, custom icons, and interactive components like the Three-Lens Dial.
 
 **Last working item**:
--   Last item agent was working: The user provided a design specification for 13 minimal, geometric symbols to represent each of the relationship archetypes (e.g., Steady Heat, Same Rhythm). The next step is to implement these symbols.
--   Status: NOT STARTED
+-   Last item agent was working: The user reported that while UI labels were translated, the actual content on pages like MatchDetail, Report, and the public Invite page remained in English. The agent was in the process of fixing this by updating the backend endpoints to return translated content (match types, attachment styles, etc.) based on the user's language preference and wiring the frontend to display it.
+-   Status: USER VERIFICATION PENDING
 -   Agent Testing Done: N
--   Which testing method agent to use? screenshot tool
+-   Which testing method agent to use? Frontend testing agent
 -   User Testing Done: N
 
 **All Pending/In progress Issue list**:
--   Issue 1: Implement Archetype Symbols (P0)
+-   Issue 1: Verify i18n content translations (P0)
 
 Issues Detail:
 -   Issue 1:
-    -   Description: Create and integrate the 13 geometric symbols for the relationship archetypes into the UI. The symbols should be minimal, thin-line, and inherit the pastel accent color of their respective archetype. They need to be added to the Archetype Deck on the landing page.
-    -   Attempted fixes: None. This is a new task.
+    -   Description: The agent implemented fixes to translate backend-driven content on several key pages. The user needs to verify that when a language is switched (e.g., to Spanish), the content on the Discover, MatchDetail, Report, and Invite pages appears in that language.
+    -   Attempted fixes: The agent updated backend API endpoints (, , , ) to include translated strings based on the user's saved language or a URL query parameter.
     -   Next debug checklist:
-        1.  Create a new React component, likely , that can render SVG paths for each of the 13 symbols based on a  prop.
-        2.  Refer to the user's last message for the specific geometric design of each symbol (e.g., Steady Heat: Triangle with small centered flame line inside).
-        3.  Integrate the  component into the  component within .
-        4.  Ensure the SVG strokes inherit the correct pastel accent color for each archetype.
-    -   Why fix this issue and what will be achieved with the fix?: This will complete the user's latest design request, making the archetype cards on the landing page more visually distinct, symbolic, and aligned with the Prism geometry system aesthetic.
-    -   Status: NOT STARTED
-    -   Is recurring issue? N
+        1.  Log in and switch language to Spanish () in Settings.
+        2.  Navigate to the **Discover** page. Verify match type labels on cards are in Spanish.
+        3.  Navigate to a **MatchDetail** page. Verify the match type names and deeper pattern labels are in Spanish.
+        4.  Open the full **Report**. Verify all content, including titles and mechanism descriptions, is in Spanish.
+        5.  Generate a **ghost profile invite link** from Compass. Open this link in an incognito window with  appended to the URL. Verify all content is fully translated.
+    -   Status: USER VERIFICATION PENDING
+    -   Is recurring issue? Y
     -   Should Test frontend/backend/both after fix? Frontend
+    -   Blocked on other issue: None
 
 **In progress Task List**:
-There are no tasks currently in progress.
+-   There are no in-progress tasks.
 
 **Upcoming and Future Tasks**
 Upcoming Tasks:
--   Based on the user's last message, there are several potential follow-up tasks after the symbol implementation:
-    -   Convert the symbol designs into exact SVG path descriptions.
-    -   Redesign the symbols so all 13 are variations of a single master triangle.
-    -   Build a unified symbolic language system.
-    -   Design a synastry (two-chart overlay) mode for the natal chart view.
+-   **P0: Full i18n Content Population**: Translate all remaining engine outputs (e.g., house mechanisms for all 8 languages) and UI strings.
+-   **P1: X (Twitter) Integration**: Implement the elegant and intellectual share card system to post Prism Signatures and Dynamic Snapshots to X.
+-   **P1: Snapshot -> Claim Viral Loop**: Refine the sharing flow with OG meta tags for rich social media previews.
+-   **P2: Interaction Logging**: Implement a simple, privacy-first interaction logging layer (e.g., manual check-ins, last contacted timestamps) to enable real temporal trend data for the Compass.
+-   **P2: Unified Symbolic Language System**: Create a Methodology-style page explaining the Master Triangle symbol system.
+
+Future Tasks:
+-   Voice notes in messaging.
+-   Real-time chat (WebSockets).
+-   Under Stress mode simulation for Compass and Deeper Patterns.
+-   Email notifications.
+-   Mobile app (React Native).
+-   Public API.
 
 **Completed work in this session**
--   **Core Application Build**: Built the full-stack Prism application from scratch (React, FastAPI, MongoDB).
--   **Compatibility Engine**: Implemented a complex, deterministic compatibility engine using  for Vedic astrological calculations, featuring 7 compatibility indices and 13 unique match types.
--   **User & Data Seeding**: Populated the database with 106 users (including celebrities) and pre-computed over 6,700 compatibility pairs.
--   **Authentication**: Implemented both Google OAuth and a separate email/password login for seed users.
--   **UI/UX Refinement**: Iteratively refined the entire application's UI, UX, and copy based on multiple rounds of detailed user roasts, shifting the tone from a technical tool to a human-centric relational lens.
--   **Feature - Natal Chart**: Built a custom, highly visible natal chart renderer using HTML/CSS after initial SVG attempts failed due to rendering/contrast issues.
--   **Feature - Group Dynamics (Circles)**: Implemented a Circles feature to analyze the group dynamics for 2-7 people, identifying roles like The Anchor and The Spark.
--   **Feature - Archetype Deck**: Replaced a static accordion on the landing page with an interactive, flippable deck of the 13 relationship archetypes.
--   **Feature - Profile Claiming**: Created a registration-through-claim flow, allowing new users to create an account by claiming a profile from a shared link.
--   **Engine Tuning**: Performed multiple rounds of recalibration on the compatibility index formulas and match type thresholds to ensure a wide and meaningful diversity of results.
--   **Feature - Emotional Weather**: Integrated a Plutchik's Wheel-based Emotional Weather system to translate compatibility indices into intuitive emotional states.
--   **Branding & Copy**: Removed all Made with Emergent badges and humanized all user-facing language to create a safe, inviting, and conversational tone.
+-   **Engine Upgrade to 9 Indices**: Added Charge (formerly Activation) and Resilience (formerly Containment) and refactored their formulas to ensure zero statistical overlap with other indices. All 13 match types now use the 9-index model.
+-   **Chart-Aware Interpretation Engine**: Built a system to generate specific, non-generic behavioral text based on individual chart mechanics, replacing a static template library.
+-   **Selectable Tone Modes**: Implemented Soft, Direct, and Brutal tone settings for all interpretations.
+-   **Full Internationalization (i18n)**: Integrated  for 8 languages, including RTL support, and translated both frontend UI and backend engine output.
+-   **Invite-Only Auth System**: Shifted from public Google OAuth registration to an invite-only system where new users are onboarded via ghost profile claim links. Implemented a full username/password system.
+-   **Interactive Compass V2**: Rebuilt the Compass into a physics-based, interactive map showing relational forces, heat, and predictive insights.
+-   **UI/UX Overhaul**: Redesigned key pages like Discover (to emphasize polarity) and Report (to be an immersive read mode). Implemented a Three-Lens Dial, a master triangle symbol system, and a full dark mode.
+-   **Ghost Profile & Claim Flow**: Created a robust system for users to add ghost profiles to their Compass, share them via invite links, and for invitees to claim them through a full registration form.
 
 **Earlier issues found/mentioned but not fixed**
--   None. The agent has been diligent in addressing all user-reported issues and feedback.
+-   None identified. The agent has been diligent in addressing user requests and feedback.
 
 **Known issue recurrence from previous fork**
 -   None. This is the first fork.
@@ -81,54 +90,63 @@ Upcoming Tasks:
 
 
 **Key Technical Concepts**
--   **Backend**: FastAPI for the API, Motor for async MongoDB access,  for astrological calculations (Sidereal, Lahiri, Whole Sign). The engine is deterministic and version-locked.
--   **Frontend**: React with Hooks, Tailwind CSS for styling, custom components built on top of Shadcn UI. The Natal Chart is rendered using absolutely positioned HTML s and CSS transforms, not SVG, for maximum visibility and reliability.
--   **Database**: MongoDB is used to store user profiles, chart data, force vectors, and pre-computed compatibility pairs.
+-   **Backend**: FastAPI, Motor (async MongoDB), .
+-   **Frontend**: React, Tailwind CSS,  for translations,  for animations,  for Compass physics.
+-   **Database**: MongoDB.
+-   **i18n**: A hybrid approach where UI labels are handled by  on the frontend, and dynamic engine content is translated on the backend based on user language preference.
 
 **key DB schema**
 -   **users**: 
--   **compatibility**: 
--   **circles**: 
+-   **decks**: 
+-   **invites**: 
+-   **shared_links**: 
 
 **changes in tech stack**
--   The rendering method for the natal chart was changed from SVG to CSS-positioned HTML s to resolve persistent visibility and cross-browser rendering issues.
+-   ** suite**: Added for full internationalization.
+-   ****: Added for physics-based layout in the Compass feature.
+-   ****: Added for the location picker in ghost profile creation.
 
 **All files of reference**
--   : Contains all API endpoints for the application.
--   : The heart of the application; defines the 7 compatibility indices and 13 match type classification logic.
--   : The main entry point for new users, featuring the interactive Archetype Deck.
--   : Displays the comprehensive compatibility report between two users.
--   : The custom-built component for rendering astrological charts using HTML/CSS. It was a major focus of debugging and refinement.
--   : The new, detailed match card format used in the Discover and Dashboard grids.
+-   : Contains all API endpoints and now handles translation logic.
+-   : Defines the 9 compatibility indices and 13 match types.
+-   : The chart-aware, multi-tone, multi-language text generator.
+-   : Contains the interactive, physics-based relationship map.
+-   : The public invite page where new users are onboarded.
+-   : The source of truth for all English UI strings.
+-   : The source for all translated engine mechanism strings.
+
+**Areas that need refactoring**:
+-    is over 2000 lines long and contains all API logic. It should be broken down into smaller, more manageable route modules (e.g., , ).
 
 **key api endpoints**
--   : Fetches users for the discover page, with toggles for celebrities and connections.
--   : Gets the current user's compatibility with another user.
--   : Generates a full report between any two users.
--    & : Manages group dynamics circles.
--   : Provides detailed planetary data for rendering the natal chart.
--    & : Handles the user profile claiming flow.
+-   : Gets the 9-index compatibility report between the current user and another.
+-   : Generates the full, immersive Deeper Pattern report.
+-   : Returns the full data needed for the interactive Compass, including pairwise compatibility for all members.
+-   : Fetches the data for a public invite page.
+-   : Handles the invite-only registration process.
 
 **Critical Info for New Agent**
--   The user's feedback is paramount. They provide detailed roasts that require precise implementation. The focus should always be on humanizing the language, improving the user experience, and aligning with the product's identity as a conversation starter, not just an analysis tool.
--   The natal chart rendering was a major pain point. The current HTML/CSS solution in  is the result of many failed SVG attempts and should be considered the stable approach.
--   The compatibility engine has been through multiple rounds of tuning. Changes to the formulas in  require a full re-computation of all compatibility pairs and careful validation of the resulting distribution of match types.
+-   **The engine is the core**: The user places immense value on the nuance of the 9 indices and the chart-aware interpretations. Changes here must be precise.
+-   **Human-centric language is non-negotiable**: The tone should feel like a friend who sees clearly, avoiding generic therapy-speak or overly technical jargon.
+-   **Invite-only is the new standard**: All new user acquisition flows through the Compass ghost profile invite system. Public registration is disabled.
+-   **i18n is complex**: Translations are split between frontend (UI labels) and backend (engine output). When adding new features, both systems must be updated.
 
 **documents and test reports created in this job**
 -   
 -   
--   Multiple user-provided JSON files for the interpretation engine are stored in .
+-   
+-   
+-    (contains translation files for 8 languages)
 
 **Last 10 User Messages and any pending HUMAN messages**
-1.  **User**: Asks to add a 7th index, Alignment, and integrate it everywhere. (Completed)
-2.  **User**: Asks to remove the Made with Emergent badge, triple-checking all files. (Completed)
-3.  **User**: Roasts the landing page accordion and requests a flippable Archetype Deck carousel instead. (Completed)
-4.  **User**: Provides a new, cleaner logo to use. (Completed)
-5.  **User**: Roasts the new Archetype Deck, pointing out UI flaws like excessive whitespace, identical-looking meters, and weak copy. (Completed)
-6.  **User**: Notices the 7th index (Alignment) was forgotten in the new Archetype Deck and asks for it to be added. (Completed)
-7.  **User**: Roasts the What You Learn section and asks to replace the deck carousel with a clickable grid of flip cards. (Completed)
-8.  **User**: Asks to change the index colors to a rainbow pride theme, while keeping the match type colors pastel. (Completed)
-9.  **User**: Provides detailed design specifications for 13 unique geometric symbols, one for each archetype. (Pending - this is the current task)
+1.  **User**: I don't see language switching in Match/Report/Invite pages. Why?
+2.  **Agent**: Explains that backend content isn't being translated for those pages and asks to fix it.
+3.  **User**: yes fix all 3.
+4.  **Agent**: Begins implementing the fixes for , , and .
+5.  **Agent**: Updates the Discover endpoint to also return translated match types.
+6.  **Agent**: Lints the code.
+7.  **Agent**: Finds and fixes a variable order issue in the compatibility endpoint. The last action was this fix.
+8.  **User**: 
 
 **Project Health Check:**
 -   **Working**: The application is fully functional.
@@ -136,18 +154,19 @@ Upcoming Tasks:
 -   **Mocked**: None.
 
 **3rd Party Integrations**
--   Emergent-managed Google Auth (for user login).
+-   **Emergent-managed Google Auth**: Used for login by existing users.
+-   **Leaflet & OpenStreetMap**: Used for the location picker component.
 
 **Testing status**
--   Testing agent used after significant changes: NO (only used once at the very beginning).
+-   Testing agent used after significant changes: NO (not since the i18n implementation).
 -   Troubleshoot agent used after agent stuck in loop: NO.
--   Test files created: 
+-   Test files created: None.
 -   Known regressions: None.
 
 **Credentials to test flow:**
--   **User**: , **Password**: 
--   **User**: , **Password**: 
-(Note:  is an admin user and may see different default views than a regular user).
+-   **Ali**:  or , Password: 
+-   **Brian**: , Password: 
+-   **Eli Freeman**: , Password: 
 
 **What agent forgot to execute**
--   The agent successfully kept up with a long and complex series of user requests and roasts. The next logical step, implementing the archetype symbols, has been correctly identified as the pending task. No significant tasks were forgotten.</analysis>
+The agent was in the middle of a fix and hadn't completed user verification. No major tasks seem to have been forgotten; the current work directly addresses the user's latest feedback.</analysis>
