@@ -85,5 +85,66 @@
   "onboarding": {
     "title": "Profil vervollständigen",
     "continue": "Weiter"
+  },
+  "landing_ext": {
+    "login_form": { "sign_in": "Anmelden", "email": "E-Mail", "password": "Passwort", "email_placeholder": "@Nutzername oder E-Mail", "password_placeholder": "Passwort eingeben", "signing_in": "Anmelden..." },
+    "how_it_works": "Wie es funktioniert",
+    "how_it_works_flow": "Deine Geburtsdaten → dein Profil → deine Dynamik mit jedem",
+    "hide_technical": "Technische Details ausblenden",
+    "how_computed_short": "Wie es berechnet wird",
+    "computed_from": "Berechnet aus",
+    "snapshot": { "your_dynamic": "Dein Dynamik-Snapshot", "celebrity": "Prominenten-Dynamik", "illustrative": "Illustratives Beispiel", "sign_in": "Melde dich an, um deine Dynamik zu sehen." },
+    "deeper": { "how_built": "Wie du aufgebaut bist", "can_hold": "Kann das standhalten?", "the_loop": "Die Schleife, die du wiederholen wirst", "the_read": "Die Einschätzung", "read_from": "Gelesen aus Aszendent + Mond + Saturn — nicht geraten", "charge_x": "Ladung 72 × Resilienz 38", "not_template": "Eine Zeile. Pro Paar. Kein Template.", "built_text": "\"Wenn Dinge angespannt werden, wird sie still, um sich zu stabilisieren. Er funktioniert besser mit Struktur — ohne sie kann er mehr abdriften als er zugibt.\"", "hold_text": "\"Die Chemie ist real. Die Frage ist, ob genug darunter ist, um Gewicht zu tragen.\"", "loop_text": "\"Einer will jetzt Antworten. Der andere braucht Raum, bevor er antworten kann.\"", "read_text": "\"Das könnte funktionieren. Es gibt genug hier, um etwas Solides aufzubauen.\"", "until": "Bis jemand sagt: 'Ich brauche dich, langsamer zu werden.'" },
+    "cta_title": "Verstehe das Muster, bevor du es lebst.",
+    "cta_sub": "Klar. Ehrlich. Privat.",
+    "see_dynamic": "Dynamik sehen",
+    "footer": "Prism — Beziehungsklarheit, bevor du sie brauchst",
+    "indices": {
+      "Attraction": { "what": "Wie stark die Anziehung ist", "how": "Venus↔Mars Kreuzresonanz + Mondausrichtung", "reads": "Hoch = magnetisch. Niedrig = freundlich aber flach." },
+      "Friction": { "what": "Wie leicht ihr euch gegenseitig triggert", "how": "Gewichtete Divergenz über alle 9 Planetenkräfte", "reads": "Hoch = reaktive Dynamik. Niedrig = glatt aber möglicherweise ausweichend." },
+      "Stability": { "what": "Wie geerdet die Verbindung wirkt", "how": "Saturns strukturelle Überlappung + Musterähnlichkeit", "reads": "Hoch = fester Boden. Niedrig = aufregend aber wackelig." },
+      "Reconnection": { "what": "Wie gut ihr nach Konflikten findet", "how": "Mond + Merkur + Jupiter Ausrichtung", "reads": "Hoch = ihr findet immer zurück. Niedrig = Wunden bleiben." },
+      "Similarity": { "what": "Wie ähnlich eure inneren Muster sind", "how": "Pearson-Korrelation der 9-Planeten-Kraftvektoren", "reads": "Hoch = Spiegel. Niedrig = ergänzend oder fremd." },
+      "Balance": { "what": "Ob die Dynamik gleich wirkt", "how": "Gesamtkraft-Asymmetrie zwischen beiden Personen", "reads": "Hohes Ungleichgewicht = eine Person trägt mehr." },
+      "Alignment": { "what": "Wollt ihr dieselbe Zukunft?", "how": "Sonne + Jupiter + Saturn + Ketu Konkordanz", "reads": "Hoch = gleiche Richtung. Niedrig = auseinanderstrebende Wege." },
+      "Charge": { "what": "Wie viel Energie zwischen euch entfacht", "how": "Mars↔Mars Verstärkung + Venus↔Mars + Rahu↔Venus + Elementpolarität", "reads": "Hoch = elektrisch, unmittelbar. Niedrig = stille Chemie." },
+      "Resilience": { "what": "Wie viel Druck das aushält", "how": "Saturn-Tiefe + Mond-Tiefe + Reibungsabsorption + Ketu-Ausrichtung", "reads": "Hoch = resilient unter Druck. Niedrig = zerbricht beim Test." }
+    }
+  },
+  "dynamics": {
+    "Steady Heat": { "essence": "Die Anziehung ist real — und so ist der Boden darunter.", "feels": "Lebendig und geerdet zugleich.", "watch": ["Als selbstverständlich betrachten", "Anstrengung stillschweigend nachlassen"], "tips": ["Kleine Rituale lebendig halten", "Spannung früh ansprechen"], "prompt": "Was hält uns stabil, wenn das Leben hektisch wird?" },
+    "Same Rhythm": { "essence": "Ihr bewegt euch ähnlich durch die Welt.", "feels": "Wenige Erklärungen nötig. Es passt einfach.", "watch": ["Gemeinsame Vermeidung", "Komfort ersetzt Wachstum"], "tips": ["Neuheit bewusst einführen", "Einer stört das Muster"], "prompt": "Wo sind wir zu ähnlich?" },
+    "Built Over Time": { "essence": "Am Anfang nicht laut — aber später noch da.", "feels": "Zuverlässig. Ruhig. Dauerhaft.", "watch": ["Routine wird automatisch", "Neue Energie meiden"], "tips": ["Kleine Abenteuer planen", "Bewusste Wachstumsmomente schaffen"], "prompt": "Was würde uns gerade herausfordern?" },
+    "High Heat": { "essence": "Du fühlst alles mit dieser Person.", "feels": "Magnetisch. Elektrisch. Schnell.", "watch": ["Eskalationsschleifen", "Erschöpfung durch Intensität"], "tips": ["Abkühlraum schaffen", "Hitze von Tiefe trennen"], "prompt": "Wie kühlen wir gut ab?" },
+    "Feels Natural": { "essence": "Nichts erzwungen. Nichts gespielt.", "feels": "Sicher ohne Anstrengung. Angenehm und freundlich.", "watch": ["Schwere Themen vermeiden", "Frieden ersetzt Ehrlichkeit"], "tips": ["Kleine Spannungen früh aufbringen", "Verletzlichkeit bewusst üben"], "prompt": "Was haben wir noch nicht gesagt?" },
+    "Uneven Ground": { "essence": "Die Anziehung ist da — aber sie neigt sich.", "feels": "Eine Person trägt mehr. Die Dynamik neigt sich.", "watch": ["Stilles Ressentiment", "Feste Rollen entstehen"], "tips": ["Initiative abwechseln", "Emotionale Last offen prüfen"], "prompt": "Fühlt sich das für uns beide gleich an?" },
+    "Curious Together": { "essence": "Ihr versteht euch nicht völlig — und das ist der Reiz.", "feels": "Aufregend. Erkundend. Noch nicht definiert.", "watch": ["Ohne Klarheit driften", "Definition vermeiden"], "tips": ["Das 'Was ist das?' Gespräch führen", "Tempo abstimmen"], "prompt": "Was werden wir?" },
+    "We Find Our Way Back": { "essence": "Es bricht — und ihr repariert es. Jedes Mal.", "feels": "Resilient. Ihr findet immer zueinander.", "watch": ["Denselben Streit wiederholen", "Erschöpfung durch Zyklen"], "tips": ["Muster früh unterbrechen", "Vorbeugung, nicht nur Reparatur"], "prompt": "Was bringt uns immer wieder zurück?" },
+    "Side by Side": { "essence": "Zusammen wohl. Nicht davon verzehrt.", "feels": "Kompatibel. Ruhig. Funktional.", "watch": ["Emotionale Distanz", "Koexistenz statt Verbindung"], "tips": ["Bewusste Nähe einplanen", "Gemeinsame Erfahrungen vertiefen"], "prompt": "Verbinden wir uns wirklich?" },
+    "Dreamer & Doer": { "essence": "Ihr bewegt euch auf dieselbe Zukunft zu — auf verschiedenen Wegen.", "feels": "Gemeinsam aufbauen. Klare Richtung.", "watch": ["Rollen werden fest", "Einer führt zu lange"], "tips": ["Initiative abwechseln", "Beide Beiträge feiern"], "prompt": "Was bauen wir gerade?" },
+    "Tension Loop": { "essence": "Dasselbe Gespräch kreist immer wieder.", "feels": "Anziehung gemischt mit Instabilität.", "watch": ["Eskalation ohne Lösung", "Als Gegner betrachten"], "tips": ["Pause vor der Reaktion", "Perspektive suchen wenn nötig"], "prompt": "Was wiederholen wir?" },
+    "We Grow Each Other": { "essence": "Unbequem — auf eine Art, die dich besser macht.", "feels": "Stimulierend. Ausdehnend. Lebendig.", "watch": ["Wachstum wird erschöpfend", "Tempo-Mismatch"], "tips": ["Geschwindigkeit abstimmen", "Herausforderung mit Ruhe ausbalancieren"], "prompt": "Ist dieses Wachstum gegenseitig?" },
+    "Handle with Care": { "essence": "Schön — wenn du ehrlich damit bist.", "feels": "Leicht. Harmonisch. Sanft.", "watch": ["Schwere Gespräche vermeiden", "Oberflächliche Harmonie"], "tips": ["Kleine Meinungsverschiedenheiten erlauben", "Sprechen bevor Spannung aufbaut"], "prompt": "Was schützen wir durch Schweigen?" }
+  },
+  "methodology": {
+    "back": "Zurück", "label": "Motor V2 Methodik",
+    "title": "9 Berechnungsebenen. Null KI. Reine Mechanik.",
+    "subtitle": "Prisms Motor basiert auf Jyotish (vedische Astrologie) — ein deterministisches Framework zur Modellierung von Verhaltenstendenzen aus astronomischer Geometrie.",
+    "core_premise": "Die Kernprämisse",
+    "core_text1": "Jyotish modelliert Planetenpositionen im genauen Geburtsmoment und -ort als geometrische Signatur — eine feste Konfiguration, die Verhaltenstendenzen abbildet.",
+    "core_text2": "Das ist nicht 'Planeten verursachen Verhalten.' Es ist: 'Die astronomische Konfiguration bei der Geburt korreliert mit einem deterministischen Satz von Verhaltensvektoren.'",
+    "core_text3": "Prism extrahiert diese Vektoren, normalisiert sie auf 0-100 Kraftwerte, berechnet strukturelle Signaturen und führt 9-Index-Kompatibilitätsmathematik durch.",
+    "not_do_label": "Was Prism NICHT macht",
+    "not_do": ["Die Zukunft oder spezifische Ereignisse vorhersagen", "KI, maschinelles Lernen oder adaptive Algorithmen verwenden", "Horoskope, Tageslesungen oder mystische Ratschläge generieren", "Vom Nutzerverhalten lernen oder Gewichte dynamisch anpassen", "Rohe Geburtsdaten jemals an irgendjemanden weitergeben"],
+    "pipeline_title": "Die 9-Ebenen-Pipeline",
+    "layer1": "Ebene 1 — Kartenberechnung", "layer2": "Ebene 2 — Planetenkraft-Motor",
+    "layer3": "Ebene 3 — Strukturelle Signatur (V2)", "layer4": "Ebene 4 — Verhaltenspfeiler",
+    "layer5": "Ebene 5 — 9 Kompatibilitätsindizes", "layer6": "Ebene 6 — 13 Match-Typ-Klassifikation",
+    "layer7": "Ebene 7 — Tiefes Muster-Analyse", "layer8": "Ebene 8 — Gruppenkoherenz",
+    "layer9": "Ebene 9 — Emotionales Wetter + Welle/Vibration",
+    "determinism_title": "Determinismus-Garantie", "speaks_title": "Wie Prism spricht",
+    "epistemic_title": "Epistemische Ehrlichkeit", "refs_label": "Technische Referenzen",
+    "prism_says": "Prism sagt", "prism_never": "Prism sagt nie",
+    "overlap_audit": "Überlappungsaudit", "config_lock": "Konfigurationssperre"
   }
 }
