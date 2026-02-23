@@ -575,9 +575,9 @@ function DeeperPatternReader({ dp, nameA, nameB, onClose }) {
           </div>
           {/* Mechanics */}
           <div className="flex gap-4 text-[9px] font-mono text-[#8C8882] bg-[#F4EFE7] rounded-lg px-3 py-2 mt-6">
-            <span>Balance <span className="text-[#2D2A26]">{m.balance}</span></span>
-            <span>Structure gap <span className="text-[#2D2A26]">{m.structure_gap}</span></span>
-            <span>Confrontation <span className="text-[#2D2A26]">{m.confrontation?.[0]}</span> / <span className="text-[#2D2A26]">{m.confrontation?.[1]}</span></span>
+            <span>{t('deeper.balance')} <span className="text-[#2D2A26]">{m.balance}</span></span>
+            <span>{t('deeper.structure_gap')} <span className="text-[#2D2A26]">{m.structure_gap}</span></span>
+            <span>{t('deeper.confrontation')} <span className="text-[#2D2A26]">{m.confrontation?.[0]}</span> / <span className="text-[#2D2A26]">{m.confrontation?.[1]}</span></span>
           </div>
         </div>
 
