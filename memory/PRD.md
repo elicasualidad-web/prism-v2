@@ -53,7 +53,16 @@ Prism is a relationship intelligence platform. It takes birth data, runs it thro
 
 ## What's Been Implemented
 
-### Session: Feb 23, 2026 — i18n Full Content Translation
+### Session: Feb 23, 2026 — i18n Deep Fix (Round 2)
+- **Root cause fixed**: Frontend never passed current UI language to API calls — backend always read from DB (out of sync with UI state)
+- **API calls now pass `?lang=`**: Discover, MatchDetail (compatibility), Report (interpretation) all pass current `lang` from I18nContext
+- **Immediate language switching**: Changing language in Settings immediately re-fetches all page data in new language (no save required)
+- **Backend endpoints updated**: `/discover`, `/compatibility/{id}`, `/interpretation/{id}` all accept `?lang=` override param
+- **Report.js fixed**: Uses `rj.match_type_display || rj.match_type`; all section labels use `t()` — 14/14 Spanish section labels verified
+- **LanguageSyncer improved**: Syncs DB language only when UI is at default English AND DB has non-English preference (prevents double-override)
+- **es.json**: Added 7 more report section label keys
+
+
 - **Backend critical bug fixes**: 
   - Fixed `update_profile` function not saving any data to DB (save code was dead code after `return` in `upload_photo`)
   - Fixed `compatibility` endpoint `UnboundLocalError` (`user_lang` used before assignment) causing HTTP 520 on all MatchDetail loads
