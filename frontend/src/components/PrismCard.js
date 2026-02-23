@@ -7,8 +7,8 @@ import ArchetypeSymbol from './ArchetypeSymbol';
 import { Lock, UserPlus } from 'lucide-react';
 
 const ACCENT_MAP = {
-  blush: '#C86A6A', peach: '#D98B5F', butter: '#C9A63B', sage: '#4F7A63',
-  sky: '#2F7C84', lavender: '#7A6FA8', dusty_rose: '#9A4E7A',
+  blush: '#F4B6B6', peach: '#F6C8A8', butter: '#F6E6A8', sage: '#BFD8C1',
+  sky: '#B7D3F2', lavender: '#C9C3F5', dusty_rose: '#E2B6D5',
 };
 
 const CHEM_COLORS = {
