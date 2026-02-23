@@ -82,7 +82,7 @@ export default function Landing() {
           <div className="grid md:grid-cols-2 gap-12 items-center">
             {/* Left: headline */}
             <div className="animate-fade-in">
-              <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-5">See how you actually work together</p>
+              <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-5">{t('landing.tagline')}</p>
               <h1 className="text-3xl md:text-5xl font-light text-[#2D2A26] tracking-tight leading-[1.15] mb-5">
                 <HeroWord word="Attraction" tip="How strong the pull is between you" />
                 <HeroWord word="Friction" tip="How easily you trigger each other" />
