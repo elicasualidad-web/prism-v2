@@ -28,6 +28,7 @@ const LENSES = [
 
 export default function Compass() {
   const { user } = useAuth();
+  const { t } = useI18n();
   const navigate = useNavigate();
   const [decks, setDecks] = useState([]);
   const [activeDeck, setActiveDeck] = useState(null);
