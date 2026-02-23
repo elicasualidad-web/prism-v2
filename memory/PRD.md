@@ -53,7 +53,15 @@ Prism is a relationship intelligence platform. It takes birth data, runs it thro
 
 ## What's Been Implemented
 
-### Session: Feb 23, 2026 — MatchDetail Full Translation
+### Session: Feb 23, 2026 — Full ES+PT Translation (Match & Report)
+- **MatchDetail.js**: All hardcoded English strings replaced with `t()` — buttons, emotional weather, section headers, index labels, DeeperPatternReader (attachment/loop/power/strengths/signal labels, mechanics row, back button)
+- **Report.js**: Score labels (Safety→`t('report.safety')`, Chemistry, Long-term, Recovery) use `t()`
+- **`pt.json`**: Complete rewrite with all sections: nav, landing, discover, compass, settings, indices, common, dashboard, match_detail, deeper, match_profile, report, emotions, connections_page, circles, onboarding, invite
+- **`compat_translations.json`**: Full `pt` section added (attach_desc, attach_stress, loop_desc, loop_stress, power_dynamic, strengths, risks, honest, scores, loop_flows, match_type_desc for 13 types)
+- **`library_translations.json`**: Full `pt` section added (all report body sections: friction_pattern, loops, attraction, make_it_work, breaks_it, core_polarity, power_dynamic, honest_read, one_line_truth, persona, charge_resilience)
+- **Tested**: iteration 12, 92%+ success, fixed 'meets'/'Loop:' prefix keys
+
+
 - **Created `compat_translations.json`**: Spanish translations for all compatibility deeper pattern content — attach_desc, attach_stress, loop_desc, loop_stress, power_dynamic, strengths, risks, honest_truth, loop_flows (all 8 types), match_type_desc for all 13 types (tagline, description, feels_like, struggles, healthy)
 - **backend `server.py`**: All hardcoded English strings in the compatibility endpoint now use `_ct()` helper with Spanish translations; loop_type includes `flow_steps`; match_info includes translated feels_like/struggles/healthy
 - **MatchDetail.js**: Uses `dp.loop_type.flow_steps` for visual flow diagram; uses translated `match_info` for primary type profile
