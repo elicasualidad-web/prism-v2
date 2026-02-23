@@ -335,8 +335,8 @@ export default function MatchDetail() {
             </div>
             {/* Reflective prompt under indices */}
             <div className="mt-4 pt-3 border-t border-[#EAE5DD]">
-              <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-1.5">Reflect together</p>
-              <p className="text-xs text-[#5C5852] italic">Do these feel accurate? Where do you feel tension most? What helps you repair?</p>
+              <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-1.5">{t('match_detail.reflect_together')}</p>
+              <p className="text-xs text-[#5C5852] italic">{t('match_detail.reflect_prompt')}</p>
             </div>
           </div>
 
