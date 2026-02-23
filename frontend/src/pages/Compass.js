@@ -119,10 +119,10 @@ export default function Compass() {
       <main className="max-w-7xl mx-auto px-6 py-6">
         <div className="flex items-start justify-between mb-4">
           <div>
-            <h1 className="text-3xl font-normal text-[#2D2A26] tracking-tight">Compass</h1>
-            <p className="text-sm text-[#5C5852] mt-0.5">Your relational field. Click people to see forces between them.</p>
+            <h1 className="text-3xl font-normal text-[#2D2A26] tracking-tight">{t("compass.title")}</h1>
+            <p className="text-sm text-[#5C5852] mt-0.5">{t('compass.subtitle')}</p>
           </div>
-          <Button onClick={() => setShowCreate(true)} className="bg-[#2D2A26] text-[#FAF8F4] rounded-lg gap-2 text-sm"><Plus className="w-4 h-4" strokeWidth={1.5} /> New Deck</Button>
+          <Button onClick={() => setShowCreate(true)} className="bg-[#2D2A26] text-[#FAF8F4] rounded-lg gap-2 text-sm"><Plus className="w-4 h-4" strokeWidth={1.5} /> {t('compass.new_deck')}</Button>
         </div>
 
         {showCreate && (
@@ -168,7 +168,7 @@ export default function Compass() {
                 {/* Stress toggle */}
                 <button onClick={() => setStressMode(!stressMode)}
                   className={`px-2.5 py-1 rounded-lg text-[10px] font-medium transition-all ${stressMode ? 'bg-[#E40303] text-[#FAF8F4]' : 'bg-[#F4EFE7] text-[#8C8882]'}`}>
-                  {stressMode ? 'Under Stress' : 'Baseline'}
+                  {stressMode ? t('compass.under_stress') : t('compass.baseline')}
                 </button>
               </div>
 
