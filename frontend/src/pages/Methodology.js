@@ -321,7 +321,7 @@ export default function Methodology() {
         <div className="bg-[#7ED321]/15 border border-[#7ED321]/30 rounded-2xl p-6 mb-8">
           <div className="flex items-center gap-3 mb-4">
             <div className="w-2 h-8 rounded-full bg-[#7ED321]" />
-            <h2 className="text-lg font-medium text-[#2D2A26]">Determinism Guarantee</h2>
+            <h2 className="text-lg font-medium text-[#2D2A26]">{t('methodology.determinism_title')}</h2>
           </div>
           <div className="space-y-2 text-sm text-[#5C5852]">
             <p>Every computation is deterministic and reproducible:</p>
@@ -338,7 +338,7 @@ export default function Methodology() {
         <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 md:p-8 prism-shadow mb-8">
           <div className="flex items-center gap-3 mb-4">
             <div className="w-2 h-8 rounded-full bg-[#FF5A00]" />
-            <h2 className="text-lg font-medium text-[#2D2A26]">How Prism Speaks</h2>
+            <h2 className="text-lg font-medium text-[#2D2A26]">{t('methodology.speaks_title')}</h2>
           </div>
           <div className="space-y-3 text-sm text-[#5C5852]">
             <p>The engine is deterministic. The language is deliberately <strong>probabilistic</strong>. Structure carries behavior. The person retains agency.</p>
@@ -367,7 +367,7 @@ export default function Methodology() {
         <div className="bg-[#F4EFE7] border border-[#EAE5DD] rounded-2xl p-6 mb-8">
           <div className="flex items-center gap-3 mb-4">
             <div className="w-2 h-8 rounded-full bg-[#8C8882]" />
-            <h2 className="text-lg font-medium text-[#2D2A26]">Epistemic Honesty</h2>
+            <h2 className="text-lg font-medium text-[#2D2A26]">{t('methodology.epistemic_title')}</h2>
           </div>
           <div className="space-y-3 text-sm text-[#5C5852]">
             <p>Prism does not claim planetary positions <em>cause</em> behavior. There is no peer-reviewed causal mechanism.</p>
