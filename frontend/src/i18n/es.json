@@ -286,7 +286,7 @@
     "stress_structure": "Bajo presión, la búsqueda de estructura aumenta. La tolerancia a la ambigüedad disminuye.",
     "stress_baseline": "En línea base, la regulación tiende a mantenerse. El procesamiento permanece interno. El reenganche sigue al enfriamiento.",
     "stress_unclear": "Patrón poco claro con esta resolución.",
-    "best_match_high": "Alta tendencia de {planet} — combina mejor con alta reparación + socios de fricción moderada.",
+    "best_match_high": "Alta tendencia de {{planet}} — combina mejor con alta reparación + socios de fricción moderada.",
     "best_match_balanced": "Distribución de fuerzas equilibrada — combina mejor con perfiles estructuralmente similares.",
     "planets": {
       "Sun": "Dirección y Autoridad",
