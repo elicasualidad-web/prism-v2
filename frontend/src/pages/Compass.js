@@ -296,7 +296,7 @@ export default function Compass() {
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-1">
                               <p className="text-[10px] font-medium text-[#2D2A26] truncate">{m.display_name}</p>
-                              {m.is_ghost && <span className="text-[7px] font-mono bg-[#EAE5DD] text-[#8C8882] px-1 rounded uppercase tracking-wide flex-shrink-0">not on prism</span>}
+                              {m.is_ghost && <span className="text-[7px] font-mono bg-[#EAE5DD] text-[#8C8882] px-1 rounded uppercase tracking-wide flex-shrink-0">{t('compass.not_on_prism')}</span>}
                             </div>
                             <p className="text-[8px] text-[#8C8882]">{roleInfo.label}{m.match_type ? ` · ${m.match_type}` : ''}</p>
                           </div>
