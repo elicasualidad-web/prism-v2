@@ -431,6 +431,11 @@ async def update_profile(data: ProfileUpdate, user=Depends(get_current_user)):
         updates["tone"] = data.tone
     if data.language is not None and data.language in ("en", "es", "pt", "ar", "he", "de", "ja", "zh"):
         updates["language"] = data.language
+    if updates:
+        updates["updated_at"] = datetime.now(timezone.utc).isoformat()
+        await db.users.update_one({"user_id": user["user_id"]}, {"$set": updates})
+    updated = await db.users.find_one({"user_id": user["user_id"]}, {"_id": 0})
+    return updated
 
 @api_router.post("/profile/photos")
 async def add_photo(request: Request, user=Depends(get_current_user)):
