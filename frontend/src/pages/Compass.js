@@ -470,6 +470,9 @@ function PhysicsMap({ members, positions, pairs, selected, onSelect, center, str
               </div>
             </div>
             <span className="text-[7px] font-medium text-[#2D2A26] mt-0.5 max-w-[55px] truncate">{m.display_name?.split(' ')[0]}</span>
+            {m.is_ghost && !isHov && !isSel && (
+              <span className="text-[6px] font-mono text-[#8C8882] bg-[#EAE5DD] px-1 rounded-full">invite</span>
+            )}
             {isRec && <span className="text-[6px] text-[#6A00FF]">focused</span>}
             {isHov && (
               <div className="absolute left-1/2 -translate-x-1/2 bg-[#2D2A26] text-[#FAF8F4] rounded-xl px-3.5 py-3 z-50 pointer-events-none w-52 shadow-xl" style={{ bottom: ns+14 }}>
