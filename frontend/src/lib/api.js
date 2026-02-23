@@ -118,6 +118,12 @@ export const api = {
   consentInvite: (inviteId) => request(`/invite/${inviteId}/consent`, { method: 'POST' }),
   deleteInvite: (inviteId) => request(`/invite/${inviteId}/delete`, { method: 'POST' }),
 
+  // Share cards
+  createSignatureShare: () => request('/share/signature', { method: 'POST' }),
+  createDynamicShare: (otherUserId) => request('/share/dynamic', { method: 'POST', body: JSON.stringify({ other_user_id: otherUserId }) }),
+  createInsightShare: (quote) => request('/share/insight', { method: 'POST', body: JSON.stringify({ quote }) }),
+  getShareCard: (shareId) => request(`/s/${shareId}`),
+
   // Reference
   getMatchTypes: () => request('/match-types'),
 };
