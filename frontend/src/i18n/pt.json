@@ -1,0 +1,10 @@
+{
+  "nav": { "home": "Início", "discover": "Descobrir", "compass": "Bússola", "circles": "Círculos", "messages": "Mensagens", "settings": "Configurações" },
+  "landing": { "tagline": "Veja como vocês realmente funcionam juntos", "subtitle": "A dinâmica por trás da faísca — enraizada na geometria astrológica védica.", "cta": "Ver Sua Dinâmica", "login": "Entrar", "invite_only": "Apenas por convite", "deeper_pattern": "O Padrão Profundo", "deeper_subtitle": "O que aparece quando o motor olha mais de perto." },
+  "discover": { "title": "Descobrir", "subtitle": "Quem combina com seu sistema nervoso.", "connect": "Conectar", "connect_to_unlock": "Padrão completo desbloqueado ao conectar" },
+  "compass": { "title": "Bússola", "subtitle": "Seu campo relacional. Clique nas pessoas para ver forças entre elas.", "baseline": "Base", "under_stress": "Sob Estresse" },
+  "settings": { "title": "Configurações", "voice_tone": "Tom de Voz", "tone_soft": "Suave", "tone_direct": "Direto", "tone_brutal": "Brutalmente Honesto", "save": "Salvar", "sign_out": "Sair" },
+  "indices": { "attraction": "Atração", "friction": "Fricção", "stability": "Estabilidade", "reconnection": "Reconexão", "similarity": "Similaridade", "balance": "Equilíbrio", "alignment": "Alinhamento", "charge": "Carga", "resilience": "Resiliência" },
+  "lenses": { "closeness": "Proximidade", "friendship": "Amizade", "build": "Construir Juntos" },
+  "common": { "back": "Voltar", "close": "Fechar", "save": "Salvar", "cancel": "Cancelar", "send": "Enviar", "loading": "Carregando..." }
+}
