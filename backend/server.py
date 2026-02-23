@@ -250,6 +250,28 @@ async def exchange_session(request: Request, response: Response):
 async def auth_me(user=Depends(get_current_user)):
     return user
 
+
+@api_router.post("/auth/set-username")
+async def set_username(data: UsernameSet, user=Depends(get_current_user)):
+    """Set or update username. Must be unique, lowercase, alphanumeric + underscores."""
+    import re
+    username = data.username.strip().lower()
+    if not re.match(r'^[a-z0-9_]{3,20}$', username):
+        raise HTTPException(status_code=400, detail="Username must be 3-20 chars, lowercase letters, numbers, underscores only.")
+    existing = await db.users.find_one({"username": username, "user_id": {"$ne": user["user_id"]}}, {"_id": 0})
+    if existing:
+        raise HTTPException(status_code=400, detail="Username already taken.")
+    await db.users.update_one({"user_id": user["user_id"]}, {"$set": {"username": username, "updated_at": datetime.now(timezone.utc).isoformat()}})
+    return {"ok": True, "username": username}
+
+@api_router.get("/auth/check-username/{username}")
+async def check_username(username: str):
+    """Public — check if username is available."""
+    username = username.strip().lower()
+    existing = await db.users.find_one({"username": username}, {"_id": 0, "user_id": 1})
+    return {"available": existing is None}
+
+
 @api_router.post("/auth/logout")
 async def logout(request: Request, response: Response):
     session_token = request.cookies.get("session_token")
