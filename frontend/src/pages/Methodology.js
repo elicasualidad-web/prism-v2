@@ -56,14 +56,14 @@ export default function Methodology() {
       <main className="max-w-3xl mx-auto px-6 py-10">
         <div className="mb-12 animate-fade-in">
           <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-[#5C5852] hover:text-[#2D2A26] mb-6 transition-colors text-sm">
-            <ArrowLeft className="w-4 h-4" strokeWidth={1.5} /> Back
+            <ArrowLeft className="w-4 h-4" strokeWidth={1.5} /> {t('methodology.back')}
           </button>
-          <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-3">Engine V2 Methodology</p>
+          <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-3">{t('methodology.label')}</p>
           <h1 className="text-3xl md:text-4xl font-light text-[#2D2A26] tracking-tight leading-tight mb-4">
-            9 layers of computation.<br />Zero AI. Pure mechanics.
+            {t('methodology.title')}
           </h1>
           <p className="text-sm text-[#5C5852] leading-relaxed max-w-xl">
-            Prism's engine is built on <strong>Jyotish</strong> (Vedic astrology) — a deterministic framework for modeling behavioral tendencies from astronomical geometry. No mysticism. No horoscopes. Structural mechanics, extracted and computed.
+            {t('methodology.subtitle')}
           </p>
         </div>
 
