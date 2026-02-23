@@ -479,12 +479,6 @@ async def upload_photo(request: Request, user=Depends(get_current_user)):
     await db.users.update_one({"user_id": user["user_id"]}, {"$set": {"photos": photos}})
     return {"ok": True, "photos": photos}
 
-    if updates:
-        updates["updated_at"] = datetime.now(timezone.utc).isoformat()
-        await db.users.update_one({"user_id": user["user_id"]}, {"$set": updates})
-    updated = await db.users.find_one({"user_id": user["user_id"]}, {"_id": 0})
-    return updated
-
 # ─── CITY SEARCH ───
 
 @api_router.get("/cities/search")
