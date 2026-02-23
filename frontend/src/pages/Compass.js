@@ -209,17 +209,33 @@ export default function Compass() {
               {/* Context-aware insight */}
               <InsightDock insight={selectionInsight} members={members} positions={positions} user={user} navigate={navigate} />
 
-              {/* Add person */}
-              <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-3 prism-shadow">
-                <button onClick={() => setShowAdd(!showAdd)} className="flex items-center gap-2 text-xs font-medium text-[#2D2A26] w-full">
-                  <Plus className="w-3.5 h-3.5" strokeWidth={1.5} /> Add Person
+              {/* Add person — ghost invite as primary CTA */}
+              <div className="space-y-2">
+                {/* Primary: Add Ghost & Invite */}
+                <button
+                  onClick={() => { setShowAdd(!showAdd); setAddMode('ghost'); }}
+                  className="w-full flex items-center gap-2 bg-[#2D2A26] text-[#FAF8F4] rounded-xl px-3 py-2.5 text-xs font-medium hover:bg-[#2D2A26]/90 transition-all"
+                  data-testid="add-ghost-cta"
+                >
+                  <UserPlus className="w-3.5 h-3.5 flex-shrink-0" strokeWidth={1.5} />
+                  <div className="text-left flex-1">
+                    <p className="text-[11px] font-medium">Add someone · Invite to Prism</p>
+                    <p className="text-[9px] text-[#FAF8F4]/60">Create their profile. Share a card.</p>
+                  </div>
+                  <Share2 className="w-3 h-3 opacity-50" strokeWidth={1.5} />
                 </button>
+
+                {/* Secondary: Add Prism User */}
+                <button
+                  onClick={() => { setShowAdd(!showAdd); setAddMode('search'); }}
+                  className="w-full flex items-center gap-2 border border-[#EAE5DD] bg-[#FAF8F4] rounded-xl px-3 py-2 text-xs text-[#5C5852] hover:border-[#2D2A26]/30 hover:text-[#2D2A26] transition-all"
+                >
+                  <Search className="w-3 h-3 flex-shrink-0" strokeWidth={1.5} />
+                  <span>Add existing Prism user</span>
+                </button>
+
                 {showAdd && (
-                  <div className="mt-2 space-y-2 animate-fade-in">
-                    <div className="flex gap-1">
-                      <button onClick={() => setAddMode('search')} className={`flex-1 py-1 rounded-lg text-[10px] font-medium ${addMode === 'search' ? 'bg-[#2D2A26] text-[#FAF8F4]' : 'bg-[#F4EFE7] text-[#5C5852]'}`}><Search className="w-3 h-3 inline mr-0.5" /> User</button>
-                      <button onClick={() => setAddMode('ghost')} className={`flex-1 py-1 rounded-lg text-[10px] font-medium ${addMode === 'ghost' ? 'bg-[#2D2A26] text-[#FAF8F4]' : 'bg-[#F4EFE7] text-[#5C5852]'}`}><Ghost className="w-3 h-3 inline mr-0.5" /> Ghost</button>
-                    </div>
+                  <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-3 animate-fade-in space-y-2">
                     <Select value={addRole} onValueChange={setAddRole}>
                       <SelectTrigger className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-[10px]"><SelectValue /></SelectTrigger>
                       <SelectContent className="bg-[#FAF8F4] border-[#EAE5DD]">{ROLES.map(r => <SelectItem key={r.value} value={r.value}>{r.label}</SelectItem>)}</SelectContent>
@@ -233,13 +249,17 @@ export default function Compass() {
                       </div>
                     ) : (
                       <div className="space-y-1.5">
+                        <p className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882]">Their details</p>
                         <Input value={ghostName} onChange={e => setGhostName(e.target.value)} placeholder="Name *" className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-xs" />
                         <Input type="date" value={ghostBirth} onChange={e => setGhostBirth(e.target.value)} className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-xs" />
                         <Input type="time" value={ghostTime} onChange={e => setGhostTime(e.target.value)} className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-xs" />
                         <button onClick={() => setShowMap(true)} className="w-full flex items-center gap-1.5 px-2 py-1.5 rounded-lg border border-[#EAE5DD] bg-[#F6F3ED] text-[10px] text-[#8C8882]">
                           <MapPin className="w-3 h-3" strokeWidth={1.5} /> {ghostLocation?.city || 'Add location'}
                         </button>
-                        <Button onClick={handleAddGhost} className="w-full bg-[#2D2A26] text-[#FAF8F4] rounded-lg text-[10px]"><Ghost className="w-3 h-3 mr-1" /> Create Ghost</Button>
+                        <Button onClick={handleAddGhost} className="w-full bg-[#2D2A26] text-[#FAF8F4] rounded-lg text-[10px] gap-1.5">
+                          <Ghost className="w-3 h-3" /> Create ghost — then share invite
+                        </Button>
+                        <p className="text-[8px] text-[#8C8882] text-center">After creating, click the share icon to send them an invite card</p>
                       </div>
                     )}
                   </div>
