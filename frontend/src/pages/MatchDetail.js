@@ -473,6 +473,7 @@ function TypePill({ name, displayName, label, active, color, onClick }) {
 
 /* ═══ DEEPER PATTERN READER — engine mode ═══ */
 function DeeperPatternReader({ dp, nameA, nameB, onClose }) {
+  const { t } = useI18n();
   const [stress, setStress] = useState(false);
   const m = dp.mechanics || {};
 
