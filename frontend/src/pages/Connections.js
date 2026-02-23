@@ -26,6 +26,7 @@ export default function Connections() {
   const [defaultTab, setDefaultTab] = useState('messages');
   const [repairMode, setRepairMode] = useState(false);
   const [showReflect, setShowReflect] = useState(false);
+  const [showDrawer, setShowDrawer] = useState(false);
   const messagesEnd = useRef(null);
 
   const load = async () => {
