@@ -825,126 +825,414 @@
   },
   "Mercury": {
     "0": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "directo y rápido al comunicar",
+        "dice lo que piensa — a veces antes de haberlo pensado",
+        "suelta cosas y lo llama honestidad"
+      ],
+      "pt": [
+        "direto e rápido ao comunicar",
+        "diz o que pensa — às vezes antes de ter pensado",
+        "solta coisas e chama de honestidade"
+      ],
+      "ar": [
+        "مباشر وسريع في التواصل",
+        "يقول ما يعني — أحياناً قبل أن يفكر",
+        "يطلق الأشياء ويسميها صراحة"
+      ]
     },
     "1": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "pensador práctico y centrado",
+        "piensa de forma práctica — las ideas abstractas no aterrizan a menos que estén fundamentadas",
+        "pensador lento que confunde cautela con sabiduría"
+      ],
+      "pt": [
+        "pensador prático e centrado",
+        "pensa de forma prática — ideias abstratas não funcionam se não forem fundamentadas",
+        "pensador lento que confunde cautela com sabedoria"
+      ],
+      "ar": [
+        "مفكر عملي ومتزن",
+        "يفكر بشكل عملي — الأفكار المجردة لا تصل إلا إذا كانت مؤسسة",
+        "مفكر بطيء يخلط الحذر بالحكمة"
+      ]
     },
     "2": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "mente rápida con mucha energía mental",
+        "habla mucho, piensa rápido, procesa rebotando ideas",
+        "habla tanto que no escucha a nadie"
+      ],
+      "pt": [
+        "mente rápida com muita energia mental",
+        "fala muito, pensa rápido, processa rebatendo ideias",
+        "fala tanto que não ouve ninguém"
+      ],
+      "ar": [
+        "عقل سريع بطاقة ذهنية كبيرة",
+        "يتحدث كثيراً، يفكر بسرعة، يعالج بارتداد الأفكار",
+        "يتحدث كثيراً لدرجة أنه لا يسمع أحداً"
+      ]
     },
     "3": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "piensa a través de intuición y resonancia emocional",
+        "piensa a través del sentimiento — la lógica viene después del instinto",
+        "toma decisiones emocionalmente y las justifica después"
+      ],
+      "pt": [
+        "pensa através de intuição e ressonância emocional",
+        "pensa através do sentimento — lógica vem depois do instinto",
+        "toma decisões emocionalmente e justifica depois"
+      ],
+      "ar": [
+        "يفكر من خلال الحدس والرنين العاطفي",
+        "يفكر من خلال الشعور — المنطق يأتي بعد الحدس",
+        "يتخذ قرارات عاطفية ويبررها لاحقاً"
+      ]
     },
     "4": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "comunica con convicción y calidez",
+        "comunica con convicción — a veces más certeza de la que la situación necesita",
+        "habla como si siempre tuviera razón — no escucha bien"
+      ],
+      "pt": [
+        "comunica com convicção e calor",
+        "comunica com convicção — às vezes mais certeza do que a situação precisa",
+        "fala como se sempre tivesse razão — não escuta bem"
+      ],
+      "ar": [
+        "يتواصل بقناعة ودفء",
+        "يتواصل بقناعة — أحياناً أكثر يقيناً مما يحتاجه الموقف",
+        "يتحدث وكأنه دائماً على حق — لا يستمع جيداً"
+      ]
     },
     "5": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "preciso y analítico en el pensamiento",
+        "descompone las cosas en partes para entenderlas — preciso, a veces demasiado",
+        "descompone todo hasta que nada significa nada"
+      ],
+      "pt": [
+        "preciso e analítico no pensamento",
+        "quebra coisas em partes para entender — preciso, às vezes demais",
+        "desmonta tudo até que nada signifique nada"
+      ],
+      "ar": [
+        "دقيق وتحليلي في التفكير",
+        "يقسم الأشياء لأجزاء لفهمها — دقيق، أحياناً أكثر مما يجب",
+        "يفكك كل شيء حتى لا يعني شيئاً"
+      ]
     },
     "6": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "considera múltiples perspectivas antes de decidir",
+        "sopesa ambos lados — puede quedarse atascado en la justicia en vez de decidir",
+        "tan ocupado viendo cada ángulo que nunca elige uno"
+      ],
+      "pt": [
+        "considera múltiplas perspectivas antes de decidir",
+        "pesa os dois lados — pode ficar preso na justiça em vez de decidir",
+        "tão ocupado vendo cada ângulo que nunca escolhe um"
+      ],
+      "ar": [
+        "يأخذ وجهات نظر متعددة قبل القرار",
+        "يوازن الجانبين — قد يعلق في العدالة بدل القرار",
+        "مشغول جداً برؤية كل زاوية لدرجة أنه لا يختار أبداً"
+      ]
     },
     "7": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "perceptivo sobre lo que no se dice",
+        "investiga lo que la gente no dice",
+        "paranoico sobre el subtexto — lee demasiado en todo"
+      ],
+      "pt": [
+        "perceptivo sobre o que não é dito",
+        "investiga o que as pessoas não dizem",
+        "paranoico sobre subtexto — lê demais em tudo"
+      ],
+      "ar": [
+        "متبصر بما لا يُقال",
+        "يحقق فيما لا يقوله الناس",
+        "مصاب بجنون الارتياب بشأن النص الضمني — يقرأ كثيراً في كل شيء"
+      ]
     },
     "8": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "piensa en grandes marcos y patrones",
+        "piensa en marcos y patrones — no es bueno con los específicos",
+        "filosófico hasta el punto de ser impráctico"
+      ],
+      "pt": [
+        "pensa em grandes quadros e padrões",
+        "pensa em quadros e padrões — não é bom com específicos",
+        "filosófico ao ponto de ser impraticável"
+      ],
+      "ar": [
+        "يفكر في أطر وأنماط كبيرة",
+        "يفكر في أطر وأنماط — ليس جيداً مع التفاصيل",
+        "فلسفي لدرجة أنه غير عملي"
+      ]
     },
     "9": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "comunica con estructura y autoridad",
+        "comunica con autoridad — espera ser tomado en serio",
+        "habla con condescendencia sin darse cuenta"
+      ],
+      "pt": [
+        "comunica com estrutura e autoridade",
+        "comunica com autoridade — espera ser levado a sério",
+        "fala com condescendência sem perceber"
+      ],
+      "ar": [
+        "يتواصل بهيكلية وسلطة",
+        "يتواصل بسلطة — يتوقع أن يؤخذ بجدية",
+        "يتحدث بتعالٍ دون أن يدرك"
+      ]
     },
     "10": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "hace conexiones inusuales y originales",
+        "conecta puntos inusuales — brillante pero difícil de seguir a veces",
+        "demasiado disperso para ser entendido — confunde complejidad con profundidad"
+      ],
+      "pt": [
+        "faz conexões incomuns e originais",
+        "conecta pontos incomuns — brilhante mas difícil de acompanhar às vezes",
+        "disperso demais para ser entendido — confunde complexidade com profundidade"
+      ],
+      "ar": [
+        "يربط نقاطاً غير عادية وأصيلة",
+        "يربط نقاطاً غير عادية — ذكي لكن صعب المتابعة أحياناً",
+        "مشتت جداً ليُفهم — يخلط التعقيد بالعمق"
+      ]
     },
     "11": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "piensa intuitivamente y de forma no lineal",
+        "piensa de maneras difíciles de explicar — no lineal, intuitivo",
+        "pensador vago que no puede articular lo que realmente quiere decir"
+      ],
+      "pt": [
+        "pensa intuitivamente e de forma não linear",
+        "pensa de maneiras difíceis de explicar — não linear, intuitivo",
+        "pensador vago que não consegue articular o que realmente quer dizer"
+      ],
+      "ar": [
+        "يفكر بشكل حدسي وغير خطي",
+        "يفكر بطرق يصعب شرحها — غير خطي، حدسي",
+        "مفكر غامض لا يستطيع التعبير عما يعنيه فعلاً"
+      ]
     }
   },
   "Saturn": {
     "0": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "cuestiona reglas que se sienten impuestas",
+        "empuja contra reglas que no le hacen sentido",
+        "rechaza toda autoridad y se pregunta por qué nada se sostiene"
+      ],
+      "pt": [
+        "questiona regras que parecem impostas",
+        "empurra contra regras que não fazem sentido",
+        "rejeita toda autoridade e se pergunta por que nada se sustenta"
+      ],
+      "ar": [
+        "يتساءل عن القواعد التي تبدو مفروضة",
+        "يدفع ضد القواعد التي لا تعقل بالنسبة له",
+        "يرفض كل سلطة ويتساءل لماذا لا شيء يستمر"
+      ]
     },
     "1": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "construye lenta y duraderamente",
+        "construye cosas lentamente y las hace durar",
+        "tan cauteloso que nunca empieza realmente"
+      ],
+      "pt": [
+        "constrói devagar e faz durar",
+        "constrói coisas devagar e faz durar",
+        "tão cauteloso que nunca realmente começa"
+      ],
+      "ar": [
+        "يبني ببطء ويجعل الأشياء تدوم",
+        "يبني الأشياء ببطء ويجعلها تدوم",
+        "حذر جداً لدرجة أنه لا يبدأ أبداً"
+      ]
     },
     "2": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "organiza a través de sistemas claros y palabras",
+        "crea estructura a través de sistemas y comunicación clara",
+        "habla de construir más de lo que realmente construye"
+      ],
+      "pt": [
+        "organiza através de sistemas claros e palavras",
+        "cria estrutura através de sistemas e comunicação clara",
+        "fala de construir mais do que realmente constrói"
+      ],
+      "ar": [
+        "ينظم من خلال أنظمة واضحة وكلمات",
+        "يخلق هيكلاً من خلال الأنظمة والتواصل الواضح",
+        "يتحدث عن البناء أكثر مما يبني فعلاً"
+      ]
     },
     "3": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "se siente responsable del bienestar emocional de otros",
+        "carga responsabilidad emocional — a veces más de la que debería",
+        "cuidador impulsado por culpa que no puede poner límites"
+      ],
+      "pt": [
+        "se sente responsável pelo bem-estar emocional dos outros",
+        "carrega responsabilidade emocional — às vezes mais do que deveria",
+        "cuidador movido por culpa que não consegue estabelecer limites"
+      ],
+      "ar": [
+        "يشعر بالمسؤولية عن رفاهية الآخرين العاطفية",
+        "يحمل مسؤولية عاطفية — أحياناً أكثر مما يجب",
+        "راعٍ مدفوع بالذنب لا يستطيع وضع حدود"
+      ]
     },
     "4": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "navegando una relación complicada con ser visto",
+        "lucha con ser visto — quiere reconocimiento pero lo encuentra incómodo",
+        "anhela atención y se castiga por quererla"
+      ],
+      "pt": [
+        "navegando uma relação complicada com ser visto",
+        "luta com ser visto — quer reconhecimento mas acha desconfortável",
+        "anseia atenção e se pune por querê-la"
+      ],
+      "ar": [
+        "يتنقل في علاقة معقدة مع الظهور",
+        "يعاني من الظهور — يريد الاعتراف لكنه يجده غير مريح",
+        "يتوق للاهتمام ويعاقب نفسه لرغبته فيه"
+      ]
     },
     "5": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "construye con precisión y paciencia",
+        "construye cuidadosa y precisamente — confía en el proceso sobre la inspiración",
+        "perfeccionista que no termina nada porque nada es suficientemente perfecto"
+      ],
+      "pt": [
+        "constrói com precisão e paciência",
+        "constrói cuidadosa e precisamente — confia no processo sobre a inspiração",
+        "perfeccionista que não termina nada porque nada é perfeito o suficiente"
+      ],
+      "ar": [
+        "يبني بدقة وصبر",
+        "يبني بعناية ودقة — يثق بالعملية فوق الإلهام",
+        "كمالي لا ينهي شيئاً لأن لا شيء مثالي بما يكفي"
+      ]
     },
     "6": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "aborda el compromiso con verdadera seriedad",
+        "trata los compromisos como serios — no toma las relaciones a la ligera",
+        "hace que las relaciones se sientan como obligaciones"
+      ],
+      "pt": [
+        "aborda compromisso com verdadeira seriedade",
+        "trata compromissos como sérios — não leva relacionamentos levianamente",
+        "faz relacionamentos parecerem obrigações"
+      ],
+      "ar": [
+        "يتعامل مع الالتزام بجدية حقيقية",
+        "يعامل الالتزامات بجدية — لا يستخف بالعلاقات",
+        "يجعل العلاقات تبدو كواجبات"
+      ]
     },
     "7": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "carga algo pesado y lo procesa privadamente",
+        "carga algo pesado — lo procesa lenta y privadamente",
+        "interior oscuro que no deja entrar a nadie"
+      ],
+      "pt": [
+        "carrega algo pesado e processa privadamente",
+        "carrega algo pesado — processa devagar e privadamente",
+        "interior escuro que não deixa ninguém entrar"
+      ],
+      "ar": [
+        "يحمل شيئاً ثقيلاً ويعالجه بخصوصية",
+        "يحمل شيئاً ثقيلاً — يعالجه ببطء وبخصوصية",
+        "داخل مظلم لا يسمح لأحد بالدخول"
+      ]
     },
     "8": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "encuentra significado a través de principios y creencias",
+        "encuentra estructura a través de creencias y principios",
+        "ideología rígida disfrazada de sabiduría"
+      ],
+      "pt": [
+        "encontra significado através de princípios e crenças",
+        "encontra estrutura através de crenças e princípios",
+        "ideologia rígida disfarçada de sabedoria"
+      ],
+      "ar": [
+        "يجد معنى من خلال المبادئ والمعتقدات",
+        "يجد هيكلاً من خلال المعتقدات والمبادئ",
+        "أيديولوجية جامدة متنكرة كحكمة"
+      ]
     },
     "9": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "tiene autoridad natural y disciplina",
+        "natural construyendo cosas que duran — la autoridad viene de la disciplina",
+        "controlador — la disciplina se convierte en rigidez"
+      ],
+      "pt": [
+        "tem autoridade natural e disciplina",
+        "natural em construir coisas que duram — autoridade vem da disciplina",
+        "controlador — disciplina se torna rigidez"
+      ],
+      "ar": [
+        "لديه سلطة طبيعية وانضباط",
+        "طبيعي في بناء أشياء تدوم — السلطة تأتي من الانضباط",
+        "متحكم — الانضباط يصبح جموداً"
+      ]
     },
     "10": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "repiensa sistemas y convenciones",
+        "reestructura las cosas diferente de lo esperado — desafía la convención",
+        "derriba cosas sin saber con qué reemplazarlas"
+      ],
+      "pt": [
+        "repensa sistemas e convenções",
+        "reestrutura coisas diferente do esperado — desafia convenção",
+        "derruba coisas sem saber com o que substituir"
+      ],
+      "ar": [
+        "يعيد التفكير في الأنظمة والأعراف",
+        "يعيد هيكلة الأشياء بشكل مختلف عن المتوقع — يتحدى العرف",
+        "يهدم الأشياء بدون معرفة ماذا يضع بدلها"
+      ]
     },
     "11": {
-      "es": null,
-      "pt": null,
-      "ar": null
+      "es": [
+        "siente un peso de responsabilidad más allá de sí mismo",
+        "se siente responsable de cosas más grandes que él mismo",
+        "asume el sufrimiento del mundo y colapsa bajo él"
+      ],
+      "pt": [
+        "sente um peso de responsabilidade além de si mesmo",
+        "se sente responsável por coisas maiores que ele mesmo",
+        "assume o sofrimento do mundo e desmorona sob ele"
+      ],
+      "ar": [
+        "يشعر بثقل مسؤولية أكبر منه",
+        "يشعر بالمسؤولية عن أشياء أكبر منه",
+        "يتحمل معاناة العالم وينهار تحتها"
+      ]
     }
   }
 }
