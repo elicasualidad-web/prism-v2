@@ -302,8 +302,13 @@ export default function Connections() {
                       </div>
                     )}
 
-                    {/* Input */}
+                    {/* Input + Check-in */}
                     <form onSubmit={handleSend} className="flex gap-2 p-3 border-t border-[#EAE5DD]">
+                      {/* Check-in button */}
+                      <button type="button" onClick={() => setNewMsg("Quick pulse: how are we right now? (1-5)")}
+                        className="text-[#8C8882] hover:text-[#6B3FA0] transition-colors p-1.5" title="Send check-in">
+                        <Heart className="w-4 h-4" strokeWidth={1.5} />
+                      </button>
                       <Input value={newMsg} onChange={e => setNewMsg(e.target.value)} placeholder="Type a message..."
                         className="flex-1 bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-sm" />
                       <Button type="submit" disabled={sending || !newMsg.trim()} className="bg-[#2D2A26] text-[#FAF8F4] rounded-lg">
