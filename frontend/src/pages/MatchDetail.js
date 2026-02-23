@@ -590,7 +590,7 @@ function DeeperPatternReader({ dp, nameA, nameB, onClose }) {
             ))}
           </div>
           <div className="p-5 bg-[#E40303]/5 border-l border-[#EAE5DD]">
-            <p className="text-[9px] font-mono uppercase tracking-wider text-[#E40303] mb-3">What breaks</p>
+            <p className="text-[9px] font-mono uppercase tracking-wider text-[#E40303] mb-3">{t('deeper.what_breaks')}</p>
             {dp.what_weakens?.map((s, i) => (
               <p key={i} className="text-sm text-[#2D2A26] mb-2 flex items-start gap-2"><span className="w-1 h-1 rounded-full mt-2 bg-[#E40303] flex-shrink-0" />{s}</p>
             ))}
