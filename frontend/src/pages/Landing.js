@@ -147,34 +147,43 @@ export default function Landing() {
             <LensExplorer />
             <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-5">
               <p className="text-xs font-medium text-[#2D2A26] mb-1">The Deeper Pattern</p>
-              <p className="text-[10px] text-[#8C8882] mb-4">What the engine reveals beneath the numbers.</p>
+              <p className="text-[10px] text-[#8C8882] mb-4">What the 9-layer engine reveals beneath the numbers.</p>
 
               <div className="space-y-4">
-                {/* Attachment example */}
+                {/* Chart-aware mechanism */}
                 <div>
-                  <p className="text-[9px] font-mono uppercase tracking-wider text-[#6B3FA0] mb-1">Attachment</p>
+                  <p className="text-[9px] font-mono uppercase tracking-wider text-[#6A00FF] mb-1">Chart Mechanism</p>
                   <p className="text-sm text-[#2D2A26] leading-relaxed">
-                    "She bonds fast and monitors closeness. He needs space before he can open. Neither is wrong — but the gap creates a loop."
+                    "Capricorn rising — reduces noise to regain internal command. Under load, contains emotion through structure, not avoidance."
                   </p>
-                  <p className="text-[9px] text-[#8C8882] mt-1">Anxious-leaning meets Avoidant-leaning</p>
+                  <p className="text-[9px] text-[#8C8882] mt-1">Derived from ASC + Moon sign + Saturn placement</p>
                 </div>
 
-                {/* Conflict loop example */}
+                {/* Charge × Resilience */}
                 <div>
-                  <p className="text-[9px] font-mono uppercase tracking-wider text-[#FF8C00] mb-1">Conflict loop</p>
+                  <p className="text-[9px] font-mono uppercase tracking-wider text-[#E10098] mb-1">Charge × Resilience</p>
+                  <p className="text-sm text-[#2D2A26] leading-relaxed">
+                    "High voltage, thin container. The ignition is real — but the structure can't hold it yet."
+                  </p>
+                  <p className="text-[9px] text-[#8C8882] mt-1">Charge 72 × Resilience 38 → Build the container before testing limits</p>
+                </div>
+
+                {/* Conflict loop */}
+                <div>
+                  <p className="text-[9px] font-mono uppercase tracking-wider text-[#FF5A00] mb-1">Conflict loop</p>
                   <p className="text-sm text-[#2D2A26] leading-relaxed">
                     "One pursues. The other withdraws. The distance triggers more pursuit. The cycle repeats until someone names it."
                   </p>
-                  <p className="text-[9px] text-[#8C8882] mt-1">Pursuer-Withdrawer pattern</p>
+                  <p className="text-[9px] text-[#8C8882] mt-1">Pursuer-Withdrawer · Friction 61 · Repair delay: High</p>
                 </div>
 
-                {/* Honest truth example */}
+                {/* Honest truth */}
                 <div className="pt-3 border-t border-[#EAE5DD]">
-                  <p className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882] mb-1">The honest truth</p>
+                  <p className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882] mb-1">System read</p>
                   <p className="text-sm text-[#2D2A26] italic leading-relaxed">
-                    "This has real chemistry — but without pacing, intensity replaces depth."
+                    "Volatile chemistry inside a strong container. They can handle the fire — if they stay intentional."
                   </p>
-                  <p className="text-[9px] text-[#8C8882] mt-1">Unique per pair. Not a template.</p>
+                  <p className="text-[9px] text-[#8C8882] mt-1">Generated from 9 indices + structural signature. Unique per pair.</p>
                 </div>
               </div>
             </div>
