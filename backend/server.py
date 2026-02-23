@@ -878,11 +878,11 @@ async def get_compatibility(target_user_id: str, user=Depends(get_current_user),
     # Power dynamic
     pi = pair_idx.get("power_imbalance", 50)
     if pi < 20:
-        power_text = "Even. Neither person dominates. Decisions tend to feel mutual."
+        power_text = _ct(user_lang, "power_dynamic", "even", "Even. Neither person dominates. Decisions tend to feel mutual.")
     elif pi < 40:
-        power_text = "Slight tilt. One person may lead more often, but it's manageable."
+        power_text = _ct(user_lang, "power_dynamic", "slight", "Slight tilt. One person may lead more often, but it's manageable.")
     else:
-        power_text = "Uneven. One person likely sets the emotional temperature. The other adapts to keep peace."
+        power_text = _ct(user_lang, "power_dynamic", "uneven", "Uneven. One person likely sets the emotional temperature. The other adapts to keep peace.")
 
     # What strengthens / weakens
     stab = pair_idx.get("stability", 50)
