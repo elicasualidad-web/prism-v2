@@ -538,6 +538,7 @@ def render_report(
     pair_indices: dict,
     match_type: str,
     tone: str = "direct",
+    lang: str = "en",
 ) -> dict:
     """
     Render the full PRISM interpretation report.
