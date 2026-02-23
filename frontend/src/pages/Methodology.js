@@ -19,7 +19,7 @@ const PLANET_DATA = [
 
 export default function Methodology() {
   const { user } = useAuth();
-  const { t } = useI18n();
+  const { t, tRaw } = useI18n();
   const navigate = useNavigate();
   const [openSection, setOpenSection] = useState(null);
 
