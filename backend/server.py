@@ -409,6 +409,8 @@ async def update_profile(data: ProfileUpdate, user=Depends(get_current_user)):
             existing = await db.users.find_one({"username": uname, "user_id": {"$ne": user["user_id"]}}, {"_id": 0})
             if not existing:
                 updates["username"] = uname
+    if data.tone is not None and data.tone in ("soft", "direct", "brutal"):
+        updates["tone"] = data.tone
 
 @api_router.post("/profile/photos")
 async def add_photo(request: Request, user=Depends(get_current_user)):
