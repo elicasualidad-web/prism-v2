@@ -167,3 +167,8 @@ Pastel palette: Blush #F4B6B6, Peach #F6C8A8, Butter #F6E6A8, Sage #BFD8C1, Sky 
 - Physics compass with heat halos and force lines
 - Story-driven deeper pattern reader with engine mode (polarity axes, loop flow diagrams, mechanics rows, stress toggle)
 - Night mode: warm charcoal (#121418 base, #1A1D22 surface)
+### Session: Feb 23, 2026 — Invite Page Full Translation
+- Backend: Invite endpoint now translates ALL dynamic fields
+- Frontend: All hardcoded strings replaced with t()
+- i18n: All 8 languages have complete invite translations
+
