@@ -259,7 +259,7 @@ export default function Compass() {
                         <Button onClick={handleAddGhost} className="w-full bg-[#2D2A26] text-[#FAF8F4] rounded-lg text-[10px] gap-1.5">
                           <Ghost className="w-3 h-3" /> Create ghost — then share invite
                         </Button>
-                        <p className="text-[8px] text-[#8C8882] text-center">After creating, click the share icon to send them an invite card</p>
+                        <p className="text-[8px] text-[#8C8882] text-center">{t('compass.ghost_hint')}</p>
                       </div>
                     )}
                   </div>
