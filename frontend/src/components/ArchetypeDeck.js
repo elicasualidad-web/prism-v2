@@ -1,7 +1,3 @@
-/**
- * ArchetypeDeck — horizontal carousel of 13 dynamic cards with flip interaction.
- * Replaces the accordion list on the landing page.
- */
 import { useState } from 'react';
 import ArchetypeSymbol from './ArchetypeSymbol';
 import { useI18n } from '../contexts/I18nContext';
