@@ -878,25 +878,25 @@ async def get_compatibility(target_user_id: str, user=Depends(get_current_user))
     if att >= 75 and stab < 45: risks.append("Intensity without grounding — the high is real but the floor is thin.")
     if not risks: risks.append("No major structural risk detected, but all dynamics require ongoing awareness.")
 
-    # Honest truth — now uses charge × resilience
+    # Honest truth — friend who sees clearly
     if activ >= 65 and contain >= 65:
-        honest = f"This is volatile chemistry inside a strong container. {my_name} and {their_name} can handle the fire — if they stay intentional."
+        honest = f"There's real heat here — and enough underneath to hold it. {my_name} and {their_name} don't need to be careful. They need to be intentional."
     elif activ >= 65 and contain < 40:
-        honest = f"The charge between {my_name} and {their_name} is real — but the structure can't hold it yet. Build the container before testing the limits."
+        honest = f"The energy between {my_name} and {their_name} is obvious. Whether it can survive a real test isn't. Build the ground before you test the ceiling."
     elif att >= 70 and stab >= 65 and rep >= 60:
-        honest = f"This has real potential. {my_name} and {their_name} have chemistry that holds — not just sparks that fade."
+        honest = f"This could be the real thing. {my_name} and {their_name} have the pull and the structure. Most people don't get both."
     elif fric >= 55 and rep < 45:
-        honest = f"The tension between {my_name} and {their_name} isn't going away. Without repair skills, it becomes the whole story."
+        honest = f"There's tension between {my_name} and {their_name} that isn't going to resolve on its own. Without naming it, it becomes the whole relationship."
     elif sim >= 80:
-        honest = f"{my_name} and {their_name} are mirrors. That feels easy — until you both avoid the same hard conversation."
+        honest = f"{my_name} and {their_name} understand each other easily. That's a gift — until it means you both avoid the same hard conversation."
     elif att < 40 and stab >= 60:
-        honest = f"This is stable but flat. {my_name} and {their_name} won't break — but they might quietly drift."
+        honest = f"This is solid but quiet. {my_name} and {their_name} won't crash. But they might slowly stop reaching for each other."
     elif contain >= 70 and activ < 30:
-        honest = f"Strong container, low charge. {my_name} and {their_name} have the structure for something deep — but need to light it."
+        honest = f"The foundation is there. The spark isn't. {my_name} and {their_name} have something worth building on — but it needs to be lit, not just maintained."
     elif pi >= 45:
-        honest = f"One of you is doing more work. That's sustainable for a while, but not forever."
+        honest = f"One of you is carrying more than the other. That works for a while. It doesn't work forever."
     else:
-        honest = f"This is a real dynamic — not perfect, not broken. What {my_name} and {their_name} do with it matters more than the numbers."
+        honest = f"This could work. There's enough here. But it won't run on autopilot — it'll need intention from both of you."
 
     # Micro-mechanics — numerical signals for the engine view
     closeness_gap = abs(traits_a.get("BondingDepth", 50) - traits_b.get("BondingDepth", 50))
