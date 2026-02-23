@@ -179,6 +179,44 @@ body::before {
 .dark .prism-shadow-md { box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25); }
 .dark .prism-shadow-lg { box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); }
 
+/* Dark mode: deeper nested overrides */
+.dark .bg-\[\#F6F3ED\]\/80 { background-color: rgba(18, 20, 24, 0.8) !important; }
+.dark .bg-\[\#FAF8F4\]\/80 { background-color: rgba(26, 29, 34, 0.8) !important; }
+.dark .bg-\[\#F6F3ED\]\/50 { background-color: rgba(18, 20, 24, 0.5) !important; }
+.dark .border-\[\#2D2A26\] { border-color: var(--prism-text) !important; }
+.dark .bg-white { background-color: var(--prism-surface) !important; }
+.dark .text-black { color: var(--prism-text) !important; }
+.dark .text-\[\#444\] { color: #999 !important; }
+.dark .text-\[\#555\] { color: #999 !important; }
+.dark .text-\[\#777\] { color: #888 !important; }
+.dark .text-\[\#888\] { color: #777 !important; }
+.dark .bg-\[\#222\] { background-color: #1a1d22 !important; }
+
+/* Dark mode SVG stroke overrides */
+.dark svg[stroke="#EAE5DD"] { stroke: var(--prism-border) !important; }
+.dark line[stroke="#EAE5DD"] { stroke: #2A2E35 !important; }
+.dark polygon[stroke="#EAE5DD"] { stroke: #2A2E35 !important; }
+
+/* Dark mode: fix inline colored backgrounds with opacity */
+.dark [style*="backgroundColor: #FAF8F4"],
+.dark [style*="background-color: #FAF8F4"] { background-color: var(--prism-surface) !important; }
+
+/* Dark mode hover states */
+.dark .hover\:bg-\[\#F4EFE7\]:hover { background-color: var(--prism-muted) !important; }
+.dark .hover\:bg-\[\#EAE5DD\]:hover { background-color: var(--prism-border) !important; }
+
+/* Dark mode ring/focus overrides */
+.dark .ring-1 { --tw-ring-color: var(--prism-border) !important; }
+
+/* Dark mode for specific component patterns */
+.dark .bg-\[\#2D9B2D\]\/5 { background-color: rgba(45, 155, 45, 0.08) !important; }
+.dark .bg-\[\#E40303\]\/5 { background-color: rgba(228, 3, 3, 0.08) !important; }
+.dark .bg-\[\#FF8C00\]\/5 { background-color: rgba(255, 140, 0, 0.08) !important; }
+.dark .bg-\[\#6B3FA0\]\/5 { background-color: rgba(107, 63, 160, 0.08) !important; }
+.dark .bg-\[\#F5C518\]\/8 { background-color: rgba(245, 197, 24, 0.06) !important; }
+.dark .bg-\[\#BFD8C1\]\/10 { background-color: rgba(191, 216, 193, 0.06) !important; }
+.dark .bg-\[\#F4B6B6\]\/10 { background-color: rgba(244, 182, 182, 0.06) !important; }
+
 /* Smooth scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
