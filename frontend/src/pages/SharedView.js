@@ -255,9 +255,9 @@ export default function SharedView() {
                 </div>
                 {r.mechanics && (
                   <div className="flex gap-3 text-[8px] font-mono text-[#8C8882] bg-[#F4EFE7] rounded-lg px-2.5 py-1.5">
-                    <span>Friction <span className="text-[#FF8C00]">{r.mechanics.friction}</span></span>
-                    <span>Repair delay <span className={r.mechanics.repair_delay === 'High' ? 'text-[#E40303]' : 'text-[#2D9B2D]'}>{r.mechanics.repair_delay}</span></span>
-                    <span>Escalation <span className={r.mechanics.escalation_risk === 'High' ? 'text-[#E40303]' : 'text-[#2D9B2D]'}>{r.mechanics.escalation_risk}</span></span>
+                    <span>{t('invite.friction_label')} <span className="text-[#FF8C00]">{r.mechanics.friction}</span></span>
+                    <span>{t('invite.repair_delay_label')} <span className={r.mechanics.repair_delay === 'High' || r.mechanics.repair_delay === 'Alto' ? 'text-[#E40303]' : 'text-[#2D9B2D]'}>{r.mechanics.repair_delay}</span></span>
+                    <span>{t('invite.escalation_label')} <span className={r.mechanics.escalation_risk === 'High' || r.mechanics.escalation_risk === 'Alto' ? 'text-[#E40303]' : 'text-[#2D9B2D]'}>{r.mechanics.escalation_risk}</span></span>
                   </div>
                 )}
               </div>
