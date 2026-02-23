@@ -119,7 +119,7 @@ export default function SharedView() {
       <main className="max-w-2xl mx-auto px-6 py-10">
         {/* Hero */}
         <div className="text-center mb-6 animate-fade-in">
-          <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-4">You've been invited to Prism</p>
+          <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-4">{t('invite.invited_to_prism')}</p>
           <div className="flex items-center justify-center gap-3 mb-3">
             {data.inviter_picture && <img src={data.inviter_picture} alt="" className="w-12 h-12 rounded-full border-2 border-[#EAE5DD]" />}
             <div className="text-left">
@@ -346,14 +346,14 @@ export default function SharedView() {
               className="w-full p-5 rounded-2xl border-2 border-[#2D2A26] bg-[#2D2A26] text-[#FAF8F4] text-left hover:bg-[#2D2A26]/90 transition-colors">
               <div className="flex items-center gap-3 mb-1">
                 <ArrowRight className="w-5 h-5" strokeWidth={1.5} />
-                <span className="text-sm font-medium">Claim & join Prism</span>
-                <span className="ml-auto text-[10px] text-[#FAF8F4]/50">Recommended</span>
+                <span className="text-sm font-medium">{t('invite.claim_join')}</span>
+                <span className="ml-auto text-[10px] text-[#FAF8F4]/50">{t('invite.recommended')}</span>
               </div>
               <p className="text-xs text-[#FAF8F4]/70 ml-8">Create your account, verify your birth data, get full accuracy.</p>
             </button>
           ) : (
             <div className="p-5 rounded-2xl border-2 border-[#2D2A26] bg-[#FAF8F4] animate-fade-in" data-testid="claim-form">
-              <p className="text-sm font-medium text-[#2D2A26] mb-4">Create your Prism account</p>
+              <p className="text-sm font-medium text-[#2D2A26] mb-4">{t('invite.create_account')}</p>
               <div className="space-y-3">
                 <div>
                   <Label className="text-xs text-[#2D2A26] mb-1 block">Username *</Label>
@@ -382,13 +382,13 @@ export default function SharedView() {
                   <div>
                     <Label className="text-xs text-[#2D2A26] mb-1 block">Birth time</Label>
                     <Input type="time" value={regBirthTime} onChange={e => setRegBirthTime(e.target.value)} className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-sm" />
-                    <p className="text-[8px] text-[#8C8882] mt-0.5">Exact time = much more accurate chart</p>
+                    <p className="text-[8px] text-[#8C8882] mt-0.5">{t('invite.birth_time_accuracy')}</p>
                   </div>
                 </div>
                 <div>
                   <button onClick={() => setShowLocPicker(true)} className="w-full flex items-center gap-2 px-3 py-2 rounded-lg border border-[#EAE5DD] bg-[#F6F3ED] text-left text-sm">
                     <MapPin className="w-4 h-4 text-[#8C8882]" strokeWidth={1.5} />
-                    {regLocation?.city ? <span className="text-[#2D2A26]">{regLocation.city}</span> : <span className="text-[#8C8882]">Birth location</span>}
+                    {regLocation?.city ? <span className="text-[#2D2A26]">{regLocation.city}</span> : <span className="text-[#8C8882]">{t('invite.birth_location')}</span>}
                   </button>
                 </div>
                 {regError && <p className="text-xs text-[#E10600]">{regError}</p>}
@@ -403,7 +403,7 @@ export default function SharedView() {
             className="w-full p-5 rounded-2xl border border-[#EAE5DD] bg-[#FAF8F4] text-left hover:border-[#2D2A26]/30 transition-colors">
             <div className="flex items-center gap-3 mb-1">
               <Shield className="w-5 h-5 text-[#1E7FCB]" strokeWidth={1.5} />
-              <span className="text-sm font-medium text-[#2D2A26]">Let them keep it</span>
+              <span className="text-sm font-medium text-[#2D2A26]">{t('invite.let_keep')}</span>
             </div>
             <p className="text-xs text-[#5C5852] ml-8">Consent for {data.inviter_name} to keep your profile. Revokable anytime.</p>
           </button>
@@ -412,7 +412,7 @@ export default function SharedView() {
             className="w-full p-5 rounded-2xl border border-[#EAE5DD] bg-[#FAF8F4] text-left hover:border-[#E10600]/30 transition-colors">
             <div className="flex items-center gap-3 mb-1">
               <Trash2 className="w-5 h-5 text-[#8C8882]" strokeWidth={1.5} />
-              <span className="text-sm font-medium text-[#2D2A26]">Delete completely</span>
+              <span className="text-sm font-medium text-[#2D2A26]">{t('invite.delete_completely')}</span>
             </div>
             <p className="text-xs text-[#5C5852] ml-8">Remove your ghost profile. {data.inviter_name} sees "Deleted by contact."</p>
           </button>
