@@ -325,6 +325,10 @@ async def onboard(data: OnboardingInput, user=Depends(get_current_user)):
     }
     await db.chart_metadata.update_one(
         {"user_id": user["user_id"]}, {"$set": chart_meta}, upsert=True)
+    # Store structural signature
+    sig_doc = {"user_id": user["user_id"], **profile["signature"], "computed_at": now}
+    await db.structural_signatures.update_one(
+        {"user_id": user["user_id"]}, {"$set": sig_doc}, upsert=True)
     return {"ok": True, "forces": profile["forces"]["forces"], "pillars": profile["pillars"]}
 
 @api_router.get("/profile/me")
