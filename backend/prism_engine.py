@@ -398,6 +398,85 @@ def compute_pillars(forces):
     }
 
 
+# ─── STRUCTURAL SIGNATURE ───
+# Per-user layer: element distribution, modality distribution, axis tension, internal tension
+
+SIGN_ELEMENTS = [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3]  # Ari=fire(0), Tau=earth(1), Gem=air(2), Can=water(3), ...
+SIGN_MODALITIES = [0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2]  # Ari=cardinal(0), Tau=fixed(1), Gem=mutable(2), ...
+
+def compute_structural_signature(chart, forces):
+    """Compute the structural signature for a user based on chart + forces."""
+    pf = forces["forces"]
+    d1 = chart["D1"]
+
+    # Element vector — how much force sits in each element
+    element_vec = [0.0, 0.0, 0.0, 0.0]  # fire, earth, air, water
+    for planet in PLANETS:
+        if planet in d1:
+            sign = d1[planet]["sign"]
+            elem = SIGN_ELEMENTS[sign]
+            element_vec[elem] += pf[planet]
+
+    # Normalize to percentages
+    total = sum(element_vec) or 1
+    element_vec = [round(v / total * 100, 1) for v in element_vec]
+
+    # Modality vector — cardinal/fixed/mutable distribution
+    modality_vec = [0.0, 0.0, 0.0]  # cardinal, fixed, mutable
+    for planet in PLANETS:
+        if planet in d1:
+            sign = d1[planet]["sign"]
+            mod = SIGN_MODALITIES[sign]
+            modality_vec[mod] += pf[planet]
+    total_m = sum(modality_vec) or 1
+    modality_vec = [round(v / total_m * 100, 1) for v in modality_vec]
+
+    # Axis delta — House 10 (public/career) vs House 4 (private/home) tension
+    # Approximated by Sun (public expression) vs Moon (private emotional world)
+    axis_delta = round(abs(pf["Sun"] - pf["Moon"]), 1)
+
+    # Internal tension — Mars (drive/aggression) vs Saturn (restraint/structure)
+    internal_tension = round(abs(pf["Mars"] - pf["Saturn"]), 1)
+
+    # Dominant element
+    elem_names = ["fire", "earth", "air", "water"]
+    dominant_element = elem_names[element_vec.index(max(element_vec))]
+
+    # Dominant modality
+    mod_names = ["cardinal", "fixed", "mutable"]
+    dominant_modality = mod_names[modality_vec.index(max(modality_vec))]
+
+    return {
+        "element_vector": element_vec,  # [fire%, earth%, air%, water%]
+        "modality_vector": modality_vec,  # [cardinal%, fixed%, mutable%]
+        "axis_delta": axis_delta,
+        "internal_tension": internal_tension,
+        "dominant_element": dominant_element,
+        "dominant_modality": dominant_modality,
+    }
+
+def compute_element_alignment(sig_a, sig_b):
+    """How aligned are two people's elemental distributions? 0-100."""
+    ev_a = sig_a["element_vector"]
+    ev_b = sig_b["element_vector"]
+    # Cosine-like similarity: sum of min proportions
+    overlap = sum(min(a, b) for a, b in zip(ev_a, ev_b))
+    return round(min(overlap, 100.0), 1)
+
+def compute_modality_alignment(sig_a, sig_b):
+    """How aligned are two people's modality distributions? 0-100."""
+    mv_a = sig_a["modality_vector"]
+    mv_b = sig_b["modality_vector"]
+    overlap = sum(min(a, b) for a, b in zip(mv_a, mv_b))
+    return round(min(overlap, 100.0), 1)
+
+def compute_axis_similarity(sig_a, sig_b):
+    """How similar are the internal axis tensions? 0-100."""
+    delta_diff = abs(sig_a["axis_delta"] - sig_b["axis_delta"])
+    tension_diff = abs(sig_a["internal_tension"] - sig_b["internal_tension"])
+    return round(max(0, 100 - delta_diff - tension_diff), 1)
+
+
 # ─── COMPATIBILITY INDEX ENGINE ───
 
 def compute_compatibility(forces_a, forces_b):
