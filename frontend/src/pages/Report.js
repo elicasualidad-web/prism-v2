@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { api } from '../lib/api';
 import { useI18n } from '../contexts/I18nContext';
+import { useAuth } from '../contexts/AuthContext';
 import Navigation from '../components/Navigation';
 import EmotionalWeather from '../components/EmotionalWeather';
 import PlutchikWheel from '../components/PlutchikWheel';
@@ -12,16 +13,18 @@ export default function Report() {
   const { userId } = useParams();
   const navigate = useNavigate();
   const { t, lang } = useI18n();
+  const { user } = useAuth();
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [weatherMode, setWeatherMode] = useState('good');
 
   useEffect(() => {
+    setLoading(true);
     api.getInterpretation(userId, lang)
       .then(setData)
       .catch(() => navigate('/discover'))
       .finally(() => setLoading(false));
-  }, [userId, lang, navigate]);
+  }, [userId, lang, user?.tone, navigate]); // re-fetch when tone changes
 
   if (loading) return (
     <div className="min-h-screen bg-[#F6F3ED] flex items-center justify-center">
