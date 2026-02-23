@@ -112,6 +112,10 @@
     "read_full": "Leer el patrón completo",
     "synastry_title": "Ver Cartas Juntas — Superposición de Sinastría"
   },
+  "match_profile": {
+    "when_struggles": "Cuando tiene dificultades",
+    "how_to_keep_healthy": "Cómo mantenerlo saludable"
+  },
   "report": {
     "full_report": "Reporte Completo",
     "emotional_weather": "Clima Emocional",
