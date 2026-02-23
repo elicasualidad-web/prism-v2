@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import ArchetypeSymbol from '../components/ArchetypeSymbol';
 import { Button } from '../components/ui/button';
@@ -24,8 +24,9 @@ const LOOP_FLOWS = {
 
 export default function SharedView() {
   const { shareId } = useParams();
+  const [searchParams] = useSearchParams();
   const { login } = useAuth();
-  const { t, lang } = useI18n();
+  const { t, lang, setLang } = useI18n();
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [acting, setActing] = useState(false);
