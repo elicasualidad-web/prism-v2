@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { api } from '../lib/api';
+import { useI18n } from '../contexts/I18nContext';
 import Navigation from '../components/Navigation';
 import { Button } from '../components/ui/button';
 import { ArrowLeft, Users, MessageSquare } from 'lucide-react';
@@ -8,6 +9,7 @@ import { ArrowLeft, Users, MessageSquare } from 'lucide-react';
 export default function CircleDetail() {
   const { circleId } = useParams();
   const navigate = useNavigate();
+  const { t } = useI18n();
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
 

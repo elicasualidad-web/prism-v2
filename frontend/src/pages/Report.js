@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { api } from '../lib/api';
+import { useI18n } from '../contexts/I18nContext';
 import Navigation from '../components/Navigation';
 import EmotionalWeather from '../components/EmotionalWeather';
 import PlutchikWheel from '../components/PlutchikWheel';
@@ -10,6 +11,7 @@ import { ArrowLeft } from 'lucide-react';
 export default function Report() {
   const { userId } = useParams();
   const navigate = useNavigate();
+  const { t } = useI18n();
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [weatherMode, setWeatherMode] = useState('good');

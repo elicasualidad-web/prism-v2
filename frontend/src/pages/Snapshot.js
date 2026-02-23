@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { api } from '../lib/api';
+import { useI18n } from '../contexts/I18nContext';
 import { Copy, ExternalLink } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { toast } from 'sonner';

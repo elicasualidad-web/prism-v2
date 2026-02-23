@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { api } from '../lib/api';
+import { useI18n } from '../contexts/I18nContext';
 import Navigation from '../components/Navigation';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
@@ -22,6 +23,7 @@ const THREAD_TEMPLATES = [
 
 export default function Circles() {
   const { user } = useAuth();
+  const { t } = useI18n();
   const navigate = useNavigate();
   const [circles, setCircles] = useState([]);
   const [loading, setLoading] = useState(true);

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { api } from '../lib/api';
+import { useI18n } from '../contexts/I18nContext';
 import Navigation from '../components/Navigation';
 import PersonCard from '../components/PersonCard';
 import PrismCard from '../components/PrismCard';
@@ -12,6 +13,7 @@ import { toast } from 'sonner';
 
 export default function Dashboard() {
   const { user } = useAuth();
+  const { t } = useI18n();
   const navigate = useNavigate();
   const [profile, setProfile] = useState(null);
   const [dailyMatches, setDailyMatches] = useState([]);

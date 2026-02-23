@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { api } from '../lib/api';
+import { useI18n } from '../contexts/I18nContext';
 import Navigation from '../components/Navigation';
 import CompatibilityRadar from '../components/CompatibilityRadar';
 import EmotionalWeather from '../components/EmotionalWeather';
@@ -22,6 +23,7 @@ const ACCENT_MAP = {
 export default function MatchDetail() {
   const { userId } = useParams();
   const { user } = useAuth();
+  const { t } = useI18n();
   const navigate = useNavigate();
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
