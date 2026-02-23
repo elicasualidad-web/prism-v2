@@ -304,32 +304,41 @@ def compute_mechanism_description(chart, forces, name, tone="direct", lang="en")
     mercury_house_mech = PLANET_HOUSE_MECHANISMS.get("Mercury", {}).get(mercury_house, "")
     mars_house_mech = PLANET_HOUSE_MECHANISMS.get("Mars", {}).get(mars_house, "")
 
-    # Build stress description — friend who sees clearly
+    # Template phrases by language
+    TPL = {
+        "en": {"stress": "When things get hard, {name} {mech}.", "activated": "Under pressure, {mech}.", "energy_drops": "Energy drops under stress — still {mech}, but with less force.", "fallback": "Falls back on what's familiar: {mech}.", "loosens": "Structure loosens when things get heavy — {mech}, but less reliably.", "mentally": "Mentally, {mech}.", "bond": "{name} {mech}.", "core": "At their core: {mech}.", "comm": "Communicates by: {mech}.", "rising": "{lagna} rising. {sun}. When things get hard, {moon}."},
+        "es": {"stress": "Cuando las cosas se ponen difíciles, {name} {mech}.", "activated": "Bajo presión, {mech}.", "energy_drops": "La energía baja bajo estrés — sigue {mech}, pero con menos fuerza.", "fallback": "Vuelve a lo familiar: {mech}.", "loosens": "La estructura se afloja cuando las cosas pesan — {mech}, pero menos confiable.", "mentally": "Mentalmente, {mech}.", "bond": "{name} {mech}.", "core": "En su esencia: {mech}.", "comm": "Comunica: {mech}.", "rising": "Ascendente {lagna}. {sun}. Cuando las cosas se ponen difíciles, {moon}."},
+        "pt": {"stress": "Quando as coisas ficam difíceis, {name} {mech}.", "activated": "Sob pressão, {mech}.", "energy_drops": "A energia cai sob estresse — ainda {mech}, mas com menos força.", "fallback": "Volta ao familiar: {mech}.", "loosens": "A estrutura afrouxa quando as coisas pesam — {mech}, mas menos confiável.", "mentally": "Mentalmente, {mech}.", "bond": "{name} {mech}.", "core": "Na essência: {mech}.", "comm": "Comunica: {mech}.", "rising": "Ascendente {lagna}. {sun}. Quando as coisas ficam difíceis, {moon}."},
+        "ar": {"stress": "عندما تصعب الأمور، {name} {mech}.", "activated": "تحت الضغط، {mech}.", "energy_drops": "الطاقة تنخفض تحت الضغط — لا يزال {mech}، لكن بقوة أقل.", "fallback": "يعود لما هو مألوف: {mech}.", "loosens": "البنية ترتخي عندما تثقل الأمور — {mech}، لكن بأقل موثوقية.", "mentally": "ذهنياً، {mech}.", "bond": "{name} {mech}.", "core": "في جوهره: {mech}.", "comm": "يتواصل بـ: {mech}.", "rising": "طالع {lagna}. {sun}. عندما تصعب الأمور، {moon}."},
+    }
+    tpl = TPL.get(lang, TPL["en"])
+
+    # Build stress description
     stress_lines = []
-    stress_lines.append(f"When things get hard, {name} {moon_mech}.")
+    stress_lines.append(tpl["stress"].format(name=name, mech=moon_mech))
     if pf.get("Mars", 50) > 55:
-        stress_lines.append(f"Under pressure, {mars_mech}.")
+        stress_lines.append(tpl["activated"].format(mech=mars_mech))
     elif pf.get("Mars", 50) < 35:
-        stress_lines.append(f"Energy drops under stress — still {mars_mech}, but with less force.")
+        stress_lines.append(tpl["energy_drops"].format(mech=mars_mech))
     if pf.get("Saturn", 50) > 55:
-        stress_lines.append(f"Falls back on what's familiar: {saturn_mech}.")
+        stress_lines.append(tpl["fallback"].format(mech=saturn_mech))
     elif pf.get("Saturn", 50) < 35:
-        stress_lines.append(f"Structure loosens when things get heavy — {saturn_mech}, but less reliably.")
+        stress_lines.append(tpl["loosens"].format(mech=saturn_mech))
     if mercury_house_mech:
-        stress_lines.append(f"Mentally, {mercury_house_mech}.")
+        stress_lines.append(tpl["mentally"].format(mech=mercury_house_mech))
     descriptions["stress_lines"] = stress_lines[:3]
 
-    # Bonding description — how this person connects
+    # Bonding description
     bonding_lines = []
-    bonding_lines.append(f"{name} {venus_mech}.")
+    bonding_lines.append(tpl["bond"].format(name=name, mech=venus_mech))
     if sun_house_mech:
-        bonding_lines.append(f"At their core: {sun_house_mech}.")
-    bonding_lines.append(f"Communicates by: {mercury_mech}.")
+        bonding_lines.append(tpl["core"].format(mech=sun_house_mech))
+    bonding_lines.append(tpl["comm"].format(mech=mercury_mech))
     descriptions["bonding_lines"] = bonding_lines[:3]
 
-    # Core mechanism — one spoken sentence
+    # Core mechanism
     lagna_name = SIGN_NAMES[lagna]
-    descriptions["core_mechanism"] = f"{lagna_name} rising. {sun_mech}. When things get hard, {moon_mech}."
+    descriptions["core_mechanism"] = tpl["rising"].format(lagna=lagna_name, sun=sun_mech, moon=moon_mech)
 
     return descriptions
 
