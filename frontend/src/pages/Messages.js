@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { api } from '../lib/api';
 import Navigation from '../components/Navigation';
@@ -9,6 +9,7 @@ import { ArrowLeft, Send } from 'lucide-react';
 
 export default function Messages() {
   const { conversationId } = useParams();
+  const [searchParams] = useSearchParams();
   const { user } = useAuth();
   const navigate = useNavigate();
   const [conversations, setConversations] = useState([]);
@@ -17,6 +18,16 @@ export default function Messages() {
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
   const messagesEnd = useRef(null);
+
+  // Auto-start conversation if ?to=userId
+  useEffect(() => {
+    const toUserId = searchParams.get('to');
+    if (toUserId && !conversationId) {
+      api.startConversation(toUserId).then(r => {
+        navigate(`/messages/${r.conversation_id}`, { replace: true });
+      }).catch(() => {});
+    }
+  }, [searchParams, conversationId, navigate]);
 
   useEffect(() => {
     api.getConversations().then(setConversations).finally(() => setLoading(false));
