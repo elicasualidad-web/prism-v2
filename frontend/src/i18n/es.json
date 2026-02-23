@@ -61,7 +61,12 @@
     "save": "Guardar",
     "sign_out": "Cerrar Sesión",
     "privacy_title": "Privacidad y Datos",
-    "privacy_desc": "Tus datos de nacimiento están cifrados en reposo (AES-256) y nunca se comparten."
+    "privacy_desc": "Tus datos de nacimiento están cifrados en reposo (AES-256) y nunca se comparten.",
+    "discovery_mode": "Modo de Descubrimiento",
+    "exposure": "Visibilidad",
+    "change_password": "Cambiar Contraseña",
+    "blocked_users": "Usuarios Bloqueados",
+    "no_blocked": "No has bloqueado a nadie."
   },
   "indices": {
     "attraction": "Atracción",
