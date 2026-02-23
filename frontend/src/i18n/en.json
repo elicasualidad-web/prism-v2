@@ -254,7 +254,27 @@
     "who_carries": "Who carries it",
     "honest_read": "The honest read",
     "system_read": "System Read",
-    "weather_note": "When the weather shifts, that's often the moment to check in. Not to fix — just to notice."
+    "weather_note": "When the weather shifts, that's often the moment to check in. Not to fix — just to notice.",
+    "safety": "Safety",
+    "chemistry": "Chemistry",
+    "long_term": "Long-term",
+    "recovery": "Recovery"
+  },
+  "emotions": {
+    "joy": "joy", "trust": "trust", "fear": "fear", "surprise": "surprise",
+    "sadness": "sadness", "disgust": "disgust", "anger": "anger", "anticipation": "anticipation",
+    "dyads": {
+      "love": "love", "submission": "submission", "awe": "awe", "disapproval": "disapproval",
+      "remorse": "remorse", "contempt": "contempt", "aggressiveness": "aggressiveness", "optimism": "optimism"
+    },
+    "feels_like": "Feels like",
+    "grounded_in": "grounded in",
+    "and": "and",
+    "shifts_toward": "Shifts toward",
+    "driven_by": "driven by",
+    "tends_to_rise": "tends to rise",
+    "alongside": "alongside"
+  },
   },
   "connections_page": {
     "title": "Messages",
