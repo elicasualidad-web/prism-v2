@@ -60,7 +60,7 @@ export default function Dashboard() {
         <div className="flex items-center justify-between mb-10 animate-fade-in">
           <div>
             <h1 className="text-4xl md:text-5xl font-light text-[#2D2A26] tracking-tight">
-              Welcome back{user?.display_name ? `, ${user.display_name.split(' ')[0]}` : ''}
+              {t('dashboard.welcome', { name: user?.display_name?.split(' ')[0] || '' })}
             </h1>
             <p className="text-[#5C5852] mt-2">Here's what your profile says about how you connect.</p>
           </div>
