@@ -631,7 +631,7 @@ def render_report(
         "low_signal": "low_signal",
     }
     capstone_key = capstone_key_map.get(loop_type, "low_signal")
-    capstone_opts = _LIB["core_polarity"]["capstone"].get(capstone_key, [])
+    capstone_opts = LIB["core_polarity"]["capstone"].get(capstone_key, [])
     capstone = _pick_one(capstone_opts, _make_seed(seed_base, "core_polarity", "capstone"))
 
     section_core = {
