@@ -807,6 +807,7 @@ async def get_compatibility(target_user_id: str, user=Depends(get_current_user))
         "target_forces": forces_b["forces"],
         "indices": compat["indices"],
         "match": compat["match"],
+        "match_display": t_match_type(compat["match"]["primary_match_type"], user_lang),
         "match_info": match_info,
         "secondary_info": secondary_info if secondary_info else None,
         "all_match_info": {name: desc for name, desc in MATCH_TYPE_DESCRIPTIONS.items()},
