@@ -600,7 +600,7 @@ function DeeperPatternReader({ dp, nameA, nameB, onClose }) {
         {/* ─── HONEST TRUTH — system output ─── */}
         <div className="mb-16">
           <div className="w-full h-px bg-[#2D2A26]/10 mb-8" />
-          <p className="text-[8px] font-mono uppercase tracking-[0.4em] text-[#8C8882] text-center mb-4">System Read</p>
+          <p className="text-[8px] font-mono uppercase tracking-[0.4em] text-[#8C8882] text-center mb-4">{t('deeper.system_read')}</p>
           <p className="text-center text-2xl font-light text-[#2D2A26] leading-relaxed max-w-md mx-auto mb-6">
             {dp.honest_truth}
           </p>
