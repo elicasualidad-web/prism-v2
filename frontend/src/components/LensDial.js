@@ -34,14 +34,14 @@ export default function LensDial({ active, onChange, scores, forces, showPanel =
   const hasScores = scores && typeof score === 'number';
   const isHigh = score >= 60;
   const examples = isHigh ? lens.examples.high : lens.examples.low;
-  const pos = CORNERS[active];
+  const pos = INNER[active];
 
   return (
     <div data-testid="lens-dial">
       {/* Triangle selector */}
-      <div className="relative mx-auto" style={{ width: 200, height: 180 }} data-testid="lens-triangle">
+      <div className="relative mx-auto" style={{ width: 220, height: 200 }} data-testid="lens-triangle">
         {/* Triangle shape — SVG */}
-        <svg viewBox="0 0 100 90" className="absolute inset-0 w-full h-full">
+        <svg viewBox="0 0 100 90" className="absolute" style={{ left: 10, top: 15, width: 200, height: 170 }}>
           {/* Triangle outline */}
           <polygon
             points="50,5 5,85 95,85"
@@ -57,23 +57,32 @@ export default function LensDial({ active, onChange, scores, forces, showPanel =
             fill={lens.color + '08'}
             stroke="none"
           />
-          {/* Connection lines from indicator to corners */}
+          {/* Connection lines from indicator to other inner positions */}
           {LENS_KEYS.filter(k => k !== active).map(k => {
-            const c = CORNERS[k];
+            const c = INNER[k];
             return (
               <line key={k} x1={pos.x} y1={pos.y} x2={c.x} y2={c.y}
                 stroke="currentColor" className="text-[#EAE5DD]" strokeWidth="0.8" strokeDasharray="3,3" />
             );
           })}
+          {/* Small dots at each inner position */}
+          {LENS_KEYS.map(k => {
+            const c = INNER[k];
+            const l = LENS_DATA[k];
+            const isAct = active === k;
+            return isAct ? null : (
+              <circle key={k} cx={c.x} cy={c.y} r="3" fill={l.color + '30'} stroke={l.color + '50'} strokeWidth="0.5" />
+            );
+          })}
           {/* Active indicator — animated circle */}
           <circle
-            cx={pos.x} cy={pos.y} r="6"
+            cx={pos.x} cy={pos.y} r="7"
             fill={lens.color}
             className="transition-all duration-500 ease-out"
-            style={{ filter: `drop-shadow(0 0 6px ${lens.color}50)` }}
+            style={{ filter: `drop-shadow(0 0 8px ${lens.color}50)` }}
           />
           <circle
-            cx={pos.x} cy={pos.y} r="3"
+            cx={pos.x} cy={pos.y} r="3.5"
             fill="white"
             className="transition-all duration-500 ease-out"
           />
