@@ -230,8 +230,8 @@ export default function SharedView() {
                 </div>
                 {r.mechanics && (
                   <div className="flex gap-3 text-[8px] font-mono text-[#8C8882] bg-[#F4EFE7] rounded-lg px-2.5 py-1.5 mt-4">
-                    <span>Gap <span className="text-[#2D2A26]">{r.mechanics.closeness_gap}</span></span>
-                    <span>Autonomy <span className="text-[#2D2A26]">{r.mechanics.autonomy_gap}</span></span>
+                    <span>{t('invite.gap_label')} <span className="text-[#2D2A26]">{r.mechanics.closeness_gap}</span></span>
+                    <span>{t('invite.autonomy_label')} <span className="text-[#2D2A26]">{r.mechanics.autonomy_gap}</span></span>
                   </div>
                 )}
               </div>
