@@ -71,12 +71,12 @@ export default function Methodology() {
         <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 md:p-8 prism-shadow mb-8 animate-fade-in-delay-1">
           <div className="flex items-center gap-3 mb-4">
             <div className="w-2 h-8 rounded-full bg-[#6A00FF]" />
-            <h2 className="text-lg font-medium text-[#2D2A26]">The Core Premise</h2>
+            <h2 className="text-lg font-medium text-[#2D2A26]">{t('methodology.core_premise')}</h2>
           </div>
           <div className="space-y-3 text-sm text-[#5C5852] leading-relaxed">
-            <p>Jyotish models planetary positions at the exact moment and location of birth as a <strong>geometric signature</strong> — a fixed configuration that maps to behavioral tendencies.</p>
-            <p>This is not "planets cause behavior." It's: <strong>"the astronomical configuration at birth correlates with a deterministic set of behavioral force vectors."</strong></p>
-            <p>Prism extracts these vectors, normalizes them into 0–100 force values, computes structural signatures, and runs 9-index compatibility mathematics. The astrology is the <em>input layer</em>. The output is pure mechanics.</p>
+            <p>{t('methodology.core_text1')}</p>
+            <p>{t('methodology.core_text2')}</p>
+            <p>{t('methodology.core_text3')}</p>
           </div>
         </div>
 
