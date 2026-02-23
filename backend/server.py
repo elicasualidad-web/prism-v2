@@ -896,23 +896,23 @@ async def get_compatibility(target_user_id: str, user=Depends(get_current_user),
     contain = pair_idx.get("resilience", 50)
 
     strengths = []
-    if stab >= 65: strengths.append("Strong structural stability — you don't shake easily.")
-    if rep >= 65: strengths.append("Good repair — you find your way back after conflict.")
-    if sim >= 70: strengths.append("High similarity — you understand each other without explaining.")
-    if align >= 65: strengths.append("Aligned futures — you're heading in the same direction.")
-    if att >= 70 and fric < 40: strengths.append("Strong pull with low friction — rare and valuable.")
-    if contain >= 65: strengths.append("High resilience — this dynamic can absorb pressure without cracking.")
-    if activ >= 60 and contain >= 60: strengths.append("High charge meets high resilience — electric but structurally sound.")
-    if not strengths: strengths.append("The foundation exists, but it needs intentional attention to hold.")
+    if stab >= 65: strengths.append(_ct(user_lang, "strengths", "stability", "Strong structural stability — you don't shake easily."))
+    if rep >= 65: strengths.append(_ct(user_lang, "strengths", "repair", "Good repair — you find your way back after conflict."))
+    if sim >= 70: strengths.append(_ct(user_lang, "strengths", "similarity", "High similarity — you understand each other without explaining."))
+    if align >= 65: strengths.append(_ct(user_lang, "strengths", "alignment", "Aligned futures — you're heading in the same direction."))
+    if att >= 70 and fric < 40: strengths.append(_ct(user_lang, "strengths", "pull_low_friction", "Strong pull with low friction — rare and valuable."))
+    if contain >= 65: strengths.append(_ct(user_lang, "strengths", "resilience", "High resilience — this dynamic can absorb pressure without cracking."))
+    if activ >= 60 and contain >= 60: strengths.append(_ct(user_lang, "strengths", "charge_resilience", "High charge meets high resilience — electric but structurally sound."))
+    if not strengths: strengths.append(_ct(user_lang, "strengths", "fallback", "The foundation exists, but it needs intentional attention to hold."))
 
     risks = []
-    if fric >= 55: risks.append("Friction runs high — small triggers escalate if unchecked.")
-    if rep < 40: risks.append("Repair is slow — unresolved tension accumulates over time.")
-    if pi >= 40: risks.append("Power imbalance — one person carries more emotional weight.")
-    if sim >= 75 and fric < 25: risks.append("Too comfortable — avoidance can hide under easy agreement.")
-    if activ >= 65 and contain < 40: risks.append("High charge, low resilience — the charge has nowhere safe to go.")
-    if att >= 75 and stab < 45: risks.append("Intensity without grounding — the high is real but the floor is thin.")
-    if not risks: risks.append("No major structural risk detected, but all dynamics require ongoing awareness.")
+    if fric >= 55: risks.append(_ct(user_lang, "risks", "friction", "Friction runs high — small triggers escalate if unchecked."))
+    if rep < 40: risks.append(_ct(user_lang, "risks", "repair", "Repair is slow — unresolved tension accumulates over time."))
+    if pi >= 40: risks.append(_ct(user_lang, "risks", "power", "Power imbalance — one person carries more emotional weight."))
+    if sim >= 75 and fric < 25: risks.append(_ct(user_lang, "risks", "comfortable", "Too comfortable — avoidance can hide under easy agreement."))
+    if activ >= 65 and contain < 40: risks.append(_ct(user_lang, "risks", "charge_no_resilience", "High charge, low resilience — the charge has nowhere safe to go."))
+    if att >= 75 and stab < 45: risks.append(_ct(user_lang, "risks", "intensity_no_ground", "Intensity without grounding — the high is real but the floor is thin."))
+    if not risks: risks.append(_ct(user_lang, "risks", "fallback", "No major structural risk detected, but all dynamics require ongoing awareness."))
 
     # Honest truth — friend who sees clearly
     if activ >= 65 and contain >= 65:
