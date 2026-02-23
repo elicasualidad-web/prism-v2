@@ -132,7 +132,7 @@ export default function MatchDetail() {
                       ? <AlertTriangle className="w-3 h-3 text-[#E10600]" strokeWidth={1.5} />
                       : <Clock className="w-3 h-3 text-[#FF5A00]" strokeWidth={1.5} />}
                     <span className="text-xs" style={{ color: target_user.time_accuracy === 'unknown' ? '#E40303' : '#FF8C00' }}>
-                      {target_user.time_accuracy === 'unknown' ? 'Unknown birth time — readings are approximate' : 'Estimated birth time — slight variation possible'}
+                      {target_user.time_accuracy === 'unknown' ? t('match_detail.time_unknown') : t('match_detail.time_estimated')}
                     </span>
                   </div>
                 )}
