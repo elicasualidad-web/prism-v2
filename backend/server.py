@@ -1476,6 +1476,25 @@ async def get_interpretation(target_user_id: str, user=Depends(get_current_user)
     forces_a = {p: my_forces.get(p, 50) for p in PLANETS}
     forces_b = {p: target_forces.get(p, 50) for p in PLANETS}
 
+    # Load chart data for mechanism-level interpretation
+    my_birth = await db.birth_data.find_one({"user_id": user["user_id"]}, {"_id": 0})
+    target_birth = await db.birth_data.find_one({"user_id": target_user_id}, {"_id": 0})
+    chart_a = None
+    chart_b = None
+    try:
+        if my_birth:
+            bd = decrypt_birth_data(my_birth)
+            from prism_engine import compute_chart
+            chart_a = compute_chart(bd["birth_date"], bd.get("birth_time", "12:00"), bd.get("timezone", "UTC"), float(bd.get("latitude", 0)), float(bd.get("longitude", 0)))
+    except Exception:
+        pass
+    try:
+        if target_birth:
+            bd = decrypt_birth_data(target_birth)
+            chart_b = compute_chart(bd["birth_date"], bd.get("birth_time", "12:00"), bd.get("timezone", "UTC"), float(bd.get("latitude", 0)), float(bd.get("longitude", 0)))
+    except Exception:
+        pass
+
     # Compute compatibility for match type
     fa = {"forces": forces_a}
     fb = {"forces": forces_b}
@@ -1485,6 +1504,7 @@ async def get_interpretation(target_user_id: str, user=Depends(get_current_user)
         "user_id": user["user_id"],
         "display_name": user.get("display_name", user.get("name", "")),
         "planet_force": forces_a,
+        "chart": chart_a,
         "pillars": {
             "intimacy": my_pillars.get("intimacy_index", 50) if my_pillars else 50,
             "friendship": my_pillars.get("friendship_index", 50) if my_pillars else 50,
