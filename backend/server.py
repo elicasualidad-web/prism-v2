@@ -103,6 +103,8 @@ class ProfileUpdate(BaseModel):
     primary_mode: Optional[str] = None
     exposure_level: Optional[str] = None
     bio: Optional[str] = None
+    interests: Optional[List[str]] = None
+    picture: Optional[str] = None  # profile picture URL
 
 class ConnectionRequest(BaseModel):
     target_user_id: str
