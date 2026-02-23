@@ -269,7 +269,7 @@ export default function Compass() {
               {/* People drawer */}
               <details className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl prism-shadow">
                 <summary className="px-3 py-2 text-[10px] font-mono uppercase tracking-wider text-[#8C8882] cursor-pointer">People ({members.length})</summary>
-                <div className="px-3 pb-3 max-h-60 overflow-auto space-y-1">
+                <div className="px-3 pb-3 max-h-72 overflow-auto space-y-1.5">
                   {members.map(m => {
                     const roleInfo = ROLES.find(r => r.value === m.role) || ROLES[2];
                     const isSel = selected.includes(m.member_id);
@@ -287,22 +287,35 @@ export default function Compass() {
                       );
                     }
                     return (
-                      <div key={m.member_id} className={`flex items-center gap-1.5 py-1 px-1 rounded transition-colors ${isSel ? 'bg-[#2D2A26]/5' : ''}`}>
-                        <button onClick={() => toggleSelect(m.member_id)} className={`w-6 h-6 rounded-full flex items-center justify-center text-[8px] font-bold flex-shrink-0 transition-all ${m.is_ghost ? 'border-2 border-dashed' : 'border'}`}
-                          style={{ borderColor: isSel ? '#2D2A26' : roleInfo.color, backgroundColor: isSel ? '#2D2A26' : '#F4EFE7', color: isSel ? '#FAF8F4' : '#8C8882' }}>
-                          {m.display_name?.charAt(0)}
-                        </button>
-                        <div className="flex-1 min-w-0">
-                          <p className="text-[10px] font-medium text-[#2D2A26] truncate">{m.display_name}</p>
-                          <p className="text-[8px] text-[#8C8882]">{roleInfo.label}{m.match_type ? ` · ${m.match_type}` : ''}</p>
-                        </div>
-                        {m.is_ghost && (
-                          <div className="flex gap-0.5">
-                            <button onClick={() => { setEditingId(m.member_id); setEditData({ name: m.display_name, birth_date: m.birth_date || '', birth_time: m.birth_time || '', role: m.role }); }} className="text-[#8C8882] hover:text-[#2D2A26] p-0.5"><Pencil className="w-2.5 h-2.5" strokeWidth={1.5} /></button>
-                            <button onClick={async () => { const r = await api.inviteGhost(activeDeck, m.member_id); await navigator.clipboard.writeText(`${window.location.origin}/invite/${r.invite_id}`); toast.success('Link copied'); }} className="text-[#1E7FCB] p-0.5"><Send className="w-2.5 h-2.5" strokeWidth={1.5} /></button>
+                      <div key={m.member_id} className={`rounded-lg transition-colors ${isSel ? 'bg-[#2D2A26]/5' : ''}`}>
+                        <div className="flex items-center gap-1.5 py-1 px-1">
+                          <button onClick={() => toggleSelect(m.member_id)} className={`w-6 h-6 rounded-full flex items-center justify-center text-[8px] font-bold flex-shrink-0 transition-all ${m.is_ghost ? 'border-2 border-dashed' : 'border'}`}
+                            style={{ borderColor: isSel ? '#2D2A26' : roleInfo.color, backgroundColor: isSel ? '#2D2A26' : '#F4EFE7', color: isSel ? '#FAF8F4' : '#8C8882' }}>
+                            {m.display_name?.charAt(0)}
+                          </button>
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center gap-1">
+                              <p className="text-[10px] font-medium text-[#2D2A26] truncate">{m.display_name}</p>
+                              {m.is_ghost && <span className="text-[7px] font-mono bg-[#EAE5DD] text-[#8C8882] px-1 rounded uppercase tracking-wide flex-shrink-0">not on prism</span>}
+                            </div>
+                            <p className="text-[8px] text-[#8C8882]">{roleInfo.label}{m.match_type ? ` · ${m.match_type}` : ''}</p>
                           </div>
+                          <div className="flex gap-0.5 flex-shrink-0">
+                            {m.is_ghost && <button onClick={() => { setEditingId(m.member_id); setEditData({ name: m.display_name, birth_date: m.birth_date || '', birth_time: m.birth_time || '', role: m.role }); }} className="text-[#8C8882] hover:text-[#2D2A26] p-0.5"><Pencil className="w-2.5 h-2.5" strokeWidth={1.5} /></button>}
+                            <button onClick={() => handleRemove(m.member_id)} className="text-[#8C8882] hover:text-[#E40303] p-0.5"><X className="w-2.5 h-2.5" strokeWidth={1.5} /></button>
+                          </div>
+                        </div>
+                        {/* Ghost invite CTA — visible row */}
+                        {m.is_ghost && (
+                          <button
+                            onClick={() => handleInviteGhost(m.member_id)}
+                            className="mx-1 mb-1.5 w-[calc(100%-8px)] flex items-center justify-center gap-1.5 py-1.5 rounded-lg bg-[#2D2A26] text-[#FAF8F4] text-[9px] font-medium hover:bg-[#2D2A26]/90 transition-all"
+                            data-testid={`invite-ghost-${m.member_id}`}
+                          >
+                            <Share2 className="w-2.5 h-2.5" strokeWidth={2} />
+                            Copy invite link
+                          </button>
                         )}
-                        <button onClick={() => handleRemove(m.member_id)} className="text-[#8C8882] hover:text-[#E40303] p-0.5"><X className="w-2.5 h-2.5" strokeWidth={1.5} /></button>
                       </div>
                     );
                   })}
