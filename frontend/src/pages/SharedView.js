@@ -246,7 +246,7 @@ export default function SharedView() {
                 <p className="text-xs text-[#5C5852] mb-3">{r.loop_desc}</p>
                 {/* Flow diagram */}
                 <div className="flex items-center gap-0 mb-3 overflow-x-auto">
-                  {(r.flow_steps || tRaw(`lens.friendship.ex_high`) && LOOP_FLOWS[r.loop_type] || LOOP_FLOWS.low_signal).map((step, i, arr) => (
+                  {(r.flow_steps || LOOP_FLOWS[r.loop_type] || LOOP_FLOWS.low_signal).map((step, i, arr) => (
                     <div key={i} className="flex items-center flex-shrink-0">
                       <span className="px-2 py-1 rounded text-[8px] bg-[#F4EFE7] text-[#2D2A26]">{step}</span>
                       {i < arr.length - 1 && <span className="text-[#8C8882] mx-0.5 text-[9px]">→</span>}
