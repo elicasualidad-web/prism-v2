@@ -356,7 +356,7 @@ function PhysicsMap({ members, positions, pairs, selected, onSelect, center, str
       <svg viewBox={`0 0 ${size} ${size}`} className="absolute inset-0 w-full h-full">
         {/* Subtle radial grid */}
         {[0.25, 0.5, 0.75, 1.0].map((r, i) => (
-          <circle key={i} cx={cx} cy={cy} r={(size / 2 - 20) * r} fill="none" stroke="#EAE5DD" strokeWidth="0.3" opacity="0.5" />
+          <circle key={i} cx={cx} cy={cy} r={(size / 2 - 20) * r} fill="none" stroke="currentColor" className="text-[#EAE5DD]" strokeWidth="0.3" opacity="0.5" />
         ))}
 
         {/* Ambient connection lines (very faint, always visible) */}
