@@ -53,7 +53,14 @@ Prism is a relationship intelligence platform. It takes birth data, runs it thro
 
 ## What's Been Implemented
 
-### Session: Feb 23, 2026 — i18n Deep Fix (Round 2)
+### Session: Feb 23, 2026 — i18n P2: Full Body Content Translation
+- **Created `library_translations.json`**: ~130 Spanish translations covering all 10 report sections (friction_pattern, loops, attraction, make_it_work, breaks_it, core_polarity, power_dynamic, honest_read, one_line_truth, persona)
+- **interpretation.py**: `_get_lib(lang)` merges translations at render time; charge_resilience descriptions use translation dict; scores use `_t_score()`; `_build_attachment_line` accepts `lang`
+- **EmotionalWeather.js**: Now uses `t()` for "When things feel good" / "When things get tense" labels
+- **All body text now translated**: friction pattern steps, attraction bullets, make/break bullets, power dynamic, honest read, one-line truth, charge×resilience descriptions, score values
+- **Backend verified**: All sections return Spanish when `?lang=es` passed (curl tested)
+
+
 - **Root cause fixed**: Frontend never passed current UI language to API calls — backend always read from DB (out of sync with UI state)
 - **API calls now pass `?lang=`**: Discover, MatchDetail (compatibility), Report (interpretation) all pass current `lang` from I18nContext
 - **Immediate language switching**: Changing language in Settings immediately re-fetches all page data in new language (no save required)
