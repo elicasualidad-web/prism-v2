@@ -45,8 +45,20 @@ export function AuthProvider({ children }) {
     window.location.href = '/';
   };
 
+  const refreshUser = useCallback(async () => {
+    try {
+      const res = await fetch(`${API}/auth/me`, { credentials: 'include' });
+      if (res.ok) {
+        const data = await res.json();
+        setUser(data);
+        return data;
+      }
+    } catch {}
+    return null;
+  }, []);
+
   return (
-    <AuthContext.Provider value={{ user, setUser, loading, login, logout, checkAuth }}>
+    <AuthContext.Provider value={{ user, setUser, loading, login, logout, checkAuth, refreshUser }}>
       {children}
     </AuthContext.Provider>
   );
