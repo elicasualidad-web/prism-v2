@@ -248,22 +248,22 @@ export default function MatchDetail() {
           {/* Emotional Weather — feeling language, no numbers */}
           {data.plutchik && (
             <div className="mt-4 pt-4 border-t border-[#EAE5DD]">
-              <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-2">Emotional Weather</p>
+              <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-2">{t('match_detail.emotional_weather')}</p>
               <div className="grid md:grid-cols-2 gap-3">
                 <div>
                   <p className="text-xs text-[#5C5852]">
-                    <span className="text-[#8C8882]">When it's working: </span>
+                    <span className="text-[#8C8882]">{t('match_detail.when_working')} </span>
                     {data.plutchik.good_state?.dyads?.[0]
-                      ? `Feels like ${data.plutchik.good_state.dyads[0][0]} — grounded in ${data.plutchik.good_state.top?.[0]?.[0]} and ${data.plutchik.good_state.top?.[1]?.[0]}.`
-                      : `Dominant feeling: ${data.plutchik.good_state?.top?.[0]?.[0]} and ${data.plutchik.good_state?.top?.[1]?.[0]}.`}
+                      ? `${t('emotions.feels_like')} ${t('emotions.dyads.' + data.plutchik.good_state.dyads[0][0], {defaultValue: data.plutchik.good_state.dyads[0][0]})} — ${t('emotions.grounded_in')} ${t('emotions.' + data.plutchik.good_state.top?.[0]?.[0], {defaultValue: data.plutchik.good_state.top?.[0]?.[0]})} ${t('emotions.and')} ${t('emotions.' + data.plutchik.good_state.top?.[1]?.[0], {defaultValue: data.plutchik.good_state.top?.[1]?.[0]})}.`
+                      : `${t('emotions.' + data.plutchik.good_state?.top?.[0]?.[0], {defaultValue: data.plutchik.good_state?.top?.[0]?.[0]})} ${t('emotions.tends_to_rise')}${data.plutchik.good_state?.top?.[1]?.[0] ? `, ${t('emotions.alongside')} ${t('emotions.' + data.plutchik.good_state.top[1][0], {defaultValue: data.plutchik.good_state.top[1][0]})}` : ''}.`}
                   </p>
                 </div>
                 <div>
                   <p className="text-xs text-[#5C5852]">
-                    <span className="text-[#8C8882]">Under stress: </span>
+                    <span className="text-[#8C8882]">{t('match_detail.under_stress_label')} </span>
                     {data.plutchik.stress_state?.dyads?.[0]
-                      ? `Shifts toward ${data.plutchik.stress_state.dyads[0][0]} — driven by ${data.plutchik.stress_state.top?.[0]?.[0]}.`
-                      : `${data.plutchik.stress_state?.top?.[0]?.[0]} tends to rise${data.plutchik.stress_state?.top?.[1]?.[0] ? `, alongside ${data.plutchik.stress_state.top[1][0]}` : ''}.`}
+                      ? `${t('emotions.shifts_toward')} ${t('emotions.dyads.' + data.plutchik.stress_state.dyads[0][0], {defaultValue: data.plutchik.stress_state.dyads[0][0]})} — ${t('emotions.driven_by')} ${t('emotions.' + data.plutchik.stress_state.top?.[0]?.[0], {defaultValue: data.plutchik.stress_state.top?.[0]?.[0]})}.`
+                      : `${t('emotions.' + data.plutchik.stress_state?.top?.[0]?.[0], {defaultValue: data.plutchik.stress_state?.top?.[0]?.[0]})} ${t('emotions.tends_to_rise')}${data.plutchik.stress_state?.top?.[1]?.[0] ? `, ${t('emotions.alongside')} ${t('emotions.' + data.plutchik.stress_state.top[1][0], {defaultValue: data.plutchik.stress_state.top[1][0]})}` : ''}.`}
                   </p>
                 </div>
               </div>
