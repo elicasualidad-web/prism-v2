@@ -961,6 +961,9 @@ async def get_compatibility(target_user_id: str, user=Depends(get_current_user),
 
     repair_delay = "Low" if rep >= 65 else "Moderate" if rep >= 40 else "High"
     escalation_risk = "High" if fric >= 60 and rep < 50 else "Moderate" if fric >= 40 else "Low"
+    # Translate repair/escalation labels
+    repair_delay = _ct(user_lang, "scores", repair_delay, repair_delay)
+    escalation_risk = _ct(user_lang, "scores", escalation_risk, escalation_risk)
 
     # Stress-state versions
     ATTACH_STRESS = {
