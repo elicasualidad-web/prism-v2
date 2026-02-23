@@ -561,7 +561,7 @@ def apply_exposure_filter(data, exposure_level, is_connected=False):
 @api_router.get("/discover")
 async def discover(user=Depends(get_current_user), mode: str = "intimacy",
                    city: Optional[str] = None, min_score: int = 0, limit: int = 20,
-                   show_celebrities: bool = False):
+                   show_celebrities: bool = False, lang: Optional[str] = None):
     my_forces = await db.planetary_force_profiles.find_one({"user_id": user["user_id"]}, {"_id": 0})
     if not my_forces:
         raise HTTPException(status_code=400, detail="Complete onboarding first")
