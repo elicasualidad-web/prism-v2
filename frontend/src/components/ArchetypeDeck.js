@@ -61,11 +61,11 @@ export default function ArchetypeDeck() {
                     <span className="text-sm font-medium text-[#2D2A26]">{d.name}</span>
                   </div>
                   <p className="text-[10px] text-[#5C5852] leading-relaxed mb-3">{d.essence}</p>
-                  {/* 7 mini bars */}
+                  {/* 9 mini bars */}
                   <div className="flex gap-0.5 mb-2">
-                    {[d.meters.a, d.meters.f, d.meters.s, d.meters.r, d.meters.si, d.meters.b, d.meters.al].map((v, j) => (
+                    {[d.meters.a, d.meters.f, d.meters.s, d.meters.r, d.meters.si, d.meters.b, d.meters.al, d.meters.ac || 50, d.meters.co || 50].map((v, j) => (
                       <div key={j} className="flex-1 h-1.5 bg-[#EAE5DD] rounded-full overflow-hidden">
-                        <div className="h-full rounded-full" style={{ width: `${v}%`, backgroundColor: ['#E40303','#FF8C00','#2D9B2D','#1E7FCB','#6B3FA0','#D63384','#F5C518'][j] }} />
+                        <div className="h-full rounded-full" style={{ width: `${v}%`, backgroundColor: ['#E40303','#FF8C00','#2D9B2D','#1E7FCB','#6B3FA0','#D63384','#F5C518','#FF4500','#4A90D9'][j] }} />
                       </div>
                     ))}
                   </div>
