@@ -2806,6 +2806,26 @@ async def claim_invite(invite_id: str, request: Request, response: Response):
         f"{name or invite.get('ghost_name')} claimed their profile from your compass.",
         {"user_id": user_id})
     
+    # Auto-connect: create accepted connection between new user and inviter
+    conn_id = f"conn_{uuid.uuid4().hex[:12]}"
+    existing_conn = await db.connections.find_one({
+        "$or": [
+            {"user_a_id": invite["inviter_id"], "user_b_id": user_id},
+            {"user_a_id": user_id, "user_b_id": invite["inviter_id"]},
+        ]
+    }, {"_id": 0})
+    if not existing_conn:
+        await db.connections.insert_one({
+            "connection_id": conn_id,
+            "user_a_id": invite["inviter_id"],
+            "user_b_id": user_id,
+            "status": "accepted",
+            "created_at": now,
+            "accepted_at": now,
+            "initiated_by": user_id,
+            "message": "Connected via Prism invite"
+        })
+    
     return {"ok": True, "status": "claimed", "user_id": user_id, "session_token": session_token, "onboarded": user_doc.get("onboarded", False)}
 
 @api_router.post("/invite/{invite_id}/consent")
