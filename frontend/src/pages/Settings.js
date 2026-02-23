@@ -233,25 +233,6 @@ export default function Settings() {
             </div>
           </div>
 
-          {/* Tone */}
-          <div>
-            <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">{t("settings.voice_tone")}</Label>
-            <p className="text-[10px] text-[#8C8882] mb-2">How Prism speaks to you about your dynamics.</p>
-            <div className="grid grid-cols-3 gap-2">
-              {[
-                { value: 'soft', label: t('settings.tone_soft'), desc: t('settings.tone_soft_desc') },
-                { value: 'direct', label: t('settings.tone_direct'), desc: t('settings.tone_direct_desc') },
-                { value: 'brutal', label: t('settings.tone_brutal'), desc: t('settings.tone_brutal_desc') },
-              ].map(opt => (
-                <button key={opt.value} onClick={() => setTone(opt.value)}
-                  className={`p-3 rounded-xl border text-left transition-all ${tone === opt.value ? 'border-[#2D2A26] bg-[#2D2A26] text-[#FAF8F4]' : 'border-[#EAE5DD] bg-[#F6F3ED] text-[#2D2A26] hover:border-[#2D2A26]/30'}`}>
-                  <p className={`text-xs font-medium ${tone === opt.value ? 'text-[#FAF8F4]' : ''}`}>{opt.label}</p>
-                  <p className={`text-[9px] mt-0.5 ${tone === opt.value ? 'text-[#FAF8F4]/70' : 'text-[#8C8882]'}`}>{opt.desc}</p>
-                </button>
-              ))}
-            </div>
-          </div>
-
           {/* Change Password */}
           <div>
             <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">Language</Label>
