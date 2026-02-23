@@ -456,10 +456,10 @@ def _build_stress_lines(attachment: str, seed_base: str, user_id: str, chart=Non
     return unique[:3]
 
 
-def _build_bonding_lines(chart=None, forces=None, name="", seed_base="", user_id="") -> list:
+def _build_bonding_lines(chart=None, forces=None, name="", seed_base="", user_id="", tone="direct") -> list:
     """Build bonding lines — chart-aware if data available."""
     if chart and forces and name:
-        mechs = compute_mechanism_description(chart, forces, name)
+        mechs = compute_mechanism_description(chart, forces, name, tone=tone)
         return mechs.get("bonding_lines", [])
     # Fallback
     options = _LIB.get("persona", {}).get("bonding_lines", [])
