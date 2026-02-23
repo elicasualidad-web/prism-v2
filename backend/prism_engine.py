@@ -464,14 +464,29 @@ def compute_compatibility(forces_a, forces_b):
               0.30 * max(0.0, 100.0 - 2.0 * abs(pf_a["Jupiter"] - pf_b["Jupiter"])))
 
     # Alignment Index — "Do we want the same future?"
-    # Derived from direction planets: Sun (purpose), Jupiter (meaning/expansion), Saturn (commitment/structure)
-    # Distinct from Similarity (overall pattern shape) — Alignment is specifically about life-vector overlap
     sun_align = max(0.0, 100.0 - 2.0 * abs(pf_a["Sun"] - pf_b["Sun"]))
     jupiter_align = max(0.0, 100.0 - 2.0 * abs(pf_a["Jupiter"] - pf_b["Jupiter"]))
     saturn_align = max(0.0, 100.0 - 2.0 * abs(pf_a["Saturn"] - pf_b["Saturn"]))
-    # Ketu adds shared detachment patterns (what both are willing to let go of)
     ketu_align = max(0.0, 100.0 - 2.0 * abs(pf_a["Ketu"] - pf_b["Ketu"]))
     alignment = 0.35 * sun_align + 0.30 * jupiter_align + 0.25 * saturn_align + 0.10 * ketu_align
+
+    # Activation Index — "How much energetic charge ignites between you"
+    # Measures high-high amplification: when both people have strong Mars/Venus/Rahu,
+    # the energy doesn't just align — it multiplies.
+    mars_mars = min(pf_a["Mars"], pf_b["Mars"]) / 100.0 * 100.0  # high-high amplification
+    venus_mars_cross = (min(pf_a["Venus"], pf_b["Mars"]) + min(pf_b["Venus"], pf_a["Mars"])) / 2.0
+    rahu_venus = (min(pf_a["Rahu"], pf_b["Venus"]) + min(pf_b["Rahu"], pf_a["Venus"])) / 2.0
+    # Element polarity difference — Sun signs in different elements create charge
+    element_polarity = min(abs(pf_a["Sun"] - pf_b["Sun"]) * 1.5, 100.0)
+    activation = 0.30 * mars_mars + 0.25 * venus_mars_cross + 0.20 * rahu_venus + 0.25 * element_polarity
+
+    # Containment Index — "How much structural pressure can this hold before breaking"
+    # Measures resilience under load: Saturn depth, repair capacity, stability, axis similarity.
+    saturn_depth = (pf_a["Saturn"] + pf_b["Saturn"]) / 2.0  # both having strong Saturn = high containment
+    saturn_align_contain = max(0.0, 100.0 - 2.0 * abs(pf_a["Saturn"] - pf_b["Saturn"]))
+    moon_merc_jup_repair = repair  # reuse the repair index as a component
+    axis_similarity = structural_similarity  # structural pattern overlap contributes to containment
+    containment = 0.25 * saturn_depth + 0.25 * saturn_align_contain + 0.30 * moon_merc_jup_repair + 0.20 * axis_similarity
 
     # Clamp all to 0-100
     def clamp(v):
@@ -485,6 +500,8 @@ def compute_compatibility(forces_a, forces_b):
         "repair": clamp(repair),
         "structural_similarity": clamp(structural_similarity),
         "alignment": clamp(alignment),
+        "activation": clamp(activation),
+        "containment": clamp(containment),
         "compatibility_math_version": COMPATIBILITY_MATH_VERSION
     }
 
