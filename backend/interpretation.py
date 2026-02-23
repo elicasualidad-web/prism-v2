@@ -582,24 +582,24 @@ def render_report(
     
     if charge_val >= 60 and resilience_val >= 60:
         cr_label = "High Charge, High Resilience"
-        cr_desc = f"Electric energy inside a strong container. {nameA} and {nameB} generate real heat — and the structure holds it. This is rare. The risk is assuming the container is invincible."
-        cr_move = "Test the limits deliberately, not accidentally. Introduce controlled intensity."
+        cr_desc = f"There's real energy between {nameA} and {nameB} — and enough structure to hold it. That's not common. The risk isn't the fire. It's assuming the container never needs maintenance."
+        cr_move = "Test the limits on purpose, not by accident. Controlled intensity beats accidental escalation."
     elif charge_val >= 60 and resilience_val < 45:
         cr_label = "High Charge, Low Resilience"
-        cr_desc = f"The ignition between {nameA} and {nameB} is real — but the structure can't hold it yet. Intensity will either forge the bond or shatter it."
-        cr_move = "Build the container before testing the voltage. Ground rules first, fire second."
+        cr_desc = f"The chemistry between {nameA} and {nameB} is obvious. What's less clear is whether it can survive a real test. The energy is there. The structure isn't — yet."
+        cr_move = "Build trust before testing intensity. Ground rules first."
     elif charge_val < 35 and resilience_val >= 60:
         cr_label = "Low Charge, High Resilience"
-        cr_desc = f"Strong container, low spark. {nameA} and {nameB} have the structure for something deep — but need to light it. Comfort without charge becomes stagnation."
-        cr_move = "Introduce disruption. Plan something neither of you would normally do."
+        cr_desc = f"The foundation between {nameA} and {nameB} is solid — but it's quiet. There's room for more than this. Comfort is good. But comfort without spark becomes routine."
+        cr_move = "Do something neither of you would normally do. Disruption isn't always bad."
     elif charge_val < 35 and resilience_val < 45:
         cr_label = "Low Charge, Low Resilience"
-        cr_desc = f"Low energy and fragile structure. This needs intentional investment from both sides, or it fades without either person noticing."
-        cr_move = "Decide if this is worth building. If yes, start with small, consistent signals."
+        cr_desc = f"This doesn't have a lot of energy, and it doesn't have a lot of structure either. That doesn't mean it's wrong — it means both people need to decide if they want to build this."
+        cr_move = "Honest conversation: is this something you both want to invest in?"
     else:
         cr_label = "Moderate Charge, Moderate Resilience"
-        cr_desc = f"Neither explosive nor fragile. The dynamic between {nameA} and {nameB} has room to grow in either direction. What you invest determines what it becomes."
-        cr_move = "Stay attentive. This is the zone where small choices compound."
+        cr_desc = f"Not explosive, not fragile. The dynamic between {nameA} and {nameB} could go either way. Small choices compound here — what you do in the next few months matters more than the numbers."
+        cr_move = "Stay attentive. Don't coast."
 
     section_charge_resilience = {
         "id": "charge_resilience",
