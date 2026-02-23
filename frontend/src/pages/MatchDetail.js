@@ -166,7 +166,7 @@ export default function MatchDetail() {
                 onClick={() => navigate(`/report/${userId}`)}
                 className="border-[#EAE5DD] rounded-lg gap-2"
               >
-                <Star className="w-4 h-4" strokeWidth={1.5} /> Full Report
+                <Star className="w-4 h-4" strokeWidth={1.5} /> {t('match_detail.full_report')}
               </Button>
               <Button
                 data-testid="match-message-btn"
