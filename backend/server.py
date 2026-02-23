@@ -1398,17 +1398,18 @@ async def get_conversation_context(conversation_id: str, user=Depends(get_curren
     repair_prompts = ["Lead with curiosity, not certainty.", "Name the feeling before the argument.", "Ask what they need instead of defending what you did."] if fric > 45 else []
 
     other_user = await db.users.find_one({"user_id": other_id}, {"_id": 0})
+    user_lang = user.get("language", "en")
     return {"context": {
         "other_user_id": other_id,
         "other_name": other_user.get("display_name", other_user.get("name", "")) if other_user else "?",
-        "match_type": compat["match"]["primary_match_type"],
+        "match_type": t_match_type(compat["match"]["primary_match_type"], user_lang),
         "match_accent": match_info.get("accent", "#EAE5DD"),
-        "wave": wave, "wave_label": wave_label, "wave_color": WAVE_COLORS.get(wave, "#8C8882"),
-        "vibe": vibe_key, "vibe_label": vibe["label"], "vibe_desc": vibe["desc"], "vibe_color": vibe["color"],
+        "wave": wave, "wave_label": t_wave(wave, user_lang), "wave_color": WAVE_COLORS.get(wave, "#8C8882"),
+        "vibe": vibe_key, "vibe_label": t_vibe(vibe_key, user_lang), "vibe_desc": vibe["desc"], "vibe_color": vibe["color"],
         "attraction": round(att, 1), "friction": round(fric, 1), "stability": round(stab, 1),
         "repair": round(rep, 1), "similarity": round(sim, 1), "alignment": round(align, 1), "balance": round(bal, 1),
-        "loop_type": lt["type"], "loop_risk": loop_risk,
-        "attachment_a": att_label_a, "attachment_b": att_label_b,
+        "loop_type": t_loop(lt["type"], user_lang), "loop_risk": loop_risk,
+        "attachment_a": t_attachment(att_label_a, user_lang), "attachment_b": t_attachment(att_label_b, user_lang),
         "best_move": best_move, "prompts": prompts, "repair_prompts": repair_prompts, "needs_repair": fric > 50,
     }}
 
