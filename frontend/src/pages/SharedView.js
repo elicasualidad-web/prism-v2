@@ -281,7 +281,7 @@ export default function SharedView() {
               {/* Honest truth — system output */}
               {r.honest_truth && (
                 <div className="py-5 border-t border-[#EAE5DD]">
-                  <p className="text-[8px] font-mono uppercase tracking-[0.3em] text-[#8C8882] text-center mb-3">System Read</p>
+                  <p className="text-[8px] font-mono uppercase tracking-[0.3em] text-[#8C8882] text-center mb-3">{t('invite.system_read')}</p>
                   <p className="text-center text-lg font-light text-[#2D2A26] leading-relaxed max-w-sm mx-auto">{r.honest_truth}</p>
                   {r.mechanics && (
                     <div className="flex justify-center gap-4 text-[8px] font-mono text-[#8C8882] mt-3">
