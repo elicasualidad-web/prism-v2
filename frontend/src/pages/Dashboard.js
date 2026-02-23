@@ -62,7 +62,7 @@ export default function Dashboard() {
             <h1 className="text-4xl md:text-5xl font-light text-[#2D2A26] tracking-tight">
               {t('dashboard.welcome', { name: user?.display_name?.split(' ')[0] || '' })}
             </h1>
-            <p className="text-[#5C5852] mt-2">Here's what your profile says about how you connect.</p>
+            <p className="text-[#5C5852] mt-2">{t('dashboard.subtitle')}</p>
           </div>
           {pending.length > 0 && (
             <Button data-testid="pending-connections-btn" variant="outline" onClick={() => navigate('/connections?tab=pending')} className="border-[#EAE5DD] rounded-lg gap-2 text-xs">
@@ -77,7 +77,7 @@ export default function Dashboard() {
               toast.success('Signature link copied — share it!');
             } catch (e) { toast.error(e.message); }
           }} className="border-[#EAE5DD] rounded-lg gap-2 text-xs" data-testid="share-signature-btn">
-            Share Signature
+            {t('dashboard.share_signature')}
           </Button>
         </div>
 
@@ -93,8 +93,8 @@ export default function Dashboard() {
           <div className="mb-10 animate-fade-in-delay-1">
             <div className="flex items-center gap-2 mb-4">
               <Sparkles className="w-5 h-5 text-[#C9A830]" strokeWidth={1.5} />
-              <h2 className="text-xl font-normal text-[#2D2A26]">Today's Picks</h2>
-              <span className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] ml-2">Refreshes daily</span>
+              <h2 className="text-xl font-normal text-[#2D2A26]">  {t('dashboard.todays_picks')}</h2>
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] ml-2">{t('dashboard.refreshes_daily')}</span>
             </div>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
               {dailyPicks.map(pick => (
