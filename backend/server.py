@@ -260,13 +260,17 @@ async def logout(request: Request, response: Response):
 
 @api_router.post("/auth/login")
 async def email_login(data: EmailLogin, response: Response):
-    """Email/password login for seed users."""
-    user = await db.users.find_one({"email": data.email}, {"_id": 0})
+    """Login with email or @username + password."""
+    login = data.login.strip()
+    if login.startswith("@"):
+        user = await db.users.find_one({"username": login[1:].lower()}, {"_id": 0})
+    else:
+        user = await db.users.find_one({"email": login}, {"_id": 0})
     if not user:
-        raise HTTPException(status_code=401, detail="Invalid email or password")
+        raise HTTPException(status_code=401, detail="Invalid credentials")
     pw_hash = user.get("password_hash")
     if not pw_hash or pw_hash != hash_password(data.password):
-        raise HTTPException(status_code=401, detail="Invalid email or password")
+        raise HTTPException(status_code=401, detail="Invalid credentials")
     session_token = f"session_{uuid.uuid4().hex}"
     await db.user_sessions.delete_many({"user_id": user["user_id"]})
     await db.user_sessions.insert_one({
