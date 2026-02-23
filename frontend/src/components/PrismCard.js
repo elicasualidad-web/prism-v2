@@ -27,6 +27,8 @@ export default function PrismCard({ match, matchInfo, onClick, rank }) {
     ? ACCENT_MAP[preview.match_color] || preview.match_accent || '#EAE5DD'
     : (info.accent || ACCENT_MAP[info.color] || '#EAE5DD');
 
+  // English key for symbol lookup, translated name for display
+  const matchTypeKey = isPublic ? preview.match_type : match.match?.primary_match_type;
   const matchType = isPublic ? (preview.match_type_display || preview.match_type) : (preview.match_type_display || match.match?.primary_match_type);
   const tagline = isPublic ? preview.tagline : info.tagline;
 
