@@ -118,11 +118,13 @@ export default function Discover() {
         )}
 
         {/* Lens + Sort + Results */}
-        <div className="grid md:grid-cols-[220px_1fr] gap-6">
+        <div className="grid md:grid-cols-[240px_1fr] gap-6">
           {/* Left sidebar — Lens + Sort */}
           <div className="space-y-5 animate-fade-in-delay-1">
-            {/* Triangle dial */}
-            <LensDial active={lensKey} onChange={setLensKey} scores={scores} showPanel={false} />
+            {/* Triangle dial — nudged left */}
+            <div className="-ml-2">
+              <LensDial active={lensKey} onChange={setLensKey} scores={scores} showPanel={false} />
+            </div>
             <div className="text-center">
               <p className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882]">Sorting by</p>
               <p className="text-sm font-medium transition-colors duration-300" style={{ color: lens.color }}>
