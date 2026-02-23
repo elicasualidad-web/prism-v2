@@ -480,13 +480,13 @@ def compute_compatibility(forces_a, forces_b):
     element_polarity = min(abs(pf_a["Sun"] - pf_b["Sun"]) * 1.5, 100.0)
     activation = 0.30 * mars_mars + 0.25 * venus_mars_cross + 0.20 * rahu_venus + 0.25 * element_polarity
 
-    # Containment Index — "How much structural pressure can this hold before breaking"
-    # Measures resilience under load: Saturn depth, repair capacity, stability, axis similarity.
-    saturn_depth = (pf_a["Saturn"] + pf_b["Saturn"]) / 2.0  # both having strong Saturn = high containment
-    saturn_align_contain = max(0.0, 100.0 - 2.0 * abs(pf_a["Saturn"] - pf_b["Saturn"]))
-    moon_merc_jup_repair = repair  # reuse the repair index as a component
-    axis_similarity = structural_similarity  # structural pattern overlap contributes to containment
-    containment = 0.25 * saturn_depth + 0.25 * saturn_align_contain + 0.30 * moon_merc_jup_repair + 0.20 * axis_similarity
+    # Containment Index — "How much heat can this absorb without cracking"
+    # Zero overlap with Stability. Measures raw structural mass + friction absorption + release capacity.
+    saturn_depth = (pf_a["Saturn"] + pf_b["Saturn"]) / 2.0  # raw structural weight per person
+    moon_depth = (pf_a["Moon"] + pf_b["Moon"]) / 2.0  # emotional floor — absorbs shocks
+    friction_absorption = max(0.0, 100.0 - friction)  # inverse friction — remaining capacity
+    ketu_align = max(0.0, 100.0 - 2.0 * abs(pf_a["Ketu"] - pf_b["Ketu"]))  # release valve — can they let go?
+    containment = 0.30 * saturn_depth + 0.25 * moon_depth + 0.25 * friction_absorption + 0.20 * ketu_align
 
     # Clamp all to 0-100
     def clamp(v):
