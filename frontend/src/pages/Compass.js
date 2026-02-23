@@ -581,7 +581,26 @@ function InsightDock({ insight, members, positions, user, navigate }) {
             {m?.user_id && <button onClick={() => navigate(`/match/${m.user_id}`)} className="text-[10px] text-[#1E7FCB] hover:text-[#2D2A26] transition-colors">Full dynamic →</button>}
           </>
         )}
-        {!p && <p className="text-[10px] text-[#8C8882]">No birth data — add date/time to compute.</p>}
+        {!p && !m?.is_ghost && <p className="text-[10px] text-[#8C8882]">No birth data — add date/time to compute.</p>}
+        {m?.is_ghost && (
+          <div className="mt-3 p-3 rounded-xl border-2 border-dashed border-[#2D2A26]/20 bg-[#2D2A26]/3 space-y-2">
+            <p className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882]">{m.display_name} isn't on Prism yet</p>
+            <p className="text-[10px] text-[#5C5852]">Send them an invite card — they'll see this dynamic when they join.</p>
+            <button
+              onClick={async () => {
+                try {
+                  const r = await insight.onInvite?.(m.member_id);
+                  toast.success('Invite link copied!');
+                } catch {}
+              }}
+              className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#2D2A26] text-[#FAF8F4] text-[10px] font-medium hover:bg-[#2D2A26]/90 transition-all"
+              data-testid="insight-invite-ghost"
+            >
+              <Share2 className="w-3.5 h-3.5" strokeWidth={2} />
+              Copy Invite Card Link
+            </button>
+          </div>
+        )}
       </div>
     );
   }
