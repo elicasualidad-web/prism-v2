@@ -321,8 +321,7 @@ export default function Methodology() {
         <div className="bg-[#7ED321]/15 border border-[#7ED321]/30 rounded-2xl p-6 mb-8">
           <div className="flex items-center gap-3 mb-4">
             <div className="w-2 h-8 rounded-full bg-[#7ED321]" />
-            <h2 className="text-lg font-medium text-[#2D2A26]">{t('methodology.determinism_title')}</h2>
-          </div>
+            <h2 className="text-lg font-medium text-[#2D2A26]">{t('methodology.determinism_title')}</h2>          </div>
           <div className="space-y-2 text-sm text-[#5C5852]">
             <p>Every computation is deterministic and reproducible:</p>
             <ul className="space-y-1.5 ml-4">
