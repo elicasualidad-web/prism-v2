@@ -1,0 +1,662 @@
+{
+  "Sun": {
+    "0": {
+      "es": [
+        "tiende a ir directo hacia las cosas",
+        "va directo a las cosas — no espera permiso",
+        "se lanza sin pensar — la impaciencia es lo habitual"
+      ],
+      "pt": [
+        "tende a ir direto às coisas",
+        "vai direto às coisas — não espera permissão",
+        "se joga sem pensar — impaciência é o padrão"
+      ],
+      "ar": [
+        "يميل للتوجه مباشرة نحو الأشياء",
+        "يتجه مباشرة — لا ينتظر إذناً",
+        "يندفع بدون تفكير — نفاد الصبر هو العادة"
+      ]
+    },
+    "1": {
+      "es": [
+        "se toma su tiempo y no se apura por nadie",
+        "se toma su tiempo — no se apresura por nadie",
+        "terco como una mula — no se mueve hasta que decide"
+      ],
+      "pt": [
+        "leva seu tempo e não se apressa por ninguém",
+        "leva seu tempo — não se apressa por ninguém",
+        "teimoso demais — não se move até decidir"
+      ],
+      "ar": [
+        "يأخذ وقته ولا يستعجل لأحد",
+        "يأخذ وقته — لا يستعجل لأحد",
+        "عنيد للغاية — لا يتحرك حتى يقرر"
+      ]
+    },
+    "2": {
+      "es": [
+        "se adapta fácilmente a diferentes personas",
+        "cambia según con quién esté — adaptable, a veces demasiado",
+        "cambia de forma para encajar — difícil saber cuál versión es real"
+      ],
+      "pt": [
+        "se adapta facilmente a diferentes pessoas",
+        "muda dependendo de quem está — adaptável, às vezes demais",
+        "muda de forma para caber — difícil saber qual versão é real"
+      ],
+      "ar": [
+        "يتكيف بسهولة مع مختلف الناس",
+        "يتغير حسب من يكون معه — متكيف، أحياناً أكثر مما يجب",
+        "يغير شكله ليناسب — صعب معرفة أي نسخة حقيقية"
+      ]
+    },
+    "3": {
+      "es": [
+        "lidera desde un lugar emocional e intuitivo",
+        "lidera con cómo se sienten las cosas, no cómo se ven",
+        "hace todo sobre sentimientos — incluso cuando la lógica ayudaría"
+      ],
+      "pt": [
+        "lidera de um lugar emocional e intuitivo",
+        "lidera pelo que sente, não pelo que parece",
+        "faz tudo sobre sentimentos — mesmo quando lógica ajudaria"
+      ],
+      "ar": [
+        "يقود من مكان عاطفي وبديهي",
+        "يقود بما يشعر به، ليس بما يبدو",
+        "يجعل كل شيء عن المشاعر — حتى عندما يساعد المنطق"
+      ]
+    },
+    "4": {
+      "es": [
+        "tiene una calidez y presencia natural",
+        "necesita ser visto — no por vanidad, simplemente está cableado así",
+        "necesita el centro de atención y le cuesta cuando no lo tiene"
+      ],
+      "pt": [
+        "tem um calor e presença natural",
+        "precisa ser visto — não por vaidade, é assim que funciona",
+        "precisa dos holofotes e sofre quando não os tem"
+      ],
+      "ar": [
+        "لديه دفء وحضور طبيعي",
+        "يحتاج أن يُرى — ليس غروراً، هكذا هو مبني",
+        "يحتاج الأضواء ويعاني عندما لا يحصل عليها"
+      ]
+    },
+    "5": {
+      "es": [
+        "cuidadoso y reflexivo antes de actuar",
+        "procesa todo antes de actuar — a veces demasiado tiempo",
+        "sobrepiensa todo — parálisis por análisis es un patrón"
+      ],
+      "pt": [
+        "cuidadoso e reflexivo antes de agir",
+        "processa tudo antes de agir — às vezes tempo demais",
+        "pensa demais em tudo — paralisia por análise é um padrão"
+      ],
+      "ar": [
+        "حذر ومتأنٍ قبل التصرف",
+        "يعالج كل شيء قبل التصرف — أحياناً لوقت طويل جداً",
+        "يفرط في التفكير — شلل التحليل هو النمط"
+      ]
+    },
+    "6": {
+      "es": [
+        "valora la armonía y el equilibrio",
+        "quiere que las cosas sean justas, incluso cuando la justicia no es el punto",
+        "evita el conflicto llamándolo justicia — indeciso cuando importa"
+      ],
+      "pt": [
+        "valoriza harmonia e equilíbrio",
+        "quer que as coisas sejam justas, mesmo quando justiça não é o ponto",
+        "evita conflito chamando de justiça — indeciso quando importa"
+      ],
+      "ar": [
+        "يقدر الانسجام والتوازن",
+        "يريد الأشياء عادلة، حتى عندما العدالة ليست المقصود",
+        "يتجنب الصراع بتسميته عدالة — متردد عندما يهم"
+      ]
+    },
+    "7": {
+      "es": [
+        "atraído por la profundidad y la conexión significativa",
+        "va profundo rápido — se salta la charla trivial, a veces demasiado intenso",
+        "todo o nada — no hay modo casual"
+      ],
+      "pt": [
+        "atraído por profundidade e conexão significativa",
+        "vai fundo rápido — pula conversa fiada, às vezes intenso demais",
+        "tudo ou nada — não existe modo casual"
+      ],
+      "ar": [
+        "ينجذب للعمق والاتصال الهادف",
+        "يذهب عميقاً بسرعة — يتخطى الحديث الصغير، أحياناً شديد الكثافة",
+        "الكل أو لا شيء — لا يوجد وضع عادي"
+      ]
+    },
+    "8": {
+      "es": [
+        "piensa expansivamente y valora el significado",
+        "piensa en grandes cuadros — los detalles lo aburren a menos que importen",
+        "visiones grandiosas, seguimiento débil — habla más grande de lo que construye"
+      ],
+      "pt": [
+        "pensa expansivamente e valoriza significado",
+        "pensa em grandes quadros — detalhes o entediam a menos que importem",
+        "grandes visões, pouca execução — fala maior do que constrói"
+      ],
+      "ar": [
+        "يفكر بشكل موسع ويقدر المعنى",
+        "يفكر بالصورة الكبيرة — التفاصيل تمله إلا إذا كانت مهمة",
+        "رؤى كبيرة، متابعة ضعيفة — يتكلم أكبر مما يبني"
+      ]
+    },
+    "9": {
+      "es": [
+        "responsable y centrado en su enfoque",
+        "toma la responsabilidad en serio — a veces demasiado en serio",
+        "carga todo solo y resiente que nadie lo note"
+      ],
+      "pt": [
+        "responsável e centrado em sua abordagem",
+        "leva responsabilidade a sério — às vezes sério demais",
+        "carrega tudo sozinho e se ressente que ninguém note"
+      ],
+      "ar": [
+        "مسؤول ومتزن في نهجه",
+        "يأخذ المسؤولية بجدية — أحياناً بجدية مفرطة",
+        "يحمل كل شيء وحده ويستاء أن لا أحد يلاحظ"
+      ]
+    },
+    "10": {
+      "es": [
+        "independiente y original en su pensamiento",
+        "hace las cosas a su manera — los consejos convencionales no le llegan",
+        "contrario por defecto — rechaza ayuda incluso cuando la necesita"
+      ],
+      "pt": [
+        "independente e original em seu pensamento",
+        "faz as coisas do seu jeito — conselhos convencionais não funcionam",
+        "contrário por padrão — rejeita ajuda mesmo quando precisa"
+      ],
+      "ar": [
+        "مستقل وأصيل في تفكيره",
+        "يفعل الأشياء بطريقته — النصائح التقليدية لا تصل",
+        "معارض بطبيعته — يرفض المساعدة حتى عندما يحتاجها"
+      ]
+    },
+    "11": {
+      "es": [
+        "sensible al mundo que lo rodea",
+        "absorbe lo que lo rodea — a veces no puede distinguir lo suyo de lo ajeno",
+        "límites porosos — se ahoga en los problemas de otros"
+      ],
+      "pt": [
+        "sensível ao mundo ao redor",
+        "absorve o que está ao redor — às vezes não consegue distinguir o que é seu",
+        "limites porosos — se afoga nos problemas dos outros"
+      ],
+      "ar": [
+        "حساس للعالم من حوله",
+        "يمتص ما حوله — أحياناً لا يستطيع تمييز ما له وما لغيره",
+        "حدود مسامية — يغرق في مشاكل الآخرين"
+      ]
+    }
+  },
+  "Moon": {
+    "0": {
+      "es": [
+        "procesa emociones rápido y sigue adelante",
+        "siente rápido y pasa igual de rápido",
+        "reactivo — explota y luego actúa como si nada pasó"
+      ],
+      "pt": [
+        "processa emoções rápido e segue em frente",
+        "sente rápido e passa igualmente rápido",
+        "reativo — explode e depois age como se nada aconteceu"
+      ],
+      "ar": [
+        "يعالج المشاعر بسرعة ويمضي قدماً",
+        "يشعر بسرعة وينتقل بنفس السرعة",
+        "انفعالي — ينفجر ثم يتصرف كأن شيئاً لم يحدث"
+      ]
+    },
+    "1": {
+      "es": [
+        "necesita estabilidad y consistencia para sentirse centrado",
+        "necesita que las cosas se mantengan consistentes — el cambio es más difícil de lo que parece",
+        "rígido sobre la comodidad — cualquier interrupción se siente como amenaza"
+      ],
+      "pt": [
+        "precisa de estabilidade e consistência para se sentir centrado",
+        "precisa que as coisas se mantenham consistentes — mudança é mais difícil do que parece",
+        "rígido sobre conforto — qualquer interrupção parece ameaça"
+      ],
+      "ar": [
+        "يحتاج الاستقرار والثبات ليشعر بالتوازن",
+        "يحتاج أن تبقى الأشياء ثابتة — التغيير أصعب مما يبدو",
+        "متصلب بشأن الراحة — أي اضطراب يبدو كتهديد"
+      ]
+    },
+    "2": {
+      "es": [
+        "trabaja los sentimientos hablando de ellos",
+        "habla de los sentimientos para darles sentido",
+        "no para de hablar de cómo se siente — procesamiento como espectáculo"
+      ],
+      "pt": [
+        "trabalha sentimentos conversando sobre eles",
+        "fala sobre sentimentos para fazer sentido deles",
+        "não para de falar de como se sente — processamento como performance"
+      ],
+      "ar": [
+        "يعالج المشاعر بالتحدث عنها",
+        "يتحدث عن مشاعره لفهمها",
+        "لا يتوقف عن الحديث عن مشاعره — معالجة كعرض"
+      ]
+    },
+    "3": {
+      "es": [
+        "profundamente emocional y retentivo",
+        "retiene todo emocionalmente — suelta lentamente",
+        "guarda rencores disfrazados de recuerdos — nada queda realmente en el pasado"
+      ],
+      "pt": [
+        "profundamente emocional e retentivo",
+        "retém tudo emocionalmente — solta devagar",
+        "guarda mágoas disfarçadas de memórias — nada fica realmente no passado"
+      ],
+      "ar": [
+        "عميق المشاعر واحتفاظي",
+        "يحتفظ بكل شيء عاطفياً — يتخلى ببطء",
+        "يحمل ضغائن متنكرة كذكريات — لا شيء يصبح ماضياً حقاً"
+      ]
+    },
+    "4": {
+      "es": [
+        "necesita sentirse valorado por las personas que le importan",
+        "necesita sentir que importa para las personas que importan",
+        "necesita validación constante — toma todo personalmente"
+      ],
+      "pt": [
+        "precisa se sentir valorizado pelas pessoas que importam",
+        "precisa sentir que importa para as pessoas que importam",
+        "precisa de validação constante — leva tudo para o pessoal"
+      ],
+      "ar": [
+        "يحتاج أن يشعر بقيمته لدى من يهتم بهم",
+        "يحتاج أن يشعر أنه مهم للناس المهمين",
+        "يحتاج تأكيد مستمر — يأخذ كل شيء شخصياً"
+      ]
+    },
+    "5": {
+      "es": [
+        "tiende a analizar emociones en vez de solo sentirlas",
+        "intenta pensar sus sentimientos en vez de sentarlos en ellos",
+        "intelectualiza todo para evitar realmente sentirlo"
+      ],
+      "pt": [
+        "tende a analisar emoções em vez de apenas senti-las",
+        "tenta pensar seus sentimentos em vez de sentá-los",
+        "intelectualiza tudo para evitar realmente sentir"
+      ],
+      "ar": [
+        "يميل لتحليل المشاعر بدلاً من مجرد الشعور بها",
+        "يحاول التفكير في مشاعره بدلاً من الجلوس فيها",
+        "يعقلن كل شيء لتجنب الشعور الفعلي"
+      ]
+    },
+    "6": {
+      "es": [
+        "necesita equilibrio relacional para sentirse en paz",
+        "necesita que la relación se sienta equilibrada para sentirse seguro",
+        "lleva cuenta — si no es perfectamente igual, está ansioso"
+      ],
+      "pt": [
+        "precisa de equilíbrio relacional para se sentir em paz",
+        "precisa que a relação se sinta equilibrada para se sentir seguro",
+        "mantém pontuação — se não é perfeitamente igual, fica ansioso"
+      ],
+      "ar": [
+        "يحتاج التوازن العلائقي ليشعر بالسلام",
+        "يحتاج أن تكون العلاقة متوازنة ليشعر بالأمان",
+        "يحسب النقاط — إذا لم يكن متساوياً تماماً، يقلق"
+      ]
+    },
+    "7": {
+      "es": [
+        "va profundo emocionalmente y se queda ahí",
+        "procesa a través de la intensidad — va profundo, se queda",
+        "obsesivo emocionalmente — no puede soltar, no quiere soltar"
+      ],
+      "pt": [
+        "vai fundo emocionalmente e fica lá",
+        "processa através da intensidade — vai fundo, fica",
+        "obsessivo emocionalmente — não consegue largar, não quer largar"
+      ],
+      "ar": [
+        "يذهب عميقاً عاطفياً ويبقى هناك",
+        "يعالج من خلال الكثافة — يذهب عميقاً، يبقى",
+        "مهووس عاطفياً — لا يستطيع التخلي، لا يريد التخلي"
+      ]
+    },
+    "8": {
+      "es": [
+        "necesita sentido de significado para sentirse emocionalmente asentado",
+        "necesita significado para asentarse — la charla trivial no ayuda",
+        "pretencioso sobre la profundidad — descarta todo lo que parece ordinario"
+      ],
+      "pt": [
+        "precisa de sentido de significado para se sentir emocionalmente assentado",
+        "precisa de significado para se assentar — conversa fiada não ajuda",
+        "pretensioso sobre profundidade — descarta tudo que parece ordinário"
+      ],
+      "ar": [
+        "يحتاج إحساساً بالمعنى ليشعر بالاستقرار العاطفي",
+        "يحتاج معنى ليشعر بالاستقرار — الحديث الصغير لا يساعد",
+        "متعجرف بشأن العمق — يرفض أي شيء يبدو عادياً"
+      ]
+    },
+    "9": {
+      "es": [
+        "maneja emociones con estructura y compostura",
+        "mantiene las emociones estructuradas — se desmorona en silencio, no en voz alta",
+        "suprime hasta que algo se rompe — entonces todo sale de una vez"
+      ],
+      "pt": [
+        "lida com emoções com estrutura e compostura",
+        "mantém emoções estruturadas — desmorona em silêncio, não em voz alta",
+        "suprime até que algo quebra — então tudo sai de uma vez"
+      ],
+      "ar": [
+        "يتعامل مع المشاعر بهيكلية ورباطة جأش",
+        "يحافظ على المشاعر منظمة — ينهار بهدوء، ليس بصوت عالٍ",
+        "يكبت حتى ينكسر شيء — ثم يخرج كل شيء مرة واحدة"
+      ]
+    },
+    "10": {
+      "es": [
+        "observa sus propios sentimientos antes de responder",
+        "se retira para observar lo que siente antes de involucrarse",
+        "se desapega de las emociones y lo llama claridad"
+      ],
+      "pt": [
+        "observa seus próprios sentimentos antes de responder",
+        "se afasta para observar o que sente antes de se envolver",
+        "se desapega das emoções e chama de clareza"
+      ],
+      "ar": [
+        "يراقب مشاعره قبل الاستجابة",
+        "يتراجع ليراقب ما يشعر به قبل المشاركة",
+        "ينفصل عن المشاعر ويسميها وضوحاً"
+      ]
+    },
+    "11": {
+      "es": [
+        "absorbe la atmósfera emocional a su alrededor",
+        "absorbe el clima emocional de todos",
+        "esponja emocional sin filtro — no puede distinguir sus sentimientos de los tuyos"
+      ],
+      "pt": [
+        "absorve a atmosfera emocional ao redor",
+        "absorve o clima emocional de todos",
+        "esponja emocional sem filtro — não consegue distinguir seus sentimentos dos seus"
+      ],
+      "ar": [
+        "يمتص الجو العاطفي من حوله",
+        "يلتقط طقس الجميع العاطفي",
+        "إسفنجة عاطفية بلا فلتر — لا يستطيع تمييز مشاعره من مشاعرك"
+      ]
+    }
+  },
+  "Venus": {
+    "0": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    },
+    "1": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    },
+    "2": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    },
+    "3": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    },
+    "4": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    },
+    "5": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    },
+    "6": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    },
+    "7": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    },
+    "8": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    },
+    "9": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    },
+    "10": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    },
+    "11": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    }
+  },
+  "Mars": {
+    "0": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    },
+    "1": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    },
+    "2": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    },
+    "3": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    },
+    "4": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    },
+    "5": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    },
+    "6": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    },
+    "7": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    },
+    "8": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    },
+    "9": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    },
+    "10": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    },
+    "11": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    }
+  },
+  "Mercury": {
+    "0": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    },
+    "1": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    },
+    "2": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    },
+    "3": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    },
+    "4": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    },
+    "5": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    },
+    "6": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    },
+    "7": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    },
+    "8": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    },
+    "9": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    },
+    "10": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    },
+    "11": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    }
+  },
+  "Saturn": {
+    "0": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    },
+    "1": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    },
+    "2": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    },
+    "3": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    },
+    "4": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    },
+    "5": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    },
+    "6": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    },
+    "7": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    },
+    "8": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    },
+    "9": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    },
+    "10": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    },
+    "11": {
+      "es": null,
+      "pt": null,
+      "ar": null
+    }
+  }
+}
