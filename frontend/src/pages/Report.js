@@ -17,11 +17,11 @@ export default function Report() {
   const [weatherMode, setWeatherMode] = useState('good');
 
   useEffect(() => {
-    api.getInterpretation(userId)
+    api.getInterpretation(userId, lang)
       .then(setData)
       .catch(() => navigate('/discover'))
       .finally(() => setLoading(false));
-  }, [userId, navigate]);
+  }, [userId, lang, navigate]);
 
   if (loading) return (
     <div className="min-h-screen bg-[#F6F3ED] flex items-center justify-center">
