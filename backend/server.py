@@ -27,6 +27,18 @@ from engine_i18n import t_match_type, t_vibe, t_attachment, t_loop, t_wave
 from plutchik import compute_plutchik_pair_emotion, EMOTION_COLORS, DYAD_LABELS, EMOTION_DRIVERS
 from interpretation import render_report
 
+# Load compatibility content translations
+import json as _json
+_COMPAT_TRANS_PATH = ROOT_DIR / "compat_translations.json"
+_COMPAT_TRANS = {}
+if _COMPAT_TRANS_PATH.exists():
+    with open(_COMPAT_TRANS_PATH, encoding="utf-8") as _f:
+        _COMPAT_TRANS = _json.load(_f)
+
+def _ct(lang: str, section: str, key: str, fallback: str = "") -> str:
+    """Get a compatibility translation string."""
+    return _COMPAT_TRANS.get(lang, {}).get(section, {}).get(key, fallback)
+
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
