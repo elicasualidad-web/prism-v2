@@ -134,13 +134,13 @@ export default function Settings() {
 
           {/* Display name */}
           <div>
-            <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">Display Name</Label>
+            <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">{{T_DN}}</Label>
             <Input value={displayName} onChange={e => setDisplayName(e.target.value)} className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg" />
           </div>
 
           {/* Username */}
           <div>
-            <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">Username</Label>
+            <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">{t("settings.username")}</Label>
             <div className="flex gap-2 items-center">
               <span className="text-sm text-[#8C8882]">@</span>
               <Input value={username} onChange={async (e) => {
@@ -160,13 +160,13 @@ export default function Settings() {
 
           {/* Bio */}
           <div>
-            <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">Bio</Label>
+            <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">{t("settings.bio")}</Label>
             <Textarea value={bio} onChange={e => setBio(e.target.value)} placeholder="A brief reflection..." className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg min-h-[80px]" />
           </div>
 
           {/* Interests */}
           <div>
-            <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">Interests</Label>
+            <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">{t("settings.interests")}</Label>
             <div className="flex flex-wrap gap-2 mb-2">
               {interests.map((int, i) => (
                 <span key={i} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs bg-[#F4EFE7] text-[#2D2A26] border border-[#EAE5DD]">
@@ -212,7 +212,7 @@ export default function Settings() {
           {/* Mode + Exposure */}
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">Discovery Mode</Label>
+              <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">{t("settings.discovery_mode")}</Label>
               <Select value={primaryMode} onValueChange={setPrimaryMode}>
                 <SelectTrigger className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg"><SelectValue /></SelectTrigger>
                 <SelectContent className="bg-[#FAF8F4] border-[#EAE5DD]">
@@ -223,7 +223,7 @@ export default function Settings() {
               </Select>
             </div>
             <div>
-              <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">Exposure</Label>
+              <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">{t("settings.exposure")}</Label>
               <Select value={exposureLevel} onValueChange={setExposureLevel}>
                 <SelectTrigger className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg"><SelectValue /></SelectTrigger>
                 <SelectContent className="bg-[#FAF8F4] border-[#EAE5DD]">
@@ -237,13 +237,13 @@ export default function Settings() {
 
           {/* Tone */}
           <div>
-            <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">Voice Tone</Label>
+            <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">{t("settings.voice_tone")}</Label>
             <p className="text-[10px] text-[#8C8882] mb-2">How Prism speaks to you about your dynamics.</p>
             <div className="grid grid-cols-3 gap-2">
               {[
-                { value: 'soft', label: 'Soft', desc: 'Gentle mirror. Careful with edges.' },
-                { value: 'direct', label: 'Direct', desc: 'Friend who sees clearly. No filter, no drama.' },
-                { value: 'brutal', label: 'Brutally Honest', desc: 'No padding. Says what others won\'t.' },
+                { value: 'soft', label: t('settings.tone_soft'), desc: 'Gentle mirror. Careful with edges.' },
+                { value: 'direct', label: t('settings.tone_direct'), desc: 'Friend who sees clearly. No filter, no drama.' },
+                { value: 'brutal', label: t('settings.tone_brutal'), desc: 'No padding. Says what others won\'t.' },
               ].map(t => (
                 <button key={t.value} onClick={() => setTone(t.value)}
                   className={`p-3 rounded-xl border text-left transition-all ${tone === t.value ? 'border-[#2D2A26] bg-[#2D2A26] text-[#FAF8F4]' : 'border-[#EAE5DD] bg-[#F6F3ED] text-[#2D2A26] hover:border-[#2D2A26]/30'}`}>
@@ -270,7 +270,7 @@ export default function Settings() {
 
           {/* Change Password - old */}
           <div>
-            <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">Change Password</Label>
+            <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">{t('settings.change_password')}</Label>
             <div className="space-y-2">
               <Input type="password" value={currentPw} onChange={e => setCurrentPw(e.target.value)} placeholder="Current password" className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg" />
               <Input type="password" value={newPw} onChange={e => setNewPw(e.target.value)} placeholder="New password (min 6 chars)" className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg" />
@@ -306,9 +306,9 @@ export default function Settings() {
         <div className="mt-6 bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 prism-shadow">
           <div className="flex items-center gap-2 mb-4">
             <ShieldOff className="w-4 h-4 text-[#8C8882]" strokeWidth={1.5} />
-            <h3 className="text-sm font-medium text-[#2D2A26]">Blocked Users</h3>
+            <h3 className="text-sm font-medium text-[#2D2A26]">{t("settings.blocked_users")}</h3>
           </div>
-          {blockedUsers.length === 0 ? <p className="text-sm text-[#8C8882]">No blocked users.</p> : (
+          {blockedUsers.length === 0 ? <p className="text-sm text-[#8C8882]">{t('settings.no_blocked')}</p> : (
             <div className="space-y-2">
               {blockedUsers.map(u => (
                 <div key={u.user_id} className="flex items-center justify-between py-2 border-b border-[#EAE5DD] last:border-0">
@@ -322,7 +322,7 @@ export default function Settings() {
 
         {/* Privacy */}
         <div className="mt-6 bg-[#F4EFE7] border border-[#EAE5DD] rounded-xl p-6 text-sm text-[#5C5852]">
-          <p className="font-medium text-[#2D2A26] mb-2">Privacy & Data</p>
+          <p className="font-medium text-[#2D2A26] mb-2">{t("settings.privacy_title")}</p>
           <p>Your raw birth data is encrypted at rest (AES-256) and never shared. Only derived behavioral intelligence is visible to others.</p>
         </div>
       </main>
