@@ -229,6 +229,25 @@ export default function Settings() {
             </div>
           </div>
 
+          {/* Tone */}
+          <div>
+            <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">Voice Tone</Label>
+            <p className="text-[10px] text-[#8C8882] mb-2">How Prism speaks to you about your dynamics.</p>
+            <div className="grid grid-cols-3 gap-2">
+              {[
+                { value: 'soft', label: 'Soft', desc: 'Gentle mirror. Careful with edges.' },
+                { value: 'direct', label: 'Direct', desc: 'Friend who sees clearly. No filter, no drama.' },
+                { value: 'brutal', label: 'Brutally Honest', desc: 'No padding. Says what others won\'t.' },
+              ].map(t => (
+                <button key={t.value} onClick={() => setTone(t.value)}
+                  className={`p-3 rounded-xl border text-left transition-all ${tone === t.value ? 'border-[#2D2A26] bg-[#2D2A26] text-[#FAF8F4]' : 'border-[#EAE5DD] bg-[#F6F3ED] text-[#2D2A26] hover:border-[#2D2A26]/30'}`}>
+                  <p className={`text-xs font-medium ${tone === t.value ? 'text-[#FAF8F4]' : ''}`}>{t.label}</p>
+                  <p className={`text-[9px] mt-0.5 ${tone === t.value ? 'text-[#FAF8F4]/70' : 'text-[#8C8882]'}`}>{t.desc}</p>
+                </button>
+              ))}
+            </div>
+          </div>
+
           {/* Save + Logout */}
           <div className="flex gap-3 pt-2">
             <Button onClick={handleSave} disabled={saving} className="flex-1 bg-[#2D2A26] text-[#FAF8F4] rounded-lg gap-2">
