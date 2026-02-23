@@ -193,7 +193,7 @@ export default function PersonCard({ profile, user }) {
 
           {/* Default Stress Move */}
           <div className="bg-[#F4EFE7] rounded-xl p-4">
-            <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-2">Under Pressure</p>
+            <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-2">{t('person_card.under_pressure')}</p>
             <p className="text-sm text-[#2D2A26]">{stressMove}</p>
           </div>
 
