@@ -374,14 +374,14 @@ export default function MatchDetail() {
         {/* What This Might Spark Between You */}
         <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-8 prism-shadow mb-6 animate-fade-in-delay-3">
           <h3 className="text-xl font-normal text-[#2D2A26] mb-5">
-            What This Might Spark Between You
+            {t('match_detail.what_might_spark')}
           </h3>
           <div className="space-y-5">
             {/* What's working */}
             <div>
               <div className="flex items-center gap-2 mb-3">
                 <Star className="w-4 h-4 text-[#FFD400]" strokeWidth={1.5} />
-                <span className="text-sm font-medium text-[#2D2A26] uppercase tracking-wide font-mono">What Feels Steady</span>
+                <span className="text-sm font-medium text-[#2D2A26] uppercase tracking-wide font-mono">{t('match_detail.what_feels_steady')}</span>
               </div>
               <ul className="space-y-2">
                 {explanations.reasons.map((r, i) => (
@@ -396,7 +396,7 @@ export default function MatchDetail() {
             <div>
               <div className="flex items-center gap-2 mb-3">
                 <AlertTriangle className="w-4 h-4 text-[#FF5A00]" strokeWidth={1.5} />
-                <span className="text-sm font-medium text-[#2D2A26] uppercase tracking-wide font-mono">Where You Might Feel Tension</span>
+                <span className="text-sm font-medium text-[#2D2A26] uppercase tracking-wide font-mono">{t('match_detail.where_tension')}</span>
               </div>
               <p className="text-sm text-[#5C5852] pl-6">{explanations.primary_risk}</p>
             </div>
@@ -404,7 +404,7 @@ export default function MatchDetail() {
             <div>
               <div className="flex items-center gap-2 mb-3">
                 <Lightbulb className="w-4 h-4 text-[#00C2D1]" strokeWidth={1.5} />
-                <span className="text-sm font-medium text-[#2D2A26] uppercase tracking-wide font-mono">What Helps You Reconnect</span>
+                <span className="text-sm font-medium text-[#2D2A26] uppercase tracking-wide font-mono">{t('match_detail.what_helps')}</span>
               </div>
               <p className="text-sm text-[#5C5852] pl-6">{explanations.next_move}</p>
             </div>
