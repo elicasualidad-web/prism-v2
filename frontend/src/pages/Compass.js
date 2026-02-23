@@ -473,10 +473,19 @@ function PhysicsMap({ members, positions, pairs, selected, onSelect, center, str
             {isRec && <span className="text-[6px] text-[#6A00FF]">focused</span>}
             {isHov && (
               <div className="absolute left-1/2 -translate-x-1/2 bg-[#2D2A26] text-[#FAF8F4] rounded-xl px-3.5 py-3 z-50 pointer-events-none w-52 shadow-xl" style={{ bottom: ns+14 }}>
-                <p className="text-xs font-medium mb-1.5">{m.display_name}</p>
+                <div className="flex items-center gap-1.5 mb-1.5">
+                  <p className="text-xs font-medium">{m.display_name}</p>
+                  {m.is_ghost && <span className="text-[7px] bg-[#FAF8F4]/15 px-1.5 py-0.5 rounded-full font-mono uppercase tracking-wide">Not on Prism</span>}
+                </div>
                 <div className="flex gap-3 text-[9px] mb-2"><span>Close <span className="font-mono">{Math.round(100-m.dist)}</span></span><span>Heat <span className="font-mono">{Math.round(m.heat)}</span></span><span>Fric <span className="font-mono">{Math.round(m.friction)}</span></span></div>
                 <p className="text-[10px] mb-1.5" style={{ color: pred.c }}>{pred.t}</p>
-                <div className="border-t border-[#FAF8F4]/15 pt-1.5"><p className="text-[8px] text-[#FAF8F4]/40 uppercase mb-0.5">Best move</p><p className="text-[9px] text-[#FAF8F4]/80 italic">{move}</p></div>
+                <div className="border-t border-[#FAF8F4]/15 pt-1.5">
+                  {m.is_ghost ? (
+                    <p className="text-[9px] text-[#FAF8F4]/70 flex items-center gap-1"><Share2 className="w-2.5 h-2.5" /> Click to see dynamic · invite from sidebar</p>
+                  ) : (
+                    <><p className="text-[8px] text-[#FAF8F4]/40 uppercase mb-0.5">Best move</p><p className="text-[9px] text-[#FAF8F4]/80 italic">{move}</p></>
+                  )}
+                </div>
               </div>
             )}
           </button>
