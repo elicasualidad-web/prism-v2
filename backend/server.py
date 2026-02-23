@@ -361,6 +361,49 @@ async def update_profile(data: ProfileUpdate, user=Depends(get_current_user)):
         updates["interests"] = data.interests[:20]  # max 20 interests
     if data.picture is not None:
         updates["picture"] = data.picture
+
+@api_router.post("/profile/photos")
+async def add_photo(request: Request, user=Depends(get_current_user)):
+    """Add a photo URL to the user's photos array (max 5)."""
+    body = await request.json()
+    url = body.get("url", "")
+    if not url:
+        raise HTTPException(status_code=400, detail="URL required")
+    current = await db.users.find_one({"user_id": user["user_id"]}, {"_id": 0, "photos": 1})
+    photos = current.get("photos", []) if current else []
+    if len(photos) >= 5:
+        raise HTTPException(status_code=400, detail="Maximum 5 photos")
+    photos.append(url)
+    await db.users.update_one({"user_id": user["user_id"]}, {"$set": {"photos": photos}})
+    return {"ok": True, "photos": photos}
+
+@api_router.delete("/profile/photos/{index}")
+async def remove_photo(index: int, user=Depends(get_current_user)):
+    """Remove a photo by index."""
+    current = await db.users.find_one({"user_id": user["user_id"]}, {"_id": 0, "photos": 1})
+    photos = current.get("photos", []) if current else []
+    if 0 <= index < len(photos):
+        photos.pop(index)
+        await db.users.update_one({"user_id": user["user_id"]}, {"$set": {"photos": photos}})
+    return {"ok": True, "photos": photos}
+
+@api_router.post("/profile/upload-photo")
+async def upload_photo(request: Request, user=Depends(get_current_user)):
+    """Upload a photo as base64, store as data URL (max 5 photos, max 2MB each)."""
+    body = await request.json()
+    data_url = body.get("data_url", "")
+    if not data_url or not data_url.startswith("data:image/"):
+        raise HTTPException(status_code=400, detail="Invalid image data")
+    if len(data_url) > 2 * 1024 * 1024:
+        raise HTTPException(status_code=400, detail="Image too large (max 2MB)")
+    current = await db.users.find_one({"user_id": user["user_id"]}, {"_id": 0, "photos": 1})
+    photos = current.get("photos", []) if current else []
+    if len(photos) >= 5:
+        raise HTTPException(status_code=400, detail="Maximum 5 photos")
+    photos.append(data_url)
+    await db.users.update_one({"user_id": user["user_id"]}, {"$set": {"photos": photos}})
+    return {"ok": True, "photos": photos}
+
     if updates:
         updates["updated_at"] = datetime.now(timezone.utc).isoformat()
         await db.users.update_one({"user_id": user["user_id"]}, {"$set": updates})
