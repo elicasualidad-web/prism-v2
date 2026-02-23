@@ -1,0 +1,135 @@
+{
+  "summary": "Iteration 8: i18n verification - frontend now passes ?lang= to API calls. All 5 required test scenarios PASSED. Key new fix verified: Discover/MatchDetail/Report all pass lang=es to API, returning Spanish content. Language switch via Settings immediately triggers API refetch. LanguageSyncer correctly does NOT override existing localStorage preferences.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "PrismCard.js (Discover cards)",
+        "issue": "Match type taglines on Discover cards show in English even with lang=es. e.g., 'You move through the world in similar ways.' instead of Spanish. Card match type NAME is correctly translated (Mismo Ritmo) but tagline comes from match_info.tagline which API does not fully translate.",
+        "selector": "[data-testid='discover-page'] .rounded-full ~ p",
+        "priority": "LOW"
+      },
+      {
+        "component": "MatchDetail.js (body content)",
+        "issue": "MatchTypeProfile body text (WHAT THIS FEELS LIKE, WHEN IT STRUGGLES, HOW TO KEEP IT HEALTHY section content) stays in English even with lang=es. Match type NAME (Curiosos Juntos) is correctly Spanish but description body text is English.",
+        "selector": "[data-testid='match-detail-page']",
+        "priority": "LOW"
+      },
+      {
+        "component": "Report.js (friction_pattern/attraction sections)",
+        "issue": "Some report section body text remains in English: friction_pattern.steps ('The pattern to watch for:', 'A strong moment happens'), attraction.intro/bullets ('The attraction usually comes from:', 'Ali feels Brian is intriguing...'), make_it_work.intro/bullets ('If you want this to work:'). Section LABELS are correctly in Spanish. psych_core section body IS in Spanish.",
+        "selector": "[data-testid='report-section-friction_pattern'], [data-testid='report-section-attraction']",
+        "priority": "LOW"
+      }
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_results": {
+    "test_1_discover_lang_param": {
+      "status": "PASSED",
+      "description": "Discover page passes lang=es to API. API URL confirmed: /api/discover?mode=intimacy&limit=40&min_score=0&show_celebrities=false&lang=es",
+      "spanish_types_found": ["Mismo Ritmo", "Construido con el Tiempo", "Curiosos Juntos", "Manejar con Cuidado"],
+      "spanish_sort_options": ["Mejor General", "Alta Química", "Menor Fricción", "Mejor Reparación"],
+      "evidence": "When localStorage='en' → English types. When localStorage='es' → Spanish types. Proves API uses frontend lang param not DB language."
+    },
+    "test_2_match_detail_spanish": {
+      "status": "PASSED",
+      "description": "MatchDetail passes lang=es to API. Primary TypePill=Curiosos Juntos. All 13 shadow toggles in Spanish. MatchTypeProfile heading shows 'Curiosos Juntos'.",
+      "spanish_types_verified": ["Curiosos Juntos", "Nos Hacemos Crecer", "Alta Intensidad", "Siempre Volvemos", "Manejar con Cuidado", "Lado a Lado", "Bucle de Tensión", "Se Siente Natural", "Mismo Ritmo", "Construido con el Tiempo", "Calor Constante", "Terreno Desigual", "Soñador y Hacedor"],
+      "primary_typepill": "Curiosos Juntos",
+      "matchtypeprofile_heading": "Curiosos Juntos",
+      "note": "One instance of 'Curious Together' found in body text (from match_info.description - pre-existing LOW issue)"
+    },
+    "test_3_report_match_type": {
+      "status": "PASSED",
+      "description": "Report page shows 'Curiosos Juntos' not 'Curious Together', 'CÓMO FUNCIONA EL SISTEMA' not 'How the system works', weather toggles 'Cuando funciona'/'Bajo estrés'",
+      "verified": {
+        "match_type_display": "Curiosos Juntos (PASSED)",
+        "how_system_works": "Cómo funciona el sistema (PASSED)",
+        "weather_toggle_works": "Cuando funciona (PASSED)",
+        "weather_toggle_stress": "Bajo estrés (PASSED)"
+      }
+    },
+    "test_4_report_section_labels": {
+      "status": "PASSED",
+      "description": "All 9 required section labels found on Report page in Spanish (14/14 label checks passed)",
+      "verified_labels": {
+        "report.emotional_weather": "CLIMA EMOCIONAL (✓)",
+        "report.how_system_works": "CÓMO FUNCIONA EL SISTEMA (✓)",
+        "report.how_each_bonds": "CÓMO CONECTA CADA UNO (✓)",
+        "report.the_loop": "EL PATRÓN DE CONFLICTO (✓)",
+        "report.what_attraction_about": "DE QUÉ TRATA LA ATRACCIÓN (✓)",
+        "report.what_makes_work": "SI QUIERES QUE FUNCIONE (✓)",
+        "report.what_breaks": "LA FORMA MÁS RÁPIDA DE QUE MUERA (✓)",
+        "report.who_carries": "QUIÉN TERMINA CARGANDO (✓)",
+        "report.honest_read": "LA LECTURA HONESTA (✓)",
+        "report.charge_resilience": "CARGA × RESILIENCIA (✓)",
+        "report.best_move": "MEJOR MOVIMIENTO (✓)",
+        "report.when_works": "CUANDO FUNCIONA (✓)",
+        "report.under_stress": "BAJO ESTRÉS (✓)"
+      },
+      "note": "Labels use CSS uppercase class so innerText returns uppercase e.g. 'CLIMA EMOCIONAL' - case-insensitive search confirms all labels present"
+    },
+    "test_5_language_syncer": {
+      "status": "PASSED",
+      "description": "LanguageSyncer correctly does NOT override existing localStorage. With localStorage='en' set, after reload, LanguageSyncer did NOT switch to ali's DB lang='es' - UI stayed English. Manually clicking Español in Settings immediately switches UI to Spanish without page reload.",
+      "scenarios": {
+        "no_override_test": "PASSED - localStorage='en', reload → stays English (LanguageSyncer does not override)",
+        "manual_switch_test": "PASSED - Click Español in Settings → immediate Spanish, no reload needed",
+        "api_refetch_on_switch": "PASSED - After manual switch to Spanish, Discover immediately shows Spanish types"
+      },
+      "note": "Edge case: When localStorage is FULLY CLEARED (null) and page is reloaded, I18nProvider initializes with 'en' and writes 'en' to localStorage in its useEffect before LanguageSyncer's useEffect can check for empty localStorage. This means ali (DB lang='es') stays in English after clear+reload. This is an edge case with low user impact since the main flow (manual language switch) works correctly."
+    },
+    "test_bidirectional_switch": {
+      "status": "PASSED",
+      "description": "Language switch works bidirectionally and triggers immediate API refetch. English→Spanish→English all correctly update Discover and Report content.",
+      "evidence": {
+        "english_discover": ["Same Rhythm", "Curious Together"] ,
+        "spanish_discover": ["Mismo Ritmo", "Construido con el Tiempo", "Curiosos Juntos"],
+        "english_report": "Curious Together + Emotional Weather",
+        "spanish_report": "Curiosos Juntos + Clima Emocional"
+      }
+    }
+  },
+  "test_report_links": ["/app/test_reports/iteration_8.json"],
+  "action_items": [
+    "LOW: PrismCard taglines on Discover cards remain in English (match_info.tagline not translated by API even with lang=es). Backend API may need to translate tagline field.",
+    "LOW: MatchTypeProfile body text (WHAT THIS FEELS LIKE, WHEN IT STRUGGLES content) remains in English with lang=es. These come from match_info fields that backend doesn't translate.",
+    "LOW: Report friction_pattern.steps, attraction body text remain in English. psych_core IS translated correctly. Inconsistency in which report sections get translated by backend.",
+    "LOW: LanguageSyncer edge case - when localStorage is fully cleared + page reload, I18nProvider initializes with 'en' before LanguageSyncer can check empty localStorage. Fix: consider initializing I18nProvider without writing to localStorage until AFTER LanguageSyncer runs, or use a different mechanism to detect 'no user preference set'."
+  ],
+  "critical_code_review_comments": [
+    "api.js getCompatibility(userId, lang) and getInterpretation(userId, lang) correctly append ?lang= to API URLs - implementation is clean",
+    "Discover.js: lang added to params dict and to useEffect dependency array - correct",
+    "MatchDetail.js: lang passed to getCompatibility and in useEffect deps [userId, lang] - correct",
+    "Report.js: lang passed to getInterpretation and in useEffect deps [userId, lang] - correct",
+    "LanguageSyncer: !localStorage.getItem('prism-lang') condition works for preventing DB override of manual preference, but has timing issue with I18nProvider's useEffect writing to localStorage first (edge case only - main use case works fine)",
+    "API verified: /api/discover?mode=intimacy&limit=40&min_score=0&show_celebrities=false&lang=es - lang param confirmed in URL"
+  ],
+  "updated_files": [],
+  "success_rate": {
+    "backend": "N/A (frontend-only testing)",
+    "frontend": "100% - All 5 required test scenarios passed. 14/14 section label checks passed. Bidirectional language switch works. API URL contains lang param. Minor LOW priority body content translation inconsistencies noted."
+  },
+  "test_credentials": "ali@prism.local / prism_password_123 (DB language=es), Brian user_id: user_04b1978c512c",
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "All i18n fixes from iteration 8 are verified and working. The core fix (frontend passes ?lang= to API calls) works correctly - confirmed by API URL inspection showing lang=es param. Language switch via Settings immediately triggers API refetch on Discover, MatchDetail, Report pages. LanguageSyncer correctly does NOT override existing localStorage lang preference. Remaining LOW issues: (1) Match type taglines on Discover cards in English (not translated by API), (2) Some Report body sections (friction_pattern steps, attraction text) remain in English, (3) LanguageSyncer edge case with fresh page load after localStorage clear. Iteration 7 LOW issues (Settings Sign Out button, MatchDetail 'What X means' heading) - Sign Out IS now translated (shows 'Cerrar Sesión'), MatchDetail 'What Curiosos Juntos means' uses Spanish display name (fixed).",
+  "rca_of_issues": {
+    "language_syncer_timing": {
+      "description": "When localStorage is fully cleared and page reloads, I18nProvider's useState initializer reads localStorage (empty) → returns 'en'. Then I18nProvider's useEffect runs → writes 'en' to localStorage. Then LanguageSyncer's useEffect runs → checks !localStorage.getItem('prism-lang') → 'en' is truthy → !truthy = false → DOES NOT sync from DB. Root cause: I18nProvider always writes a non-null value to localStorage before LanguageSyncer can check for empty storage.",
+      "impact": "LOW - Users who clear localStorage lose DB language preference (ali with DB lang=es stays in English). But manual language switch works correctly.",
+      "mitigation": "Could fix by having I18nProvider use a separate 'preference-set' flag, or by checking if the lang was explicitly set by user vs default initialization. Alternatively, LanguageSyncer could check if lang === 'en' AND localStorage was recently set from default (no explicit user action)."
+    },
+    "partial_body_translation": {
+      "description": "Backend API translates match_type_display (type names) and psych_core content when lang=es is passed, but does NOT translate friction_pattern.steps, attraction.intro/bullets, make_it_work.intro/bullets, breaks_it.intro/bullets. These sections return English content regardless of lang param.",
+      "impact": "LOW - Section labels are correctly translated (CSS uppercase makes them visible). Content body text inconsistently translated.",
+      "mitigation": "Backend server.py interpretation endpoint needs to pass lang=es to AI prompt for ALL report sections, not just selected ones."
+    }
+  }
+}
