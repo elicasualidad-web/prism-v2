@@ -616,9 +616,10 @@ def render_report(
 
     # ═══ BUILD REPORT SECTIONS ═══
     sections = []
+    LIB = _get_lib(lang)  # language-specific library
 
     # --- 1. Core Polarity ---
-    pol_lines = _LIB["core_polarity"]["lines"].get(polarity, [])
+    pol_lines = LIB["core_polarity"]["lines"].get(polarity, [])
     capstone_key_map = {
         "pursuer_withdrawer": "pursuer_withdrawer",
         "volatility": "hot_cold",
