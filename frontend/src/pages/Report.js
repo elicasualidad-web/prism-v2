@@ -189,7 +189,7 @@ export default function Report() {
                     ))}
                     {p.stress_lines?.length > 0 && (
                       <div className="mt-3 pl-3 border-l-2 border-[#FF5A00]">
-                        <p className="text-[9px] font-mono uppercase text-[#8C8882] mb-1">Under stress</p>
+                        <p className="text-[9px] font-mono uppercase text-[#8C8882] mb-1">{t('report.under_stress')}</p>
                         {p.stress_lines.map((sl, i) => (
                           <p key={i} className="text-sm text-[#5C5852] mb-1">{sl}</p>
                         ))}
