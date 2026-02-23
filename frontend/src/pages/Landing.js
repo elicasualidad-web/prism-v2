@@ -129,17 +129,16 @@ export default function Landing() {
               { name: 'Charge', color: '#6A00FF' },
               { name: 'Resilience', color: '#E10098' },
             ].map(idx => {
-              const tip = t(`landing_ext.indices.${idx.name}`, { defaultValue: '' });
-              const tipObj = typeof tip === 'object' ? tip : {};
+              const tip = tRaw(`landing_ext.indices.${idx.name}`) || {};
               return (
                 <div key={idx.name} className="group relative bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-3 text-center hover:border-[#2D2A26]/20 transition-colors cursor-help">
                   <div className="w-3 h-3 rounded-full mx-auto mb-2" style={{ backgroundColor: idx.color }} />
                   <p className="text-[10px] font-medium text-[#2D2A26]">{t(`indices.${idx.name.toLowerCase()}`, { defaultValue: idx.name })}</p>
                   <div className="absolute left-1/2 -translate-x-1/2 bottom-full mb-2 w-56 bg-[#2D2A26] text-[#FAF8F4] rounded-xl p-3 opacity-0 group-hover:opacity-100 transition-opacity z-20 pointer-events-none text-left shadow-xl">
-                    <p className="text-[10px] font-medium mb-1.5">{tipObj.what || ''}</p>
+                    <p className="text-[10px] font-medium mb-1.5">{tip.what || ''}</p>
                     <p className="text-[8px] text-[#FAF8F4]/50 uppercase tracking-wider mb-1">{t('landing_ext.computed_from')}</p>
-                    <p className="text-[9px] text-[#FAF8F4]/80 mb-2">{tipObj.how || ''}</p>
-                    <p className="text-[9px] text-[#FAF8F4]/60 italic">{tipObj.reads || ''}</p>
+                    <p className="text-[9px] text-[#FAF8F4]/80 mb-2">{tip.how || ''}</p>
+                    <p className="text-[9px] text-[#FAF8F4]/60 italic">{tip.reads || ''}</p>
                   </div>
                 </div>
               );
