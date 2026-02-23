@@ -72,169 +72,464 @@
         "tagline": "La atracción es real — y también lo es la base que la sostiene.",
         "description": "Las parejas de Calor Constante prosperan cuando ninguno da por sentada la calidez. La atracción se mantiene — pero solo si ambos siguen apareciendo.",
         "feels_like": "Vivo y con los pies en la tierra al mismo tiempo.",
-        "struggles": ["El esfuerzo disminuye lentamente", "La estabilidad se da por sentada"],
-        "healthy": ["Mantener pequeños rituales", "Atender la tensión pronto", "Seguir eligiéndose deliberadamente"]
+        "struggles": [
+          "El esfuerzo disminuye lentamente",
+          "La estabilidad se da por sentada"
+        ],
+        "healthy": [
+          "Mantener pequeños rituales",
+          "Atender la tensión pronto",
+          "Seguir eligiéndose deliberadamente"
+        ],
+        "talk_about": [
+          "¿Qué rituales mantienen esto fuerte?",
+          "¿Qué estamos asumiendo que siempre estará ahí?",
+          "¿Cuándo fue la última vez que nos elegimos deliberadamente?"
+        ]
       },
       "Same Rhythm": {
         "tagline": "No tienes que explicarte. Solo encajas.",
         "description": "Las parejas de Mismo Ritmo se entienden sin esfuerzo. La sintonía se siente obvia desde el principio — y ese flujo vale la pena protegerlo.",
         "feels_like": "Entendimiento sin mucha explicación.",
-        "struggles": ["Los patrones de evitación se reflejan mutuamente", "El crecimiento se estanca por demasiada similitud"],
-        "healthy": ["Introducir novedad deliberadamente", "Turnarse para liderar", "Invitar contraste suave"]
+        "struggles": [
+          "Los patrones de evitación se reflejan mutuamente",
+          "El crecimiento se estanca por demasiada similitud"
+        ],
+        "healthy": [
+          "Introducir novedad deliberadamente",
+          "Turnarse para liderar",
+          "Invitar contraste suave"
+        ],
+        "talk_about": [
+          "¿Dónde diferimos realmente?",
+          "¿Qué hemos estado evitando juntos?",
+          "¿Quién lidera cuando no estamos de acuerdo?"
+        ]
       },
       "Built Over Time": {
         "tagline": "Esto no fue inmediato. Por eso dura.",
         "description": "Las parejas de Construido con el Tiempo se vuelven más fuertes con el tiempo. La confianza crece con la constancia y el seguimiento.",
         "feels_like": "Confiable. Silencioso. Duradero.",
-        "struggles": ["La rutina se convierte en piloto automático", "Ninguno inicia nueva energía"],
-        "healthy": ["Planear aventuras compartidas", "Mantener la curiosidad viva", "Agregar pequeños riesgos"]
+        "struggles": [
+          "La rutina se convierte en piloto automático",
+          "Ninguno inicia nueva energía"
+        ],
+        "healthy": [
+          "Planear aventuras compartidas",
+          "Mantener la curiosidad viva",
+          "Agregar pequeños riesgos"
+        ],
+        "talk_about": [
+          "¿Qué hizo que nos confiáramos lentamente?",
+          "¿El ritmo todavía es el correcto para ambos?",
+          "¿Qué pequeño riesgo podríamos tomar juntos?"
+        ]
       },
       "High Heat": {
         "tagline": "Intenso desde el principio. Sin excusas.",
         "description": "Las parejas de Alta Intensidad operan con alta energía y alto riesgo. La atracción es obvia. La pregunta es si hay suficiente estructura para sostenerla.",
         "feels_like": "Magnético. Eléctrico. Vivo.",
-        "struggles": ["La escalada reemplaza la resolución", "Una persona se siente abrumada"],
-        "healthy": ["Establecer límites pronto", "Calmarse antes de reparar", "No confundir intensidad con profundidad"]
+        "struggles": [
+          "La escalada reemplaza la resolución",
+          "Una persona se siente abrumada"
+        ],
+        "healthy": [
+          "Establecer límites pronto",
+          "Calmarse antes de reparar",
+          "No confundir intensidad con profundidad"
+        ],
+        "talk_about": [
+          "¿Cuándo sabemos que necesitamos calmarnos?",
+          "¿La intensidad siempre es bienvenida?",
+          "¿Dónde queremos que esto vaya?"
+        ]
       },
       "Feels Natural": {
         "tagline": "Sin esfuerzo. Sin actuación. Solo presencia.",
         "description": "Las parejas de Se Siente Natural no tienen que trabajar para conectar. La facilidad es el punto — y es real.",
         "feels_like": "Cómodo. Amable. Fluido.",
-        "struggles": ["Las conversaciones difíciles quedan sin decirse", "La paz reemplaza la honestidad"],
-        "healthy": ["Practicar pequeños desacuerdos", "Sacar verdades incómodas suavemente", "No evitar la claridad"]
+        "struggles": [
+          "Las conversaciones difíciles quedan sin decirse",
+          "La paz reemplaza la honestidad"
+        ],
+        "healthy": [
+          "Practicar pequeños desacuerdos",
+          "Sacar verdades incómodas suavemente",
+          "No evitar la claridad"
+        ],
+        "talk_about": [
+          "¿Qué no hemos dicho todavía?",
+          "¿Hay algo que evitamos por comodidad?",
+          "¿Nos desafiamos lo suficiente el uno al otro?"
+        ]
       },
       "Uneven Ground": {
         "tagline": "Algo aquí vale la pena, pero necesita estructura.",
         "description": "Las parejas de Terreno Desigual tienen una dinámica que podría funcionar — pero necesita honestidad sobre el desequilibrio.",
         "feels_like": "Fuerte atracción — pero un lado carga más.",
-        "struggles": ["El resentimiento crece en silencio", "Las decisiones se inclinan repetidamente"],
-        "healthy": ["Nombrar el desequilibrio", "Rotar el liderazgo", "Revisar la carga emocional regularmente"]
+        "struggles": [
+          "El resentimiento crece en silencio",
+          "Las decisiones se inclinan repetidamente"
+        ],
+        "healthy": [
+          "Nombrar el desequilibrio",
+          "Rotar el liderazgo",
+          "Revisar la carga emocional regularmente"
+        ],
+        "talk_about": [
+          "¿Hay algo no dicho sobre cómo se siente la carga?",
+          "¿Qué necesita cambiar para sentirse más equilibrado?",
+          "¿Ambos sienten que están ganando algo aquí?"
+        ]
       },
       "Curious Together": {
         "tagline": "No se entienden del todo — y eso es el atractivo.",
         "description": "Las parejas de Curiosos Juntos se mantienen interesantes porque se mantienen diferentes. La tensión entre ellos genera conexión.",
         "feels_like": "Emocionante. Abierto. Indefinido.",
-        "struggles": ["La ambigüedad dura demasiado", "Nadie define el vínculo"],
-        "healthy": ["Tener una conversación definitoria pronto", "Acordar puntos de revisión", "Aclarar expectativas"]
+        "struggles": [
+          "La ambigüedad dura demasiado",
+          "Nadie define el vínculo"
+        ],
+        "healthy": [
+          "Tener una conversación definitoria pronto",
+          "Acordar puntos de revisión",
+          "Aclarar expectativas"
+        ],
+        "talk_about": [
+          "¿Qué somos el uno para el otro ahora mismo?",
+          "¿Qué hace que esto siga siendo interesante?",
+          "¿Cómo sabremos si somos compatibles?"
+        ]
       },
       "We Find Our Way Back": {
         "tagline": "Pueden divergir. Siempre regresan.",
         "description": "Las parejas de Siempre Volvemos tienen una capacidad especial para reparar. No evitan el conflicto — lo atraviesan.",
         "feels_like": "Resiliente. Siempre se reconectan.",
-        "struggles": ["Los mismos problemas se repiten", "La reparación se vuelve agotadora"],
-        "healthy": ["Prevenir patrones pronto", "Desacelerar la escalada", "Romper los ciclos conscientemente"]
+        "struggles": [
+          "Los mismos problemas se repiten",
+          "La reparación se vuelve agotadora"
+        ],
+        "healthy": [
+          "Prevenir patrones pronto",
+          "Desacelerar la escalada",
+          "Romper los ciclos conscientemente"
+        ],
+        "talk_about": [
+          "¿Qué nos sigue haciendo volver?",
+          "¿Estamos resolviendo o solo sobreviviendo?",
+          "¿Qué patrón queremos interrumpir?"
+        ]
       },
       "Side by Side": {
         "tagline": "No necesitan ser intensos. Solo presentes.",
         "description": "Las parejas de Lado a Lado construyen a través de la presencia constante. La profundidad viene de la constancia, no de los momentos.",
         "feels_like": "Compañerismo estable. Impulso tranquilo.",
-        "struggles": ["La distancia emocional crece en silencio", "La independencia reemplaza la conexión"],
-        "healthy": ["Programar momentos de encuentro deliberados", "Compartir vulnerabilidad intencionalmente", "Mantenerse emocionalmente comprometidos"]
+        "struggles": [
+          "La distancia emocional crece en silencio",
+          "La independencia reemplaza la conexión"
+        ],
+        "healthy": [
+          "Programar momentos de encuentro deliberados",
+          "Compartir vulnerabilidad intencionalmente",
+          "Mantenerse emocionalmente comprometidos"
+        ],
+        "talk_about": [
+          "¿Nos conectamos realmente o solo coexistimos?",
+          "¿Qué haría esto más vivo?",
+          "¿Hay algo que queramos más del otro?"
+        ]
       },
       "Dreamer & Doer": {
         "tagline": "Uno imagina. El otro ejecuta. Juntos construyen.",
         "description": "Las parejas de Soñador y Hacedor se complementan en formas que ninguno podría lograr solo. La diferencia es la fortaleza.",
         "feels_like": "Impulso compartido. Dirección clara.",
-        "struggles": ["Los roles se vuelven fijos", "El liderazgo deja de rotar"],
-        "healthy": ["Rotar la iniciativa", "Celebrar ambas contribuciones", "Mantener la asociación equilibrada"]
+        "struggles": [
+          "Los roles se vuelven fijos",
+          "El liderazgo deja de rotar"
+        ],
+        "healthy": [
+          "Rotar la iniciativa",
+          "Celebrar ambas contribuciones",
+          "Mantener la asociación equilibrada"
+        ],
+        "talk_about": [
+          "¿Los roles se sienten bien o se sienten atrapados?",
+          "¿Ambos se sienten vistos en sus contribuciones?",
+          "¿Qué estamos construyendo que sea solo nuestro?"
+        ]
       },
       "Tension Loop": {
         "tagline": "El ciclo existe. Nombrarlo es el trabajo.",
         "description": "Las parejas de Bucle de Tensión tienen un patrón que se repite. Reconocerlo es el primer paso para cambiarlo.",
         "feels_like": "Atracción mezclada con inestabilidad.",
-        "struggles": ["Las discusiones escalan de forma predecible", "Empiezan a verse como opositores"],
-        "healthy": ["Pausar antes de escalar", "Buscar perspectiva externa cuando sea necesario", "Construir nuevos patrones intencionalmente"]
+        "struggles": [
+          "Las discusiones escalan de forma predecible",
+          "Empiezan a verse como opositores"
+        ],
+        "healthy": [
+          "Pausar antes de escalar",
+          "Buscar perspectiva externa cuando sea necesario",
+          "Construir nuevos patrones intencionalmente"
+        ],
+        "talk_about": [
+          "¿Qué patrón seguimos repitiendo?",
+          "¿Hay algo no dicho que impulsa esto?",
+          "¿Qué necesitamos cada uno para sentirnos seguros?"
+        ]
       },
       "We Grow Each Other": {
         "tagline": "Esto no es fácil. Por eso cambia.",
         "description": "Las parejas de Nos Hacemos Crecer se desafían mutuamente. La incomodidad es el mecanismo de crecimiento.",
         "feels_like": "Estimulante. Expansivo. Vivo.",
-        "struggles": ["El crecimiento se vuelve agotador", "El ritmo se siente desajustado"],
-        "healthy": ["Alinear el ritmo de crecimiento", "Construir períodos de descanso", "Hacer la fricción de apoyo, no adversarial"]
+        "struggles": [
+          "El crecimiento se vuelve agotador",
+          "El ritmo se siente desajustado"
+        ],
+        "healthy": [
+          "Alinear el ritmo de crecimiento",
+          "Construir períodos de descanso",
+          "Hacer la fricción de apoyo, no adversarial"
+        ],
+        "talk_about": [
+          "¿El crecimiento se siente recíproco?",
+          "¿Qué tan cómodos estamos con la incomodidad del otro?",
+          "¿Qué límites necesitamos establecer para que esto funcione?"
+        ]
       },
       "Handle with Care": {
         "tagline": "Hay algo aquí — pero necesita delicadeza.",
         "description": "Las parejas de Manejar con Cuidado tienen una dinámica frágil pero real. La clave es la intención.",
         "feels_like": "Ligero. Amable. Armonioso.",
-        "struggles": ["Evitar el conflicto enmascara problemas reales", "La paz superficial oculta distancia creciente"],
-        "healthy": ["Permitir pequeñas tensiones", "Hablar pronto, no tarde", "Construir tolerancia al conflicto juntos"]
+        "struggles": [
+          "Evitar el conflicto enmascara problemas reales",
+          "La paz superficial oculta distancia creciente"
+        ],
+        "healthy": [
+          "Permitir pequeñas tensiones",
+          "Hablar pronto, no tarde",
+          "Construir tolerancia al conflicto juntos"
+        ],
+        "talk_about": [
+          "¿Hay algo que evitamos para mantener la paz?",
+          "¿Qué necesita cada uno para sentirse lo suficientemente seguro como para ser directo?",
+          "¿Qué cambiaría si pudiéramos decir cualquier cosa?"
+        ]
       }
     },
     "loop_flows": {
-      "pursuer_withdrawer": ["Uno busca cercanía", "El otro se aleja", "La distancia crece", "La búsqueda se intensifica", "El ciclo se repite"],
-      "volatility": ["Pequeño detonante", "Escalada rápida", "Choque intenso", "Recuperación lenta", "La tensión vuelve"],
-      "hot_cold": ["Conexión intensa", "Distancia repentina", "Confusión", "Atracción de regreso", "Se repite"],
-      "high_harmony": ["Flujo suave", "La comodidad se profundiza", "Los bordes se suavizan", "La evitación se esconde", "Riesgo de piloto automático"],
-      "power_strain": ["Uno lidera", "El otro se adapta", "El resentimiento crece", "Fricción silenciosa", "Erupción o retirada"],
-      "mirror_amplification": ["El patrón se activa", "Ambos amplifican", "Los puntos ciegos se alinean", "Nadie interrumpe", "El patrón se profundiza"],
-      "over_structured": ["La rutina se forma", "La seguridad aumenta", "La espontaneidad cae", "La monotonía crece", "El deber reemplaza al deseo"],
-      "low_signal": ["Estado neutral", "Baja activación", "Ninguno tira", "La deriva comienza", "Riesgo de desconexión"]
+      "pursuer_withdrawer": [
+        "Uno busca cercanía",
+        "El otro se aleja",
+        "La distancia crece",
+        "La búsqueda se intensifica",
+        "El ciclo se repite"
+      ],
+      "volatility": [
+        "Pequeño detonante",
+        "Escalada rápida",
+        "Choque intenso",
+        "Recuperación lenta",
+        "La tensión vuelve"
+      ],
+      "hot_cold": [
+        "Conexión intensa",
+        "Distancia repentina",
+        "Confusión",
+        "Atracción de regreso",
+        "Se repite"
+      ],
+      "high_harmony": [
+        "Flujo suave",
+        "La comodidad se profundiza",
+        "Los bordes se suavizan",
+        "La evitación se esconde",
+        "Riesgo de piloto automático"
+      ],
+      "power_strain": [
+        "Uno lidera",
+        "El otro se adapta",
+        "El resentimiento crece",
+        "Fricción silenciosa",
+        "Erupción o retirada"
+      ],
+      "mirror_amplification": [
+        "El patrón se activa",
+        "Ambos amplifican",
+        "Los puntos ciegos se alinean",
+        "Nadie interrumpe",
+        "El patrón se profundiza"
+      ],
+      "over_structured": [
+        "La rutina se forma",
+        "La seguridad aumenta",
+        "La espontaneidad cae",
+        "La monotonía crece",
+        "El deber reemplaza al deseo"
+      ],
+      "low_signal": [
+        "Estado neutral",
+        "Baja activación",
+        "Ninguno tira",
+        "La deriva comienza",
+        "Riesgo de desconexión"
+      ]
     },
     "match_type_ext": {
       "Steady Heat": {
         "feels_like": "Vivo y con los pies en la tierra al mismo tiempo.",
-        "struggles": ["El esfuerzo disminuye lentamente", "La estabilidad se da por sentada"],
-        "healthy": ["Mantener pequeños rituales", "Atender la tensión pronto", "Seguir eligiéndose deliberadamente"]
+        "struggles": [
+          "El esfuerzo disminuye lentamente",
+          "La estabilidad se da por sentada"
+        ],
+        "healthy": [
+          "Mantener pequeños rituales",
+          "Atender la tensión pronto",
+          "Seguir eligiéndose deliberadamente"
+        ]
       },
       "Same Rhythm": {
         "feels_like": "Entendimiento sin mucha explicación.",
-        "struggles": ["Los patrones de evitación se reflejan mutuamente", "El crecimiento se estanca por demasiada similitud"],
-        "healthy": ["Introducir novedad deliberadamente", "Turnarse para liderar", "Invitar contraste suave"]
+        "struggles": [
+          "Los patrones de evitación se reflejan mutuamente",
+          "El crecimiento se estanca por demasiada similitud"
+        ],
+        "healthy": [
+          "Introducir novedad deliberadamente",
+          "Turnarse para liderar",
+          "Invitar contraste suave"
+        ]
       },
       "Built Over Time": {
         "feels_like": "Confiable. Silencioso. Duradero.",
-        "struggles": ["La rutina se convierte en piloto automático", "Ninguno inicia nueva energía"],
-        "healthy": ["Planear aventuras compartidas", "Mantener la curiosidad viva", "Agregar pequeños riesgos"]
+        "struggles": [
+          "La rutina se convierte en piloto automático",
+          "Ninguno inicia nueva energía"
+        ],
+        "healthy": [
+          "Planear aventuras compartidas",
+          "Mantener la curiosidad viva",
+          "Agregar pequeños riesgos"
+        ]
       },
       "High Heat": {
         "feels_like": "Magnético. Eléctrico. Vivo.",
-        "struggles": ["La escalada reemplaza la resolución", "Una persona se siente abrumada"],
-        "healthy": ["Establecer límites pronto", "Calmarse antes de reparar", "No confundir intensidad con profundidad"]
+        "struggles": [
+          "La escalada reemplaza la resolución",
+          "Una persona se siente abrumada"
+        ],
+        "healthy": [
+          "Establecer límites pronto",
+          "Calmarse antes de reparar",
+          "No confundir intensidad con profundidad"
+        ]
       },
       "Feels Natural": {
         "feels_like": "Cómodo. Amable. Fluido.",
-        "struggles": ["Las conversaciones difíciles quedan sin decirse", "La paz reemplaza la honestidad"],
-        "healthy": ["Practicar pequeños desacuerdos", "Sacar verdades incómodas suavemente", "No evitar la claridad"]
+        "struggles": [
+          "Las conversaciones difíciles quedan sin decirse",
+          "La paz reemplaza la honestidad"
+        ],
+        "healthy": [
+          "Practicar pequeños desacuerdos",
+          "Sacar verdades incómodas suavemente",
+          "No evitar la claridad"
+        ]
       },
       "Uneven Ground": {
         "feels_like": "Fuerte atracción — pero un lado carga más.",
-        "struggles": ["El resentimiento crece en silencio", "Las decisiones se inclinan repetidamente"],
-        "healthy": ["Nombrar el desequilibrio", "Rotar el liderazgo", "Revisar la carga emocional regularmente"]
+        "struggles": [
+          "El resentimiento crece en silencio",
+          "Las decisiones se inclinan repetidamente"
+        ],
+        "healthy": [
+          "Nombrar el desequilibrio",
+          "Rotar el liderazgo",
+          "Revisar la carga emocional regularmente"
+        ]
       },
       "Curious Together": {
         "feels_like": "Emocionante. Abierto. Indefinido.",
-        "struggles": ["La ambigüedad dura demasiado", "Nadie define el vínculo"],
-        "healthy": ["Tener una conversación definitoria pronto", "Acordar puntos de revisión", "Aclarar expectativas"]
+        "struggles": [
+          "La ambigüedad dura demasiado",
+          "Nadie define el vínculo"
+        ],
+        "healthy": [
+          "Tener una conversación definitoria pronto",
+          "Acordar puntos de revisión",
+          "Aclarar expectativas"
+        ]
       },
       "We Find Our Way Back": {
         "feels_like": "Resiliente. Siempre se reconectan.",
-        "struggles": ["Los mismos problemas se repiten", "La reparación se vuelve agotadora"],
-        "healthy": ["Prevenir patrones pronto", "Desacelerar la escalada", "Romper los ciclos conscientemente"]
+        "struggles": [
+          "Los mismos problemas se repiten",
+          "La reparación se vuelve agotadora"
+        ],
+        "healthy": [
+          "Prevenir patrones pronto",
+          "Desacelerar la escalada",
+          "Romper los ciclos conscientemente"
+        ]
       },
       "Side by Side": {
         "feels_like": "Compañerismo estable. Impulso tranquilo.",
-        "struggles": ["La distancia emocional crece en silencio", "La independencia reemplaza la conexión"],
-        "healthy": ["Programar momentos de encuentro deliberados", "Compartir vulnerabilidad intencionalmente", "Mantenerse emocionalmente comprometidos"]
+        "struggles": [
+          "La distancia emocional crece en silencio",
+          "La independencia reemplaza la conexión"
+        ],
+        "healthy": [
+          "Programar momentos de encuentro deliberados",
+          "Compartir vulnerabilidad intencionalmente",
+          "Mantenerse emocionalmente comprometidos"
+        ]
       },
       "Dreamer & Doer": {
         "feels_like": "Impulso compartido. Dirección clara.",
-        "struggles": ["Los roles se vuelven fijos", "El liderazgo deja de rotar"],
-        "healthy": ["Rotar la iniciativa", "Celebrar ambas contribuciones", "Mantener la asociación equilibrada"]
+        "struggles": [
+          "Los roles se vuelven fijos",
+          "El liderazgo deja de rotar"
+        ],
+        "healthy": [
+          "Rotar la iniciativa",
+          "Celebrar ambas contribuciones",
+          "Mantener la asociación equilibrada"
+        ]
       },
       "Tension Loop": {
         "feels_like": "Atracción mezclada con inestabilidad.",
-        "struggles": ["Las discusiones escalan de forma predecible", "Empiezan a verse como opositores"],
-        "healthy": ["Pausar antes de escalar", "Buscar perspectiva externa cuando sea necesario", "Construir nuevos patrones intencionalmente"]
+        "struggles": [
+          "Las discusiones escalan de forma predecible",
+          "Empiezan a verse como opositores"
+        ],
+        "healthy": [
+          "Pausar antes de escalar",
+          "Buscar perspectiva externa cuando sea necesario",
+          "Construir nuevos patrones intencionalmente"
+        ]
       },
       "We Grow Each Other": {
         "feels_like": "Estimulante. Expansivo. Vivo.",
-        "struggles": ["El crecimiento se vuelve agotador", "El ritmo se siente desajustado"],
-        "healthy": ["Alinear el ritmo de crecimiento", "Construir períodos de descanso", "Hacer la fricción de apoyo, no adversarial"]
+        "struggles": [
+          "El crecimiento se vuelve agotador",
+          "El ritmo se siente desajustado"
+        ],
+        "healthy": [
+          "Alinear el ritmo de crecimiento",
+          "Construir períodos de descanso",
+          "Hacer la fricción de apoyo, no adversarial"
+        ]
       },
       "Handle with Care": {
         "feels_like": "Ligero. Amable. Armonioso.",
-        "struggles": ["Evitar el conflicto enmascara problemas reales", "La paz superficial oculta distancia creciente"],
-        "healthy": ["Permitir pequeñas tensiones", "Hablar pronto, no tarde", "Construir tolerancia al conflicto juntos"]
+        "struggles": [
+          "Evitar el conflicto enmascara problemas reales",
+          "La paz superficial oculta distancia creciente"
+        ],
+        "healthy": [
+          "Permitir pequeñas tensiones",
+          "Hablar pronto, no tarde",
+          "Construir tolerancia al conflicto juntos"
+        ]
       }
     }
   },
@@ -319,106 +614,785 @@
       "Slow": "Lento"
     },
     "loop_flows": {
-      "pursuer_withdrawer": ["Um busca proximidade", "O outro se afasta", "A distância cresce", "A busca se intensifica", "O ciclo se repete"],
-      "volatility": ["Pequeno gatilho", "Escalada rápida", "Confronto intenso", "Recuperação lenta", "A tensão volta"],
-      "hot_cold": ["Conexão intensa", "Distância repentina", "Confusão", "Atração de volta", "Repete"],
-      "high_harmony": ["Fluxo suave", "O conforto aprofunda", "As arestas se suavizam", "A evitação se esconde", "Risco de piloto automático"],
-      "power_strain": ["Um lidera", "O outro se adapta", "O ressentimento cresce", "Fricção silenciosa", "Erupção ou retirada"],
-      "mirror_amplification": ["O padrão se ativa", "Ambos amplificam", "Pontos cegos se alinham", "Ninguém interrompe", "O padrão se aprofunda"],
-      "over_structured": ["A rotina se forma", "A segurança aumenta", "A espontaneidade cai", "A monotonia cresce", "O dever substitui o desejo"],
-      "low_signal": ["Estado neutro", "Baixa ativação", "Nenhum puxa", "A deriva começa", "Risco de desconexão"]
+      "pursuer_withdrawer": [
+        "Um busca proximidade",
+        "O outro se afasta",
+        "A distância cresce",
+        "A busca se intensifica",
+        "O ciclo se repete"
+      ],
+      "volatility": [
+        "Pequeno gatilho",
+        "Escalada rápida",
+        "Confronto intenso",
+        "Recuperação lenta",
+        "A tensão volta"
+      ],
+      "hot_cold": [
+        "Conexão intensa",
+        "Distância repentina",
+        "Confusão",
+        "Atração de volta",
+        "Repete"
+      ],
+      "high_harmony": [
+        "Fluxo suave",
+        "O conforto aprofunda",
+        "As arestas se suavizam",
+        "A evitação se esconde",
+        "Risco de piloto automático"
+      ],
+      "power_strain": [
+        "Um lidera",
+        "O outro se adapta",
+        "O ressentimento cresce",
+        "Fricção silenciosa",
+        "Erupção ou retirada"
+      ],
+      "mirror_amplification": [
+        "O padrão se ativa",
+        "Ambos amplificam",
+        "Pontos cegos se alinham",
+        "Ninguém interrompe",
+        "O padrão se aprofunda"
+      ],
+      "over_structured": [
+        "A rotina se forma",
+        "A segurança aumenta",
+        "A espontaneidade cai",
+        "A monotonia cresce",
+        "O dever substitui o desejo"
+      ],
+      "low_signal": [
+        "Estado neutro",
+        "Baixa ativação",
+        "Nenhum puxa",
+        "A deriva começa",
+        "Risco de desconexão"
+      ]
     },
     "match_type_desc": {
       "Steady Heat": {
         "tagline": "A atração é real — e também a base que a sustenta.",
         "description": "Casais de Calor Estável prosperam quando nenhum dá a quentura por garantida. A atração se mantém — mas só se ambos continuarem aparecendo.",
         "feels_like": "Vivo e com os pés no chão ao mesmo tempo.",
-        "struggles": ["O esforço diminui gradualmente", "A estabilidade é dada por garantida"],
-        "healthy": ["Manter pequenos rituais", "Tratar a tensão cedo", "Continuar escolhendo um ao outro deliberadamente"]
+        "struggles": [
+          "O esforço diminui gradualmente",
+          "A estabilidade é dada por garantida"
+        ],
+        "healthy": [
+          "Manter pequenos rituais",
+          "Tratar a tensão cedo",
+          "Continuar escolhendo um ao outro deliberadamente"
+        ],
+        "talk_about": [
+          "Quais rituais mantêm isso forte?",
+          "O que estamos assumindo que sempre estará aqui?",
+          "Quando foi a última vez que nos escolhemos deliberadamente?"
+        ]
       },
       "Same Rhythm": {
         "tagline": "Não precisa se explicar. Simplesmente encaixa.",
         "description": "Casais de Mesmo Ritmo se entendem sem esforço. A sintonia parece óbvia desde o início — e esse fluxo vale a pena proteger.",
         "feels_like": "Entendimento sem muita explicação.",
-        "struggles": ["Os padrões de evitação se espelham", "O crescimento estagna por excesso de similaridade"],
-        "healthy": ["Introduzir novidade deliberadamente", "Revezar na liderança", "Convidar contraste gentil"]
+        "struggles": [
+          "Os padrões de evitação se espelham",
+          "O crescimento estagna por excesso de similaridade"
+        ],
+        "healthy": [
+          "Introduzir novidade deliberadamente",
+          "Revezar na liderança",
+          "Convidar contraste gentil"
+        ],
+        "talk_about": [
+          "Onde realmente diferimos?",
+          "O que estamos evitando juntos?",
+          "Quem lidera quando discordamos?"
+        ]
       },
       "Built Over Time": {
         "tagline": "Não foi imediato. Por isso dura.",
         "description": "Casais de Construído com o Tempo ficam mais fortes ao longo do tempo. A confiança cresce com constância e comprometimento.",
         "feels_like": "Confiável. Silencioso. Duradouro.",
-        "struggles": ["A rotina vira piloto automático", "Nenhum inicia nova energia"],
-        "healthy": ["Planejar aventuras juntos", "Manter a curiosidade viva", "Adicionar pequenos riscos"]
+        "struggles": [
+          "A rotina vira piloto automático",
+          "Nenhum inicia nova energia"
+        ],
+        "healthy": [
+          "Planejar aventuras juntos",
+          "Manter a curiosidade viva",
+          "Adicionar pequenos riscos"
+        ],
+        "talk_about": [
+          "O que fez com que nos confiássemos lentamente?",
+          "O ritmo ainda está certo para os dois?",
+          "Que pequeno risco poderíamos correr juntos?"
+        ]
       },
       "High Heat": {
         "tagline": "Intenso desde o início. Sem desculpas.",
         "description": "Casais de Alta Intensidade operam com alta energia e alto risco. A atração é óbvia. A questão é se há estrutura suficiente para sustentá-la.",
         "feels_like": "Magnético. Elétrico. Vivo.",
-        "struggles": ["A escalada substitui a resolução", "Uma pessoa fica sobrecarregada"],
-        "healthy": ["Estabelecer limites cedo", "Acalmar antes de reparar", "Não confundir intensidade com profundidade"]
+        "struggles": [
+          "A escalada substitui a resolução",
+          "Uma pessoa fica sobrecarregada"
+        ],
+        "healthy": [
+          "Estabelecer limites cedo",
+          "Acalmar antes de reparar",
+          "Não confundir intensidade com profundidade"
+        ],
+        "talk_about": [
+          "Quando sabemos que precisamos esfriar?",
+          "A intensidade é sempre bem-vinda?",
+          "Para onde queremos que isso vá?"
+        ]
       },
       "Feels Natural": {
         "tagline": "Sem esforço. Sem performance. Só presença.",
         "description": "Casais de Parece Natural não precisam trabalhar para se conectar. A facilidade é o ponto — e é real.",
         "feels_like": "Confortável. Gentil. Fluido.",
-        "struggles": ["Conversas difíceis ficam sem ser ditas", "A paz substitui a honestidade"],
-        "healthy": ["Praticar pequenos desentendimentos", "Trazer verdades incômodas suavemente", "Não evitar clareza"]
+        "struggles": [
+          "Conversas difíceis ficam sem ser ditas",
+          "A paz substitui a honestidade"
+        ],
+        "healthy": [
+          "Praticar pequenos desentendimentos",
+          "Trazer verdades incômodas suavemente",
+          "Não evitar clareza"
+        ],
+        "talk_about": [
+          "O que ainda não dissemos?",
+          "Há algo que evitamos por conforto?",
+          "Nos desafiamos o suficiente?"
+        ]
       },
       "Uneven Ground": {
         "tagline": "Algo aqui vale a pena, mas precisa de estrutura.",
         "description": "Casais de Terreno Desigual têm uma dinâmica que pode funcionar — mas precisa de honestidade sobre o desequilíbrio.",
         "feels_like": "Forte atração — mas um lado carrega mais.",
-        "struggles": ["O ressentimento cresce silenciosamente", "As decisões se inclinam repetidamente"],
-        "healthy": ["Nomear o desequilíbrio", "Revezar a liderança", "Verificar a carga emocional regularmente"]
+        "struggles": [
+          "O ressentimento cresce silenciosamente",
+          "As decisões se inclinam repetidamente"
+        ],
+        "healthy": [
+          "Nomear o desequilíbrio",
+          "Revezar a liderança",
+          "Verificar a carga emocional regularmente"
+        ],
+        "talk_about": [
+          "Há algo não dito sobre como o peso parece?",
+          "O que precisa mudar para parecer mais equilibrado?",
+          "Ambos sentem que estão ganhando algo aqui?"
+        ]
       },
       "Curious Together": {
         "tagline": "Não se entendem completamente — e isso é o atrativo.",
         "description": "Casais de Curiosos Juntos continuam interessantes porque continuam diferentes. A tensão entre eles gera conexão.",
         "feels_like": "Empolgante. Aberto. Indefinido.",
-        "struggles": ["A ambiguidade dura tempo demais", "Ninguém define o vínculo"],
-        "healthy": ["Ter uma conversa definidora cedo", "Combinar pontos de revisão", "Esclarecer expectativas"]
+        "struggles": [
+          "A ambiguidade dura tempo demais",
+          "Ninguém define o vínculo"
+        ],
+        "healthy": [
+          "Ter uma conversa definidora cedo",
+          "Combinar pontos de revisão",
+          "Esclarecer expectativas"
+        ],
+        "talk_about": [
+          "O que somos um para o outro agora?",
+          "O que faz isso continuar sendo interessante?",
+          "Como saberemos se somos compatíveis?"
+        ]
       },
       "We Find Our Way Back": {
         "tagline": "Podem divergir. Sempre voltam.",
         "description": "Casais de Sempre Voltamos têm uma capacidade especial de reparar. Não evitam o conflito — o atravessam.",
         "feels_like": "Resiliente. Sempre se reconectam.",
-        "struggles": ["Os mesmos problemas se repetem", "O reparo fica exaustivo com o tempo"],
-        "healthy": ["Prevenir padrões cedo", "Desacelerar a escalada", "Quebrar ciclos conscientemente"]
+        "struggles": [
+          "Os mesmos problemas se repetem",
+          "O reparo fica exaustivo com o tempo"
+        ],
+        "healthy": [
+          "Prevenir padrões cedo",
+          "Desacelerar a escalada",
+          "Quebrar ciclos conscientemente"
+        ],
+        "talk_about": [
+          "O que continua nos trazendo de volta?",
+          "Estamos resolvendo ou apenas sobrevivendo?",
+          "Que padrão queremos interromper?"
+        ]
       },
       "Side by Side": {
         "tagline": "Não precisam ser intensos. Só presentes.",
         "description": "Casais de Lado a Lado constroem através da presença constante. A profundidade vem da constância, não dos momentos.",
         "feels_like": "Companheirismo estável. Impulso tranquilo.",
-        "struggles": ["A distância emocional cresce silenciosamente", "A independência substitui a conexão"],
-        "healthy": ["Programar momentos de encontro deliberados", "Compartilhar vulnerabilidade intencionalmente", "Manter-se emocionalmente engajados"]
+        "struggles": [
+          "A distância emocional cresce silenciosamente",
+          "A independência substitui a conexão"
+        ],
+        "healthy": [
+          "Programar momentos de encontro deliberados",
+          "Compartilhar vulnerabilidade intencionalmente",
+          "Manter-se emocionalmente engajados"
+        ],
+        "talk_about": [
+          "Nos conectamos realmente ou apenas coexistimos?",
+          "O que tornaria isso mais vivo?",
+          "Há algo que queremos mais um do outro?"
+        ]
       },
       "Dreamer & Doer": {
         "tagline": "Um imagina. O outro executa. Juntos constroem.",
         "description": "Casais de Sonhador e Realizador se complementam de formas que nenhum conseguiria sozinho. A diferença é a força.",
         "feels_like": "Impulso compartilhado. Direção clara.",
-        "struggles": ["Os papéis ficam fixos", "A liderança para de rodar"],
-        "healthy": ["Revezar a iniciativa", "Celebrar ambas as contribuições", "Manter a parceria equilibrada"]
+        "struggles": [
+          "Os papéis ficam fixos",
+          "A liderança para de rodar"
+        ],
+        "healthy": [
+          "Revezar a iniciativa",
+          "Celebrar ambas as contribuições",
+          "Manter a parceria equilibrada"
+        ],
+        "talk_about": [
+          "Os papéis parecem bons ou presos?",
+          "Ambos se sentem vistos em suas contribuições?",
+          "O que estamos construindo que é só nosso?"
+        ]
       },
       "Tension Loop": {
         "tagline": "O ciclo existe. Nomeá-lo é o trabalho.",
         "description": "Casais de Ciclo de Tensão têm um padrão que se repete. Reconhecê-lo é o primeiro passo para mudá-lo.",
         "feels_like": "Atração misturada com instabilidade.",
-        "struggles": ["As discussões escalam previsivelmente", "Começam a se ver como adversários"],
-        "healthy": ["Pausar antes de escalar", "Buscar perspectiva externa quando necessário", "Construir novos padrões intencionalmente"]
+        "struggles": [
+          "As discussões escalam previsivelmente",
+          "Começam a se ver como adversários"
+        ],
+        "healthy": [
+          "Pausar antes de escalar",
+          "Buscar perspectiva externa quando necessário",
+          "Construir novos padrões intencionalmente"
+        ],
+        "talk_about": [
+          "Que padrão continuamos repetindo?",
+          "Há algo não dito que impulsiona isso?",
+          "O que cada um precisa para se sentir seguro?"
+        ]
       },
       "We Grow Each Other": {
         "tagline": "Não é fácil. Por isso muda.",
         "description": "Casais de Crescemos Juntos se desafiam mutuamente. O desconforto é o mecanismo de crescimento.",
         "feels_like": "Estimulante. Expansivo. Vivo.",
-        "struggles": ["O crescimento fica exaustivo", "O ritmo parece descombinado"],
-        "healthy": ["Alinhar o ritmo de crescimento", "Construir períodos de descanso", "Tornar a fricção de apoio, não adversarial"]
+        "struggles": [
+          "O crescimento fica exaustivo",
+          "O ritmo parece descombinado"
+        ],
+        "healthy": [
+          "Alinhar o ritmo de crescimento",
+          "Construir períodos de descanso",
+          "Tornar a fricção de apoio, não adversarial"
+        ],
+        "talk_about": [
+          "O crescimento parece recíproco?",
+          "Quão confortáveis estamos com o desconforto um do outro?",
+          "Que limites precisamos estabelecer para que funcione?"
+        ]
       },
       "Handle with Care": {
         "tagline": "Há algo aqui — mas precisa de cuidado.",
         "description": "Casais de Tratar com Cuidado têm uma dinâmica frágil mas real. A chave é a intenção.",
         "feels_like": "Leve. Gentil. Harmonioso.",
-        "struggles": ["Evitar conflito mascara problemas reais", "A paz superficial esconde distância crescente"],
-        "healthy": ["Permitir pequenas tensões", "Falar cedo, não tarde", "Construir tolerância ao conflito juntos"]
+        "struggles": [
+          "Evitar conflito mascara problemas reais",
+          "A paz superficial esconde distância crescente"
+        ],
+        "healthy": [
+          "Permitir pequenas tensões",
+          "Falar cedo, não tarde",
+          "Construir tolerância ao conflito juntos"
+        ],
+        "talk_about": [
+          "Há algo que evitamos para manter a paz?",
+          "O que cada um precisa para se sentir seguro o suficiente para ser direto?",
+          "O que mudaria se pudéssemos dizer qualquer coisa?"
+        ]
+      }
+    }
+  },
+  "de": {
+    "match_type_desc": {
+      "Steady Heat": {
+        "talk_about": [
+          "Welche Rituale halten das stark?",
+          "Was nehmen wir als selbstverständlich hin?",
+          "Wann haben wir uns zuletzt bewusst gewählt?"
+        ]
+      },
+      "Same Rhythm": {
+        "talk_about": [
+          "Wo unterscheiden wir uns wirklich?",
+          "Was haben wir gemeinsam vermieden?",
+          "Wer führt, wenn wir uns nicht einig sind?"
+        ]
+      },
+      "Built Over Time": {
+        "talk_about": [
+          "Was ließ uns langsam vertrauen?",
+          "Ist das Tempo noch richtig für uns beide?",
+          "Welches kleine Risiko könnten wir zusammen eingehen?"
+        ]
+      },
+      "High Heat": {
+        "talk_about": [
+          "Wann wissen wir, dass wir uns beruhigen müssen?",
+          "Ist die Intensität immer willkommen?",
+          "Wohin soll das führen?"
+        ]
+      },
+      "Feels Natural": {
+        "talk_about": [
+          "Was haben wir noch nicht gesagt?",
+          "Gibt es etwas, das wir der Bequemlichkeit wegen vermeiden?",
+          "Fordern wir uns gegenseitig genug heraus?"
+        ]
+      },
+      "Uneven Ground": {
+        "talk_about": [
+          "Gibt es etwas Unausgesprochenes über das Gewicht?",
+          "Was muss sich ändern, damit es sich ausgewogener anfühlt?",
+          "Gewinnen wir beide etwas dabei?"
+        ]
+      },
+      "Curious Together": {
+        "talk_about": [
+          "Was sind wir gerade füreinander?",
+          "Was macht das weiterhin interessant?",
+          "Woran werden wir erkennen, ob wir kompatibel sind?"
+        ]
+      },
+      "We Find Our Way Back": {
+        "talk_about": [
+          "Was bringt uns immer wieder zurück?",
+          "Lösen wir wirklich oder überleben wir nur?",
+          "Welches Muster wollen wir unterbrechen?"
+        ]
+      },
+      "Side by Side": {
+        "talk_about": [
+          "Verbinden wir uns wirklich oder koexistieren wir nur?",
+          "Was würde das lebendiger machen?",
+          "Gibt es etwas, das wir vom anderen mehr wollen?"
+        ]
+      },
+      "Dreamer & Doer": {
+        "talk_about": [
+          "Fühlen sich die Rollen gut oder festgefahren an?",
+          "Fühlen sich beide in ihren Beiträgen gesehen?",
+          "Was bauen wir auf, das nur uns gehört?"
+        ]
+      },
+      "Tension Loop": {
+        "talk_about": [
+          "Welches Muster wiederholen wir immer wieder?",
+          "Gibt es etwas Unausgesprochenes, das das antreibt?",
+          "Was braucht jeder, um sich sicher zu fühlen?"
+        ]
+      },
+      "We Grow Each Other": {
+        "talk_about": [
+          "Fühlt sich das Wachstum gegenseitig an?",
+          "Wie wohl sind wir mit dem Unbehagen des anderen?",
+          "Welche Grenzen müssen wir setzen, damit es funktioniert?"
+        ]
+      },
+      "Handle with Care": {
+        "talk_about": [
+          "Gibt es etwas, das wir vermeiden, um den Frieden zu wahren?",
+          "Was braucht jeder, um direkt sein zu können?",
+          "Was würde sich ändern, wenn wir alles sagen könnten?"
+        ]
+      }
+    }
+  },
+  "ja": {
+    "match_type_desc": {
+      "Steady Heat": {
+        "talk_about": [
+          "どんな儀式がこれを強くしていますか？",
+          "何をいつもそこにあると思っていますか？",
+          "最後に意識的にお互いを選んだのはいつですか？"
+        ]
+      },
+      "Same Rhythm": {
+        "talk_about": [
+          "実際にどこで違いますか？",
+          "二人で避けていることは何ですか？",
+          "意見が合わないとき誰がリードしますか？"
+        ]
+      },
+      "Built Over Time": {
+        "talk_about": [
+          "何がゆっくり信頼し合わせましたか？",
+          "そのペースはまだ二人に合っていますか？",
+          "一緒に取れる小さなリスクは何ですか？"
+        ]
+      },
+      "High Heat": {
+        "talk_about": [
+          "落ち着く必要があるとき、どうわかりますか？",
+          "強度はいつも歓迎されていますか？",
+          "これをどこに向けたいですか？"
+        ]
+      },
+      "Feels Natural": {
+        "talk_about": [
+          "まだ言っていないことは何ですか？",
+          "快適さのために避けていることはありますか？",
+          "お互いに十分に挑戦していますか？"
+        ]
+      },
+      "Uneven Ground": {
+        "talk_about": [
+          "重さについて言えていないことはありますか？",
+          "よりバランスが取れると感じるために何が変わる必要がありますか？",
+          "二人ともここから何かを得ていますか？"
+        ]
+      },
+      "Curious Together": {
+        "talk_about": [
+          "今お互いにとって何ですか？",
+          "何がこれを面白くし続けていますか？",
+          "相性があるとどうわかりますか？"
+        ]
+      },
+      "We Find Our Way Back": {
+        "talk_about": [
+          "何がいつも戻ってこさせますか？",
+          "本当に解決しているの？それとも生き延びているだけ？",
+          "どのパターンを中断したいですか？"
+        ]
+      },
+      "Side by Side": {
+        "talk_about": [
+          "本当につながっていますか、それとも共存しているだけですか？",
+          "何がこれをより生き生きとさせますか？",
+          "お互いにもっと欲しいものはありますか？"
+        ]
+      },
+      "Dreamer & Doer": {
+        "talk_about": [
+          "役割は良く感じますか、それとも行き詰まっていますか？",
+          "二人とも自分の貢献を認められていると感じますか？",
+          "自分たちだけのものを何か作っていますか？"
+        ]
+      },
+      "Tension Loop": {
+        "talk_about": [
+          "どんなパターンを繰り返していますか？",
+          "これを引き起こす言えていないことはありますか？",
+          "安全に感じるために各自が必要なものは何ですか？"
+        ]
+      },
+      "We Grow Each Other": {
+        "talk_about": [
+          "成長は相互に感じますか？",
+          "お互いの不快さにどれほど慣れていますか？",
+          "機能させるためにどんな境界を設ける必要がありますか？"
+        ]
+      },
+      "Handle with Care": {
+        "talk_about": [
+          "平和を保つために避けていることはありますか？",
+          "直接的になるために安全に感じるために何が必要ですか？",
+          "何でも言えたら何が変わりますか？"
+        ]
+      }
+    }
+  },
+  "zh": {
+    "match_type_desc": {
+      "Steady Heat": {
+        "talk_about": [
+          "是什么维持了这种强度？",
+          "我们在假设什么会永远在那里？",
+          "我们上次刻意选择彼此是什么时候？"
+        ]
+      },
+      "Same Rhythm": {
+        "talk_about": [
+          "我们在哪里真正不同？",
+          "我们一起回避了什么？",
+          "当我们意见不合时谁来主导？"
+        ]
+      },
+      "Built Over Time": {
+        "talk_about": [
+          "是什么让我们慢慢信任彼此？",
+          "这个节奏对我们两个来说还合适吗？",
+          "我们可以一起冒什么小风险？"
+        ]
+      },
+      "High Heat": {
+        "talk_about": [
+          "我们什么时候知道需要冷静下来？",
+          "强度总是受欢迎的吗？",
+          "我们希望这走向何方？"
+        ]
+      },
+      "Feels Natural": {
+        "talk_about": [
+          "我们还没说什么？",
+          "有什么我们因为舒适而回避的吗？",
+          "我们足够互相挑战吗？"
+        ]
+      },
+      "Uneven Ground": {
+        "talk_about": [
+          "关于重担的感受有什么没说出来吗？",
+          "需要改变什么才能感觉更平衡？",
+          "我们都从这里得到什么了吗？"
+        ]
+      },
+      "Curious Together": {
+        "talk_about": [
+          "我们现在对彼此意味着什么？",
+          "是什么让这持续有趣？",
+          "我们怎么知道是否相容？"
+        ]
+      },
+      "We Find Our Way Back": {
+        "talk_about": [
+          "是什么一直让我们回来？",
+          "我们是在真正解决还是只是在生存？",
+          "我们想打破什么模式？"
+        ]
+      },
+      "Side by Side": {
+        "talk_about": [
+          "我们是真的在连接还是只是共存？",
+          "什么会让这更有活力？",
+          "我们有没有想从对方那里得到更多的东西？"
+        ]
+      },
+      "Dreamer & Doer": {
+        "talk_about": [
+          "角色感觉好还是感觉困住了？",
+          "两人都感受到各自贡献的认可吗？",
+          "我们在建造什么只属于我们的东西？"
+        ]
+      },
+      "Tension Loop": {
+        "talk_about": [
+          "我们一直在重复什么模式？",
+          "有什么驱动这种模式却没说出来的事吗？",
+          "每个人需要什么才能感到安全？"
+        ]
+      },
+      "We Grow Each Other": {
+        "talk_about": [
+          "成长感觉是相互的吗？",
+          "我们对彼此的不舒适有多大的容忍度？",
+          "我们需要设立什么界限才能让它运作？"
+        ]
+      },
+      "Handle with Care": {
+        "talk_about": [
+          "有什么我们为了保持和平而回避的事吗？",
+          "每个人需要什么才能足够安全地直接表达？",
+          "如果可以说任何事，什么会改变？"
+        ]
+      }
+    }
+  },
+  "ar": {
+    "match_type_desc": {
+      "Steady Heat": {
+        "talk_about": [
+          "ما الطقوس التي تحافظ على هذا قوياً؟",
+          "ماذا نفترض أنه سيكون دائماً هناك؟",
+          "متى آخر مرة اخترنا بعضنا بشكل متعمد؟"
+        ]
+      },
+      "Same Rhythm": {
+        "talk_about": [
+          "أين نختلف فعلاً؟",
+          "ما الذي تجنبناه معاً؟",
+          "من يقود عندما نختلف؟"
+        ]
+      },
+      "Built Over Time": {
+        "talk_about": [
+          "ما الذي جعلنا نثق ببعضنا ببطء؟",
+          "هل الوتيرة لا تزال مناسبة لكلينا؟",
+          "ما المخاطرة الصغيرة التي يمكننا خوضها معاً؟"
+        ]
+      },
+      "High Heat": {
+        "talk_about": [
+          "متى نعلم أننا بحاجة للتهدئة؟",
+          "هل الكثافة مرحب بها دائماً؟",
+          "أين نريد أن يتجه هذا؟"
+        ]
+      },
+      "Feels Natural": {
+        "talk_about": [
+          "ما الذي لم نقله بعد؟",
+          "هل هناك شيء نتجنبه من أجل الراحة؟",
+          "هل نتحدى بعضنا بما يكفي؟"
+        ]
+      },
+      "Uneven Ground": {
+        "talk_about": [
+          "هل هناك شيء غير مقال عن كيفية الشعور بالعبء؟",
+          "ما الذي يحتاج إلى التغيير ليشعر بمزيد من التوازن؟",
+          "هل كلانا يربح شيئاً هنا؟"
+        ]
+      },
+      "Curious Together": {
+        "talk_about": [
+          "ما نحن لبعضنا الآن؟",
+          "ما الذي يجعل هذا مثيراً للاهتمام؟",
+          "كيف سنعرف ما إذا كنا متوافقين؟"
+        ]
+      },
+      "We Find Our Way Back": {
+        "talk_about": [
+          "ما الذي يعيدنا دائماً؟",
+          "هل نحل أم نجتاز فقط؟",
+          "أي نمط نريد أن نكسر؟"
+        ]
+      },
+      "Side by Side": {
+        "talk_about": [
+          "هل نتواصل حقاً أم نتعايش فقط؟",
+          "ما الذي سيجعل هذا أكثر حيوية؟",
+          "هل هناك شيء نريد أكثر من الآخر؟"
+        ]
+      },
+      "Dreamer & Doer": {
+        "talk_about": [
+          "هل تبدو الأدوار جيدة أم عالقة؟",
+          "هل كلانا يشعر بالتقدير في مساهماته؟",
+          "ما الذي نبنيه لنا وحدنا؟"
+        ]
+      },
+      "Tension Loop": {
+        "talk_about": [
+          "أي نمط نكرره باستمرار؟",
+          "هل هناك شيء غير مقال يدفع هذا؟",
+          "ما الذي يحتاجه كل منا للشعور بالأمان؟"
+        ]
+      },
+      "We Grow Each Other": {
+        "talk_about": [
+          "هل ينمو كلانا بشكل متبادل؟",
+          "كم نحن مرتاحون لعدم ارتياح الآخر؟",
+          "ما الحدود التي نحتاج إلى وضعها؟"
+        ]
+      },
+      "Handle with Care": {
+        "talk_about": [
+          "هل هناك شيء نتجنبه للحفاظ على السلام؟",
+          "ما الذي يحتاجه كل منا ليكون مباشراً؟",
+          "ماذا سيتغير لو استطعنا قول أي شيء؟"
+        ]
+      }
+    }
+  },
+  "he": {
+    "match_type_desc": {
+      "Steady Heat": {
+        "talk_about": [
+          "אילו טקסים שומרים על זה חזק?",
+          "מה אנחנו מניחים שתמיד יהיה שם?",
+          "מתי בחרנו זה את זה בכוונה לאחרונה?"
+        ]
+      },
+      "Same Rhythm": {
+        "talk_about": [
+          "איפה אנחנו באמת שונים?",
+          "מה נמנענו יחד?",
+          "מי מוביל כשאנחנו לא מסכימים?"
+        ]
+      },
+      "Built Over Time": {
+        "talk_about": [
+          "מה גרם לנו לסמוך אחד על השני לאט?",
+          "האם הקצב עדיין נכון לשנינו?",
+          "איזה סיכון קטן יכולנו לקחת יחד?"
+        ]
+      },
+      "High Heat": {
+        "talk_about": [
+          "מתי אנחנו יודעים שאנחנו צריכים להרגע?",
+          "האם העוצמה תמיד מתקבלת בברכה?",
+          "לאן אנחנו רוצים שזה יגיע?"
+        ]
+      },
+      "Feels Natural": {
+        "talk_about": [
+          "מה עוד לא אמרנו?",
+          "יש משהו שאנחנו מתחמקים ממנו בגלל נוחות?",
+          "האם אנחנו מאתגרים אחד את השני מספיק?"
+        ]
+      },
+      "Uneven Ground": {
+        "talk_about": [
+          "יש משהו שלא נאמר על איך מרגישה העומסה?",
+          "מה צריך להשתנות כדי שזה ירגיש מאוזן יותר?",
+          "שנינו מרוויחים משהו כאן?"
+        ]
+      },
+      "Curious Together": {
+        "talk_about": [
+          "מה אנחנו זה לזה עכשיו?",
+          "מה גורם לזה להישאר מעניין?",
+          "איך נדע אם אנחנו תואמים?"
+        ]
+      },
+      "We Find Our Way Back": {
+        "talk_about": [
+          "מה ממשיך להחזיר אותנו?",
+          "האם אנחנו באמת פותרים או רק שורדים?",
+          "איזה דפוס אנחנו רוצים לשבור?"
+        ]
+      },
+      "Side by Side": {
+        "talk_about": [
+          "האם אנחנו באמת מתחברים או רק מתקיימים?",
+          "מה יהפוך את זה לחי יותר?",
+          "יש משהו שאנחנו רוצים יותר מהשני?"
+        ]
+      },
+      "Dreamer & Doer": {
+        "talk_about": [
+          "האם התפקידים מרגישים טוב או תקועים?",
+          "שנינו מרגישים שמעריכים את תרומתם?",
+          "מה אנחנו בונים שהוא רק שלנו?"
+        ]
+      },
+      "Tension Loop": {
+        "talk_about": [
+          "איזה דפוס אנחנו ממשיכים לחזור עליו?",
+          "יש משהו שלא נאמר שמניע את זה?",
+          "מה כל אחד צריך כדי להרגיש בטוח?"
+        ]
+      },
+      "We Grow Each Other": {
+        "talk_about": [
+          "האם הצמיחה מרגישה הדדית?",
+          "כמה אנחנו נוחים עם אי הנוחות של השני?",
+          "אילו גבולות אנחנו צריכים להציב?"
+        ]
+      },
+      "Handle with Care": {
+        "talk_about": [
+          "יש משהו שאנחנו נמנעים כדי לשמור על השלום?",
+          "מה כל אחד צריך כדי להרגיש מספיק בטוח להיות ישיר?",
+          "מה היה משתנה אם יכולנו לומר הכל?"
+        ]
       }
     }
   }
