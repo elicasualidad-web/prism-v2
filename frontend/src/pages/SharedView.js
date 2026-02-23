@@ -138,7 +138,7 @@ export default function SharedView() {
               </h1>
               <div className="flex items-center justify-center gap-2 mb-4">
                 <ArchetypeSymbol type={r.match_type} size={20} />
-                <span className="text-sm text-[#5C5852]">{r.match_type}</span>
+                <span className="text-sm text-[#5C5852]">{r.match_type_display || r.match_type}</span>
               </div>
             </div>
 
