@@ -53,7 +53,14 @@ Prism is a relationship intelligence platform. It takes birth data, runs it thro
 
 ## What's Been Implemented
 
-### Session: Feb 23, 2026 — i18n P2: Full Body Content Translation
+### Session: Feb 23, 2026 — MatchDetail Full Translation
+- **Created `compat_translations.json`**: Spanish translations for all compatibility deeper pattern content — attach_desc, attach_stress, loop_desc, loop_stress, power_dynamic, strengths, risks, honest_truth, loop_flows (all 8 types), match_type_desc for all 13 types (tagline, description, feels_like, struggles, healthy)
+- **backend `server.py`**: All hardcoded English strings in the compatibility endpoint now use `_ct()` helper with Spanish translations; loop_type includes `flow_steps`; match_info includes translated feels_like/struggles/healthy
+- **MatchDetail.js**: Uses `dp.loop_type.flow_steps` for visual flow diagram; uses translated `match_info` for primary type profile
+- **MatchTypeProfile.js**: "When it struggles" / "How to keep it healthy" use `t()` calls
+- **Tested**: iterations 5-11, 100% pass rate on all translation checks
+
+
 - **Created `library_translations.json`**: ~130 Spanish translations covering all 10 report sections (friction_pattern, loops, attraction, make_it_work, breaks_it, core_polarity, power_dynamic, honest_read, one_line_truth, persona)
 - **interpretation.py**: `_get_lib(lang)` merges translations at render time; charge_resilience descriptions use translation dict; scores use `_t_score()`; `_build_attachment_line` accepts `lang`
 - **EmotionalWeather.js**: Now uses `t()` for "When things feel good" / "When things get tense" labels
