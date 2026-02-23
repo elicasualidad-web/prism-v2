@@ -1,107 +1,200 @@
-import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState, useEffect, useRef } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { api } from '../lib/api';
 import Navigation from '../components/Navigation';
 import { Button } from '../components/ui/button';
+import { Input } from '../components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
-import { Check, X, UserPlus, MessageCircle } from 'lucide-react';
+import { Check, X, UserPlus, MessageCircle, Send } from 'lucide-react';
 import { toast } from 'sonner';
 
 export default function Connections() {
   const { user } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const [accepted, setAccepted] = useState([]);
   const [pending, setPending] = useState([]);
+  const [conversations, setConversations] = useState([]);
+  const [activeConv, setActiveConv] = useState(null);
+  const [messages, setMessages] = useState([]);
+  const [newMsg, setNewMsg] = useState('');
+  const [sending, setSending] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [defaultTab, setDefaultTab] = useState('messages');
+  const messagesEnd = useRef(null);
 
   const load = async () => {
     try {
-      const [acc, pend] = await Promise.all([
+      const [acc, pend, convs] = await Promise.all([
         api.getConnections('accepted'),
-        api.getPendingConnections()
+        api.getPendingConnections(),
+        api.getConversations(),
       ]);
       setAccepted(acc);
       setPending(pend);
-    } catch (e) {
-      console.error(e);
-    } finally {
-      setLoading(false);
-    }
+      setConversations(convs);
+    } catch (e) { console.error(e); }
+    finally { setLoading(false); }
   };
 
   useEffect(() => { load(); }, []);
 
-  const handleAccept = async (connId) => {
+  // Auto-start conversation from ?to=userId
+  useEffect(() => {
+    const toUserId = searchParams.get('to');
+    if (toUserId) {
+      api.startConversation(toUserId).then(r => {
+        setActiveConv(r.conversation_id);
+        setDefaultTab('messages');
+        load();
+      }).catch(() => {});
+    }
+    if (searchParams.get('tab') === 'pending') setDefaultTab('pending');
+  }, [searchParams]);
+
+  useEffect(() => {
+    if (activeConv) {
+      api.getMessages(activeConv).then(setMessages);
+      const interval = setInterval(() => api.getMessages(activeConv).then(setMessages), 5000);
+      return () => clearInterval(interval);
+    }
+  }, [activeConv]);
+
+  useEffect(() => { messagesEnd.current?.scrollIntoView({ behavior: 'smooth' }); }, [messages]);
+
+  const handleSend = async (e) => {
+    e.preventDefault();
+    if (!newMsg.trim() || !activeConv) return;
+    setSending(true);
     try {
-      await api.acceptConnection(connId);
-      toast.success('Connection accepted');
-      load();
+      await api.sendMessage(activeConv, newMsg);
+      setNewMsg('');
+      const msgs = await api.getMessages(activeConv);
+      setMessages(msgs);
     } catch (e) { toast.error(e.message); }
+    finally { setSending(false); }
   };
 
-  const handleDecline = async (connId) => {
-    try {
-      await api.declineConnection(connId);
-      toast.success('Connection declined');
-      load();
-    } catch (e) { toast.error(e.message); }
-  };
+  const handleAccept = async (connId) => { await api.acceptConnection(connId); toast.success('Accepted'); load(); };
+  const handleDecline = async (connId) => { await api.declineConnection(connId); toast.success('Declined'); load(); };
+
+  const activeConvData = conversations.find(c => c.conversation_id === activeConv);
 
   return (
     <div className="min-h-screen bg-[#F6F3ED]" data-testid="connections-page">
       <Navigation />
-      <main className="max-w-4xl mx-auto px-6 py-8">
-        <h1 className="text-4xl font-normal text-[#2D2A26] tracking-tight mb-8 animate-fade-in">
-          Connections
-        </h1>
+      <main className="max-w-5xl mx-auto px-6 py-8">
+        <h1 className="text-4xl font-normal text-[#2D2A26] tracking-tight mb-6 animate-fade-in">Messages</h1>
 
-        <Tabs defaultValue="accepted">
-          <TabsList className="bg-[#F4EFE7] border border-[#EAE5DD] rounded-lg p-1 mb-8">
-            <TabsTrigger value="accepted" data-testid="tab-accepted" className="rounded-md data-[state=active]:bg-[#FAF8F4] data-[state=active]:shadow-sm">
-              Accepted ({accepted.length})
+        <Tabs defaultValue={defaultTab}>
+          <TabsList className="bg-[#F4EFE7] border border-[#EAE5DD] rounded-lg p-1 mb-6">
+            <TabsTrigger value="messages" className="rounded-md data-[state=active]:bg-[#FAF8F4] data-[state=active]:shadow-sm">
+              Messages ({conversations.length})
+            </TabsTrigger>
+            <TabsTrigger value="connections" className="rounded-md data-[state=active]:bg-[#FAF8F4] data-[state=active]:shadow-sm">
+              Connections ({accepted.length})
             </TabsTrigger>
             <TabsTrigger value="pending" data-testid="tab-pending" className="rounded-md data-[state=active]:bg-[#FAF8F4] data-[state=active]:shadow-sm">
               Pending ({pending.length})
             </TabsTrigger>
           </TabsList>
 
-          <TabsContent value="accepted">
-            {loading ? (
-              <div className="flex justify-center py-12">
-                <div className="w-6 h-6 border-2 border-[#2D2A26] border-t-transparent rounded-full animate-spin" />
+          {/* Messages tab */}
+          <TabsContent value="messages">
+            <div className="grid grid-cols-[280px_1fr] gap-4 h-[600px]">
+              {/* Conversation list */}
+              <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl overflow-hidden">
+                <div className="p-3 border-b border-[#EAE5DD]">
+                  <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882]">Conversations</p>
+                </div>
+                <div className="overflow-auto h-[calc(100%-44px)]">
+                  {conversations.length === 0 ? (
+                    <p className="text-sm text-[#8C8882] p-4 text-center">No conversations yet.</p>
+                  ) : conversations.map(c => (
+                    <button key={c.conversation_id} onClick={() => setActiveConv(c.conversation_id)}
+                      className={`w-full flex items-center gap-3 px-3 py-3 border-b border-[#EAE5DD] text-left transition-colors ${activeConv === c.conversation_id ? 'bg-[#F4EFE7]' : 'hover:bg-[#F4EFE7]/50'}`}>
+                      <div className="w-9 h-9 rounded-lg overflow-hidden border border-[#EAE5DD] bg-[#F4EFE7] flex items-center justify-center text-xs text-[#8C8882] flex-shrink-0">
+                        {c.other_user?.picture ? <img src={c.other_user.picture} alt="" className="w-full h-full object-cover" /> : c.other_user?.display_name?.charAt(0)}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-sm font-medium text-[#2D2A26] truncate">{c.other_user?.display_name}</p>
+                        {c.last_message && <p className="text-[10px] text-[#8C8882] truncate">{c.last_message.content}</p>}
+                      </div>
+                    </button>
+                  ))}
+                </div>
               </div>
-            ) : accepted.length === 0 ? (
+
+              {/* Chat area */}
+              <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl overflow-hidden flex flex-col">
+                {activeConv && activeConvData ? (
+                  <>
+                    <div className="px-4 py-3 border-b border-[#EAE5DD] flex items-center gap-3">
+                      <div className="w-8 h-8 rounded-lg overflow-hidden border border-[#EAE5DD] bg-[#F4EFE7] flex items-center justify-center text-xs text-[#8C8882]">
+                        {activeConvData.other_user?.picture ? <img src={activeConvData.other_user.picture} alt="" className="w-full h-full object-cover" /> : activeConvData.other_user?.display_name?.charAt(0)}
+                      </div>
+                      <p className="text-sm font-medium text-[#2D2A26] cursor-pointer hover:underline" onClick={() => navigate(`/match/${activeConvData.other_user?.user_id}`)}>
+                        {activeConvData.other_user?.display_name}
+                      </p>
+                    </div>
+                    <div className="flex-1 overflow-auto p-4 space-y-2">
+                      {messages.length === 0 && <p className="text-sm text-[#8C8882] text-center py-8">Start the conversation.</p>}
+                      {messages.map(msg => {
+                        const isMe = msg.sender_id === user?.user_id;
+                        return (
+                          <div key={msg.message_id} className={`flex ${isMe ? 'justify-end' : 'justify-start'}`}>
+                            <div className={`max-w-[70%] rounded-xl px-3 py-2 ${isMe ? 'bg-[#2D2A26] text-[#FAF8F4]' : 'bg-[#F4EFE7] text-[#2D2A26]'}`}>
+                              <p className="text-sm">{msg.content}</p>
+                              <p className={`text-[8px] mt-0.5 ${isMe ? 'text-[#FAF8F4]/40' : 'text-[#8C8882]'}`}>
+                                {new Date(msg.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                              </p>
+                            </div>
+                          </div>
+                        );
+                      })}
+                      <div ref={messagesEnd} />
+                    </div>
+                    <form onSubmit={handleSend} className="flex gap-2 p-3 border-t border-[#EAE5DD]">
+                      <Input value={newMsg} onChange={e => setNewMsg(e.target.value)} placeholder="Type a message..."
+                        className="flex-1 bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-sm" />
+                      <Button type="submit" disabled={sending || !newMsg.trim()} className="bg-[#2D2A26] text-[#FAF8F4] rounded-lg">
+                        <Send className="w-4 h-4" strokeWidth={1.5} />
+                      </Button>
+                    </form>
+                  </>
+                ) : (
+                  <div className="flex-1 flex items-center justify-center">
+                    <p className="text-sm text-[#8C8882]">Select a conversation</p>
+                  </div>
+                )}
+              </div>
+            </div>
+          </TabsContent>
+
+          {/* Connections tab */}
+          <TabsContent value="connections">
+            {accepted.length === 0 ? (
               <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-12 text-center prism-shadow">
                 <UserPlus className="w-8 h-8 text-[#8C8882] mx-auto mb-3" strokeWidth={1.5} />
-                <p className="text-[#5C5852]">No connections yet. Discover and connect with others.</p>
+                <p className="text-[#5C5852]">No connections yet.</p>
               </div>
             ) : (
               <div className="space-y-3">
                 {accepted.map(conn => (
-                  <div key={conn.connection_id} className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-5 prism-shadow flex items-center justify-between hover:-translate-y-0.5 transition-all duration-200">
+                  <div key={conn.connection_id} className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-5 prism-shadow flex items-center justify-between">
                     <div className="flex items-center gap-4 cursor-pointer" onClick={() => navigate(`/match/${conn.other_user?.user_id}`)}>
                       <div className="w-12 h-12 rounded-xl overflow-hidden border border-[#EAE5DD]">
-                        {conn.other_user?.picture ? (
-                          <img src={conn.other_user.picture} alt="" className="w-full h-full object-cover" />
-                        ) : (
-                          <div className="w-full h-full bg-[#F4EFE7] flex items-center justify-center text-[#8C8882]">
-                            {conn.other_user?.display_name?.charAt(0)}
-                          </div>
-                        )}
+                        {conn.other_user?.picture ? <img src={conn.other_user.picture} alt="" className="w-full h-full object-cover" />
+                          : <div className="w-full h-full bg-[#F4EFE7] flex items-center justify-center text-[#8C8882]">{conn.other_user?.display_name?.charAt(0)}</div>}
                       </div>
                       <div>
                         <p className="font-medium text-[#2D2A26]">{conn.other_user?.display_name}</p>
-                        <p className="text-sm text-[#5C5852]">{conn.other_user?.sun_sign} {conn.other_user?.city && `· ${conn.other_user.city}`}</p>
+                        <p className="text-sm text-[#5C5852]">{conn.other_user?.city || ''}</p>
                       </div>
                     </div>
-                    <Button
-                      data-testid={`msg-${conn.connection_id}`}
-                      variant="outline"
-                      size="sm"
-                      onClick={() => navigate(`/messages/${conn.connection_id}`)}
-                      className="border-[#EAE5DD] rounded-lg gap-1"
-                    >
+                    <Button variant="outline" size="sm" onClick={() => { api.startConversation(conn.other_user?.user_id).then(r => { setActiveConv(r.conversation_id); setDefaultTab('messages'); }); }}
+                      className="border-[#EAE5DD] rounded-lg gap-1">
                       <MessageCircle className="w-4 h-4" strokeWidth={1.5} /> Message
                     </Button>
                   </div>
@@ -110,6 +203,7 @@ export default function Connections() {
             )}
           </TabsContent>
 
+          {/* Pending tab */}
           <TabsContent value="pending">
             {pending.length === 0 ? (
               <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-12 text-center prism-shadow">
@@ -121,13 +215,8 @@ export default function Connections() {
                   <div key={conn.connection_id} className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-5 prism-shadow flex items-center justify-between">
                     <div className="flex items-center gap-4">
                       <div className="w-12 h-12 rounded-xl overflow-hidden border border-[#EAE5DD]">
-                        {conn.other_user?.picture ? (
-                          <img src={conn.other_user.picture} alt="" className="w-full h-full object-cover" />
-                        ) : (
-                          <div className="w-full h-full bg-[#F4EFE7] flex items-center justify-center text-[#8C8882]">
-                            {conn.other_user?.display_name?.charAt(0)}
-                          </div>
-                        )}
+                        {conn.other_user?.picture ? <img src={conn.other_user.picture} alt="" className="w-full h-full object-cover" />
+                          : <div className="w-full h-full bg-[#F4EFE7] flex items-center justify-center text-[#8C8882]">{conn.other_user?.display_name?.charAt(0)}</div>}
                       </div>
                       <div>
                         <p className="font-medium text-[#2D2A26]">{conn.other_user?.display_name}</p>
@@ -135,21 +224,10 @@ export default function Connections() {
                       </div>
                     </div>
                     <div className="flex gap-2">
-                      <Button
-                        data-testid={`accept-${conn.connection_id}`}
-                        size="sm"
-                        onClick={() => handleAccept(conn.connection_id)}
-                        className="bg-[#BFD8C1] text-[#2D2A26] hover:bg-[#BFD8C1]/80 rounded-lg gap-1"
-                      >
+                      <Button size="sm" onClick={() => handleAccept(conn.connection_id)} className="bg-[#BFD8C1] text-[#2D2A26] hover:bg-[#BFD8C1]/80 rounded-lg gap-1">
                         <Check className="w-4 h-4" strokeWidth={1.5} /> Accept
                       </Button>
-                      <Button
-                        data-testid={`decline-${conn.connection_id}`}
-                        size="sm"
-                        variant="outline"
-                        onClick={() => handleDecline(conn.connection_id)}
-                        className="border-[#EAE5DD] rounded-lg gap-1"
-                      >
+                      <Button size="sm" variant="outline" onClick={() => handleDecline(conn.connection_id)} className="border-[#EAE5DD] rounded-lg gap-1">
                         <X className="w-4 h-4" strokeWidth={1.5} />
                       </Button>
                     </div>
