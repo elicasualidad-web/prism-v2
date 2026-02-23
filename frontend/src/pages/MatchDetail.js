@@ -533,9 +533,9 @@ function DeeperPatternReader({ dp, nameA, nameB, onClose }) {
           <div className="flex justify-between text-[8px] text-[#8C8882] mb-4"><span>{nameA} ●</span><span>{nameB} ○</span></div>
           {/* Mechanics row */}
           <div className="flex gap-4 text-[9px] font-mono text-[#8C8882] bg-[#F4EFE7] rounded-lg px-3 py-2">
-            <span>Closeness gap <span className="text-[#2D2A26]">{m.closeness_gap}</span></span>
-            <span>Autonomy gap <span className="text-[#2D2A26]">{m.autonomy_gap}</span></span>
-            <span>Repair capacity <span className="text-[#2D2A26]">{m.repair_capacity?.[0]}</span> / <span className="text-[#2D2A26]">{m.repair_capacity?.[1]}</span></span>
+            <span>{t('deeper.closeness_gap')} <span className="text-[#2D2A26]">{m.closeness_gap}</span></span>
+            <span>{t('deeper.autonomy_gap')} <span className="text-[#2D2A26]">{m.autonomy_gap}</span></span>
+            <span>{t('deeper.repair_capacity')} <span className="text-[#2D2A26]">{m.repair_capacity?.[0]}</span> / <span className="text-[#2D2A26]">{m.repair_capacity?.[1]}</span></span>
           </div>
         </div>
 
