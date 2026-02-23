@@ -2746,7 +2746,7 @@ async def claim_invite(invite_id: str, request: Request, response: Response):
         "name": name or invite.get("ghost_name", ""), "display_name": name or invite.get("ghost_name", ""),
         "picture": "", "password_hash": hash_password(password),
         "onboarded": False, "primary_mode": "intimacy", "exposure_level": "dynamics",
-        "tone": "direct", "created_at": now, "updated_at": now,
+        "created_at": now, "updated_at": now,
     }
     await db.users.insert_one(user_doc)
     
