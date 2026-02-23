@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { api } from '../lib/api';
 import { useI18n } from '../contexts/I18nContext';
-import { useAuth } from '../contexts/AuthContext';
 import Navigation from '../components/Navigation';
 import EmotionalWeather from '../components/EmotionalWeather';
 import PlutchikWheel from '../components/PlutchikWheel';
