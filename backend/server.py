@@ -2600,18 +2600,47 @@ async def get_invite(invite_id: str, lang: str = "en"):
         if exp_dt < datetime.now(timezone.utc):
             return {"invite_id": invite_id, "status": "expired", "ghost_name": invite.get("ghost_name")}
     report = invite.get("report")
-    # Translate report labels if available
+    # Translate ALL report fields
     if report:
         report = dict(report)  # shallow copy
         if report.get("match_type"):
             report["match_type_display"] = t_match_type(report["match_type"], lang)
         if report.get("loop_type"):
             report["loop_type_display"] = t_loop(report["loop_type"], lang)
-        if lang != "en":
-            if report.get("attachment_a") and report["attachment_a"].get("raw"):
-                report["attachment_a"]["label"] = t_attachment(report["attachment_a"]["raw"], lang)
-            if report.get("attachment_b") and report["attachment_b"].get("raw"):
-                report["attachment_b"]["label"] = t_attachment(report["attachment_b"]["raw"], lang)
+        # Attachment labels + descriptions
+        for att_key in ("attachment_a", "attachment_b"):
+            if report.get(att_key):
+                att = dict(report[att_key])
+                if att.get("raw"):
+                    att["label"] = t_attachment(att["raw"], lang)
+                    att["description"] = _ct(lang, "attach_desc", att["raw"], att.get("description", ""))
+                    att["stress"] = _ct(lang, "attach_stress", att["raw"], att.get("stress", ""))
+                report[att_key] = att
+        # Dynamic content translations
+        match_type = report.get("match_type", "")
+        mt_trans = _ct(lang, "match_type_desc", match_type, {})
+        if isinstance(mt_trans, dict):
+            if mt_trans.get("tagline"): report["tagline"] = mt_trans["tagline"]
+            if mt_trans.get("description"): report["description"] = mt_trans["description"]
+            if mt_trans.get("feels_like"): report["feels_like"] = mt_trans["feels_like"]
+            if mt_trans.get("struggles"): report["struggles"] = mt_trans["struggles"]
+            if mt_trans.get("healthy"): report["healthy"] = mt_trans["healthy"]
+        # Loop description, honest truth, power dynamic
+        loop_type = report.get("loop_type", "")
+        if loop_type:
+            report["loop_desc"] = _ct(lang, "loop_desc", loop_type, report.get("loop_desc", ""))
+            report["loop_stress"] = _ct(lang, "loop_stress", loop_type, report.get("loop_stress", ""))
+            report["flow_steps"] = _ct(lang, "loop_flows", loop_type, None)
+        if report.get("honest_truth"):
+            report["honest_truth"] = _translate_honest(report["honest_truth"], lang)
+        if report.get("power_dynamic"):
+            report["power_dynamic"] = _translate_power(report["power_dynamic"], lang)
+        # Mechanics value labels
+        if report.get("mechanics"):
+            mech = dict(report["mechanics"])
+            mech["repair_delay"] = _ct(lang, "scores", mech.get("repair_delay", ""), mech.get("repair_delay", ""))
+            mech["escalation_risk"] = _ct(lang, "scores", mech.get("escalation_risk", ""), mech.get("escalation_risk", ""))
+            report["mechanics"] = mech
 
     return {
         "invite_id": invite_id,
