@@ -545,7 +545,7 @@ function InsightDock({ insight, members, positions, user, navigate }) {
           <>
             <div className="flex items-center gap-1.5 mb-3"><ArchetypeSymbol type={p.match_type} size={18} /><span className="text-sm font-medium text-[#2D2A26]">{p.match_type}</span></div>
             <div className="space-y-1.5 mb-3">
-              {[{ l: 'Pull', v: p.attraction, c: '#E10600' }, { l: 'Friction', v: p.friction, c: '#FF5A00' }, { l: 'Ground', v: p.stability, c: '#7ED321' }, { l: 'Repair', v: p.repair, c: '#7ED321' }].map(i => (
+              {[{ l: 'Pull', v: p.attraction, c: '#E10600' }, { l: 'Friction', v: p.friction, c: '#FF5A00' }, { l: 'Ground', v: p.stability, c: '#FFD400' }, { l: 'Repair', v: p.repair, c: '#7ED321' }, { l: 'Similar', v: p.similarity, c: '#00A651' }, { l: 'Balance', v: p.balance, c: '#00C2D1' }, { l: 'Align', v: p.alignment, c: '#2E5BFF' }, { l: 'Charge', v: p.charge, c: '#6A00FF' }, { l: 'Resil', v: p.resilience, c: '#E10098' }].map(i => (
                 <div key={i.l} className="flex items-center gap-1.5">
                   <span className="text-[8px] text-[#8C8882] w-10 text-right">{i.l}</span>
                   <div className="flex-1 h-1.5 bg-[#EAE5DD] rounded-full overflow-hidden"><div className="h-full rounded-full" style={{ width: `${i.v}%`, backgroundColor: i.c }} /></div>
