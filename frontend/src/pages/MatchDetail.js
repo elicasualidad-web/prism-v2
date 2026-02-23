@@ -275,9 +275,10 @@ export default function MatchDetail() {
         {(() => {
           const displayType = activeType || match.primary_match_type;
           const displayInfo = data.all_match_info?.[displayType] || match_info || {};
+          const displayName = data.match_types_display?.[displayType] || displayType;
           return displayInfo && (
             <div className="mb-6 animate-fade-in-delay-1">
-              <MatchTypeProfile matchInfo={displayInfo} matchName={displayType} />
+              <MatchTypeProfile matchInfo={displayInfo} matchName={displayName} />
             </div>
           );
         })()}
