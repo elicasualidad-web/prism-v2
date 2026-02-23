@@ -787,6 +787,7 @@ async def get_compatibility(target_user_id: str, user=Depends(get_current_user))
     }, {"_id": 0})
     is_connected = conn is not None
     target_exposure = target_user.get("exposure_level", "dynamics")
+    user_lang = user.get("language", "en")
 
     result = {
         "target_user": {
