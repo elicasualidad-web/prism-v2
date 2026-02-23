@@ -434,10 +434,10 @@ def _build_bonding_lines(traits: dict, user_id: str, seed_base: str) -> list:
     return lines
 
 
-def _build_stress_lines(attachment: str, seed_base: str, user_id: str, chart=None, forces=None, name="") -> list:
+def _build_stress_lines(attachment: str, seed_base: str, user_id: str, chart=None, forces=None, name="", tone="direct") -> list:
     """Build stress lines — chart-aware if data available, else fall back to templates."""
     if chart and forces and name:
-        mechs = compute_mechanism_description(chart, forces, name)
+        mechs = compute_mechanism_description(chart, forces, name, tone=tone)
         return mechs.get("stress_lines", [])
     # Fallback to generic templates
     options = _LIB.get("persona", {}).get("stress_lines", {}).get(attachment, [])
