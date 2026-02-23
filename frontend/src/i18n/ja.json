@@ -112,7 +112,7 @@
     "something_notice": "気づくべきこと",
     "reflect_together": "一緒に振り返る",
     "reflect_prompt": "これは正確に感じますか？どこで最も緊張を感じますか？",
-    "what_means": "\"{name}\"の意味",
+    "what_means": "\"{{name}}\"の意味",
     "sun_label": "太陽",
     "moon_label": "月",
     "time_unknown": "出生時刻不明 — 読み取りは概算",

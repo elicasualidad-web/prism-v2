@@ -112,7 +112,7 @@
     "something_notice": "值得注意的事",
     "reflect_together": "一起反思",
     "reflect_prompt": "这感觉准确吗？你在哪里感受到最多张力？",
-    "what_means": "\"{name}\"意味着什么",
+    "what_means": "\"{{name}}\"的含义",
     "sun_label": "太阳",
     "moon_label": "月亮",
     "time_unknown": "出生时间未知 — 解读为近似值",

@@ -112,7 +112,7 @@
     "something_notice": "משהו לשים לב",
     "reflect_together": "לשקף יחד",
     "reflect_prompt": "האם זה מדויק? איפה אתה מרגיש הכי הרבה מתח?",
-    "what_means": "מה \"{name}\" אומר",
+    "what_means": "מה \"{{name}}\" אומר",
     "sun_label": "שמש",
     "moon_label": "ירח",
     "time_unknown": "שעת לידה לא ידועה — קריאות משוערות",

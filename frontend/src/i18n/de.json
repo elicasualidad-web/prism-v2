@@ -112,7 +112,7 @@
     "something_notice": "Etwas zu Beachten",
     "reflect_together": "Gemeinsam reflektieren",
     "reflect_prompt": "Fühlt sich das genau an? Wo spürst du am meisten Spannung? Was hilft dir bei der Reparatur?",
-    "what_means": "Was \"{name}\" bedeutet",
+    "what_means": "Was \"{{name}}\" bedeutet",
     "sun_label": "Sonne",
     "moon_label": "Mond",
     "time_unknown": "Unbekannte Geburtszeit — Lesungen sind ungefähr",

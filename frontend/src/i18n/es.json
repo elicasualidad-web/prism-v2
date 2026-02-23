@@ -147,7 +147,7 @@
     "something_notice": "Algo para Observar",
     "reflect_together": "Reflexionar juntos",
     "reflect_prompt": "¿Se sienten acertados? ¿Dónde sientes más la tensión? ¿Qué te ayuda a reparar?",
-    "what_means": "Qué significa \"{name}\"",
+    "what_means": "Qué significa \"{{name}}\"",
     "sun_label": "Sol",
     "moon_label": "Luna",
     "time_unknown": "Hora de nacimiento desconocida — las lecturas son aproximadas",

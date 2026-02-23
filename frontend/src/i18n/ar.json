@@ -112,7 +112,7 @@
     "something_notice": "شيء للملاحظة",
     "reflect_together": "تأمل معاً",
     "reflect_prompt": "هل يبدو هذا دقيقاً؟ أين تشعر بأكبر توتر؟ ما الذي يساعدك على الإصلاح؟",
-    "what_means": "ماذا يعني \"{name}\"",
+    "what_means": "ماذا يعني \"{{name}}\"",
     "sun_label": "الشمس",
     "moon_label": "القمر",
     "time_unknown": "وقت الميلاد غير معروف — القراءات تقريبية",

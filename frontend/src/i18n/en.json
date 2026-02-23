@@ -196,7 +196,7 @@
     "something_notice": "Something to Notice",
     "reflect_together": "Reflect together",
     "reflect_prompt": "Do these feel accurate? Where do you feel tension most? What helps you repair?",
-    "what_means": "What \"{name}\" means",
+    "what_means": "What \"{{name}}\" means",
     "sun_label": "Sun",
     "moon_label": "Moon",
     "time_unknown": "Unknown birth time — readings are approximate",
