@@ -232,7 +232,20 @@ PLANET_HOUSE_MECHANISMS = {
     },
 }
 
-def compute_mechanism_description(chart, forces, name):
+TONE_INDEX = {"soft": 0, "direct": 1, "brutal": 2}
+
+def _get_mechanism(planet, sign, tone="direct"):
+    """Get mechanism text for planet-in-sign with tone."""
+    idx = TONE_INDEX.get(tone, 1)
+    entry = PLANET_SIGN_MECHANISMS.get(planet, {}).get(sign)
+    if entry is None:
+        return "operates in their own way"
+    if isinstance(entry, tuple):
+        return entry[min(idx, len(entry) - 1)]
+    return entry  # fallback for non-tuple entries
+
+
+def compute_mechanism_description(chart, forces, name, tone="direct"):
     """Generate chart-aware mechanism descriptions for a person."""
     pf = forces.get("forces", forces)
     d1 = chart.get("D1", {})
