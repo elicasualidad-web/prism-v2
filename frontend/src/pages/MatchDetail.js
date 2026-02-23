@@ -484,7 +484,7 @@ function DeeperPatternReader({ dp, nameA, nameB, onClose }) {
     over_structured: ['Routine forms', 'Safety increases', 'Spontaneity drops', 'Flatness grows', 'Duty replaces desire'],
     low_signal: ['Neutral state', 'Low activation', 'Neither pulls', 'Drift begins', 'Disconnection risk'],
   };
-  const flowSteps = LOOP_FLOWS[dp.loop_type?.type] || LOOP_FLOWS.low_signal;
+  const flowSteps = dp.loop_type?.flow_steps || LOOP_FLOWS[dp.loop_type?.type] || LOOP_FLOWS.low_signal;
 
   const attachPos = (raw) => raw === 'anxious_leaning' ? 18 : raw === 'secure_leaning' ? 45 : raw === 'avoidant_leaning' ? 72 : 50;
 
