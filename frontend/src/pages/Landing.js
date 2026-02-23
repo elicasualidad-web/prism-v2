@@ -86,15 +86,25 @@ export default function Landing() {
             <div className="animate-fade-in">
               <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-5">{t('landing.tagline')}</p>
               <h1 className="text-3xl md:text-5xl font-light text-[#2D2A26] tracking-tight leading-[1.15] mb-5">
-                <HeroWord word="Attraction" tip="How strong the pull is between you" />
-                <HeroWord word="Friction" tip="How easily you trigger each other" />
-                <HeroWord word="Stability" tip="How grounded the connection feels" />
-                <HeroWord word="Reconnection" tip="How well you recover after friction" />
-                <HeroWord word="Similarity" tip="How alike your inner patterns are" />
-                <HeroWord word="Balance" tip="Whether the dynamic feels equal" />
-                <HeroWord word="Alignment" tip="Do you want the same future?" />
-                <HeroWord word="Charge" tip="How much energetic charge ignites" />
-                <HeroWord word="Resilience" tip="How much pressure this can hold" />
+                {[
+                  { key: 'attraction', eng: 'Attraction' },
+                  { key: 'friction', eng: 'Friction' },
+                  { key: 'stability', eng: 'Stability' },
+                  { key: 'reconnection', eng: 'Reconnection' },
+                  { key: 'similarity', eng: 'Similarity' },
+                  { key: 'balance', eng: 'Balance' },
+                  { key: 'alignment', eng: 'Alignment' },
+                  { key: 'charge', eng: 'Charge' },
+                  { key: 'resilience', eng: 'Resilience' },
+                ].map(idx => {
+                  const tipObj = tRaw(`landing_ext.indices.${idx.eng}`) || {};
+                  return (
+                    <HeroWord key={idx.key}
+                      word={t(`indices.${idx.key}`, { defaultValue: idx.eng })}
+                      tip={tipObj.what || ''}
+                    />
+                  );
+                })}
               </h1>
               <p className="text-sm md:text-base text-[#5C5852] leading-relaxed mb-6">
                 {t('landing.subtitle')}
