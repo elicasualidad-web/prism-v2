@@ -210,14 +210,14 @@ export default function MatchDetail() {
               <div className="mt-6">
                 {/* Top 3 — Primary, Secondary, Tertiary */}
                 <div className="flex items-center gap-2 flex-wrap mb-3">
-                  <TypePill name={match.primary_match_type} label="Primary" active={selected === match.primary_match_type}
+                  <TypePill name={match.primary_match_type} displayName={data.match_display} label="Primary" active={selected === match.primary_match_type}
                     color={matchColor} onClick={() => setActiveType(null)} />
                   {match.secondary_match_type && (
-                    <TypePill name={match.secondary_match_type} label="Secondary" active={selected === match.secondary_match_type}
+                    <TypePill name={match.secondary_match_type} displayName={data.secondary_display} label="Secondary" active={selected === match.secondary_match_type}
                       color={data.all_match_info?.[match.secondary_match_type]?.accent || '#EAE5DD'} onClick={() => setActiveType(match.secondary_match_type)} />
                   )}
                   {match.tertiary_match_type && (
-                    <TypePill name={match.tertiary_match_type} label="Third" active={selected === match.tertiary_match_type}
+                    <TypePill name={match.tertiary_match_type} displayName={data.tertiary_display} label="Third" active={selected === match.tertiary_match_type}
                       color={data.all_match_info?.[match.tertiary_match_type]?.accent || '#EAE5DD'} onClick={() => setActiveType(match.tertiary_match_type)} />
                   )}
                 </div>
