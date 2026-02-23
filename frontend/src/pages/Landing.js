@@ -319,8 +319,8 @@ function HeroSnapshot() {
     { label: 'Similarity', val: d.indices?.similarity || 0, color: '#00A651', tip: 'How alike your inner patterns are' },
     { label: 'Balance', val: d.indices?.balance || 0, color: '#00C2D1', tip: 'Whether the dynamic feels equal' },
     { label: 'Alignment', val: d.indices?.alignment || 0, color: '#2E5BFF', tip: 'Do you want the same future?' },
-    { label: 'Charge', val: d.indices?.activation || 0, color: '#6A00FF', tip: 'How much energetic charge ignites' },
-    { label: 'Resilience', val: d.indices?.containment || 0, color: '#E10098', tip: 'How much pressure this can hold' },
+    { label: 'Charge', val: d.indices?.charge || 0, color: '#6A00FF', tip: 'How much energetic charge ignites' },
+    { label: 'Resilience', val: d.indices?.resilience || 0, color: '#E10098', tip: 'How much pressure this can hold' },
   ];
 
   return (

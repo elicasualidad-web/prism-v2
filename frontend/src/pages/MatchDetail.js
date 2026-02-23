@@ -295,8 +295,8 @@ export default function MatchDetail() {
                 { key: 'friction', label: 'Friction', color: '#FF5A00', tip: 'How easily you trigger each other' },
                 { key: 'power_imbalance', label: 'Power Balance', color: '#00C2D1', tip: 'Whether the dynamic feels equal' },
                 { key: 'alignment', label: 'Alignment', color: '#2E5BFF', tip: 'Do you want the same future?' },
-                { key: 'activation', label: 'Charge', color: '#6A00FF', tip: 'How much energetic charge ignites between you' },
-                { key: 'containment', label: 'Resilience', color: '#E10098', tip: 'How much pressure this can hold before breaking' },
+                { key: 'charge', label: 'Charge', color: '#6A00FF', tip: 'How much energetic charge ignites between you' },
+                { key: 'resilience', label: 'Resilience', color: '#E10098', tip: 'How much pressure this can hold before breaking' },
               ].map(idx => (
                 <div key={idx.key} className="group relative">
                   <div className="flex items-center justify-between mb-1">
@@ -604,8 +604,8 @@ function DeeperPatternReader({ dp, nameA, nameB, onClose }) {
             <span>Ground <span style={{color:'#FFD400'}}>{m.stability}</span></span>
             <span>Repair <span style={{color:'#00C2D1'}}>{m.repair}</span></span>
             <span>Align <span style={{color:'#FFD400'}}>{m.alignment}</span></span>
-            <span>Charge <span style={{color:'#6A00FF'}}>{m.activation}</span></span>
-            <span>Resil <span style={{color:'#E10098'}}>{m.containment}</span></span>
+            <span>Charge <span style={{color:'#6A00FF'}}>{m.charge}</span></span>
+            <span>Resil <span style={{color:'#E10098'}}>{m.resilience}</span></span>
           </div>
           <div className="w-full h-px bg-[#2D2A26]/10 mt-8" />
         </div>
