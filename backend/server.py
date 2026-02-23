@@ -1065,6 +1065,31 @@ async def create_thread(circle_id: str, data: ThreadCreate, user=Depends(get_cur
 
 # ─── MESSAGING ───
 
+@api_router.post("/messages/start/{target_user_id}")
+async def start_conversation(target_user_id: str, user=Depends(get_current_user)):
+    """Start or get existing conversation with any user (no connection required)."""
+    # Check block
+    blocked = await db.blocks.find_one({"$or": [
+        {"blocker_id": user["user_id"], "blocked_id": target_user_id},
+        {"blocker_id": target_user_id, "blocked_id": user["user_id"]}
+    ]}, {"_id": 0})
+    if blocked:
+        raise HTTPException(status_code=400, detail="Cannot message this user")
+    # Find existing conversation
+    existing = await db.conversations.find_one({"$or": [
+        {"user_a": user["user_id"], "user_b": target_user_id},
+        {"user_a": target_user_id, "user_b": user["user_id"]}
+    ]}, {"_id": 0})
+    if existing:
+        return {"conversation_id": existing["conversation_id"]}
+    conv_id = f"conv_{uuid.uuid4().hex[:12]}"
+    await db.conversations.insert_one({
+        "conversation_id": conv_id,
+        "user_a": user["user_id"], "user_b": target_user_id,
+        "created_at": datetime.now(timezone.utc).isoformat()
+    })
+    return {"conversation_id": conv_id}
+
 @api_router.post("/messages/{conversation_id}/send")
 async def send_message(conversation_id: str, data: MessageSend, user=Depends(get_current_user)):
     msg_id = f"msg_{uuid.uuid4().hex[:12]}"
@@ -1082,27 +1107,42 @@ async def get_messages(conversation_id: str, user=Depends(get_current_user), lim
 
 @api_router.get("/conversations")
 async def get_conversations(user=Depends(get_current_user)):
-    # Get accepted connections as conversations
+    """Get all conversations — both from connections and direct messages."""
+    conversations = []
+    seen_users = set()
+    # Direct conversations
+    convs = await db.conversations.find({"$or": [
+        {"user_a": user["user_id"]}, {"user_b": user["user_id"]}
+    ]}, {"_id": 0}).to_list(100)
+    for conv in convs:
+        other_id = conv["user_b"] if conv["user_a"] == user["user_id"] else conv["user_a"]
+        if other_id in seen_users:
+            continue
+        seen_users.add(other_id)
+        other = await db.users.find_one({"user_id": other_id}, {"_id": 0})
+        last_msg = await db.messages.find_one({"conversation_id": conv["conversation_id"]}, {"_id": 0}, sort=[("created_at", -1)])
+        if other:
+            conversations.append({
+                "conversation_id": conv["conversation_id"],
+                "other_user": {"user_id": other.get("user_id"), "display_name": other.get("display_name", other.get("name", "")), "picture": other.get("picture", "")},
+                "last_message": last_msg
+            })
+    # Also include accepted connections that don't have a conversation yet
     conns = await db.connections.find({
         "$or": [{"from_user": user["user_id"]}, {"to_user": user["user_id"]}],
         "status": "accepted"
     }, {"_id": 0}).to_list(100)
-    conversations = []
     for conn in conns:
         other_id = conn["to_user"] if conn["from_user"] == user["user_id"] else conn["from_user"]
+        if other_id in seen_users:
+            continue
+        seen_users.add(other_id)
         other = await db.users.find_one({"user_id": other_id}, {"_id": 0})
-        last_msg = await db.messages.find_one(
-            {"conversation_id": conn["connection_id"]}, {"_id": 0},
-            sort=[("created_at", -1)]
-        )
+        last_msg = await db.messages.find_one({"conversation_id": conn["connection_id"]}, {"_id": 0}, sort=[("created_at", -1)])
         if other:
             conversations.append({
                 "conversation_id": conn["connection_id"],
-                "other_user": {
-                    "user_id": other.get("user_id"),
-                    "display_name": other.get("display_name", other.get("name", "")),
-                    "picture": other.get("picture", "")
-                },
+                "other_user": {"user_id": other.get("user_id"), "display_name": other.get("display_name", other.get("name", "")), "picture": other.get("picture", "")},
                 "last_message": last_msg
             })
     return conversations
