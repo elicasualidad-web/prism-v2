@@ -228,7 +228,7 @@ export default function Report() {
         {/* Attraction — full width, no container */}
         {secMap.attraction && (
           <div className="mb-10" data-testid="report-section-attraction">
-            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#8C8882] mb-2">What the attraction is about</p>
+            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#8C8882] mb-2">{t('report.what_attraction_about')}</p>
             <p className="text-sm text-[#5C5852] mb-4">{secMap.attraction.intro}</p>
             {secMap.attraction.bullets?.map((b, i) => (
               <p key={i} className="text-sm text-[#2D2A26] mb-1.5 flex items-start gap-2">
