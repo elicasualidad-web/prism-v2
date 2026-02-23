@@ -109,6 +109,7 @@ class ProfileUpdate(BaseModel):
     interests: Optional[List[str]] = None
     picture: Optional[str] = None
     username: Optional[str] = None
+    tone: Optional[str] = None  # soft, direct, brutal
 
 class ConnectionRequest(BaseModel):
     target_user_id: str
