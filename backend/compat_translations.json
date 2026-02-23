@@ -70,47 +70,80 @@
     "match_type_desc": {
       "Steady Heat": {
         "tagline": "La atracción es real — y también lo es la base que la sostiene.",
-        "description": "Las parejas de Calor Constante prosperan cuando ninguno da por sentada la calidez. La atracción se mantiene — pero solo si ambos siguen apareciendo."
+        "description": "Las parejas de Calor Constante prosperan cuando ninguno da por sentada la calidez. La atracción se mantiene — pero solo si ambos siguen apareciendo.",
+        "feels_like": "Vivo y con los pies en la tierra al mismo tiempo.",
+        "struggles": ["El esfuerzo disminuye lentamente", "La estabilidad se da por sentada"],
+        "healthy": ["Mantener pequeños rituales", "Atender la tensión pronto", "Seguir eligiéndose deliberadamente"]
       },
       "Same Rhythm": {
         "tagline": "No tienes que explicarte. Solo encajas.",
-        "description": "Las parejas de Mismo Ritmo se entienden sin esfuerzo. La sintonía se siente obvia desde el principio — y ese flujo vale la pena protegerlo."
+        "description": "Las parejas de Mismo Ritmo se entienden sin esfuerzo. La sintonía se siente obvia desde el principio — y ese flujo vale la pena protegerlo.",
+        "feels_like": "Entendimiento sin mucha explicación.",
+        "struggles": ["Los patrones de evitación se reflejan mutuamente", "El crecimiento se estanca por demasiada similitud"],
+        "healthy": ["Introducir novedad deliberadamente", "Turnarse para liderar", "Invitar contraste suave"]
       },
       "Built Over Time": {
         "tagline": "Esto no fue inmediato. Por eso dura.",
-        "description": "Las parejas de Construido con el Tiempo se vuelven más fuertes con el tiempo. La confianza crece con la constancia y el seguimiento."
+        "description": "Las parejas de Construido con el Tiempo se vuelven más fuertes con el tiempo. La confianza crece con la constancia y el seguimiento.",
+        "feels_like": "Confiable. Silencioso. Duradero.",
+        "struggles": ["La rutina se convierte en piloto automático", "Ninguno inicia nueva energía"],
+        "healthy": ["Planear aventuras compartidas", "Mantener la curiosidad viva", "Agregar pequeños riesgos"]
       },
       "High Heat": {
         "tagline": "Intenso desde el principio. Sin excusas.",
-        "description": "Las parejas de Alta Intensidad operan con alta energía y alto riesgo. La atracción es obvia. La pregunta es si hay suficiente estructura para sostenerla."
+        "description": "Las parejas de Alta Intensidad operan con alta energía y alto riesgo. La atracción es obvia. La pregunta es si hay suficiente estructura para sostenerla.",
+        "feels_like": "Magnético. Eléctrico. Vivo.",
+        "struggles": ["La escalada reemplaza la resolución", "Una persona se siente abrumada"],
+        "healthy": ["Establecer límites pronto", "Calmarse antes de reparar", "No confundir intensidad con profundidad"]
       },
       "Feels Natural": {
         "tagline": "Sin esfuerzo. Sin actuación. Solo presencia.",
-        "description": "Las parejas de Se Siente Natural no tienen que trabajar para conectar. La facilidad es el punto — y es real."
+        "description": "Las parejas de Se Siente Natural no tienen que trabajar para conectar. La facilidad es el punto — y es real.",
+        "feels_like": "Cómodo. Amable. Fluido.",
+        "struggles": ["Las conversaciones difíciles quedan sin decirse", "La paz reemplaza la honestidad"],
+        "healthy": ["Practicar pequeños desacuerdos", "Sacar verdades incómodas suavemente", "No evitar la claridad"]
       },
       "Uneven Ground": {
         "tagline": "Algo aquí vale la pena, pero necesita estructura.",
-        "description": "Las parejas de Terreno Desigual tienen una dinámica que podría funcionar — pero necesita honestidad sobre el desequilibrio."
+        "description": "Las parejas de Terreno Desigual tienen una dinámica que podría funcionar — pero necesita honestidad sobre el desequilibrio.",
+        "feels_like": "Fuerte atracción — pero un lado carga más.",
+        "struggles": ["El resentimiento crece en silencio", "Las decisiones se inclinan repetidamente"],
+        "healthy": ["Nombrar el desequilibrio", "Rotar el liderazgo", "Revisar la carga emocional regularmente"]
       },
       "Curious Together": {
         "tagline": "No se entienden del todo — y eso es el atractivo.",
-        "description": "Las parejas de Curiosos Juntos se mantienen interesantes porque se mantienen diferentes. La tensión entre ellos genera conexión."
+        "description": "Las parejas de Curiosos Juntos se mantienen interesantes porque se mantienen diferentes. La tensión entre ellos genera conexión.",
+        "feels_like": "Emocionante. Abierto. Indefinido.",
+        "struggles": ["La ambigüedad dura demasiado", "Nadie define el vínculo"],
+        "healthy": ["Tener una conversación definitoria pronto", "Acordar puntos de revisión", "Aclarar expectativas"]
       },
       "We Find Our Way Back": {
         "tagline": "Pueden divergir. Siempre regresan.",
-        "description": "Las parejas de Siempre Volvemos tienen una capacidad especial para reparar. No evitan el conflicto — lo atraviesan."
+        "description": "Las parejas de Siempre Volvemos tienen una capacidad especial para reparar. No evitan el conflicto — lo atraviesan.",
+        "feels_like": "Resiliente. Siempre se reconectan.",
+        "struggles": ["Los mismos problemas se repiten", "La reparación se vuelve agotadora"],
+        "healthy": ["Prevenir patrones pronto", "Desacelerar la escalada", "Romper los ciclos conscientemente"]
       },
       "Side by Side": {
         "tagline": "No necesitan ser intensos. Solo presentes.",
-        "description": "Las parejas de Lado a Lado construyen a través de la presencia constante. La profundidad viene de la constancia, no de los momentos."
+        "description": "Las parejas de Lado a Lado construyen a través de la presencia constante. La profundidad viene de la constancia, no de los momentos.",
+        "feels_like": "Compañerismo estable. Impulso tranquilo.",
+        "struggles": ["La distancia emocional crece en silencio", "La independencia reemplaza la conexión"],
+        "healthy": ["Programar momentos de encuentro deliberados", "Compartir vulnerabilidad intencionalmente", "Mantenerse emocionalmente comprometidos"]
       },
       "Dreamer & Doer": {
         "tagline": "Uno imagina. El otro ejecuta. Juntos construyen.",
-        "description": "Las parejas de Soñador y Hacedor se complementan en formas que ninguno podría lograr solo. La diferencia es la fortaleza."
+        "description": "Las parejas de Soñador y Hacedor se complementan en formas que ninguno podría lograr solo. La diferencia es la fortaleza.",
+        "feels_like": "Impulso compartido. Dirección clara.",
+        "struggles": ["Los roles se vuelven fijos", "El liderazgo deja de rotar"],
+        "healthy": ["Rotar la iniciativa", "Celebrar ambas contribuciones", "Mantener la asociación equilibrada"]
       },
       "Tension Loop": {
         "tagline": "El ciclo existe. Nombrarlo es el trabajo.",
-        "description": "Las parejas de Bucle de Tensión tienen un patrón que se repite. Reconocerlo es el primer paso para cambiarlo."
+        "description": "Las parejas de Bucle de Tensión tienen un patrón que se repite. Reconocerlo es el primer paso para cambiarlo.",
+        "feels_like": "Atracción mezclada con inestabilidad.",
+        "struggles": ["Las discusiones escalan de forma predecible", "Empiezan a verse como opositores"],
+        "healthy": ["Pausar antes de escalar", "Buscar perspectiva externa cuando sea necesario", "Construir nuevos patrones intencionalmente"]
       },
       "We Grow Each Other": {
         "tagline": "Esto no es fácil. Por eso cambia.",
