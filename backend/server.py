@@ -2559,6 +2559,19 @@ async def get_invite(invite_id: str, lang: str = "en"):
             exp_dt = exp_dt.replace(tzinfo=timezone.utc)
         if exp_dt < datetime.now(timezone.utc):
             return {"invite_id": invite_id, "status": "expired", "ghost_name": invite.get("ghost_name")}
+    report = invite.get("report")
+    # Translate report labels if available
+    if report and lang != "en":
+        report = dict(report)  # shallow copy
+        if report.get("match_type"):
+            report["match_type_display"] = t_match_type(report["match_type"], lang)
+        if report.get("loop_type"):
+            report["loop_type_display"] = t_loop(report["loop_type"], lang)
+        if report.get("attachment_a") and report["attachment_a"].get("raw"):
+            report["attachment_a"]["label"] = t_attachment(report["attachment_a"]["raw"], lang)
+        if report.get("attachment_b") and report["attachment_b"].get("raw"):
+            report["attachment_b"]["label"] = t_attachment(report["attachment_b"]["raw"], lang)
+
     return {
         "invite_id": invite_id,
         "status": "pending",
@@ -2566,7 +2579,7 @@ async def get_invite(invite_id: str, lang: str = "en"):
         "inviter_picture": invite.get("inviter_picture", ""),
         "ghost_name": invite.get("ghost_name", ""),
         "ghost_role": invite.get("ghost_role", "friend"),
-        "report": invite.get("report"),
+        "report": report,
     }
 
 @api_router.post("/invite/{invite_id}/claim")
