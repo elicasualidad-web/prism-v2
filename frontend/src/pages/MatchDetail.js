@@ -52,17 +52,6 @@ export default function MatchDetail() {
     }
   };
 
-  const handleShare = async () => {
-    try {
-      const result = await api.createSnapshot(userId);
-      const url = `${window.location.origin}/snapshot/${result.snapshot_id}`;
-      await navigator.clipboard.writeText(url);
-      toast.success('Snapshot link copied to clipboard');
-    } catch (e) {
-      toast.error(e.message || 'Failed to create snapshot');
-    }
-  };
-
   const handleBlock = async () => {
     if (blocked) {
       try {
