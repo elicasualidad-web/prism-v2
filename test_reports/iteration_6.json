@@ -1,0 +1,94 @@
+{
+  "summary": "i18n translation testing for Spanish (es). All 6 frontend fixes from iteration 5 were verified. Found and fixed 1 additional bug in PrismCard.js (full-profile cards weren't using preview.match_type_display). Found 1 HIGH design bug: I18nContext doesn't sync user's DB language to localStorage on login - ali's 'es' in DB doesn't auto-switch UI on fresh login.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "I18nContext.js + AuthContext.js",
+        "issue": "Language NOT synced from DB to localStorage on login. When ali (DB language=es) logs in fresh (no localStorage), UI shows English. I18nContext reads from localStorage only; AuthContext sets user.language but doesn't call setLang(user.language). Every fresh session defaults to 'en' until user manually changes in Settings.",
+        "selector": "localStorage.getItem('prism-lang')",
+        "priority": "HIGH"
+      },
+      {
+        "component": "MatchDetail.js MatchTypeProfile (line 280-282)",
+        "issue": "MatchTypeProfile card below TypePills shows raw English match type name as heading. Uses matchName={displayType} where displayType = match.primary_match_type (raw English key, e.g. 'Curious Together'). Should use match_display or a translated label. Minor - not part of this iteration's direct requirements.",
+        "selector": "[data-testid='match-detail-page'] .mb-6 h3",
+        "priority": "LOW"
+      }
+    ],
+    "integration_issues": [
+      {
+        "flow": "SharedView ?lang=es URL parameter",
+        "issue": "SharedView reads lang from I18nContext (localStorage), not from URL ?lang=es query param. A first-time visitor opening /invite/{id}?lang=es with no localStorage set sees English content. useSearchParams() was not implemented to read URL lang param override.",
+        "affected_selectors": ["SharedView.js useEffect line 45"]
+      }
+    ],
+    "design_issues": [
+      {
+        "screen": "MatchDetail synastry section",
+        "issues": ["match_detail.synastry_title key missing from es.json - shows raw key 'match_detail.synastry_title' when Synastry section opened in Spanish mode"]
+      }
+    ]
+  },
+  "fixes_applied": [
+    {
+      "file": "/app/frontend/src/components/PrismCard.js",
+      "line": 30,
+      "description": "For full-profile cards (profile_type='full', isPublic=false), now uses preview.match_type_display || match.match?.primary_match_type instead of just match.match?.primary_match_type. All discover cards were profile_type='full' and all showed English match types before this fix.",
+      "before": "const matchType = isPublic ? (preview.match_type_display || preview.match_type) : match.match?.primary_match_type;",
+      "after": "const matchType = isPublic ? (preview.match_type_display || preview.match_type) : (preview.match_type_display || match.match?.primary_match_type);"
+    }
+  ],
+  "verified_working": [
+    "Settings page: settings.discovery_mode='Modo de Descubrimiento', settings.exposure='Visibilidad', settings.change_password='Cambiar Contraseña', settings.blocked_users='Usuarios Bloqueados', settings.no_blocked='No has bloqueado a nadie.'",
+    "Discover page (with localStorage=es): All match type cards show Spanish labels: 'Mismo Ritmo', 'Construido con el Tiempo', 'Curiosos Juntos'",
+    "MatchDetail TypePills: Primary='Curiosos Juntos', shadow toggles all Spanish (13 types: Nos Hacemos Crecer, Alta Intensidad, Siempre Volvemos, Manejar con Cuidado, Lado a Lado, Bucle de Tensión, Se Siente Natural, Mismo Ritmo, Construido con el Tiempo, Calor Constante, Terreno Desigual, Soñador y Hacedor)",
+    "DeeperPatternReader: Loop type heading='Caliente / Frío', attachment labels='Tendencia segura'/'Tendencia evitativa'",
+    "DeeperPatternReader preview button: Shows 'Loop: Caliente / Frío' in Spanish",
+    "SharedView (with localStorage=es): Header='HAS SIDO INVITADO/A A PRISM', match_type_display='Calor Constante', loop_type_display='Alta Armonía'",
+    "SharedView useEffect deps: [shareId, lang] - language change triggers re-fetch confirmed in code",
+    "Backend API: All translation functions working - discover, compatibility, invite endpoints return Spanish when user lang=es"
+  ],
+  "test_report_links": [
+    "/app/frontend/src/components/PrismCard.js"
+  ],
+  "action_items": [
+    "HIGH: AuthContext/I18nContext language sync on login - When user logs in, read user.language from DB (user object) and set it to localStorage+I18nContext state. In AuthContext's checkAuth or login flow: after user is set, call setLang(user.language) from I18nContext. Without this fix, ali's 'es' preference in DB is ignored on every fresh session.",
+    "LOW: SharedView - read ?lang= query param from URL via useSearchParams() and pass it to the fetch (override I18nContext lang). Needed for public invite links sent with ?lang=es to non-registered users.",
+    "LOW: Add match_detail.synastry_title to es.json translation file",
+    "LOW: Consider translating MatchTypeProfile component heading (matchName prop) to use translated display name instead of raw English type key"
+  ],
+  "critical_code_review_comments": [
+    "I18nContext reads language ONLY from localStorage, but user preferences are stored in DB. There's no sync mechanism from DB->localStorage on login. This means language settings are device-specific, not account-specific. The fix is simple: in AuthContext.checkAuth(), after setUser(data), also call setLang(data.language) if data.language is set.",
+    "PrismCard.js fix applied: The isPublic check was incorrectly routing full-profile discover cards to use raw English match type key instead of the backend's translated preview.match_type_display field.",
+    "SharedView uses lang from context (localStorage) for the API call. The ?lang=es URL param is unused - first-time visitors on public invite links won't see Spanish content without the URL param being read."
+  ],
+  "updated_files": [
+    "/app/frontend/src/components/PrismCard.js (fixed line 30: full-profile cards now use preview.match_type_display)"
+  ],
+  "success_rate": {
+    "backend": "N/A (frontend-only testing)",
+    "frontend": "85% - Core i18n features working when localStorage=es. Remaining 15%: language doesn't auto-sync from DB on login (critical UX bug)."
+  },
+  "test_credentials": "ali@prism.local / prism_password_123 (language=es in DB), invite: inv_911a5241e118",
+  "seed_data_creation": "None",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "All 6 fixes from iteration 5 are working correctly when lang=es is set in localStorage. One additional fix was applied to PrismCard.js (full-profile card match type). The main remaining issue is I18nContext not syncing DB language to localStorage on login. To test: log in fresh (no localStorage), verify UI shows Spanish automatically (currently shows English). Also test SharedView with ?lang=es URL param (currently ignored by frontend). Use ali@prism.local / prism_password_123 and set localStorage.setItem('prism-lang','es') manually for now to test Spanish features.",
+  "rca_of_the_issue": {
+    "language_sync_bug": {
+      "issue": "UI doesn't auto-switch to Spanish on login for users with language=es in DB",
+      "root_cause": "I18nContext.js line 36: const [lang, setLang] = useState(() => localStorage.getItem('prism-lang') || 'en'). Initial state reads ONLY from localStorage, not from authenticated user's DB language. AuthContext loads user with language=es but never calls setLang(user.language). I18nContext and AuthContext are completely independent.",
+      "reproduction": "Clear localStorage, log in as ali@prism.local, check nav - shows English even though ali.language='es' in DB",
+      "fix_suggestion": "Option 1: In AuthProvider after setUser(data), get setLang from I18nContext and call setLang(data.language || 'en'). Option 2: Add useEffect in I18nProvider that watches for user from AuthContext and syncs language. Option 3: In App.js, add useEffect that watches user.language and calls setLang."
+    },
+    "prism_card_full_profile_fix": {
+      "issue": "Full-profile discover cards showed English match type names",
+      "root_cause": "PrismCard.js line 30: for isPublic=false cards, code was using match.match?.primary_match_type (raw English key) instead of preview.match_type_display (translated by backend). Backend ALWAYS returns preview.match_type_display for ALL cards, but the code only used it for isPublic=true cards.",
+      "fix_applied": "Changed non-public branch to: (preview.match_type_display || match.match?.primary_match_type)"
+    }
+  }
+}
