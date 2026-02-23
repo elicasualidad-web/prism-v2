@@ -15,7 +15,7 @@ from datetime import datetime, timezone, timedelta
 from cryptography.fernet import Fernet
 
 from prism_engine import (
-    compute_full_profile, compute_full_compatibility,
+    compute_full_profile, compute_full_compatibility, compute_structural_signature,
     compute_compatibility, compute_pillars, classify_match,
     generate_explanations, compute_group_coherence,
     PLANETS, MATCH_TYPE_DESCRIPTIONS, CANON_ORDER,
