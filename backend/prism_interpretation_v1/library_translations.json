@@ -442,13 +442,16 @@
       "High": "Alto",
       "Medium-High": "Medio-Alto",
       "Medium": "Moderado",
+      "Medium-Low": "Medio-Bajo",
       "Low-Medium": "Medio-Bajo",
       "Low": "Bajo",
       "Strong": "Fuerte",
       "Moderate": "Moderado",
+      "Conditional": "Condicional",
       "Weak": "Débil",
       "Fast": "Rápida",
-      "Slow": "Lenta"
+      "Slow": "Lenta",
+      "Very Slow": "Muy Lenta"
     }
   }
 }
