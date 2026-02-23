@@ -58,6 +58,17 @@ export function I18nProvider({ children }) {
     return val.replace(/\{\{(\w+)\}\}/g, (_, k) => params[k] ?? `{{${k}}}`);
   };
 
+  // tRaw() — get any value (including arrays/objects), fallback to null
+  const tRaw = (key) => {
+    const parts = key.split('.');
+    let val = translations;
+    for (const p of parts) {
+      val = val?.[p];
+      if (val === undefined) return null;
+    }
+    return val ?? null;
+  };
+
   return (
     <I18nContext.Provider value={{ lang, setLang, t, languages: LANGUAGES, ready, dir: LANGUAGES[lang]?.dir || 'ltr' }}>
       {children}
