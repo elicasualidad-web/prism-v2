@@ -601,10 +601,10 @@ def render_report(
     # --- 2. Psychological Core (Chart-aware mechanisms) ---
     chart_a = person_a.get("chart")
     chart_b = person_b.get("chart")
-    bonding_a = _build_bonding_lines(chart=chart_a, forces=pf_a, name=nameA, seed_base=seed_base, user_id=person_a["user_id"], tone=tone)
-    bonding_b = _build_bonding_lines(chart=chart_b, forces=pf_b, name=nameB, seed_base=seed_base, user_id=person_b["user_id"], tone=tone)
-    stress_a = _build_stress_lines(attach_a, seed_base, person_a["user_id"], chart=chart_a, forces=pf_a, name=nameA, tone=tone)
-    stress_b = _build_stress_lines(attach_b, seed_base, person_b["user_id"], chart=chart_b, forces=pf_b, name=nameB, tone=tone)
+    bonding_a = _build_bonding_lines(chart=chart_a, forces=pf_a, name=nameA, seed_base=seed_base, user_id=person_a["user_id"], tone=tone, lang=lang)
+    bonding_b = _build_bonding_lines(chart=chart_b, forces=pf_b, name=nameB, seed_base=seed_base, user_id=person_b["user_id"], tone=tone, lang=lang)
+    stress_a = _build_stress_lines(attach_a, seed_base, person_a["user_id"], chart=chart_a, forces=pf_a, name=nameA, tone=tone, lang=lang)
+    stress_b = _build_stress_lines(attach_b, seed_base, person_b["user_id"], chart=chart_b, forces=pf_b, name=nameB, tone=tone, lang=lang)
     attach_line_a = _build_attachment_line(attach_a, seed_base, person_a["user_id"])
     attach_line_b = _build_attachment_line(attach_b, seed_base, person_b["user_id"])
 
@@ -629,8 +629,8 @@ def render_report(
     sections.append(section_psych)
 
     # --- 2b. Chart Mechanisms (NEW — detailed per-person engine-level) ---
-    mech_a = compute_mechanism_description(chart_a, pf_a, nameA, tone=tone) if chart_a else None
-    mech_b = compute_mechanism_description(chart_b, pf_b, nameB, tone=tone) if chart_b else None
+    mech_a = compute_mechanism_description(chart_a, pf_a, nameA, tone=tone, lang=lang) if chart_a else None
+    mech_b = compute_mechanism_description(chart_b, pf_b, nameB, tone=tone, lang=lang) if chart_b else None
 
     if mech_a or mech_b:
         section_mechanisms = {
