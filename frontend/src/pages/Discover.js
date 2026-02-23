@@ -151,7 +151,7 @@ export default function Discover() {
             {/* Celebrity toggle */}
             <button data-testid="toggle-celebrities" onClick={() => setShowCelebrities(!showCelebrities)}
               className={`w-full px-3 py-2 rounded-lg text-xs transition-all border ${showCelebrities ? 'border-[#2D2A26] bg-[#2D2A26] text-[#FAF8F4]' : 'border-[#EAE5DD] text-[#5C5852] hover:border-[#2D2A26]/30'}`}>
-              {showCelebrities ? 'Celebrities On' : 'Show Celebrities'}
+              {showCelebrities ? t('discover.show_celebrities') : t('discover.show_celebrities')}
             </button>
           </div>
 
