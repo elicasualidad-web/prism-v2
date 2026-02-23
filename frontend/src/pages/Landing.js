@@ -91,8 +91,8 @@ export default function Landing() {
                 <HeroWord word="Similarity" tip="How alike your inner patterns are" />
                 <HeroWord word="Balance" tip="Whether the dynamic feels equal" />
                 <HeroWord word="Alignment" tip="Do you want the same future?" />
-                <HeroWord word="Activation" tip="How much energetic charge ignites" />
-                <HeroWord word="Containment" tip="How much pressure this can hold" />
+                <HeroWord word="Charge" tip="How much energetic charge ignites" />
+                <HeroWord word="Resilience" tip="How much pressure this can hold" />
               </h1>
               <p className="text-sm md:text-base text-[#5C5852] leading-relaxed mb-6">
                 The dynamic beneath the spark —<br />
@@ -125,8 +125,8 @@ export default function Landing() {
               { name: 'Similarity', color: '#00A651', what: 'How alike your inner patterns are', how: 'Pearson correlation of your 9-planet force vectors', reads: 'High = mirrors. Low = complementary or foreign.' },
               { name: 'Balance', color: '#00C2D1', what: 'Whether the dynamic feels equal', how: 'Total force asymmetry between both people', reads: 'High imbalance = one person carries more.' },
               { name: 'Alignment', color: '#2E5BFF', what: 'Do you want the same future?', how: 'Sun (purpose) + Jupiter (meaning) + Saturn (commitment) concordance', reads: 'High = same direction. Low = diverging paths.' },
-              { name: 'Activation', color: '#6A00FF', what: 'How much energetic charge ignites between you', how: 'Mars↔Mars high-high amplification + Venus↔Mars cross + Rahu↔Venus + element polarity', reads: 'High = electric, immediate. Low = quiet chemistry.' },
-              { name: 'Containment', color: '#E10098', what: 'How much pressure can this hold before breaking', how: 'Saturn depth + repair capacity (Moon-Mercury-Jupiter) + structural similarity', reads: 'High = resilient under stress. Low = shatters when tested.' },
+              { name: 'Charge', color: '#6A00FF', what: 'How much energetic charge ignites between you', how: 'Mars↔Mars high-high amplification + Venus↔Mars cross + Rahu↔Venus + element polarity', reads: 'High = electric, immediate. Low = quiet chemistry.' },
+              { name: 'Resilience', color: '#E10098', what: 'How much pressure can this hold before breaking', how: 'Saturn depth + repair capacity (Moon-Mercury-Jupiter) + structural similarity', reads: 'High = resilient under stress. Low = shatters when tested.' },
             ].map(idx => (
               <div key={idx.name} className="group relative bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-3 text-center hover:border-[#2D2A26]/20 transition-colors cursor-help">
                 <div className="w-3 h-3 rounded-full mx-auto mb-2" style={{ backgroundColor: idx.color }} />
@@ -319,8 +319,8 @@ function HeroSnapshot() {
     { label: 'Similarity', val: d.indices?.similarity || 0, color: '#00A651', tip: 'How alike your inner patterns are' },
     { label: 'Balance', val: d.indices?.balance || 0, color: '#00C2D1', tip: 'Whether the dynamic feels equal' },
     { label: 'Alignment', val: d.indices?.alignment || 0, color: '#2E5BFF', tip: 'Do you want the same future?' },
-    { label: 'Activation', val: d.indices?.activation || 0, color: '#6A00FF', tip: 'How much energetic charge ignites' },
-    { label: 'Containment', val: d.indices?.containment || 0, color: '#E10098', tip: 'How much pressure this can hold' },
+    { label: 'Charge', val: d.indices?.activation || 0, color: '#6A00FF', tip: 'How much energetic charge ignites' },
+    { label: 'Resilience', val: d.indices?.containment || 0, color: '#E10098', tip: 'How much pressure this can hold' },
   ];
 
   return (
