@@ -123,6 +123,8 @@ export default function Landing() {
               { name: 'Similarity', color: '#6B3FA0', what: 'How alike your inner patterns are', how: 'Pearson correlation of your 9-planet force vectors', reads: 'High = mirrors. Low = complementary or foreign.' },
               { name: 'Balance', color: '#D63384', what: 'Whether the dynamic feels equal', how: 'Total force asymmetry between both people', reads: 'High imbalance = one person carries more.' },
               { name: 'Alignment', color: '#F5C518', what: 'Do you want the same future?', how: 'Sun (purpose) + Jupiter (meaning) + Saturn (commitment) concordance', reads: 'High = same direction. Low = diverging paths.' },
+              { name: 'Activation', color: '#FF4500', what: 'How much energetic charge ignites between you', how: 'Mars↔Mars high-high amplification + Venus↔Mars cross + Rahu↔Venus + element polarity', reads: 'High = electric, immediate. Low = quiet chemistry.' },
+              { name: 'Containment', color: '#4A90D9', what: 'How much pressure can this hold before breaking', how: 'Saturn depth + repair capacity (Moon-Mercury-Jupiter) + structural similarity', reads: 'High = resilient under stress. Low = shatters when tested.' },
             ].map(idx => (
               <div key={idx.name} className="group relative bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-3 text-center hover:border-[#2D2A26]/20 transition-colors cursor-help">
                 <div className="w-3 h-3 rounded-full mx-auto mb-2" style={{ backgroundColor: idx.color }} />
