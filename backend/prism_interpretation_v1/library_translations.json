@@ -415,6 +415,26 @@
         ]
       }
     },
+    "persona": {
+      "attachment_line": {
+        "anxious_leaning": [
+          "Tendencia bajo estrés: necesita seguridad y consistencia para sentirse a salvo.",
+          "Tendencia bajo estrés: busca cercanía cuando hay incertidumbre."
+        ],
+        "avoidant_leaning": [
+          "Tendencia bajo estrés: necesita espacio y menos presión para regularse.",
+          "Tendencia bajo estrés: se aleja cuando se siente abrumado/a, luego regresa."
+        ],
+        "secure_leaning": [
+          "Tendencia bajo estrés: se mantiene presente y repara sin drama.",
+          "Tendencia bajo estrés: puede tolerar la tensión y volver a la conexión."
+        ],
+        "mixed_risk": [
+          "Tendencia bajo estrés: oscilaciones reactivas — se requiere estructura.",
+          "Tendencia bajo estrés: ciclos de intensidad y distancia a menos que se gestionen."
+        ]
+      }
+    },
     "charge_resilience": {
       "labels": {
         "high_high": "Alta Carga, Alta Resiliencia",
