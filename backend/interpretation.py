@@ -513,8 +513,9 @@ def _attraction_bullet_keys(loop_type: str, structural_similarity: float) -> lis
 def render_report(
     person_a: dict,  # {user_id, display_name, planet_force:{...}, pillars:{...}}
     person_b: dict,
-    pair_indices: dict,  # {attraction, friction, stability, power_imbalance, repair, structural_similarity}
+    pair_indices: dict,
     match_type: str,
+    tone: str = "direct",
 ) -> dict:
     """
     Render the full PRISM interpretation report.
