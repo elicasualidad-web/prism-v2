@@ -9,7 +9,7 @@ const NAV_ITEMS = [
   { path: '/discover', label: 'Discover', icon: Compass },
   { path: '/compass', label: 'Compass', icon: Target },
   { path: '/circles', label: 'Circles', icon: Circle },
-  { path: '/connections', label: 'Connections', icon: Users },
+  { path: '/connections', label: 'Messages', icon: Users },
   { path: '/settings', label: 'Settings', icon: Settings },
 ];
 
