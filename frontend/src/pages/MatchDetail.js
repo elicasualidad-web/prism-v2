@@ -135,6 +135,27 @@ export default function MatchDetail() {
                   </div>
                 )}
               </div>
+
+              {/* Bio + interests */}
+              {target_user.bio && <p className="text-sm text-[#5C5852] mt-2">{target_user.bio}</p>}
+              {target_user.interests?.length > 0 && (
+                <div className="flex flex-wrap gap-1.5 mt-2">
+                  {target_user.interests.map((int, i) => (
+                    <span key={i} className="text-[10px] px-2 py-0.5 rounded-full bg-[#F4EFE7] text-[#5C5852] border border-[#EAE5DD]">{int}</span>
+                  ))}
+                </div>
+              )}
+
+              {/* Photos */}
+              {target_user.photos?.length > 0 && (
+                <div className="flex gap-2 mt-3 overflow-x-auto">
+                  {target_user.photos.map((p, i) => (
+                    <div key={i} className="w-16 h-16 rounded-xl overflow-hidden border border-[#EAE5DD] flex-shrink-0">
+                      <img src={p} alt="" className="w-full h-full object-cover" />
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
             <div className="flex items-center gap-2 flex-wrap">
               <Button
