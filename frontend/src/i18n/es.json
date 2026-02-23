@@ -118,7 +118,16 @@
     "when_works": "Cuando funciona",
     "under_stress": "Bajo estrés",
     "honest_read": "La lectura honesta",
-    "system_read": "Lectura del Sistema"
+    "system_read": "Lectura del Sistema",
+    "charge_resilience": "Carga × Resiliencia",
+    "how_system_works": "Cómo funciona el sistema",
+    "how_each_bonds": "Cómo conecta cada uno",
+    "what_makes_work": "Si quieres que funcione",
+    "what_breaks": "La forma más rápida de que muera",
+    "who_carries": "Quién termina cargando",
+    "best_move": "Mejor movimiento",
+    "the_loop": "El patrón de conflicto",
+    "what_attraction_about": "De qué trata la atracción"
   },
   "connections_page": {
     "title": "Mensajes",
