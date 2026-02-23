@@ -327,15 +327,15 @@ function HeroSnapshot() {
   if (!d) return null;
 
   const bars = [
-    { label: 'Attraction', val: d.indices?.attraction || 0, color: '#E10600', tip: 'How strong the pull is between you' },
-    { label: 'Friction', val: d.indices?.friction || 0, color: '#FF5A00', tip: 'How easily you trigger each other' },
-    { label: 'Stability', val: d.indices?.stability || 0, color: '#FFD400', tip: 'How grounded the connection feels' },
-    { label: 'Reconnection', val: d.indices?.reconnection || 0, color: '#7ED321', tip: 'How well you recover after friction' },
-    { label: 'Similarity', val: d.indices?.similarity || 0, color: '#00A651', tip: 'How alike your inner patterns are' },
-    { label: 'Balance', val: d.indices?.balance || 0, color: '#00C2D1', tip: 'Whether the dynamic feels equal' },
-    { label: 'Alignment', val: d.indices?.alignment || 0, color: '#2E5BFF', tip: 'Do you want the same future?' },
-    { label: 'Charge', val: d.indices?.charge || 0, color: '#6A00FF', tip: 'How much energetic charge ignites' },
-    { label: 'Resilience', val: d.indices?.resilience || 0, color: '#E10098', tip: 'How much pressure this can hold' },
+    { key: 'Attraction', val: d.indices?.attraction || 0, color: '#E10600' },
+    { key: 'Friction', val: d.indices?.friction || 0, color: '#FF5A00' },
+    { key: 'Stability', val: d.indices?.stability || 0, color: '#FFD400' },
+    { key: 'Reconnection', val: d.indices?.reconnection || 0, color: '#7ED321' },
+    { key: 'Similarity', val: d.indices?.similarity || 0, color: '#00A651' },
+    { key: 'Balance', val: d.indices?.balance || 0, color: '#00C2D1' },
+    { key: 'Alignment', val: d.indices?.alignment || 0, color: '#2E5BFF' },
+    { key: 'Charge', val: d.indices?.charge || 0, color: '#6A00FF' },
+    { key: 'Resilience', val: d.indices?.resilience || 0, color: '#E10098' },
   ];
 
   return (
@@ -343,10 +343,10 @@ function HeroSnapshot() {
       data-testid="hero-snapshot">
       <div className="flex items-center justify-between mb-4">
         <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882]">
-          {isStatic ? 'Your Dynamic Snapshot' : 'Celebrity Dynamic'}
+          {isStatic ? t('landing_ext.snapshot.your_dynamic') : t('landing_ext.snapshot.celebrity')}
         </p>
         {!isStatic && (
-          <p className="text-[9px] text-[#8C8882] italic">Illustrative example</p>
+          <p className="text-[9px] text-[#8C8882] italic">{t('landing_ext.snapshot.illustrative')}</p>
         )}
       </div>
 
@@ -369,23 +369,28 @@ function HeroSnapshot() {
         <p className="text-xs text-[#5C5852] italic mb-3">"{d.tagline}"</p>
       )}
       {!d.tagline && isStatic && (
-        <p className="text-xs text-[#8C8882] mb-3">Sign in to see your dynamic.</p>
+        <p className="text-xs text-[#8C8882] mb-3">{t('landing_ext.snapshot.sign_in')}</p>
       )}
 
       {/* Index bars with tooltips */}
       <div className="space-y-1.5">
-        {bars.map(b => (
-          <div key={b.label} className="flex items-center gap-1.5 group relative">
-            <span className="text-[9px] text-[#8C8882] w-16 text-right cursor-help border-b border-dotted border-transparent group-hover:border-[#8C8882]">{b.label}</span>
-            <div className="flex-1 h-1.5 bg-[#EAE5DD] rounded-full overflow-hidden">
-              <div className="h-full rounded-full transition-all duration-500" style={{ width: `${b.val}%`, backgroundColor: b.color }} />
+        {bars.map(b => {
+          const tipObj = t(`landing_ext.indices.${b.key}`, { defaultValue: '' });
+          return (
+            <div key={b.key} className="flex items-center gap-1.5 group relative">
+              <span className="text-[9px] text-[#8C8882] w-16 text-right cursor-help border-b border-dotted border-transparent group-hover:border-[#8C8882]">{t(`indices.${b.key.toLowerCase()}`, {defaultValue: b.key})}</span>
+              <div className="flex-1 h-1.5 bg-[#EAE5DD] rounded-full overflow-hidden">
+                <div className="h-full rounded-full transition-all duration-500" style={{ width: `${b.val}%`, backgroundColor: b.color }} />
+              </div>
+              <span className="text-[9px] font-mono text-[#5C5852] w-5 text-right">{Math.round(b.val)}</span>
+              {tipObj && typeof tipObj === 'object' && tipObj.what && (
+                <div className="absolute left-16 -top-6 bg-[#2D2A26] text-[#FAF8F4] text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-20">
+                  {tipObj.what}
+                </div>
+              )}
             </div>
-            <span className="text-[9px] font-mono text-[#5C5852] w-5 text-right">{Math.round(b.val)}</span>
-            <div className="absolute left-16 -top-6 bg-[#2D2A26] text-[#FAF8F4] text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-20">
-              {b.tip}
-            </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );
