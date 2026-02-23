@@ -46,13 +46,13 @@ export default function ArchetypeDeck() {
 
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
         {DYNAMICS.map((d, i) => {
-          const dyn = t(`dynamics.${d.name}`, { defaultValue: {} });
-          const name = t(`dynamics.${d.name}.name`, { defaultValue: '' }) || d.name;
-          const essence = (typeof dyn === 'object' && dyn.essence) ? dyn.essence : d.name;
-          const feels = (typeof dyn === 'object' && dyn.feels) ? dyn.feels : '';
-          const watch = (typeof dyn === 'object' && Array.isArray(dyn.watch)) ? dyn.watch : [];
-          const tips = (typeof dyn === 'object' && Array.isArray(dyn.tips)) ? dyn.tips : [];
-          const prompt = (typeof dyn === 'object' && dyn.prompt) ? dyn.prompt : '';
+          const dyn = tRaw(`dynamics.${d.name}`) || {};
+          const name = dyn.name || d.name;
+          const essence = dyn.essence || d.name;
+          const feels = dyn.feels || '';
+          const watch = Array.isArray(dyn.watch) ? dyn.watch : [];
+          const tips = Array.isArray(dyn.tips) ? dyn.tips : [];
+          const prompt = dyn.prompt || '';
 
           return (
             <div key={d.name} className="cursor-pointer" onClick={() => setFlipped(flipped === i ? null : i)}>
