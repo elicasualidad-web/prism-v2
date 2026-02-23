@@ -453,14 +453,14 @@ export default function MatchDetail() {
   );
 }
 
-function TypePill({ name, label, active, color, onClick }) {
+function TypePill({ name, displayName, label, active, color, onClick }) {
   return (
     <button onClick={onClick} className="flex items-center gap-2">
       <span className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882]">{label}</span>
       <span className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium border transition-all ${active ? 'shadow-sm' : 'opacity-60 hover:opacity-100'}`}
         style={{ backgroundColor: active ? color + '30' : 'transparent', borderColor: color, color: '#2D2A26' }}>
         <ArchetypeSymbol type={name} color={active ? color : '#8C8882'} size={16} />
-        {name}
+        {displayName || name}
       </span>
     </button>
   );
