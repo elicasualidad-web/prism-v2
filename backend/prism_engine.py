@@ -510,58 +510,76 @@ def compute_compatibility(forces_a, forces_b):
 
 MATCH_TYPES = {
     "Steady Heat": {
+        # Chemistry that holds — high pull, grounded, contained
         "conditions": lambda c: (c["attraction"] >= 65 and c["stability"] >= 60 and
-                                  c["friction"] <= 40 and c["power_imbalance"] <= 40 and
-                                  c["repair"] >= 60 and c["structural_similarity"] >= 60)
+                                  c["friction"] <= 40 and c["repair"] >= 60 and
+                                  c.get("containment", 50) >= 50)
     },
     "Same Rhythm": {
+        # Mirror patterns — high similarity, low friction, aligned
         "conditions": lambda c: (c["structural_similarity"] >= 70 and c["friction"] <= 45 and
-                                  c["stability"] >= 55 and c["power_imbalance"] <= 35)
+                                  c["stability"] >= 55 and c.get("alignment", 50) >= 50)
     },
     "Built Over Time": {
+        # Slow durability — stable, repairable, aligned futures, high containment
         "conditions": lambda c: (c["stability"] >= 60 and c["repair"] >= 60 and
-                                  c["friction"] <= 50 and c["power_imbalance"] <= 40 and c.get("alignment", 50) >= 45)
+                                  c["friction"] <= 50 and c.get("alignment", 50) >= 50 and
+                                  c.get("containment", 50) >= 55)
     },
     "High Heat": {
-        "conditions": lambda c: (c["attraction"] >= 65 and c["friction"] >= 55 and
-                                  c["stability"] < 60)
+        # Intense charge — high activation, high friction, low containment
+        "conditions": lambda c: (c["attraction"] >= 60 and c["friction"] >= 50 and
+                                  c.get("activation", 50) >= 45 and c.get("containment", 50) < 55)
     },
     "Feels Natural": {
+        # Effortless — good repair, low friction, moderate containment, aligned
         "conditions": lambda c: (c["repair"] >= 65 and c["friction"] <= 45 and
-                                  c["attraction"] >= 50 and c["stability"] >= 55 and
-                                  c["attraction"] >= 55 and c["stability"] >= 60)
+                                  c["attraction"] >= 55 and c["stability"] >= 55 and
+                                  c.get("containment", 50) >= 45)
     },
     "Uneven Ground": {
-        "conditions": lambda c: (c["power_imbalance"] >= 40 and c["attraction"] >= 60)
+        # Power tilt — imbalance present, activation creates asymmetric charge
+        "conditions": lambda c: (c["power_imbalance"] >= 35 and c["attraction"] >= 55 and
+                                  c.get("activation", 50) >= 30)
     },
     "Curious Together": {
-        "conditions": lambda c: (c["attraction"] >= 60 and
+        # Exploration — moderate activation, different patterns, not yet defined
+        "conditions": lambda c: (c["attraction"] >= 55 and
                                   35 <= c["structural_similarity"] <= 65 and
-                                  35 <= c["friction"] <= 55)
+                                  35 <= c["friction"] <= 55 and c.get("activation", 50) >= 30)
     },
     "We Find Our Way Back": {
-        "conditions": lambda c: (c["repair"] >= 70 and
-                                  45 <= c["stability"] <= 70 and c["friction"] <= 45)
+        # Resilient repair — high repair, high containment, friction absorbable
+        "conditions": lambda c: (c["repair"] >= 65 and c["stability"] >= 45 and
+                                  c["friction"] <= 50 and c.get("containment", 50) >= 55)
     },
     "Side by Side": {
+        # Parallel companionship — similar, aligned, low activation (quiet bond)
         "conditions": lambda c: (c["structural_similarity"] >= 40 and
-                                  40 <= c["attraction"] <= 65 and c["stability"] >= 50 and c.get("alignment", 50) >= 40)
+                                  40 <= c["attraction"] <= 65 and c["stability"] >= 50 and
+                                  c.get("alignment", 50) >= 40 and c.get("activation", 50) < 55)
     },
     "Dreamer & Doer": {
-        "conditions": lambda c: (c["stability"] >= 65 and c["power_imbalance"] <= 35 and c.get("alignment", 50) >= 55),
-        "extra_check": "sun_alignment"  # |Sun_A - Sun_B| <= 20
+        # Vision + execution — aligned futures, stable, complementary activation
+        "conditions": lambda c: (c["stability"] >= 60 and c.get("alignment", 50) >= 55 and
+                                  c["power_imbalance"] <= 40),
+        "extra_check": "sun_alignment"
     },
     "Tension Loop": {
-        "conditions": lambda c: (c["friction"] >= 65 and c["stability"] <= 50 and
-                                  c["repair"] <= 65)
+        # Repeating friction — high activation, low containment, repair can't keep up
+        "conditions": lambda c: (c["friction"] >= 55 and c["stability"] <= 50 and
+                                  c.get("activation", 50) >= 40 and c.get("containment", 50) < 50)
     },
     "We Grow Each Other": {
-        "conditions": lambda c: (45 <= c["friction"] <= 65 and c["repair"] >= 55 and
-                                  c["structural_similarity"] >= 55)
+        # Constructive pressure — friction present but contained, repair holds
+        "conditions": lambda c: (40 <= c["friction"] <= 65 and c["repair"] >= 50 and
+                                  c["structural_similarity"] >= 50 and c.get("containment", 50) >= 45)
     },
     "Handle with Care": {
-        "conditions": lambda c: (c["attraction"] >= 55 and c["friction"] <= 50 and
-                                  c["stability"] >= 55 and c["repair"] >= 55)
+        # Delicate harmony — attraction + stability present, but containment is fragile
+        "conditions": lambda c: (c["attraction"] >= 50 and c["friction"] <= 50 and
+                                  c["stability"] >= 50 and c["repair"] >= 50 and
+                                  c.get("containment", 50) >= 35 and c.get("containment", 50) <= 60)
     }
 }
 
