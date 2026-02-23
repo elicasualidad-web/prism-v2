@@ -48,7 +48,7 @@ export default function SharedView() {
       .then(setData)
       .catch(() => setData({ status: 'not_found' }))
       .finally(() => setLoading(false));
-  }, [shareId]);
+  }, [shareId, lang]);
 
   const handleConsent = async () => {
     setActing(true);
