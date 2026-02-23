@@ -151,7 +151,7 @@ export default function Navigation() {
             <button key={item.path} onClick={() => navigate(item.path)}
               className={`flex flex-col items-center gap-1 px-3 py-1 rounded-lg text-xs transition-colors ${isActive ? 'text-[#2D2A26]' : 'text-[#8C8882]'}`}>
               <Icon className="w-5 h-5" strokeWidth={1.5} />
-              {item.label}
+              {t(item.key)}
             </button>
           );
         })}
