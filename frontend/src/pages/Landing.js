@@ -156,38 +156,37 @@ export default function Landing() {
               <div className="space-y-4">
                 {/* How you're built */}
                 <div>
-                  <p className="text-[9px] font-mono uppercase tracking-wider text-[#6A00FF] mb-1">How you're built</p>
+                  <p className="text-[9px] font-mono uppercase tracking-wider text-[#6A00FF] mb-1">{t('landing_ext.deeper.how_built')}</p>
                   <p className="text-sm text-[#2D2A26] leading-relaxed">
-                    "When things get tense, she goes quiet to steady herself. He does better when there's structure — without it, he can drift more than he lets on."
+                    {t('landing_ext.deeper.built_text')}
                   </p>
-                  <p className="text-[9px] text-[#8C8882] mt-1">Read from rising sign + Moon + Saturn — not guessed</p>
+                  <p className="text-[9px] text-[#8C8882] mt-1">{t('landing_ext.deeper.read_from')}</p>
                 </div>
 
                 {/* Can this hold? */}
                 <div>
-                  <p className="text-[9px] font-mono uppercase tracking-wider text-[#E10098] mb-1">Can this hold?</p>
+                  <p className="text-[9px] font-mono uppercase tracking-wider text-[#E10098] mb-1">{t('landing_ext.deeper.can_hold')}</p>
                   <p className="text-sm text-[#2D2A26] leading-relaxed">
-                    "The chemistry is real. The question is whether there's enough underneath it to carry weight. A real conflict will tell you more than the good days ever could."
+                    {t('landing_ext.deeper.hold_text')}
                   </p>
-                  <p className="text-[9px] text-[#8C8882] mt-1">Charge 72 × Resilience 38</p>
+                  <p className="text-[9px] text-[#8C8882] mt-1">{t('landing_ext.deeper.charge_x')}</p>
                 </div>
 
                 {/* The loop you'll repeat */}
                 <div>
-                  <p className="text-[9px] font-mono uppercase tracking-wider text-[#FF5A00] mb-1">The loop you'll repeat</p>
+                  <p className="text-[9px] font-mono uppercase tracking-wider text-[#FF5A00] mb-1">{t('landing_ext.deeper.the_loop')}</p>
                   <p className="text-sm text-[#2D2A26] leading-relaxed">
-                    "One of you wants answers now. The other needs space before they can respond. Pushing for clarity can make the distance worse. The distance can make the pushing stronger."
+                    {t('landing_ext.deeper.loop_text')}
                   </p>
-                  <p className="text-[9px] text-[#8C8882] mt-1">Until someone says: "I need you to slow down with me."</p>
+                  <p className="text-[9px] text-[#8C8882] mt-1">{t('landing_ext.deeper.until')}</p>
                 </div>
 
-                {/* The read */}
                 <div className="pt-3 border-t border-[#EAE5DD]">
-                  <p className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882] mb-1">The read</p>
+                  <p className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882] mb-1">{t('landing_ext.deeper.the_read')}</p>
                   <p className="text-sm text-[#2D2A26] italic leading-relaxed">
-                    "This could work. There's enough here to build something solid. But it won't run on autopilot — it'll need intention from both of you."
+                    {t('landing_ext.deeper.read_text')}
                   </p>
-                  <p className="text-[9px] text-[#8C8882] mt-1">One line. Per pair. Not a template.</p>
+                  <p className="text-[9px] text-[#8C8882] mt-1">{t('landing_ext.deeper.not_template')}</p>
                 </div>
               </div>
             </div>
