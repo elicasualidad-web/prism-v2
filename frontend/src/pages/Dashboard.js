@@ -126,10 +126,10 @@ export default function Dashboard() {
           <div className="flex items-center justify-between mb-6">
             <div>
               <h2 className="text-2xl font-normal text-[#2D2A26]">
-                People Near You
+                {t('dashboard.people_near_you')}
               </h2>
               <p className="text-sm text-[#5C5852]">
-                {dailyMatches.length === 0 && !showCelebs ? 'Connect with people to see them here' : 'Sorted by how well you might connect'}
+                {dailyMatches.length === 0 && !showCelebs ? t('dashboard.connect_to_see') : t('dashboard.sorted_by_connect')}
               </p>
             </div>
             <div className="flex items-center gap-2">
@@ -139,7 +139,7 @@ export default function Dashboard() {
                   showCelebs ? 'border-[#2D2A26] bg-[#2D2A26] text-[#FAF8F4]' : 'border-[#EAE5DD] text-[#5C5852] hover:border-[#2D2A26]/30'
                 }`}
               >
-                {showCelebs ? 'Celebrities On' : 'Explore Celebrities'}
+                {showCelebs ? t('dashboard.celebrities_on') : t('dashboard.explore_celebrities')}
               </button>
               <Button
                 data-testid="discover-btn"
@@ -147,7 +147,7 @@ export default function Dashboard() {
                 onClick={() => navigate('/discover')}
                 className="border-[#EAE5DD] rounded-lg gap-2"
               >
-                <Compass className="w-4 h-4" strokeWidth={1.5} /> Discover All
+                <Compass className="w-4 h-4" strokeWidth={1.5} /> {t('dashboard.discover_all')}
               </Button>
             </div>
           </div>
