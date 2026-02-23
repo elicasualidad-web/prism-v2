@@ -315,15 +315,15 @@ export default function SharedView() {
             {/* Emotional weather */}
             {r.emotional_weather && (
               <div className="mb-5 animate-fade-in">
-                <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-2">Emotional weather</p>
+                <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-2">{t('invite.emotional_weather')}</p>
                 <div className="grid grid-cols-2 gap-3">
                   <div className="p-3 rounded-lg bg-[#7ED321]/10 border border-[#7ED321]/20">
-                    <p className="text-[9px] text-[#8C8882] mb-1">When it works</p>
+                    <p className="text-[9px] text-[#8C8882] mb-1">{t('invite.when_it_works')}</p>
                     <p className="text-sm text-[#2D2A26]">{r.emotional_weather.good_top?.map(e => e[0]).join(' + ')}</p>
-                    {r.emotional_weather.good_dyads?.length > 0 && <p className="text-[10px] text-[#5C5852] mt-1">Feels like: {r.emotional_weather.good_dyads.map(d => d[0]).join(', ')}</p>}
+                    {r.emotional_weather.good_dyads?.length > 0 && <p className="text-[10px] text-[#5C5852] mt-1">{t('invite.feels_like_label')} {r.emotional_weather.good_dyads.map(d => d[0]).join(', ')}</p>}
                   </div>
                   <div className="p-3 rounded-lg bg-[#E10600]/10 border border-[#E10600]/20">
-                    <p className="text-[9px] text-[#8C8882] mb-1">Under stress</p>
+                    <p className="text-[9px] text-[#8C8882] mb-1">{t('invite.under_stress')}</p>
                     <p className="text-sm text-[#2D2A26]">{r.emotional_weather.stress_top?.map(e => e[0]).join(' + ')}</p>
                   </div>
                 </div>
