@@ -359,7 +359,7 @@ export default function SharedView() {
                 <span className="text-sm font-medium">{t('invite.claim_join')}</span>
                 <span className="ml-auto text-[10px] text-[#FAF8F4]/50">{t('invite.recommended')}</span>
               </div>
-              <p className="text-xs text-[#FAF8F4]/70 ml-8">Create your account, verify your birth data, get full accuracy.</p>
+              <p className="text-xs text-[#FAF8F4]/70 ml-8">{t('invite.claim_desc')}</p>
             </button>
           ) : (
             <div className="p-5 rounded-2xl border-2 border-[#2D2A26] bg-[#FAF8F4] animate-fade-in" data-testid="claim-form">
