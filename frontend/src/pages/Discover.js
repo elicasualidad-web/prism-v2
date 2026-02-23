@@ -54,7 +54,7 @@ export default function Discover() {
     finally { setLoading(false); }
   };
 
-  useEffect(() => { loadMatches(); }, [mode, minScore, showCelebrities]);
+  useEffect(() => { loadMatches(); }, [mode, minScore, showCelebrities, lang]);
 
   const handleSort = (key) => {
     setAnimating(true);
