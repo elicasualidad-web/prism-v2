@@ -537,12 +537,13 @@ def render_report(
     }
     sections.append(section_core)
 
-    # --- 2. Psychological Core (Persona A + B) ---
-    # --- 2. Psychological Core (Humanized: bonding lines + stress lines + attachment) ---
-    bonding_a = _build_bonding_lines(traits_a, person_a["user_id"], seed_base)
-    bonding_b = _build_bonding_lines(traits_b, person_b["user_id"], seed_base)
-    stress_a = _build_stress_lines(attach_a, seed_base, person_a["user_id"])
-    stress_b = _build_stress_lines(attach_b, seed_base, person_b["user_id"])
+    # --- 2. Psychological Core (Chart-aware mechanisms) ---
+    chart_a = person_a.get("chart")
+    chart_b = person_b.get("chart")
+    bonding_a = _build_bonding_lines(chart=chart_a, forces=pf_a, name=nameA, seed_base=seed_base, user_id=person_a["user_id"])
+    bonding_b = _build_bonding_lines(chart=chart_b, forces=pf_b, name=nameB, seed_base=seed_base, user_id=person_b["user_id"])
+    stress_a = _build_stress_lines(attach_a, seed_base, person_a["user_id"], chart=chart_a, forces=pf_a, name=nameA)
+    stress_b = _build_stress_lines(attach_b, seed_base, person_b["user_id"], chart=chart_b, forces=pf_b, name=nameB)
     attach_line_a = _build_attachment_line(attach_a, seed_base, person_a["user_id"])
     attach_line_b = _build_attachment_line(attach_b, seed_base, person_b["user_id"])
 
