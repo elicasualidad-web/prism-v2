@@ -104,23 +104,23 @@ export default function MatchTypeProfile({ matchInfo, matchName, typeKey }) {
         {/* Tone Indicator + reflective question */}
         <div className="pt-3 border-t border-[#EAE5DD]">
           <div className="flex items-center gap-2 mb-2">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882]">Currently leaning toward:</span>
+            <span className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882]">{t('match_profile.currently_leaning')}</span>
             <span className="px-3 py-1 rounded-full text-xs font-medium border" style={{ backgroundColor: accent + '20', borderColor: accent + '50', color: '#2D2A26' }}>
               {tone}
             </span>
           </div>
-          <p className="text-xs text-[#8C8882] italic">Does that feel true to both of you?</p>
+          <p className="text-xs text-[#8C8882] italic">{t('match_profile.does_feel_true')}</p>
         </div>
 
         {/* Talk About — conversation starters */}
         {matchInfo.talk_about?.length > 0 && (
           <div className="pt-3 border-t border-[#EAE5DD]">
-            <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-2">Talk about</p>
+            <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-2">{t('match_profile.talk_about')}</p>
             <ul className="space-y-1.5">
-              {matchInfo.talk_about.map((t, i) => (
+              {matchInfo.talk_about.map((item, i) => (
                 <li key={i} className="text-sm text-[#5C5852] flex items-start gap-2">
                   <span className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0" style={{ backgroundColor: accent }} />
-                  {t}
+                  {item}
                 </li>
               ))}
             </ul>
