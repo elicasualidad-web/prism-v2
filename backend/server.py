@@ -2568,56 +2568,110 @@ async def get_invite(invite_id: str):
 
 @api_router.post("/invite/{invite_id}/claim")
 async def claim_invite(invite_id: str, request: Request, response: Response):
-    """Claim a ghost profile — create account, delete ghost, become real user."""
+    """Claim a ghost profile via registration form — no OAuth needed."""
     invite = await db.invites.find_one({"invite_id": invite_id, "status": "pending"}, {"_id": 0})
     if not invite:
         raise HTTPException(status_code=404, detail="Invite not found or already used")
     body = await request.json()
-    session_id = body.get("session_id")
-    if not session_id:
-        raise HTTPException(status_code=400, detail="session_id required")
-    async with httpx.AsyncClient() as http_client:
-        resp = await http_client.get(
-            "https://demobackend.emergentagent.com/auth/v1/env/oauth/session-data",
-            headers={"X-Session-ID": session_id}
-        )
-        if resp.status_code != 200:
-            raise HTTPException(status_code=401, detail="Invalid session")
-        auth_data = resp.json()
-    email = auth_data["email"]
-    name = auth_data.get("name", "")
-    picture = auth_data.get("picture", "")
-    session_token = auth_data["session_token"]
+    
+    # Accept either OAuth session_id OR direct registration
+    username = body.get("username", "").strip().lower()
+    email = body.get("email", "").strip().lower()
+    password = body.get("password", "")
+    name = body.get("name", "")
+    birth_date = body.get("birth_date")
+    birth_time = body.get("birth_time")
+    latitude = body.get("latitude")
+    longitude = body.get("longitude")
+    city = body.get("city", "")
+    tz = body.get("timezone", "UTC")
+    
+    # Validate
+    import re
+    if not username or not re.match(r'^[a-z0-9_]{3,20}$', username):
+        raise HTTPException(status_code=400, detail="Username must be 3-20 chars, lowercase letters/numbers/underscores.")
+    if not email or "@" not in email:
+        raise HTTPException(status_code=400, detail="Valid email required.")
+    if not password or len(password) < 6:
+        raise HTTPException(status_code=400, detail="Password must be at least 6 characters.")
+    
+    # Check uniqueness
+    if await db.users.find_one({"username": username}, {"_id": 0}):
+        raise HTTPException(status_code=400, detail="Username already taken.")
+    if await db.users.find_one({"email": email}, {"_id": 0}):
+        raise HTTPException(status_code=400, detail="Email already registered.")
+    
     now = datetime.now(timezone.utc).isoformat()
-    # Create real user
     user_id = f"user_{uuid.uuid4().hex[:12]}"
-    await db.users.update_one({"email": email}, {"$set": {
-        "user_id": user_id, "email": email, "name": name, "picture": picture,
-        "onboarded": False, "created_at": now, "updated_at": now,
-    }}, upsert=True)
-    user_doc = await db.users.find_one({"email": email}, {"_id": 0})
-    uid = user_doc["user_id"]
-    await db.user_sessions.delete_many({"user_id": uid})
+    session_token = f"session_{uuid.uuid4().hex}"
+    
+    # Create user
+    user_doc = {
+        "user_id": user_id, "email": email, "username": username,
+        "name": name or invite.get("ghost_name", ""), "display_name": name or invite.get("ghost_name", ""),
+        "picture": "", "password_hash": hash_password(password),
+        "onboarded": False, "primary_mode": "intimacy", "exposure_level": "dynamics",
+        "tone": "direct", "created_at": now, "updated_at": now,
+    }
+    await db.users.insert_one(user_doc)
+    
+    # Session
     await db.user_sessions.insert_one({
-        "user_id": uid, "session_token": session_token,
+        "user_id": user_id, "session_token": session_token,
         "expires_at": (datetime.now(timezone.utc) + timedelta(days=7)).isoformat(),
         "created_at": now
     })
     response.set_cookie(key="session_token", value=session_token, httponly=True,
                         secure=True, samesite="none", path="/", max_age=7*24*3600)
+    
+    # If birth data provided, compute profile immediately
+    if birth_date:
+        try:
+            bt = birth_time or "12:00"
+            blat = float(latitude or 0)
+            blng = float(longitude or 0)
+            profile = compute_full_profile(birth_date, bt, tz, blat, blng)
+            
+            # Store encrypted birth data
+            birth_record = encrypt_birth_data({
+                "user_id": user_id, "birth_date": birth_date, "birth_time": bt,
+                "timezone": tz, "latitude": blat, "longitude": blng, "city": city,
+            })
+            await db.birth_data.update_one({"user_id": user_id}, {"$set": birth_record}, upsert=True)
+            
+            # Store forces, pillars, signature, chart
+            forces_doc = {"user_id": user_id, **profile["forces"]["forces"], "chart_math_version": CHART_MATH_VERSION, "computed_at": now}
+            await db.planetary_force_profiles.update_one({"user_id": user_id}, {"$set": forces_doc}, upsert=True)
+            pillar_doc = {"user_id": user_id, **profile["pillars"], "computed_at": now}
+            await db.pillar_profiles.update_one({"user_id": user_id}, {"$set": pillar_doc}, upsert=True)
+            chart_meta = {"user_id": user_id, "lagna_sign": profile["chart"]["lagna_sign"],
+                "sun_sign": profile["chart"]["D1"]["Sun"]["sign"], "moon_sign": profile["chart"]["D1"]["Moon"]["sign"],
+                "chart_math_version": CHART_MATH_VERSION, "computed_at": now}
+            await db.chart_metadata.update_one({"user_id": user_id}, {"$set": chart_meta}, upsert=True)
+            sig_doc = {"user_id": user_id, **profile["signature"], "computed_at": now}
+            await db.structural_signatures.update_one({"user_id": user_id}, {"$set": sig_doc}, upsert=True)
+            
+            await db.users.update_one({"user_id": user_id}, {"$set": {"onboarded": True, "city": city}})
+            user_doc["onboarded"] = True
+        except Exception as e:
+            logger.error(f"Profile computation during claim failed: {e}")
+    
     # Remove ghost from deck, add real user
     deck = await db.decks.find_one({"deck_id": invite["deck_id"]}, {"_id": 0})
     if deck:
         members = [m for m in deck.get("members", []) if m.get("member_id") != invite["member_id"]]
-        members.append({"member_id": f"mem_{uuid.uuid4().hex[:8]}", "user_id": uid, "role": invite.get("ghost_role", "friend"), "is_ghost": False})
+        members.append({"member_id": f"mem_{uuid.uuid4().hex[:8]}", "user_id": user_id, "role": invite.get("ghost_role", "friend"), "is_ghost": False})
         await db.decks.update_one({"deck_id": invite["deck_id"]}, {"$set": {"members": members, "updated_at": now}})
+    
     await db.invites.update_one({"invite_id": invite_id}, {"$set": {"status": "claimed", "claimed_by": email, "claimed_at": now}})
+    
     # Notify inviter
     await create_notification(invite["inviter_id"], "invite_claimed",
         f"{name or invite.get('ghost_name')} joined Prism",
         f"{name or invite.get('ghost_name')} claimed their profile from your compass.",
-        {"user_id": uid})
-    return {"ok": True, "status": "claimed", "user": user_doc}
+        {"user_id": user_id})
+    
+    return {"ok": True, "status": "claimed", "user_id": user_id, "session_token": session_token, "onboarded": user_doc.get("onboarded", False)}
 
 @api_router.post("/invite/{invite_id}/consent")
 async def consent_invite(invite_id: str):
