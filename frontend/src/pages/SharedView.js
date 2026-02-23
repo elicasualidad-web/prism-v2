@@ -223,8 +223,8 @@ export default function SharedView() {
                 </div>
                 {/* Polarity axis */}
                 <div className="relative h-px bg-[#2D2A26]/15 mt-4 mb-1">
-                  <span className="absolute left-0 -top-4 text-[8px] text-[#6B3FA0]">Closeness</span>
-                  <span className="absolute right-0 -top-4 text-[8px] text-[#8C8882]">Space</span>
+                  <span className="absolute left-0 -top-4 text-[8px] text-[#6B3FA0]">{t('deeper.closeness')}</span>
+                  <span className="absolute right-0 -top-4 text-[8px] text-[#8C8882]">{t('deeper.space')}</span>
                   <div className="absolute -top-1 w-2.5 h-2.5 rounded-full bg-[#6B3FA0]" style={{ left: `${r.attachment_a?.raw === 'anxious_leaning' ? 18 : r.attachment_a?.raw === 'secure_leaning' ? 45 : 72}%` }} />
                   <div className="absolute -top-1 w-2.5 h-2.5 rounded-full border-2 border-[#6B3FA0] bg-[#F6F3ED]" style={{ left: `${r.attachment_b?.raw === 'anxious_leaning' ? 18 : r.attachment_b?.raw === 'secure_leaning' ? 45 : 72}%` }} />
                 </div>
