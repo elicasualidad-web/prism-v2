@@ -68,6 +68,19 @@ export default function PrismCard({ match, matchInfo, onClick, rank }) {
         </div>
         {tagline && <p className="text-xs text-[#5C5852] italic mb-3">"{tagline}"</p>}
 
+        {/* Bio snippet */}
+        {match.bio && <p className="text-[10px] text-[#5C5852] mb-2 line-clamp-2">{match.bio}</p>}
+
+        {/* Interests */}
+        {match.interests?.length > 0 && (
+          <div className="flex flex-wrap gap-1 mb-3">
+            {match.interests.slice(0, 4).map((int, i) => (
+              <span key={i} className="text-[8px] px-1.5 py-0.5 rounded-full bg-[#F4EFE7] text-[#5C5852]">{int}</span>
+            ))}
+            {match.interests.length > 4 && <span className="text-[8px] text-[#8C8882]">+{match.interests.length - 4}</span>}
+          </div>
+        )}
+
         {/* Polarity tension — the hero element */}
         <div className="mb-3 py-2 px-3 rounded-lg bg-[#F6F3ED]">
           <div className="flex items-center justify-between mb-1">
