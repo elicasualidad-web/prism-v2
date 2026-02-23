@@ -1,10 +1,14 @@
 /**
  * PrismCard v3 — Polarity-first design.
- * Public: polarity tension + chemistry preview + teaser.
+ * Public: flip card — front shows preview, back shows location/interests + connect.
  * Full: polarity + full indices + deeper signals.
  */
+import { useState } from 'react';
 import ArchetypeSymbol from './ArchetypeSymbol';
-import { Lock, UserPlus } from 'lucide-react';
+import { Lock, UserPlus, MapPin, ArrowLeft, Check } from 'lucide-react';
+import { api } from '../lib/api';
+import { useI18n } from '../contexts/I18nContext';
+import { toast } from 'sonner';
 
 const ACCENT_MAP = {
   blush: '#F4B6B6', peach: '#F6C8A8', butter: '#F6E6A8', sage: '#BFD8C1',
