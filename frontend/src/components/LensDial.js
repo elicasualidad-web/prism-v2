@@ -168,7 +168,7 @@ export default function LensDial({ active, onChange, scores, forces, showPanel =
           {hasScores ? (
             <div className="mb-3">
               <p className="text-[8px] font-mono uppercase text-[#8C8882] mb-1.5">
-                Sounds like you ({isHigh ? 'high' : 'low'})
+                {t('lens.sounds_like_you')} ({isHigh ? t('lens.high_label').toLowerCase() : t('lens.low_label').toLowerCase()})
               </p>
               {examples.map((ex, i) => (
                 <p key={i} className="text-[10px] text-[#5C5852] flex items-start gap-1.5 mb-1">
