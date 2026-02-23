@@ -34,7 +34,7 @@ function MiniMeter({ value, color }) {
 
 
 export default function ArchetypeDeck() {
-  const { t } = useI18n();
+  const { t, tRaw } = useI18n();
   const [flipped, setFlipped] = useState(null);
 
   return (
