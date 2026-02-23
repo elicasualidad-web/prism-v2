@@ -950,20 +950,20 @@ async def get_compatibility(target_user_id: str, user=Depends(get_current_user),
 
     # Stress-state versions
     ATTACH_STRESS = {
-        "secure_leaning": "Stays grounded but may withdraw into silence.",
-        "anxious_leaning": "Escalates pursuit. Seeks reassurance harder.",
-        "avoidant_leaning": "Shuts down. Needs more space. Goes internal.",
-        "fearful_avoidant": "Oscillates between clinging and pushing away.",
+        "secure_leaning": _ct(user_lang, "attach_stress", "secure_leaning", "Stays grounded but may withdraw into silence."),
+        "anxious_leaning": _ct(user_lang, "attach_stress", "anxious_leaning", "Escalates pursuit. Seeks reassurance harder."),
+        "avoidant_leaning": _ct(user_lang, "attach_stress", "avoidant_leaning", "Shuts down. Needs more space. Goes internal."),
+        "fearful_avoidant": _ct(user_lang, "attach_stress", "fearful_avoidant", "Oscillates between clinging and pushing away."),
     }
     LOOP_STRESS = {
-        "low_signal": "Under stress, the absence of a clear pattern means drift accelerates. Neither person knows what to fix.",
-        "volatility": "Under stress, escalation happens faster. Recovery takes longer. Small triggers become large fights.",
-        "hot_cold": "Under stress, the highs get higher and the lows get lower. The cycle tightens.",
-        "high_harmony": "Under stress, the calm surface cracks. Avoided tensions surface all at once.",
-        "pursuer_withdrawer": "Under stress, the pursuer gets louder. The withdrawer goes silent. The gap widens.",
-        "power_strain": "Under stress, the dominant person tightens control. The other person either submits or erupts.",
-        "mirror_amplification": "Under stress, your shared blind spots amplify. Both of you avoid the same thing — harder.",
-        "over_structured": "Under stress, rigidity increases. Spontaneity dies. The relationship feels like a duty.",
+        "low_signal": _ct(user_lang, "loop_stress", "low_signal", "Under stress, the absence of a clear pattern means drift accelerates. Neither person knows what to fix."),
+        "volatility": _ct(user_lang, "loop_stress", "volatility", "Under stress, escalation happens faster. Recovery takes longer. Small triggers become large fights."),
+        "hot_cold": _ct(user_lang, "loop_stress", "hot_cold", "Under stress, the highs get higher and the lows get lower. The cycle tightens."),
+        "high_harmony": _ct(user_lang, "loop_stress", "high_harmony", "Under stress, the calm surface cracks. Avoided tensions surface all at once."),
+        "pursuer_withdrawer": _ct(user_lang, "loop_stress", "pursuer_withdrawer", "Under stress, the pursuer gets louder. The withdrawer goes silent. The gap widens."),
+        "power_strain": _ct(user_lang, "loop_stress", "power_strain", "Under stress, the dominant person tightens control. The other person either submits or erupts."),
+        "mirror_amplification": _ct(user_lang, "loop_stress", "mirror_amplification", "Under stress, your shared blind spots amplify. Both of you avoid the same thing — harder."),
+        "over_structured": _ct(user_lang, "loop_stress", "over_structured", "Under stress, rigidity increases. Spontaneity dies. The relationship feels like a duty."),
     }
 
     result["deeper_patterns"] = {
