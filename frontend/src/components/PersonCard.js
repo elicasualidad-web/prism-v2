@@ -97,9 +97,9 @@ export default function PersonCard({ profile, user }) {
   ];
 
   const TIME_LABELS = {
-    exact: { label: 'Exact birth time', sub: 'Highest precision', color: '#2D9B2D' },
-    estimated: { label: 'Estimated birth time', sub: 'Wider error margins on house placements', color: '#FFD400' },
-    unknown: { label: 'Unknown birth time', sub: 'Moon sign and house-dependent forces may be inaccurate', color: '#E40303' },
+    exact: { label: t('person_card.exact_birth'), sub: t('person_card.exact_birth_sub'), color: '#2D9B2D' },
+    estimated: { label: t('person_card.estimated_birth'), sub: t('person_card.estimated_birth_sub'), color: '#FFD400' },
+    unknown: { label: t('person_card.unknown_birth'), sub: t('person_card.unknown_birth_sub'), color: '#E40303' },
   };
   const timeBadge = TIME_LABELS[timeAccuracy];
 
