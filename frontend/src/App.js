@@ -64,6 +64,7 @@ function AppRouter() {
       <Route path="/snapshot/:snapshotId" element={<Snapshot />} />
       <Route path="/shared/:shareId" element={<SharedView />} />
       <Route path="/invite/:shareId" element={<SharedView />} />
+      <Route path="/s/:shareId" element={<ShareCard />} />
       <Route path="/claim/:profileId" element={<ClaimProfile />} />
       <Route path="/methodology" element={<Methodology />} />
     </Routes>
