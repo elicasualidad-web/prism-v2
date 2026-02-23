@@ -47,7 +47,7 @@ export default function Settings() {
   const handleSave = async () => {
     setSaving(true);
     try {
-      await api.updateProfile({ display_name: displayName, primary_mode: primaryMode, exposure_level: exposureLevel, bio, interests, username: username || undefined, tone, language: lang });
+      await api.updateProfile({ display_name: displayName, primary_mode: primaryMode, exposure_level: exposureLevel, bio, interests, username: username || undefined, language: lang });
       await refreshUser(); // update user state so tone/lang changes propagate immediately
       toast.success(t('settings.save') + ' ✓');
     } catch (e) { toast.error(e.message); }
