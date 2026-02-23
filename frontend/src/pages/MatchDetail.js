@@ -322,15 +322,15 @@ export default function MatchDetail() {
             </div>
             {/* Risk anchor — human interpretation */}
             <div className="mt-4 bg-[#F4EFE7] rounded-lg p-3">
-              <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-1">Something to Notice</p>
+              <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-1">{t('match_detail.something_notice')}</p>
               <p className="text-xs text-[#5C5852]">
                 {indices.structural_similarity > 70 && indices.friction < 30
-                  ? 'Similarity is high. What feels easy now can quietly amplify avoidance. Deliberate novelty keeps this alive.'
+                  ? t('match_detail.anchor_similarity')
                   : indices.attraction > 80 && indices.stability < 60
-                  ? 'The pull is strong but the ground is still forming. Without pacing, intensity tends to cycle.'
+                  ? t('match_detail.anchor_intensity')
                   : indices.repair > 80 && indices.friction > 40
-                  ? 'Recovery is strong — but relying on repair alone can mask recurring patterns. Prevention matters here.'
-                  : 'The foundation is solid. Stay attentive and it holds.'}
+                  ? t('match_detail.anchor_repair')
+                  : t('match_detail.anchor_default')}
               </p>
             </div>
             {/* Reflective prompt under indices */}
