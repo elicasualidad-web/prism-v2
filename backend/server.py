@@ -1530,7 +1530,7 @@ async def get_match_types():
 # ─── INTERPRETATION REPORT ───
 
 @api_router.get("/interpretation/{target_user_id}")
-async def get_interpretation(target_user_id: str, user=Depends(get_current_user)):
+async def get_interpretation(target_user_id: str, user=Depends(get_current_user), lang: Optional[str] = None):
     """Generate full PRISM interpretation report for a pair."""
     my_forces = await db.planetary_force_profiles.find_one({"user_id": user["user_id"]}, {"_id": 0})
     target_forces = await db.planetary_force_profiles.find_one({"user_id": target_user_id}, {"_id": 0})
