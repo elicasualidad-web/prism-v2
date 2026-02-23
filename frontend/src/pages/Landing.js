@@ -147,43 +147,43 @@ export default function Landing() {
             <LensExplorer />
             <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-5">
               <p className="text-xs font-medium text-[#2D2A26] mb-1">The Deeper Pattern</p>
-              <p className="text-[10px] text-[#8C8882] mb-4">What the 9-layer engine reveals beneath the numbers.</p>
+              <p className="text-[10px] text-[#8C8882] mb-4">What shows up when the engine looks closer.</p>
 
               <div className="space-y-4">
-                {/* Chart-aware mechanism */}
+                {/* Chart mechanism */}
                 <div>
-                  <p className="text-[9px] font-mono uppercase tracking-wider text-[#6A00FF] mb-1">Chart Mechanism</p>
+                  <p className="text-[9px] font-mono uppercase tracking-wider text-[#6A00FF] mb-1">How you're built</p>
                   <p className="text-sm text-[#2D2A26] leading-relaxed">
-                    "Capricorn rising — reduces noise to regain internal command. Under load, contains emotion through structure, not avoidance."
+                    "She doesn't withdraw — she reduces noise to regain command. The structure holds him together. Take that away and he unravels differently than you'd expect."
                   </p>
-                  <p className="text-[9px] text-[#8C8882] mt-1">Derived from ASC + Moon sign + Saturn placement</p>
+                  <p className="text-[9px] text-[#8C8882] mt-1">Read from rising sign + Moon + Saturn — not guessed</p>
                 </div>
 
                 {/* Charge × Resilience */}
                 <div>
-                  <p className="text-[9px] font-mono uppercase tracking-wider text-[#E10098] mb-1">Charge × Resilience</p>
+                  <p className="text-[9px] font-mono uppercase tracking-wider text-[#E10098] mb-1">Can this hold?</p>
                   <p className="text-sm text-[#2D2A26] leading-relaxed">
-                    "High voltage, thin container. The ignition is real — but the structure can't hold it yet."
+                    "The spark is obvious. What's less obvious: the floor beneath it is thin. One real fight and you'll know if this was built or borrowed."
                   </p>
-                  <p className="text-[9px] text-[#8C8882] mt-1">Charge 72 × Resilience 38 → Build the container before testing limits</p>
+                  <p className="text-[9px] text-[#8C8882] mt-1">Charge 72 × Resilience 38</p>
                 </div>
 
                 {/* Conflict loop */}
                 <div>
-                  <p className="text-[9px] font-mono uppercase tracking-wider text-[#FF5A00] mb-1">Conflict loop</p>
+                  <p className="text-[9px] font-mono uppercase tracking-wider text-[#FF5A00] mb-1">The loop you'll repeat</p>
                   <p className="text-sm text-[#2D2A26] leading-relaxed">
-                    "One pursues. The other withdraws. The distance triggers more pursuit. The cycle repeats until someone names it."
+                    "One of you will chase clarity. The other will need time. The chase creates the distance. The distance creates the chase."
                   </p>
-                  <p className="text-[9px] text-[#8C8882] mt-1">Pursuer-Withdrawer · Friction 61 · Repair delay: High</p>
+                  <p className="text-[9px] text-[#8C8882] mt-1">Until someone says: "I need you to slow down with me."</p>
                 </div>
 
-                {/* Honest truth */}
+                {/* System read */}
                 <div className="pt-3 border-t border-[#EAE5DD]">
-                  <p className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882] mb-1">System read</p>
+                  <p className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882] mb-1">The read</p>
                   <p className="text-sm text-[#2D2A26] italic leading-relaxed">
-                    "Volatile chemistry inside a strong container. They can handle the fire — if they stay intentional."
+                    "This works — if both of you decide it does. The math says the material is there. What you build with it is yours."
                   </p>
-                  <p className="text-[9px] text-[#8C8882] mt-1">Generated from 9 indices + structural signature. Unique per pair.</p>
+                  <p className="text-[9px] text-[#8C8882] mt-1">One line. Per pair. Not a template.</p>
                 </div>
               </div>
             </div>
