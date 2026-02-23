@@ -154,6 +154,31 @@ body::before {
   box-shadow: 0 8px 32px rgba(45, 42, 38, 0.08);
 }
 
+/* Dark mode overrides for hardcoded Prism colors */
+.dark .bg-\[\#F6F3ED\] { background-color: var(--prism-bg) !important; }
+.dark .bg-\[\#FAF8F4\] { background-color: var(--prism-surface) !important; }
+.dark .bg-\[\#F4EFE7\] { background-color: var(--prism-muted) !important; }
+.dark .border-\[\#EAE5DD\] { border-color: var(--prism-border) !important; }
+.dark .text-\[\#2D2A26\] { color: var(--prism-text) !important; }
+.dark .text-\[\#5C5852\] { color: var(--prism-text-secondary) !important; }
+.dark .text-\[\#8C8882\] { color: var(--prism-text-muted) !important; }
+.dark .bg-\[\#2D2A26\] { background-color: var(--prism-text) !important; }
+.dark .bg-\[\#2D2A26\].text-\[\#FAF8F4\] { color: var(--prism-bg) !important; }
+.dark .bg-\[\#EAE5DD\] { background-color: var(--prism-border) !important; }
+.dark .bg-\[\#F6F3ED\]\/80 { background-color: color-mix(in srgb, var(--prism-bg) 80%, transparent) !important; }
+
+/* Dark mode scrollbar */
+.dark ::-webkit-scrollbar-track { background: var(--prism-bg); }
+.dark ::-webkit-scrollbar-thumb { background: var(--prism-border); }
+
+/* Dark mode paper texture */
+.dark body::before { opacity: 0.15; }
+
+/* Dark mode shadows */
+.dark .prism-shadow { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); }
+.dark .prism-shadow-md { box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25); }
+.dark .prism-shadow-lg { box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); }
+
 /* Smooth scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
