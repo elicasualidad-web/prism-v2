@@ -57,7 +57,7 @@ export default function Report() {
           {rj.match_type && (
             <div className="flex items-center justify-center gap-2 mb-6">
               <ArchetypeSymbol type={rj.match_type} size={18} />
-              <span className="text-sm text-[#5C5852]">{rj.match_type}</span>
+              <span className="text-sm text-[#5C5852]">{rj.match_type_display || rj.match_type}</span>
             </div>
           )}
         </div>
