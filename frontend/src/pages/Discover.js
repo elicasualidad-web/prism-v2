@@ -159,7 +159,7 @@ export default function Discover() {
           <div>
             {/* Active sort description */}
             <div className="flex items-center gap-3 mb-4">
-              <span className="text-xs text-[#8C8882]">{sorted.length} people</span>
+              <span className="text-xs text-[#8C8882]">{sorted.length} {t('discover.people')}</span>
               <span className="text-[#EAE5DD]">·</span>
               <span className="text-xs text-[#5C5852]">{activeSortInfo?.labelKey ? t(activeSortInfo.labelKey) : ''}</span>
             </div>
