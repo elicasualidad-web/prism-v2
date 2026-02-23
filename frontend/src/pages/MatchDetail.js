@@ -525,8 +525,8 @@ function DeeperPatternReader({ dp, nameA, nameB, onClose }) {
           </div>
           {/* Polarity axis */}
           <div className="relative h-px bg-[#2D2A26]/15 mt-8 mb-2">
-            <span className="absolute left-0 -top-5 text-[9px] text-[#6B3FA0]">Closeness</span>
-            <span className="absolute right-0 -top-5 text-[9px] text-[#8C8882]">Space</span>
+            <span className="absolute left-0 -top-5 text-[9px] text-[#6B3FA0]">{t('deeper.closeness')}</span>
+            <span className="absolute right-0 -top-5 text-[9px] text-[#8C8882]">{t('deeper.space')}</span>
             <div className="absolute -top-1.5 w-3 h-3 rounded-full bg-[#6B3FA0] transition-all duration-500" style={{ left: `${attachPos(dp.attachment_a?.raw)}%` }} />
             <div className="absolute -top-1.5 w-3 h-3 rounded-full border-2 border-[#6B3FA0] bg-[#F6F3ED] transition-all duration-500" style={{ left: `${attachPos(dp.attachment_b?.raw)}%` }} />
           </div>
