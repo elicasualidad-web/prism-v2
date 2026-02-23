@@ -165,7 +165,9 @@
     "align": "Alineación",
     "charge": "Carga",
     "resil": "Resilencia",
-    "back_to": "Volver a"
+    "back_to": "Volver a",
+    "meets": "se encuentra con",
+    "loop_prefix": "Bucle"
   },
   "match_profile": {
     "when_struggles": "Cuando tiene dificultades",
