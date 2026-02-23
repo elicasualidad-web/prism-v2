@@ -51,20 +51,20 @@ export default function MatchTypeProfile({ matchInfo, matchName }) {
         </div>
         <h3 className="text-xl font-medium text-[#2D2A26] mb-1">{matchName}</h3>
         <p className="text-sm text-[#5C5852]">{matchInfo.tagline}</p>
-        <p className="text-[10px] text-[#8C8882] mt-1 font-mono uppercase tracking-wider">Your dynamic right now</p>
+        <p className="text-[10px] text-[#8C8882] mt-1 font-mono uppercase tracking-wider">{t('match_profile.your_dynamic_now')}</p>
       </div>
 
       {/* Radial Meters */}
       <div className="flex justify-center gap-8 py-5 border-t border-b border-[#EAE5DD] bg-[#F6F3ED]/50">
-        <RadialMeter label="Ease" value={meters.ease} color={accent} />
-        <RadialMeter label="Growth" value={meters.growth} color={accent} />
-        <RadialMeter label="Stability" value={meters.stability} color={accent} />
+        <RadialMeter label={t('match_profile.ease')} value={meters.ease} color={accent} />
+        <RadialMeter label={t('match_profile.growth')} value={meters.growth} color={accent} />
+        <RadialMeter label={t('match_profile.stability')} value={meters.stability} color={accent} />
       </div>
 
       <div className="p-6 space-y-5">
         {/* What This Feels Like */}
         <div>
-          <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-2">What this feels like</p>
+          <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-2">{t('match_profile.what_this_feels_like')}</p>
           <p className="text-sm text-[#2D2A26] leading-relaxed">{matchInfo.feels_like || matchInfo.description}</p>
         </div>
 
