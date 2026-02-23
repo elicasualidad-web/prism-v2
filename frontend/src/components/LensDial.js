@@ -10,6 +10,20 @@ const CORNERS = {
   build: { x: 92, y: 82 },       // bottom-right
 };
 
+// Indicator positions — inside the triangle, offset inward from corners
+const INNER = {
+  closeness: { x: 50, y: 28 },
+  friendship: { x: 25, y: 68 },
+  build: { x: 75, y: 68 },
+};
+
+// Label positions — outside the triangle edges
+const LABEL_POS = {
+  closeness: { left: '50%', top: '-8px', transform: 'translateX(-50%)' },
+  friendship: { left: '-12px', bottom: '-12px' },
+  build: { right: '-12px', bottom: '-12px' },
+};
+
 const ICONS = { closeness: Heart, friendship: Sparkles, build: Blocks };
 
 export default function LensDial({ active, onChange, scores, forces, showPanel = true }) {
