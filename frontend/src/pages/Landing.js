@@ -119,28 +119,31 @@ export default function Landing() {
           {/* 7 Indices — with hover computation cards */}
           <div className="grid grid-cols-3 md:grid-cols-9 gap-3 mb-8">
             {[
-              { name: 'Attraction', color: '#E10600', what: 'How strong the pull is between you', how: 'Venus↔Mars cross-resonance + Moon emotional alignment', reads: 'High = magnetic. Low = friendly but flat.' },
-              { name: 'Friction', color: '#FF5A00', what: 'How easily you trigger each other', how: 'Weighted divergence across all 9 planetary forces', reads: 'High = reactive dynamic. Low = smooth but possibly avoidant.' },
-              { name: 'Stability', color: '#FFD400', what: 'How grounded the connection feels', how: 'Saturn structural overlap + full-pattern similarity', reads: 'High = solid floor. Low = exciting but shaky.' },
-              { name: 'Reconnection', color: '#7ED321', what: 'How well you recover after conflict', how: 'Moon + Mercury + Jupiter alignment (emotional + verbal + philosophical repair)', reads: 'High = you find your way back. Low = wounds linger.' },
-              { name: 'Similarity', color: '#00A651', what: 'How alike your inner patterns are', how: 'Pearson correlation of your 9-planet force vectors', reads: 'High = mirrors. Low = complementary or foreign.' },
-              { name: 'Balance', color: '#00C2D1', what: 'Whether the dynamic feels equal', how: 'Total force asymmetry between both people', reads: 'High imbalance = one person carries more.' },
-              { name: 'Alignment', color: '#2E5BFF', what: 'Do you want the same future?', how: 'Sun (purpose) + Jupiter (meaning) + Saturn (commitment) concordance', reads: 'High = same direction. Low = diverging paths.' },
-              { name: 'Charge', color: '#6A00FF', what: 'How much energetic charge ignites between you', how: 'Mars↔Mars high-high amplification + Venus↔Mars cross + Rahu↔Venus + element polarity', reads: 'High = electric, immediate. Low = quiet chemistry.' },
-              { name: 'Resilience', color: '#E10098', what: 'How much pressure can this hold before breaking', how: 'Saturn depth (raw structural mass) + Moon depth (emotional floor) + friction absorption + Ketu alignment (release capacity)', reads: 'High = resilient under stress. Low = shatters when tested.' },
-            ].map(idx => (
-              <div key={idx.name} className="group relative bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-3 text-center hover:border-[#2D2A26]/20 transition-colors cursor-help">
-                <div className="w-3 h-3 rounded-full mx-auto mb-2" style={{ backgroundColor: idx.color }} />
-                <p className="text-[10px] font-medium text-[#2D2A26]">{idx.name}</p>
-                {/* Hover card — what + how + reads */}
-                <div className="absolute left-1/2 -translate-x-1/2 bottom-full mb-2 w-56 bg-[#2D2A26] text-[#FAF8F4] rounded-xl p-3 opacity-0 group-hover:opacity-100 transition-opacity z-20 pointer-events-none text-left shadow-xl">
-                  <p className="text-[10px] font-medium mb-1.5">{idx.what}</p>
-                  <p className="text-[8px] text-[#FAF8F4]/50 uppercase tracking-wider mb-1">Computed from</p>
-                  <p className="text-[9px] text-[#FAF8F4]/80 mb-2">{idx.how}</p>
-                  <p className="text-[9px] text-[#FAF8F4]/60 italic">{idx.reads}</p>
+              { name: 'Attraction', color: '#E10600' },
+              { name: 'Friction', color: '#FF5A00' },
+              { name: 'Stability', color: '#FFD400' },
+              { name: 'Reconnection', color: '#7ED321' },
+              { name: 'Similarity', color: '#00A651' },
+              { name: 'Balance', color: '#00C2D1' },
+              { name: 'Alignment', color: '#2E5BFF' },
+              { name: 'Charge', color: '#6A00FF' },
+              { name: 'Resilience', color: '#E10098' },
+            ].map(idx => {
+              const tip = t(`landing_ext.indices.${idx.name}`, { defaultValue: '' });
+              const tipObj = typeof tip === 'object' ? tip : {};
+              return (
+                <div key={idx.name} className="group relative bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-3 text-center hover:border-[#2D2A26]/20 transition-colors cursor-help">
+                  <div className="w-3 h-3 rounded-full mx-auto mb-2" style={{ backgroundColor: idx.color }} />
+                  <p className="text-[10px] font-medium text-[#2D2A26]">{t(`indices.${idx.name.toLowerCase()}`, { defaultValue: idx.name })}</p>
+                  <div className="absolute left-1/2 -translate-x-1/2 bottom-full mb-2 w-56 bg-[#2D2A26] text-[#FAF8F4] rounded-xl p-3 opacity-0 group-hover:opacity-100 transition-opacity z-20 pointer-events-none text-left shadow-xl">
+                    <p className="text-[10px] font-medium mb-1.5">{tipObj.what || ''}</p>
+                    <p className="text-[8px] text-[#FAF8F4]/50 uppercase tracking-wider mb-1">{t('landing_ext.computed_from')}</p>
+                    <p className="text-[9px] text-[#FAF8F4]/80 mb-2">{tipObj.how || ''}</p>
+                    <p className="text-[9px] text-[#FAF8F4]/60 italic">{tipObj.reads || ''}</p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
           {/* 3 Lenses (interactive) + Deeper Pattern examples */}
