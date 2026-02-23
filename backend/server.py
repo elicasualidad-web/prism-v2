@@ -357,6 +357,10 @@ async def update_profile(data: ProfileUpdate, user=Depends(get_current_user)):
         updates["exposure_level"] = data.exposure_level
     if data.bio is not None:
         updates["bio"] = data.bio
+    if data.interests is not None:
+        updates["interests"] = data.interests[:20]  # max 20 interests
+    if data.picture is not None:
+        updates["picture"] = data.picture
     if updates:
         updates["updated_at"] = datetime.now(timezone.utc).isoformat()
         await db.users.update_one({"user_id": user["user_id"]}, {"$set": updates})
