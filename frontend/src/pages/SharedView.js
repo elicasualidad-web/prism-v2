@@ -7,6 +7,7 @@ import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
 import { ArrowRight, Shield, Trash2, CheckCircle, Fingerprint, RefreshCw, Heart, Scale, MapPin } from 'lucide-react';
 import LocationPicker from '../components/LocationPicker';
+import { useI18n } from '../contexts/I18nContext';
 
 const API = process.env.REACT_APP_BACKEND_URL;
 
