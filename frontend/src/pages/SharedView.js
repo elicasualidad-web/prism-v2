@@ -162,18 +162,18 @@ export default function SharedView() {
 
             {/* Full polarity bar */}
             <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-5 prism-shadow mb-5 animate-fade-in">
-              <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-3">How you two move together</p>
+              <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-3">{t('invite.how_you_move')}</p>
               <div className="space-y-3">
                 {[
-                  { label: 'Attraction', val: idx.attraction, color: '#E10600' },
-                  { label: 'Friction', val: idx.friction, color: '#FF5A00' },
-                  { label: 'Stability', val: idx.stability, color: '#FFD400' },
-                  { label: 'Reconnection', val: idx.repair, color: '#7ED321' },
-                  { label: 'Similarity', val: idx.structural_similarity, color: '#00A651' },
-                  { label: 'Balance', val: idx.power_imbalance, color: '#00C2D1' },
-                  { label: 'Alignment', val: idx.alignment, color: '#2E5BFF' },
-                  { label: 'Charge', val: idx.charge, color: '#6A00FF' },
-                  { label: 'Resilience', val: idx.resilience, color: '#E10098' },
+                  { label: t('indices.attraction'), val: idx.attraction, color: '#E10600' },
+                  { label: t('indices.friction'), val: idx.friction, color: '#FF5A00' },
+                  { label: t('indices.stability'), val: idx.stability, color: '#FFD400' },
+                  { label: t('indices.reconnection'), val: idx.repair, color: '#7ED321' },
+                  { label: t('indices.similarity'), val: idx.structural_similarity, color: '#00A651' },
+                  { label: t('indices.balance'), val: idx.power_imbalance, color: '#00C2D1' },
+                  { label: t('indices.alignment'), val: idx.alignment, color: '#2E5BFF' },
+                  { label: t('indices.charge'), val: idx.charge, color: '#6A00FF' },
+                  { label: t('indices.resilience'), val: idx.resilience, color: '#E10098' },
                 ].map(i => (
                   <div key={i.label} className="flex items-center gap-2">
                     <span className="text-[10px] text-[#8C8882] w-20 text-right">{i.label}</span>
