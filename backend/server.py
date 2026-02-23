@@ -223,6 +223,12 @@ async def exchange_session(request: Request, response: Response):
         user_id = existing["user_id"]
         await db.users.update_one({"email": email}, {"$set": {"name": name, "picture": picture, "updated_at": datetime.now(timezone.utc).isoformat()}})
     else:
+        # INVITE-ONLY: check for pending invite
+        pending_invite = await db.invites.find_one({"status": "pending"}, {"_id": 0})
+        # Also check if email matches any invite's ghost profile or if user was pre-created by claim
+        pre_created = await db.users.find_one({"email": email, "onboarded": False}, {"_id": 0})
+        if not pending_invite and not pre_created:
+            raise HTTPException(status_code=403, detail="Prism is invite-only. You need an invite link to join.")
         user_id = f"user_{uuid.uuid4().hex[:12]}"
         await db.users.insert_one({
             "user_id": user_id, "email": email, "name": name, "picture": picture,
