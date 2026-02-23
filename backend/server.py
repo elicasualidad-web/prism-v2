@@ -577,6 +577,7 @@ async def discover(user=Depends(get_current_user), mode: str = "intimacy",
         blocked_ids.add(bd["blocker_id"] if bd["blocked_id"] == user["user_id"] else bd["blocked_id"])
 
     is_admin = user.get("is_admin", False)
+    disc_lang = user.get("language", "en")
 
     # All users freely discoverable
     query = {"onboarded": True, "user_id": {"$ne": user["user_id"]}, "exposure_level": {"$ne": "ghost"}}
