@@ -531,6 +531,18 @@
           "Construir tolerancia al conflicto juntos"
         ]
       }
+    },
+    "scores": {
+      "High": "Alto",
+      "Medium-High": "Medio-Alto",
+      "Medium": "Moderado",
+      "Low-Medium": "Medio-Bajo",
+      "Low": "Bajo",
+      "Strong": "Fuerte",
+      "Moderate": "Moderado",
+      "Weak": "Débil",
+      "Fast": "Rápido",
+      "Slow": "Lento"
     }
   },
   "pt": {
@@ -1014,6 +1026,16 @@
           "Was würde sich ändern, wenn wir alles sagen könnten?"
         ]
       }
+    },
+    "scores": {
+      "High": "Hoch",
+      "Medium": "Moderat",
+      "Low": "Niedrig",
+      "Moderate": "Moderat",
+      "Strong": "Stark",
+      "Weak": "Schwach",
+      "Fast": "Schnell",
+      "Slow": "Langsam"
     }
   },
   "ja": {
@@ -1109,6 +1131,16 @@
           "何でも言えたら何が変わりますか？"
         ]
       }
+    },
+    "scores": {
+      "High": "高い",
+      "Medium": "中程度",
+      "Low": "低い",
+      "Moderate": "適度",
+      "Strong": "強い",
+      "Weak": "弱い",
+      "Fast": "速い",
+      "Slow": "遅い"
     }
   },
   "zh": {
@@ -1204,6 +1236,16 @@
           "如果可以说任何事，什么会改变？"
         ]
       }
+    },
+    "scores": {
+      "High": "高",
+      "Medium": "中等",
+      "Low": "低",
+      "Moderate": "适中",
+      "Strong": "强",
+      "Weak": "弱",
+      "Fast": "快",
+      "Slow": "慢"
     }
   },
   "ar": {
@@ -1299,6 +1341,16 @@
           "ماذا سيتغير لو استطعنا قول أي شيء؟"
         ]
       }
+    },
+    "scores": {
+      "High": "مرتفع",
+      "Medium": "متوسط",
+      "Low": "منخفض",
+      "Moderate": "معتدل",
+      "Strong": "قوي",
+      "Weak": "ضعيف",
+      "Fast": "سريع",
+      "Slow": "بطيء"
     }
   },
   "he": {
@@ -1394,6 +1446,16 @@
           "מה היה משתנה אם יכולנו לומר הכל?"
         ]
       }
+    },
+    "scores": {
+      "High": "גבוה",
+      "Medium": "בינוני",
+      "Low": "נמוך",
+      "Moderate": "מתון",
+      "Strong": "חזק",
+      "Weak": "חלש",
+      "Fast": "מהיר",
+      "Slow": "איטי"
     }
   },
   "en": {
