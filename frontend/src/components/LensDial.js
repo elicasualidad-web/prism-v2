@@ -32,9 +32,10 @@ export default function LensDial({ active, onChange, scores, forces, showPanel =
           <polygon
             points="50,5 5,85 95,85"
             fill="none"
-            stroke="#EAE5DD"
+            stroke="currentColor"
             strokeWidth="1.5"
             strokeLinejoin="round"
+            className="text-[#EAE5DD]"
           />
           {/* Gradient fill based on active lens */}
           <polygon
