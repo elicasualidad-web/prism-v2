@@ -209,7 +209,7 @@ export default function ThreadDetail() {
         {/* Messages / Discussion */}
         <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl overflow-hidden prism-shadow">
           <div className="px-4 py-3 border-b border-[#EAE5DD]">
-            <span className="text-sm font-medium text-[#2D2A26]">Discussion</span>
+            <span className="text-sm font-medium text-[#2D2A26]">{t('thread.discussion')}</span>
             <span className="text-[10px] text-[#8C8882] ml-2">{messages.length} message{messages.length !== 1 ? 's' : ''}</span>
           </div>
           <div className="max-h-80 overflow-auto p-4 space-y-3">

@@ -94,7 +94,7 @@ export default function Connections() {
     <div className="min-h-screen bg-[#F6F3ED]" data-testid="connections-page">
       <Navigation />
       <main className="max-w-5xl mx-auto px-6 py-8">
-        <h1 className="text-4xl font-normal text-[#2D2A26] tracking-tight mb-6 animate-fade-in">Messages</h1>
+        <h1 className="text-4xl font-normal text-[#2D2A26] tracking-tight mb-6 animate-fade-in">{t("connections_page.title")}</h1>
 
         <Tabs defaultValue={defaultTab}>
           <TabsList className="bg-[#F4EFE7] border border-[#EAE5DD] rounded-lg p-1 mb-6">
@@ -119,7 +119,7 @@ export default function Connections() {
                 </div>
                 <div className="overflow-auto h-[calc(100%-44px)]">
                   {conversations.length === 0 ? (
-                    <p className="text-sm text-[#8C8882] p-4 text-center">No conversations yet.</p>
+                    <p className="text-sm text-[#8C8882] p-4 text-center">{t('connections_page.no_conversations')}</p>
                   ) : conversations.map(c => (
                     <button key={c.conversation_id} onClick={() => setActiveConv(c.conversation_id)}
                       className={`w-full flex items-center gap-3 px-3 py-3 border-b border-[#EAE5DD] text-left transition-colors ${activeConv === c.conversation_id ? 'bg-[#F4EFE7]' : 'hover:bg-[#F4EFE7]/50'}`}>
@@ -311,7 +311,7 @@ export default function Connections() {
                         className="text-[#8C8882] hover:text-[#6B3FA0] transition-colors p-1.5" title="Send check-in">
                         <Heart className="w-4 h-4" strokeWidth={1.5} />
                       </button>
-                      <Input value={newMsg} onChange={e => setNewMsg(e.target.value)} placeholder="Type a message..."
+                      <Input value={newMsg} onChange={e => setNewMsg(e.target.value)} placeholder={t("connections_page.type_message")}
                         className="flex-1 bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-sm" />
                       <Button type="submit" disabled={sending || !newMsg.trim()} className="bg-[#2D2A26] text-[#FAF8F4] rounded-lg">
                         <Send className="w-4 h-4" strokeWidth={1.5} />
@@ -320,7 +320,7 @@ export default function Connections() {
                   </>
                 ) : (
                   <div className="flex-1 flex items-center justify-center">
-                    <p className="text-sm text-[#8C8882]">Select a conversation</p>
+                    <p className="text-sm text-[#8C8882]">{t('connections_page.select_conversation')}</p>
                   </div>
                 )}
               </div>
@@ -332,7 +332,7 @@ export default function Connections() {
             {accepted.length === 0 ? (
               <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-12 text-center prism-shadow">
                 <UserPlus className="w-8 h-8 text-[#8C8882] mx-auto mb-3" strokeWidth={1.5} />
-                <p className="text-[#5C5852]">No connections yet.</p>
+                <p className="text-[#5C5852]">{t('connections_page.no_connections')}</p>
               </div>
             ) : (
               <div className="space-y-3">
@@ -362,7 +362,7 @@ export default function Connections() {
           <TabsContent value="pending">
             {pending.length === 0 ? (
               <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-12 text-center prism-shadow">
-                <p className="text-[#5C5852]">No pending requests.</p>
+                <p className="text-[#5C5852]">{t('connections_page.no_pending')}</p>
               </div>
             ) : (
               <div className="space-y-3">

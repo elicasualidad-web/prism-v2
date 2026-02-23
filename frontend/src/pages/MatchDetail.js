@@ -424,7 +424,7 @@ export default function MatchDetail() {
           <div className="mb-6">
             <button onClick={() => setShowDeeper(true)} data-testid="open-deeper"
               className="w-full bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-8 prism-shadow text-center hover:border-[#2D2A26]/20 transition-all group">
-              <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-3">The Deeper Pattern</p>
+              <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-3">{t('match_detail.deeper_pattern')}</p>
               <p className="text-lg font-light text-[#2D2A26] mb-2">
                 {data.deeper_patterns.attachment_a?.label} meets {data.deeper_patterns.attachment_b?.label}
               </p>
@@ -433,7 +433,7 @@ export default function MatchDetail() {
                   ? `Loop: ${data.deeper_patterns.loop_type?.type?.replace(/_/g, ' ')}`
                   : data.deeper_patterns.power_dynamic?.split('.')[0]}
               </p>
-              <span className="text-xs text-[#8C8882] group-hover:text-[#2D2A26] transition-colors">Read the full pattern →</span>
+              <span className="text-xs text-[#8C8882] group-hover:text-[#2D2A26] transition-colors">{t('match_detail.read_full')} →</span>
             </button>
           </div>
         )}

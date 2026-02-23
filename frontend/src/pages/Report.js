@@ -50,7 +50,7 @@ export default function Report() {
 
         {/* ═══ HERO: Names + One-Line Truth ═══ */}
         <div className="text-center mb-4 animate-fade-in">
-          <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-3">Full Report</p>
+          <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-3">{t('report.full_report')}</p>
           <h1 className="text-3xl md:text-4xl font-light text-[#2D2A26] tracking-tight mb-2">
             {nameA} <span className="text-[#8C8882] font-normal">×</span> {nameB}
           </h1>
@@ -92,7 +92,7 @@ export default function Report() {
         {data.plutchik && (
           <div className="mb-8 animate-fade-in">
             <div className="flex items-center justify-between mb-4">
-              <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#8C8882]">Emotional Weather</p>
+              <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#8C8882]">{t('report.emotional_weather')}</p>
               <div className="flex gap-1">
                 <button onClick={() => setWeatherMode('good')}
                   className={`px-3 py-1 rounded-full text-[10px] font-mono transition-all ${weatherMode === 'good' ? 'bg-[#7ED321] text-[#2D2A26]' : 'bg-[#F4EFE7] text-[#8C8882]'}`}>
@@ -139,7 +139,7 @@ export default function Report() {
         {/* Charge × Resilience diagnostic */}
         {secMap.charge_resilience && (
           <div className="mb-10 animate-fade-in" data-testid="report-section-charge-resilience">
-            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#8C8882] mb-2">Charge × Resilience</p>
+            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#8C8882] mb-2">{t('report.charge_resilience')}</p>
             <div className="flex items-center gap-4 mb-3">
               <span className="text-sm font-medium text-[#2D2A26]">{secMap.charge_resilience.label}</span>
               <span className="text-[10px] font-mono text-[#8C8882]">
@@ -148,7 +148,7 @@ export default function Report() {
             </div>
             <p className="text-sm text-[#5C5852] leading-relaxed mb-3">{secMap.charge_resilience.description}</p>
             <div className="p-3 rounded-lg bg-[#F4EFE7]">
-              <p className="text-[9px] font-mono uppercase text-[#8C8882] mb-1">Best move</p>
+              <p className="text-[9px] font-mono uppercase text-[#8C8882] mb-1">{t('report.best_move')}</p>
               <p className="text-sm text-[#2D2A26]">{secMap.charge_resilience.best_move}</p>
             </div>
           </div>
@@ -157,7 +157,7 @@ export default function Report() {
         {/* Core Mechanisms */}
         {secMap.mechanisms && (
           <div className="mb-10 animate-fade-in" data-testid="report-section-mechanisms">
-            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#8C8882] mb-4">How the system works</p>
+            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#8C8882] mb-4">{t('report.how_system_works')}</p>
             <div className="grid md:grid-cols-2 gap-4">
               {['persona_a', 'persona_b'].map(key => {
                 const p = secMap.mechanisms[key];
@@ -293,7 +293,7 @@ export default function Report() {
         {/* Honest Read — different texture */}
         {secMap.honest_read && (
           <div className="mb-10 py-6 border-t border-b border-[#EAE5DD]" data-testid="report-section-honest_read">
-            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#8C8882] mb-4">The honest read</p>
+            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#8C8882] mb-4">{t('report.honest_read')}</p>
             {secMap.honest_read.intro && <p className="text-sm text-[#5C5852] mb-3">{secMap.honest_read.intro}</p>}
             {secMap.honest_read.bullets?.map((b, i) => (
               <p key={i} className="text-sm text-[#2D2A26] leading-relaxed mb-2">{b.replace(/^[•\-]\s*/, '')}</p>

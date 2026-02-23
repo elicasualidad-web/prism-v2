@@ -56,7 +56,7 @@ function SignatureCard({ card }) {
   const d = card.data || {};
   return (
     <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-8 text-center" data-testid="share-signature">
-      <p className="text-[9px] font-mono uppercase tracking-[0.4em] text-[#8C8882] mb-6">Prism Signature</p>
+      <p className="text-[9px] font-mono uppercase tracking-[0.4em] text-[#8C8882] mb-6">{t('share.prism_signature')}</p>
 
       {card.owner_picture && <img src={card.owner_picture} alt="" className="w-16 h-16 rounded-full mx-auto mb-3 border-2 border-[#EAE5DD]" />}
       <h1 className="text-2xl font-light text-[#2D2A26] mb-1">{card.owner_name}</h1>
