@@ -13,6 +13,8 @@ import { toast } from 'sonner';
 export default function Settings() {
   const { user, logout, refreshUser } = useAuth();
   const [displayName, setDisplayName] = useState('');
+  const [username, setUsername] = useState('');
+  const [usernameAvailable, setUsernameAvailable] = useState(null);
   const [primaryMode, setPrimaryMode] = useState('intimacy');
   const [exposureLevel, setExposureLevel] = useState('dynamics');
   const [bio, setBio] = useState('');
