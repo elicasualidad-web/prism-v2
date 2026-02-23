@@ -205,6 +205,8 @@ export default function PrismCard({ match, matchInfo, onClick, rank }) {
           { label: 'Similar', val: c.structural_similarity || 0, color: '#6B3FA0' },
           { label: 'Balance', val: c.power_imbalance || 0, color: '#D63384' },
           { label: 'Align', val: c.alignment || 0, color: '#F5C518' },
+          { label: 'Activ', val: c.activation || 0, color: '#FF4500' },
+          { label: 'Contain', val: c.containment || 0, color: '#4A90D9' },
         ].map(idx => (
           <div key={idx.label} className="flex-1 text-center py-1 rounded-lg bg-[#F6F3ED]">
             <div className="text-[7px] text-[#8C8882]">{idx.label}</div>
