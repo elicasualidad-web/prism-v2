@@ -295,6 +295,8 @@ export default function MatchDetail() {
                 { key: 'friction', label: 'Friction', color: '#FF8C00', tip: 'How easily you trigger each other' },
                 { key: 'power_imbalance', label: 'Power Balance', color: '#D63384', tip: 'Whether the dynamic feels equal' },
                 { key: 'alignment', label: 'Alignment', color: '#F5C518', tip: 'Do you want the same future?' },
+                { key: 'activation', label: 'Activation', color: '#FF4500', tip: 'How much energetic charge ignites between you' },
+                { key: 'containment', label: 'Containment', color: '#4A90D9', tip: 'How much pressure this can hold before breaking' },
               ].map(idx => (
                 <div key={idx.key} className="group relative">
                   <div className="flex items-center justify-between mb-1">
