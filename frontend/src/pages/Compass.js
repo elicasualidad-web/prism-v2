@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { api } from '../lib/api';
@@ -299,208 +299,151 @@ export default function Compass() {
 /* ═══ PHYSICS MAP v2 — auto-scaled, amplified forces, recentering ═══ */
 function PhysicsMap({ members, positions, pairs, selected, onSelect, center, stressMode }) {
   const [hoveredId, setHoveredId] = useState(null);
+  const [hoveredLine, setHoveredLine] = useState(null);
+  const [mousePos, setMousePos] = useState(null);
+  const [tick, setTick] = useState(0);
+  const [recentered, setRecentered] = useState(null);
+  const mapRef = useRef(null);
   const size = 560;
   const cx = size / 2, cy = size / 2;
 
-  // Auto-scale: find distance range and expand to fill 75% of canvas
+  useEffect(() => { const i = setInterval(() => setTick(t => t + 1), 60); return () => clearInterval(i); }, []);
+  const handleMouseMove = (e) => { if (!mapRef.current) return; const r = mapRef.current.getBoundingClientRect(); setMousePos({ x: e.clientX - r.left, y: e.clientY - r.top }); };
+  const handleDoubleClick = (mid) => setRecentered(prev => prev === mid ? null : mid);
+
   const dists = Object.values(positions).map(p => p.distance);
   const maxDist = Math.max(...dists, 30);
-  const scale = (size * 0.35) / maxDist; // nodes fill ~70% of radius
+  const scale = (size * 0.35) / maxDist;
 
-  // Place nodes
+  let ecx = cx, ecy = cy;
+  if (recentered) {
+    const rm = members.find(m => m.member_id === recentered);
+    const rp = positions[recentered];
+    if (rp && rm) {
+      const rd = rp.distance * scale + 40;
+      const ra = ({ lover: -60, family: 10, friend: 120, colleague: 200, friend_of_friend: 280 }[rm.role] || 0) * Math.PI / 180;
+      ecx = (cx + cx + rd * Math.cos(ra)) / 2;
+      ecy = (cy + cy + rd * Math.sin(ra)) / 2;
+    }
+  }
+
   const placed = members.map((m, i) => {
-    const mid = m.member_id;
-    const pos = positions[mid];
-    const rawDist = pos ? pos.distance : maxDist * 0.8;
-    const dist = rawDist * scale + 40; // min 40px from center
-    // Angle: role clustering with organic spread
+    const pos = positions[m.member_id];
+    const dist = (pos ? pos.distance : maxDist * 0.8) * scale + 40;
     const roleAngles = { lover: -60, family: 10, friend: 120, colleague: 200, friend_of_friend: 280 };
-    const baseAngle = roleAngles[m.role] || (i * 137.5); // golden angle fallback
-    const roleMembers = members.filter(x => x.role === m.role);
-    const roleIdx = roleMembers.indexOf(m);
-    const spread = Math.min(50, 180 / Math.max(roleMembers.length, 1));
-    const jitter = (roleIdx - roleMembers.length / 2) * spread;
-    const angle = ((baseAngle + jitter) * Math.PI) / 180;
-    const heat = pos?.heat || 50;
-    const friction = pos?.friction || 50;
-    const stability = pos?.stability || 50;
-    // Node size scales with magnitude
-    const magnitude = (heat + stability) / 2;
-    const nodeSize = 26 + (magnitude / 100) * 14; // 26-40px
-    return { ...m, x: cx + dist * Math.cos(angle), y: cy + dist * Math.sin(angle), dist, heat, friction, stability, nodeSize, magnitude };
+    const base = roleAngles[m.role] || (i * 137.5);
+    const rm = members.filter(x => x.role === m.role);
+    const ri = rm.indexOf(m);
+    const sp = Math.min(50, 180 / Math.max(rm.length, 1));
+    const jit = (ri - rm.length / 2) * sp;
+    const drift = ((base + jit) + tick * (0.0003 + i * 0.00007) * (i % 2 === 0 ? 1 : -1)) * Math.PI / 180;
+    let x = ecx + dist * Math.cos(drift), y = ecy + dist * Math.sin(drift);
+    if (mousePos) {
+      const dx = x - mousePos.x, dy = y - mousePos.y, d = Math.sqrt(dx*dx+dy*dy);
+      if (d < 80 && d > 0 && m.member_id !== hoveredId) { const f = (80-d)/80*8; x += (dx/d)*f; y += (dy/d)*f; }
+    }
+    const heat = pos?.heat || 50, friction = pos?.friction || 50, stability = pos?.stability || 50;
+    const mag = (heat + stability) / 2, ns = 26 + (mag / 100) * 14;
+    return { ...m, x, y, dist, heat, friction, stability, nodeSize: ns, magnitude: mag };
   });
 
-  // Force lines
   const lines = [];
-  for (let i = 0; i < selected.length; i++) {
-    for (let j = i + 1; j < selected.length; j++) {
-      const a = placed.find(p => p.member_id === selected[i]);
-      const b = placed.find(p => p.member_id === selected[j]);
-      const pair = pairs[`${selected[i]}|${selected[j]}`] || pairs[`${selected[j]}|${selected[i]}`] || null;
-      if (a && b) lines.push({ x1: a.x, y1: a.y, x2: b.x, y2: b.y, pair });
-    }
+  for (let i = 0; i < selected.length; i++) for (let j = i+1; j < selected.length; j++) {
+    const a = placed.find(p => p.member_id === selected[i]), b = placed.find(p => p.member_id === selected[j]);
+    const pair = pairs[`${selected[i]}|${selected[j]}`] || pairs[`${selected[j]}|${selected[i]}`] || null;
+    if (a && b) lines.push({ x1: a.x, y1: a.y, x2: b.x, y2: b.y, pair, idA: selected[i], idB: selected[j] });
   }
   if (selected.length === 1) {
     const s = placed.find(p => p.member_id === selected[0]);
-    if (s) {
-      const pair = pairs[`_owner|${selected[0]}`] || pairs[`${selected[0]}|_owner`] || null;
-      lines.push({ x1: cx, y1: cy, x2: s.x, y2: s.y, pair });
-    }
+    if (s) lines.push({ x1: ecx, y1: ecy, x2: s.x, y2: s.y, pair: pairs[`_owner|${selected[0]}`] || pairs[`${selected[0]}|_owner`], idA: '_owner', idB: selected[0] });
   }
 
-  // Subtle ambient lines from center to all (very faint)
-  const ambientLines = placed.map(m => ({ x: m.x, y: m.y, heat: m.heat }));
-
   return (
-    <div className="relative mx-auto" style={{ width: size, height: size }} data-testid="physics-map">
+    <div ref={mapRef} className="relative mx-auto cursor-crosshair" style={{ width: size, height: size }} data-testid="physics-map"
+      onMouseMove={handleMouseMove} onMouseLeave={() => setMousePos(null)}>
       <svg viewBox={`0 0 ${size} ${size}`} className="absolute inset-0 w-full h-full">
-        {/* Subtle radial grid */}
         {[0.25, 0.5, 0.75, 1.0].map((r, i) => (
-          <circle key={i} cx={cx} cy={cy} r={(size / 2 - 20) * r} fill="none" stroke="currentColor" className="text-[#EAE5DD]" strokeWidth="0.3" opacity="0.5" />
+          <circle key={i} cx={ecx} cy={ecy} r={(size/2-20)*r} fill="none" stroke="currentColor" className="text-[#EAE5DD]" strokeWidth="0.3" opacity="0.4">
+            {i === 0 && <animate attributeName="r" values={`${(size/2-20)*r};${(size/2-20)*r+2};${(size/2-20)*r}`} dur="6s" repeatCount="indefinite" />}
+          </circle>
         ))}
-
-        {/* Ambient connection lines (very faint, always visible) */}
-        {ambientLines.map((a, i) => (
-          <line key={`amb-${i}`} x1={cx} y1={cy} x2={a.x} y2={a.y} stroke="currentColor" className="text-[#EAE5DD]" strokeWidth="0.4" opacity={hoveredId ? 0.05 : 0.2} />
-        ))}
-
-        {/* Hover connection highlight — show lines from hovered node to others */}
+        {placed.map((a, i) => <line key={`a${i}`} x1={ecx} y1={ecy} x2={a.x} y2={a.y} stroke="currentColor" className="text-[#EAE5DD]" strokeWidth="0.4" opacity={hoveredId ? 0.03 : 0.12} />)}
         {hoveredId && placed.filter(m => m.member_id !== hoveredId).map((m, i) => {
-          const hov = placed.find(p => p.member_id === hoveredId);
-          if (!hov) return null;
-          const pair = pairs[`${hoveredId}|${m.member_id}`] || pairs[`${m.member_id}|${hoveredId}`]
-            || pairs[`_owner|${m.member_id}`] || pairs[`${m.member_id}|_owner`] || null;
-          if (!pair) return null;
-          const strength = (pair.attraction + pair.stability) / 2;
-          if (strength < 45) return null; // only show meaningful connections
-          const color = pair.friction > 50 ? '#FF8C00' : pair.attraction > 60 ? '#6B3FA0' : '#2D9B2D';
-          return <line key={`hov-${i}`} x1={hov.x} y1={hov.y} x2={m.x} y2={m.y} stroke={color} strokeWidth={1 + strength / 50} opacity={0.25} strokeLinecap="round" />;
+          const hov = placed.find(p => p.member_id === hoveredId); if (!hov) return null;
+          const pair = pairs[`${hoveredId}|${m.member_id}`] || pairs[`${m.member_id}|${hoveredId}`]; if (!pair) return null;
+          const str = (pair.attraction + pair.stability) / 2; if (str < 40) return null;
+          return <line key={`h${i}`} x1={hov.x} y1={hov.y} x2={m.x} y2={m.y} stroke={pair.friction > 50 ? '#FF5A00' : pair.attraction > 60 ? '#6A00FF' : '#7ED321'} strokeWidth={1+str/50} opacity={0.2} />;
         })}
-
-        {/* Force lines — amplified visibility */}
         {lines.map((l, i) => {
-          if (!l.pair) return <line key={`fl-${i}`} x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} stroke="#8C8882" strokeWidth="1.5" opacity="0.3" />;
-          const { attraction, friction, stability } = l.pair;
-          let color, width, opacity, dasharray = '';
-          if (stressMode) {
-            color = friction > 50 ? '#FF8C00' : friction > 30 ? '#E40303' : '#8C8882';
-            width = 2 + (friction / 25);
-            opacity = 0.7;
-            if (friction > 60) dasharray = '6,3';
-          } else {
-            if (attraction > stability && attraction > friction) {
-              color = '#6B3FA0'; width = 2 + (attraction / 30); opacity = 0.6;
-            } else if (friction > stability && friction > 40) {
-              color = '#FF8C00'; width = 2 + (friction / 30); opacity = 0.6; dasharray = '8,4';
-            } else {
-              color = '#2D9B2D'; width = 2 + (stability / 30); opacity = 0.5;
-            }
-          }
-          return <line key={`fl-${i}`} x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} stroke={color} strokeWidth={width} opacity={opacity} strokeLinecap="round" strokeDasharray={dasharray}>
-            {friction > 55 && <animate attributeName="opacity" values={`${opacity};${opacity * 0.5};${opacity}`} dur="2s" repeatCount="indefinite" />}
-          </line>;
+          if (!l.pair) return <line key={`f${i}`} x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} stroke="#8C8882" strokeWidth="1.5" opacity="0.2" />;
+          const { attraction: at, friction: fr, stability: st } = l.pair;
+          let color = st > fr ? '#7ED321' : fr > at ? '#FF5A00' : '#6A00FF';
+          let w = 2 + Math.max(at, fr, st) / 25;
+          if (stressMode) { color = fr > 50 ? '#FF5A00' : '#E10600'; w = 2 + fr/20; }
+          const mx = (l.x1+l.x2)/2 + (l.y2-l.y1)*0.15, my = (l.y1+l.y2)/2 - (l.x2-l.x1)*0.15;
+          const hl = hoveredLine === `${l.idA}|${l.idB}`;
+          return (
+            <g key={`f${i}`} onMouseEnter={() => setHoveredLine(`${l.idA}|${l.idB}`)} onMouseLeave={() => setHoveredLine(null)}>
+              <path d={`M ${l.x1} ${l.y1} Q ${mx} ${my} ${l.x2} ${l.y2}`} fill="none" stroke={color} strokeWidth={hl ? w+2 : w} opacity={hl ? 0.8 : 0.5} strokeLinecap="round">
+                {fr > 50 && <animate attributeName="opacity" values="0.5;0.25;0.5" dur="1.5s" repeatCount="indefinite" />}
+              </path>
+              <circle r="2" fill={color} opacity="0.5"><animateMotion dur={`${3-at/50}s`} repeatCount="indefinite" path={`M ${l.x1} ${l.y1} Q ${mx} ${my} ${l.x2} ${l.y2}`} /></circle>
+            </g>
+          );
         })}
-
-        {/* Center — You (larger, with pulse) */}
-        <circle cx={cx} cy={cy} r="22" fill="#FAF8F4" stroke="#2D2A26" strokeWidth="2.5">
-          <animate attributeName="r" values="22;23;22" dur="3s" repeatCount="indefinite" />
-        </circle>
-        <circle cx={cx} cy={cy} r="18" fill="none" stroke="#2D2A26" strokeWidth="0.5" opacity="0.2">
-          <animate attributeName="r" values="18;28;18" dur="4s" repeatCount="indefinite" />
-          <animate attributeName="opacity" values="0.2;0;0.2" dur="4s" repeatCount="indefinite" />
-        </circle>
+        {hoveredLine && (() => {
+          const pair = pairs[hoveredLine] || pairs[hoveredLine.split('|').reverse().join('|')]; if (!pair) return null;
+          const ids = hoveredLine.split('|');
+          const a = ids[0] === '_owner' ? { x: ecx, y: ecy } : placed.find(p => p.member_id === ids[0]);
+          const b = placed.find(p => p.member_id === ids[1]); if (!a || !b) return null;
+          const tx = (a.x+b.x)/2, ty = (a.y+b.y)/2-20;
+          return (<g><rect x={tx-55} y={ty-15} width="110" height="30" rx="6" fill="#2D2A26" opacity="0.9" />
+            <text x={tx} y={ty} textAnchor="middle" fill="#FAF8F4" fontSize="8" fontFamily="monospace">{pair.match_type}</text>
+            <text x={tx} y={ty+10} textAnchor="middle" fill="#FAF8F4" fontSize="7" fontFamily="monospace" opacity="0.6">A{Math.round(pair.attraction)} F{Math.round(pair.friction)} S{Math.round(pair.stability)}</text></g>);
+        })()}
+        <circle cx={ecx} cy={ecy} r="22" fill="#FAF8F4" stroke="#2D2A26" strokeWidth="2.5"><animate attributeName="r" values="22;23.5;22" dur="4s" repeatCount="indefinite" /></circle>
+        <circle cx={ecx} cy={ecy} r="30" fill="none" stroke="#2D2A26" strokeWidth="0.5" opacity="0.15"><animate attributeName="r" values="30;38;30" dur="5s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.15;0;0.15" dur="5s" repeatCount="indefinite" /></circle>
+        {recentered && (() => { const rn = placed.find(p => p.member_id === recentered); return rn ? <line x1={ecx} y1={ecy} x2={rn.x} y2={rn.y} stroke="#2D2A26" strokeWidth="1" opacity="0.3" strokeDasharray="4,4" /> : null; })()}
       </svg>
-
-      {/* Center avatar */}
-      <div className="absolute flex flex-col items-center z-10" style={{ left: cx - 16, top: cy - 16 }}>
+      <div className="absolute flex flex-col items-center z-10" style={{ left: ecx-16, top: ecy-16 }}>
         <div className="w-8 h-8 rounded-full border-[3px] border-[#2D2A26] bg-[#F4EFE7] flex items-center justify-center overflow-hidden shadow-md">
-          {center?.picture ? <img src={center.picture} alt="" className="w-full h-full object-cover" />
-            : <span className="text-xs font-black text-[#2D2A26]">You</span>}
+          {center?.picture ? <img src={center.picture} alt="" className="w-full h-full object-cover" /> : <span className="text-xs font-black text-[#2D2A26]">You</span>}
         </div>
       </div>
-
-      {/* Nodes */}
-      {placed.map(m => {
-        const isSel = selected.includes(m.member_id);
-        const isHov = hoveredId === m.member_id;
-        const isFaded = hoveredId && !isHov && !isSel;
-        const haloColor = stressMode
-          ? (m.friction > 55 ? '#FF8C00' : m.friction > 35 ? '#E40303' : '#8C8882')
-          : (m.heat > 65 ? '#E40303' : m.heat > 45 ? '#FF8C00' : '#2D9B2D');
-        const ns = m.nodeSize;
-        const breathe = m.heat > 60 && !stressMode;
-        const tense = stressMode && m.friction > 55;
-
-        // Predictive micro-insight for hover
-        const getPrediction = () => {
-          if (m.friction > 55 && m.stability < 50) return { text: 'Friction rising. Repair window narrowing.', type: 'risk' };
-          if (m.friction > 50) return { text: 'Tension building. Address before it loops.', type: 'risk' };
-          if (m.heat > 65 && m.friction < 30) return { text: 'High magnetism + low resistance.', type: 'opportunity' };
-          if (m.heat < 35 && m.stability > 60) return { text: 'Heat dropping. Risk of emotional flatness.', type: 'cooling' };
-          if (m.stability > 65 && m.friction < 35) return { text: 'Stable bond. Low near-term risk.', type: 'stable' };
-          return { text: 'Moderate dynamic. Direction depends on investment.', type: 'neutral' };
-        };
-        const getBestMove = () => {
-          if (m.friction > 55) return 'Give clarity. Avoid open-ended pressure.';
-          if (m.heat > 65 && m.friction < 30) return 'Invest time. This connection rewards attention.';
-          if (m.heat < 35) return 'Initiate. Small gesture reactivates the bond.';
-          if (m.stability > 70) return 'Introduce novelty. Comfort needs disruption.';
-          return 'Stay present. Consistency matters here.';
-        };
-        const pred = getPrediction();
-        const predColors = { risk: '#FF8C00', opportunity: '#6B3FA0', cooling: '#8C8882', stable: '#2D9B2D', neutral: '#5C5852' };
-
+      {placed.map((m, ni) => {
+        const isSel = selected.includes(m.member_id), isHov = hoveredId === m.member_id, isFaded = hoveredId && !isHov && !isSel;
+        const isRec = recentered === m.member_id;
+        const hc = stressMode ? (m.friction > 55 ? '#FF5A00' : m.friction > 35 ? '#E10600' : '#8C8882') : (m.heat > 65 ? '#E10600' : m.heat > 45 ? '#FF5A00' : '#7ED321');
+        const ns = m.nodeSize, breathe = m.heat > 60 && !stressMode, tense = stressMode && m.friction > 55;
+        const pred = m.friction > 55 && m.stability < 50 ? { t: '! Friction rising.', c: '#FF5A00' } : m.friction > 50 ? { t: '! Tension building.', c: '#FF5A00' } : m.heat > 65 && m.friction < 30 ? { t: 'High pull, low resistance.', c: '#6A00FF' } : m.heat < 35 && m.stability > 60 ? { t: 'Cooling off.', c: '#8C8882' } : m.stability > 65 ? { t: 'Stable. Low risk.', c: '#7ED321' } : { t: 'Depends on investment.', c: '#5C5852' };
+        const move = m.friction > 55 ? 'Give clarity.' : m.heat > 65 ? 'Invest time.' : m.heat < 35 ? 'Initiate.' : m.stability > 70 ? 'Add novelty.' : 'Stay present.';
         return (
-          <button key={m.member_id} onClick={() => onSelect(m.member_id)}
+          <button key={m.member_id} onClick={() => onSelect(m.member_id)} onDoubleClick={() => handleDoubleClick(m.member_id)}
             onMouseEnter={() => setHoveredId(m.member_id)} onMouseLeave={() => setHoveredId(null)}
-            className={`absolute flex flex-col items-center transition-all duration-500 ${tense ? 'animate-pulse' : ''}`}
-            style={{ left: m.x - ns / 2, top: m.y - ns / 2, zIndex: isHov ? 40 : isSel ? 30 : 10 + Math.round(m.magnitude / 10), opacity: isFaded ? 0.3 : 1 }}>
-            {/* Halo */}
-            <div className="rounded-full flex items-center justify-center transition-all duration-300"
-              style={{
-                width: isHov ? ns + 6 : ns, height: isHov ? ns + 6 : ns,
-                boxShadow: `0 0 ${isHov ? 24 : isSel ? 20 : 8 + m.magnitude / 8}px ${haloColor}${isHov ? '80' : isSel ? '70' : '35'}`,
-                backgroundColor: haloColor + (isHov ? '25' : isSel ? '20' : '10'),
-                border: `${isHov ? 3 : isSel ? 3 : 2}px ${m.is_ghost ? 'dashed' : 'solid'} ${isHov || isSel ? '#2D2A26' : haloColor + '70'}`,
-                animation: breathe ? 'pulse 3s ease-in-out infinite' : 'none',
-              }}>
-              <div className="rounded-full overflow-hidden bg-[#F4EFE7] flex items-center justify-center font-bold"
-                style={{ width: ns * 0.65, height: ns * 0.65, fontSize: ns * 0.22, color: '#8C8882' }}>
+            className={`absolute flex flex-col items-center ${tense ? 'animate-pulse' : ''}`}
+            style={{ left: m.x-ns/2, top: m.y-ns/2, zIndex: isHov ? 40 : isSel ? 30 : 10+Math.round(m.magnitude/10), opacity: isFaded ? 0.2 : 1, transition: 'left 1.2s ease-out, top 1.2s ease-out, opacity 0.3s', animation: `fadeIn 0.4s ease-out ${ni*0.04}s both` }}>
+            <div className="rounded-full flex items-center justify-center" style={{ width: isHov ? ns+8 : ns, height: isHov ? ns+8 : ns, boxShadow: `0 0 ${isHov ? 28 : isSel ? 22 : 8+m.magnitude/8}px ${hc}${isHov ? '90' : isSel ? '70' : '35'}`, backgroundColor: hc + (isHov ? '25' : isSel ? '20' : '10'), border: `${isHov||isRec ? 3 : isSel ? 3 : 2}px ${m.is_ghost ? 'dashed' : 'solid'} ${isHov||isSel||isRec ? '#2D2A26' : hc+'70'}`, transition: 'all 0.3s', animation: breathe ? 'pulse 3s ease-in-out infinite' : 'none' }}>
+              <div className="rounded-full overflow-hidden bg-[#F4EFE7] flex items-center justify-center font-bold" style={{ width: ns*0.65, height: ns*0.65, fontSize: ns*0.22, color: '#8C8882' }}>
                 {m.picture ? <img src={m.picture} alt="" className="w-full h-full object-cover" /> : m.display_name?.charAt(0)}
               </div>
             </div>
-            <span className="text-[7px] font-medium text-[#2D2A26] mt-0.5 max-w-[55px] truncate leading-tight">{m.display_name?.split(' ')[0]}</span>
-
-            {/* Predictive hover card — balanced mix */}
+            <span className="text-[7px] font-medium text-[#2D2A26] mt-0.5 max-w-[55px] truncate">{m.display_name?.split(' ')[0]}</span>
+            {isRec && <span className="text-[6px] text-[#6A00FF]">focused</span>}
             {isHov && (
-              <div className="absolute left-1/2 -translate-x-1/2 bg-[#2D2A26] text-[#FAF8F4] rounded-xl px-3.5 py-3 z-50 pointer-events-none w-52 shadow-xl"
-                style={{ bottom: ns + 12 }}>
+              <div className="absolute left-1/2 -translate-x-1/2 bg-[#2D2A26] text-[#FAF8F4] rounded-xl px-3.5 py-3 z-50 pointer-events-none w-52 shadow-xl" style={{ bottom: ns+14 }}>
                 <p className="text-xs font-medium mb-1.5">{m.display_name}</p>
-                {/* Micro stats */}
-                <div className="flex gap-3 text-[9px] mb-2">
-                  <span>Close <span className="font-mono">{Math.round(100 - m.dist)}</span></span>
-                  <span>Heat <span className="font-mono">{Math.round(m.heat)}</span></span>
-                  <span>Fric <span className="font-mono">{Math.round(m.friction)}</span></span>
-                </div>
-                {/* Prediction line */}
-                <p className="text-[10px] mb-1.5" style={{ color: predColors[pred.type] }}>
-                  {pred.type === 'risk' && '! '}{pred.text}
-                </p>
-                {/* Best move */}
-                <div className="border-t border-[#FAF8F4]/15 pt-1.5">
-                  <p className="text-[8px] text-[#FAF8F4]/40 uppercase tracking-wider mb-0.5">Best move</p>
-                  <p className="text-[9px] text-[#FAF8F4]/80 italic">{getBestMove()}</p>
-                </div>
+                <div className="flex gap-3 text-[9px] mb-2"><span>Close <span className="font-mono">{Math.round(100-m.dist)}</span></span><span>Heat <span className="font-mono">{Math.round(m.heat)}</span></span><span>Fric <span className="font-mono">{Math.round(m.friction)}</span></span></div>
+                <p className="text-[10px] mb-1.5" style={{ color: pred.c }}>{pred.t}</p>
+                <div className="border-t border-[#FAF8F4]/15 pt-1.5"><p className="text-[8px] text-[#FAF8F4]/40 uppercase mb-0.5">Best move</p><p className="text-[9px] text-[#FAF8F4]/80 italic">{move}</p></div>
               </div>
             )}
           </button>
         );
       })}
+      {!recentered && selected.length === 0 && <div className="absolute bottom-2 left-1/2 -translate-x-1/2 text-[8px] text-[#8C8882]">click to select · double-click to focus</div>}
     </div>
   );
 }
-
-/* ═══ INSIGHT DOCK v2 — predictive intelligence feed ═══ */
 function InsightDock({ insight, members, positions, user, navigate }) {
   if (!insight) {
     const sorted = Object.entries(positions).sort((a, b) => a[1].distance - b[1].distance);
