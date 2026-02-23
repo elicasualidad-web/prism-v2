@@ -176,7 +176,7 @@ export default function Methodology() {
               </div>
             </Section>
 
-            <Section id="layer4" title="Layer 4 — Behavioral Pillars">
+            <Section id="layer4" title={t('methodology.layer4')}>
               <div className="space-y-3 text-sm text-[#5C5852]">
                 <p>Forces aggregated into <strong>3 behavioral domains</strong> via weighted linear combinations:</p>
                 <div className="grid md:grid-cols-3 gap-3">
@@ -195,7 +195,7 @@ export default function Methodology() {
               </div>
             </Section>
 
-            <Section id="layer5" title="Layer 5 — 9 Compatibility Indices">
+            <Section id="layer5" title={t('methodology.layer5')}>
               <div className="space-y-3 text-sm text-[#5C5852]">
                 <p>When two users are compared, <strong>9 indices</strong> are computed — each measuring a distinct relational dimension:</p>
                 <div className="space-y-2">
@@ -227,7 +227,7 @@ export default function Methodology() {
               </div>
             </Section>
 
-            <Section id="layer6" title="Layer 6 — 13 Match Type Classification">
+            <Section id="layer6" title={t('methodology.layer6')}>
               <div className="space-y-3 text-sm text-[#5C5852]">
                 <p>All 9 indices are evaluated against <strong>13 threshold-locked match type definitions</strong>. Charge and Resilience differentiate types that were previously ambiguous:</p>
                 <div className="grid md:grid-cols-2 gap-2">
@@ -251,7 +251,7 @@ export default function Methodology() {
               </div>
             </Section>
 
-            <Section id="layer7" title="Layer 7 — Deeper Pattern Analysis">
+            <Section id="layer7" title={t('methodology.layer7')}>
               <div className="space-y-3 text-sm text-[#5C5852]">
                 <p><strong>13 behavioral traits</strong> per person, computed from forces + pillars. Then classified into:</p>
                 <div className="grid md:grid-cols-3 gap-3">
@@ -272,7 +272,7 @@ export default function Methodology() {
               </div>
             </Section>
 
-            <Section id="layer8" title="Layer 8 — Group Coherence">
+            <Section id="layer8" title={t('methodology.layer8')}>
               <div className="space-y-3 text-sm text-[#5C5852]">
                 <p>For circles of 2-7 people, all pairwise compatibility is computed and aggregated:</p>
                 <ul className="space-y-1.5 ml-4 text-xs">
@@ -285,7 +285,7 @@ export default function Methodology() {
               </div>
             </Section>
 
-            <Section id="layer9" title="Layer 9 — Emotional Weather + Wave/Vibe">
+            <Section id="layer9" title={t('methodology.layer9')}>
               <div className="space-y-3 text-sm text-[#5C5852]">
                 <p>Maps indices to <strong>Plutchik's 8 primary emotions</strong> (Joy, Trust, Fear, Surprise, Sadness, Disgust, Anger, Anticipation). Produces good-state and stress-state emotional profiles.</p>
                 <p><strong>16-Vibe Taxonomy</strong> for messaging context:</p>
