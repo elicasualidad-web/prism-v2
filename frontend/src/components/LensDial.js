@@ -28,8 +28,10 @@ const LABEL_POS = {
 const ICONS = { closeness: Heart, friendship: Sparkles, build: Blocks };
 
 export default function LensDial({ active, onChange, scores, forces, showPanel = true }) {
+  const { t } = useI18n();
+  const translatedLens = getTranslatedLensData(t);
   const [hovering, setHovering] = useState(null);
-  const lens = LENS_DATA[active];
+  const lens = translatedLens[active];
   const Icon = ICONS[active];
   const score = scores?.[active];
   const hasScores = scores && typeof score === 'number';
