@@ -207,7 +207,7 @@ export default function SharedView() {
               <div className="mb-6">
                 <div className="flex items-center gap-1.5 mb-3">
                   <Fingerprint className="w-3.5 h-3.5 text-[#6B3FA0]" strokeWidth={1.5} />
-                  <span className="text-[9px] font-mono uppercase text-[#6B3FA0]">Attachment</span>
+                  <span className="text-[9px] font-mono uppercase text-[#6B3FA0]">{t('deeper.attachment')}</span>
                 </div>
                 <div className="grid grid-cols-2 gap-4 mb-3">
                   <div>
