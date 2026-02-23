@@ -111,6 +111,168 @@ ATTACHMENT_DISPLAY = {
     "mixed_risk": "Mixed/disorganized-leaning: oscillates between pursuit and withdrawal under stress, creating unpredictable patterns.",
 }
 
+# ─── CHART-AWARE MECHANISM ENGINE ───
+# Generates precise behavioral descriptions from house/sign/force data
+# instead of generic category labels.
+
+SIGN_NAMES = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo",
+              "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"]
+
+# Planet-in-sign behavioral mechanisms
+PLANET_SIGN_MECHANISMS = {
+    "Sun": {
+        0: "asserts through direct action", 1: "stabilizes through persistence",
+        2: "adapts through communication", 3: "protects through emotional attunement",
+        4: "leads through visible presence", 5: "organizes through analysis",
+        6: "mediates through relational balance", 7: "controls through depth and intensity",
+        8: "expands through vision and philosophy", 9: "structures through disciplined authority",
+        10: "innovates through unconventional methods", 11: "dissolves boundaries to merge with the larger pattern",
+    },
+    "Moon": {
+        0: "processes emotions quickly, then moves on", 1: "needs emotional consistency and sensory comfort",
+        2: "processes by talking it through", 3: "absorbs everything emotionally — deeply retentive",
+        4: "needs to feel emotionally significant", 5: "processes by analyzing the feeling, not sitting in it",
+        6: "needs relational harmony to feel safe", 7: "processes through intensity — holds and transforms",
+        8: "needs philosophical meaning to feel settled", 9: "contains emotion through structure and restraint",
+        10: "processes by detaching and observing", 11: "absorbs collective emotional atmosphere",
+    },
+    "Mercury": {
+        0: "communicates bluntly, thinks fast", 1: "thinks slowly and practically",
+        2: "processes verbally, high mental bandwidth", 3: "thinks through feeling, not logic",
+        4: "communicates dramatically, with conviction", 5: "analyzes systematically, precise language",
+        6: "weighs perspectives, seeks consensus", 7: "investigates beneath the surface",
+        8: "thinks in abstractions and big frameworks", 9: "communicates with authority and structure",
+        10: "thinks unconventionally, connects unusual patterns", 11: "processes intuitively, non-linear thought",
+    },
+    "Mars": {
+        0: "acts on impulse, high activation speed", 1: "acts slowly but with immovable force",
+        2: "fights with words, not fists", 3: "defends emotionally, passive resistance",
+        4: "asserts with dramatic confidence", 5: "acts through precise, calculated effort",
+        6: "asserts through negotiation and fairness", 7: "acts with intensity and strategic depth",
+        8: "fights for principles and beliefs", 9: "acts with disciplined, sustained effort",
+        10: "acts independently, resists being controlled", 11: "drives toward ideals, sacrifices for vision",
+    },
+    "Venus": {
+        0: "bonds through excitement and spontaneity", 1: "bonds through loyalty and physical presence",
+        2: "bonds through intellectual stimulation", 3: "bonds through nurturing and emotional safety",
+        4: "bonds through admiration and warmth", 5: "bonds through acts of service and reliability",
+        6: "bonds through partnership and aesthetic harmony", 7: "bonds through intensity and emotional depth",
+        8: "bonds through shared meaning and adventure", 9: "bonds through respect and shared ambition",
+        10: "bonds through friendship and intellectual independence", 11: "bonds through compassion and spiritual connection",
+    },
+    "Saturn": {
+        0: "resists structure imposed from outside", 1: "builds structure through persistence",
+        2: "structures through systems and communication", 3: "carries emotional responsibility heavily",
+        4: "struggles with visibility and recognition", 5: "builds meticulous, reliable systems",
+        6: "takes relationships as serious commitments", 7: "carries deep psychological weight",
+        8: "structures through belief systems", 9: "natural authority — builds lasting frameworks",
+        10: "restructures systems unconventionally", 11: "carries collective or spiritual burdens",
+    },
+}
+
+# House position mechanisms
+PLANET_HOUSE_MECHANISMS = {
+    "Sun": {
+        1: "identity is front-facing — leads from self", 2: "invests identity in resources and security",
+        3: "expresses through communication and learning", 4: "roots identity in home and inner world",
+        5: "expresses through creativity and performance", 6: "channels identity into service and problem-solving",
+        7: "defines self through partnerships", 8: "identity transforms through crisis and depth",
+        9: "seeks meaning through philosophy and exploration", 10: "identity expressed through career and public role",
+        11: "finds purpose in community and networks", 12: "identity operates behind the scenes — private core",
+    },
+    "Mercury": {
+        1: "mind is always on — thinks out loud", 3: "communicates constantly, learns through exchange",
+        4: "thinks about home, family, inner patterns", 5: "creative thinker, playful intellect",
+        6: "analytical mind focused on fixing and optimizing", 7: "thinks through dialogue and partnership",
+        8: "investigative mind — probes hidden layers", 9: "philosophical thinker, big-picture patterns",
+        10: "strategic thinker oriented toward achievement", 11: "thinks in networks and future systems",
+        12: "processes internally — mind works best in solitude",
+    },
+    "Mars": {
+        1: "acts directly and visibly", 3: "asserts through words and quick decisions",
+        5: "channels energy into creative or romantic pursuit", 6: "drives toward fixing, serving, competing",
+        7: "asserts within relationships — can create relational friction", 8: "drives toward transformation and power",
+        10: "channels ambition into career and authority", 11: "acts for collective goals",
+        12: "energy is internalized — acts behind the scenes or through subconscious patterns",
+    },
+}
+
+def compute_mechanism_description(chart, forces, name):
+    """Generate chart-aware mechanism descriptions for a person."""
+    pf = forces.get("forces", forces)
+    d1 = chart.get("D1", {})
+    lagna = chart.get("lagna_sign", 0)
+
+    descriptions = {}
+
+    # Stress mechanism — how this person handles pressure
+    # Based on: Moon sign (emotional processing) + Mars sign (action under stress) + Saturn placement
+    moon_data = d1.get("Moon", {})
+    mars_data = d1.get("Mars", {})
+    saturn_data = d1.get("Saturn", {})
+    sun_data = d1.get("Sun", {})
+    mercury_data = d1.get("Mercury", {})
+
+    moon_sign = moon_data.get("sign", 0)
+    mars_sign = mars_data.get("sign", 0)
+    saturn_sign = saturn_data.get("sign", 0)
+    sun_sign = sun_data.get("sign", 0)
+    mercury_sign = mercury_data.get("sign", 0)
+    sun_house = sun_data.get("house", 1)
+    mercury_house = mercury_data.get("house", 1)
+    mars_house = mars_data.get("house", 1)
+
+    moon_mech = PLANET_SIGN_MECHANISMS.get("Moon", {}).get(moon_sign, "processes internally")
+    mars_mech = PLANET_SIGN_MECHANISMS.get("Mars", {}).get(mars_sign, "acts through sustained effort")
+    saturn_mech = PLANET_SIGN_MECHANISMS.get("Saturn", {}).get(saturn_sign, "builds structure")
+    sun_mech = PLANET_SIGN_MECHANISMS.get("Sun", {}).get(sun_sign, "expresses identity")
+    mercury_mech = PLANET_SIGN_MECHANISMS.get("Mercury", {}).get(mercury_sign, "processes information")
+    venus_mech = PLANET_SIGN_MECHANISMS.get("Venus", {}).get(d1.get("Venus", {}).get("sign", 0), "bonds naturally")
+
+    # House-level precision
+    sun_house_mech = PLANET_HOUSE_MECHANISMS.get("Sun", {}).get(sun_house, "")
+    mercury_house_mech = PLANET_HOUSE_MECHANISMS.get("Mercury", {}).get(mercury_house, "")
+    mars_house_mech = PLANET_HOUSE_MECHANISMS.get("Mars", {}).get(mars_house, "")
+
+    # Build stress description from chart specifics
+    stress_lines = []
+
+    # Moon determines emotional processing under stress
+    stress_lines.append(f"Under pressure, {name} {moon_mech}.")
+
+    # Mars determines action pattern
+    if pf.get("Mars", 50) > 55:
+        stress_lines.append(f"When activated, {mars_mech}.")
+    elif pf.get("Mars", 50) < 35:
+        stress_lines.append(f"Action slows under stress — {mars_mech} but with reduced force.")
+
+    # Saturn determines structural response
+    if pf.get("Saturn", 50) > 55:
+        stress_lines.append(f"Falls back on structure: {saturn_mech}.")
+    elif pf.get("Saturn", 50) < 35:
+        stress_lines.append(f"Structure loosens under pressure — {saturn_mech} less reliably.")
+
+    # Mercury house adds processing specificity
+    if mercury_house_mech:
+        stress_lines.append(f"Mentally, {mercury_house_mech}.")
+
+    descriptions["stress_lines"] = stress_lines[:3]
+
+    # Bonding description — how this person connects
+    bonding_lines = []
+    bonding_lines.append(f"{name} {venus_mech}.")
+    if sun_house_mech:
+        bonding_lines.append(f"Core identity: {sun_house_mech}.")
+    bonding_lines.append(f"Communicates by: {mercury_mech}.")
+
+    descriptions["bonding_lines"] = bonding_lines[:3]
+
+    # Core mechanism — one sentence summary
+    lagna_name = SIGN_NAMES[lagna]
+    descriptions["core_mechanism"] = f"{lagna_name} rising — {sun_mech}. Under load, {moon_mech}."
+
+    return descriptions
+
 
 # ─── LOOP TYPE CLASSIFIER ───
 
