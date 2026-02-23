@@ -8,7 +8,6 @@ const NAV_ITEMS = [
   { path: '/dashboard', label: 'Home', icon: Home },
   { path: '/discover', label: 'Discover', icon: Compass },
   { path: '/compass', label: 'Compass', icon: Target },
-  { path: '/compare', label: 'Compare', icon: GitCompare },
   { path: '/circles', label: 'Circles', icon: Circle },
   { path: '/connections', label: 'Connections', icon: Users },
   { path: '/settings', label: 'Settings', icon: Settings },
