@@ -299,7 +299,7 @@ export default function SharedView() {
               <div className="grid md:grid-cols-2 gap-0 mb-5 rounded-xl overflow-hidden border border-[#EAE5DD] animate-fade-in">
                 {r.healthy?.length > 0 && (
                   <div className="p-4 bg-[#2D9B2D]/5">
-                    <p className="text-[9px] font-mono uppercase text-[#2D9B2D] mb-2">What helps</p>
+                    <p className="text-[9px] font-mono uppercase text-[#2D9B2D] mb-2">{t('invite.what_helps')}</p>
                     {r.healthy.map((h, i) => <p key={i} className="text-[11px] text-[#2D2A26] mb-1 flex items-start gap-1.5"><span className="w-1 h-1 rounded-full mt-1.5 bg-[#2D9B2D] flex-shrink-0" />{h}</p>)}
                   </div>
                 )}
