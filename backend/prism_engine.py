@@ -549,15 +549,18 @@ def compute_compatibility(forces_a, forces_b, sig_a=None, sig_b=None):
     ketu_align = max(0.0, 100.0 - 2.0 * abs(pf_a["Ketu"] - pf_b["Ketu"]))
     alignment = 0.35 * sun_align + 0.30 * jupiter_align + 0.25 * saturn_align + 0.10 * ketu_align
 
-    # Activation Index — "How much energetic charge ignites between you"
-    # Measures high-high amplification: when both people have strong Mars/Venus/Rahu,
-    # the energy doesn't just align — it multiplies.
+    # Activation (Charge) Index — "How much energetic charge ignites between you"
+    # Measures high-high amplification + element polarity from structural signatures.
     mars_mars = min(pf_a["Mars"], pf_b["Mars"]) / 100.0 * 100.0  # high-high amplification
     venus_mars_cross = (min(pf_a["Venus"], pf_b["Mars"]) + min(pf_b["Venus"], pf_a["Mars"])) / 2.0
     rahu_venus = (min(pf_a["Rahu"], pf_b["Venus"]) + min(pf_b["Rahu"], pf_a["Venus"])) / 2.0
-    # Element polarity difference — Sun signs in different elements create charge
-    element_polarity = min(abs(pf_a["Sun"] - pf_b["Sun"]) * 1.5, 100.0)
-    activation = 0.30 * mars_mars + 0.25 * venus_mars_cross + 0.20 * rahu_venus + 0.25 * element_polarity
+    # Element charge from structural signatures (opposite elements spark)
+    if sig_a and sig_b:
+        elem_align = compute_element_alignment(sig_a, sig_b)
+        element_charge = max(0, 100 - elem_align)  # difference = charge
+    else:
+        element_charge = min(abs(pf_a["Sun"] - pf_b["Sun"]) * 1.5, 100.0)
+    activation = 0.30 * mars_mars + 0.25 * venus_mars_cross + 0.20 * rahu_venus + 0.25 * element_charge
 
     # Containment Index — "How much heat can this absorb without cracking"
     # Zero overlap with Stability. Measures raw structural mass + friction absorption + release capacity.
