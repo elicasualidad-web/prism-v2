@@ -24,7 +24,7 @@ export default function Report() {
       .then(setData)
       .catch(() => navigate('/discover'))
       .finally(() => setLoading(false));
-  }, [userId, lang, user?.tone, navigate]); // re-fetch when tone changes
+  }, [userId, lang, navigate]); // re-fetches when lang changes
 
   if (loading) return (
     <div className="min-h-screen bg-[#F6F3ED] flex items-center justify-center">
