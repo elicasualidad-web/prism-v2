@@ -132,7 +132,7 @@ export default function PersonCard({ profile, user }) {
           className="text-xs text-[#8C8882] hover:text-[#2D2A26] flex items-center gap-1 transition-colors"
           data-testid="toggle-chart-details"
         >
-          {showDetails ? 'Hide' : 'Show'} chart details
+          {showDetails ? t('person_card.hide_chart') : t('person_card.show_chart')}
           {showDetails ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
         </button>
       </div>
