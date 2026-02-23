@@ -1,0 +1,131 @@
+{
+  "summary": "Iteration 9: Verified full body content translation (lang=es) on /report/user_04b1978c512c. All 9 required sections now show Spanish body content (newly fixed from iteration_8). Found and fixed one translation key mismatch: 'Medium-Low' score label was showing in English because library_translations.json had key 'Low-Medium' instead of 'Medium-Low'. After fix, Safety score correctly shows 'Medio-Bajo'. All 9 section body content checks PASSED.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {
+        "endpoint": "library_translations.json scores section",
+        "issue": "Key 'Low-Medium' in scores translations did not match backend _label_security() return value 'Medium-Low'. Fixed by adding 'Medium-Low': 'Medio-Bajo' key. Also added missing keys: 'Conditional': 'Condicional', 'Very Slow': 'Muy Lenta'."
+      }
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "EmotionalWeather.js",
+        "issue": "EmotionalWeather component still shows English: 'WHEN THINGS FEEL GOOD', 'WHEN THINGS GET TENSE', 'When the weather shifts...' — this is a separate component not translated via report_json lang param",
+        "selector": "[data-testid='report-page'] EmotionalWeather",
+        "priority": "LOW"
+      },
+      {
+        "component": "Report.js psych_core attachment_line",
+        "issue": "psych_core attachment lines ('Tendency under stress: can tolerate tension and come back to connection.') still in English — uses _LIB directly, not translated library",
+        "selector": "[data-testid='report-section-psych_core']",
+        "priority": "LOW"
+      }
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_results": {
+    "one_line_truth": {
+      "status": "PASSED",
+      "verified": "Ali confía en los planes; Brian confía en la facilidad."
+    },
+    "core_polarity": {
+      "status": "PASSED",
+      "verified": {
+        "lines": "Ali: la confianza crece con planes, rutinas y constancia. / Brian: la confianza crece con facilidad, espontaneidad y espacio para adaptarse.",
+        "capstone": "Esto puede sentirse magnético… luego confuso… luego magnético otra vez."
+      }
+    },
+    "friction_pattern": {
+      "status": "PASSED",
+      "verified": {
+        "intro": "El patrón que hay que observar:",
+        "steps": "Ocurre un momento intenso / La distancia llega sin explicación / La otra persona llena el vacío con suposiciones / La reconexión vuelve a sentirse intensa",
+        "tagline": "Grandes momentos altos, bajos confusos. Química sin continuidad."
+      }
+    },
+    "attraction": {
+      "status": "PASSED",
+      "verified": {
+        "intro": "La atracción generalmente viene de:",
+        "bullets": "Ali siente que Brian es fascinante pero difícil de descifrar. / Brian siente que Ali es estabilizador/a — aunque a veces intenso/a.",
+        "warning": "La atracción no es lo mismo que la seguridad emocional."
+      }
+    },
+    "make_it_work": {
+      "status": "PASSED",
+      "verified": {
+        "intro": "Si quieren que esto funcione:",
+        "bullets": "Hagan explícito el ritmo (con qué frecuencia hablan, qué significa 'espacio'). / La distancia debe comunicarse, no improvisarse. / La reconexión debe incluir reparación, no solo química.",
+        "capstone": "Esto solo funciona con regulación deliberada — no con buenas vibras."
+      }
+    },
+    "breaks_it": {
+      "status": "PASSED",
+      "verified": {
+        "intro": "Esto muere cuando:",
+        "bullets": "La distancia ocurre sin explicación. / La reconexión ocurre sin reparación. / La ambigüedad se vuelve crónica.",
+        "capstone": "La distancia sin claridad destruye la confianza."
+      }
+    },
+    "charge_resilience": {
+      "status": "PASSED",
+      "verified": {
+        "label": "Baja Carga, Alta Resiliencia",
+        "description": "La base entre Ali y Brian es sólida — pero silenciosa. Hay espacio para más. La comodidad es buena. Pero la comodidad sin chispa se convierte en rutina.",
+        "best_move": "Hagan algo que ninguno haría normalmente. La disrupción no siempre es mala."
+      }
+    },
+    "honest_read": {
+      "status": "PASSED",
+      "verified": {
+        "intro": "La lectura honesta:",
+        "bullets": "nadie toma la iniciativa / ritmo vago / esfuerzo inconsistente / se desvanece sin pelea",
+        "closer": "Este no es un vínculo que termina en pelea. Es uno que se desvanece."
+      }
+    },
+    "scores": {
+      "status": "PASSED",
+      "verified": {
+        "Safety (security)": "Medio-Bajo (was 'Medium-Low' in English before fix)",
+        "Chemistry (tension)": "Medio-Alto",
+        "Long-term": "Bajo",
+        "Recovery": "Rápida",
+        "Charge": "Bajo",
+        "Resilience": "Alto"
+      },
+      "note": "Fix applied: library_translations.json 'Low-Medium' key changed to 'Medium-Low' to match backend _label_security() return value"
+    }
+  },
+  "test_report_links": ["/app/test_reports/iteration_9.json"],
+  "action_items": [
+    "LOW: EmotionalWeather component text (WHEN THINGS FEEL GOOD, WHEN THINGS GET TENSE, When the weather shifts...) still in English. These are hardcoded in EmotionalWeather.js component, not via report_json translation.",
+    "LOW: psych_core attachment lines ('Tendency under stress:...') still in English. These come from _LIB directly in _build_attachment_line() function — not using language-specific library. Needs library_translations.json persona/attachment_line entries OR update _build_attachment_line() to accept lang param."
+  ],
+  "critical_code_review_comments": [
+    "FIXED: library_translations.json had 'Low-Medium' key but backend _label_security() and _label_long_term() return 'Medium-Low'. This caused Safety score to always show in English. Now fixed.",
+    "interpretation.py _build_attachment_line() uses _LIB (global) not LIB = _get_lib(lang), so attachment lines are never translated.",
+    "MINOR: Friction step numbers in library_translations.json include numeric prefix '1.\\t', '2.\\t' etc. While Report.js has a regex to strip these, it doesn't match '1.\\t' pattern correctly, causing minor visual double-numbering (React circle + text prefix). Pre-existing issue."
+  ],
+  "updated_files": ["/app/backend/prism_interpretation_v1/library_translations.json"],
+  "success_rate": {
+    "backend": "N/A (frontend-only testing)",
+    "frontend": "100% - All 9 required body content translation checks PASSED. Safety score fixed from 'Medium-Low' to 'Medio-Bajo'."
+  },
+  "test_credentials": "ali@prism.local / prism_password_123, session_token: session_14945c294e0341f0b19b110d240a63ac, Brian user_id: user_04b1978c512c",
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "All body content translation (lang=es) is now working for /report/user_04b1978c512c. Fixed: library_translations.json score key 'Low-Medium' → 'Medium-Low' + added 'Conditional', 'Very Slow' keys. All 9 sections verified in Spanish: one_line_truth, core_polarity, friction_pattern, attraction, make_it_work, breaks_it, charge_resilience, honest_read, scores. Remaining LOW issues: (1) EmotionalWeather.js component text hardcoded in English (not in report_json scope), (2) attachment lines from _build_attachment_line() always English. Auth: use page.context.add_cookies() with session_token cookie before calling page.goto() to authenticate.",
+  "rca_of_issue": {
+    "medium_low_score_in_english": {
+      "description": "backend _label_security() and _label_long_term() return 'Medium-Low' but library_translations.json scores section had key 'Low-Medium' (not 'Medium-Low'). The _t_score() helper does dict lookup by exact key, so 'Medium-Low' wasn't found and fell through to return the original English string.",
+      "root_cause": "Key naming mismatch between backend label function return values and translations JSON keys",
+      "fix_applied": "Added 'Medium-Low': 'Medio-Bajo' key to library_translations.json scores section. Kept 'Low-Medium' for backward compatibility. Also added 'Conditional': 'Condicional' and 'Very Slow': 'Muy Lenta' for edge cases.",
+      "files_changed": ["/app/backend/prism_interpretation_v1/library_translations.json"]
+    }
+  }
+}
