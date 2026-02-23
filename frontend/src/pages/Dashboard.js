@@ -24,16 +24,14 @@ export default function Dashboard() {
 
   const loadData = async (celebToggle) => {
     try {
-      const [prof, matches, pend, daily] = await Promise.all([
+      const [prof, matches, pend] = await Promise.all([
         api.getMyProfile(),
         api.discover({ mode: user?.primary_mode || 'intimacy', limit: 6, show_celebrities: celebToggle || false }),
         api.getPendingConnections(),
-        api.getDailyMatches().catch(() => ({ picks: [] }))
       ]);
       setProfile(prof);
       setDailyMatches(matches);
       setPending(pend);
-      setDailyPicks(daily.picks || []);
     } catch (e) {
       if (e.message?.includes('onboarding')) navigate('/onboarding');
     } finally {
