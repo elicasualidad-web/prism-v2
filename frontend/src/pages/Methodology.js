@@ -344,7 +344,7 @@ export default function Methodology() {
             <p>The engine is deterministic. The language is deliberately <strong>probabilistic</strong>. Structure carries behavior. The person retains agency.</p>
             <div className="grid md:grid-cols-2 gap-3">
               <div className="bg-[#7ED321]/10 border border-[#7ED321]/20 rounded-xl p-4">
-                <p className="text-xs font-medium text-[#2D2A26] mb-2">Prism says</p>
+                <p className="text-xs font-medium text-[#2D2A26] mb-2">{t('methodology.prism_says')}</p>
                 <ul className="space-y-1 text-xs">
                   <li>"Under pressure, contains emotion through structure."</li>
                   <li>"Charge is high but the container is thin."</li>
