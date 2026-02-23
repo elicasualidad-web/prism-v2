@@ -24,6 +24,28 @@ with open(_dir / "rules_human.json") as f:
 with open(_dir / "templates_human.json") as f:
     _TMPL = json.load(f)["templates"]
 
+# Load library translations
+_lib_translations = {}
+_lib_trans_path = _dir / "library_translations.json"
+if _lib_trans_path.exists():
+    with open(_lib_trans_path, encoding="utf-8") as f:
+        _lib_translations = json.load(f)
+
+
+def _get_lib(lang: str = "en") -> dict:
+    """Return library merged with language translations. Falls back to English."""
+    if lang == "en" or lang not in _lib_translations:
+        return _LIB
+    import copy
+    trans = _lib_translations[lang]
+    lib = copy.deepcopy(_LIB)
+    for section_key, section_val in trans.items():
+        if section_key in ("charge_resilience", "scores"):
+            continue  # handled separately
+        if section_key in lib and isinstance(section_val, dict):
+            lib[section_key].update(section_val)
+    return lib
+
 
 # ─── DETERMINISTIC HASH ───
 
