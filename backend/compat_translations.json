@@ -1395,5 +1395,23 @@
         ]
       }
     }
+  },
+  "en": {
+    "honest": {
+      "heat_held": "There's real heat here — and enough underneath to hold it.",
+      "energy_no_ground": "The energy between",
+      "pull_structure": "This could be the real thing.",
+      "friction_no_repair": "There's tension between",
+      "high_similarity": "understand each other easily",
+      "solid_quiet": "solid but quiet",
+      "ground_no_spark": "The foundation is there. The spark isn't.",
+      "power_imbalance": "One of you is carrying more than the other.",
+      "fallback": "This could work. There's enough here."
+    },
+    "power_dynamic": {
+      "even": "Even. Neither person dominates.",
+      "slight": "Slight tilt.",
+      "uneven": "Uneven. One person likely"
+    }
   }
 }
