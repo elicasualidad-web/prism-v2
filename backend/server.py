@@ -2680,7 +2680,10 @@ async def get_invite(invite_id: str, lang: str = "en"):
             report["loop_stress"] = _ct(lang, "loop_stress", loop_type, report.get("loop_stress", ""))
             report["flow_steps"] = _ct(lang, "loop_flows", loop_type, None)
         if report.get("honest_truth"):
-            report["honest_truth"] = _translate_honest(report["honest_truth"], lang)
+            inviter_name = invite.get("inviter_name", "")
+            ghost_name = invite.get("ghost_name", "")
+            translated_ht = _translate_honest(report["honest_truth"], lang)
+            report["honest_truth"] = translated_ht.replace("{A}", inviter_name).replace("{B}", ghost_name)
         if report.get("power_dynamic"):
             report["power_dynamic"] = _translate_power(report["power_dynamic"], lang)
         # Mechanics value labels
