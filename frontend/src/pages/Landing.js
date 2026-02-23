@@ -145,8 +145,8 @@ export default function Landing() {
           <div className="grid md:grid-cols-2 gap-4">
             <LensExplorer />
             <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-5">
-              <p className="text-xs font-medium text-[#2D2A26] mb-1">The Deeper Pattern</p>
-              <p className="text-[10px] text-[#8C8882] mb-4">What shows up when the engine looks closer.</p>
+              <p className="text-xs font-medium text-[#2D2A26] mb-1">{t('landing.deeper_pattern')}</p>
+              <p className="text-[10px] text-[#8C8882] mb-4">{t('landing.deeper_subtitle')}</p>
 
               <div className="space-y-4">
                 {/* How you're built */}
