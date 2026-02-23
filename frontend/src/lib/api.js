@@ -38,7 +38,7 @@ export const api = {
   },
 
   // Compatibility
-  getCompatibility: (userId) => request(`/compatibility/${userId}`),
+  getCompatibility: (userId, lang) => request(`/compatibility/${userId}${lang ? `?lang=${lang}` : ''}`),
 
   // Snapshots
   createSnapshot: (targetUserId) => request('/snapshots/create', { method: 'POST', body: JSON.stringify({ target_user_id: targetUserId }) }),
