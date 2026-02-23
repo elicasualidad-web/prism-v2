@@ -1,0 +1,10 @@
+{
+  "nav": { "home": "ホーム", "discover": "発見", "compass": "コンパス", "circles": "サークル", "messages": "メッセージ", "settings": "設定" },
+  "landing": { "tagline": "二人が実際にどう機能するかを見る", "subtitle": "火花の裏にあるダイナミクス — ヴェーダ占星術の幾何学に根ざして。", "cta": "あなたのダイナミクスを見る", "login": "ログイン", "invite_only": "招待制", "deeper_pattern": "深層パターン", "deeper_subtitle": "エンジンが深く見たとき、何が現れるか。" },
+  "discover": { "title": "発見", "subtitle": "あなたの神経系に合う人は誰か。", "connect": "つながる", "connect_to_unlock": "接続するとフルパターンが解除されます" },
+  "compass": { "title": "コンパス", "subtitle": "あなたの関係フィールド。人をクリックして力を見る。", "baseline": "ベースライン", "under_stress": "ストレス下" },
+  "settings": { "title": "設定", "voice_tone": "声のトーン", "tone_soft": "ソフト", "tone_direct": "ダイレクト", "tone_brutal": "率直", "save": "保存", "sign_out": "ログアウト" },
+  "indices": { "attraction": "引力", "friction": "摩擦", "stability": "安定性", "reconnection": "再接続", "similarity": "類似性", "balance": "バランス", "alignment": "整合性", "charge": "チャージ", "resilience": "回復力" },
+  "lenses": { "closeness": "親密さ", "friendship": "友情", "build": "共に築く" },
+  "common": { "back": "戻る", "close": "閉じる", "save": "保存", "cancel": "キャンセル", "send": "送信", "loading": "読み込み中..." }
+}
