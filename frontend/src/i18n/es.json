@@ -17,8 +17,23 @@
     "dimensions": "Cada dinámica se mide en 9 dimensiones, 3 lentes conductuales, y una capa estructural más profunda.",
     "the_13_dynamics": "Las 13 Dinámicas",
     "dynamics_subtitle": "Un vocabulario compartido para cómo las relaciones tienden a moverse.",
+    "how_computed": "Cómo funciona el motor",
     "deeper_pattern": "El Patrón Profundo",
-    "deeper_subtitle": "Lo que aparece cuando el motor mira más de cerca."
+    "deeper_subtitle": "Lo que aparece cuando el motor mira más de cerca.",
+    "pipeline": {
+      "step1_title": "Entran tus datos de nacimiento",
+      "step1_desc": "Fecha, hora, coordenadas. Cifrados en el momento en que los ingresas. Nunca los vemos, almacenamos legibles, ni los compartimos.",
+      "step2_title": "Se computan dos cartas",
+      "step2_desc": "Swiss Ephemeris traza tu cielo — el mismo motor que usa la NASA. Zodíaco sidéreo, ayanamsa Lahiri. D1 para personalidad, D9 para profundidad.",
+      "step3_title": "Se extraen 9 fuerzas",
+      "step3_desc": "Cada planeta recibe una puntuación de fuerza (0-100) según su posición, comodidad y lo que otros planetas le hacen.",
+      "step4_title": "Tu firma estructural se forma",
+      "step4_desc": "Cuánto fuego, tierra, aire, agua llevas. Si tu impulso coincide con tu contención. La forma de tu sistema interno.",
+      "step5_title": "9 índices revelan la dinámica",
+      "step5_desc": "Atracción, Fricción, Estabilidad, Reconexión, Similitud, Equilibrio, Alineación, Carga, Resiliencia. Cada uno mide algo que los demás no pueden.",
+      "step6_title": "El patrón recibe un nombre",
+      "step6_desc": "13 arquetipos de relación. 8 bucles de conflicto. 4 estilos de apego. Descripciones de mecanismos con conciencia de carta. Una verdad honesta por pareja."
+    }
   },
   "discover": {
     "title": "Descubrir",
@@ -207,11 +222,23 @@
     "recovery": "Recuperación"
   },
   "emotions": {
-    "joy": "alegría", "trust": "confianza", "fear": "miedo", "surprise": "sorpresa",
-    "sadness": "tristeza", "disgust": "asco", "anger": "enojo", "anticipation": "anticipación",
+    "joy": "alegría",
+    "trust": "confianza",
+    "fear": "miedo",
+    "surprise": "sorpresa",
+    "sadness": "tristeza",
+    "disgust": "asco",
+    "anger": "enojo",
+    "anticipation": "anticipación",
     "dyads": {
-      "love": "amor", "submission": "sumisión", "awe": "asombro", "disapproval": "desaprobación",
-      "remorse": "remordimiento", "contempt": "desprecio", "aggressiveness": "agresividad", "optimism": "optimismo"
+      "love": "amor",
+      "submission": "sumisión",
+      "awe": "asombro",
+      "disapproval": "desaprobación",
+      "remorse": "remordimiento",
+      "contempt": "desprecio",
+      "aggressiveness": "agresividad",
+      "optimism": "optimismo"
     },
     "feels_like": "Se siente como",
     "grounded_in": "arraigado en",
@@ -323,9 +350,19 @@
       "high": "Vincula rápido, quiere profundidad emocional, se siente atraído/a por la vulnerabilidad.",
       "low": "Necesita espacio, se abre lentamente, protege su mundo interior.",
       "used_for": "Con quién te sientes seguro/a para profundizar",
-      "range_low": "Espacio", "range_mid": "Equilibrado", "range_high": "Profundidad",
-      "ex_high": ["Prefiero tiempo 1:1 antes que reuniones grupales.", "Me vinculo a través de la vulnerabilidad.", "Me siento distante si todo queda en la superficie."],
-      "ex_low": ["Necesito tiempo a solas para recargar después de la cercanía.", "Expreso cuidado a través de acciones, no palabras.", "Demasiado, demasiado rápido me hace retroceder."]
+      "range_low": "Espacio",
+      "range_mid": "Equilibrado",
+      "range_high": "Profundidad",
+      "ex_high": [
+        "Prefiero tiempo 1:1 antes que reuniones grupales.",
+        "Me vinculo a través de la vulnerabilidad.",
+        "Me siento distante si todo queda en la superficie."
+      ],
+      "ex_low": [
+        "Necesito tiempo a solas para recargar después de la cercanía.",
+        "Expreso cuidado a través de acciones, no palabras.",
+        "Demasiado, demasiado rápido me hace retroceder."
+      ]
     },
     "friendship": {
       "name": "Amistad",
@@ -334,9 +371,19 @@
       "high": "Se calienta rápido, socialmente fluido, crea empatía fácilmente.",
       "low": "Selectivo con la energía, lento para confiar, pocos pero más profundos.",
       "used_for": "Con quién disfrutarás pasar tiempo de verdad",
-      "range_low": "Selectivo", "range_mid": "Equilibrado", "range_high": "Abierto",
-      "ex_high": ["Hago amigos fácilmente en nuevos entornos.", "Disfruto planes sueltos y espontáneos.", "Me energizo con las personas."],
-      "ex_low": ["Mi círculo íntimo es pequeño e intencional.", "Tardo meses en confiar de verdad en alguien.", "Prefiero calidad de tiempo sobre frecuencia social."]
+      "range_low": "Selectivo",
+      "range_mid": "Equilibrado",
+      "range_high": "Abierto",
+      "ex_high": [
+        "Hago amigos fácilmente en nuevos entornos.",
+        "Disfruto planes sueltos y espontáneos.",
+        "Me energizo con las personas."
+      ],
+      "ex_low": [
+        "Mi círculo íntimo es pequeño e intencional.",
+        "Tardo meses en confiar de verdad en alguien.",
+        "Prefiero calidad de tiempo sobre frecuencia social."
+      ]
     },
     "build": {
       "name": "Construir",
@@ -345,47 +392,41 @@
       "high": "Jugador/a de equipo natural, co-crea bien, comparte la carga.",
       "low": "Prefiere la ejecución en solitario, necesita separación de roles clara.",
       "used_for": "Con quién puedes realmente construir algo",
-      "range_low": "Solo", "range_mid": "Flexible", "range_high": "Equipo",
-      "ex_high": ["Me potencio en proyectos y metas compartidas.", "Delego naturalmente y confío en el equipo.", "La colaboración me da energía."],
-      "ex_low": ["Hago mi mejor trabajo solo/a.", "Necesito propiedad y límites claros.", "Las decisiones grupales me ralentizan."]
-    }
-  },
-  "landing": {
-    "tagline": "Mira cómo realmente funcionan juntos",
-    "subtitle": "La dinámica debajo de la chispa — enraizada en geometría astrológica védica.",
-    "cta": "Ver Tu Dinámica",
-    "login": "Iniciar Sesión",
-    "invite_only": "Solo por invitación",
-    "what_prism_reads": "Lo Que Prism Lee",
-    "dimensions": "Cada dinámica se mide en 9 dimensiones, 3 lentes conductuales, y una capa estructural más profunda.",
-    "the_13_dynamics": "Las 13 Dinámicas",
-    "dynamics_subtitle": "Un vocabulario compartido para cómo las relaciones tienden a moverse.",
-    "how_computed": "Cómo funciona el motor",
-    "deeper_pattern": "El Patrón Profundo",
-    "deeper_subtitle": "Lo que aparece cuando el motor mira más de cerca.",
-    "pipeline": {
-      "step1_title": "Entran tus datos de nacimiento",
-      "step1_desc": "Fecha, hora, coordenadas. Cifrados en el momento en que los ingresas. Nunca los vemos, almacenamos legibles, ni los compartimos.",
-      "step2_title": "Se computan dos cartas",
-      "step2_desc": "Swiss Ephemeris traza tu cielo — el mismo motor que usa la NASA. Zodíaco sidéreo, ayanamsa Lahiri. D1 para personalidad, D9 para profundidad.",
-      "step3_title": "Se extraen 9 fuerzas",
-      "step3_desc": "Cada planeta recibe una puntuación de fuerza (0-100) según su posición, comodidad y lo que otros planetas le hacen.",
-      "step4_title": "Tu firma estructural se forma",
-      "step4_desc": "Cuánto fuego, tierra, aire, agua llevas. Si tu impulso coincide con tu contención. La forma de tu sistema interno.",
-      "step5_title": "9 índices revelan la dinámica",
-      "step5_desc": "Atracción, Fricción, Estabilidad, Reconexión, Similitud, Equilibrio, Alineación, Carga, Resiliencia. Cada uno mide algo que los demás no pueden.",
-      "step6_title": "El patrón recibe un nombre",
-      "step6_desc": "13 arquetipos de relación. 8 bucles de conflicto. 4 estilos de apego. Descripciones de mecanismos con conciencia de carta. Una verdad honesta por pareja."
+      "range_low": "Solo",
+      "range_mid": "Flexible",
+      "range_high": "Equipo",
+      "ex_high": [
+        "Me potencio en proyectos y metas compartidas.",
+        "Delego naturalmente y confío en el equipo.",
+        "La colaboración me da energía."
+      ],
+      "ex_low": [
+        "Hago mi mejor trabajo solo/a.",
+        "Necesito propiedad y límites claros.",
+        "Las decisiones grupales me ralentizan."
+      ]
     }
   },
   "landing_ext": {
-    "login_form": { "sign_in": "Iniciar Sesión", "email": "Correo", "password": "Contraseña", "email_placeholder": "@usuario o correo", "password_placeholder": "Ingresar contraseña", "signing_in": "Iniciando..." },
+    "login_form": {
+      "sign_in": "Iniciar Sesión",
+      "email": "Correo",
+      "password": "Contraseña",
+      "email_placeholder": "@usuario o correo",
+      "password_placeholder": "Ingresar contraseña",
+      "signing_in": "Iniciando..."
+    },
     "how_it_works": "Cómo Funciona",
     "how_it_works_flow": "Tus datos de nacimiento → tu perfil → tu dinámica con cualquiera",
     "hide_technical": "Ocultar detalles técnicos",
     "how_computed_short": "Cómo se computa",
     "computed_from": "Calculado a partir de",
-    "snapshot": { "your_dynamic": "Tu Instantánea Dinámica", "celebrity": "Dinámica de Celebridades", "illustrative": "Ejemplo ilustrativo", "sign_in": "Inicia sesión para ver tu dinámica." },
+    "snapshot": {
+      "your_dynamic": "Tu Instantánea Dinámica",
+      "celebrity": "Dinámica de Celebridades",
+      "illustrative": "Ejemplo ilustrativo",
+      "sign_in": "Inicia sesión para ver tu dinámica."
+    },
     "deeper": {
       "how_built": "Cómo estás construido/a",
       "can_hold": "¿Puede sostenerse?",
@@ -405,31 +446,236 @@
     "see_dynamic": "Ver Tu Dinámica",
     "footer": "Prism — Claridad relacional, antes de necesitarla",
     "indices": {
-      "Attraction": { "what": "Qué tan fuerte es la atracción", "how": "Resonancia Venus↔Marte + alineación emocional Luna", "reads": "Alto = magnético. Bajo = amistoso pero plano." },
-      "Friction": { "what": "Con qué facilidad se provocan mutuamente", "how": "Divergencia ponderada en las 9 fuerzas planetarias", "reads": "Alto = dinámica reactiva. Bajo = fluido pero posiblemente evasivo." },
-      "Stability": { "what": "Qué tan estable se siente la conexión", "how": "Superposición estructural de Saturno + similitud del patrón", "reads": "Alto = suelo sólido. Bajo = emocionante pero inestable." },
-      "Reconnection": { "what": "Qué tan bien se recuperan después del conflicto", "how": "Alineación Luna + Mercurio + Júpiter", "reads": "Alto = siempre vuelven. Bajo = las heridas persisten." },
-      "Similarity": { "what": "Qué tan similares son sus patrones internos", "how": "Correlación de Pearson de vectores de fuerza de 9 planetas", "reads": "Alto = espejos. Bajo = complementarios o ajenos." },
-      "Balance": { "what": "Si la dinámica se siente equitativa", "how": "Asimetría total de fuerzas entre ambas personas", "reads": "Alto desequilibrio = una persona carga más." },
-      "Alignment": { "what": "¿Quieren el mismo futuro?", "how": "Concordancia Sol + Júpiter + Saturno + Ketu", "reads": "Alto = misma dirección. Bajo = caminos divergentes." },
-      "Charge": { "what": "Cuánta carga energética se genera entre ustedes", "how": "Amplificación Marte↔Marte + Venus↔Marte + Rahu↔Venus + polaridad elemental", "reads": "Alto = eléctrico, inmediato. Bajo = química silenciosa." },
-      "Resilience": { "what": "Cuánta presión puede sostener antes de romperse", "how": "Profundidad Saturno + profundidad Luna + absorción de fricción + alineación Ketu", "reads": "Alto = resiliente bajo estrés. Bajo = se rompe al ser probado." }
+      "Attraction": {
+        "what": "Qué tan fuerte es la atracción",
+        "how": "Resonancia Venus↔Marte + alineación emocional Luna",
+        "reads": "Alto = magnético. Bajo = amistoso pero plano."
+      },
+      "Friction": {
+        "what": "Con qué facilidad se provocan mutuamente",
+        "how": "Divergencia ponderada en las 9 fuerzas planetarias",
+        "reads": "Alto = dinámica reactiva. Bajo = fluido pero posiblemente evasivo."
+      },
+      "Stability": {
+        "what": "Qué tan estable se siente la conexión",
+        "how": "Superposición estructural de Saturno + similitud del patrón",
+        "reads": "Alto = suelo sólido. Bajo = emocionante pero inestable."
+      },
+      "Reconnection": {
+        "what": "Qué tan bien se recuperan después del conflicto",
+        "how": "Alineación Luna + Mercurio + Júpiter",
+        "reads": "Alto = siempre vuelven. Bajo = las heridas persisten."
+      },
+      "Similarity": {
+        "what": "Qué tan similares son sus patrones internos",
+        "how": "Correlación de Pearson de vectores de fuerza de 9 planetas",
+        "reads": "Alto = espejos. Bajo = complementarios o ajenos."
+      },
+      "Balance": {
+        "what": "Si la dinámica se siente equitativa",
+        "how": "Asimetría total de fuerzas entre ambas personas",
+        "reads": "Alto desequilibrio = una persona carga más."
+      },
+      "Alignment": {
+        "what": "¿Quieren el mismo futuro?",
+        "how": "Concordancia Sol + Júpiter + Saturno + Ketu",
+        "reads": "Alto = misma dirección. Bajo = caminos divergentes."
+      },
+      "Charge": {
+        "what": "Cuánta carga energética se genera entre ustedes",
+        "how": "Amplificación Marte↔Marte + Venus↔Marte + Rahu↔Venus + polaridad elemental",
+        "reads": "Alto = eléctrico, inmediato. Bajo = química silenciosa."
+      },
+      "Resilience": {
+        "what": "Cuánta presión puede sostener antes de romperse",
+        "how": "Profundidad Saturno + profundidad Luna + absorción de fricción + alineación Ketu",
+        "reads": "Alto = resiliente bajo estrés. Bajo = se rompe al ser probado."
+      }
     }
   },
   "dynamics": {
-    "Steady Heat": { "essence": "La atracción es real — y también lo es la base.", "feels": "Vivo y con los pies en la tierra al mismo tiempo.", "watch": ["Darlo por sentado", "Dejar que el esfuerzo se desvanezca"], "tips": ["Mantener pequeños rituales", "Atender la tensión pronto"], "prompt": "¿Qué nos mantiene estables cuando la vida se complica?" },
-    "Same Rhythm": { "essence": "Se mueven por el mundo de maneras similares.", "feels": "Pocas explicaciones necesarias. Simplemente encaja.", "watch": ["Evitación compartida", "La comodidad reemplaza el crecimiento"], "tips": ["Introducir novedad intencionalmente", "Dejar que uno disrumpa el patrón"], "prompt": "¿Dónde somos demasiado similares?" },
-    "Built Over Time": { "essence": "No intenso al principio — pero sigue de pie después.", "feels": "Confiable. Silencioso. Duradero.", "watch": ["La rutina se vuelve automática", "Evitar nueva energía"], "tips": ["Planear pequeñas aventuras", "Crear momentos de crecimiento intencional"], "prompt": "¿Qué nos expandiría ahora mismo?" },
-    "High Heat": { "essence": "Lo sientes todo con esta persona.", "feels": "Magnético. Eléctrico. De movimiento rápido.", "watch": ["Bucles de escalada", "Agotamiento por intensidad"], "tips": ["Crear espacio de enfriamiento", "Separar calor de profundidad"], "prompt": "¿Cómo nos calmamos bien?" },
-    "Feels Natural": { "essence": "Nada forzado. Nada actuado.", "feels": "Seguro sin esfuerzo. Cómodo y amable.", "watch": ["Evitar temas difíciles", "La paz reemplaza la honestidad"], "tips": ["Sacar pequeñas tensiones pronto", "Practicar la vulnerabilidad deliberadamente"], "prompt": "¿Qué no hemos dicho aún?" },
-    "Uneven Ground": { "essence": "La atracción está — pero se inclina.", "feels": "Una persona carga más. La dinámica se inclina.", "watch": ["Resentimiento silencioso", "Roles fijos formándose"], "tips": ["Rotar la iniciativa", "Verificar la carga emocional abiertamente"], "prompt": "¿Se siente equitativo para ambos?" },
-    "Curious Together": { "essence": "No se entienden del todo — y eso es el atractivo.", "feels": "Emocionante. Exploratorio. Aún sin definir.", "watch": ["Derivar sin claridad", "Evitar la definición"], "tips": ["Tener la conversación '¿qué es esto?'", "Acordar el ritmo"], "prompt": "¿En qué nos estamos convirtiendo?" },
-    "We Find Our Way Back": { "essence": "Se rompe — y lo arreglan. Cada vez.", "feels": "Resiliente. Siempre se reconectan.", "watch": ["Repetir la misma pelea", "Agotamiento por ciclos"], "tips": ["Interrumpir patrones pronto", "Enfocarse en prevenir, no solo reparar"], "prompt": "¿Qué nos sigue haciendo volver?" },
-    "Side by Side": { "essence": "Cómodos juntos. Sin consumirse.", "feels": "Compatible. Calmado. Funcional.", "watch": ["Distancia emocional", "Coexistencia sobre conexión"], "tips": ["Programar cercanía intencional", "Profundizar experiencias compartidas"], "prompt": "¿Realmente nos estamos conectando?" },
-    "Dreamer & Doer": { "essence": "Avanzan hacia el mismo futuro — de maneras diferentes.", "feels": "Construyendo juntos. Dirección clara.", "watch": ["Los roles se vuelven fijos", "Uno lidera demasiado tiempo"], "tips": ["Rotar la iniciativa", "Celebrar ambas contribuciones"], "prompt": "¿Qué estamos construyendo ahora mismo?" },
-    "Tension Loop": { "essence": "La misma conversación sigue circulando.", "feels": "Atracción mezclada con inestabilidad.", "watch": ["Escalada sin resolución", "Enmarcarse como opositores"], "tips": ["Pausar antes de reaccionar", "Buscar perspectiva si es necesario"], "prompt": "¿Qué estamos repitiendo?" },
-    "We Grow Each Other": { "essence": "Incómodo — de una manera que te hace mejor.", "feels": "Estimulante. Expansivo. Vivo.", "watch": ["El crecimiento se vuelve agotador", "Desajuste de ritmo"], "tips": ["Alinear la velocidad", "Equilibrar desafío con descanso"], "prompt": "¿Es este crecimiento mutuo?" },
-    "Handle with Care": { "essence": "Hermoso — si eres honesto/a con él.", "feels": "Ligero. Armonioso. Gentil.", "watch": ["Evitar conversaciones difíciles", "Armonía superficial"], "tips": ["Permitir pequeños desacuerdos", "Hablar antes de que la tensión se acumule"], "prompt": "¿Qué estamos protegiendo al quedarnos callados?" }
+    "Steady Heat": {
+      "essence": "La atracción es real — y también lo es la base.",
+      "feels": "Vivo y con los pies en la tierra al mismo tiempo.",
+      "watch": [
+        "Darlo por sentado",
+        "Dejar que el esfuerzo se desvanezca"
+      ],
+      "tips": [
+        "Mantener pequeños rituales",
+        "Atender la tensión pronto"
+      ],
+      "prompt": "¿Qué nos mantiene estables cuando la vida se complica?",
+      "name": "Calor Constante"
+    },
+    "Same Rhythm": {
+      "essence": "Se mueven por el mundo de maneras similares.",
+      "feels": "Pocas explicaciones necesarias. Simplemente encaja.",
+      "watch": [
+        "Evitación compartida",
+        "La comodidad reemplaza el crecimiento"
+      ],
+      "tips": [
+        "Introducir novedad intencionalmente",
+        "Dejar que uno disrumpa el patrón"
+      ],
+      "prompt": "¿Dónde somos demasiado similares?",
+      "name": "Mismo Ritmo"
+    },
+    "Built Over Time": {
+      "essence": "No intenso al principio — pero sigue de pie después.",
+      "feels": "Confiable. Silencioso. Duradero.",
+      "watch": [
+        "La rutina se vuelve automática",
+        "Evitar nueva energía"
+      ],
+      "tips": [
+        "Planear pequeñas aventuras",
+        "Crear momentos de crecimiento intencional"
+      ],
+      "prompt": "¿Qué nos expandiría ahora mismo?",
+      "name": "Construido con el Tiempo"
+    },
+    "High Heat": {
+      "essence": "Lo sientes todo con esta persona.",
+      "feels": "Magnético. Eléctrico. De movimiento rápido.",
+      "watch": [
+        "Bucles de escalada",
+        "Agotamiento por intensidad"
+      ],
+      "tips": [
+        "Crear espacio de enfriamiento",
+        "Separar calor de profundidad"
+      ],
+      "prompt": "¿Cómo nos calmamos bien?",
+      "name": "Alta Intensidad"
+    },
+    "Feels Natural": {
+      "essence": "Nada forzado. Nada actuado.",
+      "feels": "Seguro sin esfuerzo. Cómodo y amable.",
+      "watch": [
+        "Evitar temas difíciles",
+        "La paz reemplaza la honestidad"
+      ],
+      "tips": [
+        "Sacar pequeñas tensiones pronto",
+        "Practicar la vulnerabilidad deliberadamente"
+      ],
+      "prompt": "¿Qué no hemos dicho aún?",
+      "name": "Se Siente Natural"
+    },
+    "Uneven Ground": {
+      "essence": "La atracción está — pero se inclina.",
+      "feels": "Una persona carga más. La dinámica se inclina.",
+      "watch": [
+        "Resentimiento silencioso",
+        "Roles fijos formándose"
+      ],
+      "tips": [
+        "Rotar la iniciativa",
+        "Verificar la carga emocional abiertamente"
+      ],
+      "prompt": "¿Se siente equitativo para ambos?",
+      "name": "Terreno Desigual"
+    },
+    "Curious Together": {
+      "essence": "No se entienden del todo — y eso es el atractivo.",
+      "feels": "Emocionante. Exploratorio. Aún sin definir.",
+      "watch": [
+        "Derivar sin claridad",
+        "Evitar la definición"
+      ],
+      "tips": [
+        "Tener la conversación '¿qué es esto?'",
+        "Acordar el ritmo"
+      ],
+      "prompt": "¿En qué nos estamos convirtiendo?",
+      "name": "Curiosos Juntos"
+    },
+    "We Find Our Way Back": {
+      "essence": "Se rompe — y lo arreglan. Cada vez.",
+      "feels": "Resiliente. Siempre se reconectan.",
+      "watch": [
+        "Repetir la misma pelea",
+        "Agotamiento por ciclos"
+      ],
+      "tips": [
+        "Interrumpir patrones pronto",
+        "Enfocarse en prevenir, no solo reparar"
+      ],
+      "prompt": "¿Qué nos sigue haciendo volver?",
+      "name": "Siempre Volvemos"
+    },
+    "Side by Side": {
+      "essence": "Cómodos juntos. Sin consumirse.",
+      "feels": "Compatible. Calmado. Funcional.",
+      "watch": [
+        "Distancia emocional",
+        "Coexistencia sobre conexión"
+      ],
+      "tips": [
+        "Programar cercanía intencional",
+        "Profundizar experiencias compartidas"
+      ],
+      "prompt": "¿Realmente nos estamos conectando?",
+      "name": "Lado a Lado"
+    },
+    "Dreamer & Doer": {
+      "essence": "Avanzan hacia el mismo futuro — de maneras diferentes.",
+      "feels": "Construyendo juntos. Dirección clara.",
+      "watch": [
+        "Los roles se vuelven fijos",
+        "Uno lidera demasiado tiempo"
+      ],
+      "tips": [
+        "Rotar la iniciativa",
+        "Celebrar ambas contribuciones"
+      ],
+      "prompt": "¿Qué estamos construyendo ahora mismo?",
+      "name": "Soñador y Hacedor"
+    },
+    "Tension Loop": {
+      "essence": "La misma conversación sigue circulando.",
+      "feels": "Atracción mezclada con inestabilidad.",
+      "watch": [
+        "Escalada sin resolución",
+        "Enmarcarse como opositores"
+      ],
+      "tips": [
+        "Pausar antes de reaccionar",
+        "Buscar perspectiva si es necesario"
+      ],
+      "prompt": "¿Qué estamos repitiendo?",
+      "name": "Bucle de Tensión"
+    },
+    "We Grow Each Other": {
+      "essence": "Incómodo — de una manera que te hace mejor.",
+      "feels": "Estimulante. Expansivo. Vivo.",
+      "watch": [
+        "El crecimiento se vuelve agotador",
+        "Desajuste de ritmo"
+      ],
+      "tips": [
+        "Alinear la velocidad",
+        "Equilibrar desafío con descanso"
+      ],
+      "prompt": "¿Es este crecimiento mutuo?",
+      "name": "Nos Hacemos Crecer"
+    },
+    "Handle with Care": {
+      "essence": "Hermoso — si eres honesto/a con él.",
+      "feels": "Ligero. Armonioso. Gentil.",
+      "watch": [
+        "Evitar conversaciones difíciles",
+        "Armonía superficial"
+      ],
+      "tips": [
+        "Permitir pequeños desacuerdos",
+        "Hablar antes de que la tensión se acumule"
+      ],
+      "prompt": "¿Qué estamos protegiendo al quedarnos callados?",
+      "name": "Manejar con Cuidado"
+    }
   },
   "methodology": {
     "back": "Atrás",
@@ -441,7 +687,13 @@
     "core_text2": "Esto no es 'los planetas causan comportamiento.' Es: 'la configuración astronómica al nacer se correlaciona con un conjunto determinístico de vectores de fuerza de comportamiento.'",
     "core_text3": "Prism extrae estos vectores, los normaliza en valores de fuerza 0-100, computa firmas estructurales y ejecuta matemáticas de compatibilidad de 9 índices. La astrología es la capa de entrada. La salida es mecánica pura.",
     "not_do_label": "Lo Que Prism NO Hace",
-    "not_do": ["Predecir el futuro o eventos específicos", "Usar IA, aprendizaje automático o algoritmos adaptativos", "Generar horóscopos, lecturas diarias o consejos místicos", "Aprender del comportamiento del usuario o ajustar pesos dinámicamente", "Exponer datos de nacimiento sin procesar a nadie — jamás"],
+    "not_do": [
+      "Predecir el futuro o eventos específicos",
+      "Usar IA, aprendizaje automático o algoritmos adaptativos",
+      "Generar horóscopos, lecturas diarias o consejos místicos",
+      "Aprender del comportamiento del usuario o ajustar pesos dinámicamente",
+      "Exponer datos de nacimiento sin procesar a nadie — jamás"
+    ],
     "pipeline_title": "El Pipeline de 9 Capas",
     "layer1": "Capa 1 — Computación de Carta",
     "layer2": "Capa 2 — Motor de Fuerza Planetaria",
