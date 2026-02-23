@@ -134,7 +134,7 @@ export default function Settings() {
 
           {/* Display name */}
           <div>
-            <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">{{T_DN}}</Label>
+            <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">{t("settings.display_name")}</Label>
             <Input value={displayName} onChange={e => setDisplayName(e.target.value)} className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg" />
           </div>
 
