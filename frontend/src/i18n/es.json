@@ -169,7 +169,12 @@
   },
   "match_profile": {
     "when_struggles": "Cuando tiene dificultades",
-    "how_to_keep_healthy": "Cómo mantenerlo saludable"
+    "how_to_keep_healthy": "Cómo mantenerlo saludable",
+    "your_dynamic_now": "Tu dinámica ahora",
+    "ease": "Facilidad",
+    "growth": "Crecimiento",
+    "stability": "Estabilidad",
+    "what_this_feels_like": "Cómo se siente esto"
   },
   "report": {
     "full_report": "Reporte Completo",

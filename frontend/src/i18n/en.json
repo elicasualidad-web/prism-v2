@@ -236,7 +236,12 @@
   },
   "match_profile": {
     "when_struggles": "When it struggles",
-    "how_to_keep_healthy": "How to keep it healthy"
+    "how_to_keep_healthy": "How to keep it healthy",
+    "your_dynamic_now": "Your dynamic right now",
+    "ease": "Ease",
+    "growth": "Growth",
+    "stability": "Stability",
+    "what_this_feels_like": "What this feels like"
   },
   "report": {
     "full_report": "Full Report",
