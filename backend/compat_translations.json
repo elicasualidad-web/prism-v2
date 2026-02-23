@@ -114,11 +114,94 @@
       },
       "We Grow Each Other": {
         "tagline": "Esto no es fácil. Por eso cambia.",
-        "description": "Las parejas de Nos Hacemos Crecer se desafían mutuamente. La incomodidad es el mecanismo de crecimiento."
+        "description": "Las parejas de Nos Hacemos Crecer se desafían mutuamente. La incomodidad es el mecanismo de crecimiento.",
+        "feels_like": "Estimulante. Expansivo. Vivo.",
+        "struggles": ["El crecimiento se vuelve agotador", "El ritmo se siente desajustado"],
+        "healthy": ["Alinear el ritmo de crecimiento", "Construir períodos de descanso", "Hacer la fricción de apoyo, no adversarial"]
       },
       "Handle with Care": {
         "tagline": "Hay algo aquí — pero necesita delicadeza.",
-        "description": "Las parejas de Manejar con Cuidado tienen una dinámica frágil pero real. La clave es la intención."
+        "description": "Las parejas de Manejar con Cuidado tienen una dinámica frágil pero real. La clave es la intención.",
+        "feels_like": "Ligero. Amable. Armonioso.",
+        "struggles": ["Evitar el conflicto enmascara problemas reales", "La paz superficial oculta distancia creciente"],
+        "healthy": ["Permitir pequeñas tensiones", "Hablar pronto, no tarde", "Construir tolerancia al conflicto juntos"]
+      }
+    },
+    "loop_flows": {
+      "pursuer_withdrawer": ["Uno busca cercanía", "El otro se aleja", "La distancia crece", "La búsqueda se intensifica", "El ciclo se repite"],
+      "volatility": ["Pequeño detonante", "Escalada rápida", "Choque intenso", "Recuperación lenta", "La tensión vuelve"],
+      "hot_cold": ["Conexión intensa", "Distancia repentina", "Confusión", "Atracción de regreso", "Se repite"],
+      "high_harmony": ["Flujo suave", "La comodidad se profundiza", "Los bordes se suavizan", "La evitación se esconde", "Riesgo de piloto automático"],
+      "power_strain": ["Uno lidera", "El otro se adapta", "El resentimiento crece", "Fricción silenciosa", "Erupción o retirada"],
+      "mirror_amplification": ["El patrón se activa", "Ambos amplifican", "Los puntos ciegos se alinean", "Nadie interrumpe", "El patrón se profundiza"],
+      "over_structured": ["La rutina se forma", "La seguridad aumenta", "La espontaneidad cae", "La monotonía crece", "El deber reemplaza al deseo"],
+      "low_signal": ["Estado neutral", "Baja activación", "Ninguno tira", "La deriva comienza", "Riesgo de desconexión"]
+    },
+    "match_type_ext": {
+      "Steady Heat": {
+        "feels_like": "Vivo y con los pies en la tierra al mismo tiempo.",
+        "struggles": ["El esfuerzo disminuye lentamente", "La estabilidad se da por sentada"],
+        "healthy": ["Mantener pequeños rituales", "Atender la tensión pronto", "Seguir eligiéndose deliberadamente"]
+      },
+      "Same Rhythm": {
+        "feels_like": "Entendimiento sin mucha explicación.",
+        "struggles": ["Los patrones de evitación se reflejan mutuamente", "El crecimiento se estanca por demasiada similitud"],
+        "healthy": ["Introducir novedad deliberadamente", "Turnarse para liderar", "Invitar contraste suave"]
+      },
+      "Built Over Time": {
+        "feels_like": "Confiable. Silencioso. Duradero.",
+        "struggles": ["La rutina se convierte en piloto automático", "Ninguno inicia nueva energía"],
+        "healthy": ["Planear aventuras compartidas", "Mantener la curiosidad viva", "Agregar pequeños riesgos"]
+      },
+      "High Heat": {
+        "feels_like": "Magnético. Eléctrico. Vivo.",
+        "struggles": ["La escalada reemplaza la resolución", "Una persona se siente abrumada"],
+        "healthy": ["Establecer límites pronto", "Calmarse antes de reparar", "No confundir intensidad con profundidad"]
+      },
+      "Feels Natural": {
+        "feels_like": "Cómodo. Amable. Fluido.",
+        "struggles": ["Las conversaciones difíciles quedan sin decirse", "La paz reemplaza la honestidad"],
+        "healthy": ["Practicar pequeños desacuerdos", "Sacar verdades incómodas suavemente", "No evitar la claridad"]
+      },
+      "Uneven Ground": {
+        "feels_like": "Fuerte atracción — pero un lado carga más.",
+        "struggles": ["El resentimiento crece en silencio", "Las decisiones se inclinan repetidamente"],
+        "healthy": ["Nombrar el desequilibrio", "Rotar el liderazgo", "Revisar la carga emocional regularmente"]
+      },
+      "Curious Together": {
+        "feels_like": "Emocionante. Abierto. Indefinido.",
+        "struggles": ["La ambigüedad dura demasiado", "Nadie define el vínculo"],
+        "healthy": ["Tener una conversación definitoria pronto", "Acordar puntos de revisión", "Aclarar expectativas"]
+      },
+      "We Find Our Way Back": {
+        "feels_like": "Resiliente. Siempre se reconectan.",
+        "struggles": ["Los mismos problemas se repiten", "La reparación se vuelve agotadora"],
+        "healthy": ["Prevenir patrones pronto", "Desacelerar la escalada", "Romper los ciclos conscientemente"]
+      },
+      "Side by Side": {
+        "feels_like": "Compañerismo estable. Impulso tranquilo.",
+        "struggles": ["La distancia emocional crece en silencio", "La independencia reemplaza la conexión"],
+        "healthy": ["Programar momentos de encuentro deliberados", "Compartir vulnerabilidad intencionalmente", "Mantenerse emocionalmente comprometidos"]
+      },
+      "Dreamer & Doer": {
+        "feels_like": "Impulso compartido. Dirección clara.",
+        "struggles": ["Los roles se vuelven fijos", "El liderazgo deja de rotar"],
+        "healthy": ["Rotar la iniciativa", "Celebrar ambas contribuciones", "Mantener la asociación equilibrada"]
+      },
+      "Tension Loop": {
+        "feels_like": "Atracción mezclada con inestabilidad.",
+        "struggles": ["Las discusiones escalan de forma predecible", "Empiezan a verse como opositores"],
+        "healthy": ["Pausar antes de escalar", "Buscar perspectiva externa cuando sea necesario", "Construir nuevos patrones intencionalmente"]
+      },
+      "We Grow Each Other": {
+        "feels_like": "Estimulante. Expansivo. Vivo.",
+        "struggles": ["El crecimiento se vuelve agotador", "El ritmo se siente desajustado"],
+        "healthy": ["Alinear el ritmo de crecimiento", "Construir períodos de descanso", "Hacer la fricción de apoyo, no adversarial"]
+      },
+      "Handle with Care": {
+        "feels_like": "Ligero. Amable. Armonioso.",
+        "struggles": ["Evitar el conflicto enmascara problemas reales", "La paz superficial oculta distancia creciente"],
+        "healthy": ["Permitir pequeñas tensiones", "Hablar pronto, no tarde", "Construir tolerancia al conflicto juntos"]
       }
     }
   }
