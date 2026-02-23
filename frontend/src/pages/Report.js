@@ -96,11 +96,11 @@ export default function Report() {
               <div className="flex gap-1">
                 <button onClick={() => setWeatherMode('good')}
                   className={`px-3 py-1 rounded-full text-[10px] font-mono transition-all ${weatherMode === 'good' ? 'bg-[#7ED321] text-[#2D2A26]' : 'bg-[#F4EFE7] text-[#8C8882]'}`}>
-                  When it works
+                  {t('report.when_works')}
                 </button>
                 <button onClick={() => setWeatherMode('stress')}
                   className={`px-3 py-1 rounded-full text-[10px] font-mono transition-all ${weatherMode === 'stress' ? 'bg-[#E10600] text-[#2D2A26]' : 'bg-[#F4EFE7] text-[#8C8882]'}`}>
-                  Under stress
+                  {t('report.under_stress')}
                 </button>
               </div>
             </div>
