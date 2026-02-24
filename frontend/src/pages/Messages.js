@@ -160,7 +160,14 @@ export default function Messages() {
                         </div>
                       )}
                     </div>
-                    <span className="font-medium text-[#2D2A26]">{activeConv.other_user?.display_name}</span>
+                    <span className="font-medium text-[#2D2A26] flex-1">{activeConv.other_user?.display_name}</span>
+                    <button
+                      onClick={() => handleDeleteConversation(conversationId)}
+                      className="p-2 text-[#8C8882] hover:text-[#E40303] transition-colors ml-auto"
+                      title="Remove conversation"
+                    >
+                      <Trash2 className="w-4 h-4" strokeWidth={1.5} />
+                    </button>
                   </>
                 )}
               </div>
