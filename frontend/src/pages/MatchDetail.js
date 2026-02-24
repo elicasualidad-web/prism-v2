@@ -455,17 +455,47 @@ export default function MatchDetail() {
         {activeTab === 'indices' && (
           <section className="py-10" data-testid="index-breakdown">
 
-            {/* ── Synastry Overlay ── */}
-            {data.my_chart && data.target_chart && (
-              <div className="mb-12" data-testid="synastry-overlay">
-                <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-2">{t('match_detail.synastry_title')}</p>
-                <p className="text-xs text-[#8C8882] mb-6">{t('match_detail.synastry_desc')}</p>
-                <SynastryChart
-                  chartA={data.my_chart}
-                  chartB={data.target_chart}
-                  nameA={user?.display_name?.split(' ')[0] || 'You'}
-                  nameB={tu.display_name?.split(' ')[0] || 'Them'}
-                />
+            {/* ── Synastry + Planetary Web side by side ── */}
+            {(data.my_chart || (data.my_forces && data.target_forces)) && (
+              <div className="mb-12 grid md:grid-cols-2 gap-6 items-start" data-testid="chart-section">
+
+                {/* Synastry Wheel */}
+                {data.my_chart && data.target_chart && (
+                  <div>
+                    <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-2">{t('match_detail.synastry_title')}</p>
+                    <p className="text-xs text-[#8C8882] mb-4">{t('match_detail.synastry_desc')}</p>
+                    <SynastryChart
+                      chartA={data.my_chart}
+                      chartB={data.target_chart}
+                      nameA={user?.display_name?.split(' ')[0] || 'You'}
+                      nameB={tu.display_name?.split(' ')[0] || 'Them'}
+                    />
+                  </div>
+                )}
+
+                {/* Planetary Force Web */}
+                {data.my_forces && data.target_forces && (
+                  <div>
+                    <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-2">Planetary Force Web</p>
+                    <p className="text-xs text-[#8C8882] mb-4">
+                      9 planetary forces overlaid — the gap between the two shapes is the structural difference between your systems.
+                    </p>
+                    <CompatibilityRadar
+                      myForces={data.my_forces}
+                      theirForces={data.target_forces}
+                    />
+                    <div className="flex items-center justify-center gap-6 mt-3">
+                      <div className="flex items-center gap-1.5">
+                        <div className="w-3 h-0.5 rounded" style={{ backgroundColor: '#6A00FF' }} />
+                        <span className="text-[9px] font-mono text-[#8C8882]">{user?.display_name?.split(' ')[0] || 'You'}</span>
+                      </div>
+                      <div className="flex items-center gap-1.5">
+                        <div className="w-3 h-0.5 rounded" style={{ backgroundColor: '#E10600' }} />
+                        <span className="text-[9px] font-mono text-[#8C8882]">{tu.display_name?.split(' ')[0] || 'Them'}</span>
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
             )}
 
