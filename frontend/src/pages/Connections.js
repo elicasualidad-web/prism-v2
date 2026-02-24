@@ -381,34 +381,69 @@ export default function Connections() {
 
           {/* Pending tab */}
           <TabsContent value="pending">
-            {pending.length === 0 ? (
+            {pending.length === 0 && outgoing.length === 0 ? (
               <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-12 text-center prism-shadow">
                 <p className="text-[#5C5852]">{t('connections_page.no_pending')}</p>
               </div>
             ) : (
-              <div className="space-y-3">
-                {pending.map(conn => (
-                  <div key={conn.connection_id} className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-5 prism-shadow flex items-center justify-between">
-                    <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-xl overflow-hidden border border-[#EAE5DD]">
-                        {conn.other_user?.picture ? <img src={conn.other_user.picture} alt="" className="w-full h-full object-cover" />
-                          : <div className="w-full h-full bg-[#F4EFE7] flex items-center justify-center text-[#8C8882]">{conn.other_user?.display_name?.charAt(0)}</div>}
-                      </div>
-                      <div>
-                        <p className="font-medium text-[#2D2A26]">{conn.other_user?.display_name}</p>
-                        {conn.message && <p className="text-sm text-[#5C5852] italic">"{conn.message}"</p>}
-                      </div>
-                    </div>
-                    <div className="flex gap-2">
-                      <Button size="sm" onClick={() => handleAccept(conn.connection_id)} className="bg-[#7ED321] text-[#2D2A26] hover:bg-[#7ED321]/80 rounded-lg gap-1">
-                        <Check className="w-4 h-4" strokeWidth={1.5} /> Accept
-                      </Button>
-                      <Button size="sm" variant="outline" onClick={() => handleDecline(conn.connection_id)} className="border-[#EAE5DD] rounded-lg gap-1">
-                        <X className="w-4 h-4" strokeWidth={1.5} />
-                      </Button>
+              <div className="space-y-4">
+                {/* Incoming requests */}
+                {pending.length > 0 && (
+                  <div>
+                    <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-2 px-1">Incoming ({pending.length})</p>
+                    <div className="space-y-3">
+                      {pending.map(conn => (
+                        <div key={conn.connection_id} className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-5 prism-shadow flex items-center justify-between">
+                          <div className="flex items-center gap-4">
+                            <div className="w-12 h-12 rounded-xl overflow-hidden border border-[#EAE5DD]">
+                              {conn.other_user?.picture ? <img src={conn.other_user.picture} alt="" className="w-full h-full object-cover" />
+                                : <div className="w-full h-full bg-[#F4EFE7] flex items-center justify-center text-[#8C8882]">{conn.other_user?.display_name?.charAt(0)}</div>}
+                            </div>
+                            <div>
+                              <p className="font-medium text-[#2D2A26]">{conn.other_user?.display_name}</p>
+                              {conn.message && <p className="text-sm text-[#5C5852] italic">"{conn.message}"</p>}
+                            </div>
+                          </div>
+                          <div className="flex gap-2">
+                            <Button size="sm" onClick={() => handleAccept(conn.connection_id)} className="bg-[#7ED321] text-[#2D2A26] hover:bg-[#7ED321]/80 rounded-lg gap-1">
+                              <Check className="w-4 h-4" strokeWidth={1.5} /> Accept
+                            </Button>
+                            <Button size="sm" variant="outline" onClick={() => handleDecline(conn.connection_id)} className="border-[#EAE5DD] rounded-lg gap-1">
+                              <X className="w-4 h-4" strokeWidth={1.5} />
+                            </Button>
+                          </div>
+                        </div>
+                      ))}
                     </div>
                   </div>
-                ))}
+                )}
+
+                {/* Outgoing requests (cancelable) */}
+                {outgoing.length > 0 && (
+                  <div>
+                    <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-2 px-1">Sent by you ({outgoing.length})</p>
+                    <div className="space-y-3">
+                      {outgoing.map(conn => (
+                        <div key={conn.connection_id} className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-4 prism-shadow flex items-center justify-between">
+                          <div className="flex items-center gap-3">
+                            <div className="w-10 h-10 rounded-xl overflow-hidden border border-[#EAE5DD]">
+                              {conn.other_user?.picture ? <img src={conn.other_user.picture} alt="" className="w-full h-full object-cover" />
+                                : <div className="w-full h-full bg-[#F4EFE7] flex items-center justify-center text-[#8C8882] text-sm">{conn.other_user?.display_name?.charAt(0)}</div>}
+                            </div>
+                            <div>
+                              <p className="font-medium text-[#2D2A26] text-sm">{conn.other_user?.display_name}</p>
+                              <p className="text-[10px] text-[#FF5A00]">Waiting for response…</p>
+                            </div>
+                          </div>
+                          <Button size="sm" variant="outline" onClick={() => handleCancel(conn.connection_id)}
+                            className="border-[#EAE5DD] text-[#E40303] hover:border-[#E40303] rounded-lg text-xs gap-1">
+                            <X className="w-3.5 h-3.5" strokeWidth={1.5} /> Cancel
+                          </Button>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             )}
           </TabsContent>
