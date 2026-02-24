@@ -163,7 +163,7 @@ export default function SynastryChart({ chartA, chartB, nameA = 'You', nameB = '
           {/* ASC line */}
           {(() => {
             const [ax, ay] = pol(cx, cy, Rout, 0);
-            return <line x1={cx} y1={cy} x2={ax} y2={ay} stroke="#FAF8F4" strokeWidth={1.5} strokeOpacity={0.4} />;
+            return <line x1={cx} y1={cy} x2={ax} y2={ay} stroke="#FAF8F4" strokeWidth={2} strokeOpacity={0.6} />;
           })()}
 
           {/* ── ASPECT LINES (cross-chart) ── */}
