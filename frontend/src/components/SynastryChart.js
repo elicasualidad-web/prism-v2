@@ -160,6 +160,11 @@ export default function SynastryChart({ chartA, chartB, nameA = 'You', nameB = '
           <circle cx={cx} cy={cy} r={RpA} fill="none" stroke={COLOR_A} strokeWidth={0.8} strokeOpacity={0.3} strokeDasharray="3,5" />
           <circle cx={cx} cy={cy} r={RpB} fill="none" stroke={COLOR_B} strokeWidth={0.8} strokeOpacity={0.3} strokeDasharray="3,5" />
 
+          {/* HARDCODED TEST CIRCLES — if these don't show, SVG fill is broken */}
+          <circle cx={185} cy={66} r={20} fill="red" />
+          <circle cx={300} cy={185} r={15} fill="lime" />
+          <circle cx={185} cy={304} r={15} fill="yellow" />
+
           {/* Inner field */}
           <circle cx={cx} cy={cy} r={Rcenter} fill="#161412" />
           <circle cx={cx} cy={cy} r={Rcenter} fill="none" stroke={DIVIDER} strokeWidth={0.6} />
