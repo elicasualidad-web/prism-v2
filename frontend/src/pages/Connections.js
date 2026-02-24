@@ -116,7 +116,7 @@ export default function Connections() {
               Connections ({accepted.length})
             </TabsTrigger>
             <TabsTrigger value="pending" data-testid="tab-pending" className="rounded-md data-[state=active]:bg-[#FAF8F4] data-[state=active]:shadow-sm">
-              Pending ({pending.length})
+              Pending ({pending.length + outgoing.length})
             </TabsTrigger>
           </TabsList>
 
