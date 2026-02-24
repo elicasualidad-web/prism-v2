@@ -15,15 +15,60 @@ PLANET_LABELS = {
 
 # How each planet stabilizes / operates
 STABILIZES_THROUGH = {
-    "Sun": ["Clarity of direction", "Authority", "Vision", "Structure of intent"],
-    "Moon": ["Emotional attunement", "Relational connection", "Sensing the room", "Containing feeling"],
-    "Mars": ["Action", "Direct resolution", "Movement", "Confrontation of the real issue"],
-    "Mercury": ["Precision of thought", "Structural clarity", "Naming what others avoid", "Analytical containment"],
-    "Jupiter": ["Meaning", "Long-horizon perspective", "Philosophical coherence", "Purpose alignment"],
-    "Venus": ["Harmony", "Relational warmth", "Tonal softness", "Connection maintenance"],
-    "Saturn": ["Order", "Discipline", "Long-term structure", "Delayed but reliable delivery"],
-    "Rahu": ["Intensity", "Forward obsession", "Breaking pattern", "Ambitious momentum"],
-    "Ketu": ["Detachment", "Inner stillness", "Non-attachment", "Spiritual discernment"],
+    "Sun": [
+        "Knows where things should go — and says so",
+        "Takes the lead without waiting for permission",
+        "Sees past the immediate problem",
+        "Grounds decisions in purpose, not just instinct",
+    ],
+    "Moon": [
+        "Reads the room before anyone speaks",
+        "Senses what people actually feel, not just what they say",
+        "Catches the shift in emotional temperature early",
+        "Holds emotional weight without flooding",
+    ],
+    "Mars": [
+        "Moves toward problems instead of around them",
+        "Names the real issue out loud",
+        "Creates momentum when things stall",
+        "Addresses what's happening, not just how it feels",
+    ],
+    "Mercury": [
+        "Finds the exact word for the exact thing",
+        "Cuts through ambiguity and names what's there",
+        "Says the thing others are still circling",
+        "Organizes complexity into something workable",
+    ],
+    "Jupiter": [
+        "Anchors decisions in a larger why",
+        "Sees further ahead than the current pressure",
+        "Connects what's happening to what it means",
+        "Keeps people pointed at something real",
+    ],
+    "Venus": [
+        "Keeps the emotional temperature steady",
+        "Makes others feel genuinely welcomed",
+        "Softens the edge in tense moments",
+        "Holds the thread between people without making it obvious",
+    ],
+    "Saturn": [
+        "Builds structure where others work intuitively",
+        "Shows up even when it's uncomfortable",
+        "Thinks in years, not just right now",
+        "Slow to promise — but always follows through",
+    ],
+    "Rahu": [
+        "Goes further than most people are willing to go",
+        "Can't stop until it's done — or something bigger arrives",
+        "Disrupts what's comfortable to reach what's next",
+        "Converts appetite into motion",
+    ],
+    "Ketu": [
+        "Can let go when others hold on",
+        "Doesn't need the room to validate them",
+        "Stays clear-eyed without getting pulled in",
+        "Knows what actually matters and what doesn't",
+    ],
 }
 
 # What each attachment pairing looks like under stress
