@@ -857,24 +857,36 @@ async def get_compatibility(target_user_id: str, user=Depends(get_current_user),
     compat = compute_full_compatibility(forces_a, forces_b, my_forces.get("Sun"), target_forces.get("Sun"), my_sig, target_sig)
     match_info = MATCH_TYPE_DESCRIPTIONS.get(compat["match"]["primary_match_type"], {})
     secondary_info = MATCH_TYPE_DESCRIPTIONS.get(compat["match"].get("secondary_match_type"), {})
-    # Time accuracy
+    # Time accuracy + compute charts for synastry overlay
     target_birth = await db.birth_data.find_one({"user_id": target_user_id}, {"_id": 0})
     time_accuracy = "exact"
+    chart_b = None
     if target_birth:
         ta = target_birth.get("time_note", "exact")
         if "range" in ta:
             time_accuracy = "estimated"
         elif "unknown" in ta or "noon" in ta:
             time_accuracy = "unknown"
+        try:
+            bd = decrypt_birth_data(target_birth)
+            chart_b = compute_chart(bd["birth_date"], bd.get("birth_time", "12:00"), bd.get("timezone", "UTC"), float(bd.get("latitude", 0)), float(bd.get("longitude", 0)))
+        except Exception:
+            pass
 
     my_birth = await db.birth_data.find_one({"user_id": user["user_id"]}, {"_id": 0})
     my_time_accuracy = "exact"
+    chart_a = None
     if my_birth:
         mta = my_birth.get("time_note", "exact")
         if "range" in mta:
             my_time_accuracy = "estimated"
         elif "unknown" in mta or "noon" in mta:
             my_time_accuracy = "unknown"
+        try:
+            bd = decrypt_birth_data(my_birth)
+            chart_a = compute_chart(bd["birth_date"], bd.get("birth_time", "12:00"), bd.get("timezone", "UTC"), float(bd.get("latitude", 0)), float(bd.get("longitude", 0)))
+        except Exception:
+            pass
 
     # Check connection for exposure
     conn = await db.connections.find_one({
