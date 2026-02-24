@@ -1107,6 +1107,27 @@ async def get_compatibility(target_user_id: str, user=Depends(get_current_user),
         },
     }
 
+    # ── Pair Reading (9-section narrative) ──
+    try:
+        my_forces_raw = await db.planetary_force_profiles.find_one({"user_id": user["user_id"]}, {"_id": 0})
+        PLANETS_LIST = ["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Rahu", "Ketu"]
+        my_forces = {p: my_forces_raw[p] for p in PLANETS_LIST if p in (my_forces_raw or {}) and isinstance((my_forces_raw or {}).get(p), (int, float))} if my_forces_raw else {}
+        target_forces_dict = {p: forces_b.get(p, 50) for p in PLANETS_LIST}
+        pair_reading = _render_pair_reading(
+            name_a=user.get("display_name", user.get("name", "You")).split()[0],
+            name_b=target_user.get("display_name", target_user.get("name", "Them")).split()[0],
+            forces_a=my_forces, forces_b=target_forces_dict,
+            attachment_a=att_a, attachment_b=att_b,
+            loop_type=lt["type"],
+            what_strengthens=strengths, what_weakens=risks,
+            honest_truth=honest, power_balance=pi,
+            match_tagline=match_info.get("tagline", ""),
+            variation=random.randint(0, 2),
+        )
+        result["pair_reading"] = pair_reading
+    except Exception:
+        result["pair_reading"] = None
+
     return result
 
 # ─── CONNECTION ROUTES ───
