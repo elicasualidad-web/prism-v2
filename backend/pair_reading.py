@@ -142,43 +142,43 @@ ATTACHMENT_PAIR_DYNAMIC = {
 LOOP_PAIR_MECHANICS = {
     "hot_cold": {
         "where_works": ["When intensity is channeled into shared ambition", "Short-term projects with clear endpoints", "Situations where the chemistry itself is the output"],
-        "biggest_risk": "The highs become currency. Both may unconsciously trigger the lows to create the highs again.",
-        "emotional_undercurrent": "The pull is real. So is the instability. The question is whether there is enough ground beneath the chemistry to hold sustained weight.",
+        "biggest_risk": "The intensity becomes addictive. Without realizing it, you may recreate the tension just to feel the spark again.",
+        "emotional_undercurrent": "The chemistry is strong. The question is whether the foundation is strong enough to hold it.",
     },
     "pursuer_withdrawer": {
         "where_works": ["When the pursuer learns to self-source security", "When the withdrawer learns to communicate retreat in advance", "When distance is explicitly agreed as regulation — not punishment"],
-        "biggest_risk": "The gap between chase and retreat becomes the dominant relational story. Neither gets what they actually need.",
-        "emotional_undercurrent": "One person is always the one who cares more. That asymmetry, if unaddressed, becomes the wound.",
+        "biggest_risk": "The gap between reach and retreat becomes the dominant story. Neither ends up getting what they actually need.",
+        "emotional_undercurrent": "One of you reaches. The other retreats. If that pattern never gets named, it becomes the relationship.",
     },
     "volatility": {
         "where_works": ["Short-cycle collaboration with clear ownership", "Environments where directness is shared and expected", "Work relationships more than intimate ones"],
-        "biggest_risk": "The escalation becomes the default communication style. Repair gets harder with each cycle.",
-        "emotional_undercurrent": "There is often genuine care beneath the heat. The risk is that the heat eventually outweighs it.",
+        "biggest_risk": "Escalation becomes the default communication style. Repair gets harder with each cycle.",
+        "emotional_undercurrent": "There is genuine care beneath the heat. The risk is that the heat eventually outweighs it.",
     },
     "high_harmony": {
         "where_works": ["Any context requiring consistent warmth and collaboration", "Long-term relationships where stability compounds", "Environments where neither needs to dominate"],
         "biggest_risk": "The ease becomes evasion. Topics that need confrontation stay beneath the surface until they surface badly.",
-        "emotional_undercurrent": "It feels safe. The question is whether 'safe' is being confused with 'alive.'",
+        "emotional_undercurrent": "This feels stable. The real question is whether you've been confusing safety with aliveness.",
     },
     "power_strain": {
         "where_works": ["When authority lines are explicit and respected", "Short engagements with defined scope", "When one leads and the other executes without resentment"],
         "biggest_risk": "The adaptation becomes invisible. Resentment builds in the person who adjusts consistently.",
-        "emotional_undercurrent": "One person is carrying more of the structural load. That is only sustainable until it isn't.",
+        "emotional_undercurrent": "One person is carrying more of the structural weight. That only holds until it doesn't.",
     },
     "mirror_amplification": {
         "where_works": ["Creative collaboration where shared intensity is the fuel", "When both are regulated — the output is remarkable", "Innovation environments that reward divergence from norm"],
         "biggest_risk": "The same blind spots align. Both avoid the same thing — and it grows unchecked.",
-        "emotional_undercurrent": "They see themselves in each other. That is both the draw and the danger.",
+        "emotional_undercurrent": "They recognize themselves in each other. That's both the draw and the trap.",
     },
     "over_structured": {
         "where_works": ["Operational partnerships with clear deliverables", "Any context requiring reliability over spontaneity", "Institutional or long-term professional engagements"],
         "biggest_risk": "The structure becomes the relationship. When the project ends, so does the connection.",
-        "emotional_undercurrent": "The safety is real. The question is whether there is enough aliveness inside it.",
+        "emotional_undercurrent": "The safety here is real. The question is whether there's enough aliveness inside it.",
     },
     "low_signal": {
         "where_works": ["Contexts that require minimal interpersonal friction", "Parallel work rather than integrated collaboration", "Relationships that are functional rather than deep"],
         "biggest_risk": "Neither notices the drift until they are already gone. There is no explosion. Just absence.",
-        "emotional_undercurrent": "There may have been something here. Neither took the step to find out.",
+        "emotional_undercurrent": "Something could be here. Neither has taken the step to find out.",
     },
 }
 
