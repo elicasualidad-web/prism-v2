@@ -469,9 +469,35 @@ export default function MatchDetail() {
 
         {/* ── PAIR READING TAB ── */}
         {activeTab === 'reading' && (
-          <section className="py-4" data-testid="pair-reading-section">
+          <section className="py-2" data-testid="pair-reading-section">
+
+            {/* ── Action 1: Intensity Meter — signal before the poetry ── */}
+            <div className="py-6 mb-2 border-b border-[#EAE5DD]">
+              <p className="text-[8px] font-mono uppercase tracking-[0.35em] text-[#8C8882] mb-4">Signal</p>
+              <div className="grid grid-cols-3 md:grid-cols-5 gap-x-6 gap-y-3">
+                {[
+                  { label: 'Attraction',  val: indices.attraction,              color: '#E10600' },
+                  { label: 'Friction',    val: indices.friction,                color: '#FF5A00' },
+                  { label: 'Stability',   val: indices.stability,               color: '#FFD400' },
+                  { label: 'Charge',      val: indices.charge,                  color: '#6A00FF' },
+                  { label: 'Resilience',  val: indices.resilience,              color: '#E10098' },
+                ].map(idx => (
+                  <div key={idx.label}>
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-[8px] font-mono text-[#8C8882]">{idx.label}</span>
+                      <span className="text-[9px] font-mono text-[#2D2A26]">{Math.round(idx.val || 0)}</span>
+                    </div>
+                    <div className="h-0.5 bg-[#EAE5DD] rounded-full overflow-hidden">
+                      <div className="h-full rounded-full" style={{ width: `${idx.val || 0}%`, backgroundColor: idx.color }} />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* ── Sections ── */}
             {pairReading?.sections?.filter(s => s.id !== 'one_line_truth').map((section, i) => (
-              <PairSection key={section.id} section={section} index={i} />
+              <PairSection key={section.id} section={section} index={i} animDelay={i} />
             ))}
 
             {/* One-Line Truth footer */}
