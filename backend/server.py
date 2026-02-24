@@ -2824,6 +2824,7 @@ async def get_invite(invite_id: str, lang: str = "en"):
         "ghost_name": invite.get("ghost_name", ""),
         "ghost_role": invite.get("ghost_role", "friend"),
         "report": report,
+        "individual": invite.get("individual"),
     }
 
 @api_router.post("/invite/{invite_id}/claim")
