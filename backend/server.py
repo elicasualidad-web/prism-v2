@@ -850,7 +850,13 @@ async def get_compatibility(target_user_id: str, user=Depends(get_current_user),
     target_exposure = target_user.get("exposure_level", "dynamics")
     user_lang = lang if lang in ("en", "es", "pt", "ar", "he", "de", "ja", "zh") else user.get("language", "en")
 
+    # Gate: only connected users or celebrities can see full match detail
+    is_celeb = target_user.get("is_celebrity", False)
+    if not is_connected and not is_celeb:
+        raise HTTPException(status_code=403, detail="You must be connected to view this dynamic.")
+
     result = {
+        "is_connected": is_connected,
         "target_user": {
             "user_id": target_user.get("user_id"),
             "display_name": target_user.get("display_name", target_user.get("name", "")),
