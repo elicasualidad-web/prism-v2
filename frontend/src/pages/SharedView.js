@@ -150,18 +150,18 @@ export default function SharedView() {
         {r && ind && (
           <div className="flex items-center gap-2 bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-1 mb-6">
             <button onClick={() => setTab('individual')}
-              className={`flex-1 py-2.5 rounded-xl text-xs font-medium transition-all ${tab === 'individual' ? 'bg-[#2D2A26] text-[#FAF8F4] shadow-sm' : 'text-[#5C5852] hover:text-[#2D2A26]'}`}>
+              className={`flex-1 py-2.5 rounded-xl text-xs font-medium transition-all ${effectiveTab === 'individual' ? 'bg-[#2D2A26] text-[#FAF8F4] shadow-sm' : 'text-[#5C5852] hover:text-[#2D2A26]'}`}>
               Your Reading
             </button>
             <button onClick={() => setTab('pair')}
-              className={`flex-1 py-2.5 rounded-xl text-xs font-medium transition-all ${tab === 'pair' ? 'bg-[#2D2A26] text-[#FAF8F4] shadow-sm' : 'text-[#5C5852] hover:text-[#2D2A26]'}`}>
+              className={`flex-1 py-2.5 rounded-xl text-xs font-medium transition-all ${effectiveTab === 'pair' ? 'bg-[#2D2A26] text-[#FAF8F4] shadow-sm' : 'text-[#5C5852] hover:text-[#2D2A26]'}`}>
               You × {data.inviter_name}
             </button>
           </div>
         )}
 
         {/* INDIVIDUAL READING TAB */}
-        {(tab === 'individual' && ind) && (
+        {(effectiveTab === 'individual' && ind) && (
           <div className="space-y-4 animate-fade-in">
             {/* Hero: who you are */}
             <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 prism-shadow text-center">
@@ -252,7 +252,7 @@ export default function SharedView() {
         )}
 
         {/* PAIR DYNAMIC TAB (also shown if no individual data) */}
-        {(tab === 'pair' || !ind) && r && (
+        {(effectiveTab === 'pair' || !ind) && r && (
           <>
             {/* pair content starts here */}
             <div className="text-center mb-2 animate-fade-in">
