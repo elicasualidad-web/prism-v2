@@ -108,12 +108,14 @@ function AppRouter() {
         <Route path="/messages/:conversationId" element={<ProtectedRoute><Messages /></ProtectedRoute>} />
         <Route path="/settings" element={<ProtectedRoute><Settings /></ProtectedRoute>} />
         <Route path="/snapshot/:snapshotId" element={<Snapshot />} />
-      <Route path="/shared/:shareId" element={<SharedView />} />
-      <Route path="/invite/:shareId" element={<SharedView />} />
-      <Route path="/s/:shareId" element={<ShareCard />} />
-      <Route path="/claim/:profileId" element={<ClaimProfile />} />
-      <Route path="/methodology" element={<Methodology />} />
-    </Routes>
+        <Route path="/shared/:shareId" element={<SharedView />} />
+        <Route path="/invite/:shareId" element={<SharedView />} />
+        <Route path="/s/:shareId" element={<ShareCard />} />
+        <Route path="/claim/:profileId" element={<ClaimProfile />} />
+        <Route path="/methodology" element={<Methodology />} />
+        <Route path="/admin/analytics" element={<Analytics />} />
+      </Routes>
+    </>
   );
 }
 
