@@ -17,7 +17,8 @@ export default function Connections() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [accepted, setAccepted] = useState([]);
-  const [pending, setPending] = useState([]);
+  const [pending, setPending] = useState([]); // incoming
+  const [outgoing, setOutgoing] = useState([]); // outgoing (cancelable)
   const [conversations, setConversations] = useState([]);
   const [activeConv, setActiveConv] = useState(null);
   const [messages, setMessages] = useState([]);
