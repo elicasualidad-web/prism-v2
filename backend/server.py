@@ -2686,6 +2686,57 @@ async def invite_ghost(deck_id: str, member_id: str, user=Depends(get_current_us
                     "confidence": confidence,
                     "has_birth_time": has_time,
                 }
+
+                # ─ Ghost's INDIVIDUAL reading ─
+                PLANET_HUMAN = {
+                    "Sun": "Direction & Authority", "Moon": "Emotional Processing",
+                    "Mars": "Activation & Desire", "Mercury": "Articulation & Analysis",
+                    "Jupiter": "Expansion & Meaning", "Venus": "Bonding & Attraction",
+                    "Saturn": "Structure & Discipline", "Rahu": "Intensity & Obsession",
+                    "Ketu": "Detachment & Release"
+                }
+                sorted_forces = sorted(gf.items(), key=lambda x: x[1], reverse=True)
+                top_forces = [{"planet": p, "label": PLANET_HUMAN.get(p, p), "score": round(v, 1)} for p, v in sorted_forces[:3]]
+                quiet_forces = [{"planet": p, "label": PLANET_HUMAN.get(p, p), "score": round(v, 1)} for p, v in sorted_forces[-2:] if v < 35]
+
+                # Stress move from traits
+                stress_move = "At baseline, regulation tends to hold. Processing stays internal."
+                if tb.get("AvoidanceDrive", 0) >= 60:
+                    stress_move = "Under pressure, space-seeking increases. Contact reduces. Processing tends to go internal."
+                elif tb.get("ConfrontationDrive", 0) >= 60:
+                    stress_move = "Under pressure, directness increases. Confrontation accelerates toward resolution."
+                elif tb.get("ExclusivityNeed", 0) >= 60:
+                    stress_move = "Under pressure, reassurance-seeking increases. Emotional monitoring intensifies."
+                elif tb.get("StructureNeed", 0) >= 60:
+                    stress_move = "Under pressure, structure-seeking increases. Ambiguity tolerance drops."
+
+                # Best match pattern
+                top_planet = sorted_forces[0][0] if sorted_forces else "Venus"
+                top_score = sorted_forces[0][1] if sorted_forces else 50
+                if top_score > 60:
+                    best_match = f"High {PLANET_HUMAN.get(top_planet, top_planet).split(' ')[0].lower()} drive — pairs best with high repair + moderate friction partners."
+                else:
+                    best_match = "Balanced force distribution — pairs best with structurally similar profiles."
+
+                full_individual = {
+                    "name": member.get("name", ""),
+                    "top_forces": top_forces,
+                    "quiet_forces": quiet_forces,
+                    "attachment": {
+                        "label": ATTACH_LABELS.get(att_b, att_b),
+                        "description": ATTACH_DESC.get(att_b, ""),
+                        "stress": ATTACH_STRESS.get(att_b, ""),
+                        "raw": att_b,
+                    },
+                    "pillars": {
+                        "closeness": round(gp.get("intimacy_index", 50), 1),
+                        "friendship": round(gp.get("friendship_index", 50), 1),
+                        "build": round(gp.get("collaboration_index", 50), 1),
+                    },
+                    "stress_move": stress_move,
+                    "best_match": best_match,
+                    "has_birth_time": has_time,
+                }
         except Exception as e:
             logger.error(f"Invite report computation failed: {e}")
             pass
