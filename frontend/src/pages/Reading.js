@@ -296,10 +296,8 @@ export default function Reading() {
   const fetchReading = async (forceRefresh = false) => {
     setLoading(true);
     try {
-      if (forceRefresh) {
-        await fetch(`${API}/api/profile/reading`, { method: 'DELETE', credentials: 'include' });
-      }
-      const r = await api.request('/profile/reading');
+      if (forceRefresh) await api.clearReadingCache();
+      const r = await api.getPersonalReading();
       setReading(r);
     } catch (e) {
       console.error(e);
