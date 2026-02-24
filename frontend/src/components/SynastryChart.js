@@ -43,20 +43,32 @@ const PLANET_INFO = {
 
 const SIGN_NAMES_LOCAL = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
 
-// Custom zodiac paths (in -8..8 coord space, stroke only)
+// Custom zodiac paths — correct symbols, centered at (0,0), fits in ±8 range
 const SIGN_PATHS = [
-  "M-5,6 C-5,3,-7,-2,0,-5 C7,-2,5,3,5,6",
-  "M0,6 A5.5,5.5,0,1,0,0.01,6 M-3.5,0 C-5,-6,5,-6,3.5,0",
-  "M-5,-6 L-5,6 M5,-6 L5,6 M-5,-6 L5,-6 M-5,6 L5,6",
-  "M1.5,0 A4,4,0,1,1,7,0 M-1.5,0 A4,4,0,1,0,-7,0",
-  "M-0.5,1 A5,5,0,1,0,5,0 C7.5,0,7.5,6,4.5,6",
-  "M-6,-6 L-6,5 Q-6,7,-3,7 Q0,7,0,5 L0,-6 M0,5 Q0,7,3,7 Q6,6,6,3",
-  "M-7,4 L7,4 M-5,-1 A5.5,5.5,0,0,1,5,-1",
-  "M-6,-6 L-6,5 Q-6,7,-3,7 Q0,7,0,5 L0,-6 M0,5 Q0,7,3,7 Q5.5,5,5.5,2 L8.5,5",
-  "M-6,6 L6,-6 M1,-6 L6,-6 L6,-1",
-  "M-6,-4 C-2,2,2,2,0,6 C-2,8,-3,6,-2,4 C-1,2,2,2.5,3,0 C5,-5,3,-7,0,-6",
-  "M-7,-2 Q-3.5,-7,0,-2 Q3.5,3,7,-2 M-7,2 Q-3.5,-3,0,2 Q3.5,7,7,2",
-  "M-5,-7 C1,-1,-1,1,-5,7 M5,-7 C-1,-1,1,1,5,7 M-5,0 L5,0",
+  // ♈ Aries: smooth arch (ram horns meeting at top)
+  "M-6,6 Q-5.5,-1,0,-5 Q5.5,-1,6,6",
+  // ♉ Taurus: full circle + upper crescent arch touching circle sides
+  "M0,5 A4.5,4.5,0,1,0,0.01,5 M-4.5,0.5 A4.5,4.5,0,0,0,4.5,0.5",
+  // ♊ Gemini: two vertical bars with horizontal top and bottom connectors
+  "M-4.5,-7 L-4.5,7 M4.5,-7 L4.5,7 M-4.5,-7 L4.5,-7 M-4.5,7 L4.5,7",
+  // ♋ Cancer: two opposing C-arcs (yin-yang / 69 motif)
+  "M-2,-5 A5,5,0,0,0,-2,5 M2,-5 A5,5,0,0,1,2,5",
+  // ♌ Leo: near-full circle with outward curling mane tail
+  "M5,0 A5,5,0,1,0,5,-0.1 C5.5,3.5,7.5,6,5,7",
+  // ♍ Virgo: m-shape with three descending strokes, last hook
+  "M-6,-7 L-6,5 Q-6,7,-3,7 Q0,7,0,5 L0,-7 M0,5 Q0,7,3,7 Q6,6,6,3",
+  // ♎ Libra: dome arch above horizontal baseline
+  "M-7,5 L7,5 M-5,0 A5.5,5.5,0,0,0,5,0",
+  // ♏ Scorpio: m-shape with arrow stinger pointing upper-right
+  "M-6,-7 L-6,5 Q-6,7,-3,7 Q0,7,0,5 L0,-7 M0,5 Q0,7,3,7 Q5.5,6,5.5,3 L8.5,6",
+  // ♐ Sagittarius: diagonal arrow pointing upper-right
+  "M-7,7 L6,-6 M0.5,-6 L6,-6 L6,-0.5",
+  // ♑ Capricorn: curved V body with looping tail
+  "M-6,-3 C-3,5,1,5,0,7.5 C-1,9,-3.5,7,-2.5,5 C-1.5,3,2,4,3.5,0 C5.5,-5,3,-8,0,-6.5",
+  // ♒ Aquarius: two undulating parallel horizontal waves
+  "M-7,-2 Q-3.5,-6.5,0,-2 Q3.5,2.5,7,-2 M-7,2 Q-3.5,-2.5,0,2 Q3.5,6.5,7,2",
+  // ♓ Pisces: two opposing C-arcs with center connecting bar
+  "M-5,-7 C2,-2,-2,2,-5,7 M5,-7 C-2,-2,2,2,5,7 M-5,0 L5,0",
 ];
 
 // Unicode planet symbols — centered via SVG text (works in dangerouslySetInnerHTML)
