@@ -116,16 +116,16 @@ export default function Dashboard() {
 
   const loadData = async (celebToggle) => {
     try {
-      const [prof, matches, rd] = await Promise.all([
+      const [prof, matches, rd, ch] = await Promise.all([
         api.getMyProfile(),
         api.discover({ mode: user?.primary_mode || 'intimacy', limit: 6, show_celebrities: celebToggle || false }),
         api.getPersonalReading().catch(() => null),
+        api.getProfileChart().catch(() => null),
       ]);
       setProfile(prof);
       setDailyMatches(matches);
       if (rd && !rd.detail) setReading(rd);
-      // Extract forces from profile
-      const fp = prof?.user;
+      if (ch && !ch.detail) setChart(ch);
       setForces(prof?.forces || null);
     } catch (e) {
       if (e.message?.includes('onboarding')) navigate('/onboarding');
