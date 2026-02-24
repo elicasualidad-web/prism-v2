@@ -171,6 +171,10 @@ export default function SynastryChart({ chartA, chartB, nameA = 'You', nameB = '
             const [px0, py0] = pol(cx, cy, RpA, p0.ang);
             return <circle cx={px0} cy={py0} r={18} fill="magenta" opacity={1} />;
           })()}
+          {/* TEST2: hardcoded inside IIFE */}
+          {psA.length > 0 && (() => <circle cx={100} cy={100} r={25} fill="cyan" />)()}
+          {/* TEST3: map-based circle at hardcoded pos */}
+          {psA.slice(0,1).map((p, i) => <circle key={i} cx={250} cy={100} r={20} fill="orange" />)}
 
           {/* Inner field */}
           <circle cx={cx} cy={cy} r={Rcenter} fill="#161412" />
