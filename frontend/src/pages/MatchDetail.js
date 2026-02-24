@@ -10,21 +10,23 @@ import SynastryChart from '../components/SynastryChart';
 import CompatibilityRadar from '../components/CompatibilityRadar';
 import { ArrowLeft, ChevronDown, ChevronUp, UserPlus, MessageCircle } from 'lucide-react';
 
-// ─── Calculation Disclosure ───
+// ─── Methodology Footnote (replaces the ugly debug dump) ───
 function CalcNote({ calc }) {
   const [open, setOpen] = useState(false);
   if (!calc?.length) return null;
   return (
-    <div className="mt-5 border-t border-[#EAE5DD] pt-4">
+    <div className="mt-8 pt-5 border-t border-[#EAE5DD]/60">
       <button onClick={() => setOpen(!open)}
-        className="flex items-center gap-2 text-[9px] font-mono uppercase tracking-widest text-[#8C8882] hover:text-[#2D2A26] transition-colors">
-        {open ? '▲' : '▼'} How Prism arrived here
+        className="flex items-center gap-1.5 text-[8px] font-mono uppercase tracking-[0.25em] text-[#C0B8B0] hover:text-[#8C8882] transition-colors group">
+        <span className="w-3 h-px bg-current opacity-50 group-hover:opacity-100 transition-opacity" />
+        {open ? 'hide methodology' : 'how Prism computed this'}
+        <ChevronDown className={`w-2.5 h-2.5 transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
       {open && (
-        <div className="mt-3 bg-[#F6F3ED] border border-[#EAE5DD] rounded-xl p-4 space-y-2 animate-fade-in">
+        <div className="mt-3 pl-4 border-l border-[#EAE5DD] space-y-1.5 animate-fade-in">
           {calc.map((note, i) => (
-            <p key={i} className="text-[10px] font-mono text-[#5C5852] leading-relaxed">
-              {i === 0 ? '' : '· '}{note}
+            <p key={i} className="text-[9px] text-[#A09890] leading-relaxed font-mono">
+              {note}
             </p>
           ))}
         </div>
@@ -32,34 +34,264 @@ function CalcNote({ calc }) {
     </div>
   );
 }
+
+// ─── Trait Item ───
+function Trait({ text }) {
+  return (
+    <div className="flex items-start gap-2.5 py-0.5">
+      <span className="w-1 h-1 rounded-full bg-[#2D2A26]/30 mt-2 flex-shrink-0" />
+      <p className="text-sm text-[#2D2A26] leading-relaxed">{text}</p>
+    </div>
+  );
+}
+
+// ─── Person Column Card ───
+function PersonCard({ person, color = '#2D2A26' }) {
+  if (!person) return null;
+  return (
+    <div className="flex-1">
+      <div className="mb-4">
+        <p className="text-[8px] font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-1">{person.name}</p>
+        <p className="text-xs text-[#5C5852] italic">{person.dominant}</p>
+      </div>
+      <div className="space-y-1">
+        {(person.stabilizes || person.traits || []).map((s, i) => <Trait key={i} text={s} />)}
+      </div>
+    </div>
+  );
+}
+
+// ─── Section number label ───
+function SectionNum({ n }) {
+  return (
+    <span className="text-[9px] font-mono text-[#C0B8B0] tracking-widest mr-3 flex-shrink-0">
+      {String(n + 1).padStart(2, '0')}
+    </span>
+  );
+}
+
 function PairSection({ section, index }) {
   const [open, setOpen] = useState(index < 3);
-  const SECTION_NUMS = ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣', '6️⃣', '7️⃣', '8️⃣', '9️⃣'];
 
   const renderBody = () => {
     switch (section.id) {
+
       case 'pure_mechanics':
         return (
-          <div className="space-y-6 pt-2">
-            <div className="grid md:grid-cols-2 gap-6">
-              {[section.person_a, section.person_b].map(p => (
-                <div key={p.name} className="border border-[#EAE5DD] rounded-xl p-5 bg-[#F6F3ED]">
-                  <p className="text-[9px] font-mono uppercase tracking-widest text-[#8C8882] mb-2">{p.name}'s system</p>
-                  <p className="text-xs text-[#8C8882] mb-3">— {p.dominant}</p>
-                  <div className="space-y-1.5">
-                    {p.stabilizes?.map((s, i) => (
-                      <p key={i} className="text-sm text-[#2D2A26]">→ {s}</p>
-                    ))}
+          <div className="space-y-8 pt-2">
+            {/* Two-person split */}
+            <div className="grid md:grid-cols-2 gap-8 md:gap-12">
+              {[section.person_a, section.person_b].map((p, i) => (
+                <div key={p?.name || i}>
+                  <div className="mb-4 pb-3 border-b border-[#EAE5DD]">
+                    <p className="text-[8px] font-mono uppercase tracking-[0.3em] text-[#8C8882]">{p?.name}'s system</p>
+                    <p className="text-sm font-medium text-[#2D2A26] mt-0.5">{p?.dominant}</p>
+                  </div>
+                  <div className="space-y-1">
+                    {p?.stabilizes?.map((s, j) => <Trait key={j} text={s} />)}
                   </div>
                 </div>
               ))}
             </div>
-            <div className="border-l-2 border-[#2D2A26] pl-4">
-              <p className="text-sm text-[#2D2A26] leading-relaxed">{section.difference_note}</p>
+            {/* Difference note */}
+            {section.difference_note && (
+              <blockquote className="border-l-2 border-[#2D2A26]/20 pl-5">
+                <p className="text-sm text-[#5C5852] leading-relaxed italic">{section.difference_note}</p>
+              </blockquote>
+            )}
+            <CalcNote calc={section.calc} />
+          </div>
+        );
+
+      case 'core_mechanics':
+        return (
+          <div className="space-y-8 pt-2">
+            <div className="grid md:grid-cols-2 gap-8 md:gap-12">
+              {[section.person_a, section.person_b].map((p, i) => (
+                <div key={p?.name || i}>
+                  <p className="text-xs font-medium text-[#2D2A26] mb-3 pb-2 border-b border-[#EAE5DD]">{p?.name}</p>
+                  <div className="space-y-1">
+                    {p?.traits?.map((t, j) => <Trait key={j} text={t} />)}
+                  </div>
+                </div>
+              ))}
+            </div>
+            {section.dynamic && (
+              <div className="bg-[#2D2A26] rounded-2xl p-6 space-y-3">
+                <p className="text-sm font-medium text-[#FAF8F4]">{section.dynamic.headline}</p>
+                <div className="space-y-1 pt-1">
+                  <p className="text-[11px] text-[#FAF8F4]/60">{section.person_a?.name} wants — <span className="text-[#FAF8F4]/90">{section.dynamic.a_wants}</span></p>
+                  <p className="text-[11px] text-[#FAF8F4]/60">{section.person_b?.name} wants — <span className="text-[#FAF8F4]/90">{section.dynamic.b_wants}</span></p>
+                </div>
+                <p className="text-[11px] text-[#FAF8F4]/40 italic border-t border-[#FAF8F4]/10 pt-3">{section.dynamic.consequence}</p>
+              </div>
+            )}
+            <CalcNote calc={section.calc} />
+          </div>
+        );
+
+      case 'psychological':
+        return (
+          <div className="space-y-6 pt-2">
+            {[section.a_perceives_b, section.b_perceives_a].map((block, i) => (
+              <div key={i} className="grid md:grid-cols-[180px_1fr] gap-4 md:gap-8 items-start">
+                <div>
+                  <p className="text-[8px] font-mono uppercase tracking-[0.25em] text-[#8C8882] leading-relaxed">{block?.label}</p>
+                </div>
+                <div className="space-y-1">
+                  {block?.items?.map((item, j) => <Trait key={j} text={item} />)}
+                </div>
+              </div>
+            ))}
+            {section.note && (
+              <blockquote className="border-l-2 border-[#EAE5DD] pl-5 mt-4">
+                <p className="text-sm text-[#5C5852] italic leading-relaxed">{section.note}</p>
+              </blockquote>
+            )}
+            <CalcNote calc={section.calc} />
+          </div>
+        );
+
+      case 'attachment':
+        return (
+          <div className="space-y-8 pt-2">
+            {section.headline && (
+              <p className="text-base font-light text-[#2D2A26]" style={{ fontFamily: "'Playfair Display', serif" }}>{section.headline}</p>
+            )}
+            <div className="grid md:grid-cols-2 gap-8 md:gap-12">
+              {[section.person_a, section.person_b].map((p, i) => (
+                <div key={p?.name || i}>
+                  <div className="flex items-center gap-3 mb-3 pb-2 border-b border-[#EAE5DD]">
+                    <p className="text-xs font-medium text-[#2D2A26]">{p?.name}</p>
+                    <span className="text-[8px] font-mono px-2 py-0.5 rounded-full bg-[#2D2A26]/6 text-[#5C5852] border border-[#EAE5DD]">{p?.style}</span>
+                  </div>
+                  <div className="space-y-1">
+                    {p?.traits?.map((t, j) => <Trait key={j} text={t} />)}
+                  </div>
+                </div>
+              ))}
+            </div>
+            {(section.friction || section.direction) && (
+              <div className="space-y-2 pl-5 border-l-2 border-[#EAE5DD]">
+                {section.friction && <p className="text-sm text-[#2D2A26]">{section.friction}</p>}
+                {section.direction && <p className="text-sm text-[#5C5852] italic">{section.direction}</p>}
+              </div>
+            )}
+            <CalcNote calc={section.calc} />
+          </div>
+        );
+
+      case 'power':
+        return (
+          <div className="space-y-6 pt-2">
+            {section.setup && (
+              <p className="text-base text-[#2D2A26] font-medium leading-relaxed">{section.setup}</p>
+            )}
+            <div className="grid md:grid-cols-2 gap-4">
+              <div className="p-5 rounded-2xl border border-[#2D9B2D]/20 bg-[#2D9B2D]/[0.03]">
+                <p className="text-[8px] font-mono uppercase tracking-[0.3em] text-[#2D9B2D] mb-3">Works when</p>
+                <p className="text-sm text-[#2D2A26] leading-relaxed">{section.works_when}</p>
+              </div>
+              <div className="p-5 rounded-2xl border border-[#E40303]/15 bg-[#E40303]/[0.03]">
+                <p className="text-[8px] font-mono uppercase tracking-[0.3em] text-[#E40303] mb-3">Breaks when</p>
+                <p className="text-sm text-[#2D2A26] leading-relaxed">{section.breaks_when}</p>
+              </div>
             </div>
             <CalcNote calc={section.calc} />
           </div>
         );
+
+      case 'where_works':
+        return (
+          <div className="space-y-6 pt-2">
+            <div className="space-y-2">
+              {section.items?.map((item, i) => (
+                <div key={i} className="flex items-start gap-3">
+                  <span className="text-[8px] font-mono text-[#2D9B2D] mt-1.5 flex-shrink-0">{String(i + 1).padStart(2, '0')}</span>
+                  <p className="text-sm text-[#2D2A26] leading-relaxed">{item}</p>
+                </div>
+              ))}
+            </div>
+            {section.condition && (
+              <blockquote className="border-l-2 border-[#2D9B2D]/40 pl-5">
+                <p className="text-sm text-[#5C5852] italic leading-relaxed">{section.condition}</p>
+              </blockquote>
+            )}
+            <CalcNote calc={section.calc} />
+          </div>
+        );
+
+      case 'biggest_risk':
+        return (
+          <div className="space-y-5 pt-2">
+            <div className="space-y-2">
+              {section.risks?.map((risk, i) => (
+                <div key={i} className="flex items-start gap-3">
+                  <span className="w-1 h-1 rounded-full bg-[#E40303]/50 mt-2 flex-shrink-0" />
+                  <p className="text-sm text-[#2D2A26] leading-relaxed">{risk}</p>
+                </div>
+              ))}
+            </div>
+            {section.core_risk && section.core_risk !== section.risks?.[0] && (
+              <div className="p-5 rounded-2xl border border-[#E40303]/15 bg-[#E40303]/[0.03]">
+                <p className="text-sm text-[#2D2A26] italic leading-relaxed">{section.core_risk}</p>
+              </div>
+            )}
+            <CalcNote calc={section.calc} />
+          </div>
+        );
+
+      case 'emotional_undercurrent':
+        return (
+          <div className="pt-2 space-y-4">
+            <p className="text-lg md:text-xl font-light text-[#2D2A26] leading-relaxed"
+              style={{ fontFamily: "'Playfair Display', serif" }}>
+              {section.text}
+            </p>
+            {section.loop_undercurrent && section.loop_undercurrent !== section.text && (
+              <blockquote className="border-l-2 border-[#EAE5DD] pl-5">
+                <p className="text-sm text-[#5C5852] italic leading-relaxed">{section.loop_undercurrent}</p>
+              </blockquote>
+            )}
+            <CalcNote calc={section.calc} />
+          </div>
+        );
+
+      case 'one_line_truth':
+        return null;
+
+      default:
+        return <p className="text-sm text-[#5C5852] pt-2">{JSON.stringify(section)}</p>;
+    }
+  };
+
+  if (section.id === 'one_line_truth') return null;
+
+  const body = renderBody();
+  if (!body) return null;
+
+  return (
+    <div className="border-t border-[#EAE5DD]">
+      <button onClick={() => setOpen(!open)}
+        className="w-full flex items-center justify-between py-7 text-left group"
+        data-testid={`pair-section-${section.id}`}>
+        <div className="flex items-center">
+          <SectionNum n={index} />
+          <h3 className="text-xl font-light text-[#2D2A26] group-hover:translate-x-1 transition-transform duration-200"
+            style={{ fontFamily: "'Playfair Display', serif" }}>
+            {section.title}
+          </h3>
+        </div>
+        {open
+          ? <ChevronUp className="w-4 h-4 text-[#C0B8B0] flex-shrink-0" strokeWidth={1.5} />
+          : <ChevronDown className="w-4 h-4 text-[#C0B8B0] flex-shrink-0" strokeWidth={1.5} />}
+      </button>
+      {open && (
+        <div className="pb-10 -mt-2 animate-fade-in">{body}</div>
+      )}
+    </div>
+  );
+}
 
       case 'core_mechanics':
         return (
