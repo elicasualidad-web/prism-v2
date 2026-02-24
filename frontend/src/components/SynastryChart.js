@@ -187,12 +187,12 @@ export default function SynastryChart({ chartA, chartB, nameA = 'You', nameB = '
                 onMouseLeave={() => setHov(null)}
                 style={{ cursor: 'pointer' }}>
                 {/* Glow on hover */}
-                {isH && <circle cx={px} cy={py} r={14} fill={COLOR_A} fillOpacity={0.15} />}
+                {isH && <circle cx={px} cy={py} r={16} fill={COLOR_A} fillOpacity={0.2} />}
                 {/* Dot */}
-                <circle cx={px} cy={py} r={isH ? 5 : 4} fill={COLOR_A} filter={isH ? 'url(#glow)' : ''} />
+                <circle cx={px} cy={py} r={isH ? 7 : 5} fill={COLOR_A} filter={isH ? 'url(#glow)' : ''} />
                 {/* Symbol */}
-                <text x={px} y={py - 10} textAnchor="middle" fontSize={isH ? 12 : 10}
-                  fill={COLOR_A} fontWeight="600" style={{ userSelect: 'none' }}>
+                <text x={px} y={py - 12} textAnchor="middle" fontSize={isH ? 14 : 12}
+                  fill={COLOR_A} fontWeight="700" style={{ userSelect: 'none' }}>
                   {P_SYM[p.name]}
                 </text>
                 {/* Hover tooltip */}
