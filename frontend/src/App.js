@@ -52,6 +52,34 @@ function LanguageSyncer() {
   return null;
 }
 
+function PageTracker() {
+  const location = useLocation();
+  const { user } = useAuth();
+
+  useEffect(() => {
+    const API = process.env.REACT_APP_BACKEND_URL;
+    // Get or create session ID
+    let sessionId = sessionStorage.getItem('prism_sid');
+    if (!sessionId) {
+      sessionId = 'sess_' + Math.random().toString(36).slice(2, 14);
+      sessionStorage.setItem('prism_sid', sessionId);
+    }
+    // Fire page view
+    fetch(`${API}/api/analytics/event`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        path: location.pathname,
+        session_id: sessionId,
+        user_id: user?.user_id || null,
+        referrer: document.referrer || null,
+      }),
+    }).catch(() => {}); // silent fail — analytics should never break the app
+  }, [location.pathname]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  return null;
+}
+
 function AppRouter() {
   const location = useLocation();
   
