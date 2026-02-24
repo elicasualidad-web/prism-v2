@@ -423,15 +423,17 @@ function PhysicsMap({ members, positions, pairs, selected, onSelect, center, str
 
   const placed = members.map((m, i) => {
     const pos = positions[m.member_id];
-    const dist = (pos ? pos.distance : maxDist * 0.8) * scale + 40;
+    const drift = getDriftLevel(m.member_id, checkins);
+    const baseDist = (pos ? pos.distance : maxDist * 0.8) * scale + 40;
+    const dist = baseDist * drift.factor;  // temporal drift pushes node outward
     const roleAngles = { lover: -60, family: 10, friend: 120, colleague: 200, friend_of_friend: 280 };
     const base = roleAngles[m.role] || (i * 137.5);
     const rm = members.filter(x => x.role === m.role);
     const ri = rm.indexOf(m);
     const sp = Math.min(50, 180 / Math.max(rm.length, 1));
     const jit = (ri - rm.length / 2) * sp;
-    const drift = ((base + jit) + tick * (0.0003 + i * 0.00007) * (i % 2 === 0 ? 1 : -1)) * Math.PI / 180;
-    let x = ecx + dist * Math.cos(drift), y = ecy + dist * Math.sin(drift);
+    const driftAng = ((base + jit) + tick * (0.0003 + i * 0.00007) * (i % 2 === 0 ? 1 : -1)) * Math.PI / 180;
+    let x = ecx + dist * Math.cos(driftAng), y = ecy + dist * Math.sin(driftAng);
     if (mousePos) {
       const dx = x - mousePos.x, dy = y - mousePos.y, d = Math.sqrt(dx*dx+dy*dy);
       if (d < 80 && d > 0 && m.member_id !== hoveredId) { const f = (80-d)/80*8; x += (dx/d)*f; y += (dy/d)*f; }
@@ -439,7 +441,7 @@ function PhysicsMap({ members, positions, pairs, selected, onSelect, center, str
     const heat = pos?.heat || 50, friction = pos?.friction || 50, stability = pos?.stability || 50;
     const mag = (heat + stability) / 2;
     const ns = 26 + (mag / 100) * 14;
-    return { ...m, x, y, dist, heat, friction, stability, nodeSize: ns, magnitude: mag };
+    return { ...m, x, y, dist, heat, friction, stability, nodeSize: ns, magnitude: mag, driftLevel: drift };
   });
 
   const lines = [];
