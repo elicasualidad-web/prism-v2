@@ -240,15 +240,15 @@ function PairSection({ section, index, animDelay = 0 }) {
             <div className="space-y-2">
               {section.risks?.map((risk, i) => (
                 <div key={i} className="flex items-start gap-3">
-                  <span className="w-1 h-1 rounded-full bg-[#E40303]/50 mt-2 flex-shrink-0" />
+                  <span className="w-1 h-1 rounded-full bg-[#E40303]/40 mt-2 flex-shrink-0" />
                   <p className="text-sm text-[#2D2A26] leading-relaxed">{risk}</p>
                 </div>
               ))}
             </div>
             {section.core_risk && section.core_risk !== section.risks?.[0] && (
-              <div className="p-5 rounded-2xl border border-[#E40303]/15 bg-[#E40303]/[0.03]">
+              <blockquote className="border-l-2 pl-5 py-1" style={{ borderColor: '#E40303' + '40' }}>
                 <p className="text-sm text-[#2D2A26] italic leading-relaxed">{section.core_risk}</p>
-              </div>
+              </blockquote>
             )}
             <CalcNote calc={section.calc} />
           </div>
