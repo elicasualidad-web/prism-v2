@@ -423,12 +423,10 @@ export default function MatchDetail() {
         {/* ── INDEX BREAKDOWN TAB ── */}
         {activeTab === 'indices' && (
           <section className="py-10" data-testid="index-breakdown">
-            <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-8">
-              {t('match_detail.how_you_move')}
-            </p>
 
-            {/* Index bars */}
-            <div className="space-y-4 mb-10">
+            {/* ── 9 Index Bars ── */}
+            <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-6">{t('match_detail.how_you_move')}</p>
+            <div className="space-y-4 mb-12">
               {INDEX_BARS.map(idx => (
                 <div key={idx.key} className="flex items-center gap-4">
                   <span className="text-xs text-[#8C8882] w-24 text-right capitalize">{t(`indices.${idx.key}`, { defaultValue: idx.key })}</span>
@@ -440,7 +438,82 @@ export default function MatchDetail() {
               ))}
             </div>
 
-            {/* Match type profile */}
+            {/* ── Vedic Lens Comparison ── */}
+            {data.my_pillars && data.target_pillars && (() => {
+              const me = data.my_pillars;
+              const them = data.target_pillars;
+              const myName = user?.display_name?.split(' ')[0] || 'You';
+              const themName = tu.display_name?.split(' ')[0] || 'Them';
+
+              const lenses = [
+                { key: 'intimacy_index', label: t('lens.closeness.name', {defaultValue: 'Closeness'}), sub: t('lens.closeness.definition', {defaultValue: 'Emotional depth & 1:1 bonding'}), color: '#E40303', highLabel: t('lens.closeness.range_high', {defaultValue: 'Depth'}), lowLabel: t('lens.closeness.range_low', {defaultValue: 'Space'}) },
+                { key: 'friendship_index', label: t('lens.friendship.name', {defaultValue: 'Friendship'}), sub: t('lens.friendship.definition', {defaultValue: 'Platonic bonds & social pace'}), color: '#1E7FCB', highLabel: t('lens.friendship.range_high', {defaultValue: 'Open'}), lowLabel: t('lens.friendship.range_low', {defaultValue: 'Selective'}) },
+                { key: 'collaboration_index', label: t('lens.build.name', {defaultValue: 'Build'}), sub: t('lens.build.definition', {defaultValue: 'Working toward shared goals'}), color: '#2D9B2D', highLabel: t('lens.build.range_high', {defaultValue: 'Team'}), lowLabel: t('lens.build.range_low', {defaultValue: 'Solo'}) },
+              ];
+
+              return (
+                <div className="mb-12" data-testid="vedic-lens-comparison">
+                  <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-6">Vedic Lens — How You Show Up Together</p>
+                  <div className="space-y-8">
+                    {lenses.map(lens => {
+                      const myScore = Math.round(me[lens.key] || 50);
+                      const themScore = Math.round(them[lens.key] || 50);
+                      const gap = Math.abs(myScore - themScore);
+                      const gapLabel = gap <= 8 ? 'Closely matched' : gap <= 20 ? 'Moderate gap' : 'Significant gap';
+                      const gapColor = gap <= 8 ? '#2D9B2D' : gap <= 20 ? '#FFD400' : '#FF5A00';
+
+                      return (
+                        <div key={lens.key} className="border border-[#EAE5DD] rounded-2xl p-6 bg-[#FAF8F4]">
+                          <div className="flex items-start justify-between mb-5">
+                            <div>
+                              <p className="text-sm font-medium text-[#2D2A26]">{lens.label}</p>
+                              <p className="text-xs text-[#8C8882] mt-0.5">{lens.sub}</p>
+                            </div>
+                            <span className="text-[9px] font-mono px-2 py-0.5 rounded-full border" style={{ borderColor: gapColor + '40', color: gapColor, backgroundColor: gapColor + '10' }}>
+                              {gapLabel}
+                            </span>
+                          </div>
+
+                          {/* Side by side bars */}
+                          <div className="space-y-3">
+                            {[{ name: myName, score: myScore }, { name: themName, score: themScore }].map(p => (
+                              <div key={p.name}>
+                                <div className="flex items-center justify-between mb-1.5">
+                                  <span className="text-[10px] font-mono text-[#8C8882]">{p.name}</span>
+                                  <span className="text-[10px] font-mono text-[#5C5852]">{p.score}</span>
+                                </div>
+                                <div className="relative h-3 bg-[#EAE5DD] rounded-full overflow-hidden">
+                                  <div className="h-full rounded-full transition-all duration-700"
+                                    style={{ width: `${p.score}%`, backgroundColor: lens.color, opacity: 0.8 }} />
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+
+                          {/* Range labels */}
+                          <div className="flex justify-between mt-2">
+                            <span className="text-[8px] text-[#8C8882] font-mono">{lens.lowLabel}</span>
+                            <span className="text-[8px] text-[#8C8882] font-mono">{lens.highLabel}</span>
+                          </div>
+
+                          {/* Gap interpretation */}
+                          {gap > 8 && (
+                            <p className="text-xs text-[#5C5852] italic mt-3 border-t border-[#EAE5DD] pt-3">
+                              {gap > 20
+                                ? `${myScore > themScore ? myName : themName} drives more ${lens.label.toLowerCase()} in this dynamic. The gap is large enough to notice.`
+                                : `A moderate difference in ${lens.label.toLowerCase()} that can complement — or create asymmetry.`
+                              }
+                            </p>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })()}
+
+            {/* ── Match Type Profile ── */}
             {matchInfo.feels_like && (
               <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 mb-6">
                 <div className="flex items-center gap-3 mb-4">
@@ -455,7 +528,7 @@ export default function MatchDetail() {
               </div>
             )}
 
-            {/* Strengths + Risks */}
+            {/* ── Strengths + Risks ── */}
             {(data.deeper_patterns?.what_strengthens?.length > 0 || data.deeper_patterns?.what_weakens?.length > 0) && (
               <div className="grid md:grid-cols-2 gap-4">
                 <div className="border border-[#2D9B2D]/20 rounded-xl p-5">
