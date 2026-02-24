@@ -43,33 +43,9 @@ const PLANET_INFO = {
 
 const SIGN_NAMES_LOCAL = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
 
-// Classical zodiac glyphs — accurately traced traditional symbols, centered, fits ±8
-const SIGN_PATHS = [
-  // ♈ Aries: vertical stem with two horn arcs curving outward
-  "M0,7 L0,-1 M-1,-1 A3.5,3.5,0,0,1,-6.5,3 M1,-1 A3.5,3.5,0,0,0,6.5,3",
-  // ♉ Taurus: full circle with upper crescent arch (touching circle at ±90°)
-  "M0,5.5 A4.5,4.5,0,1,0,0.01,5.5 M-4.5,1 A4.5,4.5,0,0,0,4.5,1",
-  // ♊ Gemini: two vertical columns with top and bottom horizontal bars
-  "M-4,-7 L-4,7 M4,-7 L4,7 M-4,-7 L4,-7 M-4,7 L4,7",
-  // ♋ Cancer: two opposing semicircles (classic 69 motif)
-  "M-1.5,-5.5 A5,5,0,0,0,-1.5,5.5 M1.5,-5.5 A5,5,0,0,1,1.5,5.5",
-  // ♌ Leo: near-complete circle with curved mane tail exiting right
-  "M5,-1 A5,5,0,1,1,5,1 C5.5,4.5,8,7,5,7",
-  // ♍ Virgo: three downward strokes (m-shape) with hooked final loop
-  "M-6,-7 L-6,5 Q-6,7,-3,7 Q0,7,0,5 L0,-7 M0,5 Q0,7,3,7 Q6,6.5,6,3.5",
-  // ♎ Libra: dome arch resting on a horizontal baseline
-  "M-7,5.5 L7,5.5 M-5,0.5 A5.5,5.5,0,0,0,5,0.5",
-  // ♏ Scorpio: m-shape with upward-right arrow stinger
-  "M-6,-7 L-6,5 Q-6,7,-3,7 Q0,7,0,5 L0,-7 M0,5 Q0,7,3,7 Q5.5,6.5,5.5,3.5 L8,6.5",
-  // ♐ Sagittarius: diagonal line with arrowhead (upper-right) and crossbar
-  "M-7,7 L6,-6 M0.5,-6 L6,-6 L6,-0.5",
-  // ♑ Capricorn: left arm rising to peak, right arm loops into a D-circle
-  "M-6,1.5 L0,-6 C2,-6,5.5,-4,5.5,1 C5.5,5,2,7.5,-1,6",
-  // ♒ Aquarius: two undulating parallel zigzag waves
-  "M-7,-2 Q-3.5,-7,0,-2 Q3.5,3,7,-2 M-7,2 Q-3.5,-3,0,2 Q3.5,7,7,2",
-  // ♓ Pisces: two outward C-arcs connected by a center horizontal bar
-  "M-5,-7 C2.5,-1,-2.5,1,-5,7 M5,-7 C-2.5,-1,2.5,1,5,7 M-5,0 L5,0",
-];
+// Classical zodiac Unicode characters — exact traditional glyphs
+const ZODIAC_CHARS = ['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];
+const ZODIAC_FONT = "'Noto Sans Symbols','Apple Symbols','Segoe UI Symbol','Symbola',serif";
 
 // Unicode planet symbols — centered via SVG text (works in dangerouslySetInnerHTML)
 const P_SYM = {
