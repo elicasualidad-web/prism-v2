@@ -89,23 +89,25 @@ function AppRouter() {
   }
 
   return (
-    <Routes>
-      <Route path="/" element={<PublicRoute><Landing /></PublicRoute>} />
-      <Route path="/onboarding" element={<ProtectedRoute><Onboarding /></ProtectedRoute>} />
-      <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-      <Route path="/discover" element={<ProtectedRoute><Discover /></ProtectedRoute>} />
-      <Route path="/match/:userId" element={<ProtectedRoute><MatchDetail /></ProtectedRoute>} />
-      <Route path="/report/:userId" element={<ProtectedRoute><Report /></ProtectedRoute>} />
-      <Route path="/compare" element={<ProtectedRoute><Compare /></ProtectedRoute>} />
-      <Route path="/connections" element={<ProtectedRoute><Connections /></ProtectedRoute>} />
-      <Route path="/circles" element={<ProtectedRoute><Circles /></ProtectedRoute>} />
-      <Route path="/circles/:circleId" element={<ProtectedRoute><CircleDetail /></ProtectedRoute>} />
-      <Route path="/threads/:threadId" element={<ProtectedRoute><ThreadDetail /></ProtectedRoute>} />
-      <Route path="/compass" element={<ProtectedRoute><Compass /></ProtectedRoute>} />
-      <Route path="/messages" element={<ProtectedRoute><Messages /></ProtectedRoute>} />
-      <Route path="/messages/:conversationId" element={<ProtectedRoute><Messages /></ProtectedRoute>} />
-      <Route path="/settings" element={<ProtectedRoute><Settings /></ProtectedRoute>} />
-      <Route path="/snapshot/:snapshotId" element={<Snapshot />} />
+    <>
+      <PageTracker />
+      <Routes>
+        <Route path="/" element={<PublicRoute><Landing /></PublicRoute>} />
+        <Route path="/onboarding" element={<ProtectedRoute><Onboarding /></ProtectedRoute>} />
+        <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+        <Route path="/discover" element={<ProtectedRoute><Discover /></ProtectedRoute>} />
+        <Route path="/match/:userId" element={<ProtectedRoute><MatchDetail /></ProtectedRoute>} />
+        <Route path="/report/:userId" element={<ProtectedRoute><Report /></ProtectedRoute>} />
+        <Route path="/compare" element={<ProtectedRoute><Compare /></ProtectedRoute>} />
+        <Route path="/connections" element={<ProtectedRoute><Connections /></ProtectedRoute>} />
+        <Route path="/circles" element={<ProtectedRoute><Circles /></ProtectedRoute>} />
+        <Route path="/circles/:circleId" element={<ProtectedRoute><CircleDetail /></ProtectedRoute>} />
+        <Route path="/threads/:threadId" element={<ProtectedRoute><ThreadDetail /></ProtectedRoute>} />
+        <Route path="/compass" element={<ProtectedRoute><Compass /></ProtectedRoute>} />
+        <Route path="/messages" element={<ProtectedRoute><Messages /></ProtectedRoute>} />
+        <Route path="/messages/:conversationId" element={<ProtectedRoute><Messages /></ProtectedRoute>} />
+        <Route path="/settings" element={<ProtectedRoute><Settings /></ProtectedRoute>} />
+        <Route path="/snapshot/:snapshotId" element={<Snapshot />} />
       <Route path="/shared/:shareId" element={<SharedView />} />
       <Route path="/invite/:shareId" element={<SharedView />} />
       <Route path="/s/:shareId" element={<ShareCard />} />
