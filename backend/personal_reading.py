@@ -438,7 +438,7 @@ ONE_LINE_TRUTH = {
 
 # ─── SELECTION LOGIC ───
 
-def _behavioral_flags(behavioral: dict) -> dict:
+def _get_dominant(forces: dict) -> tuple:
     sorted_f = sorted([(k, v) for k, v in forces.items() if isinstance(v, (int, float))], key=lambda x: x[1], reverse=True)
     return (
         sorted_f[0][0] if len(sorted_f) > 0 else "Sun",
