@@ -551,6 +551,7 @@ def render_personal_reading(forces: dict, pillars: dict, behavioral: dict, attac
 
     # ── 1. Core Operating System ──
     os_data = CORE_OS.get(d1, CORE_OS["Sun"])
+    os_notes = CORE_OS_NOTES_V.get(d1, CORE_OS_NOTES_V["Sun"])
     sections.append({
         "id": "core_os",
         "title": "Core Operating System",
@@ -558,7 +559,7 @@ def render_personal_reading(forces: dict, pillars: dict, behavioral: dict, attac
         "thrives": os_data["thrives"],
         "struggles": os_data["struggles"],
         "needs": os_data["needs"],
-        "note": os_data["note"],
+        "note": os_notes[v],
     })
 
     # ── 2. Cognitive Style ──
