@@ -16,6 +16,7 @@ export default function Settings() {
   const { lang, setLang, t } = useI18n();
   const [displayName, setDisplayName] = useState('');
   const [username, setUsername] = useState('');
+  const [email, setEmail] = useState('');
   const [usernameAvailable, setUsernameAvailable] = useState(null);
   const [primaryMode, setPrimaryMode] = useState('intimacy');
   const [exposureLevel, setExposureLevel] = useState('dynamics');
@@ -31,10 +32,20 @@ export default function Settings() {
   const [changingPw, setChangingPw] = useState(false);
   const fileRef = useRef(null);
 
+  // Username 14-day throttle
+  const usernameChangedAt = user?.username_changed_at;
+  const daysUntilUsernameChange = usernameChangedAt ? (() => {
+    const lastChange = new Date(usernameChangedAt);
+    const daysSince = Math.floor((Date.now() - lastChange.getTime()) / (1000 * 60 * 60 * 24));
+    return Math.max(0, 14 - daysSince);
+  })() : 0;
+  const canChangeUsername = daysUntilUsernameChange === 0;
+
   useEffect(() => {
     if (user) {
       setDisplayName(user.display_name || user.name || '');
       setUsername(user.username || '');
+      setEmail(user.email || '');
       setPrimaryMode(user.primary_mode || 'intimacy');
       setExposureLevel(user.exposure_level || 'dynamics');
       setBio(user.bio || '');
@@ -47,10 +58,26 @@ export default function Settings() {
   const handleSave = async () => {
     setSaving(true);
     try {
-      await api.updateProfile({ display_name: displayName, primary_mode: primaryMode, exposure_level: exposureLevel, bio, interests, username: username || undefined, language: lang });
-      await refreshUser(); // update user state so tone/lang changes propagate immediately
+      const payload = {
+        display_name: displayName,
+        primary_mode: primaryMode,
+        exposure_level: exposureLevel,
+        bio,
+        interests,
+        language: lang,
+      };
+      // Only include username if changed and allowed
+      if (username !== (user?.username || '') && canChangeUsername) {
+        payload.username = username || undefined;
+      }
+      // Only include email if changed
+      if (email && email !== user?.email) {
+        payload.email = email;
+      }
+      await api.updateProfile(payload);
+      await refreshUser();
       toast.success(t('settings.save') + ' ✓');
-    } catch (e) { toast.error(e.message); }
+    } catch (e) { toast.error(e.message || e.detail || 'Save failed'); }
     finally { setSaving(false); }
   };
 
