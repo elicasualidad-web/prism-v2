@@ -1,58 +1,89 @@
 /**
- * SynastryChart — Overlays two natal charts on one wheel.
- * Person A (You) = blue dots, Person B (Them) = red dots.
- * Uses the same HTML/CSS approach as NatalChart for reliability.
+ * SynastryChart v2 — Pure SVG, sharp, editorial.
+ * Person A = violet, Person B = amber.
+ * Draws aspect lines between ALL planetary pairs of both charts.
  */
 import { useState } from 'react';
 
-const SIGNS = ['Ari','Tau','Gem','Can','Leo','Vir','Lib','Sco','Sag','Cap','Aqu','Pis'];
+const SIGNS = ['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];
+const SIGN_NAMES = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
 const P_SYM = { Sun:'☉', Moon:'☽', Mercury:'☿', Venus:'♀', Mars:'♂', Jupiter:'♃', Saturn:'♄', Rahu:'☊', Ketu:'☋' };
 
-const COLOR_A = '#1E7FCB';
-const COLOR_B = '#D07070';
+const COLOR_A = '#6A00FF';   // violet
+const COLOR_B = '#FF8C00';   // amber
+const BG = '#0F0E0D';
+const RING_BG = '#1A1816';
+const BELT = '#2A2724';
+const DIVIDER = '#3A3733';
+const SIGN_TEXT = '#6B6560';
+
+// Aspect definitions
+const ASPECTS = [
+  { name: 'Conjunction', orb: 10, color: '#FFD400', dash: '', width: 1.2, symbol: '☌' },
+  { name: 'Trine',       orb: 8,  color: '#2D9B2D', dash: '6,4', width: 0.8, symbol: '△' },
+  { name: 'Sextile',     orb: 6,  color: '#1E7FCB', dash: '3,5', width: 0.7, symbol: '✶' },
+  { name: 'Square',      orb: 6,  color: '#E40303', dash: '4,3', width: 0.8, symbol: '□' },
+  { name: 'Opposition',  orb: 8,  color: '#E10098', dash: '8,3', width: 0.9, symbol: '☍' },
+];
+
+function getAspect(lon1, lon2) {
+  let diff = Math.abs(lon1 - lon2) % 360;
+  if (diff > 180) diff = 360 - diff;
+  for (const asp of ASPECTS) {
+    const targets = asp.name === 'Trine' ? [120] : asp.name === 'Sextile' ? [60] : asp.name === 'Square' ? [90] : asp.name === 'Opposition' ? [180] : [0];
+    for (const t of targets) {
+      if (Math.abs(diff - t) <= asp.orb) return { ...asp, exact: diff };
+    }
+  }
+  return null;
+}
 
 function pol(cx, cy, r, deg) {
   const a = (deg - 90) * Math.PI / 180;
-  return { x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) };
+  return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
 }
 
-export default function SynastryChart({ chartA, chartB, nameA = 'You', nameB = 'Them', size = 560 }) {
+export default function SynastryChart({ chartA, chartB, nameA = 'You', nameB = 'Them', size = 370 }) {
   const [hov, setHov] = useState(null);
 
   if (!chartA?.planets || !chartB?.planets) return null;
 
-  const L = chartA.lagna_sign;
-  const toAng = (lon) => ((lon - L * 30 + 180) % 360 + 360) % 360;
+  const L = chartA.lagna_sign || 1;
+  const toAng = (lon) => ((lon - (L - 1) * 30 + 360) % 360);
 
-  // Process planets for both charts
-  const processChart = (chart, color, label, offset) => {
-    const ps = chart.planets.map(p => ({ ...p, ang: toAng(p.longitude), color, label, offset }));
-    ps.sort((a, b) => a.ang - b.ang);
-    // Spread overlapping
-    for (let pass = 0; pass < 5; pass++) for (let i = 0; i < ps.length; i++) {
-      const j = (i + 1) % ps.length;
-      let g = (ps[j].ang - ps[i].ang + 360) % 360;
-      if (g < 18 && g > 0) { ps[i].ang = (ps[i].ang - (18 - g) / 2 + 360) % 360; ps[j].ang = (ps[j].ang + (18 - g) / 2) % 360; }
+  // Spread overlapping planets
+  const spreadPlanets = (planets, offset) => {
+    const ps = planets.map(p => ({ ...p, ang: toAng(p.longitude) })).sort((a, b) => a.ang - b.ang);
+    for (let pass = 0; pass < 8; pass++) {
+      for (let i = 0; i < ps.length; i++) {
+        const j = (i + 1) % ps.length;
+        let gap = (ps[j].ang - ps[i].ang + 360) % 360;
+        if (gap < 16 && gap > 0) {
+          ps[i].ang = (ps[i].ang - (16 - gap) / 2 + 360) % 360;
+          ps[j].ang = (ps[j].ang + (16 - gap) / 2) % 360;
+        }
+      }
     }
     return ps;
   };
 
-  const psA = processChart(chartA, COLOR_A, nameA, -18);
-  const psB = processChart(chartB, COLOR_B, nameB, 18);
+  const psA = spreadPlanets(chartA.planets, 0);
+  const psB = spreadPlanets(chartB.planets, 0);
 
   const cx = size / 2, cy = size / 2;
-  const R1 = size / 2 - 8, R2 = R1 - 48;
-  const RpA = R2 - 42;
-  const RpB = R2 - 82;
+  const Rout = size / 2 - 4;   // outer edge
+  const Rbelt = Rout - 34;     // inner edge of sign belt
+  const RpA = Rbelt - 28;      // person A orbit
+  const RpB = Rbelt - 60;      // person B orbit
+  const Rcenter = RpB - 22;    // inner field for aspect lines
 
-  // Detect conjunctions (planets within 10° of same planet)
-  const conjunctions = [];
+  // Compute all cross-aspects
+  const crossAspects = [];
   for (const a of psA) {
     for (const b of psB) {
-      if (a.name === b.name) {
-        const diff = Math.abs(a.longitude - b.longitude) % 360;
-        const d = Math.min(diff, 360 - diff);
-        if (d <= 10) conjunctions.push({ planet: a.name, degA: a.ang, degB: b.ang, diff: d.toFixed(1) });
+      const asp = getAspect(a.longitude, b.longitude);
+      if (asp) {
+        crossAspects.push({ a, b, asp });
       }
     }
   }
@@ -60,123 +91,177 @@ export default function SynastryChart({ chartA, chartB, nameA = 'You', nameB = '
   return (
     <div data-testid="synastry-chart">
       {/* Legend */}
-      <div className="flex items-center justify-center gap-6 mb-3">
-        <div className="flex items-center gap-2">
-          <div className="w-3 h-3 rounded-full" style={{ backgroundColor: COLOR_A }} />
-          <span className="text-xs font-medium text-[#2D2A26]">{nameA}</span>
+      <div className="flex items-center justify-between mb-3 px-1">
+        <div className="flex items-center gap-4">
+          <div className="flex items-center gap-1.5">
+            <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: COLOR_A }} />
+            <span className="text-[10px] font-mono text-[#8C8882]">{nameA}</span>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: COLOR_B }} />
+            <span className="text-[10px] font-mono text-[#8C8882]">{nameB}</span>
+          </div>
         </div>
-        <div className="flex items-center gap-2">
-          <div className="w-3 h-3 rounded-full" style={{ backgroundColor: COLOR_B }} />
-          <span className="text-xs font-medium text-[#2D2A26]">{nameB}</span>
-        </div>
-        {conjunctions.length > 0 && (
-          <span className="text-[10px] text-[#8C8882]">{conjunctions.length} conjunction{conjunctions.length > 1 ? 's' : ''}</span>
-        )}
+        <span className="text-[9px] font-mono text-[#5C5852]">
+          {crossAspects.length} aspect{crossAspects.length !== 1 ? 's' : ''}
+        </span>
       </div>
 
-      <div className="relative mx-auto" style={{ width: size, height: size }}>
-        {/* Outer ring */}
-        <div className="absolute rounded-full border-[3px] border-[#555]" style={{ left: cx - R1, top: cy - R1, width: R1 * 2, height: R1 * 2 }} />
-        {/* Inner ring */}
-        <div className="absolute rounded-full border-2 border-[#777]" style={{ left: cx - R2, top: cy - R2, width: R2 * 2, height: R2 * 2 }} />
-        {/* Person A ring */}
-        <div className="absolute rounded-full border border-dashed" style={{ left: cx - RpA, top: cy - RpA, width: RpA * 2, height: RpA * 2, borderColor: COLOR_A + '30' }} />
-        {/* Person B ring */}
-        <div className="absolute rounded-full border border-dashed" style={{ left: cx - RpB, top: cy - RpB, width: RpB * 2, height: RpB * 2, borderColor: COLOR_B + '30' }} />
+      {/* SVG Chart */}
+      <div className="mx-auto" style={{ width: size }}>
+        <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} style={{ display: 'block' }}>
+          <defs>
+            <radialGradient id="bg-grad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#1F1C1A" />
+              <stop offset="100%" stopColor="#0F0E0D" />
+            </radialGradient>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="2" result="blur" />
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
 
-        {/* Sign dividers + labels */}
-        {SIGNS.map((s, i) => {
-          const ang = ((i - L) * 30 + 180 + 360) % 360;
-          const mid = ang + 15;
-          const p1 = pol(cx, cy, R1, ang);
-          const p2 = pol(cx, cy, R2, ang);
-          const lp = pol(cx, cy, (R1 + R2) / 2, mid);
-          return (
-            <div key={`s${i}`}>
-              <div className="absolute bg-[#888]" style={{
-                left: Math.min(p1.x, p2.x), top: Math.min(p1.y, p2.y),
-                width: Math.sqrt((p1.x - p2.x) ** 2 + (p1.y - p2.y) ** 2),
-                height: 2, transformOrigin: '0 0',
-                transform: `rotate(${Math.atan2(p2.y - p1.y, p2.x - p1.x) * 180 / Math.PI}deg)`,
-              }} />
-              <div className="absolute flex items-center justify-center" style={{ left: lp.x - 18, top: lp.y - 10, width: 36, height: 20 }}>
-                <span className={`font-bold ${i === L ? 'text-black text-base' : 'text-[#444] text-sm'}`}>{s}</span>
-              </div>
-            </div>
-          );
-        })}
+          {/* Background circle */}
+          <circle cx={cx} cy={cy} r={Rout} fill="url(#bg-grad)" />
 
-        {/* ASC */}
-        <div className="absolute flex items-center" style={{ left: 0, top: cy - 10 }}>
-          <span className="text-xs font-black font-mono text-black tracking-wider">ASC</span>
-        </div>
+          {/* Sign belt ring */}
+          <circle cx={cx} cy={cy} r={Rout} fill="none" stroke={DIVIDER} strokeWidth={1} />
+          <circle cx={cx} cy={cy} r={Rbelt} fill="none" stroke={DIVIDER} strokeWidth={1} />
+          {/* Belt fill */}
+          <circle cx={cx} cy={cy} r={Rout} fill={BELT} />
+          <circle cx={cx} cy={cy} r={Rbelt} fill={RING_BG} />
 
-        {/* Conjunction lines */}
-        <svg className="absolute inset-0" width={size} height={size} style={{ pointerEvents: 'none' }}>
-          {conjunctions.map((c, i) => {
-            const pA = pol(cx, cy, RpA, c.degA);
-            const pB = pol(cx, cy, RpB, c.degB);
+          {/* Sign dividers + labels */}
+          {SIGNS.map((sym, i) => {
+            const startAng = (i * 30) % 360;
+            const midAng = startAng + 15;
+            const [x1, y1] = pol(cx, cy, Rbelt, startAng);
+            const [x2, y2] = pol(cx, cy, Rout, startAng);
+            const [lx, ly] = pol(cx, cy, (Rout + Rbelt) / 2, midAng);
+            const isAsc = i === 0;
             return (
-              <line key={i} x1={pA.x} y1={pA.y} x2={pB.x} y2={pB.y}
-                stroke="#F5C518" strokeWidth={1.5} opacity={0.5} strokeDasharray="4,3" />
+              <g key={i}>
+                <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={DIVIDER} strokeWidth={1} />
+                <text x={lx} y={ly} textAnchor="middle" dominantBaseline="central"
+                  fontSize={isAsc ? 13 : 11} fill={isAsc ? '#FAF8F4' : SIGN_TEXT}
+                  fontWeight={isAsc ? '700' : '400'} style={{ userSelect: 'none' }}>
+                  {sym}
+                </text>
+              </g>
             );
           })}
+
+          {/* Orbit rings (subtle) */}
+          <circle cx={cx} cy={cy} r={RpA} fill="none" stroke={COLOR_A} strokeWidth={0.4} strokeOpacity={0.15} strokeDasharray="2,4" />
+          <circle cx={cx} cy={cy} r={RpB} fill="none" stroke={COLOR_B} strokeWidth={0.4} strokeOpacity={0.15} strokeDasharray="2,4" />
+
+          {/* Inner field */}
+          <circle cx={cx} cy={cy} r={Rcenter} fill="#161412" />
+          <circle cx={cx} cy={cy} r={Rcenter} fill="none" stroke={DIVIDER} strokeWidth={0.6} />
+
+          {/* ASC line */}
+          {(() => {
+            const [ax, ay] = pol(cx, cy, Rout, 0);
+            return <line x1={cx} y1={cy} x2={ax} y2={ay} stroke="#FAF8F4" strokeWidth={1.5} strokeOpacity={0.4} />;
+          })()}
+
+          {/* ── ASPECT LINES (cross-chart) ── */}
+          {crossAspects.map(({ a, b, asp }, i) => {
+            const [ax, ay] = pol(cx, cy, RpA, a.ang);
+            const [bx, by] = pol(cx, cy, RpB, b.ang);
+            return (
+              <line key={i} x1={ax} y1={ay} x2={bx} y2={by}
+                stroke={asp.color} strokeWidth={asp.width}
+                strokeOpacity={0.35} strokeDasharray={asp.dash} />
+            );
+          })}
+
+          {/* ── PERSON A PLANETS (outer orbit) ── */}
+          {psA.map(p => {
+            const [px, py] = pol(cx, cy, RpA, p.ang);
+            const isH = hov === `A_${p.name}`;
+            return (
+              <g key={`A_${p.name}`}
+                onMouseEnter={() => setHov(`A_${p.name}`)}
+                onMouseLeave={() => setHov(null)}
+                style={{ cursor: 'pointer' }}>
+                {/* Glow on hover */}
+                {isH && <circle cx={px} cy={py} r={14} fill={COLOR_A} fillOpacity={0.15} />}
+                {/* Dot */}
+                <circle cx={px} cy={py} r={isH ? 5 : 4} fill={COLOR_A} filter={isH ? 'url(#glow)' : ''} />
+                {/* Symbol */}
+                <text x={px} y={py - 10} textAnchor="middle" fontSize={isH ? 12 : 10}
+                  fill={COLOR_A} fontWeight="600" style={{ userSelect: 'none' }}>
+                  {P_SYM[p.name]}
+                </text>
+                {/* Hover tooltip */}
+                {isH && (() => {
+                  const ttx = px + (px > cx ? -70 : 5);
+                  const tty = py - 40;
+                  return (
+                    <g>
+                      <rect x={ttx} y={tty} width={66} height={30} rx={5}
+                        fill="#1A1816" stroke={COLOR_A} strokeWidth={0.8} />
+                      <text x={ttx + 33} y={tty + 12} textAnchor="middle" fontSize={9} fill={COLOR_A} fontWeight="600">{nameA} {p.name}</text>
+                      <text x={ttx + 33} y={tty + 23} textAnchor="middle" fontSize={8} fill="#9A9590">{p.sign_name} {(p.degree || 0).toFixed(0)}° · H{p.house}</text>
+                    </g>
+                  );
+                })()}
+              </g>
+            );
+          })}
+
+          {/* ── PERSON B PLANETS (inner orbit) ── */}
+          {psB.map(p => {
+            const [px, py] = pol(cx, cy, RpB, p.ang);
+            const isH = hov === `B_${p.name}`;
+            return (
+              <g key={`B_${p.name}`}
+                onMouseEnter={() => setHov(`B_${p.name}`)}
+                onMouseLeave={() => setHov(null)}
+                style={{ cursor: 'pointer' }}>
+                {isH && <circle cx={px} cy={py} r={14} fill={COLOR_B} fillOpacity={0.15} />}
+                <circle cx={px} cy={py} r={isH ? 5 : 4} fill={COLOR_B} filter={isH ? 'url(#glow)' : ''} />
+                <text x={px} y={py - 10} textAnchor="middle" fontSize={isH ? 12 : 10}
+                  fill={COLOR_B} fontWeight="600" style={{ userSelect: 'none' }}>
+                  {P_SYM[p.name]}
+                </text>
+                {isH && (() => {
+                  const ttx = px + (px > cx ? -70 : 5);
+                  const tty = py + 12;
+                  return (
+                    <g>
+                      <rect x={ttx} y={tty} width={66} height={30} rx={5}
+                        fill="#1A1816" stroke={COLOR_B} strokeWidth={0.8} />
+                      <text x={ttx + 33} y={tty + 12} textAnchor="middle" fontSize={9} fill={COLOR_B} fontWeight="600">{nameB} {p.name}</text>
+                      <text x={ttx + 33} y={tty + 23} textAnchor="middle" fontSize={8} fill="#9A9590">{p.sign_name} {(p.degree || 0).toFixed(0)}° · H{p.house}</text>
+                    </g>
+                  );
+                })()}
+              </g>
+            );
+          })}
+
+          {/* ASC label */}
+          <text x={9} y={cy + 4} fontSize={8} fill="#FAF8F4" fontWeight="700" fontFamily="monospace" opacity={0.6}>ASC</text>
         </svg>
-
-        {/* Person A planets (outer ring) */}
-        {psA.map(p => {
-          const pos = pol(cx, cy, RpA, p.ang);
-          const isH = hov === `A_${p.name}`;
-          return (
-            <div key={`A_${p.name}`} className="absolute flex flex-col items-center cursor-pointer"
-              style={{ left: pos.x - 20, top: pos.y - 24, width: 40, zIndex: isH ? 50 : 10 }}
-              onMouseEnter={() => setHov(`A_${p.name}`)} onMouseLeave={() => setHov(null)}>
-              <span className="text-lg font-bold leading-none" style={{ color: COLOR_A }}>{P_SYM[p.name]}</span>
-              <div className="rounded-full border-2 border-white my-0.5" style={{ width: 8, height: 8, backgroundColor: COLOR_A }} />
-              <span className="text-[8px] font-mono text-[#2D2A26]">{p.degree.toFixed(0)}°</span>
-              {isH && (
-                <div className="absolute top-full mt-1 bg-[#222] text-white rounded-lg px-3 py-2 text-center whitespace-nowrap z-50">
-                  <p className="text-[10px]" style={{ color: COLOR_A }}>{nameA}'s {p.name}</p>
-                  <p className="text-[9px] text-[#CCC]">{p.sign_name} {p.degree.toFixed(1)}° · H{p.house}</p>
-                </div>
-              )}
-            </div>
-          );
-        })}
-
-        {/* Person B planets (inner ring) */}
-        {psB.map(p => {
-          const pos = pol(cx, cy, RpB, p.ang);
-          const isH = hov === `B_${p.name}`;
-          return (
-            <div key={`B_${p.name}`} className="absolute flex flex-col items-center cursor-pointer"
-              style={{ left: pos.x - 20, top: pos.y - 24, width: 40, zIndex: isH ? 50 : 10 }}
-              onMouseEnter={() => setHov(`B_${p.name}`)} onMouseLeave={() => setHov(null)}>
-              <span className="text-lg font-bold leading-none" style={{ color: COLOR_B }}>{P_SYM[p.name]}</span>
-              <div className="rounded-full border-2 border-white my-0.5" style={{ width: 8, height: 8, backgroundColor: COLOR_B }} />
-              <span className="text-[8px] font-mono text-[#2D2A26]">{p.degree.toFixed(0)}°</span>
-              {isH && (
-                <div className="absolute top-full mt-1 bg-[#222] text-white rounded-lg px-3 py-2 text-center whitespace-nowrap z-50">
-                  <p className="text-[10px]" style={{ color: COLOR_B }}>{nameB}'s {p.name}</p>
-                  <p className="text-[9px] text-[#CCC]">{p.sign_name} {p.degree.toFixed(1)}° · H{p.house}</p>
-                </div>
-              )}
-            </div>
-          );
-        })}
       </div>
 
-      {/* Conjunctions list */}
-      {conjunctions.length > 0 && (
-        <div className="mt-4 p-3 bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl">
-          <p className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882] mb-2">Conjunctions (same planet, within 10°)</p>
-          <div className="flex flex-wrap gap-2">
-            {conjunctions.map((c, i) => (
-              <span key={i} className="px-2 py-1 rounded-full text-[10px] bg-[#F5C518]/15 text-[#2D2A26] border border-[#F5C518]/30">
-                {P_SYM[c.planet]} {c.planet} ({c.diff}° apart)
+      {/* Aspect summary */}
+      {crossAspects.length > 0 && (
+        <div className="mt-3 space-y-1" style={{ maxHeight: 120, overflowY: 'auto' }}>
+          {crossAspects.slice(0, 8).map(({ a, b, asp }, i) => (
+            <div key={i} className="flex items-center gap-2 px-2">
+              <span className="text-[9px] font-mono" style={{ color: asp.color }}>{asp.symbol}</span>
+              <span className="text-[9px] text-[#8C8882] font-mono">
+                {nameA} {P_SYM[a.name]}{a.name} {asp.name.toLowerCase()} {nameB} {P_SYM[b.name]}{b.name}
+                <span className="text-[#5C5852] ml-1">({asp.exact?.toFixed(1)}°)</span>
               </span>
-            ))}
-          </div>
+            </div>
+          ))}
+          {crossAspects.length > 8 && (
+            <p className="text-[8px] text-[#5C5852] font-mono px-2">+{crossAspects.length - 8} more</p>
+          )}
         </div>
       )}
     </div>
