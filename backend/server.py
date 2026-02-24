@@ -3183,7 +3183,8 @@ async def get_personal_reading(user=Depends(get_current_user)):
         signature = {"fire": 35, "earth": 30, "air": 35, "water": 25}
 
     name = user.get("display_name") or user.get("name") or "You"
-    reading = _render_personal_reading(forces, pillars, behavioral, attachment, signature, name)
+    variation = random.randint(0, 2)
+    reading = _render_personal_reading(forces, pillars, behavioral, attachment, signature, name, variation=variation)
 
     # Cache it
     await db.personal_readings.update_one(
