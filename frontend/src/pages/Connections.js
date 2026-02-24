@@ -34,13 +34,15 @@ export default function Connections() {
 
   const load = async () => {
     try {
-      const [acc, pend, convs] = await Promise.all([
+      const [acc, pend, out, convs] = await Promise.all([
         api.getConnections('accepted'),
         api.getPendingConnections(),
+        api.getConnections('pending').then(r => r.filter(c => c.from_user === user?.user_id)).catch(() => []),
         api.getConversations(),
       ]);
       setAccepted(acc);
       setPending(pend);
+      setOutgoing(out);
       setConversations(convs);
     } catch (e) { console.error(e); }
     finally { setLoading(false); }
