@@ -7,6 +7,7 @@ import Navigation from '../components/Navigation';
 import ArchetypeSymbol from '../components/ArchetypeSymbol';
 import { toast } from 'sonner';
 import SynastryChart from '../components/SynastryChart';
+import CompatibilityRadar from '../components/CompatibilityRadar';
 import { ArrowLeft, ChevronDown, ChevronUp, Star, UserPlus, MessageCircle } from 'lucide-react';
 
 // ─── Calculation Disclosure ───
