@@ -214,8 +214,11 @@ def render_pair_reading(
     """Generate 9-section pair reading from compatibility data."""
     v = variation % 3
 
-    dom_a = _dominant(forces_a, 2)
-    dom_b = _dominant(forces_b, 2)
+    dom_a = _dominant(forces_a, 3)
+    dom_b = _dominant(forces_b, 3)
+
+    def _score(forces, planet):
+        return round(forces.get(planet, 0), 1)
 
     # ── 1. Pure Mechanics ──
     stab_a = STABILIZES_THROUGH.get(dom_a[0], ["Structural clarity", "Direction", "Containment"])
@@ -229,6 +232,13 @@ def render_pair_reading(
         "person_a": {"name": name_a, "dominant": PLANET_LABELS.get(dom_a[0], dom_a[0]), "stabilizes": stab_a},
         "person_b": {"name": name_b, "dominant": PLANET_LABELS.get(dom_b[0], dom_b[0]), "stabilizes": stab_b},
         "difference_note": diff_note,
+        "calc": [
+            f"{name_a}'s dominant planet: {PLANET_LABELS.get(dom_a[0], dom_a[0])} — force score {_score(forces_a, dom_a[0])}/100.",
+            f"{name_b}'s dominant planet: {PLANET_LABELS.get(dom_b[0], dom_b[0])} — force score {_score(forces_b, dom_b[0])}/100.",
+            f"The dominant planet is simply whichever of the 9 planets scored highest. That score determines the person's primary operating mode.",
+            f"{name_a} top forces: " + ", ".join(f"{PLANET_LABELS.get(p,p).split(' ')[0]} {_score(forces_a, p)}" for p in dom_a[:3]) + ".",
+            f"{name_b} top forces: " + ", ".join(f"{PLANET_LABELS.get(p,p).split(' ')[0]} {_score(forces_b, p)}" for p in dom_b[:3]) + ".",
+        ],
     }
 
     # ── 2. Core Mechanics ──
