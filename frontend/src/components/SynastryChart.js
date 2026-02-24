@@ -244,8 +244,8 @@ export default function SynastryChart({ chartA, chartB, nameA = 'You', nameB = '
             );
           })}
 
-          {/* ASC label */}
-          <text x={9} y={cy + 4} fontSize={8} fill="#FAF8F4" fontWeight="700" fontFamily="monospace" opacity={0.6}>ASC</text>
+          {/* ASC label — near top of circle, aligned with ASC line */}
+          <text x={cx} y={cy - Rout + 14} textAnchor="middle" fontSize={8} fill="#FAF8F4" fontWeight="700" fontFamily="monospace" opacity={0.7}>ASC</text>
         </svg>
       </div>
 
