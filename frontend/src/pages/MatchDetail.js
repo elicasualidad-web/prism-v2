@@ -158,7 +158,7 @@ function SignalStrip({ indices, matchType, matchTypeKey, loopType, stressMode, o
           )}
           {loopType && (
             <span className="text-[9px] font-mono text-[#8C8882] px-2.5 py-1 rounded-full bg-[#F6F3ED] border border-[#EAE5DD]">
-              Loop: {loopType.replace(/_/g, ' ')}
+              Loop: {loopType}
             </span>
           )}
           <div className="border-l border-[#EAE5DD] pl-3 hidden md:block">
