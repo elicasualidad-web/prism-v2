@@ -335,9 +335,6 @@ export default function Dashboard() {
           <section className="py-16 border-b border-[#EAE5DD]" data-testid="reading-journal">
             <div className="flex items-center justify-between mb-4">
               <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#8C8882]">Intelligence Layers</p>
-              <button onClick={() => navigate('/reading')} className="text-[10px] font-mono text-[#8C8882] hover:text-[#2D2A26] transition-colors underline underline-offset-4">
-                Full reading →
-              </button>
             </div>
             <div>
               {journalSections.map((section, i) => (
