@@ -255,6 +255,88 @@ export default function Dashboard() {
           </section>
         )}
 
+        {/* ═══════════ JYOTISH CHART ═══════════ */}
+        {chart?.planets?.length > 0 && (
+          <section className="py-16 border-b border-[#EAE5DD]" data-testid="jyotish-chart">
+            <div className="flex items-end justify-between mb-10">
+              <div>
+                <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-1">Your Chart</p>
+                <h2 className="text-2xl font-light text-[#2D2A26]" style={{ fontFamily: "'Playfair Display', serif" }}>
+                  Planetary Placements
+                </h2>
+              </div>
+              <div className="text-right">
+                <p className="text-[9px] font-mono text-[#8C8882] uppercase tracking-wider">Rising</p>
+                <p className="text-sm font-medium text-[#2D2A26]">{chart.lagna_name}</p>
+              </div>
+            </div>
+
+            <div className="space-y-3">
+              {chart.planets.map((p) => {
+                const pColor = PLANET_COLORS[p.planet] || '#2D2A26';
+                const dignityColor = p.dignity === 'exalted' ? '#2D9B2D' : p.dignity === 'own' ? '#1E7FCB' : p.dignity === 'enemy' ? '#E40303' : '#8C8882';
+                const dignityLabel = p.dignity === 'exalted' ? 'Exalted' : p.dignity === 'own' ? 'Own sign' : p.dignity === 'friendly' ? 'Friendly' : p.dignity === 'enemy' ? 'Enemy' : p.dignity === 'neutral' ? 'Neutral' : p.dignity;
+                return (
+                  <div key={p.planet} className="border border-[#EAE5DD] rounded-xl p-5 bg-[#FAF8F4] hover:border-[#2D2A26]/10 transition-colors">
+                    <div className="flex items-start gap-4">
+                      {/* Planet badge */}
+                      <div className="flex-shrink-0 w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: pColor + '15' }}>
+                        <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: pColor }} />
+                      </div>
+
+                      <div className="flex-1 min-w-0">
+                        <div className="flex flex-wrap items-center gap-2 mb-2">
+                          {/* Planet name */}
+                          <span className="text-sm font-medium text-[#2D2A26]">{p.planet}</span>
+                          <span className="text-[9px] text-[#8C8882]">—</span>
+                          <span className="text-[9px] font-mono text-[#8C8882]">{p.label}</span>
+
+                          {/* Sign + House */}
+                          <span className="text-[9px] font-mono px-2 py-0.5 rounded-full bg-[#F4EFE7] text-[#2D2A26]">
+                            {p.sign_name} · H{p.house}
+                          </span>
+
+                          {/* Degree */}
+                          <span className="text-[8px] font-mono text-[#8C8882]">{p.degree}°</span>
+
+                          {/* Dignity */}
+                          {p.dignity && (
+                            <span className="text-[8px] font-mono uppercase px-1.5 py-0.5 rounded" style={{ color: dignityColor, backgroundColor: dignityColor + '15' }}>
+                              {dignityLabel}
+                            </span>
+                          )}
+
+                          {/* Retrograde */}
+                          {p.retrograde && (
+                            <span className="text-[8px] font-mono text-[#FF5A00] px-1.5 py-0.5 rounded bg-[#FF5A00]/10">℞ Retrograde</span>
+                          )}
+                        </div>
+
+                        {/* Interpretation */}
+                        {p.interpretation && (
+                          <p className="text-sm text-[#5C5852] leading-relaxed">{p.interpretation}</p>
+                        )}
+                      </div>
+
+                      {/* Force score */}
+                      <div className="flex-shrink-0 text-right">
+                        <p className="text-base font-mono font-medium" style={{ color: pColor }}>{p.force_score}</p>
+                        <p className="text-[8px] font-mono text-[#8C8882]">force</p>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {!chart.has_birth_time && (
+              <p className="text-[9px] text-[#8C8882] font-mono mt-4">
+                * House placements may be approximate — exact birth time increases accuracy.
+              </p>
+            )}
+          </section>
+        )}
+
         {/* ═══════════ PLANET FORCES ═══════════ */}
         {sortedForces.some(f => f.score > 0) && (
           <section className="py-16 border-b border-[#EAE5DD]" data-testid="planet-forces">
