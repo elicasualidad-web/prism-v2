@@ -59,26 +59,10 @@ const SIGN_PATHS = [
   "M-5,-7 C1,-1,-1,1,-5,7 M5,-7 C-1,-1,1,1,5,7 M-5,0 L5,0",
 ];
 
-// Custom planet symbol paths — properly centered at (0,0), fits within r=5.5
-const PLANET_PATHS = {
-  // Sun: circle with inner dot ring
-  Sun:     "M0,-5 A5,5,0,0,1,5,0 A5,5,0,0,1,0,5 A5,5,0,0,1,-5,0 A5,5,0,0,1,0,-5 M0,-2 A2,2,0,0,1,2,0 A2,2,0,0,1,0,2 A2,2,0,0,1,-2,0 A2,2,0,0,1,0,-2",
-  // Moon: crescent (centered)
-  Moon:    "M1.5,-5 A5.5,5.5,0,1,0,1.5,5 A4,4,0,1,1,1.5,-5",
-  // Mercury: circle + cross below + horns above
-  Mercury: "M0,-5 A3.5,3.5,0,0,1,3.5,-1.5 A3.5,3.5,0,0,1,0,2 A3.5,3.5,0,0,1,-3.5,-1.5 A3.5,3.5,0,0,1,0,-5 M0,2 L0,5 M-2.5,4.5 L2.5,4.5 M-2,-6 Q0,-8,2,-6",
-  // Venus: circle + cross below (centered vertically)
-  Venus:   "M0,-5 A4,4,0,0,1,4,-1 A4,4,0,0,1,0,3 A4,4,0,0,1,-4,-1 A4,4,0,0,1,0,-5 M0,3 L0,6 M-2.5,5.5 L2.5,5.5",
-  // Mars: circle + arrow (centered, shifted down slightly)
-  Mars:    "M-1,1 A4,4,0,0,1,3,-3 A4,4,0,0,1,-1,1 M2.2,-2.2 L5.5,-5.5 M3.2,-5.5 L5.5,-5.5 L5.5,-3.2",
-  // Jupiter: stylised 4 shape
-  Jupiter: "M-4,1 L0,1 M0,-5 L0,5 M-4,1 C-4,-3,0,-5,0,-5",
-  // Saturn: h-shape with cross-bar
-  Saturn:  "M-1.5,5 C-1.5,1,1,-1,1,-1 M1,-1 A3.5,3.5,0,0,0,-2.5,-1 A3.5,3.5,0,0,0,1,-1 M-3,4.5 L1.5,4.5",
-  // Rahu (North Node): omega / horseshoe up
-  Rahu:    "M-5,2 A5.5,5.5,0,0,1,5,2 M-5,2 L-5,-1 M5,2 L5,-1",
-  // Ketu (South Node): horseshoe down
-  Ketu:    "M-5,-2 A5.5,5.5,0,0,0,5,-2 M-5,-2 L-5,1 M5,-2 L5,1",
+// Unicode planet symbols — centered via SVG text (works in dangerouslySetInnerHTML)
+const P_SYM = {
+  Sun:'☉', Moon:'☽', Mercury:'☿', Venus:'♀', Mars:'♂',
+  Jupiter:'♃', Saturn:'♄', Rahu:'☊', Ketu:'☋',
 };
 
 const COLOR_A = '#8B5CF6';
