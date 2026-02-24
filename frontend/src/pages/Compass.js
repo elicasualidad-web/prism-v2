@@ -377,17 +377,17 @@ export default function Compass() {
 
 /* ═══ PHYSICS MAP — dark constellation canvas ═══ */
 
-// Days since last check-in → drift multiplier (how much further the node orbits)
+// Days since last check-in → drift multiplier (subtle — max ×1.3)
 function getDriftLevel(memberId, checkins) {
   const last = checkins[memberId];
-  if (!last) return { factor: 1.5, days: null, label: 'never', color: '#5C5852' };
+  if (!last) return { factor: 1.25, days: null, label: 'never', color: '#5C5852' };
   const days = Math.floor((Date.now() - last) / 86400000);
   if (days <= 3)  return { factor: 1.00, days, label: `${days}d`, color: '#4ADE80' };
-  if (days <= 7)  return { factor: 1.08, days, label: `${days}d`, color: '#A3E635' };
-  if (days <= 14) return { factor: 1.20, days, label: `${days}d`, color: '#FFD400' };
-  if (days <= 30) return { factor: 1.38, days, label: `${days}d`, color: '#FF8C00' };
-  if (days <= 60) return { factor: 1.55, days, label: `${days}d`, color: '#FF5A00' };
-  return { factor: 1.75, days, label: `${days}d`, color: '#E40303' };
+  if (days <= 7)  return { factor: 1.05, days, label: `${days}d`, color: '#A3E635' };
+  if (days <= 14) return { factor: 1.10, days, label: `${days}d`, color: '#FFD400' };
+  if (days <= 30) return { factor: 1.18, days, label: `${days}d`, color: '#FF8C00' };
+  if (days <= 60) return { factor: 1.25, days, label: `${days}d`, color: '#FF5A00' };
+  return { factor: 1.30, days, label: `${days}d`, color: '#E40303' };
 }
 
 function PhysicsMap({ members, positions, pairs, selected, onSelect, center, stressMode, checkins = {}, onCheckin }) {
