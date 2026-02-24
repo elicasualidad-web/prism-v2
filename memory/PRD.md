@@ -172,3 +172,38 @@ Pastel palette: Blush #F4B6B6, Peach #F6C8A8, Butter #F6E6A8, Sage #BFD8C1, Sky 
 - Frontend: All hardcoded strings replaced with t()
 - i18n: All 8 languages have complete invite translations
 
+### Session: Feb 24, 2026 — SynastryChart SVG Redesign Complete
+- **SynastryChart.js** (v2): Complete SVG rewrite with dark aesthetic
+  - Dual-ring chart: Person A (violet #6A00FF) outer orbit, Person B (amber #FF8C00) inner orbit
+  - Colored cross-aspect lines: Conjunction (yellow), Trine (green), Sextile (blue), Square (red), Opposition (pink)
+  - Planet hover tooltips with correct sign name derived from 0-indexed sign field
+  - Aspect summary list below chart (e.g., "27 aspects · Eli ☽Moon trine Elon ♄Saturn (125.5°)")
+- **Bug Fixes**:
+  - Fixed lagna_sign `|| 1` bug → now uses `?? 0` (handles Aries ASC correctly)
+  - Fixed sign belt rotation → `SIGNS[(i + L) % 12]` (lagna sign at top)
+  - Fixed tooltip `p.sign_name` undefined → `signName(p.sign)` from 0-indexed lookup
+- **CompatibilityRadar** + SynastryChart side-by-side in equal 2-column grid (370px each)
+- Tested: iteration_13.json — 100% pass rate (16/16 tests)
+
+---
+
+## Pending / Roadmap
+
+### P1 Upcoming
+- **X (Twitter) Share Integration**: Elegant share card system for Prism Signatures and Dynamic Snapshots
+- **OG Meta Tags / Viral Loop**: Rich social preview cards (Snapshot → Claim flow)
+
+### P2 Backlog
+- **Interaction Logging**: Manual check-ins, "last contacted" timestamps for temporal Compass trends
+- **Unified Symbolic Language**: Expand Methodology page with Master Triangle symbol system
+
+### Future
+- Voice notes in messaging
+- Real-time chat (WebSockets)
+- Mobile app (React Native)
+- Public API
+- Email notifications
+
+### Technical Debt
+- `server.py` is very large (~3000+ lines) — needs refactoring into route modules
+
