@@ -6,6 +6,7 @@ import { api } from '../lib/api';
 import Navigation from '../components/Navigation';
 import ArchetypeSymbol from '../components/ArchetypeSymbol';
 import { toast } from 'sonner';
+import SynastryChart from '../components/SynastryChart';
 import { ArrowLeft, ChevronDown, ChevronUp, Star, UserPlus, MessageCircle } from 'lucide-react';
 
 // ─── Calculation Disclosure ───
