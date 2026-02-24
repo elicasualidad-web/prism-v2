@@ -217,7 +217,7 @@ export default function Compass() {
                   <p className="text-[11px] text-[#4A4540]">Add someone to begin mapping.</p>
                 </div>
               ) : (
-                <PhysicsMap members={members} positions={positions} pairs={pairs} selected={selected} onSelect={toggleSelect} center={user} stressMode={stressMode} />
+                <PhysicsMap members={members} positions={positions} pairs={pairs} selected={selected} onSelect={toggleSelect} center={user} stressMode={stressMode} checkins={checkins} onCheckin={handleCheckin} />
               )}
 
               {/* Selection bar */}
