@@ -7,7 +7,7 @@ import Navigation from '../components/Navigation';
 import PrismCard from '../components/PrismCard';
 import ArchetypeSymbol from '../components/ArchetypeSymbol';
 import { Button } from '../components/ui/button';
-import { Compass, ChevronDown, ChevronUp, BookOpen } from 'lucide-react';
+import { Compass, ChevronDown, ChevronUp } from 'lucide-react';
 import { toast } from 'sonner';
 
 const PLANET_COLORS = {
