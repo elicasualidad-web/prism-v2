@@ -172,7 +172,14 @@ Pastel palette: Blush #F4B6B6, Peach #F6C8A8, Butter #F6E6A8, Sage #BFD8C1, Sky 
 - Frontend: All hardcoded strings replaced with t()
 - i18n: All 8 languages have complete invite translations
 
-### Session: Feb 24, 2026 — SynastryChart SVG Redesign Complete
+### Session: Feb 24, 2026 — Compass Page Visual Redesign
+- **Dark constellation map canvas**: The physics map now has a deep `#111009` background with radial gradient, dashed orbit rings, glowing node circles, and animated energy lines — matching the SynastryChart dark aesthetic
+- **Node styling**: Radial gradient fills with color-coded glow (`box-shadow`) based on heat/friction/stability, dark interior with initial letter
+- **Connection lines**: SVG filter glow, animated traveling dots, hover labels in styled dark tooltip
+- **Layout**: Playfair Display serif heading, refined pill-shaped deck tabs, refined controls bar with proper borders
+- **Insight dock**: Editorial journal style, left-border color coding for sections, proper typography hierarchy
+- **People drawer**: Collapsible with ChevronDown/Up toggle, cleaner member rows
+- **Empty state**: Centered with soft icon, Playfair Display heading, descriptive subtext
 - **SynastryChart.js** (v2): Complete SVG rewrite with dark aesthetic
   - Dual-ring chart: Person A (violet #6A00FF) outer orbit, Person B (amber #FF8C00) inner orbit
   - Colored cross-aspect lines: Conjunction (yellow), Trine (green), Sextile (blue), Square (red), Opposition (pink)
