@@ -132,16 +132,26 @@ export default function Connections() {
                   {conversations.length === 0 ? (
                     <p className="text-sm text-[#8C8882] p-4 text-center">{t('connections_page.no_conversations')}</p>
                   ) : conversations.map(c => (
-                    <button key={c.conversation_id} onClick={() => setActiveConv(c.conversation_id)}
-                      className={`w-full flex items-center gap-3 px-3 py-3 border-b border-[#EAE5DD] text-left transition-colors ${activeConv === c.conversation_id ? 'bg-[#F4EFE7]' : 'hover:bg-[#F4EFE7]/50'}`}>
-                      <div className="w-9 h-9 rounded-lg overflow-hidden border border-[#EAE5DD] bg-[#F4EFE7] flex items-center justify-center text-xs text-[#8C8882] flex-shrink-0">
-                        {c.other_user?.picture ? <img src={c.other_user.picture} alt="" className="w-full h-full object-cover" /> : c.other_user?.display_name?.charAt(0)}
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <p className="text-sm font-medium text-[#2D2A26] truncate">{c.other_user?.display_name}</p>
-                        {c.last_message && <p className="text-[10px] text-[#8C8882] truncate">{c.last_message.content}</p>}
-                      </div>
-                    </button>
+                    <div key={c.conversation_id}
+                      className={`flex items-center group border-b border-[#EAE5DD] transition-colors ${activeConv === c.conversation_id ? 'bg-[#F4EFE7]' : 'hover:bg-[#F4EFE7]/50'}`}>
+                      <button onClick={() => setActiveConv(c.conversation_id)}
+                        className="flex items-center gap-3 px-3 py-3 text-left flex-1 min-w-0">
+                        <div className="w-9 h-9 rounded-lg overflow-hidden border border-[#EAE5DD] bg-[#F4EFE7] flex items-center justify-center text-xs text-[#8C8882] flex-shrink-0">
+                          {c.other_user?.picture ? <img src={c.other_user.picture} alt="" className="w-full h-full object-cover" /> : c.other_user?.display_name?.charAt(0)}
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <p className="text-sm font-medium text-[#2D2A26] truncate">{c.other_user?.display_name}</p>
+                          {c.last_message && <p className="text-[10px] text-[#8C8882] truncate">{c.last_message.content}</p>}
+                        </div>
+                      </button>
+                      <button
+                        onClick={() => handleDeleteConversation(c.conversation_id)}
+                        className="opacity-0 group-hover:opacity-100 transition-opacity p-2 mr-1 text-[#8C8882] hover:text-[#E40303] flex-shrink-0"
+                        title="Remove conversation"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} />
+                      </button>
+                    </div>
                   ))}
                 </div>
               </div>
