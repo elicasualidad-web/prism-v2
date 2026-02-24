@@ -319,10 +319,30 @@ export default function MatchDetail() {
                 <span className="text-sm font-medium text-[#2D2A26]">{user?.display_name?.split(' ')[0]}</span>
               </div>
 
-              {/* Match type */}
-              <div className="flex items-center gap-2 mb-4">
-                <ArchetypeSymbol type={matchTypeKey} size={20} />
-                <span className="text-xs font-mono uppercase tracking-wider text-[#8C8882]">{matchType}</span>
+              {/* Match types — primary, secondary, tertiary */}
+              <div className="flex flex-wrap items-center gap-2 mb-5">
+                {/* Primary */}
+                <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#2D2A26] text-[#FAF8F4]">
+                  <ArchetypeSymbol type={matchTypeKey} color="#FAF8F4" size={16} />
+                  <span className="text-xs font-medium">{matchType}</span>
+                  <span className="text-[8px] text-[#FAF8F4]/40 font-mono uppercase tracking-wider">Primary</span>
+                </div>
+                {/* Secondary */}
+                {match.secondary_match_type && (
+                  <div className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#EAE5DD] bg-[#FAF8F4]">
+                    <ArchetypeSymbol type={match.secondary_match_type} size={14} />
+                    <span className="text-xs text-[#5C5852]">{data.secondary_display || match.secondary_match_type}</span>
+                    <span className="text-[8px] text-[#8C8882] font-mono uppercase tracking-wider">Secondary</span>
+                  </div>
+                )}
+                {/* Tertiary */}
+                {match.tertiary_match_type && (
+                  <div className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#EAE5DD] bg-[#FAF8F4]">
+                    <ArchetypeSymbol type={match.tertiary_match_type} size={14} />
+                    <span className="text-xs text-[#5C5852]">{data.tertiary_display || match.tertiary_match_type}</span>
+                    <span className="text-[8px] text-[#8C8882] font-mono uppercase tracking-wider">Third</span>
+                  </div>
+                )}
               </div>
 
               {/* One-line truth */}
