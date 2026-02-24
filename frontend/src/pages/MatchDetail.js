@@ -256,16 +256,20 @@ function PairSection({ section, index, animDelay = 0 }) {
 
       case 'emotional_undercurrent':
         return (
-          <div className="pt-2 space-y-4">
-            <p className="text-lg md:text-xl font-light text-[#2D2A26] leading-relaxed"
-              style={{ fontFamily: "'Playfair Display', serif" }}>
-              {section.text}
-            </p>
-            {section.loop_undercurrent && section.loop_undercurrent !== section.text && (
-              <blockquote className="border-l-2 border-[#EAE5DD] pl-5">
-                <p className="text-sm text-[#5C5852] italic leading-relaxed">{section.loop_undercurrent}</p>
-              </blockquote>
-            )}
+          <div className="pt-2 space-y-5">
+            {/* Climax visual treatment — full dark card */}
+            <div className="bg-[#2D2A26] rounded-2xl px-8 py-10 -mx-1">
+              <p className="text-[8px] font-mono uppercase tracking-[0.35em] text-[#FAF8F4]/30 mb-5">Emotional Undercurrent</p>
+              <p className="text-xl md:text-2xl font-light text-[#FAF8F4] leading-relaxed"
+                style={{ fontFamily: "'Playfair Display', serif" }}>
+                {section.text}
+              </p>
+              {section.loop_undercurrent && section.loop_undercurrent !== section.text && (
+                <p className="text-sm text-[#FAF8F4]/40 italic mt-5 pt-5 border-t border-[#FAF8F4]/10 leading-relaxed">
+                  {section.loop_undercurrent}
+                </p>
+              )}
+            </div>
             <CalcNote calc={section.calc} />
           </div>
         );
