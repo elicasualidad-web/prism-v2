@@ -2810,19 +2810,18 @@ async def claim_invite(invite_id: str, request: Request, response: Response):
     conn_id = f"conn_{uuid.uuid4().hex[:12]}"
     existing_conn = await db.connections.find_one({
         "$or": [
-            {"user_a_id": invite["inviter_id"], "user_b_id": user_id},
-            {"user_a_id": user_id, "user_b_id": invite["inviter_id"]},
+            {"from_user": invite["inviter_id"], "to_user": user_id},
+            {"from_user": user_id, "to_user": invite["inviter_id"]},
         ]
     }, {"_id": 0})
     if not existing_conn:
         await db.connections.insert_one({
             "connection_id": conn_id,
-            "user_a_id": invite["inviter_id"],
-            "user_b_id": user_id,
+            "from_user": invite["inviter_id"],
+            "to_user": user_id,
             "status": "accepted",
             "created_at": now,
             "accepted_at": now,
-            "initiated_by": user_id,
             "message": "Connected via Prism invite"
         })
     
