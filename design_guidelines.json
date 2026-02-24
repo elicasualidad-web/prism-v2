@@ -1,161 +1,138 @@
 {
-  "project_name": "Prism",
+  "project_name": "Prism Dashboard Reimagined",
   "design_philosophy": {
-    "core_identity": "Structured Wisdom",
-    "aesthetic": "Analog-feel, Warm Paper, Pastel Geometry",
-    "principles": [
-      "Fusion over Imitation: Astrology meets Swiss Design",
-      "Emotion First: Calm, reflective, intelligent",
-      "Content is King: Data is beautiful, not overwhelming",
-      "Negative Space: Generous breathing room",
-      "Contrast: Softened black ink on warm paper"
+    "core_concept": "The Personal Intelligence Journal",
+    "vibes": ["Editorial", "Intimate", "Typographic", "Tactile"],
+    "anti_patterns": [
+      "Generic Admin Dashboard",
+      "Overused Card Shadows",
+      "Symmetric Centering",
+      "Neon Gradients"
     ]
   },
   "typography": {
-    "font_family": {
-      "headings": "\"Cormorant Garamond\", \"Playfair Display\", serif",
-      "body": "\"Manrope\", \"Inter\", sans-serif",
-      "mono": "\"JetBrains Mono\", monospace"
+    "font_imports": [
+      "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap"
+    ],
+    "headings": {
+      "family": "'Playfair Display', serif",
+      "weights": ["400", "600"],
+      "usage": "Hero titles, Section headers, The 'One-Line Truth'"
     },
-    "scale": {
-      "display": "text-5xl md:text-7xl font-light tracking-tight leading-[1.1]",
-      "h1": "text-4xl md:text-5xl font-normal tracking-tight leading-[1.2]",
-      "h2": "text-3xl md:text-4xl font-normal tracking-tight leading-[1.3]",
-      "h3": "text-2xl md:text-3xl font-medium tracking-normal leading-[1.4]",
-      "body_lg": "text-lg md:text-xl font-normal leading-relaxed text-muted-foreground",
-      "body_base": "text-base font-normal leading-relaxed text-foreground",
-      "caption": "text-sm font-medium tracking-wide uppercase text-muted-foreground"
+    "body": {
+      "family": "'Inter', sans-serif",
+      "weights": ["300", "400", "500"],
+      "usage": "Reading text, labels, descriptions"
     },
-    "instructions": "Use Cormorant Garamond for all Headings (h1-h3) and Display text. Use Manrope for all body text, UI elements, and data visualization labels. Ensure high readability by avoiding pure black on the warm background."
+    "mono": {
+      "family": "'JetBrains Mono', monospace",
+      "usage": "Data points, tags, small captions"
+    }
   },
   "colors": {
     "palette": {
-      "background": {
-        "primary": "#F6F3ED",
-        "secondary": "#F4EFE7",
-        "tertiary": "#FAF8F4"
-      },
-      "foreground": {
-        "primary": "#2D2A26",
-        "secondary": "#5C5852",
-        "muted": "#8C8882"
-      },
-      "accents": {
-        "blush": "#F4B6B6",
-        "peach": "#F6C8A8",
-        "butter": "#F6E6A8",
-        "sage": "#BFD8C1",
-        "sky": "#B7D3F2",
-        "lavender": "#C9C3F5",
-        "dusty_rose": "#E2B6D5"
-      },
+      "background": "#F6F3ED",
+      "surface": "#FAF8F4",
+      "surface_muted": "#F4EFE7",
       "border": "#EAE5DD",
-      "utility": {
-        "success": "#BFD8C1",
-        "warning": "#F6E6A8",
-        "error": "#F4B6B6",
-        "info": "#B7D3F2"
-      }
+      "text_primary": "#2D2A26",
+      "text_secondary": "#5C5852",
+      "text_muted": "#8C8882"
     },
-    "usage_rules": "Never use pure black (#000000). Use #2D2A26 for primary text. Use the pastel accents ONLY for: match type indicators, compatibility score rings, and subtle tags. Backgrounds must be the warm off-white tones."
+    "planets": {
+      "Sun": "#E40303",
+      "Moon": "#FF8C00",
+      "Mars": "#FF8C00",
+      "Mercury": "#FFD400",
+      "Jupiter": "#2D9B2D",
+      "Venus": "#1E7FCB",
+      "Saturn": "#6B3FA0",
+      "Rahu": "#D63384",
+      "Ketu": "#E40303"
+    }
   },
-  "layout": {
-    "grid_system": "Bento Grid",
-    "spacing": {
-      "container_padding": "p-6 md:p-12 lg:p-16",
-      "section_gap": "gap-8 md:gap-12",
-      "element_gap": "gap-4 md:gap-6"
-    },
-    "border_radius": {
-      "card": "rounded-xl md:rounded-2xl",
-      "button": "rounded-lg",
-      "input": "rounded-md"
-    },
-    "instructions": "Use a generous amount of whitespace. Containers should feel like sheets of paper placed on a desk. Overlapping elements are encouraged but must maintain legibility. Borders should be thin (1px) and subtle (#EAE5DD)."
+  "layout_grid": {
+    "dashboard_container": "max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-24",
+    "bento_grid": "grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8",
+    "reading_masonry": "columns-1 md:columns-2 lg:columns-3 gap-8 space-y-8"
   },
   "components": {
-    "PersonCard": {
-      "description": "A physical-feeling profile card containing the user's behavioral profile.",
-      "styles": "bg-[#FAF8F4] border border-[#EAE5DD] shadow-sm hover:shadow-md transition-all duration-300 p-6 rounded-2xl",
-      "elements": [
-        "Avatar (Top Left)",
-        "Name & Sun/Moon/Rising (Top Right)",
-        "Planetary Forces (Radar Chart/List)",
-        "Pillar Indices (Progress Bars)"
-      ]
+    "Hero": {
+      "description": "Editorial cover story feel. Not a banner.",
+      "structure": [
+        "Dominant Planet ambient glow (top right)",
+        "User Name (Small, Monospace, Top Left)",
+        "One-Line Truth (Massive, Playfair Display, Left Aligned, Italicized emphasis)",
+        "Dominant Planet Label (Badge style)"
+      ],
+      "styling": "min-h-[40vh] flex flex-col justify-center relative overflow-hidden"
     },
-    "MatchCard": {
-      "description": "Displays compatibility with another user.",
-      "styles": "bg-white/50 backdrop-blur-sm border border-[#EAE5DD] hover:border-accent-peach transition-colors p-5 rounded-xl",
-      "elements": [
-        "Compatibility Score (Donut Chart)",
-        "Match Type Label (Pastel Badge)",
-        "Quick Action (Connect/View)"
-      ]
+    "CoreArchitecture": {
+      "description": "The foundation of the self. 3 vertical columns.",
+      "layout": "grid grid-cols-1 md:grid-cols-3 gap-px bg-prism-border border border-prism-border",
+      "item_style": "bg-prism-bg p-8 flex flex-col gap-4",
+      "columns": ["Thrives (Green accent)", "Struggles (Red accent)", "Needs (Blue accent)"]
     },
-    "CollabCircle": {
-      "description": "Group coherence visualization.",
-      "styles": "grid grid-cols-2 md:grid-cols-3 gap-4 bg-[#F4EFE7] p-8 rounded-3xl",
-      "elements": "Member Avatars arranged in a circle or organic cluster."
+    "PlanetForces": {
+      "description": "Signal strength visualizer. Not a standard bar chart.",
+      "visual": "Horizontal layout. Each planet is a vertical bar. Height = strength.",
+      "styling": "h-32 flex items-end gap-2 md:gap-4",
+      "bar_style": "w-full bg-prism-border transition-all duration-500 hover:opacity-80 rounded-t-sm"
     },
-    "Navigation": {
-      "description": "Clean, minimal top or side navigation.",
-      "styles": "bg-[#F6F3ED]/80 backdrop-blur-md border-b border-[#EAE5DD] sticky top-0 z-50",
-      "font": "Manrope font-medium"
+    "LensTriangle": {
+      "description": "Visual representation of the 3 lens attributes.",
+      "type": "SVG Triangle",
+      "interaction": "Hover over vertices to see details."
+    },
+    "ReadingCards": {
+      "description": "Journal entries. Clean, readable, expandable.",
+      "style": "bg-transparent border-t border-prism-border pt-6 pb-2 group cursor-pointer hover:bg-prism-surface/50 transition-colors",
+      "typography": "Title: Playfair Display text-2xl. Content: Inter text-lg leading-relaxed text-prism-text-secondary"
+    },
+    "DiscoverField": {
+      "description": "Your complementary connections.",
+      "position": "Bottom of page",
+      "style": "bg-prism-surface p-12 rounded-xl border border-prism-border"
     }
   },
   "visual_enhancers": {
-    "texture": "Add a subtle noise/grain overlay (opacity 0.03) to the entire app to simulate paper texture.",
-    "shadows": "shadow-[0_2px_8px_rgba(45,42,38,0.04)]",
-    "glassmorphism": "Use backdrop-blur-md with bg-white/40 for overlays to keep the airy feel."
+    "texture": "Existing noise overlay in index.css",
+    "gradients": "Subtle radial gradients for planet themes. Max 20% opacity.",
+    "borders": "1px solid #EAE5DD. Sharp corners or minimal rounding (sm)."
   },
   "motion": {
-    "transition_default": "transition-all duration-300 ease-out",
-    "page_transition": "initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}",
-    "hover_lift": "hover:-translate-y-1 hover:shadow-lg"
+    "page_load": "Staggered fade-up for sections.",
+    "interactions": "Subtle scale-up on Force bars. Text color shift on reading headers."
   },
-  "images": {
-    "avatars": [
-      {
-        "url": "https://images.unsplash.com/photo-1767175473698-859bc73e8e64?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzB8MHwxfHNlYXJjaHwyfHxtaW5pbWFsaXN0JTIwcG9ydHJhaXQlMjBtYW4lMjBzdHVkaW8lMjBuZXV0cmFsJTIwYmFja2dyb3VuZHxlbnwwfHx8fDE3NzE2MzIxODF8MA&ixlib=rb-4.1.0&q=85",
-        "category": "user_avatar",
-        "description": "Smiling man, warm tone"
-      },
-      {
-        "url": "https://images.unsplash.com/photo-1759771716199-1194c6efe0c7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njl8MHwxfHNlYXJjaHwzfHxkaXZlcnNlJTIwcGVvcGxlJTIwcG9ydHJhaXRzJTIwc3R1ZGlvJTIwbmV1dHJhbCUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzcxNjMyMTc1fDA&ixlib=rb-4.1.0&q=85",
-        "description": "Bald woman, artistic B&W",
-        "category": "user_avatar"
-      },
-      {
-        "url": "https://images.unsplash.com/photo-1679466061812-211a6b737175?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njl8MHwxfHNlYXJjaHwyfHxkaXZlcnNlJTIwcGVvcGxlJTIwcG9ydHJhaXRzJTIwc3R1ZGlvJTIwbmV1dHJhbCUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzcxNjMyMTc1fDA&ixlib=rb-4.1.0&q=85",
-        "description": "Woman with necklace, neutral",
-        "category": "user_avatar"
-      }
-    ],
-    "abstract": [
-      {
-        "url": "https://images.pexels.com/photos/7307396/pexels-photo-7307396.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-        "category": "background_texture",
-        "description": "Pastel geometric shapes"
-      },
-      {
-        "url": "https://images.unsplash.com/photo-1764974457689-5dd20ffaafba?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NDh8MHwxfHNlYXJjaHw0fHxhYnN0cmFjdCUyMHBhc3RlbCUyMGdlb21ldHJpYyUyMHNoYXBlcyUyMG1pbmltYWxpc218ZW58MHx8fHwxNzcxNjMyMTczfDA&ixlib=rb-4.1.0&q=85",
-        "category": "match_type_visual",
-        "description": "Pink circular structure"
-      }
-    ]
+  "accessibility": {
+    "contrast": "Ensure text-primary on background meets 4.5:1",
+    "prefers_reduced_motion": "Disable staggered animations"
   },
-  "libraries": {
-    "charts": "Recharts (for compatibility radar charts and indices)",
-    "motion": "Framer Motion (for page transitions and interactions)",
-    "icons": "Lucide React (use stroke-width={1.5} for elegance)",
-    "toast": "Sonner"
-  },
+  "instructions_to_main_agent": [
+    "Install 'lucide-react' for icons.",
+    "Use the `useReadings` hook (mock if needed) to fetch data from `/api/profile/reading`.",
+    "Implement the layout using standard HTML/CSS grid where possible, avoiding heavy libraries.",
+    "For the 'Forces', map the planet colors dynamically.",
+    "The Hero section must adapt its accent color based on the 'dominant_planet' from the API.",
+    "Ensure the 'One-Line Truth' looks like a pull-quote from a magazine.",
+    "Use `dangerouslySetInnerHTML` carefully if reading content returns HTML, otherwise render as text.",
+    "Add `data-testid` to all sections."
+  ],
   "universal_guidelines": [
-    "Do NOT use gradients for backgrounds. Use solid warm off-white colors.",
-    "Do NOT use 'Inter' for headings. Use 'Cormorant Garamond'.",
-    "Always add a 'data-testid' to interactive elements.",
-    "Use 'sonner' for toasts.",
-    "Ensure 3:1 contrast ratio for large text and 4.5:1 for normal text against the warm background."
+    "Avoid generic admin dashboard aesthetics.",
+    "Create distinctive layouts.",
+    "No generic centered layouts.",
+    "Use layered design elements.",
+    "No 'transition: all'.",
+    "No center-aligned app container.",
+    "Use pill-shaped or sharp buttons.",
+    "No AI assistant emojis.",
+    "Add micro-animations.",
+    "Use generous spacing.",
+    "Use subtle grain textures.",
+    "Use existing components from src/components/ui.",
+    "Components must use named exports.",
+    "Pages must use default exports.",
+    "Use 'sonner' for toasts."
   ]
 }
