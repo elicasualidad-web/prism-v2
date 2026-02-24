@@ -7,6 +7,7 @@ import { useState } from 'react';
 
 const SIGNS = ['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];
 const SIGN_NAMES = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+const signName = (idx) => SIGN_NAMES[((idx % 12) + 12) % 12] || '?';
 const P_SYM = { Sun:'☉', Moon:'☽', Mercury:'☿', Venus:'♀', Mars:'♂', Jupiter:'♃', Saturn:'♄', Rahu:'☊', Ketu:'☋' };
 
 const COLOR_A = '#6A00FF';   // violet
