@@ -115,6 +115,7 @@ function AppRouter() {
         <Route path="/s/:shareId" element={<ShareCard />} />
         <Route path="/claim/:profileId" element={<ClaimProfile />} />
         <Route path="/methodology" element={<Methodology />} />
+        <Route path="/feedback" element={<ProtectedRoute><Feedback /></ProtectedRoute>} />
         <Route path="/admin/analytics" element={<Analytics />} />
       </Routes>
     </>
