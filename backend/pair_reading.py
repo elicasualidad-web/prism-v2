@@ -203,15 +203,15 @@ POWER_DYNAMIC_TEXT = {
 
 # Psychological perception under stress
 STRESS_PERCEPTION = {
-    "Mercury": ["Too analytical when feeling is needed", "Misses the emotional register", "Uses precision as distance"],
-    "Sun": ["Too rigid", "Refuses to negotiate direction", "Leadership instinct reads as control"],
-    "Mars": ["Too forceful", "Pushes when patience is needed", "Confuses directness with aggression"],
-    "Saturn": ["Too cold", "Reduces everything to rules", "Cannot hold ambiguity"],
-    "Venus": ["Too soft", "Manages tone instead of addressing structure", "Avoids the real subject"],
-    "Moon": ["Too emotional", "Brings feeling where logic is needed", "Makes the relationship the priority when the task requires objectivity"],
-    "Jupiter": ["Too idealistic", "Misses the practical reality", "Cannot operate in the small"],
-    "Rahu": ["Too intense", "Moves too fast", "Destabilizes what was working"],
-    "Ketu": ["Too detached", "Checks out when engagement is needed", "Prioritizes inner state over shared obligation"],
+    "Mercury": ["Analyzes when you needed to be felt", "The precision reads as coldness", "Structures the problem when you wanted someone to sit inside it"],
+    "Sun": ["Takes charge when you needed to be consulted", "The certainty leaves no room for your read of the situation", "When he leads, it can feel handled instead of heard"],
+    "Mars": ["Pushes before you're ready", "Direct — but without space for how things actually landed", "Moves through the problem when you needed to stay in it longer"],
+    "Saturn": ["Structure without warmth", "The rules feel more important than what you're going through", "Comfort with discipline can read as comfort with distance"],
+    "Venus": ["Softens the tone when you needed the issue named", "Manages how things feel before addressing what's actually happening", "The conflict gets smoothed over before it gets resolved"],
+    "Moon": ["Brings feeling into spaces that needed structure", "The relational priority can delay the practical one", "Makes the emotional register the lens even when the situation needed a clearer read"],
+    "Jupiter": ["Vision without grounding in the immediate", "The big picture can leave the actual problem unaddressed", "Meaning-making that bypasses the concrete situation"],
+    "Rahu": ["The intensity becomes pressure", "Moves faster than you can track or process", "What was stable gets disrupted in the forward push"],
+    "Ketu": ["Goes quiet when you needed them present", "The stillness reads as checked-out, not regulated", "Turns inward when the situation needed outward investment"],
 }
 
 
