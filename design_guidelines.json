@@ -1,120 +1,100 @@
 {
   "design_system": {
+    "name": "Prism Editorial",
+    "theme": "light",
+    "archetype": "Organic & Earthy / Luxury Editorial",
     "typography": {
       "font_family": {
-        "heading": "Playfair Display, serif",
-        "body": "Inter, sans-serif",
-        "mono": "JetBrains Mono, monospace"
+        "serif": ["Playfair Display", "serif"],
+        "sans": ["Inter", "sans-serif"],
+        "mono": ["JetBrains Mono", "monospace"]
       },
-      "imports": [
-        "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
-      ],
-      "classes": {
-        "page_title": "font-serif text-4xl md:text-5xl text-[#2D2A26] tracking-tight font-normal",
-        "section_label": "font-mono text-[10px] uppercase tracking-[0.2em] text-[#8C8882]",
-        "body_text": "font-sans text-sm text-[#5C5852] leading-relaxed",
-        "data_value": "font-mono text-xs text-[#2D2A26]"
+      "scale": {
+        "display": "text-5xl md:text-7xl font-serif tracking-tight leading-[0.9]",
+        "h1": "text-4xl md:text-5xl font-serif tracking-tight",
+        "h2": "text-2xl md:text-3xl font-serif tracking-tight",
+        "h3": "text-xl font-serif italic tracking-normal",
+        "body_lg": "text-lg leading-relaxed font-sans",
+        "body": "text-base leading-relaxed font-sans text-prism-ink-light",
+        "caption": "text-xs font-mono uppercase tracking-[0.15em] text-prism-ink-muted",
+        "tiny": "text-[10px] font-mono uppercase tracking-widest"
       }
     },
     "colors": {
-      "page": {
-        "background": "#F6F3ED",
-        "text_primary": "#2D2A26",
-        "text_secondary": "#5C5852",
-        "border": "#EAE5DD"
+      "background": {
+        "default": "#F6F3ED",
+        "card": "#FAF8F4",
+        "subtle": "#F4EFE7",
+        "inverse": "#2D2A26"
       },
-      "map": {
-        "background": "#111009",
-        "grid_lines": "rgba(255, 255, 255, 0.08)",
-        "node_bg": "#1A1D22",
-        "node_border_default": "#4A4E56",
-        "text_light": "#E8E4DE",
-        "text_dim": "#8C8882"
+      "text": {
+        "primary": "#2D2A26",
+        "secondary": "#5C5852",
+        "muted": "#8C8882",
+        "inverse": "#FAF8F4"
       },
-      "prism_palette": {
-        "heat": "#D97706",
-        "friction": "#DC2626",
-        "stability": "#10B981",
-        "magnetism": "#7C3AED",
-        "flow": "#059669"
+      "border": {
+        "default": "#EAE5DD",
+        "strong": "#D6D1C9"
+      },
+      "accents": {
+        "love": "#E40303",
+        "growth": "#2D9B2D",
+        "friction": "#FF5A00",
+        "royal": "#6A00FF",
+        "gold": "#FFD400"
       }
     },
-    "shadows": {
-      "card": "0 2px 8px -2px rgba(45, 42, 38, 0.05), 0 0 0 1px rgba(234, 229, 221, 0.6)",
-      "map_node": "0 0 12px rgba(255, 255, 255, 0.15)",
-      "map_node_active": "0 0 24px rgba(255, 255, 255, 0.3)"
+    "spacing": {
+      "section_gap": "gap-12 md:gap-24",
+      "card_padding": "p-8 md:p-12",
+      "internal_gap": "gap-6"
+    },
+    "effects": {
+      "card_shadow": "shadow-[0_2px_12px_-4px_rgba(45,42,38,0.05)]",
+      "hover_lift": "hover:-translate-y-1 transition-transform duration-300",
+      "grain_overlay": "opacity-[0.03] pointer-events-none fixed inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')]"
     }
   },
   "components": {
-    "CompassPage": {
-      "path": "/app/frontend/src/pages/Compass.js",
-      "layout": {
-        "container": "min-h-screen bg-[#F6F3ED] text-[#2D2A26] font-sans",
-        "main_grid": "max-w-7xl mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-8",
-        "header": "flex items-end justify-between mb-8 pb-4 border-b border-[#EAE5DD]"
-      },
+    "MatchHero": {
+      "layout": "Centered editorial layout with massive typography",
       "elements": {
-        "title": "Use 'font-serif text-5xl text-[#2D2A26]' for the main 'Compass' title.",
-        "subtitle": "Use 'font-sans text-[#5C5852] max-w-md mt-2' for the description.",
-        "new_deck_button": "bg-[#2D2A26] text-[#FAF8F4] rounded-full px-6 py-2.5 font-medium text-xs hover:bg-[#111009] transition-all shadow-lg hover:shadow-xl"
+        "avatars": "Overlapping circles or distinct portraits with 1px border. Use large size (w-24 h-24).",
+        "headline": "Playfair Display, extremely large (text-6xl+), breaking lines for poetic effect",
+        "match_badge": "Pill shape, dark bg (#2D2A26), white text, mono font. Positioned centrally or overlapping avatars."
       }
     },
-    "PhysicsMap": {
-      "description": "The centerpiece. Must look like a dark constellation chart / scientific instrument.",
-      "container_styles": "bg-[#111009] rounded-3xl shadow-2xl border border-[#2D2A26] overflow-hidden relative aspect-square",
-      "svg_styles": {
-        "background": "transparent",
-        "orbit_rings": "stroke-white/10 stroke-[0.5] fill-none",
-        "connection_lines": "stroke-opacity-40 hover:stroke-opacity-80 transition-all duration-500",
-        "nodes": {
-          "fill": "#1A1D22",
-          "stroke_width": "2px",
-          "glow_effect": "filter: drop-shadow(0 0 8px currentColor)"
-        }
-      },
-      "controls_overlay": {
-        "container": "absolute top-4 left-4 right-4 flex justify-between items-start z-10",
-        "lens_group": "bg-[#1A1D22]/80 backdrop-blur-md border border-white/10 p-1 rounded-full flex gap-1",
-        "lens_button": "px-3 py-1.5 rounded-full text-[10px] font-medium transition-all",
-        "lens_button_active": "bg-white text-black shadow-sm",
-        "lens_button_inactive": "text-white/60 hover:text-white hover:bg-white/10",
-        "stress_toggle": "bg-[#1A1D22]/80 backdrop-blur-md border border-white/10 px-3 py-1.5 rounded-full text-[10px] text-red-400 font-medium hover:bg-red-900/20 transition-all cursor-pointer"
-      }
+    "SectionHeader": {
+      "style": "Minimalist, sticky or marginal",
+      "numbering": "Use '01', '02' in large serif font (text-4xl) with low opacity (text-prism-ink/10) behind the title, or small mono in margin",
+      "title": "Playfair Display, Italic, text-2xl"
     },
-    "InsightDock": {
-      "description": "The analytical side panel. Should feel like a paper journal or report card.",
-      "container_styles": "bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-6 shadow-sm sticky top-6",
-      "typography": {
-        "header": "font-mono text-[10px] uppercase tracking-widest text-[#8C8882] mb-4 border-b border-[#EAE5DD] pb-2",
-        "card_title": "font-serif text-xl text-[#2D2A26] mb-1",
-        "stat_label": "font-mono text-[9px] text-[#8C8882] uppercase",
-        "stat_value": "font-sans text-sm font-semibold text-[#2D2A26]"
-      },
-      "progress_bars": {
-        "track": "bg-[#EAE5DD] h-1 rounded-full overflow-hidden",
-        "fill": "h-full rounded-full transition-all duration-1000 ease-out"
-      },
-      "buttons": {
-        "invite_ghost": "w-full mt-4 bg-[#2D2A26] text-[#FAF8F4] rounded-lg py-3 text-xs font-medium tracking-wide hover:bg-black transition-all flex items-center justify-center gap-2",
-        "add_user": "w-full mt-2 border border-[#EAE5DD] bg-transparent text-[#5C5852] rounded-lg py-3 text-xs font-medium hover:border-[#8C8882] hover:text-[#2D2A26] transition-all flex items-center justify-center gap-2"
-      }
+    "ComparisonCard": {
+      "description": "Two columns (Person A vs Person B) with a central divider or gap",
+      "styling": "No background on mobile, subtle card bg on desktop. Vertical divider line.",
+      "list_items": "Remove bullets. Use hanging indent or custom SVG markers (e.g. tiny diamonds)"
     },
-    "DeckTabs": {
-      "container": "flex gap-2 mb-6 overflow-x-auto pb-2 scrollbar-hide",
-      "tab_active": "bg-[#2D2A26] text-[#FAF8F4] px-4 py-2 rounded-lg text-xs font-medium shadow-md transform scale-105 transition-all",
-      "tab_inactive": "bg-[#FAF8F4] text-[#5C5852] border border-[#EAE5DD] px-4 py-2 rounded-lg text-xs font-medium hover:bg-white hover:border-[#8C8882] transition-all"
+    "MethodologyToggle": {
+      "description": "Replacement for 'How Prism Arrived Here' debug dump",
+      "ui": "Small 'ƒ(x)' icon button or 'Methodology' text link in right corner. Expands a sleek drawer or tooltip.",
+      "style": "bg-[#F4EFE7] border border-[#EAE5DD] text-xs font-mono text-prism-ink-light p-4 rounded-lg shadow-inner"
+    },
+    "OneLineTruth": {
+      "style": "Full-width section, dark background (#2D2A26), white text (#FAF8F4).",
+      "typography": "Centered, serif, italic, huge font size. Looks like a book cover."
     }
   },
-  "implementation_steps": [
-    "1. Add 'Playfair Display' to the imports in index.css.",
-    "2. Update the CompassPage main layout structure to use the 'Journal' aesthetic (Warm beige, Serif titles).",
-    "3. Completely revamp the 'PhysicsMap' component to use the 'Cosmic' Dark theme (bg-[#111009]).",
-    "4. Update SVG colors in PhysicsMap: Change #EAE5DD strokes to white/10 (orbits) and adjust node colors to pop against dark bg.",
-    "5. Redesign the Control Overlay (Lens/Stress) to be 'Glassmorphic Dark' floating on the map.",
-    "6. Refine the InsightDock to be cleaner, using monospace headers and serif titles.",
-    "7. Update the 'People Drawer' to match the InsightDock style.",
-    "8. Ensure all interactive elements have data-testid attributes."
+  "image_urls": {
+    "texture_bg": "https://images.unsplash.com/photo-1693592401248-c9544518318a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzl8MHwxfHNlYXJjaHwzfHxhYnN0cmFjdCUyMG1pbmltYWxpc3QlMjBpbmslMjB0ZXh0dXJlJTIwYmVpZ2UlMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc3MTk1NjM4MHww&ixlib=rb-4.1.0&q=85",
+    "abstract_art": "https://images.unsplash.com/photo-1619198864634-860a868a76b4?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzl8MHwxfHNlYXJjaHw0fHxhYnN0cmFjdCUyMG1pbmltYWxpc3QlMjBpbmslMjB0ZXh0dXJlJTIwYmVpZ2UlMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc3MTk1NjM4MHww&ixlib=rb-4.1.0&q=85"
+  },
+  "universal_guidelines": [
+    "NEVER use emojis for UI elements (like numbering).",
+    "ALWAYS use Playfair Display for headings and key phrases.",
+    "Use uppercase tracking-widest Mono font for labels (e.g., 'PRIMARY MATCH').",
+    "Avoid standard gray borders. Use warm gray (#EAE5DD) to match the paper theme.",
+    "Add 'data-testid' to all interactive elements."
   ],
-  "image_urls": [],
-  "instructions_to_main_agent": "Focus on the high contrast between the Page (Light/Warm) and the Map (Dark/Deep). The Map should feel like a 'window into space'. Use the font-family utilities strictly: font-serif for headings, font-mono for data/labels. Do not change the logic of the physics engine, only the visual presentation (colors, stroke widths, opacities, containers)."
+  "instructions_to_main_agent": "Redesign the MatchDetail.js page using the Prism Editorial design system. Replace the monotonous accordion list with a mixed-layout editorial flow. Use the defined colors and typography. Ensure the 'How Prism arrived here' section is discreet and elegant."
 }
