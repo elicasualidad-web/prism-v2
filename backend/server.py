@@ -3191,6 +3191,10 @@ async def get_analytics(key: str = "", days: int = 30):
     ]
     languages = await db.users.aggregate(pipeline_langs).to_list(None)
 
+    # ─ Feedback ─
+    all_feedback = await db.feedback.find({}, {"_id": 0}).sort("timestamp", -1).to_list(None)
+    unread_count = sum(1 for f in all_feedback if not f.get("read"))
+
     return {
         "overview": {
             "total_users": total_users,
@@ -3199,6 +3203,7 @@ async def get_analytics(key: str = "", days: int = 30):
             "total_pageviews": total_events,
             "online_now": online_now,
             "avg_pages_per_session": avg_pages,
+            "unread_feedback": unread_count,
         },
         "daily_pageviews": [{"date": d["_id"], "count": d["count"]} for d in daily_pageviews],
         "daily_users": [{"date": d["_id"], "count": d["count"]} for d in daily_users],
@@ -3212,6 +3217,7 @@ async def get_analytics(key: str = "", days: int = 30):
             "claimed": total_claimed,
         },
         "languages": [{"lang": l["_id"] or "en", "count": l["count"]} for l in languages],
+        "feedback": all_feedback,
     }
 
 
