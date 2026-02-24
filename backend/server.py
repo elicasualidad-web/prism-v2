@@ -91,6 +91,7 @@ def _translate_power(text: str, lang: str) -> str:
 mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
+ANALYTICS_KEY = os.environ.get('ANALYTICS_KEY', '')
 
 app = FastAPI()
 api_router = APIRouter(prefix="/api")
