@@ -1,0 +1,444 @@
+"""
+Prism Pair Reading Engine v1
+Generates a 9-section narrative about how two people's systems interact.
+Deterministic, template-based, no AI.
+"""
+import random
+
+PLANET_LABELS = {
+    "Sun": "Direction & Authority", "Moon": "Emotional Processing",
+    "Mars": "Activation & Desire", "Mercury": "Articulation & Analysis",
+    "Jupiter": "Expansion & Meaning", "Venus": "Bonding & Attraction",
+    "Saturn": "Structure & Discipline", "Rahu": "Intensity & Obsession",
+    "Ketu": "Detachment & Release",
+}
+
+# How each planet stabilizes / operates
+STABILIZES_THROUGH = {
+    "Sun": ["Clarity of direction", "Authority", "Vision", "Structure of intent"],
+    "Moon": ["Emotional attunement", "Relational connection", "Sensing the room", "Containing feeling"],
+    "Mars": ["Action", "Direct resolution", "Movement", "Confrontation of the real issue"],
+    "Mercury": ["Precision of thought", "Structural clarity", "Naming what others avoid", "Analytical containment"],
+    "Jupiter": ["Meaning", "Long-horizon perspective", "Philosophical coherence", "Purpose alignment"],
+    "Venus": ["Harmony", "Relational warmth", "Tonal softness", "Connection maintenance"],
+    "Saturn": ["Order", "Discipline", "Long-term structure", "Delayed but reliable delivery"],
+    "Rahu": ["Intensity", "Forward obsession", "Breaking pattern", "Ambitious momentum"],
+    "Ketu": ["Detachment", "Inner stillness", "Non-attachment", "Spiritual discernment"],
+}
+
+# What each attachment pairing looks like under stress
+ATTACHMENT_PAIR_DYNAMIC = {
+    ("secure_leaning", "secure_leaning"): {
+        "headline": "Two secure systems. High baseline stability.",
+        "person_a": ["Processes internally before externalizing", "Returns to baseline after conflict", "Does not escalate without reason"],
+        "person_b": ["Same — regulation holds", "Can hold space for conflict without collapsing", "Repair comes naturally to both"],
+        "friction": "Conflict exists — but it does not spiral. The risk here is complacency, not explosion.",
+        "direction": "Neither chases. Neither withdraws hard. Resolution is usually possible.",
+    },
+    ("secure_leaning", "anxious_leaning"): {
+        "headline": "Stable meets sensitive. Grounding meets monitoring.",
+        "person_a": ["Processes without urgency", "May feel crowded by emotional pressure", "Holds steady when other escalates"],
+        "person_b": ["Seeks reassurance faster than A can provide it", "Tracks distance as a signal", "Moves toward when unsure"],
+        "friction": "A's internal processing reads as withdrawal to B. B's emotional monitoring reads as pressure to A.",
+        "direction": "A moves back. B moves toward. The loop tightens if neither names it.",
+    },
+    ("secure_leaning", "avoidant_leaning"): {
+        "headline": "Stable meets contained. Both manage internally — but differently.",
+        "person_a": ["Can hold the relationship without chasing", "Does not require constant contact", "Patient but not indefinitely"],
+        "person_b": ["Needs space as genuine regulation — not punishment", "May go quiet before returning", "Bonds slowly but deeply when safe"],
+        "friction": "Both contain. Neither may initiate repair explicitly. Distance can grow without either fully noticing.",
+        "direction": "The relationship requires at least one to name the gap. Neither will do it automatically.",
+    },
+    ("anxious_leaning", "anxious_leaning"): {
+        "headline": "Two monitoring systems. High emotional intensity.",
+        "person_a": ["Seeks reassurance", "Tracks signals carefully", "Moves toward when uncertain"],
+        "person_b": ["Same — mirror dynamic", "Both read each other's movements closely", "Both want certainty before it arrives"],
+        "friction": "Both looking for security. Neither fully able to provide it because both need it.",
+        "direction": "The loop can self-sustain. Without an anchor, escalation cycles.",
+    },
+    ("anxious_leaning", "avoidant_leaning"): {
+        "headline": "The classic pursuer-withdrawer dynamic.",
+        "person_a": ["Moves toward when uncertain", "Reads distance as signal to close", "Needs explicit reassurance"],
+        "person_b": ["Withdraws when pressured", "Reads approach as encroachment", "Needs space before returning"],
+        "friction": "A's pursuit triggers B's withdrawal. B's withdrawal triggers A's pursuit. The loop is automatic.",
+        "direction": "A moves toward. B moves back. Until someone names the pattern, it runs itself.",
+    },
+    ("avoidant_leaning", "avoidant_leaning"): {
+        "headline": "Two contained systems. High independence, low repair initiation.",
+        "person_a": ["Withdraws to regulate", "Does not pursue", "Returns on own timeline"],
+        "person_b": ["Same — both retreat", "Neither initiates repair", "Both functional but emotionally distant under stress"],
+        "friction": "Distance compounds quietly. Both manage alone so well that together becomes optional.",
+        "direction": "Neither chases. Neither pursues repair. The relationship can drift without conflict.",
+    },
+    ("fearful_avoidant", "secure_leaning"): {
+        "headline": "Complex system meets stable ground.",
+        "person_a": ["Approach-avoidance cycles activate under stress", "Wants closeness but distrusts it", "May test before trusting"],
+        "person_b": ["Steady without requiring performance", "Does not punish the withdrawal", "Patient — but patience has a limit"],
+        "friction": "A's complexity requires consistent presence from B. B may eventually interpret A's cycles as instability.",
+        "direction": "If B remains steady and A can tolerate security — this stabilizes. If B tires of the cycles, it unravels.",
+    },
+    ("fearful_avoidant", "anxious_leaning"): {
+        "headline": "Two volatile systems. High intensity, unpredictable cycles.",
+        "person_a": ["Approach-avoidance at core", "Wants connection, fears it"],
+        "person_b": ["Seeks reassurance urgently", "Reads A's withdrawal as rejection"],
+        "friction": "A's ambivalence meets B's urgency. Neither provides the stability the other needs.",
+        "direction": "This requires external structure or both developing internal regulation first.",
+    },
+    ("fearful_avoidant", "avoidant_leaning"): {
+        "headline": "Complex system meets contained system.",
+        "person_a": ["Cycles through closeness and distance", "Needs steady presence"],
+        "person_b": ["Withdraws when pressured", "Does not pursue"],
+        "friction": "A's approach phase is met with B's containment. A's withdrawal phase aligns with B's — distance doubles.",
+        "direction": "The windows for connection are small and require both to show up at the same moment.",
+    },
+}
+
+# What each loop type means for the pair
+LOOP_PAIR_MECHANICS = {
+    "hot_cold": {
+        "where_works": ["When intensity is channeled into shared ambition", "Short-term projects with clear endpoints", "Situations where the chemistry itself is the output"],
+        "biggest_risk": "The highs become currency. Both may unconsciously trigger the lows to create the highs again.",
+        "emotional_undercurrent": "The pull is real. So is the instability. The question is whether there is enough ground beneath the chemistry to hold sustained weight.",
+    },
+    "pursuer_withdrawer": {
+        "where_works": ["When the pursuer learns to self-source security", "When the withdrawer learns to communicate retreat in advance", "When distance is explicitly agreed as regulation — not punishment"],
+        "biggest_risk": "The gap between chase and retreat becomes the dominant relational story. Neither gets what they actually need.",
+        "emotional_undercurrent": "One person is always the one who cares more. That asymmetry, if unaddressed, becomes the wound.",
+    },
+    "volatility": {
+        "where_works": ["Short-cycle collaboration with clear ownership", "Environments where directness is shared and expected", "Work relationships more than intimate ones"],
+        "biggest_risk": "The escalation becomes the default communication style. Repair gets harder with each cycle.",
+        "emotional_undercurrent": "There is often genuine care beneath the heat. The risk is that the heat eventually outweighs it.",
+    },
+    "high_harmony": {
+        "where_works": ["Any context requiring consistent warmth and collaboration", "Long-term relationships where stability compounds", "Environments where neither needs to dominate"],
+        "biggest_risk": "The ease becomes evasion. Topics that need confrontation stay beneath the surface until they surface badly.",
+        "emotional_undercurrent": "It feels safe. The question is whether 'safe' is being confused with 'alive.'",
+    },
+    "power_strain": {
+        "where_works": ["When authority lines are explicit and respected", "Short engagements with defined scope", "When one leads and the other executes without resentment"],
+        "biggest_risk": "The adaptation becomes invisible. Resentment builds in the person who adjusts consistently.",
+        "emotional_undercurrent": "One person is carrying more of the structural load. That is only sustainable until it isn't.",
+    },
+    "mirror_amplification": {
+        "where_works": ["Creative collaboration where shared intensity is the fuel", "When both are regulated — the output is remarkable", "Innovation environments that reward divergence from norm"],
+        "biggest_risk": "The same blind spots align. Both avoid the same thing — and it grows unchecked.",
+        "emotional_undercurrent": "They see themselves in each other. That is both the draw and the danger.",
+    },
+    "over_structured": {
+        "where_works": ["Operational partnerships with clear deliverables", "Any context requiring reliability over spontaneity", "Institutional or long-term professional engagements"],
+        "biggest_risk": "The structure becomes the relationship. When the project ends, so does the connection.",
+        "emotional_undercurrent": "The safety is real. The question is whether there is enough aliveness inside it.",
+    },
+    "low_signal": {
+        "where_works": ["Contexts that require minimal interpersonal friction", "Parallel work rather than integrated collaboration", "Relationships that are functional rather than deep"],
+        "biggest_risk": "Neither notices the drift until they are already gone. There is no explosion. Just absence.",
+        "emotional_undercurrent": "There may have been something here. Neither took the step to find out.",
+    },
+}
+
+# Power dynamic templates
+POWER_DYNAMIC_TEXT = {
+    "even": {
+        "setup": "Neither system dominates. Decisions feel mutual. Authority is not contested.",
+        "works_when": "Roles are differentiated even within equality. If both try to hold the same space, even balance can create friction.",
+        "breaks_when": "Both defer simultaneously. Without someone willing to drive, the pairing loses momentum.",
+    },
+    "slight": {
+        "setup": "One person consistently frames more than the other. It is subtle — rarely named.",
+        "works_when": "The framing person holds vision. The other holds execution. The asymmetry serves the output.",
+        "breaks_when": "The person who adapts more begins to track the asymmetry. Once they name it — aloud or internally — the dynamic shifts.",
+    },
+    "uneven": {
+        "setup": "One person carries the structural weight. The other follows. This is stable only if both accept it explicitly.",
+        "works_when": "The follower genuinely defers and finds meaning in execution. The leader acknowledges the contribution.",
+        "breaks_when": "The follower realizes their deference is being assumed rather than earned. Withdrawal or resistance follows.",
+    },
+}
+
+# Psychological perception under stress
+STRESS_PERCEPTION = {
+    "Mercury": ["Too analytical when feeling is needed", "Misses the emotional register", "Uses precision as distance"],
+    "Sun": ["Too rigid", "Refuses to negotiate direction", "Leadership instinct reads as control"],
+    "Mars": ["Too forceful", "Pushes when patience is needed", "Confuses directness with aggression"],
+    "Saturn": ["Too cold", "Reduces everything to rules", "Cannot hold ambiguity"],
+    "Venus": ["Too soft", "Manages tone instead of addressing structure", "Avoids the real subject"],
+    "Moon": ["Too emotional", "Brings feeling where logic is needed", "Makes the relationship the priority when the task requires objectivity"],
+    "Jupiter": ["Too idealistic", "Misses the practical reality", "Cannot operate in the small"],
+    "Rahu": ["Too intense", "Moves too fast", "Destabilizes what was working"],
+    "Ketu": ["Too detached", "Checks out when engagement is needed", "Prioritizes inner state over shared obligation"],
+}
+
+
+def _dominant(forces: dict, n: int = 2) -> list:
+    if not forces:
+        return ["Mercury", "Venus"]
+    sorted_f = sorted([(k, v) for k, v in forces.items() if isinstance(v, (int, float))], key=lambda x: x[1], reverse=True)
+    return [p for p, _ in sorted_f[:n]]
+
+
+def _att_pair_key(a: str, b: str) -> tuple:
+    order = ["secure_leaning", "anxious_leaning", "avoidant_leaning", "fearful_avoidant"]
+    ai = order.index(a) if a in order else 0
+    bi = order.index(b) if b in order else 0
+    # Sort so we always look up in same order
+    if ai <= bi:
+        return (a, b)
+    return (b, a)
+
+
+def _att_label(att: str) -> str:
+    return {"secure_leaning": "Secure", "anxious_leaning": "Anxious", "avoidant_leaning": "Avoidant", "fearful_avoidant": "Mixed / Fearful"}.get(att, att)
+
+
+def _power_tier(pi: float) -> str:
+    if pi < 20:
+        return "even"
+    if pi < 40:
+        return "slight"
+    return "uneven"
+
+
+def render_pair_reading(
+    name_a: str, name_b: str,
+    forces_a: dict, forces_b: dict,
+    attachment_a: str, attachment_b: str,
+    loop_type: str,
+    what_strengthens: list,
+    what_weakens: list,
+    honest_truth: str,
+    power_balance: float,
+    match_tagline: str,
+    variation: int = 0,
+) -> dict:
+    """Generate 9-section pair reading from compatibility data."""
+    v = variation % 3
+
+    dom_a = _dominant(forces_a, 2)
+    dom_b = _dominant(forces_b, 2)
+
+    # ── 1. Pure Mechanics ──
+    stab_a = STABILIZES_THROUGH.get(dom_a[0], ["Structural clarity", "Direction", "Containment"])
+    stab_b = STABILIZES_THROUGH.get(dom_b[0], ["Harmony", "Connection", "Adaptation"])
+    diff_note = _pure_mechanics_diff(dom_a[0], dom_b[0])
+
+    section1 = {
+        "id": "pure_mechanics",
+        "title": "Pure Mechanics",
+        "subtitle": "How their systems interact",
+        "person_a": {"name": name_a, "dominant": PLANET_LABELS.get(dom_a[0], dom_a[0]), "stabilizes": stab_a},
+        "person_b": {"name": name_b, "dominant": PLANET_LABELS.get(dom_b[0], dom_b[0]), "stabilizes": stab_b},
+        "difference_note": diff_note,
+    }
+
+    # ── 2. Core Mechanics ──
+    core_a = _core_mechanics(dom_a[0], attachment_a)
+    core_b = _core_mechanics(dom_b[0], attachment_b)
+    resolution_conflict = _resolution_conflict(dom_a[0], dom_b[0], attachment_a, attachment_b)
+
+    section2 = {
+        "id": "core_mechanics",
+        "title": "Core Mechanics",
+        "person_a": {"name": name_a, "traits": core_a},
+        "person_b": {"name": name_b, "traits": core_b},
+        "dynamic": resolution_conflict,
+    }
+
+    # ── 3. Psychological Dynamic ──
+    perc_a_sees_b = STRESS_PERCEPTION.get(dom_b[0], STRESS_PERCEPTION["Venus"])[:3]
+    perc_b_sees_a = STRESS_PERCEPTION.get(dom_a[0], STRESS_PERCEPTION["Mercury"])[:3]
+    psych_note = "Neither is wrong. But their stress languages differ."
+
+    section3 = {
+        "id": "psychological",
+        "title": "Psychological Dynamic",
+        "a_perceives_b": {"label": f"How {name_a} perceives {name_b} under stress", "items": perc_a_sees_b},
+        "b_perceives_a": {"label": f"How {name_b} perceives {name_a} under stress", "items": perc_b_sees_a},
+        "note": psych_note,
+    }
+
+    # ── 4. Attachment Dynamic ──
+    att_key = _att_pair_key(attachment_a, attachment_b)
+    att_data = ATTACHMENT_PAIR_DYNAMIC.get(att_key, ATTACHMENT_PAIR_DYNAMIC.get(("secure_leaning", "secure_leaning")))
+
+    # Ensure person_a always maps to name_a
+    if att_key[0] == attachment_a:
+        pa_traits = att_data.get("person_a", [])
+        pb_traits = att_data.get("person_b", [])
+    else:
+        pa_traits = att_data.get("person_b", [])
+        pb_traits = att_data.get("person_a", [])
+
+    section4 = {
+        "id": "attachment",
+        "title": "Attachment Dynamic",
+        "headline": att_data.get("headline", ""),
+        "person_a": {"name": name_a, "style": _att_label(attachment_a), "traits": pa_traits},
+        "person_b": {"name": name_b, "style": _att_label(attachment_b), "traits": pb_traits},
+        "friction": att_data.get("friction", ""),
+        "direction": att_data.get("direction", ""),
+    }
+
+    # ── 5. Power Dynamic ──
+    power_tier = _power_tier(abs(power_balance))
+    power_data = POWER_DYNAMIC_TEXT.get(power_tier, POWER_DYNAMIC_TEXT["even"])
+    dominant_person = name_a if power_balance >= 30 else (name_b if power_balance <= -30 else None)
+
+    section5 = {
+        "id": "power",
+        "title": "Power Dynamic",
+        "setup": power_data["setup"],
+        "works_when": power_data["works_when"],
+        "breaks_when": power_data["breaks_when"],
+        "dominant_person": dominant_person,
+        "power_balance": round(abs(power_balance), 1),
+    }
+
+    # ── 6. Where This Pair Works ──
+    loop_data = LOOP_PAIR_MECHANICS.get(loop_type, LOOP_PAIR_MECHANICS["low_signal"])
+    where_works = what_strengthens[:3] if what_strengthens else loop_data["where_works"]
+
+    section6 = {
+        "id": "where_works",
+        "title": "Where This Works",
+        "items": where_works,
+        "condition": _where_works_condition(dom_a[0], dom_b[0]),
+    }
+
+    # ── 7. Biggest Risk ──
+    risks = what_weakens[:3] if what_weakens else [loop_data["biggest_risk"]]
+
+    section7 = {
+        "id": "biggest_risk",
+        "title": "Biggest Risk",
+        "risks": risks,
+        "core_risk": loop_data["biggest_risk"],
+    }
+
+    # ── 8. Emotional Undercurrent ──
+    section8 = {
+        "id": "emotional_undercurrent",
+        "title": "Emotional Undercurrent",
+        "text": honest_truth or loop_data["emotional_undercurrent"],
+        "loop_undercurrent": loop_data["emotional_undercurrent"],
+    }
+
+    # ── 9. One-Line Truth ──
+    section9 = {
+        "id": "one_line_truth",
+        "title": "One-Line Truth",
+        "text": match_tagline or f"{name_a} and {name_b} — when the structure is right, the potential is real.",
+    }
+
+    return {
+        "name_a": name_a,
+        "name_b": name_b,
+        "sections": [section1, section2, section3, section4, section5, section6, section7, section8, section9],
+    }
+
+
+def _pure_mechanics_diff(p1: str, p2: str) -> str:
+    combos = {
+        ("Mercury", "Venus"): f"One stabilizes through precision of thought. The other through warmth of connection. That difference is not opposition — but it creates distinct expectations under pressure.",
+        ("Sun", "Moon"): f"One stabilizes through authority. The other through emotional attunement. Direction versus sensitivity — the tension is structural, not personal.",
+        ("Saturn", "Venus"): f"One stabilizes through order and standards. The other through harmony and warmth. Discipline meets accommodation — and they do not always speak the same language.",
+        ("Mars", "Moon"): f"One stabilizes through action and directness. The other through emotional sensing. Push meets attunement — and the pacing rarely aligns naturally.",
+        ("Mercury", "Moon"): f"One stabilizes through analysis. The other through emotional processing. Structure meets feeling — and the translation is not automatic.",
+        ("Sun", "Venus"): f"One stabilizes through direction and vision. The other through connection and relational preservation. Leadership meets harmony — and they want different things from the same interaction.",
+        ("Saturn", "Moon"): f"One stabilizes through structure and discipline. The other through emotional sensing. Order meets feeling — and they process in fundamentally different registers.",
+        ("Mars", "Venus"): f"One moves through force and forward action. The other through warmth and relational care. Neither is wrong — but they escalate and de-escalate differently.",
+        ("Jupiter", "Saturn"): f"One stabilizes through expansion of meaning. The other through containing structure. Vision meets discipline — which is powerful in the right configuration and grinding in the wrong one.",
+        ("Rahu", "Saturn"): f"One is oriented toward disruption and intensity. The other toward discipline and long-term structure. Innovation meets constraint — the friction is intrinsic.",
+    }
+    # Try both orders
+    key = (p1, p2)
+    reverse = (p2, p1)
+    if key in combos:
+        return combos[key]
+    if reverse in combos:
+        return combos[reverse]
+    # Generic
+    l1 = PLANET_LABELS.get(p1, p1).split(' ')[0]
+    l2 = PLANET_LABELS.get(p2, p2).split(' ')[0]
+    return f"One stabilizes through {l1.lower()}. The other through {l2.lower()}. That difference is not inherently destabilizing — but it requires explicit navigation under pressure."
+
+
+def _core_mechanics(dominant: str, attachment: str) -> list:
+    traits = {
+        "Sun": ["Needs defined authority", "Needs decision sovereignty", "Low tolerance for diluted leadership", "Direct when something is structurally misaligned"],
+        "Moon": ["Reads relational temperature before content", "Needs emotional safety to function fully", "Tracks consistency as a proxy for trust", "Moves toward connection under stress"],
+        "Mars": ["Pushes for resolution when tension exists", "Low tolerance for passive dynamics", "Needs forward motion to feel secure", "Reads inaction as passive resistance"],
+        "Mercury": ["Needs structural coherence in conversation", "Detects inconsistency quickly", "Prefers direct information over managed tone", "Gets frustrated when logic is avoided"],
+        "Jupiter": ["Needs work to connect to meaning", "Low tolerance for small-minded environments", "Sees the larger frame before the immediate issue", "Can appear abstract when others need precision"],
+        "Venus": ["Prefers smoothing tension over escalating it", "May reframe conflict to reduce friction", "Steps into mediator role naturally", "Moves toward relational repair quickly"],
+        "Saturn": ["Holds standards even when environment softens", "Needs reliability as a baseline requirement", "Slow to trust but deep once committed", "Reads inconsistency as structural failure"],
+        "Rahu": ["Operates at higher intensity than most environments", "May push pace faster than others can track", "Attracted to unconventional paths", "Gets frustrated by conventional constraints"],
+        "Ketu": ["Needs depth over surface engagement", "Can appear detached when environment does not match inner state", "Protects inner world carefully", "Long processing time before external commitment"],
+    }
+    att_addition = {
+        "anxious_leaning": ["Tracks relational signals closely", "Needs explicit confirmation to feel secure"],
+        "avoidant_leaning": ["Withdraws before discussing", "Needs space before returning"],
+        "fearful_avoidant": ["Approach-avoidance pattern activates under stress", "Needs consistency over intensity"],
+        "secure_leaning": [],
+    }
+    base = traits.get(dominant, traits["Mercury"])[:4]
+    addition = att_addition.get(attachment, [])
+    return base + addition[:2]
+
+
+def _resolution_conflict(p1: str, p2: str, att1: str, att2: str) -> dict:
+    """Describe the central dynamic tension in resolution style."""
+    direct_planets = {"Sun", "Mars", "Mercury", "Saturn"}
+    smooth_planets = {"Venus", "Moon", "Jupiter", "Ketu"}
+
+    p1_direct = p1 in direct_planets
+    p2_direct = p2 in direct_planets
+
+    if p1_direct and not p2_direct:
+        return {
+            "headline": "This creates a classic dynamic:",
+            "a_wants": "→ Direct resolution and structural clarity.",
+            "b_wants": "→ Emotional smoothing and relational preservation.",
+            "consequence": f"If one manages tone instead of addressing structure, the other feels undermined. If the other pushes hard clarity, the first may feel it's too rigid.",
+        }
+    if not p1_direct and p2_direct:
+        return {
+            "headline": "Their resolution styles are inverted:",
+            "a_wants": "→ Harmony before confrontation.",
+            "b_wants": "→ Structural clarity before comfort.",
+            "consequence": "The one who wants harmony will feel the pace of confrontation is too fast. The one who wants clarity will feel the pace of avoidance is too slow.",
+        }
+    if p1_direct and p2_direct:
+        return {
+            "headline": "Two direct systems meeting:",
+            "a_wants": "→ To name the issue and move.",
+            "b_wants": "→ To name the issue and move.",
+            "consequence": "When aligned — fast resolution. When misaligned on what the real issue is — direct friction that neither will back down from easily.",
+        }
+    return {
+        "headline": "Two relational systems meeting:",
+        "a_wants": "→ Smooth, preserved connection.",
+        "b_wants": "→ Smooth, preserved connection.",
+        "consequence": "Neither wants direct conflict — which means the real tensions may accumulate beneath the surface before either names them.",
+    }
+
+
+def _where_works_condition(p1: str, p2: str) -> str:
+    """What structural condition makes this pair work."""
+    combos = {
+        ("Sun", "Moon"): "Vision is held by one. Emotional intelligence is held by the other. Authority and attunement stay in their respective lanes.",
+        ("Mercury", "Venus"): "Analysis is held by one. Relational warmth by the other. The thinking and the feeling do not compete for the same space.",
+        ("Saturn", "Mars"): "Structure is held by one. Execution force by the other. What gets built holds. What gets done moves.",
+        ("Sun", "Venus"): "Direction is held clearly by one. The other translates and integrates — without reframing the authority.",
+        ("Jupiter", "Saturn"): "Vision expands in one direction. Discipline contains it in another. The constraint serves the potential.",
+        ("Mars", "Moon"): "Action is driven by one. Emotional reading is held by the other. Neither tries to do the other's job.",
+    }
+    key = (p1, p2)
+    rev = (p2, p1)
+    if key in combos:
+        return combos[key]
+    if rev in combos:
+        return combos[rev]
+    l1 = PLANET_LABELS.get(p1, p1).split(' ')[0]
+    l2 = PLANET_LABELS.get(p2, p2).split(' ')[0]
+    return f"When {l1.lower()} and {l2.lower()} stay in their respective lanes — neither trying to hold what belongs to the other — the pairing stabilizes."
