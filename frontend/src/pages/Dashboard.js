@@ -109,6 +109,7 @@ export default function Dashboard() {
   const [profile, setProfile] = useState(null);
   const [reading, setReading] = useState(null);
   const [forces, setForces] = useState(null);
+  const [chart, setChart] = useState(null);
   const [dailyMatches, setDailyMatches] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showCelebs, setShowCelebs] = useState(false);
