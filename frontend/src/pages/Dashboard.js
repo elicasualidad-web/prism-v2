@@ -76,6 +76,14 @@ export default function Dashboard() {
           }} className="border-[#EAE5DD] rounded-lg gap-2 text-xs" data-testid="share-signature-btn">
             {t('dashboard.share_signature')}
           </Button>
+          <Button
+            variant="outline"
+            onClick={() => navigate('/reading')}
+            className="border-[#EAE5DD] rounded-lg gap-2 text-xs"
+            data-testid="your-reading-btn"
+          >
+            Your Reading
+          </Button>
         </div>
 
         {/* PersonCard */}
