@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Globe, Users, Eye, Clock, TrendingUp, Link2, BarChart2, RefreshCw, Wifi } from 'lucide-react';
+import { Globe, Users, Eye, Clock, TrendingUp, Link2, BarChart2, RefreshCw, Wifi, MessageSquare, Trash2, Check, Bug, Lightbulb, Palette, Star } from 'lucide-react';
 
 const API = process.env.REACT_APP_BACKEND_URL;
 
