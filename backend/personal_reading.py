@@ -676,7 +676,8 @@ def render_personal_reading(forces: dict, pillars: dict, behavioral: dict, attac
         "detail": strength["detail"],
     })
 
-    one_line = ONE_LINE_TRUTH.get(d1, ONE_LINE_TRUTH["Sun"])
+    one_line_options = ONE_LINE_V.get(d1, ONE_LINE_V["Sun"])
+    one_line = one_line_options[v]
 
     return {
         "name": name,
