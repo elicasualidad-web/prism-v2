@@ -6,7 +6,8 @@ import { useI18n } from '../contexts/I18nContext';
 import Navigation from '../components/Navigation';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
-import { ArrowLeft, Send } from 'lucide-react';
+import { ArrowLeft, Send, Trash2 } from 'lucide-react';
+import { toast } from 'sonner';
 
 export default function Messages() {
   const { conversationId } = useParams();
