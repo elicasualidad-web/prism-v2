@@ -55,6 +55,7 @@ function PairSection({ section, index }) {
             <div className="border-l-2 border-[#2D2A26] pl-4">
               <p className="text-sm text-[#2D2A26] leading-relaxed">{section.difference_note}</p>
             </div>
+            <CalcNote calc={section.calc} />
           </div>
         );
 
