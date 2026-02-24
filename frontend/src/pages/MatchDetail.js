@@ -505,15 +505,30 @@ export default function MatchDetail() {
             {/* ── 9 Index Bars ── */}
             <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-6">{t('match_detail.how_you_move')}</p>
             <div className="space-y-4 mb-12">
-              {INDEX_BARS.map(idx => (
-                <div key={idx.key} className="flex items-center gap-4">
-                  <span className="text-xs text-[#8C8882] w-24 text-right capitalize">{t(`indices.${idx.key}`, { defaultValue: idx.key })}</span>
-                  <div className="flex-1 h-2 bg-[#EAE5DD] rounded-full overflow-hidden">
-                    <div className="h-full rounded-full transition-all duration-700" style={{ width: `${idx.val || 0}%`, backgroundColor: idx.color }} />
+              {INDEX_BARS.map(idx => {
+                const tipObj = tRaw(`landing_ext.indices.${idx.key.charAt(0).toUpperCase() + idx.key.slice(1)}`) || {};
+                return (
+                  <div key={idx.key} className="flex items-center gap-4 group relative">
+                    <span className="text-xs text-[#8C8882] w-28 text-right capitalize cursor-help border-b border-dotted border-transparent group-hover:border-[#8C8882] transition-colors">
+                      {t(`indices.${idx.key}`, { defaultValue: idx.key })}
+                    </span>
+                    <div className="flex-1 h-2 bg-[#EAE5DD] rounded-full overflow-hidden">
+                      <div className="h-full rounded-full transition-all duration-700" style={{ width: `${idx.val || 0}%`, backgroundColor: idx.color }} />
+                    </div>
+                    <span className="text-xs font-mono text-[#5C5852] w-8 text-right">{Math.round(idx.val || 0)}</span>
+                    {/* Hover tooltip with computation explanation */}
+                    {tipObj.what && (
+                      <div className="absolute left-28 -top-1 z-20 ml-2 w-72 bg-[#2D2A26] text-[#FAF8F4] rounded-xl px-4 py-3 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-xl"
+                        style={{ bottom: 'auto', top: '-100px' }}>
+                        <p className="text-[10px] font-medium mb-2">{tipObj.what}</p>
+                        <p className="text-[8px] text-[#FAF8F4]/40 uppercase tracking-wider mb-1">Computed from</p>
+                        <p className="text-[9px] text-[#FAF8F4]/70 mb-2">{tipObj.how}</p>
+                        <p className="text-[9px] text-[#FAF8F4]/50 italic">{tipObj.reads}</p>
+                      </div>
+                    )}
                   </div>
-                  <span className="text-xs font-mono text-[#5C5852] w-8 text-right">{Math.round(idx.val || 0)}</span>
-                </div>
-              ))}
+                );
+              })}
             </div>
 
             {/* ── Vedic Lens Comparison ── */}
