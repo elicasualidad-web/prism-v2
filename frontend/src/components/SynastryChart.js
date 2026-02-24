@@ -205,7 +205,7 @@ export default function SynastryChart({ chartA, chartB, nameA = 'You', nameB = '
                       <rect x={ttx} y={tty} width={66} height={30} rx={5}
                         fill="#1A1816" stroke={COLOR_A} strokeWidth={0.8} />
                       <text x={ttx + 33} y={tty + 12} textAnchor="middle" fontSize={9} fill={COLOR_A} fontWeight="600">{nameA} {p.name}</text>
-                      <text x={ttx + 33} y={tty + 23} textAnchor="middle" fontSize={8} fill="#9A9590">{p.sign_name} {(p.degree || 0).toFixed(0)}° · H{p.house}</text>
+                      <text x={ttx + 33} y={tty + 23} textAnchor="middle" fontSize={8} fill="#9A9590">{signName(p.sign)} {(p.degree || 0).toFixed(0)}° · H{p.house}</text>
                     </g>
                   );
                 })()}
@@ -236,7 +236,7 @@ export default function SynastryChart({ chartA, chartB, nameA = 'You', nameB = '
                       <rect x={ttx} y={tty} width={66} height={30} rx={5}
                         fill="#1A1816" stroke={COLOR_B} strokeWidth={0.8} />
                       <text x={ttx + 33} y={tty + 12} textAnchor="middle" fontSize={9} fill={COLOR_B} fontWeight="600">{nameB} {p.name}</text>
-                      <text x={ttx + 33} y={tty + 23} textAnchor="middle" fontSize={8} fill="#9A9590">{p.sign_name} {(p.degree || 0).toFixed(0)}° · H{p.house}</text>
+                      <text x={ttx + 33} y={tty + 23} textAnchor="middle" fontSize={8} fill="#9A9590">{signName(p.sign)} {(p.degree || 0).toFixed(0)}° · H{p.house}</text>
                     </g>
                   );
                 })()}
