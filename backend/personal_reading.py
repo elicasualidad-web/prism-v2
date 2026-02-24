@@ -4,8 +4,6 @@ Generates a 12-section deep behavioral profile from planetary force data.
 All text is template-based — deterministic, no AI.
 """
 
-from typing import dict as D, list as L
-
 # ─── PLANET LABELS ───
 PLANET_LABELS = {
     "Sun": "Direction & Authority",
