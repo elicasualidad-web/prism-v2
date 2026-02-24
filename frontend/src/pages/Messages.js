@@ -97,32 +97,44 @@ export default function Messages() {
           ) : (
             <div className="space-y-1">
               {conversations.map(conv => (
-                <button
+                <div
                   key={conv.conversation_id}
-                  data-testid={`conv-${conv.conversation_id}`}
-                  onClick={() => navigate(`/messages/${conv.conversation_id}`)}
-                  className={`w-full text-left flex items-center gap-3 p-3 rounded-xl transition-colors ${
+                  className={`group flex items-center gap-1 rounded-xl transition-colors ${
                     conversationId === conv.conversation_id
                       ? 'bg-[#F6F3ED] border border-[#EAE5DD]'
                       : 'hover:bg-[#F6F3ED]'
                   }`}
                 >
-                  <div className="w-10 h-10 rounded-xl overflow-hidden border border-[#EAE5DD] flex-shrink-0">
-                    {conv.other_user?.picture ? (
-                      <img src={conv.other_user.picture} alt="" className="w-full h-full object-cover" />
-                    ) : (
-                      <div className="w-full h-full bg-[#F4EFE7] flex items-center justify-center text-sm text-[#8C8882]">
-                        {conv.other_user?.display_name?.charAt(0)}
-                      </div>
-                    )}
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="text-sm font-medium text-[#2D2A26] truncate">{conv.other_user?.display_name}</p>
-                    {conv.last_message && (
-                      <p className="text-xs text-[#8C8882] truncate">{conv.last_message.content}</p>
-                    )}
-                  </div>
-                </button>
+                  <button
+                    data-testid={`conv-${conv.conversation_id}`}
+                    onClick={() => navigate(`/messages/${conv.conversation_id}`)}
+                    className="flex items-center gap-3 p-3 flex-1 min-w-0 text-left"
+                  >
+                    <div className="w-10 h-10 rounded-xl overflow-hidden border border-[#EAE5DD] flex-shrink-0">
+                      {conv.other_user?.picture ? (
+                        <img src={conv.other_user.picture} alt="" className="w-full h-full object-cover" />
+                      ) : (
+                        <div className="w-full h-full bg-[#F4EFE7] flex items-center justify-center text-sm text-[#8C8882]">
+                          {conv.other_user?.display_name?.charAt(0)}
+                        </div>
+                      )}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm font-medium text-[#2D2A26] truncate">{conv.other_user?.display_name}</p>
+                      {conv.last_message && (
+                        <p className="text-xs text-[#8C8882] truncate">{conv.last_message.content}</p>
+                      )}
+                    </div>
+                  </button>
+                  <button
+                    onClick={() => handleDeleteConversation(conv.conversation_id)}
+                    className="opacity-0 group-hover:opacity-100 transition-opacity p-2 mr-1 text-[#8C8882] hover:text-[#E40303] flex-shrink-0"
+                    title="Remove conversation"
+                    data-testid={`delete-conv-${conv.conversation_id}`}
+                  >
+                    <Trash2 className="w-3.5 h-3.5" strokeWidth={1.5} />
+                  </button>
+                </div>
               ))}
             </div>
           )}
