@@ -1,138 +1,120 @@
 {
-  "project_name": "Prism Dashboard Reimagined",
-  "design_philosophy": {
-    "core_concept": "The Personal Intelligence Journal",
-    "vibes": ["Editorial", "Intimate", "Typographic", "Tactile"],
-    "anti_patterns": [
-      "Generic Admin Dashboard",
-      "Overused Card Shadows",
-      "Symmetric Centering",
-      "Neon Gradients"
-    ]
-  },
-  "typography": {
-    "font_imports": [
-      "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap"
-    ],
-    "headings": {
-      "family": "'Playfair Display', serif",
-      "weights": ["400", "600"],
-      "usage": "Hero titles, Section headers, The 'One-Line Truth'"
+  "design_system": {
+    "typography": {
+      "font_family": {
+        "heading": "Playfair Display, serif",
+        "body": "Inter, sans-serif",
+        "mono": "JetBrains Mono, monospace"
+      },
+      "imports": [
+        "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      ],
+      "classes": {
+        "page_title": "font-serif text-4xl md:text-5xl text-[#2D2A26] tracking-tight font-normal",
+        "section_label": "font-mono text-[10px] uppercase tracking-[0.2em] text-[#8C8882]",
+        "body_text": "font-sans text-sm text-[#5C5852] leading-relaxed",
+        "data_value": "font-mono text-xs text-[#2D2A26]"
+      }
     },
-    "body": {
-      "family": "'Inter', sans-serif",
-      "weights": ["300", "400", "500"],
-      "usage": "Reading text, labels, descriptions"
+    "colors": {
+      "page": {
+        "background": "#F6F3ED",
+        "text_primary": "#2D2A26",
+        "text_secondary": "#5C5852",
+        "border": "#EAE5DD"
+      },
+      "map": {
+        "background": "#111009",
+        "grid_lines": "rgba(255, 255, 255, 0.08)",
+        "node_bg": "#1A1D22",
+        "node_border_default": "#4A4E56",
+        "text_light": "#E8E4DE",
+        "text_dim": "#8C8882"
+      },
+      "prism_palette": {
+        "heat": "#D97706",
+        "friction": "#DC2626",
+        "stability": "#10B981",
+        "magnetism": "#7C3AED",
+        "flow": "#059669"
+      }
     },
-    "mono": {
-      "family": "'JetBrains Mono', monospace",
-      "usage": "Data points, tags, small captions"
+    "shadows": {
+      "card": "0 2px 8px -2px rgba(45, 42, 38, 0.05), 0 0 0 1px rgba(234, 229, 221, 0.6)",
+      "map_node": "0 0 12px rgba(255, 255, 255, 0.15)",
+      "map_node_active": "0 0 24px rgba(255, 255, 255, 0.3)"
     }
-  },
-  "colors": {
-    "palette": {
-      "background": "#F6F3ED",
-      "surface": "#FAF8F4",
-      "surface_muted": "#F4EFE7",
-      "border": "#EAE5DD",
-      "text_primary": "#2D2A26",
-      "text_secondary": "#5C5852",
-      "text_muted": "#8C8882"
-    },
-    "planets": {
-      "Sun": "#E40303",
-      "Moon": "#FF8C00",
-      "Mars": "#FF8C00",
-      "Mercury": "#FFD400",
-      "Jupiter": "#2D9B2D",
-      "Venus": "#1E7FCB",
-      "Saturn": "#6B3FA0",
-      "Rahu": "#D63384",
-      "Ketu": "#E40303"
-    }
-  },
-  "layout_grid": {
-    "dashboard_container": "max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-24",
-    "bento_grid": "grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8",
-    "reading_masonry": "columns-1 md:columns-2 lg:columns-3 gap-8 space-y-8"
   },
   "components": {
-    "Hero": {
-      "description": "Editorial cover story feel. Not a banner.",
-      "structure": [
-        "Dominant Planet ambient glow (top right)",
-        "User Name (Small, Monospace, Top Left)",
-        "One-Line Truth (Massive, Playfair Display, Left Aligned, Italicized emphasis)",
-        "Dominant Planet Label (Badge style)"
-      ],
-      "styling": "min-h-[40vh] flex flex-col justify-center relative overflow-hidden"
+    "CompassPage": {
+      "path": "/app/frontend/src/pages/Compass.js",
+      "layout": {
+        "container": "min-h-screen bg-[#F6F3ED] text-[#2D2A26] font-sans",
+        "main_grid": "max-w-7xl mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-8",
+        "header": "flex items-end justify-between mb-8 pb-4 border-b border-[#EAE5DD]"
+      },
+      "elements": {
+        "title": "Use 'font-serif text-5xl text-[#2D2A26]' for the main 'Compass' title.",
+        "subtitle": "Use 'font-sans text-[#5C5852] max-w-md mt-2' for the description.",
+        "new_deck_button": "bg-[#2D2A26] text-[#FAF8F4] rounded-full px-6 py-2.5 font-medium text-xs hover:bg-[#111009] transition-all shadow-lg hover:shadow-xl"
+      }
     },
-    "CoreArchitecture": {
-      "description": "The foundation of the self. 3 vertical columns.",
-      "layout": "grid grid-cols-1 md:grid-cols-3 gap-px bg-prism-border border border-prism-border",
-      "item_style": "bg-prism-bg p-8 flex flex-col gap-4",
-      "columns": ["Thrives (Green accent)", "Struggles (Red accent)", "Needs (Blue accent)"]
+    "PhysicsMap": {
+      "description": "The centerpiece. Must look like a dark constellation chart / scientific instrument.",
+      "container_styles": "bg-[#111009] rounded-3xl shadow-2xl border border-[#2D2A26] overflow-hidden relative aspect-square",
+      "svg_styles": {
+        "background": "transparent",
+        "orbit_rings": "stroke-white/10 stroke-[0.5] fill-none",
+        "connection_lines": "stroke-opacity-40 hover:stroke-opacity-80 transition-all duration-500",
+        "nodes": {
+          "fill": "#1A1D22",
+          "stroke_width": "2px",
+          "glow_effect": "filter: drop-shadow(0 0 8px currentColor)"
+        }
+      },
+      "controls_overlay": {
+        "container": "absolute top-4 left-4 right-4 flex justify-between items-start z-10",
+        "lens_group": "bg-[#1A1D22]/80 backdrop-blur-md border border-white/10 p-1 rounded-full flex gap-1",
+        "lens_button": "px-3 py-1.5 rounded-full text-[10px] font-medium transition-all",
+        "lens_button_active": "bg-white text-black shadow-sm",
+        "lens_button_inactive": "text-white/60 hover:text-white hover:bg-white/10",
+        "stress_toggle": "bg-[#1A1D22]/80 backdrop-blur-md border border-white/10 px-3 py-1.5 rounded-full text-[10px] text-red-400 font-medium hover:bg-red-900/20 transition-all cursor-pointer"
+      }
     },
-    "PlanetForces": {
-      "description": "Signal strength visualizer. Not a standard bar chart.",
-      "visual": "Horizontal layout. Each planet is a vertical bar. Height = strength.",
-      "styling": "h-32 flex items-end gap-2 md:gap-4",
-      "bar_style": "w-full bg-prism-border transition-all duration-500 hover:opacity-80 rounded-t-sm"
+    "InsightDock": {
+      "description": "The analytical side panel. Should feel like a paper journal or report card.",
+      "container_styles": "bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-6 shadow-sm sticky top-6",
+      "typography": {
+        "header": "font-mono text-[10px] uppercase tracking-widest text-[#8C8882] mb-4 border-b border-[#EAE5DD] pb-2",
+        "card_title": "font-serif text-xl text-[#2D2A26] mb-1",
+        "stat_label": "font-mono text-[9px] text-[#8C8882] uppercase",
+        "stat_value": "font-sans text-sm font-semibold text-[#2D2A26]"
+      },
+      "progress_bars": {
+        "track": "bg-[#EAE5DD] h-1 rounded-full overflow-hidden",
+        "fill": "h-full rounded-full transition-all duration-1000 ease-out"
+      },
+      "buttons": {
+        "invite_ghost": "w-full mt-4 bg-[#2D2A26] text-[#FAF8F4] rounded-lg py-3 text-xs font-medium tracking-wide hover:bg-black transition-all flex items-center justify-center gap-2",
+        "add_user": "w-full mt-2 border border-[#EAE5DD] bg-transparent text-[#5C5852] rounded-lg py-3 text-xs font-medium hover:border-[#8C8882] hover:text-[#2D2A26] transition-all flex items-center justify-center gap-2"
+      }
     },
-    "LensTriangle": {
-      "description": "Visual representation of the 3 lens attributes.",
-      "type": "SVG Triangle",
-      "interaction": "Hover over vertices to see details."
-    },
-    "ReadingCards": {
-      "description": "Journal entries. Clean, readable, expandable.",
-      "style": "bg-transparent border-t border-prism-border pt-6 pb-2 group cursor-pointer hover:bg-prism-surface/50 transition-colors",
-      "typography": "Title: Playfair Display text-2xl. Content: Inter text-lg leading-relaxed text-prism-text-secondary"
-    },
-    "DiscoverField": {
-      "description": "Your complementary connections.",
-      "position": "Bottom of page",
-      "style": "bg-prism-surface p-12 rounded-xl border border-prism-border"
+    "DeckTabs": {
+      "container": "flex gap-2 mb-6 overflow-x-auto pb-2 scrollbar-hide",
+      "tab_active": "bg-[#2D2A26] text-[#FAF8F4] px-4 py-2 rounded-lg text-xs font-medium shadow-md transform scale-105 transition-all",
+      "tab_inactive": "bg-[#FAF8F4] text-[#5C5852] border border-[#EAE5DD] px-4 py-2 rounded-lg text-xs font-medium hover:bg-white hover:border-[#8C8882] transition-all"
     }
   },
-  "visual_enhancers": {
-    "texture": "Existing noise overlay in index.css",
-    "gradients": "Subtle radial gradients for planet themes. Max 20% opacity.",
-    "borders": "1px solid #EAE5DD. Sharp corners or minimal rounding (sm)."
-  },
-  "motion": {
-    "page_load": "Staggered fade-up for sections.",
-    "interactions": "Subtle scale-up on Force bars. Text color shift on reading headers."
-  },
-  "accessibility": {
-    "contrast": "Ensure text-primary on background meets 4.5:1",
-    "prefers_reduced_motion": "Disable staggered animations"
-  },
-  "instructions_to_main_agent": [
-    "Install 'lucide-react' for icons.",
-    "Use the `useReadings` hook (mock if needed) to fetch data from `/api/profile/reading`.",
-    "Implement the layout using standard HTML/CSS grid where possible, avoiding heavy libraries.",
-    "For the 'Forces', map the planet colors dynamically.",
-    "The Hero section must adapt its accent color based on the 'dominant_planet' from the API.",
-    "Ensure the 'One-Line Truth' looks like a pull-quote from a magazine.",
-    "Use `dangerouslySetInnerHTML` carefully if reading content returns HTML, otherwise render as text.",
-    "Add `data-testid` to all sections."
+  "implementation_steps": [
+    "1. Add 'Playfair Display' to the imports in index.css.",
+    "2. Update the CompassPage main layout structure to use the 'Journal' aesthetic (Warm beige, Serif titles).",
+    "3. Completely revamp the 'PhysicsMap' component to use the 'Cosmic' Dark theme (bg-[#111009]).",
+    "4. Update SVG colors in PhysicsMap: Change #EAE5DD strokes to white/10 (orbits) and adjust node colors to pop against dark bg.",
+    "5. Redesign the Control Overlay (Lens/Stress) to be 'Glassmorphic Dark' floating on the map.",
+    "6. Refine the InsightDock to be cleaner, using monospace headers and serif titles.",
+    "7. Update the 'People Drawer' to match the InsightDock style.",
+    "8. Ensure all interactive elements have data-testid attributes."
   ],
-  "universal_guidelines": [
-    "Avoid generic admin dashboard aesthetics.",
-    "Create distinctive layouts.",
-    "No generic centered layouts.",
-    "Use layered design elements.",
-    "No 'transition: all'.",
-    "No center-aligned app container.",
-    "Use pill-shaped or sharp buttons.",
-    "No AI assistant emojis.",
-    "Add micro-animations.",
-    "Use generous spacing.",
-    "Use subtle grain textures.",
-    "Use existing components from src/components/ui.",
-    "Components must use named exports.",
-    "Pages must use default exports.",
-    "Use 'sonner' for toasts."
-  ]
+  "image_urls": [],
+  "instructions_to_main_agent": "Focus on the high contrast between the Page (Light/Warm) and the Map (Dark/Deep). The Map should feel like a 'window into space'. Use the font-family utilities strictly: font-serif for headings, font-mono for data/labels. Do not change the logic of the physics engine, only the visual presentation (colors, stroke widths, opacities, containers)."
 }
