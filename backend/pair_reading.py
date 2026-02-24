@@ -271,6 +271,11 @@ def render_pair_reading(
         "a_perceives_b": {"label": f"How {name_a} perceives {name_b} under stress", "items": perc_a_sees_b},
         "b_perceives_a": {"label": f"How {name_b} perceives {name_a} under stress", "items": perc_b_sees_a},
         "note": psych_note,
+        "calc": [
+            f"Stress perception is derived from the other person's dominant planet — how that planet's activation pattern looks to someone with a different system.",
+            f"{name_a} sees {name_b} through the behavioral signature of {PLANET_LABELS.get(dom_b[0], dom_b[0])} under stress (score {_score(forces_b, dom_b[0])}).",
+            f"{name_b} sees {name_a} through the behavioral signature of {PLANET_LABELS.get(dom_a[0], dom_a[0])} under stress (score {_score(forces_a, dom_a[0])}).",
+        ],
     }
 
     # ── 4. Attachment Dynamic ──
