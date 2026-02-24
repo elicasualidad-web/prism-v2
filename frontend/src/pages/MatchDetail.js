@@ -253,7 +253,7 @@ export default function MatchDetail() {
   const { userId } = useParams();
   const navigate = useNavigate();
   const { user } = useAuth();
-  const { t, lang } = useI18n();
+  const { t, lang, tRaw } = useI18n();
 
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
