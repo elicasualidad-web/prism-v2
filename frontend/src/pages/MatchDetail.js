@@ -283,10 +283,13 @@ function PairSection({ section, index, animDelay = 0 }) {
   const body = renderBody();
   if (!body) return null;
 
+  const isClimax = cfg.weight === 'climax';
+
   return (
-    <div className="border-t border-[#EAE5DD]">
+    <div className="border-t border-[#EAE5DD]"
+      style={{ animationDelay: `${animDelay * 40}ms` }}>
       <button onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between py-7 text-left group"
+        className="w-full flex items-center justify-between py-5 text-left group"
         data-testid={`pair-section-${section.id}`}>
         <div className="flex items-center">
           <SectionNum n={index} />
@@ -294,13 +297,20 @@ function PairSection({ section, index, animDelay = 0 }) {
             style={{ fontFamily: "'Playfair Display', serif" }}>
             {section.title}
           </h3>
+          {/* High-weight indicator */}
+          {cfg.weight === 'high' && (
+            <span className="ml-3 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: cfg.accent + '80' }} />
+          )}
         </div>
         {open
           ? <ChevronUp className="w-4 h-4 text-[#C0B8B0] flex-shrink-0" strokeWidth={1.5} />
           : <ChevronDown className="w-4 h-4 text-[#C0B8B0] flex-shrink-0" strokeWidth={1.5} />}
       </button>
       {open && (
-        <div className="pb-10 -mt-2 animate-fade-in">{body}</div>
+        <div className={`pb-8 -mt-1 animate-fade-in ${isClimax ? 'pt-2' : ''}`}
+          style={isClimax ? { borderLeft: `2px solid ${cfg.accent}30`, paddingLeft: '1.25rem' } : {}}>
+          {body}
+        </div>
       )}
     </div>
   );
