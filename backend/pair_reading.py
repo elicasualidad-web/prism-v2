@@ -350,6 +350,10 @@ def render_pair_reading(
         "title": "Biggest Risk",
         "risks": risks,
         "core_risk": loop_data["biggest_risk"],
+        "calc": [
+            f"Conflict loop '{loop_type.replace('_', ' ')}' is the primary risk driver — classified from Friction ({round(forces_a.get('Mars',50)*0.3 + forces_b.get('Mars',50)*0.3, 0):.0f} combined Mars activation), Stability, and Repair capacity.",
+            "Individual risks are triggered when specific index thresholds are crossed: Friction ≥ 55, Repair < 40, Power imbalance ≥ 40, or structural similarity ≥ 75 with low friction.",
+        ],
     }
 
     # ── 8. Emotional Undercurrent ──
@@ -358,6 +362,13 @@ def render_pair_reading(
         "title": "Emotional Undercurrent",
         "text": honest_truth or loop_data["emotional_undercurrent"],
         "loop_undercurrent": loop_data["emotional_undercurrent"],
+        "calc": [
+            "The emotional undercurrent is derived from the Charge × Resilience combination.",
+            "High Charge + High Resilience → 'real heat with ground beneath it'.",
+            "High Charge + Low Resilience → 'obvious energy, unclear if it survives real pressure'.",
+            "Low Charge + High Resilience → 'solid but quiet — comfort without spark'.",
+            "Charge is computed from Mars↔Mars amplification + Venus↔Mars + Rahu↔Venus + element polarity. Resilience from Saturn depth + Moon depth + Ketu alignment.",
+        ],
     }
 
     # ── 9. One-Line Truth ──
