@@ -54,6 +54,21 @@ export default function Compass() {
   const [editData, setEditData] = useState({});
   const [peopleOpen, setPeopleOpen] = useState(false);
 
+  // ── Temporal drift: localStorage per deck ──
+  const [checkins, setCheckins] = useState({});
+  useEffect(() => {
+    if (!activeDeck) return;
+    try { setCheckins(JSON.parse(localStorage.getItem(`prism_checkins_${activeDeck}`) || '{}')); }
+    catch { setCheckins({}); }
+  }, [activeDeck]);
+  const handleCheckin = (memberId) => {
+    if (!activeDeck) return;
+    const updated = { ...checkins, [memberId]: Date.now() };
+    setCheckins(updated);
+    localStorage.setItem(`prism_checkins_${activeDeck}`, JSON.stringify(updated));
+    toast.success('Checked in');
+  };
+
   const loadDecks = async () => {
     try { const d = await api.getDecks(); setDecks(d); if (d.length > 0 && !activeDeck) setActiveDeck(d[0].deck_id); }
     catch (e) { console.error(e); } finally { setLoading(false); }
