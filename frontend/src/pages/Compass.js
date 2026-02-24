@@ -407,7 +407,11 @@ function PhysicsMap({ members, positions, pairs, selected, onSelect, center, str
 
   const dists = Object.values(positions).map(p => p.distance);
   const maxDist = Math.max(...dists, 30);
-  const scale = (size * 0.35) / maxDist;
+  // Scale accounts for max drift so no node ever leaves the canvas
+  const maxDriftFactor = members.length > 0
+    ? Math.max(...members.map(m => getDriftLevel(m.member_id, checkins).factor))
+    : 1.3;
+  const scale = (size * 0.32) / (maxDist * maxDriftFactor);
 
   let ecx = cx, ecy = cy;
   if (recentered) {
