@@ -538,13 +538,14 @@ def _get_shadow_key(flags: dict) -> str:
 
 # ─── MAIN RENDER FUNCTION ───
 
-def render_personal_reading(forces: dict, pillars: dict, behavioral: dict, attachment: str, signature: dict, name: str) -> dict:
+def render_personal_reading(forces: dict, pillars: dict, behavioral: dict, attachment: str, signature: dict, name: str, variation: int = 0) -> dict:
     """
     Generate a full 12-section personal reading.
-    Returns structured dict with all sections.
+    variation (0-2): picks different phrasings for notes, growth edges, one-line truth.
     """
     d1, d2, d3, sorted_forces = _get_dominant(forces)
     flags = _behavioral_flags(behavioral)
+    v = variation % 3  # ensure 0-2
 
     sections = []
 
