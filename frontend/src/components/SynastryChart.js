@@ -191,7 +191,7 @@ function Tooltip({ tip }) {
   if (tip.type === 'sign') {
     const info = SIGN_INFO[tip.signIdx] || {};
     const elColor = ELEMENT_COLOR[info.element] || '#FAF8F4';
-    const pathD = SIGN_PATHS[tip.signIdx] || '';
+    const zodSym = ZODIAC_CHARS[tip.signIdx] || '';
     return (
       <div style={style} className="bg-[#1A1816] border border-[#3A3733] rounded-xl px-4 py-3 shadow-2xl w-56">
         <div className="flex items-start gap-2">
@@ -207,16 +207,13 @@ function Tooltip({ tip }) {
             </div>
             <p className="text-[10px] text-[#8C8882] leading-relaxed italic">{info.traits}</p>
           </div>
-          {/* Right: zodiac icon */}
-          {pathD && (
-            <div className="flex-shrink-0 flex items-center justify-center rounded-lg border border-[#3A3733]"
-              style={{ width: 48, height: 48, backgroundColor: elColor + '10' }}>
-              <svg width={32} height={32} viewBox="-12 -12 24 24">
-                <path d={pathD} fill="none" stroke={elColor} strokeWidth="1.6"
-                  strokeLinecap="round" strokeLinejoin="round" opacity={0.9} />
-              </svg>
-            </div>
-          )}
+          {/* Right: classical Unicode zodiac icon */}
+          <div className="flex-shrink-0 flex items-center justify-center rounded-lg border border-[#3A3733]"
+            style={{ width: 48, height: 48, backgroundColor: elColor + '10' }}>
+            <span style={{ fontSize: 28, color: elColor, fontFamily: ZODIAC_FONT, lineHeight: 1 }}>
+              {zodSym}
+            </span>
+          </div>
         </div>
       </div>
     );
