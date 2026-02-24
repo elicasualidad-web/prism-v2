@@ -17,6 +17,7 @@ import Settings from './pages/Settings';
 import Snapshot from './pages/Snapshot';
 import Report from './pages/Report';
 import Methodology from './pages/Methodology';
+import Analytics from './pages/Analytics';
 import CircleDetail from './pages/CircleDetail';
 import Compare from './pages/Compare';
 import ClaimProfile from './pages/ClaimProfile';
