@@ -335,6 +335,11 @@ def render_pair_reading(
         "title": "Where This Works",
         "items": where_works,
         "condition": _where_works_condition(dom_a[0], dom_b[0]),
+        "calc": [
+            "Strengths are derived from threshold crossings in the 9 compatibility indices.",
+            f"Loop type '{loop_type.replace('_', ' ')}' — classified from Friction, Stability, and Repair scores — shapes what contexts this pair thrives in.",
+            f"Dominant pairing {PLANET_LABELS.get(dom_a[0], dom_a[0]).split()[0]} × {PLANET_LABELS.get(dom_b[0], dom_b[0]).split()[0]} determines the structural where-works condition.",
+        ],
     }
 
     # ── 7. Biggest Risk ──
