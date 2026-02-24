@@ -606,13 +606,15 @@ def render_personal_reading(forces: dict, pillars: dict, behavioral: dict, attac
     })
 
     # ── 6. Shadow Mechanics ──
-    shadow = SHADOW.get(_get_shadow_key(flags), SHADOW["high_confrontation"])
+    shadow_key = _get_shadow_key(flags)
+    shadow = SHADOW.get(shadow_key, SHADOW["high_confrontation"])
+    shadow_growth_v = SHADOW_GROWTH_V.get(shadow_key, SHADOW_GROWTH_V["high_confrontation"])
     sections.append({
         "id": "shadow",
         "title": "Shadow Mechanics",
         "under_stress": shadow["under_stress"],
         "internal_narrative": shadow["internal_narrative"],
-        "growth_edge": shadow["growth_edge"],
+        "growth_edge": shadow_growth_v[v],
     })
 
     # ── 7. Power & Identity ──
