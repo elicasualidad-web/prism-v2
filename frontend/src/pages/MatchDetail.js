@@ -8,7 +8,28 @@ import ArchetypeSymbol from '../components/ArchetypeSymbol';
 import { toast } from 'sonner';
 import { ArrowLeft, ChevronDown, ChevronUp, Star, UserPlus, MessageCircle } from 'lucide-react';
 
-// ─── Pair Reading Section Card ───
+// ─── Calculation Disclosure ───
+function CalcNote({ calc }) {
+  const [open, setOpen] = useState(false);
+  if (!calc?.length) return null;
+  return (
+    <div className="mt-5 border-t border-[#EAE5DD] pt-4">
+      <button onClick={() => setOpen(!open)}
+        className="flex items-center gap-2 text-[9px] font-mono uppercase tracking-widest text-[#8C8882] hover:text-[#2D2A26] transition-colors">
+        {open ? '▲' : '▼'} How Prism arrived here
+      </button>
+      {open && (
+        <div className="mt-3 bg-[#F6F3ED] border border-[#EAE5DD] rounded-xl p-4 space-y-2 animate-fade-in">
+          {calc.map((note, i) => (
+            <p key={i} className="text-[10px] font-mono text-[#5C5852] leading-relaxed">
+              {i === 0 ? '' : '· '}{note}
+            </p>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
 function PairSection({ section, index }) {
   const [open, setOpen] = useState(index < 3);
   const SECTION_NUMS = ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣', '6️⃣', '7️⃣', '8️⃣', '9️⃣'];
