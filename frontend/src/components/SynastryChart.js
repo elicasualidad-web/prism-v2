@@ -1,28 +1,45 @@
 /**
- * SynastryChart v3 — Pure SVG, React 19 safe.
- * Uses dangerouslySetInnerHTML for dynamic SVG content to avoid
- * React 19's SVG namespace regression with .map() / IIFEs.
- * Person A = violet (#8B5CF6), Person B = amber (#F59E0B).
+ * SynastryChart v4
+ * - React 19 safe (dangerouslySetInnerHTML for dynamic SVG)
+ * - Aspect lines cross through center inner circle
+ * - Custom SVG path zodiac icons
+ * - Expandable aspect list
  */
 import { useState } from 'react';
 
-const SIGNS = ['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];
 const SIGN_NAMES = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
 const signName = (idx) => SIGN_NAMES[((idx % 12) + 12) % 12] || '?';
 
+// Custom SVG path icons for each zodiac sign (in -8..8 coord space, stroke only)
+const SIGN_PATHS = [
+  "M-5,6 C-5,3,-7,-2,0,-5 C7,-2,5,3,5,6",                                         // 0  Aries
+  "M0,6 A5.5,5.5,0,1,0,0.01,6 M-3.5,0 C-5,-6,5,-6,3.5,0",                         // 1  Taurus
+  "M-5,-6 L-5,6 M5,-6 L5,6 M-5,-6 L5,-6 M-5,6 L5,6",                               // 2  Gemini
+  "M1.5,0 A4,4,0,1,1,7,0 M-1.5,0 A4,4,0,1,0,-7,0",                                // 3  Cancer
+  "M-0.5,1 A5,5,0,1,0,5,0 C7.5,0,7.5,6,4.5,6",                                    // 4  Leo
+  "M-6,-6 L-6,5 Q-6,7,-3,7 Q0,7,0,5 L0,-6 M0,5 Q0,7,3,7 Q6,6,6,3",               // 5  Virgo
+  "M-7,4 L7,4 M-5,-1 A5.5,5.5,0,0,1,5,-1",                                         // 6  Libra
+  "M-6,-6 L-6,5 Q-6,7,-3,7 Q0,7,0,5 L0,-6 M0,5 Q0,7,3,7 Q5.5,5,5.5,2 L8.5,5",   // 7  Scorpio
+  "M-6,6 L6,-6 M1,-6 L6,-6 L6,-1",                                                  // 8  Sagittarius
+  "M-6,-4 C-2,2,2,2,0,6 C-2,8,-3,6,-2,4 C-1,2,2,2.5,3,0 C5,-5,3,-7,0,-6",        // 9  Capricorn
+  "M-7,-2 Q-3.5,-7,0,-2 Q3.5,3,7,-2 M-7,2 Q-3.5,-3,0,2 Q3.5,7,7,2",              // 10 Aquarius
+  "M-5,-7 C1,-1,-1,1,-5,7 M5,-7 C-1,-1,1,1,5,7 M-5,0 L5,0",                       // 11 Pisces
+];
+
 const COLOR_A = '#8B5CF6';
 const COLOR_B = '#F59E0B';
-const BELT = '#2D2926';
+const BELT    = '#2D2926';
 const RING_BG = '#1F1C1A';
 const DIVIDER = '#4A4540';
-const SIGN_TEXT = '#C8BFB5';
+const SIGN_ACCENT = '#FAF8F4';
+const SIGN_DIM    = '#8A8078';
 
 const ASPECTS = [
-  { name: 'Conjunction', orb: 10, color: '#FFE040', dash: '',      width: 1.8, symbol: '☌' },
-  { name: 'Trine',       orb: 8,  color: '#4ADE80', dash: '6,4',   width: 1.2, symbol: '△' },
-  { name: 'Sextile',     orb: 6,  color: '#38BDF8', dash: '3,5',   width: 1.0, symbol: '✶' },
-  { name: 'Square',      orb: 6,  color: '#F87171', dash: '4,3',   width: 1.2, symbol: '□' },
-  { name: 'Opposition',  orb: 8,  color: '#F472B6', dash: '8,3',   width: 1.3, symbol: '☍' },
+  { name: 'Conjunction', orb: 10, color: '#FFE040', dash: '',    width: 1.6, symbol: '☌' },
+  { name: 'Trine',       orb: 8,  color: '#4ADE80', dash: '6,4', width: 1.1, symbol: '△' },
+  { name: 'Sextile',     orb: 6,  color: '#38BDF8', dash: '3,5', width: 0.9, symbol: '✶' },
+  { name: 'Square',      orb: 6,  color: '#F87171', dash: '4,3', width: 1.1, symbol: '□' },
+  { name: 'Opposition',  orb: 8,  color: '#F472B6', dash: '8,3', width: 1.2, symbol: '☍' },
 ];
 
 function getAspect(lon1, lon2) {
@@ -57,49 +74,54 @@ function spreadPlanets(planets, toAng) {
   return ps;
 }
 
-/** Builds all dynamic SVG content as a string (bypasses React 19 SVG namespace bug) */
 function buildDynamicSVG({ psA, psB, crossAspects, L, cx, cy, Rout, Rbelt, RpA, RpB }) {
   let s = '';
 
-  // Sign belt — dividers + labels
+  // ── Sign belt: custom path icons + dividers ──
   for (let i = 0; i < 12; i++) {
-    const sym = SIGNS[(i + L) % 12] || '';
+    const signIdx = (i + L) % 12;
+    const pathD = SIGN_PATHS[signIdx] || '';
     const startAng = i * 30;
     const midAng = startAng + 15;
     const [x1, y1] = pol(cx, cy, Rbelt, startAng);
     const [x2, y2] = pol(cx, cy, Rout, startAng);
     const [lx, ly] = pol(cx, cy, (Rout + Rbelt) / 2, midAng);
     const isAsc = i === 0;
-    const fill = isAsc ? '#FAF8F4' : SIGN_TEXT;
-    const fw = isAsc ? '700' : '500';
-    const fs = isAsc ? 15 : 12;
+    const strokeC = isAsc ? SIGN_ACCENT : SIGN_DIM;
+    const sw = isAsc ? '1.8' : '1.3';
+    // Divider line
     s += `<line x1="${x1.toFixed(2)}" y1="${y1.toFixed(2)}" x2="${x2.toFixed(2)}" y2="${y2.toFixed(2)}" stroke="${DIVIDER}" stroke-width="1"/>`;
-    s += `<text x="${lx.toFixed(2)}" y="${ly.toFixed(2)}" text-anchor="middle" dominant-baseline="central" font-size="${fs}" fill="${fill}" font-weight="${fw}">${sym}</text>`;
+    // Custom sign icon (scaled path centered at belt midpoint)
+    const scale = isAsc ? 0.85 : 0.72;
+    s += `<g transform="translate(${lx.toFixed(2)},${ly.toFixed(2)}) scale(${scale})">`;
+    s += `<path d="${pathD}" fill="none" stroke="${strokeC}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    s += `</g>`;
   }
 
-  // Aspect lines
+  // ── Aspect lines — drawn through inner field ──
+  // Each line goes from planet A pos to planet B pos (chord through interior)
   for (const { a, b, asp } of crossAspects) {
     const [ax, ay] = pol(cx, cy, RpA, a.ang);
     const [bx, by] = pol(cx, cy, RpB, b.ang);
     const da = asp.dash ? ` stroke-dasharray="${asp.dash}"` : '';
-    s += `<line x1="${ax.toFixed(2)}" y1="${ay.toFixed(2)}" x2="${bx.toFixed(2)}" y2="${by.toFixed(2)}" stroke="${asp.color}" stroke-width="${asp.width}" stroke-opacity="0.7"${da}/>`;
+    s += `<line x1="${ax.toFixed(2)}" y1="${ay.toFixed(2)}" x2="${bx.toFixed(2)}" y2="${by.toFixed(2)}" stroke="${asp.color}" stroke-width="${asp.width}" stroke-opacity="0.65"${da}/>`;
   }
 
-  // Person A planets (outer orbit)
+  // ── Person A planets (outer orbit) ──
   for (const p of psA) {
     const [px, py] = pol(cx, cy, RpA, p.ang);
     const lbl = (p.name || '').slice(0, 3);
-    s += `<circle cx="${px.toFixed(2)}" cy="${py.toFixed(2)}" r="13" fill="${COLOR_A}" fill-opacity="0.2"/>`;
-    s += `<circle cx="${px.toFixed(2)}" cy="${py.toFixed(2)}" r="7" fill="${COLOR_A}" stroke="#FAF8F4" stroke-width="1.5" stroke-opacity="0.8"/>`;
+    s += `<circle cx="${px.toFixed(2)}" cy="${py.toFixed(2)}" r="12" fill="${COLOR_A}" fill-opacity="0.18"/>`;
+    s += `<circle cx="${px.toFixed(2)}" cy="${py.toFixed(2)}" r="7" fill="${COLOR_A}" stroke="#FAF8F4" stroke-width="1.5" stroke-opacity="0.75"/>`;
     s += `<text x="${px.toFixed(2)}" y="${(py + 21).toFixed(2)}" text-anchor="middle" font-size="10" fill="${COLOR_A}" font-weight="700">${lbl}</text>`;
   }
 
-  // Person B planets (inner orbit)
+  // ── Person B planets (inner orbit) ──
   for (const p of psB) {
     const [px, py] = pol(cx, cy, RpB, p.ang);
     const lbl = (p.name || '').slice(0, 3);
-    s += `<circle cx="${px.toFixed(2)}" cy="${py.toFixed(2)}" r="13" fill="${COLOR_B}" fill-opacity="0.2"/>`;
-    s += `<circle cx="${px.toFixed(2)}" cy="${py.toFixed(2)}" r="7" fill="${COLOR_B}" stroke="#FAF8F4" stroke-width="1.5" stroke-opacity="0.8"/>`;
+    s += `<circle cx="${px.toFixed(2)}" cy="${py.toFixed(2)}" r="12" fill="${COLOR_B}" fill-opacity="0.18"/>`;
+    s += `<circle cx="${px.toFixed(2)}" cy="${py.toFixed(2)}" r="7" fill="${COLOR_B}" stroke="#FAF8F4" stroke-width="1.5" stroke-opacity="0.75"/>`;
     s += `<text x="${px.toFixed(2)}" y="${(py + 21).toFixed(2)}" text-anchor="middle" font-size="10" fill="${COLOR_B}" font-weight="700">${lbl}</text>`;
   }
 
@@ -107,7 +129,7 @@ function buildDynamicSVG({ psA, psB, crossAspects, L, cx, cy, Rout, Rbelt, RpA, 
 }
 
 export default function SynastryChart({ chartA, chartB, nameA = 'You', nameB = 'Them', size = 370 }) {
-  const [hov] = useState(null); // hover disabled for now (React 19 SVG compat)
+  const [showAll, setShowAll] = useState(false);
 
   if (!chartA?.planets?.length || !chartB?.planets?.length) return null;
 
@@ -118,13 +140,12 @@ export default function SynastryChart({ chartA, chartB, nameA = 'You', nameB = '
   const psB = spreadPlanets(chartB.planets, toAng);
 
   const cx = size / 2, cy = size / 2;
-  const Rout   = size / 2 - 4;
-  const Rbelt  = Rout - 34;
-  const RpA    = Rbelt - 28;
-  const RpB    = Rbelt - 60;
+  const Rout    = size / 2 - 4;
+  const Rbelt   = Rout - 34;
+  const RpA     = Rbelt - 28;
+  const RpB     = Rbelt - 60;
   const Rcenter = RpB - 22;
 
-  // Cross-aspects
   const crossAspects = [];
   for (const a of psA) {
     for (const b of psB) {
@@ -133,10 +154,10 @@ export default function SynastryChart({ chartA, chartB, nameA = 'You', nameB = '
     }
   }
 
-  const [aAsc] = pol(cx, cy, Rout, 0);
-  const [, aAscY] = pol(cx, cy, Rout, 0);
-
   const dynamicSVG = buildDynamicSVG({ psA, psB, crossAspects, L, cx, cy, Rout, Rbelt, RpA, RpB });
+
+  const visibleAspects = showAll ? crossAspects : crossAspects.slice(0, 8);
+  const extra = crossAspects.length - 8;
 
   return (
     <div data-testid="synastry-chart">
@@ -170,45 +191,59 @@ export default function SynastryChart({ chartA, chartB, nameA = 'You', nameB = '
           {/* Background */}
           <circle cx={cx} cy={cy} r={Rout} fill="url(#bg-grad)" />
           {/* Belt fill */}
-          <circle cx={cx} cy={cy} r={Rout} fill={BELT} />
+          <circle cx={cx} cy={cy} r={Rout}  fill={BELT} />
           <circle cx={cx} cy={cy} r={Rbelt} fill={RING_BG} />
           {/* Belt border rings */}
-          <circle cx={cx} cy={cy} r={Rout} fill="none" stroke={DIVIDER} strokeWidth={1} />
+          <circle cx={cx} cy={cy} r={Rout}  fill="none" stroke={DIVIDER} strokeWidth={1} />
           <circle cx={cx} cy={cy} r={Rbelt} fill="none" stroke={DIVIDER} strokeWidth={1} />
 
-          {/* ── ALL DYNAMIC CONTENT (sign belt + planets + aspects) ── */}
-          {/* Uses dangerouslySetInnerHTML to avoid React 19 SVG namespace bug */}
+          {/* Inner field — rendered BEFORE dynamic SVG so aspect lines cross through it */}
+          <circle cx={cx} cy={cy} r={Rcenter} fill="#161412" />
+          <circle cx={cx} cy={cy} r={Rcenter} fill="none" stroke={DIVIDER} strokeWidth={0.5} />
+
+          {/* ── ALL DYNAMIC CONTENT (sign icons + aspect lines + planets) ── */}
           <g dangerouslySetInnerHTML={{ __html: dynamicSVG }} />
 
-          {/* Orbit rings */}
-          <circle cx={cx} cy={cy} r={RpA} fill="none" stroke={COLOR_A} strokeWidth={1} strokeOpacity={0.35} strokeDasharray="3,5" />
-          <circle cx={cx} cy={cy} r={RpB} fill="none" stroke={COLOR_B} strokeWidth={1} strokeOpacity={0.35} strokeDasharray="3,5" />
+          {/* Orbit rings — rendered on top of dynamic content */}
+          <circle cx={cx} cy={cy} r={RpA} fill="none" stroke={COLOR_A} strokeWidth={1} strokeOpacity={0.25} strokeDasharray="3,6" />
+          <circle cx={cx} cy={cy} r={RpB} fill="none" stroke={COLOR_B} strokeWidth={1} strokeOpacity={0.25} strokeDasharray="3,6" />
 
-          {/* Inner field */}
-          <circle cx={cx} cy={cy} r={Rcenter} fill="#161412" />
-          <circle cx={cx} cy={cy} r={Rcenter} fill="none" stroke={DIVIDER} strokeWidth={0.6} />
-
-          {/* ASC line */}
-          <line x1={cx} y1={cy} x2={cx} y2={cy - Rout} stroke="#FAF8F4" strokeWidth={2} strokeOpacity={0.6} />
-          {/* ASC label */}
-          <text x={cx} y={cy - Rout + 14} textAnchor="middle" fontSize={8} fill="#FAF8F4" fontWeight="700" fontFamily="monospace" opacity={0.7}>ASC</text>
+          {/* ASC marker — just a small tick, no full line */}
+          <line x1={cx} y1={cy - Rbelt - 2} x2={cx} y2={cy - Rout + 2} stroke="#FAF8F4" strokeWidth={2} strokeOpacity={0.7} />
+          <text x={cx} y={cy - Rout + 14} textAnchor="middle" fontSize={8} fill="#FAF8F4" fontWeight="700" fontFamily="monospace" opacity={0.6}>ASC</text>
         </svg>
       </div>
 
-      {/* Aspect summary */}
+      {/* Aspect summary — expandable */}
       {crossAspects.length > 0 && (
-        <div className="mt-3 space-y-1" style={{ maxHeight: 120, overflowY: 'auto' }}>
-          {crossAspects.slice(0, 8).map(({ a, b, asp }, i) => (
-            <div key={i} className="flex items-center gap-2 px-2">
-              <span className="text-[9px] font-mono" style={{ color: asp.color }}>{asp.symbol}</span>
-              <span className="text-[9px] text-[#8C8882] font-mono">
-                {nameA} {a.name} {asp.name.toLowerCase()} {nameB} {b.name}
-                <span className="text-[#5C5852] ml-1">({asp.exact?.toFixed(1)}°)</span>
-              </span>
-            </div>
-          ))}
-          {crossAspects.length > 8 && (
-            <p className="text-[8px] text-[#5C5852] font-mono px-2">+{crossAspects.length - 8} more</p>
+        <div className="mt-3 px-1">
+          <div className={`space-y-1 ${showAll ? '' : ''}`}>
+            {visibleAspects.map(({ a, b, asp }, i) => (
+              <div key={i} className="flex items-center gap-2">
+                <span className="text-[9px] font-mono w-3 flex-shrink-0" style={{ color: asp.color }}>{asp.symbol}</span>
+                <span className="text-[9px] text-[#8C8882] font-mono">
+                  {nameA} <span className="text-[#6C6862]">{a.name}</span> {asp.name.toLowerCase()} {nameB} <span className="text-[#6C6862]">{b.name}</span>
+                  <span className="text-[#5C5852] ml-1">({asp.exact?.toFixed(1)}°)</span>
+                </span>
+              </div>
+            ))}
+          </div>
+          {extra > 0 && !showAll && (
+            <button
+              onClick={() => setShowAll(true)}
+              className="mt-2 text-[9px] font-mono text-[#8C8882] hover:text-[#FAF8F4] transition-colors flex items-center gap-1 group"
+            >
+              <span className="text-[#5C5852] group-hover:text-[#8C8882]">+{extra} more</span>
+              <span className="text-[#3C3830] group-hover:text-[#5C5852]">→</span>
+            </button>
+          )}
+          {showAll && extra > 0 && (
+            <button
+              onClick={() => setShowAll(false)}
+              className="mt-2 text-[9px] font-mono text-[#5C5852] hover:text-[#8C8882] transition-colors"
+            >
+              ↑ collapse
+            </button>
           )}
         </div>
       )}
