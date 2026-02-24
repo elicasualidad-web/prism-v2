@@ -208,11 +208,6 @@ export default function Dashboard() {
 
             {/* Actions */}
             <div className="flex items-center gap-3">
-              <button onClick={() => navigate('/reading')}
-                className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2D2A26] text-[#FAF8F4] text-xs font-medium hover:bg-[#2D2A26]/90 transition-colors"
-                data-testid="hero-reading-btn">
-                <BookOpen className="w-3.5 h-3.5" strokeWidth={1.5} /> Full Reading
-              </button>
               <button onClick={() => navigate('/discover')}
                 className="flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#EAE5DD] text-[#5C5852] text-xs hover:border-[#2D2A26]/30 hover:text-[#2D2A26] transition-colors">
                 <Compass className="w-3.5 h-3.5" strokeWidth={1.5} /> Your Field
