@@ -3140,6 +3140,11 @@ async def get_personal_reading(user=Depends(get_current_user)):
 
     raw_pillars = force_profile.get("pillars", {})
     pillars = raw_pillars if isinstance(raw_pillars, dict) else {}
+    # Also try from user's pillar profile
+    if not pillars:
+        user_pillars = await db.users.find_one({"user_id": uid}, {"_id": 0, "pillars": 1})
+        if user_pillars and user_pillars.get("pillars"):
+            pillars = user_pillars["pillars"]
     behavioral = force_profile.get("behavioral_tendencies", {})
 
     # Compute attachment + signature
