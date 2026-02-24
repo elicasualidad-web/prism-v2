@@ -472,6 +472,8 @@ async def get_my_profile(user=Depends(get_current_user)):
 @api_router.put("/profile/update")
 async def update_profile(data: ProfileUpdate, user=Depends(get_current_user)):
     updates = {}
+    now = datetime.now(timezone.utc)
+
     if data.display_name is not None:
         updates["display_name"] = data.display_name
     if data.primary_mode is not None:
@@ -481,21 +483,46 @@ async def update_profile(data: ProfileUpdate, user=Depends(get_current_user)):
     if data.bio is not None:
         updates["bio"] = data.bio
     if data.interests is not None:
-        updates["interests"] = data.interests[:20]  # max 20 interests
+        updates["interests"] = data.interests[:20]
     if data.picture is not None:
         updates["picture"] = data.picture
+
+    # Username — 14-day throttle
     if data.username is not None:
         import re
         uname = data.username.strip().lower()
-        if re.match(r'^[a-z0-9_]{3,20}$', uname):
+        if re.match(r'^[a-z0-9_]{3,20}$', uname) and uname != user.get("username"):
+            # Check 14-day throttle
+            last_change = user.get("username_changed_at")
+            if last_change:
+                last_dt = datetime.fromisoformat(last_change.replace("Z", "+00:00"))
+                days_since = (now.astimezone() - last_dt).days if last_dt.tzinfo else (now - last_dt.replace(tzinfo=None)).days
+                if days_since < 14:
+                    days_left = 14 - days_since
+                    raise HTTPException(status_code=400, detail=f"Username can only be changed once every 14 days. {days_left} day(s) remaining.")
             existing = await db.users.find_one({"username": uname, "user_id": {"$ne": user["user_id"]}}, {"_id": 0})
-            if not existing:
-                updates["username"] = uname
-    # tone removed from user settings
+            if existing:
+                raise HTTPException(status_code=400, detail="Username already taken.")
+            updates["username"] = uname
+            updates["username_changed_at"] = now.isoformat()
+
+    # Email change
+    if data.email is not None:
+        new_email = data.email.strip().lower()
+        if new_email and new_email != user.get("email"):
+            import re as re2
+            if not re2.match(r'^[^@]+@[^@]+\.[^@]+$', new_email):
+                raise HTTPException(status_code=400, detail="Invalid email address.")
+            existing_email = await db.users.find_one({"email": new_email, "user_id": {"$ne": user["user_id"]}}, {"_id": 0})
+            if existing_email:
+                raise HTTPException(status_code=400, detail="Email already in use by another account.")
+            updates["email"] = new_email
+
     if data.language is not None and data.language in ("en", "es", "pt", "ar", "he", "de", "ja", "zh"):
         updates["language"] = data.language
+
     if updates:
-        updates["updated_at"] = datetime.now(timezone.utc).isoformat()
+        updates["updated_at"] = now.isoformat()
         await db.users.update_one({"user_id": user["user_id"]}, {"$set": updates})
     updated = await db.users.find_one({"user_id": user["user_id"]}, {"_id": 0})
     return updated
