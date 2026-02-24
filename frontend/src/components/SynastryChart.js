@@ -15,7 +15,7 @@ const COLOR_B = '#F59E0B';   // amber (brighter)
 const RING_BG = '#1F1C1A';
 const BELT = '#2D2926';
 const DIVIDER = '#4A4540';
-const SIGN_TEXT = '#A09890';  // brighter for contrast
+const SIGN_TEXT = '#C8BFB5';  // bright enough to read on dark belt
 
 // Aspect definitions
 const ASPECTS = [
