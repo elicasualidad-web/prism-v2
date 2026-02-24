@@ -169,6 +169,7 @@ class ProfileUpdate(BaseModel):
     interests: Optional[List[str]] = None
     picture: Optional[str] = None
     username: Optional[str] = None
+    email: Optional[str] = None
     language: Optional[str] = None  # en, es, pt, ar, he, de, ja, zh
 
 class ConnectionRequest(BaseModel):
