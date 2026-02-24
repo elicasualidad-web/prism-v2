@@ -173,7 +173,7 @@ export default function SynastryChart({ chartA, chartB, nameA = 'You', nameB = '
             return (
               <line key={i} x1={ax} y1={ay} x2={bx} y2={by}
                 stroke={asp.color} strokeWidth={asp.width}
-                strokeOpacity={0.35} strokeDasharray={asp.dash} />
+                strokeOpacity={0.55} strokeDasharray={asp.dash} />
             );
           })}
 
