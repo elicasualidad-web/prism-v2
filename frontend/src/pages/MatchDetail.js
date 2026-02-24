@@ -517,8 +517,9 @@ export default function MatchDetail() {
   const myDominant = pureMech?.person_a?.dominant || '';
   const theirDominant = pureMech?.person_b?.dominant || '';
 
-  // Loop type from deeper patterns
-  const loopType = data.deeper_patterns?.loop_type || '';
+  // Loop type from deeper patterns (it's an object {type, display, ...})
+  const loopTypeObj = data.deeper_patterns?.loop_type || {};
+  const loopType = loopTypeObj.display || (loopTypeObj.type || '').replace(/_/g, ' ');
 
   // Which name is A vs B
   const nameA = user?.display_name?.split(' ')[0] || 'You';
