@@ -1132,6 +1132,24 @@ async def decline_connection(connection_id: str, user=Depends(get_current_user))
         {"$set": {"status": "declined", "declined_at": datetime.now(timezone.utc).isoformat()}})
     return {"ok": True}
 
+@api_router.delete("/connections/{connection_id}/cancel")
+async def cancel_connection_request(connection_id: str, user=Depends(get_current_user)):
+    """Cancel a pending connection request sent by the current user."""
+    conn = await db.connections.find_one({"connection_id": connection_id, "from_user": user["user_id"], "status": "pending"}, {"_id": 0})
+    if not conn:
+        raise HTTPException(status_code=404, detail="Request not found or already processed.")
+    await db.connections.delete_one({"connection_id": connection_id})
+    return {"ok": True}
+
+@api_router.delete("/conversations/{conversation_id}")
+async def delete_conversation(conversation_id: str, user=Depends(get_current_user)):
+    """Remove a conversation (delete all messages for both sides)."""
+    conn = await db.connections.find_one({"connection_id": conversation_id}, {"_id": 0})
+    if not conn or user["user_id"] not in (conn.get("from_user"), conn.get("to_user")):
+        raise HTTPException(status_code=403, detail="Not authorized.")
+    await db.messages.delete_many({"conversation_id": conversation_id})
+    return {"ok": True}
+
 @api_router.get("/connections")
 async def get_connections(user=Depends(get_current_user), status: str = "accepted"):
     conns = await db.connections.find({
