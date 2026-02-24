@@ -142,7 +142,7 @@ function buildDynamicSVG({ psA, psB, crossAspects, L, cx, cy, Rout, Rbelt, RpA, 
     const isAsc = i === 0;
     const strokeC = isAsc ? SIGN_ACCENT : SIGN_DIM;
     const sw = isAsc ? '1.8' : '1.3';
-    const sc = isAsc ? 0.88 : 0.74;
+    const sc = isAsc ? 0.80 : 0.67;  // slightly smaller to fit new paths cleanly
     s += `<line x1="${x1.toFixed(2)}" y1="${y1.toFixed(2)}" x2="${x2.toFixed(2)}" y2="${y2.toFixed(2)}" stroke="${DIVIDER}" stroke-width="1"/>`;
     s += `<g transform="translate(${lx.toFixed(2)},${ly.toFixed(2)}) scale(${sc})">`;
     s += `<path d="${pathD}" fill="none" stroke="${strokeC}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`;
