@@ -3303,6 +3303,7 @@ async def submit_feedback(request: Request, user=Depends(get_current_user)):
         "rating": body.get("rating"),
         "message": body.get("message", "").strip(),
         "page": body.get("page", ""),
+        "screenshots": body.get("screenshots", []),  # list of base64 data URLs
         "timestamp": now,
         "date": now[:10],
         "read": False,
