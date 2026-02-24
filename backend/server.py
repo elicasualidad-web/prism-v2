@@ -3236,6 +3236,60 @@ async def clear_reading_cache(user=Depends(get_current_user)):
     """Clear cached personal reading (forces regeneration)."""
     await db.personal_readings.delete_one({"user_id": user["user_id"]})
     return {"ok": True}
+
+
+@api_router.get("/profile/chart")
+async def get_profile_chart(user=Depends(get_current_user)):
+    """Return user's D1 natal chart with Jyotish interpretations."""
+    uid = user["user_id"]
+    birth_data = await db.birth_data.find_one({"user_id": uid}, {"_id": 0})
+    if not birth_data:
+        raise HTTPException(status_code=400, detail="No birth data found.")
+
+    bd = decrypt_birth_data(birth_data)
+    chart = compute_chart(bd["birth_date"], bd.get("birth_time","12:00"), bd.get("timezone","UTC"), float(bd.get("latitude",0)), float(bd.get("longitude",0)))
+    d1 = chart.get("D1", {})
+    lagna_sign = chart.get("lagna_sign", 1)
+
+    SIGN_NAMES = ["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"]
+    PLANET_LABELS_MAP = {"Sun":"Direction & Authority","Moon":"Emotional Processing","Mars":"Activation & Desire","Mercury":"Articulation & Analysis","Jupiter":"Expansion & Meaning","Venus":"Bonding & Attraction","Saturn":"Structure & Discipline","Rahu":"Intensity & Obsession","Ketu":"Detachment & Release"}
+    PLANET_ORDER = ["Sun","Moon","Mars","Mercury","Jupiter","Venus","Saturn","Rahu","Ketu"]
+
+    fp = await db.planetary_force_profiles.find_one({"user_id": uid}, {"_id": 0})
+    force_scores = {p: fp[p] for p in PLANET_ORDER if p in (fp or {})} if fp else {}
+
+    from interpretation import _get_mechanism
+    planets = []
+    for planet in PLANET_ORDER:
+        if planet not in d1:
+            continue
+        pdata = d1[planet]
+        sign = pdata.get("sign", 1) or 1
+        if sign < 1 or sign > 12:
+            sign = (sign % 12) or 12
+        house = pdata.get("house", 1) or 1
+        if house < 1 or house > 12:
+            house = (house % 12) or 12
+        sign_name = SIGN_NAMES[sign - 1]
+        planets.append({
+            "planet": planet,
+            "label": PLANET_LABELS_MAP.get(planet, planet),
+            "sign": sign,
+            "sign_name": sign_name,
+            "house": house,
+            "dignity": pdata.get("dignity", ""),
+            "retrograde": pdata.get("retrograde", False),
+            "degree": round(pdata.get("longitude", 0) % 30, 1),
+            "force_score": round(force_scores.get(planet, 50), 1),
+            "interpretation": _get_mechanism(planet, sign, tone="direct", lang="en"),
+        })
+
+    return {
+        "lagna_sign": lagna_sign,
+        "lagna_name": SIGN_NAMES[(lagna_sign - 1) % 12],
+        "planets": planets,
+        "has_birth_time": bool(bd.get("birth_time")),
+    }
 async def submit_feedback(request: Request, user=Depends(get_current_user)):
     """Submit beta feedback."""
     body = await request.json()
