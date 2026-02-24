@@ -49,8 +49,8 @@ export default function SynastryChart({ chartA, chartB, nameA = 'You', nameB = '
 
   if (!chartA?.planets || !chartB?.planets) return null;
 
-  const L = chartA.lagna_sign || 1;
-  const toAng = (lon) => ((lon - (L - 1) * 30 + 360) % 360);
+  const L = chartA.lagna_sign ?? 0;  // 0-indexed (0=Aries), used to rotate chart so lagna is at 0° (top)
+  const toAng = (lon) => ((lon - L * 30 + 360) % 360);
 
   // Spread overlapping planets
   const spreadPlanets = (planets, offset) => {
