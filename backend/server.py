@@ -3129,8 +3129,17 @@ async def get_personal_reading(user=Depends(get_current_user)):
     if not force_profile:
         raise HTTPException(status_code=400, detail="No birth data. Complete onboarding first.")
 
-    forces = force_profile.get("forces", {})
-    pillars = force_profile.get("pillars", {})
+    # Force profile stores planets at top level OR nested under 'forces'
+    PLANETS = ["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Rahu", "Ketu"]
+    raw_forces = force_profile.get("forces", {})
+    if isinstance(raw_forces, dict) and any(p in raw_forces for p in PLANETS):
+        forces = {p: raw_forces.get(p, 50) for p in PLANETS if p in raw_forces}
+    else:
+        # Planets stored at top level
+        forces = {p: force_profile[p] for p in PLANETS if p in force_profile and isinstance(force_profile[p], (int, float))}
+
+    raw_pillars = force_profile.get("pillars", {})
+    pillars = raw_pillars if isinstance(raw_pillars, dict) else {}
     behavioral = force_profile.get("behavioral_tendencies", {})
 
     # Compute attachment + signature
