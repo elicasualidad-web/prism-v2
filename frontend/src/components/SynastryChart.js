@@ -165,6 +165,13 @@ export default function SynastryChart({ chartA, chartB, nameA = 'You', nameB = '
           <circle cx={300} cy={185} r={15} fill="lime" />
           <circle cx={185} cy={304} r={15} fill="yellow" />
 
+          {/* PLANET POSITION TEST — renders first planet without g wrapper */}
+          {psA.length > 0 && (() => {
+            const p0 = psA[0];
+            const [px0, py0] = pol(cx, cy, RpA, p0.ang);
+            return <circle cx={px0} cy={py0} r={18} fill="magenta" opacity={1} />;
+          })()}
+
           {/* Inner field */}
           <circle cx={cx} cy={cy} r={Rcenter} fill="#161412" />
           <circle cx={cx} cy={cy} r={Rcenter} fill="none" stroke={DIVIDER} strokeWidth={0.6} />
