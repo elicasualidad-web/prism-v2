@@ -152,9 +152,9 @@ export default function SynastryChart({ chartA, chartB, nameA = 'You', nameB = '
             );
           })}
 
-          {/* Orbit rings (subtle) */}
-          <circle cx={cx} cy={cy} r={RpA} fill="none" stroke={COLOR_A} strokeWidth={0.4} strokeOpacity={0.15} strokeDasharray="2,4" />
-          <circle cx={cx} cy={cy} r={RpB} fill="none" stroke={COLOR_B} strokeWidth={0.4} strokeOpacity={0.15} strokeDasharray="2,4" />
+          {/* Orbit rings — dashed, visible guides */}
+          <circle cx={cx} cy={cy} r={RpA} fill="none" stroke={COLOR_A} strokeWidth={0.8} strokeOpacity={0.3} strokeDasharray="3,5" />
+          <circle cx={cx} cy={cy} r={RpB} fill="none" stroke={COLOR_B} strokeWidth={0.8} strokeOpacity={0.3} strokeDasharray="3,5" />
 
           {/* Inner field */}
           <circle cx={cx} cy={cy} r={Rcenter} fill="#161412" />
