@@ -163,7 +163,7 @@
       "sign_in": "Anmelden",
       "email": "E-Mail",
       "password": "Passwort",
-      "email_placeholder": "@Nutzername oder E-Mail",
+      "email_placeholder": "Benutzername, @Benutzername oder E-Mail",
       "password_placeholder": "Passwort eingeben",
       "signing_in": "Anmelden..."
     },

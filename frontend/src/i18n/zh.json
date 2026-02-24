@@ -163,7 +163,7 @@
       "sign_in": "登录",
       "email": "邮箱",
       "password": "密码",
-      "email_placeholder": "@用户名或邮箱",
+      "email_placeholder": "用户名或邮箱",
       "password_placeholder": "输入密码",
       "signing_in": "登录中..."
     },

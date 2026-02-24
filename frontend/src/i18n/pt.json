@@ -462,7 +462,7 @@
       "sign_in": "Entrar",
       "email": "E-mail",
       "password": "Senha",
-      "email_placeholder": "@usuário ou e-mail",
+      "email_placeholder": "usuário, @usuário ou e-mail",
       "password_placeholder": "Digite a senha",
       "signing_in": "Entrando..."
     },

@@ -163,7 +163,7 @@
       "sign_in": "כניסה",
       "email": "אימייל",
       "password": "סיסמה",
-      "email_placeholder": "@שם משתמש או אימייל",
+      "email_placeholder": "שם משתמש או אימייל",
       "password_placeholder": "הכנס סיסמה",
       "signing_in": "מתחבר..."
     },

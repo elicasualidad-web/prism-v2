@@ -163,7 +163,7 @@
       "sign_in": "تسجيل الدخول",
       "email": "البريد الإلكتروني",
       "password": "كلمة المرور",
-      "email_placeholder": "@اسم المستخدم أو البريد",
+      "email_placeholder": "اسم المستخدم أو البريد الإلكتروني",
       "password_placeholder": "أدخل كلمة المرور",
       "signing_in": "جارٍ الدخول..."
     },

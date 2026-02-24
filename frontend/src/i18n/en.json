@@ -536,7 +536,7 @@
       "sign_in": "Sign In",
       "email": "Email",
       "password": "Password",
-      "email_placeholder": "@username or email",
+      "email_placeholder": "username, @username or email",
       "password_placeholder": "Enter password",
       "signing_in": "Signing in..."
     },

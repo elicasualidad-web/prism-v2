@@ -163,7 +163,7 @@
       "sign_in": "ログイン",
       "email": "メール",
       "password": "パスワード",
-      "email_placeholder": "@ユーザー名またはメール",
+      "email_placeholder": "ユーザー名またはメール",
       "password_placeholder": "パスワードを入力",
       "signing_in": "ログイン中..."
     },

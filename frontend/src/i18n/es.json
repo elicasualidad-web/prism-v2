@@ -461,7 +461,7 @@
       "sign_in": "Iniciar Sesión",
       "email": "Correo",
       "password": "Contraseña",
-      "email_placeholder": "@usuario o correo",
+      "email_placeholder": "usuario, @usuario o correo",
       "password_placeholder": "Ingresar contraseña",
       "signing_in": "Iniciando..."
     },
