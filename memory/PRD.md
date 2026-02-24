@@ -172,7 +172,11 @@ Pastel palette: Blush #F4B6B6, Peach #F6C8A8, Butter #F6E6A8, Sage #BFD8C1, Sky 
 - Frontend: All hardcoded strings replaced with t()
 - i18n: All 8 languages have complete invite translations
 
-### Session: Feb 24, 2026 — Compass Page Visual Redesign
+### Session: Feb 24, 2026 — Pair Reading: Copy + UI Overhaul (4 Actions)
+- **Action 1 — Intensity Meter**: Compact 5-signal bar (Attraction/Friction/Stability/Charge/Resilience) above the reading sections — "signal before the poetry"
+- **Action 2 — Visual Hierarchy**: Section config map gives each section a weight (normal/high/climax); high-weight sections (Psychological, Core Mechanics, Biggest Risk) get a dot accent; Emotional Undercurrent is now a full dark card (visual climax, not just another accordion)
+- **Action 3 — Copy Humanization**: `STABILIZES_THROUGH`, `STRESS_PERCEPTION`, `_core_mechanics` traits, `LOOP_PAIR_MECHANICS` undercurrents, `_resolution_conflict` all rewritten — LinkedIn language → lived-experience phrases ("Tonal softness" → "Softens the edge in tense moments")
+- **Action 4 — Spacing + Rhythm**: Section `py-5` (was py-7), staggered `animDelay` per section, Biggest Risk gets italic blockquote treatment
 - **Dark constellation map canvas**: The physics map now has a deep `#111009` background with radial gradient, dashed orbit rings, glowing node circles, and animated energy lines — matching the SynastryChart dark aesthetic
 - **Node styling**: Radial gradient fills with color-coded glow (`box-shadow`) based on heat/friction/stability, dark interior with initial letter
 - **Connection lines**: SVG filter glow, animated traveling dots, hover labels in styled dark tooltip
