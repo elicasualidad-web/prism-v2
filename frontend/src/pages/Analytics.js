@@ -113,6 +113,8 @@ export default function Analytics() {
     await fetch(`${API}/api/admin/feedback/${feedbackId}/read?key=${key}`, { method: 'PATCH' });
     setData(prev => prev ? { ...prev, feedback: prev.feedback.map(f => f.feedback_id === feedbackId ? { ...f, read: true } : f) } : prev);
   };
+
+  if (error) return (
     <div className="min-h-screen bg-[#F6F3ED] flex items-center justify-center">
       <div className="text-center">
         <p className="text-2xl font-light text-[#2D2A26] mb-2">Access Denied</p>
