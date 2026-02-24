@@ -524,7 +524,13 @@ function PhysicsMap({ members, positions, pairs, selected, onSelect, center, str
       </svg>
 
       {/* Center avatar */}
-      <div className="absolute flex items-center justify-center" style={{ left: '50%', top: '50%', transform: `translate(calc(-50% + ${ecx - cx}px), calc(-50% + ${ecy - cy}px))`, width: 44, height: 44 }}>
+      <div className="absolute flex items-center justify-center" style={{
+        left: `${ecx / size * 100}%`,
+        top: `${ecy / size * 100}%`,
+        transform: 'translate(-50%, -50%)',
+        width: 44, height: 44,
+        zIndex: 20,
+      }}>
         <div className="w-[44px] h-[44px] rounded-full border-2 border-[#FAF8F4] border-opacity-70 bg-[#1A1816] flex items-center justify-center overflow-hidden shadow-lg">
           {center?.picture
             ? <img src={center.picture} alt="" className="w-full h-full object-cover" />
