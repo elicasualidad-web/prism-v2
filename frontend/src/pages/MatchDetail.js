@@ -391,11 +391,6 @@ export default function MatchDetail() {
 
             {/* Actions */}
             <div className="flex flex-col gap-2 flex-shrink-0">
-              <button onClick={() => navigate(`/report/${userId}`)}
-                className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#EAE5DD] text-xs text-[#5C5852] hover:border-[#2D2A26]/30 transition-colors"
-                data-testid="full-report-btn">
-                <Star className="w-3.5 h-3.5" strokeWidth={1.5} /> {t('match_detail.full_report')}
-              </button>
               {data.connection_status !== 'accepted' && (
                 <button onClick={handleConnect} disabled={connecting || data.connection_status === 'pending'}
                   className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#2D2A26] text-[#FAF8F4] text-xs hover:bg-[#2D2A26]/90 transition-colors disabled:opacity-60"
