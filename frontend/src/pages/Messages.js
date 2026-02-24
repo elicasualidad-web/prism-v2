@@ -66,7 +66,7 @@ export default function Messages() {
     }
   };
 
-  const handleDeleteConversation = async (convId) => {
+  const activeConv = conversations.find(c => c.conversation_id === conversationId);
     if (!window.confirm('Remove this conversation? Messages will be deleted.')) return;
     try {
       await api.deleteConversation(convId);
