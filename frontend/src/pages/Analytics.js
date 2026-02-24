@@ -81,6 +81,7 @@ export default function Analytics() {
   const [error, setError] = useState(null);
   const [days, setDays] = useState(30);
   const [lastRefresh, setLastRefresh] = useState(new Date());
+  const [feedbackFilter, setFeedbackFilter] = useState('all');
 
   const key = searchParams.get('key');
 
