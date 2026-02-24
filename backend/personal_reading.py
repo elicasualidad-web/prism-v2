@@ -436,6 +436,39 @@ ONE_LINE_TRUTH = {
     "Ketu": "Built for inner authority. When the world aligns with the inner knowing — masterful. When it doesn't — patient in a way that reads as mysterious.",
 }
 
+# ─── VARIATION TABLES (3 phrasings per key) ───
+
+CORE_OS_NOTES_V = {
+    "Sun": ["If respect is absent, withdrawal follows quickly — and it is rarely reversed.", "Authority is not a preference. It is the condition under which this person functions at full capacity.", "When direction is unclear or compromised, the response is fast and rarely visible until complete."],
+    "Moon": ["When the relational field feels unsafe, performance deteriorates faster than it appears.", "Security is not just comfort — it is a structural requirement for full function.", "The external composure can mask how much the relational environment is being tracked internally."],
+    "Mars": ["Inaction is experienced as slow pressure. Without output, irritability rises.", "The need for movement is not impatience — it is the operational requirement.", "When blocked from execution, the energy redirects inward, and not cleanly."],
+    "Mercury": ["Detects inconsistency faster than most. Silence does not mean comfort.", "Logical incoherence is a structural violation that demands correction.", "The precision is how this person stays oriented in complex environments."],
+    "Jupiter": ["When meaning is absent, disengagement is slow but complete.", "Purpose is the fuel. Without it, capacity stops being directed outward.", "The question 'why does this matter' is the first load-bearing check — not philosophical delay."],
+    "Venus": ["Productivity is deeply linked to relational quality. Disconnection affects output before it's named.", "Warmth is not a soft requirement — it is the operating condition.", "Cold environments produce cold function, even when the competence remains."],
+    "Saturn": ["Does not tolerate repeated compromise of standards. When crossed enough, the exit is permanent.", "The standards are the architecture of a deliberately built life. They are not negotiable.", "When the environment stops requiring integrity, this person raises their own bar or leaves."],
+    "Rahu": ["Ordinary is experienced as erosion, not rest.", "The hunger is the engine. Environments that manage it lose what it builds.", "When external pace falls below internal momentum, friction follows — and it is rarely quiet."],
+    "Ketu": ["The detachment is not coldness — it is intelligence built from experience.", "What looks like distance is often discernment. Not everything offered deserves full engagement.", "The inner knowing is older than the environment can account for. Trust in it is calibration."],
+}
+
+SHADOW_GROWTH_V = {
+    "high_avoidance": ["Naming the withdrawal before disappearing. The gap between impact and intent is larger than it appears.", "Saying 'I need space' before taking it. The other person's experience matters even when contact is not possible.", "Communicating the retreat instead of executing it silently. Silence is not neutral to those who cannot see the internal process."],
+    "high_confrontation": ["Softening without surrendering structure. Directness is the asset. Harshness is the liability. They are not the same.", "Calibrating tone to the relationship, not just to the truth. Accuracy delivered badly is still a delivery failure.", "Distinguishing between clarity that serves and edge that damages. The message can land without the sharpness."],
+    "high_structure": ["Distinguishing between structure as principle and structure as control. One builds. The other constrains.", "Allowing for process variation without reading it as integrity failure. Not all deviation is dangerous.", "Recognizing when rigidity is managing anxiety rather than protecting against real structural threat."],
+    "high_exclusivity": ["Sourcing security from within before seeking it externally. The loop stabilizes only when the internal base strengthens.", "Naming the need directly rather than testing whether it will be met. Testing creates the distance it fears.", "Distinguishing between genuine relational feedback and stress-state interpretation. Not all distance is rejection."],
+}
+
+ONE_LINE_V = {
+    "Sun": ["Built to lead structure, not negotiate identity. When respected — exceptional. When not — unmovable.", "Functions at full power only when authority is real. Anything less is a managed reduction.", "The ceiling rises with the quality of the environment. The wrong room does not reveal what the right room would."],
+    "Moon": ["Built for depth, not breadth. When safe — a rare kind of loyal. When unsafe — a quiet and complete departure.", "The relational intelligence is the core operating advantage. Environments that waste it lose more than they realize.", "Thrives where the quality of connection is understood as infrastructure, not decoration."],
+    "Mars": ["Built to move. Stagnation is not neutral — it is a slow harm.", "The drive is structural necessity, not ambition performance. Removing it removes the engine.", "Most effective when obstacles are real and the path to clearing them is clear. Everything else is underutilization."],
+    "Mercury": ["Built to clarify. The sharpest tool in the room — and the most frustrated when others mistake noise for signal.", "The precision is a gift and a demand. Environments that cannot use it will lose access to it.", "Functions at full capacity when the problem actually requires thinking."],
+    "Jupiter": ["Built for the long game. Every environment that tries to make them small pays a price — usually in losing them.", "The vision is not optional — it is the source. Without it, capacity exists but direction does not.", "Works hardest when the work connects to something larger. The ceiling is the size of the meaning."],
+    "Venus": ["Built to connect deeply. The person who makes the room warmer without performing it. Underestimated until absent.", "The relational capacity is the core asset. Treating it as secondary makes the whole system underperform.", "Functions at full capacity in environments where quality of relationship is a real output, not a byproduct."],
+    "Saturn": ["Built to outlast. Slow to begin, difficult to stop. The real output is measured on longer timelines than most environments allow.", "The endurance is the advantage — but only in environments with enough horizon to see it.", "Delivers on what others abandon. The condition: standards cannot be compromised during delivery."],
+    "Rahu": ["Built to exceed expectations — including their own. The ceiling moves when they move.", "The intensity is the output multiplier. Environments that manage it lose what it would have built.", "Most effective when the goal is genuinely ambitious. Ordinary targets produce ordinary engagement."],
+    "Ketu": ["Built for inner authority. When the world aligns with the inner knowing — masterful.", "The wisdom is real and not easily replaced. Environments that use it retain something rare.", "Operates from a depth most environments cannot fully see — and functions best when that depth is trusted."],
+}
+
 # ─── SELECTION LOGIC ───
 
 def _get_dominant(forces: dict) -> tuple:
