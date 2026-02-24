@@ -87,6 +87,7 @@ function PairSection({ section, index }) {
                 <p className="text-sm text-[#5C5852] italic">{section.dynamic.consequence}</p>
               </div>
             )}
+          <CalcNote calc={section.calc} />
           </div>
         );
 
@@ -109,6 +110,7 @@ function PairSection({ section, index }) {
             <div className="border-l-2 border-[#EAE5DD] pl-4">
               <p className="text-sm text-[#5C5852] italic">{section.note}</p>
             </div>
+            <CalcNote calc={section.calc} />
           </div>
         );
 
@@ -138,6 +140,7 @@ function PairSection({ section, index }) {
               <p className="text-sm text-[#2D2A26]">{section.friction}</p>
               <p className="text-sm text-[#5C5852] italic">{section.direction}</p>
             </div>
+          <CalcNote calc={section.calc} />
           </div>
         );
 
@@ -155,6 +158,7 @@ function PairSection({ section, index }) {
                 <p className="text-sm text-[#2D2A26]">{section.breaks_when}</p>
               </div>
             </div>
+          <CalcNote calc={section.calc} />
           </div>
         );
 
@@ -172,6 +176,7 @@ function PairSection({ section, index }) {
             <div className="border-l-2 border-[#2D9B2D] pl-4">
               <p className="text-sm text-[#5C5852] italic">{section.condition}</p>
             </div>
+          <CalcNote calc={section.calc} />
           </div>
         );
 
@@ -191,6 +196,7 @@ function PairSection({ section, index }) {
                 <p className="text-sm text-[#2D2A26] italic">{section.core_risk}</p>
               </div>
             )}
+          <CalcNote calc={section.calc} />
           </div>
         );
 
@@ -201,6 +207,7 @@ function PairSection({ section, index }) {
             {section.loop_undercurrent && section.loop_undercurrent !== section.text && (
               <p className="text-sm text-[#5C5852] italic mt-3 border-l-2 border-[#EAE5DD] pl-4">{section.loop_undercurrent}</p>
             )}
+          <CalcNote calc={section.calc} />
           </div>
         );
 
