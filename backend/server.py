@@ -3018,6 +3018,164 @@ async def encrypt_existing_birth_data(user=Depends(get_current_user)):
 async def root():
     return {"message": "Prism API v1", "status": "operational"}
 
+
+# ─── ANALYTICS TRACKING ───
+
+class AnalyticsEvent(BaseModel):
+    path: str
+    session_id: str
+    user_id: Optional[str] = None
+    referrer: Optional[str] = None
+
+@api_router.post("/analytics/event")
+async def track_event(data: AnalyticsEvent, request: Request):
+    """Track a page view. No auth required. IP geo-looked up async."""
+    ip = request.headers.get("x-forwarded-for", request.client.host if request.client else "").split(",")[0].strip()
+    now = datetime.now(timezone.utc).isoformat()
+    event_doc = {
+        "event_id": f"evt_{uuid.uuid4().hex[:12]}",
+        "type": "pageview",
+        "path": data.path,
+        "session_id": data.session_id,
+        "user_id": data.user_id,
+        "referrer": data.referrer,
+        "ip": ip,
+        "country": None,
+        "city": None,
+        "timestamp": now,
+        "date": now[:10],
+    }
+    # IP geolocation (non-blocking)
+    try:
+        import httpx
+        async with httpx.AsyncClient(timeout=2.0) as client_http:
+            geo = await client_http.get(f"http://ip-api.com/json/{ip}?fields=country,city,countryCode")
+            if geo.status_code == 200:
+                geo_data = geo.json()
+                event_doc["country"] = geo_data.get("country")
+                event_doc["city"] = geo_data.get("city")
+                event_doc["country_code"] = geo_data.get("countryCode")
+    except Exception:
+        pass
+    await db.analytics_events.insert_one(event_doc)
+    return {"ok": True}
+
+
+@api_router.get("/admin/analytics")
+async def get_analytics(key: str = "", days: int = 30):
+    """Analytics dashboard data. Protected by secret key."""
+    if not key or key != ANALYTICS_KEY:
+        raise HTTPException(status_code=403, detail="Invalid key")
+
+    from_date = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()[:10]
+
+    # ─ Overview counts ─
+    total_users = await db.users.count_documents({"is_celebrity": {"$ne": True}})
+    total_celebs = await db.users.count_documents({"is_celebrity": True})
+    total_events = await db.analytics_events.count_documents({})
+    online_now = await db.analytics_events.count_documents({
+        "timestamp": {"$gte": (datetime.now(timezone.utc) - timedelta(minutes=5)).isoformat()}
+    })
+
+    # ─ Daily page views (last N days) ─
+    pipeline_pv = [
+        {"$match": {"date": {"$gte": from_date}, "type": "pageview"}},
+        {"$group": {"_id": "$date", "count": {"$sum": 1}}},
+        {"$sort": {"_id": 1}}
+    ]
+    daily_pageviews = await db.analytics_events.aggregate(pipeline_pv).to_list(None)
+
+    # ─ Daily new users ─
+    pipeline_users = [
+        {"$match": {"created_at": {"$gte": from_date}, "is_celebrity": {"$ne": True}}},
+        {"$group": {"_id": {"$substr": ["$created_at", 0, 10]}, "count": {"$sum": 1}}},
+        {"$sort": {"_id": 1}}
+    ]
+    daily_users = await db.users.aggregate(pipeline_users).to_list(None)
+
+    # ─ Country distribution ─
+    pipeline_countries = [
+        {"$match": {"country": {"$ne": None}, "type": "pageview"}},
+        {"$group": {"_id": "$country", "count": {"$sum": 1}, "code": {"$first": "$country_code"}}},
+        {"$sort": {"count": -1}},
+        {"$limit": 10}
+    ]
+    countries = await db.analytics_events.aggregate(pipeline_countries).to_list(None)
+
+    # ─ Top cities ─
+    pipeline_cities = [
+        {"$match": {"city": {"$ne": None}, "type": "pageview"}},
+        {"$group": {"_id": "$city", "count": {"$sum": 1}, "country": {"$first": "$country"}}},
+        {"$sort": {"count": -1}},
+        {"$limit": 8}
+    ]
+    cities = await db.analytics_events.aggregate(pipeline_cities).to_list(None)
+
+    # ─ Top pages ─
+    pipeline_pages = [
+        {"$match": {"type": "pageview", "date": {"$gte": from_date}}},
+        {"$group": {"_id": "$path", "count": {"$sum": 1}}},
+        {"$sort": {"count": -1}},
+        {"$limit": 10}
+    ]
+    top_pages = await db.analytics_events.aggregate(pipeline_pages).to_list(None)
+
+    # ─ Unique sessions ─
+    pipeline_sessions = [
+        {"$match": {"date": {"$gte": from_date}}},
+        {"$group": {"_id": "$session_id", "pages": {"$sum": 1}}},
+    ]
+    sessions = await db.analytics_events.aggregate(pipeline_sessions).to_list(None)
+    total_sessions = len(sessions)
+    avg_pages = round(sum(s["pages"] for s in sessions) / max(total_sessions, 1), 1)
+
+    # ─ Invite funnel ─
+    total_ghosts = await db.decks.aggregate([
+        {"$unwind": "$members"},
+        {"$match": {"members.is_ghost": True}},
+        {"$count": "total"}
+    ]).to_list(None)
+    total_invites_sent = await db.invites.count_documents({})
+    total_invites_opened = await db.analytics_events.count_documents({"path": {"$regex": "^/invite/"}})
+    total_claims = await db.users.count_documents({"onboarded": False, "password_hash": {"$exists": True}})
+    total_claimed = await db.users.count_documents({
+        "is_celebrity": {"$ne": True},
+        "$or": [{"claimed_from_invite": True}, {"password_hash": {"$exists": True, "$ne": None}}]
+    })
+    ghost_count = total_ghosts[0]["total"] if total_ghosts else 0
+
+    # ─ Language distribution ─
+    pipeline_langs = [
+        {"$match": {"is_celebrity": {"$ne": True}}},
+        {"$group": {"_id": {"$ifNull": ["$language", "en"]}, "count": {"$sum": 1}}},
+        {"$sort": {"count": -1}}
+    ]
+    languages = await db.users.aggregate(pipeline_langs).to_list(None)
+
+    return {
+        "overview": {
+            "total_users": total_users,
+            "total_celebs": total_celebs,
+            "total_sessions": total_sessions,
+            "total_pageviews": total_events,
+            "online_now": online_now,
+            "avg_pages_per_session": avg_pages,
+        },
+        "daily_pageviews": [{"date": d["_id"], "count": d["count"]} for d in daily_pageviews],
+        "daily_users": [{"date": d["_id"], "count": d["count"]} for d in daily_users],
+        "countries": [{"country": c["_id"], "code": c.get("code", ""), "count": c["count"]} for c in countries],
+        "cities": [{"city": c["_id"], "country": c.get("country", ""), "count": c["count"]} for c in cities],
+        "top_pages": [{"path": p["_id"], "count": p["count"]} for p in top_pages],
+        "invite_funnel": {
+            "ghosts_created": ghost_count,
+            "invites_sent": total_invites_sent,
+            "invites_opened": total_invites_opened,
+            "claimed": total_claimed,
+        },
+        "languages": [{"lang": l["_id"] or "en", "count": l["count"]} for l in languages],
+    }
+
+
 app.include_router(api_router)
 
 app.add_middleware(
