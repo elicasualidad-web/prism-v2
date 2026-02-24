@@ -35,10 +35,19 @@ export default function MatchDetail() {
   const [showDeeper, setShowDeeper] = useState(false);
 
   useEffect(() => {
-    api.getCompatibility(userId, lang).then(setData).catch(e => {
-      toast.error('Failed to load compatibility');
-      navigate('/discover');
-    }).finally(() => setLoading(false));
+    setLoading(true);
+    api.getCompatibility(userId, lang)
+      .then(setData)
+      .catch(e => {
+        if (e.message?.includes('403') || e.status === 403) {
+          toast.error('Connect first to see this dynamic');
+          navigate('/discover');
+        } else {
+          toast.error('Failed to load compatibility');
+          navigate('/discover');
+        }
+      })
+      .finally(() => setLoading(false));
   }, [userId, lang, navigate]);
 
   const handleConnect = async () => {
