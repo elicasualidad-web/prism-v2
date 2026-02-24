@@ -121,27 +121,138 @@ export default function SharedView() {
   }
 
   const r = data?.report;
+  const ind = data?.individual;
   const idx = r?.indices || {};
+  const [tab, setTab] = useState(ind ? 'individual' : 'pair');
+
+  const PLANET_COLORS = { Sun: '#E40303', Moon: '#FF8C00', Mars: '#FF8C00', Mercury: '#FFD400', Jupiter: '#2D9B2D', Venus: '#1E7FCB', Saturn: '#6B3FA0', Rahu: '#D63384', Ketu: '#E40303' };
 
   return (
     <div className="min-h-screen bg-[#F6F3ED]" data-testid="invite-page">
       <InviteNav />
       <main className="max-w-2xl mx-auto px-6 py-10">
-        {/* Hero */}
+
+        {/* Hero header */}
         <div className="text-center mb-6 animate-fade-in">
-          <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-4">{t('invite.invited_to_prism')}</p>
-          <div className="flex items-center justify-center gap-3 mb-3">
-            {data.inviter_picture && <img src={data.inviter_picture} alt="" className="w-12 h-12 rounded-full border-2 border-[#EAE5DD]" />}
+          <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-3">{t('invite.invited_to_prism')}</p>
+          <div className="flex items-center justify-center gap-3 mb-1">
+            {data.inviter_picture && <img src={data.inviter_picture} alt="" className="w-10 h-10 rounded-full border-2 border-[#EAE5DD]" />}
             <div className="text-left">
-              <p className="text-lg font-medium text-[#2D2A26]">{data.inviter_name}</p>
+              <p className="text-base font-medium text-[#2D2A26]">{data.inviter_name}</p>
               <p className="text-xs text-[#8C8882]">{t('invite.added_as')} <span className="text-[#2D2A26] font-medium capitalize">{data.ghost_role}</span></p>
             </div>
           </div>
         </div>
 
-        {/* Match type hero — like the report page */}
-        {r && (
+        {/* Tab switcher */}
+        {r && ind && (
+          <div className="flex items-center gap-2 bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-1 mb-6">
+            <button onClick={() => setTab('individual')}
+              className={`flex-1 py-2.5 rounded-xl text-xs font-medium transition-all ${tab === 'individual' ? 'bg-[#2D2A26] text-[#FAF8F4] shadow-sm' : 'text-[#5C5852] hover:text-[#2D2A26]'}`}>
+              Your Reading
+            </button>
+            <button onClick={() => setTab('pair')}
+              className={`flex-1 py-2.5 rounded-xl text-xs font-medium transition-all ${tab === 'pair' ? 'bg-[#2D2A26] text-[#FAF8F4] shadow-sm' : 'text-[#5C5852] hover:text-[#2D2A26]'}`}>
+              You × {data.inviter_name}
+            </button>
+          </div>
+        )}
+
+        {/* INDIVIDUAL READING TAB */}
+        {(tab === 'individual' && ind) && (
+          <div className="space-y-4 animate-fade-in">
+            {/* Hero: who you are */}
+            <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 prism-shadow text-center">
+              <p className="text-[9px] font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-3">Prism's reading of you</p>
+              <h2 className="text-2xl font-light text-[#2D2A26] mb-1">{data.ghost_name}</h2>
+              <p className="text-sm text-[#5C5852]">
+                Based on your birth data, here's how you show up.
+              </p>
+            </div>
+
+            {/* Strongest forces */}
+            {ind.top_forces?.length > 0 && (
+              <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-5 prism-shadow">
+                <p className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882] mb-4">Strongest Signals</p>
+                <div className="space-y-3">
+                  {ind.top_forces.map((f, i) => (
+                    <div key={f.planet} className="flex items-center gap-3">
+                      <div className="w-2 h-2 rounded-full flex-shrink-0" style={{ backgroundColor: PLANET_COLORS[f.planet] || '#2D2A26' }} />
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center justify-between mb-0.5">
+                          <p className="text-xs font-medium text-[#2D2A26]">{f.label} <span className="text-[10px] text-[#8C8882] font-normal">({f.planet})</span></p>
+                          <span className="text-[10px] font-mono text-[#5C5852]">{f.score}</span>
+                        </div>
+                        <div className="h-1.5 bg-[#EAE5DD] rounded-full overflow-hidden">
+                          <div className="h-full rounded-full" style={{ width: `${f.score}%`, backgroundColor: PLANET_COLORS[f.planet] || '#2D2A26' }} />
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Attachment style */}
+            {ind.attachment && (
+              <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-5 prism-shadow">
+                <p className="text-[9px] font-mono uppercase tracking-wider text-[#6B3FA0] mb-2">How you bond</p>
+                <p className="text-sm font-medium text-[#2D2A26] mb-1">{ind.attachment.label}</p>
+                <p className="text-sm text-[#5C5852] mb-3">{ind.attachment.description}</p>
+                <div className="bg-[#F4EFE7] rounded-xl p-3">
+                  <p className="text-[9px] font-mono uppercase text-[#8C8882] mb-1">Under pressure</p>
+                  <p className="text-xs text-[#5C5852]">{ind.attachment.stress}</p>
+                </div>
+              </div>
+            )}
+
+            {/* How you show up — lenses */}
+            {ind.pillars && (
+              <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-5 prism-shadow">
+                <p className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882] mb-4">How You Show Up</p>
+                <div className="grid grid-cols-3 gap-3">
+                  {[
+                    { key: 'closeness', label: 'Closeness', color: '#E40303' },
+                    { key: 'friendship', label: 'Friendship', color: '#1E7FCB' },
+                    { key: 'build', label: 'Build', color: '#2D9B2D' },
+                  ].map(p => (
+                    <div key={p.key} className="text-center p-3 rounded-xl bg-[#F4EFE7]">
+                      <div className="text-lg font-mono font-medium mb-0.5" style={{ color: p.color }}>{Math.round(ind.pillars[p.key])}</div>
+                      <div className="text-[9px] text-[#8C8882]">{p.label}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Under pressure */}
+            {ind.stress_move && (
+              <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-5 prism-shadow">
+                <p className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882] mb-2">Under Pressure</p>
+                <p className="text-sm text-[#2D2A26]">{ind.stress_move}</p>
+              </div>
+            )}
+
+            {/* Best match pattern */}
+            {ind.best_match && (
+              <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-5 prism-shadow">
+                <p className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882] mb-2">Best Match Pattern</p>
+                <p className="text-sm text-[#2D2A26]">{ind.best_match}</p>
+              </div>
+            )}
+
+            {!ind.has_birth_time && (
+              <div className="bg-[#FFF8E7] border border-[#FFD400]/30 rounded-xl p-3 flex items-start gap-2">
+                <p className="text-[10px] text-[#8C8882]">{t('invite.reading_approx')} {t('invite.verify_birth')}</p>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* PAIR DYNAMIC TAB (also shown if no individual data) */}
+        {(tab === 'pair' || !ind) && r && (
           <>
+            {/* pair content starts here */}
             <div className="text-center mb-2 animate-fade-in">
               <h1 className="text-3xl font-light text-[#2D2A26] tracking-tight mb-1">
                 {data.inviter_name} <span className="text-[#8C8882]">×</span> {data.ghost_name}
@@ -152,7 +263,6 @@ export default function SharedView() {
               </div>
             </div>
 
-            {/* Tagline as hero truth */}
             {r.tagline && (
               <div className="text-center mb-8 animate-fade-in">
                 <p className="text-xl font-light text-[#2D2A26] leading-relaxed max-w-md mx-auto">"{r.tagline}"</p>
@@ -160,7 +270,6 @@ export default function SharedView() {
               </div>
             )}
 
-            {/* Full polarity bar */}
             <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-5 prism-shadow mb-5 animate-fade-in">
               <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882] mb-3">{t('invite.how_you_move')}</p>
               <div className="space-y-3">
