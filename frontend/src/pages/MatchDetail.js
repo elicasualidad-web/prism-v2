@@ -469,6 +469,7 @@ export default function MatchDetail() {
                       chartB={data.target_chart}
                       nameA={user?.display_name?.split(' ')[0] || 'You'}
                       nameB={tu.display_name?.split(' ')[0] || 'Them'}
+                      size={370}
                     />
                   </div>
                 )}
@@ -480,10 +481,12 @@ export default function MatchDetail() {
                     <p className="text-xs text-[#8C8882] mb-4">
                       9 planetary forces overlaid — the gap between the two shapes is the structural difference between your systems.
                     </p>
-                    <CompatibilityRadar
-                      myForces={data.my_forces}
-                      theirForces={data.target_forces}
-                    />
+                    <div className="h-[370px]">
+                      <CompatibilityRadar
+                        myForces={data.my_forces}
+                        theirForces={data.target_forces}
+                      />
+                    </div>
                     <div className="flex items-center justify-center gap-6 mt-3">
                       <div className="flex items-center gap-1.5">
                         <div className="w-3 h-0.5 rounded" style={{ backgroundColor: '#6A00FF' }} />
