@@ -227,21 +227,25 @@ export default function SynastryChart({ chartA, chartB, nameA = 'You', nameB = '
                 onMouseEnter={() => setHov(`B_${p.name}`)}
                 onMouseLeave={() => setHov(null)}
                 style={{ cursor: 'pointer' }}>
-                {isH && <circle cx={px} cy={py} r={16} fill={COLOR_B} fillOpacity={0.2} />}
-                <circle cx={px} cy={py} r={isH ? 7 : 5} fill={COLOR_B} filter={isH ? 'url(#glow)' : ''} />
-                <text x={px} y={py - 12} textAnchor="middle" fontSize={isH ? 14 : 12}
-                  fill={COLOR_B} fontWeight="700" style={{ userSelect: 'none' }}>
-                  {P_SYM[p.name]}
+                {/* Ambient glow — always visible */}
+                <circle cx={px} cy={py} r={12} fill={COLOR_B} fillOpacity={0.18} />
+                {isH && <circle cx={px} cy={py} r={18} fill={COLOR_B} fillOpacity={0.25} />}
+                {/* Solid dot with white outline */}
+                <circle cx={px} cy={py} r={isH ? 9 : 7} fill={COLOR_B} stroke="#FAF8F4" strokeWidth={1.5} strokeOpacity={0.7} filter={isH ? 'url(#glow)' : ''} />
+                {/* Name label below dot */}
+                <text x={px} y={py + 20} textAnchor="middle" fontSize={10}
+                  fill={COLOR_B} fontWeight="700" opacity={0.9} style={{ userSelect: 'none' }}>
+                  {p.name.slice(0, 3)}
                 </text>
                 {isH && (() => {
-                  const ttx = px + (px > cx ? -70 : 5);
-                  const tty = py + 12;
+                  const ttx = Math.min(Math.max(px - 40, 4), size - 80);
+                  const tty = py > cy ? py - 52 : py + 16;
                   return (
                     <g>
-                      <rect x={ttx} y={tty} width={66} height={30} rx={5}
-                        fill="#1A1816" stroke={COLOR_B} strokeWidth={0.8} />
-                      <text x={ttx + 33} y={tty + 12} textAnchor="middle" fontSize={9} fill={COLOR_B} fontWeight="600">{nameB} {p.name}</text>
-                      <text x={ttx + 33} y={tty + 23} textAnchor="middle" fontSize={8} fill="#9A9590">{signName(p.sign)} {(p.degree || 0).toFixed(0)}° · H{p.house}</text>
+                      <rect x={ttx} y={tty} width={80} height={32} rx={5}
+                        fill="#1A1816" stroke={COLOR_B} strokeWidth={1} />
+                      <text x={ttx + 40} y={tty + 13} textAnchor="middle" fontSize={10} fill={COLOR_B} fontWeight="700">{p.name}</text>
+                      <text x={ttx + 40} y={tty + 25} textAnchor="middle" fontSize={8} fill="#C0B8B0">{signName(p.sign)} {(p.degree || 0).toFixed(0)}° H{p.house}</text>
                     </g>
                   );
                 })()}
