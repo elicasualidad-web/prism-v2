@@ -87,6 +87,14 @@ export default function Navigation() {
         </div>
 
         <div className="hidden md:flex items-center gap-3">
+          {/* Beta Feedback */}
+          <button onClick={() => navigate('/feedback')}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#EAE5DD] text-[10px] font-mono text-[#5C5852] hover:border-[#2D2A26]/30 hover:text-[#2D2A26] transition-all"
+            data-testid="nav-feedback">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FFD400] flex-shrink-0" />
+            Beta Feedback
+          </button>
+
           {/* Theme toggle */}
           <button onClick={toggle} className="p-2 rounded-lg text-[#5C5852] hover:bg-[#F4EFE7] hover:text-[#2D2A26] transition-colors" data-testid="theme-toggle">
             {dark ? <Sun className="w-4 h-4" strokeWidth={1.5} /> : <Moon className="w-4 h-4" strokeWidth={1.5} />}
