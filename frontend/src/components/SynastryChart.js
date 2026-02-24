@@ -145,30 +145,22 @@ function buildDynamicSVG({ psA, psB, crossAspects, L, cx, cy, Rout, Rbelt, RpA, 
     s += `<line x1="${ax.toFixed(2)}" y1="${ay.toFixed(2)}" x2="${bx.toFixed(2)}" y2="${by.toFixed(2)}" stroke="${asp.color}" stroke-width="${asp.width}" stroke-opacity="0.6"${da}/>`;
   }
 
-  // Person A planets — custom symbol path inside circle
+  // Person A planets — Unicode symbol perfectly centered inside circle
   for (const p of psA) {
     const [px, py] = pol(cx, cy, RpA, p.ang);
-    const pPath = PLANET_PATHS[p.name] || '';
+    const sym = P_SYM[p.name] || '○';
     s += `<circle cx="${px.toFixed(2)}" cy="${py.toFixed(2)}" r="14" fill="${COLOR_A}" fill-opacity="0.15"/>`;
-    s += `<circle cx="${px.toFixed(2)}" cy="${py.toFixed(2)}" r="9" fill="${COLOR_A}" stroke="#FAF8F4" stroke-width="1.5" stroke-opacity="0.6"/>`;
-    if (pPath) {
-      s += `<g transform="translate(${px.toFixed(2)},${py.toFixed(2)}) scale(0.7)">`;
-      s += `<path d="${pPath}" fill="none" stroke="#FAF8F4" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>`;
-      s += `</g>`;
-    }
+    s += `<circle cx="${px.toFixed(2)}" cy="${py.toFixed(2)}" r="9" fill="${COLOR_A}" stroke="#FAF8F4" stroke-width="1.2" stroke-opacity="0.5"/>`;
+    s += `<text x="${px.toFixed(2)}" y="${py.toFixed(2)}" text-anchor="middle" dy="0.38em" font-size="11" fill="white" font-family="Georgia,'Times New Roman',serif">${sym}</text>`;
   }
 
-  // Person B planets
+  // Person B planets — Unicode symbol perfectly centered inside circle
   for (const p of psB) {
     const [px, py] = pol(cx, cy, RpB, p.ang);
-    const pPath = PLANET_PATHS[p.name] || '';
+    const sym = P_SYM[p.name] || '○';
     s += `<circle cx="${px.toFixed(2)}" cy="${py.toFixed(2)}" r="14" fill="${COLOR_B}" fill-opacity="0.15"/>`;
-    s += `<circle cx="${px.toFixed(2)}" cy="${py.toFixed(2)}" r="9" fill="${COLOR_B}" stroke="#FAF8F4" stroke-width="1.5" stroke-opacity="0.6"/>`;
-    if (pPath) {
-      s += `<g transform="translate(${px.toFixed(2)},${py.toFixed(2)}) scale(0.7)">`;
-      s += `<path d="${pPath}" fill="none" stroke="#FAF8F4" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>`;
-      s += `</g>`;
-    }
+    s += `<circle cx="${px.toFixed(2)}" cy="${py.toFixed(2)}" r="9" fill="${COLOR_B}" stroke="#FAF8F4" stroke-width="1.2" stroke-opacity="0.5"/>`;
+    s += `<text x="${px.toFixed(2)}" y="${py.toFixed(2)}" text-anchor="middle" dy="0.38em" font-size="11" fill="white" font-family="Georgia,'Times New Roman',serif">${sym}</text>`;
   }
 
   return s;
