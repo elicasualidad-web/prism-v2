@@ -57,6 +57,7 @@ export const api = {
   submitFeedback: (data) => request('/feedback', { method: 'POST', body: JSON.stringify(data) }),
   getPersonalReading: () => request('/profile/reading'),
   clearReadingCache: () => request('/profile/reading', { method: 'DELETE' }),
+  getProfileChart: () => request('/profile/chart'),
   acceptConnection: (connId) => request(`/connections/${connId}/accept`, { method: 'POST' }),
   declineConnection: (connId) => request(`/connections/${connId}/decline`, { method: 'POST' }),
   cancelConnection: (connId) => request(`/connections/${connId}/cancel`, { method: 'DELETE' }),
