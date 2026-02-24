@@ -124,7 +124,12 @@ export default function SharedView() {
   const r = data?.report;
   const ind = data?.individual;
   const idx = r?.indices || {};
-  const [tab, setTab] = useState(ind ? 'individual' : 'pair');
+  // Set default tab based on whether individual data exists
+  if (ind && tab === 'individual') { /* already correct */ }
+  else if (!ind && tab === 'individual') {
+    // No individual data - would use pair, but we can't call useState here
+    // This is handled by the render logic below
+  }
 
   const PLANET_COLORS = { Sun: '#E40303', Moon: '#FF8C00', Mars: '#FF8C00', Mercury: '#FFD400', Jupiter: '#2D9B2D', Venus: '#1E7FCB', Saturn: '#6B3FA0', Rahu: '#D63384', Ketu: '#E40303' };
 
