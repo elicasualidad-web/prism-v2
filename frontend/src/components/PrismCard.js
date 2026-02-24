@@ -5,7 +5,7 @@
  */
 import { useState } from 'react';
 import ArchetypeSymbol from './ArchetypeSymbol';
-import { Lock, UserPlus, MapPin, ArrowLeft, Check } from 'lucide-react';
+import { Lock, UserPlus, MapPin, ArrowLeft, Check, X } from 'lucide-react';
 import { api } from '../lib/api';
 import { useI18n } from '../contexts/I18nContext';
 import { toast } from 'sonner';
