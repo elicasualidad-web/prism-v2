@@ -107,9 +107,9 @@ export default function SynastryChart({ chartA, chartB, nameA = 'You', nameB = '
         </span>
       </div>
 
-      {/* SVG Chart */}
-      <div className="mx-auto" style={{ width: size }}>
-        <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} style={{ display: 'block' }}>
+      {/* SVG Chart — responsive */}
+      <div className="mx-auto w-full" style={{ maxWidth: size }}>
+        <svg width="100%" viewBox={`0 0 ${size} ${size}`} style={{ display: 'block' }}>
           <defs>
             <radialGradient id="bg-grad" cx="50%" cy="50%" r="50%">
               <stop offset="0%" stopColor="#2A2520" />
