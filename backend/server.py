@@ -3027,7 +3027,46 @@ class AnalyticsEvent(BaseModel):
     user_id: Optional[str] = None
     referrer: Optional[str] = None
 
-@api_router.post("/analytics/event")
+@api_router.post("/feedback")
+async def submit_feedback(request: Request, user=Depends(get_current_user)):
+    """Submit beta feedback."""
+    body = await request.json()
+    now = datetime.now(timezone.utc).isoformat()
+    feedback_doc = {
+        "feedback_id": f"fb_{uuid.uuid4().hex[:12]}",
+        "user_id": user.get("user_id"),
+        "user_name": user.get("display_name") or user.get("name") or "Anonymous",
+        "user_email": user.get("email", ""),
+        "category": body.get("category", "general"),
+        "rating": body.get("rating"),
+        "message": body.get("message", "").strip(),
+        "page": body.get("page", ""),
+        "timestamp": now,
+        "date": now[:10],
+        "read": False,
+    }
+    if not feedback_doc["message"]:
+        raise HTTPException(status_code=400, detail="Message is required")
+    await db.feedback.insert_one(feedback_doc)
+    return {"ok": True}
+
+
+@api_router.delete("/admin/feedback/{feedback_id}")
+async def delete_feedback(feedback_id: str, key: str = ""):
+    """Delete a feedback entry. Admin only."""
+    if not key or key != ANALYTICS_KEY:
+        raise HTTPException(status_code=403, detail="Invalid key")
+    await db.feedback.delete_one({"feedback_id": feedback_id})
+    return {"ok": True}
+
+
+@api_router.patch("/admin/feedback/{feedback_id}/read")
+async def mark_feedback_read(feedback_id: str, key: str = ""):
+    """Mark feedback as read."""
+    if not key or key != ANALYTICS_KEY:
+        raise HTTPException(status_code=403, detail="Invalid key")
+    await db.feedback.update_one({"feedback_id": feedback_id}, {"$set": {"read": True}})
+    return {"ok": True}
 async def track_event(data: AnalyticsEvent, request: Request):
     """Track a page view. No auth required. IP geo-looked up async."""
     ip = request.headers.get("x-forwarded-for", request.client.host if request.client else "").split(",")[0].strip()
