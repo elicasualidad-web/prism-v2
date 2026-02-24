@@ -237,7 +237,7 @@ function Tooltip({ tip }) {
           {pathD && (
             <div className="flex-shrink-0 flex items-center justify-center rounded-lg border border-[#3A3733]"
               style={{ width: 48, height: 48, backgroundColor: elColor + '10' }}>
-              <svg width={32} height={32} viewBox="-10 -10 20 20">
+              <svg width={32} height={32} viewBox="-12 -12 24 24">
                 <path d={pathD} fill="none" stroke={elColor} strokeWidth="1.6"
                   strokeLinecap="round" strokeLinejoin="round" opacity={0.9} />
               </svg>
