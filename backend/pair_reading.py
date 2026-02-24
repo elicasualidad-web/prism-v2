@@ -308,7 +308,7 @@ def render_pair_reading(
     # ── 3. Psychological Dynamic ──
     perc_a_sees_b = STRESS_PERCEPTION.get(dom_b[0], STRESS_PERCEPTION["Venus"])[:3]
     perc_b_sees_a = STRESS_PERCEPTION.get(dom_a[0], STRESS_PERCEPTION["Mercury"])[:3]
-    psych_note = "Neither is wrong. But their stress languages differ."
+    psych_note = "Neither perception is wrong. They're each seeing through the lens of their own system."
 
     section3 = {
         "id": "psychological",
