@@ -1617,6 +1617,20 @@ async def get_match_types():
 @api_router.get("/interpretation/{target_user_id}")
 async def get_interpretation(target_user_id: str, user=Depends(get_current_user), lang: Optional[str] = None):
     """Generate full PRISM interpretation report for a pair."""
+    # Gate: require connection (celebrities exempt)
+    target_check = await db.users.find_one({"user_id": target_user_id}, {"_id": 0, "is_celebrity": 1})
+    if not target_check:
+        raise HTTPException(status_code=404, detail="User not found")
+    if not target_check.get("is_celebrity"):
+        conn = await db.connections.find_one({
+            "$or": [
+                {"from_user": user["user_id"], "to_user": target_user_id},
+                {"from_user": target_user_id, "to_user": user["user_id"]},
+            ], "status": "accepted"
+        }, {"_id": 0})
+        if not conn:
+            raise HTTPException(status_code=403, detail="You must be connected to view this report.")
+
     my_forces = await db.planetary_force_profiles.find_one({"user_id": user["user_id"]}, {"_id": 0})
     target_forces = await db.planetary_force_profiles.find_one({"user_id": target_user_id}, {"_id": 0})
     if not my_forces or not target_forces:
