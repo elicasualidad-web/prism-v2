@@ -54,7 +54,7 @@ export const api = {
   getChartData: (userId) => request(`/chart/${userId}`),
 
   // Connections
-  sendConnectionRequest: (targetUserId, message) => request('/connections/request', { method: 'POST', body: JSON.stringify({ target_user_id: targetUserId, message }) }),
+  submitFeedback: (data) => request('/feedback', { method: 'POST', body: JSON.stringify(data) }),
   acceptConnection: (connId) => request(`/connections/${connId}/accept`, { method: 'POST' }),
   declineConnection: (connId) => request(`/connections/${connId}/decline`, { method: 'POST' }),
   cancelConnection: (connId) => request(`/connections/${connId}/cancel`, { method: 'DELETE' }),
