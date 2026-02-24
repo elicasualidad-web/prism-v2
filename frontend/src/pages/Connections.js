@@ -90,6 +90,14 @@ export default function Connections() {
 
   const handleAccept = async (connId) => { await api.acceptConnection(connId); toast.success('Accepted'); load(); };
   const handleDecline = async (connId) => { await api.declineConnection(connId); toast.success('Declined'); load(); };
+  const handleCancel = async (connId) => { await api.cancelConnection(connId); toast.success('Request cancelled'); load(); };
+  const handleDeleteConversation = async (convId) => {
+    if (!window.confirm('Remove this conversation? Messages will be deleted.')) return;
+    await api.deleteConversation(convId);
+    if (activeConv === convId) setActiveConv(null);
+    toast.success('Conversation removed');
+    load();
+  };
 
   const activeConvData = conversations.find(c => c.conversation_id === activeConv);
 
