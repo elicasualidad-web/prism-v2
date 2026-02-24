@@ -448,6 +448,7 @@ export default function SharedView() {
             )}
           </>
         )}
+        {/* End pair tab */}
 
         {/* Data transparency */}
         <div className="bg-[#F4EFE7] border border-[#EAE5DD] rounded-xl p-4 mb-8 text-sm text-[#5C5852] animate-fade-in">
