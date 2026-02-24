@@ -386,6 +386,17 @@ export default function Analytics() {
                           </div>
                         </div>
                         <p className="text-sm text-[#2D2A26] leading-relaxed ml-9 whitespace-pre-wrap">{f.message}</p>
+                        {/* Screenshot thumbnails */}
+                        {f.screenshots?.length > 0 && (
+                          <div className="flex gap-2 mt-3 ml-9 flex-wrap">
+                            {f.screenshots.map((src, si) => (
+                              <a key={si} href={src} target="_blank" rel="noreferrer" title="View screenshot">
+                                <img src={src} alt={`screenshot ${si + 1}`}
+                                  className="w-20 h-14 object-cover rounded-lg border border-[#EAE5DD] hover:border-[#2D2A26]/40 transition-colors cursor-pointer" />
+                              </a>
+                            ))}
+                          </div>
+                        )}
                       </div>
                     );
                   })}
