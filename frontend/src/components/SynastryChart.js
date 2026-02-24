@@ -106,23 +106,21 @@ function spreadPlanets(planets, toAng) {
 function buildDynamicSVG({ psA, psB, crossAspects, L, cx, cy, Rout, Rbelt, RpA, RpB }) {
   let s = '';
 
-  // Sign belt
+  // Sign belt — Unicode classical glyphs, perfectly rendered via raw SVG text
   for (let i = 0; i < 12; i++) {
     const signIdx = (i + L) % 12;
-    const pathD = SIGN_PATHS[signIdx] || '';
+    const sym = ZODIAC_CHARS[signIdx] || '';
     const startAng = i * 30;
     const midAng = startAng + 15;
     const [x1, y1] = pol(cx, cy, Rbelt, startAng);
     const [x2, y2] = pol(cx, cy, Rout, startAng);
     const [lx, ly] = pol(cx, cy, (Rout + Rbelt) / 2, midAng);
     const isAsc = i === 0;
-    const strokeC = isAsc ? SIGN_ACCENT : SIGN_DIM;
-    const sw = isAsc ? '1.8' : '1.3';
-    const sc = isAsc ? 0.80 : 0.67;  // slightly smaller to fit new paths cleanly
+    const fillC = isAsc ? SIGN_ACCENT : SIGN_DIM;
+    const fs = isAsc ? 14 : 12;
+    const fw = isAsc ? 'bold' : 'normal';
     s += `<line x1="${x1.toFixed(2)}" y1="${y1.toFixed(2)}" x2="${x2.toFixed(2)}" y2="${y2.toFixed(2)}" stroke="${DIVIDER}" stroke-width="1"/>`;
-    s += `<g transform="translate(${lx.toFixed(2)},${ly.toFixed(2)}) scale(${sc})">`;
-    s += `<path d="${pathD}" fill="none" stroke="${strokeC}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`;
-    s += `</g>`;
+    s += `<text x="${lx.toFixed(2)}" y="${ly.toFixed(2)}" text-anchor="middle" dominant-baseline="central" font-size="${fs}" font-weight="${fw}" fill="${fillC}" font-family="${ZODIAC_FONT}">${sym}</text>`;
   }
 
   // Aspect lines — go from planet A to planet B, crossing through center
