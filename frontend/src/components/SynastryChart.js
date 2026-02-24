@@ -221,10 +221,10 @@ export default function SynastryChart({ chartA, chartB, nameA = 'You', nameB = '
                 onMouseEnter={() => setHov(`B_${p.name}`)}
                 onMouseLeave={() => setHov(null)}
                 style={{ cursor: 'pointer' }}>
-                {isH && <circle cx={px} cy={py} r={14} fill={COLOR_B} fillOpacity={0.15} />}
-                <circle cx={px} cy={py} r={isH ? 5 : 4} fill={COLOR_B} filter={isH ? 'url(#glow)' : ''} />
-                <text x={px} y={py - 10} textAnchor="middle" fontSize={isH ? 12 : 10}
-                  fill={COLOR_B} fontWeight="600" style={{ userSelect: 'none' }}>
+                {isH && <circle cx={px} cy={py} r={16} fill={COLOR_B} fillOpacity={0.2} />}
+                <circle cx={px} cy={py} r={isH ? 7 : 5} fill={COLOR_B} filter={isH ? 'url(#glow)' : ''} />
+                <text x={px} y={py - 12} textAnchor="middle" fontSize={isH ? 14 : 12}
+                  fill={COLOR_B} fontWeight="700" style={{ userSelect: 'none' }}>
                   {P_SYM[p.name]}
                 </text>
                 {isH && (() => {
