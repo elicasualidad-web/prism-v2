@@ -205,8 +205,29 @@ export default function PrismCard({ match, matchInfo, onClick, rank }) {
                   <Check className="w-3.5 h-3.5" strokeWidth={2} /> View Full Dynamic
                 </button>
               ) : connStatus === 'pending' ? (
-                <div className="w-full py-2.5 rounded-xl bg-[#F4EFE7] text-[#FF5A00] text-xs font-medium text-center">
-                  Request Pending
+                <div className="space-y-2">
+                  <div className="w-full py-2 rounded-xl bg-[#F4EFE7] text-[#FF5A00] text-xs font-medium text-center">
+                    Request Pending
+                  </div>
+                  <button
+                    onClick={async (e) => {
+                      e.stopPropagation();
+                      try {
+                        // Find connection by target user
+                        const res = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/connections?status=pending`, { credentials: 'include' });
+                        const conns = await res.json();
+                        const conn = conns.find(c => c.other_user?.user_id === match.user_id || c.to_user === match.user_id);
+                        if (conn) {
+                          await api.cancelConnection(conn.connection_id);
+                          setConnStatus(null);
+                          toast.success('Request cancelled');
+                        }
+                      } catch { toast.error('Failed to cancel'); }
+                    }}
+                    className="w-full py-1.5 rounded-xl border border-[#EAE5DD] text-[#E40303] text-xs hover:border-[#E40303] transition-colors flex items-center justify-center gap-1"
+                  >
+                    <X className="w-3 h-3" strokeWidth={1.5} /> Cancel Request
+                  </button>
                 </div>
               ) : (
                 <button
