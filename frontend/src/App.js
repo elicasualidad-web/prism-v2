@@ -19,6 +19,7 @@ import Report from './pages/Report';
 import Methodology from './pages/Methodology';
 import Analytics from './pages/Analytics';
 import Feedback from './pages/Feedback';
+import Reading from './pages/Reading';
 import CircleDetail from './pages/CircleDetail';
 import Compare from './pages/Compare';
 import ClaimProfile from './pages/ClaimProfile';
