@@ -3115,7 +3115,75 @@ class AnalyticsEvent(BaseModel):
     user_id: Optional[str] = None
     referrer: Optional[str] = None
 
-@api_router.post("/feedback")
+@api_router.get("/profile/reading")
+async def get_personal_reading(user=Depends(get_current_user)):
+    """Generate (and cache) the current user's 12-section personal reading."""
+    uid = user["user_id"]
+    # Check cache first
+    cached = await db.personal_readings.find_one({"user_id": uid}, {"_id": 0})
+    if cached:
+        return cached["reading"]
+
+    # Fetch force profile + birth chart
+    force_profile = await db.planetary_force_profiles.find_one({"user_id": uid}, {"_id": 0})
+    if not force_profile:
+        raise HTTPException(status_code=400, detail="No birth data. Complete onboarding first.")
+
+    forces = force_profile.get("forces", {})
+    pillars = force_profile.get("pillars", {})
+    behavioral = force_profile.get("behavioral_tendencies", {})
+
+    # Compute attachment + signature
+    closeness = pillars.get("intimacy_index", 50) if isinstance(pillars, dict) else 50
+    moon_f = forces.get("Moon", 50) if isinstance(forces.get("Moon"), (int, float)) else 50
+    saturn_f = forces.get("Saturn", 50) if isinstance(forces.get("Saturn"), (int, float)) else 50
+    rahu_f = forces.get("Rahu", 50) if isinstance(forces.get("Rahu"), (int, float)) else 50
+    ketu_f = forces.get("Ketu", 50) if isinstance(forces.get("Ketu"), (int, float)) else 50
+    anxiety = moon_f * 0.55 + rahu_f * 0.25 + (100 - saturn_f) * 0.20
+    avoidance = saturn_f * 0.45 + ketu_f * 0.35 + (100 - closeness) * 0.20
+    if anxiety >= 65 and avoidance >= 55:
+        attachment = "fearful_avoidant"
+    elif anxiety >= 65:
+        attachment = "anxious_leaning"
+    elif avoidance >= 55:
+        attachment = "avoidant_leaning"
+    else:
+        attachment = "secure_leaning"
+
+    # Build behavioral tendencies if not stored
+    if not behavioral:
+        mars_f = forces.get("Mars", 50) if isinstance(forces.get("Mars"), (int, float)) else 50
+        sun_f = forces.get("Sun", 50) if isinstance(forces.get("Sun"), (int, float)) else 50
+        friend = pillars.get("friendship_index", 50) if isinstance(pillars, dict) else 50
+        collab = pillars.get("collaboration_index", 50) if isinstance(pillars, dict) else 50
+        behavioral = {
+            "AvoidanceDrive": min(100, 0.45 * rahu_f + 0.35 * saturn_f + 0.20 * (100 - closeness)),
+            "ConfrontationDrive": min(100, 0.60 * mars_f + 0.20 * sun_f + 0.20 * collab),
+            "ExclusivityNeed": min(100, 0.55 * closeness + 0.25 * saturn_f + 0.20 * ketu_f),
+            "StructureNeed": min(100, 0.60 * saturn_f + 0.25 * friend + 0.15 * forces.get("Jupiter", 50)),
+        }
+
+    # Structural signature (fire/earth/air/water balance)
+    signature = force_profile.get("signature", {})
+    if not signature or not isinstance(signature, dict):
+        signature = {"fire": 35, "earth": 30, "air": 35, "water": 25}
+
+    name = user.get("display_name") or user.get("name") or "You"
+    reading = _render_personal_reading(forces, pillars, behavioral, attachment, signature, name)
+
+    # Cache it
+    await db.personal_readings.update_one(
+        {"user_id": uid},
+        {"$set": {"user_id": uid, "reading": reading, "updated_at": datetime.now(timezone.utc).isoformat()}},
+        upsert=True
+    )
+    return reading
+
+@api_router.delete("/profile/reading")
+async def clear_reading_cache(user=Depends(get_current_user)):
+    """Clear cached personal reading (forces regeneration)."""
+    await db.personal_readings.delete_one({"user_id": user["user_id"]})
+    return {"ok": True}
 async def submit_feedback(request: Request, user=Depends(get_current_user)):
     """Submit beta feedback."""
     body = await request.json()
