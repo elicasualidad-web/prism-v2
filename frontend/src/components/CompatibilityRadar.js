@@ -12,7 +12,7 @@ export default function CompatibilityRadar({ myForces, theirForces }) {
   }));
 
   return (
-    <div className="h-64" data-testid="compatibility-radar">
+    <div className="w-full h-full" data-testid="compatibility-radar">
       <ResponsiveContainer width="100%" height="100%">
         <RadarChart data={data} cx="50%" cy="50%" outerRadius="70%">
           <PolarGrid stroke="#EAE5DD" />
