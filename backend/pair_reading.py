@@ -252,6 +252,12 @@ def render_pair_reading(
         "person_a": {"name": name_a, "traits": core_a},
         "person_b": {"name": name_b, "traits": core_b},
         "dynamic": resolution_conflict,
+        "calc": [
+            f"{name_a}: dominant {PLANET_LABELS.get(dom_a[0], dom_a[0])} ({_score(forces_a, dom_a[0])}) + attachment '{attachment_a.replace('_', ' ')}'.",
+            f"{name_b}: dominant {PLANET_LABELS.get(dom_b[0], dom_b[0])} ({_score(forces_b, dom_b[0])}) + attachment '{attachment_b.replace('_', ' ')}'.",
+            f"Resolution orientation: planets in (Sun, Mars, Mercury, Saturn) = direct. Planets in (Venus, Moon, Jupiter, Ketu) = smooth.",
+            f"{name_a} → {'Direct' if dom_a[0] in ('Sun','Mars','Mercury','Saturn') else 'Smooth'}. {name_b} → {'Direct' if dom_b[0] in ('Sun','Mars','Mercury','Saturn') else 'Smooth'}.",
+        ],
     }
 
     # ── 3. Psychological Dynamic ──
