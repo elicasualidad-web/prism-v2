@@ -66,7 +66,7 @@ export default function Messages() {
     }
   };
 
-  const activeConv = conversations.find(c => c.conversation_id === conversationId);
+  const handleDeleteConversation = async (convId) => {
     if (!window.confirm('Remove this conversation? Messages will be deleted.')) return;
     try {
       await api.deleteConversation(convId);
@@ -76,6 +76,8 @@ export default function Messages() {
       toast.success('Conversation removed');
     } catch (e) { toast.error('Failed to remove conversation'); }
   };
+
+  const activeConv = conversations.find(c => c.conversation_id === conversationId);
 
   return (
     <div className="min-h-screen bg-[#F6F3ED] flex flex-col" data-testid="messages-page">
