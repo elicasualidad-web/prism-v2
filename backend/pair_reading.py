@@ -543,29 +543,29 @@ def _resolution_conflict(p1: str, p2: str, att1: str, att2: str) -> dict:
 
     if p1_direct and not p2_direct:
         return {
-            "headline": "This creates a classic dynamic:",
-            "a_wants": "→ Direct resolution and structural clarity.",
-            "b_wants": "→ Emotional smoothing and relational preservation.",
-            "consequence": f"If one manages tone instead of addressing structure, the other feels undermined. If the other pushes hard clarity, the first may feel it's too rigid.",
+            "headline": "Their resolution styles run in opposite directions.",
+            "a_wants": "Direct resolution — name the issue, address the structure.",
+            "b_wants": "Emotional smoothing — preserve the tone, keep the connection intact.",
+            "consequence": f"If one manages tone instead of addressing structure, the other feels undermined. If the other pushes for clarity too hard, the first may feel it's too rigid.",
         }
     if not p1_direct and p2_direct:
         return {
-            "headline": "Their resolution styles are inverted:",
-            "a_wants": "→ Harmony before confrontation.",
-            "b_wants": "→ Structural clarity before comfort.",
+            "headline": "Their resolution styles are inverted.",
+            "a_wants": "Harmony before confrontation.",
+            "b_wants": "Structural clarity before comfort.",
             "consequence": "The one who wants harmony will feel the pace of confrontation is too fast. The one who wants clarity will feel the pace of avoidance is too slow.",
         }
     if p1_direct and p2_direct:
         return {
-            "headline": "Two direct systems meeting:",
-            "a_wants": "→ To name the issue and move.",
-            "b_wants": "→ To name the issue and move.",
+            "headline": "Both go direct.",
+            "a_wants": "Name the issue and move.",
+            "b_wants": "Name the issue and move.",
             "consequence": "When aligned — fast resolution. When misaligned on what the real issue is — direct friction that neither will back down from easily.",
         }
     return {
-        "headline": "Two relational systems meeting:",
-        "a_wants": "→ Smooth, preserved connection.",
-        "b_wants": "→ Smooth, preserved connection.",
+        "headline": "Both prefer to preserve the connection.",
+        "a_wants": "Smooth, preserved connection over direct confrontation.",
+        "b_wants": "Smooth, preserved connection over direct confrontation.",
         "consequence": "Neither wants direct conflict — which means the real tensions may accumulate beneath the surface before either names them.",
     }
 
