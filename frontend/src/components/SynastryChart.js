@@ -132,14 +132,15 @@ export default function SynastryChart({ chartA, chartB, nameA = 'You', nameB = '
           <circle cx={cx} cy={cy} r={Rout} fill={BELT} />
           <circle cx={cx} cy={cy} r={Rbelt} fill={RING_BG} />
 
-          {/* Sign dividers + labels */}
-          {SIGNS.map((sym, i) => {
+          {/* Sign dividers + labels — rotated so lagna sign appears at 0° (top) */}
+          {SIGNS.map((_, i) => {
+            const sym = SIGNS[(i + L) % 12];
             const startAng = (i * 30) % 360;
             const midAng = startAng + 15;
             const [x1, y1] = pol(cx, cy, Rbelt, startAng);
             const [x2, y2] = pol(cx, cy, Rout, startAng);
             const [lx, ly] = pol(cx, cy, (Rout + Rbelt) / 2, midAng);
-            const isAsc = i === 0;
+            const isAsc = i === 0; // first slot = lagna sign
             return (
               <g key={i}>
                 <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={DIVIDER} strokeWidth={1} />
