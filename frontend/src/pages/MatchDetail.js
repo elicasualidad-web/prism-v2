@@ -70,8 +70,21 @@ function SectionNum({ n }) {
   );
 }
 
-function PairSection({ section, index }) {
+// Section visual config — each section gets its own accent + weight
+const SECTION_CONFIG = {
+  pure_mechanics:       { accent: '#2D2A26', weight: 'normal' },
+  core_mechanics:       { accent: '#2D2A26', weight: 'high' },
+  psychological:        { accent: '#6A00FF', weight: 'high' },
+  attachment:           { accent: '#F59E0B', weight: 'normal' },
+  power:                { accent: '#2D9B2D', weight: 'normal' },
+  where_works:          { accent: '#2D9B2D', weight: 'normal' },
+  biggest_risk:         { accent: '#E40303', weight: 'high' },
+  emotional_undercurrent: { accent: '#6A00FF', weight: 'climax' },
+};
+
+function PairSection({ section, index, animDelay = 0 }) {
   const [open, setOpen] = useState(index < 3);
+  const cfg = SECTION_CONFIG[section.id] || { accent: '#2D2A26', weight: 'normal' };
 
   const renderBody = () => {
     switch (section.id) {
