@@ -255,6 +255,18 @@ export default function SynastryChart({ chartA, chartB, nameA = 'You', nameB = '
 
           {/* ASC label — near top of circle, aligned with ASC line */}
           <text x={cx} y={cy - Rout + 14} textAnchor="middle" fontSize={8} fill="#FAF8F4" fontWeight="700" fontFamily="monospace" opacity={0.7}>ASC</text>
+
+          {/* DEBUG: show computed values — remove after fix */}
+          <rect x={cx - 80} y={cy - 30} width={160} height={60} rx={6} fill="#000" fillOpacity={0.8} />
+          <text x={cx} y={cy - 14} textAnchor="middle" fontSize={11} fill="#FFD400" fontFamily="monospace">
+            {`A:${psA.length} B:${psB.length} L=${L}`}
+          </text>
+          <text x={cx} y={cy + 2} textAnchor="middle" fontSize={10} fill="#4ADE80" fontFamily="monospace">
+            {`ang0=${psA[0]?.ang?.toFixed(1)} lon0=${psA[0]?.longitude?.toFixed(1)}`}
+          </text>
+          <text x={cx} y={cy + 18} textAnchor="middle" fontSize={10} fill="#38BDF8" fontFamily="monospace">
+            {`lagna=${chartA?.lagna_sign} typeof=${typeof chartA?.lagna_sign}`}
+          </text>
         </svg>
       </div>
 
