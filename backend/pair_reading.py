@@ -458,20 +458,74 @@ def _pure_mechanics_diff(p1: str, p2: str) -> str:
 
 def _core_mechanics(dominant: str, attachment: str) -> list:
     traits = {
-        "Sun": ["Needs defined authority", "Needs decision sovereignty", "Low tolerance for diluted leadership", "Direct when something is structurally misaligned"],
-        "Moon": ["Reads relational temperature before content", "Needs emotional safety to function fully", "Tracks consistency as a proxy for trust", "Moves toward connection under stress"],
-        "Mars": ["Pushes for resolution when tension exists", "Low tolerance for passive dynamics", "Needs forward motion to feel secure", "Reads inaction as passive resistance"],
-        "Mercury": ["Needs structural coherence in conversation", "Detects inconsistency quickly", "Prefers direct information over managed tone", "Gets frustrated when logic is avoided"],
-        "Jupiter": ["Needs work to connect to meaning", "Low tolerance for small-minded environments", "Sees the larger frame before the immediate issue", "Can appear abstract when others need precision"],
-        "Venus": ["Prefers smoothing tension over escalating it", "May reframe conflict to reduce friction", "Steps into mediator role naturally", "Moves toward relational repair quickly"],
-        "Saturn": ["Holds standards even when environment softens", "Needs reliability as a baseline requirement", "Slow to trust but deep once committed", "Reads inconsistency as structural failure"],
-        "Rahu": ["Operates at higher intensity than most environments", "May push pace faster than others can track", "Attracted to unconventional paths", "Gets frustrated by conventional constraints"],
-        "Ketu": ["Needs depth over surface engagement", "Can appear detached when environment does not match inner state", "Protects inner world carefully", "Long processing time before external commitment"],
+        "Sun": [
+            "Needs to know who's steering — and prefers to be that person",
+            "Low tolerance for shared authority when the direction feels unclear",
+            "Names what's structurally broken before addressing how people feel about it",
+            "Direct when something is misaligned — even if the timing isn't ideal",
+        ],
+        "Moon": [
+            "Reads the relational temperature before anything else",
+            "Needs emotional safety to fully show up",
+            "Tracks consistency as a proxy for trust — inconsistency registers before logic does",
+            "Moves toward connection under stress, even when space might serve better",
+        ],
+        "Mars": [
+            "Pushes for resolution when tension is present — sitting in it is uncomfortable",
+            "Low tolerance for passive dynamics",
+            "Needs forward motion to feel secure",
+            "Reads inaction as passive resistance",
+        ],
+        "Mercury": [
+            "Needs structural coherence in conversation — inconsistency registers fast",
+            "Gets frustrated when the real issue is being managed around instead of named",
+            "Prefers direct information over tone management",
+            "Processes through analysis — not always through feeling first",
+        ],
+        "Jupiter": [
+            "Needs work to connect to something larger than the task",
+            "Low tolerance for small-minded or purely tactical environments",
+            "Sees the frame before the immediate issue — can miss the immediate issue",
+            "Needs meaning, not just movement",
+        ],
+        "Venus": [
+            "When things get tense, tries to calm the room before addressing the issue",
+            "May smooth the conflict before it's been fully heard",
+            "Steps into mediator role naturally — even when that's not what's needed",
+            "Moves toward relational repair quickly",
+        ],
+        "Saturn": [
+            "Holds standards even when the environment softens around them",
+            "Slow to trust, but loyal once committed",
+            "Reads inconsistency as structural failure — not just a bad day",
+            "Needs reliability as a baseline, not a bonus",
+        ],
+        "Rahu": [
+            "Operates at a higher intensity than most environments are built for",
+            "May push pace faster than others can track",
+            "Gets frustrated by conventional constraints",
+            "Attracted to what's next — even when what's here isn't finished",
+        ],
+        "Ketu": [
+            "Needs depth — surface engagement doesn't register as real",
+            "Long internal processing time before external commitment",
+            "Can appear detached when the environment doesn't match inner state",
+            "Protects the inner world carefully — access feels earned, not given",
+        ],
     }
     att_addition = {
-        "anxious_leaning": ["Tracks relational signals closely", "Needs explicit confirmation to feel secure"],
-        "avoidant_leaning": ["Withdraws before discussing", "Needs space before returning"],
-        "fearful_avoidant": ["Approach-avoidance pattern activates under stress", "Needs consistency over intensity"],
+        "anxious_leaning": [
+            "Tracks relational signals closely — reads distance before content",
+            "Needs explicit confirmation to feel secure in the dynamic",
+        ],
+        "avoidant_leaning": [
+            "Goes quiet before discussing — needs space before returning",
+            "Re-enters on their own timeline, not when pressed",
+        ],
+        "fearful_avoidant": [
+            "Approach-avoidance cycles activate under stress",
+            "Needs consistency over intensity — urgency reads as threat",
+        ],
         "secure_leaning": [],
     }
     base = traits.get(dominant, traits["Mercury"])[:4]
