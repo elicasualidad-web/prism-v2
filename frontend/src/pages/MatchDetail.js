@@ -454,6 +454,20 @@ export default function MatchDetail() {
         {activeTab === 'indices' && (
           <section className="py-10" data-testid="index-breakdown">
 
+            {/* ── Synastry Overlay ── */}
+            {data.my_chart && data.target_chart && (
+              <div className="mb-12" data-testid="synastry-overlay">
+                <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-2">{t('match_detail.synastry_title')}</p>
+                <p className="text-xs text-[#8C8882] mb-6">{t('match_detail.synastry_desc')}</p>
+                <SynastryChart
+                  chartA={data.my_chart}
+                  chartB={data.target_chart}
+                  nameA={user?.display_name?.split(' ')[0] || 'You'}
+                  nameB={tu.display_name?.split(' ')[0] || 'Them'}
+                />
+              </div>
+            )}
+
             {/* ── 9 Index Bars ── */}
             <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-6">{t('match_detail.how_you_move')}</p>
             <div className="space-y-4 mb-12">
