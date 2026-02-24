@@ -258,6 +258,14 @@ export default function SynastryChart({ chartA, chartB, nameA = 'You', nameB = '
         </svg>
       </div>
 
+      {/* DEBUG HTML — will remove after identifying issue */}
+      <div style={{ background: '#000', color: '#FFD400', fontFamily: 'monospace', fontSize: 11, padding: '6px 10px', borderRadius: 6, marginTop: 8, lineHeight: 1.6 }}>
+        <div>A:{psA.length} B:{psB.length} L:{String(L)} type:{typeof L}</div>
+        <div>ang0:{String(psA[0]?.ang)} lon0:{String(psA[0]?.longitude)}</div>
+        <div>lagna_raw:{String(chartA?.lagna_sign)} typeof:{typeof chartA?.lagna_sign}</div>
+        <div>planets_arr:{Array.isArray(chartA?.planets) ? 'yes' : 'NO!'} len:{chartA?.planets?.length}</div>
+      </div>
+
       {/* Aspect summary */}
       {crossAspects.length > 0 && (
         <div className="mt-3 space-y-1" style={{ maxHeight: 120, overflowY: 'auto' }}>
