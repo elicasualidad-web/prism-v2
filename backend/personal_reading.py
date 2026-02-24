@@ -2,7 +2,9 @@
 Prism Personal Reading Engine v1
 Generates a 12-section deep behavioral profile from planetary force data.
 All text is template-based — deterministic, no AI.
+Each generation supports a variation index (0-2) for different phrasings.
 """
+import random
 
 # ─── PLANET LABELS ───
 PLANET_LABELS = {
