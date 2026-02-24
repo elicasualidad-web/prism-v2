@@ -20,7 +20,12 @@ export default function Report() {
     setLoading(true);
     api.getInterpretation(userId, lang)
       .then(setData)
-      .catch(() => navigate('/discover'))
+      .catch(e => {
+        if (e.status === 403) {
+          toast.error('Connect first to view the full report');
+        }
+        navigate('/discover');
+      })
       .finally(() => setLoading(false));
   }, [userId, lang, navigate]); // re-fetches when lang changes
 
