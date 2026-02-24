@@ -363,10 +363,16 @@ async def logout(request: Request, response: Response):
 async def email_login(data: EmailLogin, response: Response):
     """Login with email or @username + password."""
     login = data.login.strip()
+    # Support: @username, username (plain), or email
     if login.startswith("@"):
         user = await db.users.find_one({"username": login[1:].lower()}, {"_id": 0})
+    elif "@" not in login:
+        # Try as username first, then email
+        user = await db.users.find_one({"username": login.lower()}, {"_id": 0})
+        if not user:
+            user = await db.users.find_one({"email": login.lower()}, {"_id": 0})
     else:
-        user = await db.users.find_one({"email": login}, {"_id": 0})
+        user = await db.users.find_one({"email": login.lower()}, {"_id": 0})
     if not user:
         raise HTTPException(status_code=401, detail="Invalid credentials")
     pw_hash = user.get("password_hash")
