@@ -311,6 +311,88 @@ export default function Analytics() {
             Prism Analytics · {ov.total_celebs || 0} celebrity profiles · Data updated live
           </p>
         </div>
+
+        {/* Beta Feedback Section */}
+        {(() => {
+          const RATING_EMOJIS = ['', '😞', '😕', '😐', '🙂', '🤩'];
+          const CATEGORY_COLORS = { bug: '#E40303', feature: '#FFD400', ux: '#6A00FF', general: '#2D2A26' };
+          const CATEGORY_ICONS = { bug: Bug, feature: Lightbulb, ux: Palette, general: MessageSquare };
+          const feedbackItems = (data?.feedback || []).filter(f => feedbackFilter === 'all' || f.category === feedbackFilter);
+          const unread = (data?.feedback || []).filter(f => !f.read).length;
+
+          return (
+            <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 prism-shadow">
+              <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center gap-2">
+                  <MessageSquare className="w-3.5 h-3.5 text-[#8C8882]" strokeWidth={1.5} />
+                  <p className="text-[10px] font-mono uppercase tracking-wider text-[#8C8882]">Beta Feedback</p>
+                  {unread > 0 && <span className="bg-[#E40303] text-[#FAF8F4] text-[8px] font-mono px-1.5 py-0.5 rounded-full">{unread} new</span>}
+                  <span className="text-[9px] text-[#8C8882] font-mono">({(data?.feedback || []).length} total)</span>
+                </div>
+                <div className="flex gap-0.5 rounded-lg border border-[#EAE5DD] overflow-hidden">
+                  {['all', 'bug', 'feature', 'ux', 'general'].map(f => (
+                    <button key={f} onClick={() => setFeedbackFilter(f)}
+                      className={`px-2.5 py-1 text-[9px] font-mono capitalize transition-colors ${feedbackFilter === f ? 'bg-[#2D2A26] text-[#FAF8F4]' : 'text-[#5C5852] hover:bg-[#F4EFE7]'}`}>
+                      {f}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {feedbackItems.length === 0 ? (
+                <div className="text-center py-10">
+                  <p className="text-sm text-[#8C8882]">No feedback yet</p>
+                </div>
+              ) : (
+                <div className="space-y-3 max-h-[700px] overflow-y-auto pr-1">
+                  {feedbackItems.map(f => {
+                    const CatIcon = CATEGORY_ICONS[f.category] || MessageSquare;
+                    const catColor = CATEGORY_COLORS[f.category] || '#2D2A26';
+                    return (
+                      <div key={f.feedback_id}
+                        className={`border rounded-xl p-4 transition-all ${f.read ? 'border-[#EAE5DD] bg-[#FAFAF8]' : 'border-[#2D2A26]/20 bg-[#FAF8F4] shadow-sm'}`}>
+                        <div className="flex items-start justify-between gap-3 mb-2">
+                          <div className="flex items-center gap-2 flex-1 min-w-0">
+                            <div className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0" style={{ backgroundColor: catColor + '15' }}>
+                              <CatIcon className="w-3.5 h-3.5" style={{ color: catColor }} strokeWidth={1.5} />
+                            </div>
+                            <div className="min-w-0">
+                              <div className="flex items-center gap-2">
+                                <span className="text-xs font-medium text-[#2D2A26] truncate">{f.user_name}</span>
+                                {!f.read && <span className="w-1.5 h-1.5 rounded-full bg-[#E40303] flex-shrink-0" />}
+                              </div>
+                              <div className="flex items-center gap-2 flex-wrap">
+                                <span className="text-[8px] text-[#8C8882] font-mono capitalize">{f.category}</span>
+                                {f.rating && <span className="text-[10px]">{RATING_EMOJIS[f.rating]}</span>}
+                                {f.user_email && <span className="text-[8px] text-[#8C8882] font-mono">{f.user_email}</span>}
+                                {f.page && <span className="text-[8px] text-[#8C8882] font-mono truncate max-w-[120px]">{f.page}</span>}
+                              </div>
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-1.5 flex-shrink-0">
+                            <span className="text-[8px] text-[#8C8882] font-mono">{f.timestamp?.slice(0, 10)}</span>
+                            {!f.read && (
+                              <button onClick={() => handleMarkRead(f.feedback_id)}
+                                className="p-1 text-[#8C8882] hover:text-[#2D9B2D] transition-colors" title="Mark as read">
+                                <Check className="w-3 h-3" strokeWidth={2} />
+                              </button>
+                            )}
+                            <button onClick={() => handleDeleteFeedback(f.feedback_id)}
+                              className="p-1 text-[#8C8882] hover:text-[#E40303] transition-colors" title="Delete">
+                              <Trash2 className="w-3 h-3" strokeWidth={1.5} />
+                            </button>
+                          </div>
+                        </div>
+                        <p className="text-sm text-[#2D2A26] leading-relaxed ml-9 whitespace-pre-wrap">{f.message}</p>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          );
+        })()}
+
       </div>
     </div>
   );
