@@ -143,9 +143,13 @@ export default function SynastryChart({ chartA, chartB, nameA = 'You', nameB = '
             return (
               <g key={i}>
                 <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={DIVIDER} strokeWidth={1} />
+                {isAsc && (
+                  <path d={`M ${x1} ${y1} A ${Rbelt} ${Rbelt} 0 0 1 ${pol(cx,cy,Rbelt,30)[0]} ${pol(cx,cy,Rbelt,30)[1]} L ${pol(cx,cy,Rout,30)[0]} ${pol(cx,cy,Rout,30)[1]} A ${Rout} ${Rout} 0 0 0 ${x2} ${y2} Z`}
+                    fill="#FAF8F4" fillOpacity={0.08} />
+                )}
                 <text x={lx} y={ly} textAnchor="middle" dominantBaseline="central"
-                  fontSize={isAsc ? 13 : 11} fill={isAsc ? '#FAF8F4' : SIGN_TEXT}
-                  fontWeight={isAsc ? '700' : '400'} style={{ userSelect: 'none' }}>
+                  fontSize={isAsc ? 15 : 12} fill={isAsc ? '#FAF8F4' : SIGN_TEXT}
+                  fontWeight={isAsc ? '700' : '500'} style={{ userSelect: 'none' }}>
                   {sym}
                 </text>
               </g>
