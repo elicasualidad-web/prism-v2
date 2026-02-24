@@ -17,13 +17,13 @@ const BELT = '#2D2926';
 const DIVIDER = '#4A4540';
 const SIGN_TEXT = '#C8BFB5';  // bright enough to read on dark belt
 
-// Aspect definitions
+// Aspect definitions — brighter colors, more visible
 const ASPECTS = [
-  { name: 'Conjunction', orb: 10, color: '#FFD400', dash: '', width: 1.2, symbol: '☌' },
-  { name: 'Trine',       orb: 8,  color: '#2D9B2D', dash: '6,4', width: 0.8, symbol: '△' },
-  { name: 'Sextile',     orb: 6,  color: '#1E7FCB', dash: '3,5', width: 0.7, symbol: '✶' },
-  { name: 'Square',      orb: 6,  color: '#E40303', dash: '4,3', width: 0.8, symbol: '□' },
-  { name: 'Opposition',  orb: 8,  color: '#E10098', dash: '8,3', width: 0.9, symbol: '☍' },
+  { name: 'Conjunction', orb: 10, color: '#FFE040', dash: '', width: 1.8, symbol: '☌' },
+  { name: 'Trine',       orb: 8,  color: '#4ADE80', dash: '6,4', width: 1.2, symbol: '△' },
+  { name: 'Sextile',     orb: 6,  color: '#38BDF8', dash: '3,5', width: 1.0, symbol: '✶' },
+  { name: 'Square',      orb: 6,  color: '#F87171', dash: '4,3', width: 1.2, symbol: '□' },
+  { name: 'Opposition',  orb: 8,  color: '#F472B6', dash: '8,3', width: 1.3, symbol: '☍' },
 ];
 
 function getAspect(lon1, lon2) {
