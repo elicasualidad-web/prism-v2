@@ -418,7 +418,7 @@ export default function MatchDetail() {
         <div className="flex items-center gap-1 py-6 border-b border-[#EAE5DD]">
           {[
             { id: 'reading', label: 'Pair Reading' },
-            { id: 'indices', label: 'Index Breakdown' },
+            { id: 'indices', label: 'Planetary Forces' },
           ].map(tab => (
             <button key={tab.id} onClick={() => setActiveTab(tab.id)}
               className={`px-5 py-2 rounded-full text-xs font-medium transition-all ${activeTab === tab.id ? 'bg-[#2D2A26] text-[#FAF8F4]' : 'text-[#5C5852] hover:text-[#2D2A26]'}`}>
