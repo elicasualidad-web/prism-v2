@@ -572,10 +572,14 @@ function PhysicsMap({ members, positions, pairs, selected, onSelect, center, str
       {/* Node buttons */}
       {placed.map((m, ni) => {
         const isSel = selected.includes(m.member_id), isHov = hoveredId === m.member_id, isFaded = hoveredId && !isHov && !isSel;
+        const dl = m.driftLevel;
+        const drifting = dl.factor > 1.1;
         const hc = stressMode
           ? (m.friction > 55 ? '#FF5A00' : m.friction > 35 ? '#E40303' : '#6C6560')
           : (m.heat > 65 ? '#E40303' : m.heat > 45 ? '#F59E0B' : '#4ADE80');
         const ns = m.nodeSize;
+        // Drift dims the node glow intensity
+        const glowOpacity = Math.max(0.15, 1 - (dl.factor - 1) * 1.2);
         const pred = m.friction > 55 && m.stability < 50 ? { t: 'Friction rising.', c: '#FF5A00' }
           : m.friction > 50 ? { t: 'Tension building.', c: '#FF8C00' }
           : m.heat > 65 && m.friction < 30 ? { t: 'High pull, low resistance.', c: '#8B5CF6' }
@@ -592,7 +596,7 @@ function PhysicsMap({ members, positions, pairs, selected, onSelect, center, str
               left: `${m.x / size * 100}%`, top: `${m.y / size * 100}%`,
               transform: 'translate(-50%, -50%)',
               zIndex: isHov ? 40 : isSel ? 30 : 10 + Math.round(m.magnitude / 10),
-              opacity: isFaded ? 0.15 : 1,
+              opacity: isFaded ? 0.15 : Math.max(0.35, glowOpacity + 0.1),
               transition: 'left 1.2s ease-out, top 1.2s ease-out, opacity 0.3s',
             }}>
             {/* Node circle */}
@@ -600,32 +604,44 @@ function PhysicsMap({ members, positions, pairs, selected, onSelect, center, str
               style={{
                 width: isHov ? ns + 10 : ns,
                 height: isHov ? ns + 10 : ns,
-                background: `radial-gradient(circle at 35% 35%, ${hc}30, ${hc}08)`,
-                border: `${isSel || isHov ? 2 : 1.5}px ${m.is_ghost ? 'dashed' : 'solid'} ${isSel || isHov ? hc : hc + '60'}`,
-                boxShadow: `0 0 ${isHov ? 24 : isSel ? 18 : 10}px ${hc}${isHov ? '70' : isSel ? '55' : '30'}`,
+                background: `radial-gradient(circle at 35% 35%, ${hc}${drifting ? '18' : '30'}, ${hc}05)`,
+                border: `${isSel || isHov ? 2 : 1.5}px ${(m.is_ghost || drifting) ? 'dashed' : 'solid'} ${isSel || isHov ? hc : hc + (drifting ? '40' : '60')}`,
+                boxShadow: `0 0 ${isHov ? 24 : isSel ? 18 : 8}px ${hc}${isHov ? '70' : isSel ? '55' : Math.round(glowOpacity * 50).toString(16).padStart(2,'0')}`,
               }}>
               <div className="rounded-full overflow-hidden flex items-center justify-center font-semibold"
                 style={{ width: ns * 0.6, height: ns * 0.6, fontSize: ns * 0.23, background: '#1A1816', color: '#8C8882' }}>
                 {m.picture ? <img src={m.picture} alt="" className="w-full h-full object-cover" /> : m.display_name?.charAt(0)}
               </div>
             </div>
-            {/* Name label */}
+            {/* Name + drift indicator */}
             <span className="mt-1 text-[8px] font-medium text-[#A09890] max-w-[52px] truncate text-center" style={{ textShadow: '0 1px 3px #0C0B09' }}>
               {m.display_name?.split(' ')[0]}
             </span>
-            {m.is_ghost && !isHov && !isSel && (
+            {/* Drift timer badge */}
+            {!isHov && dl.days !== null && (
+              <span className="text-[7px] font-mono mt-0.5" style={{ color: dl.color, textShadow: '0 1px 2px #0C0B09' }}>
+                {dl.label}
+              </span>
+            )}
+            {m.is_ghost && !isHov && dl.days === null && (
               <span className="text-[6px] font-mono text-[#5C5852] mt-0.5">ghost</span>
             )}
 
             {/* Hover tooltip */}
             {isHov && (
-              <div className="absolute z-50 pointer-events-none w-52"
+              <div className="absolute z-50 pointer-events-none w-56"
                 style={{ bottom: ns + 18, left: '50%', transform: 'translateX(-50%)',
                   background: '#1A1816', border: '1px solid #2A2520', borderRadius: 14,
                   padding: '12px 14px', boxShadow: '0 8px 32px rgba(0,0,0,0.6)' }}>
-                <div className="flex items-center gap-1.5 mb-2">
-                  <p className="text-[11px] font-semibold text-[#FAF8F4]">{m.display_name}</p>
-                  {m.is_ghost && <span className="text-[7px] bg-[#FAF8F4]/10 text-[#8C8882] px-1.5 py-0.5 rounded-full font-mono uppercase tracking-wide">{t('compass.not_on_prism_tooltip')}</span>}
+                <div className="flex items-center justify-between gap-1.5 mb-2">
+                  <div className="flex items-center gap-1.5">
+                    <p className="text-[11px] font-semibold text-[#FAF8F4]">{m.display_name}</p>
+                    {m.is_ghost && <span className="text-[7px] bg-[#FAF8F4]/10 text-[#8C8882] px-1.5 py-0.5 rounded-full font-mono uppercase tracking-wide">{t('compass.not_on_prism_tooltip')}</span>}
+                  </div>
+                  {/* Drift status */}
+                  <span className="text-[8px] font-mono flex-shrink-0" style={{ color: dl.color }}>
+                    {dl.days === null ? 'never' : `${dl.days}d ago`}
+                  </span>
                 </div>
                 <div className="flex gap-3 mb-2.5">
                   {[['Close', Math.round(100 - m.dist)], ['Heat', Math.round(m.heat)], ['Fric', Math.round(m.friction)]].map(([l, v]) => (
@@ -635,12 +651,23 @@ function PhysicsMap({ members, positions, pairs, selected, onSelect, center, str
                     </div>
                   ))}
                 </div>
-                <p className="text-[10px] mb-2" style={{ color: pred.c }}>{pred.t}</p>
-                <div className="border-t border-[#2A2520] pt-2">
-                  {m.is_ghost
-                    ? <p className="text-[9px] text-[#6C6560] flex items-center gap-1.5"><Share2 className="w-2.5 h-2.5" /> Invite from sidebar</p>
-                    : <><p className="text-[8px] font-mono text-[#5C5852] uppercase mb-0.5">Best move</p><p className="text-[10px] text-[#A09890] italic">{move}</p></>
-                  }
+                <p className="text-[10px] mb-2.5" style={{ color: pred.c }}>{pred.t}</p>
+                <div className="border-t border-[#2A2520] pt-2.5 space-y-2">
+                  {!m.is_ghost && (
+                    <><p className="text-[8px] font-mono text-[#5C5852] uppercase mb-0.5">Best move</p><p className="text-[10px] text-[#A09890] italic mb-2">{move}</p></>
+                  )}
+                  {/* Check-in button — resets drift */}
+                  <button
+                    className="pointer-events-auto w-full flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-[9px] font-medium transition-all"
+                    style={{ background: dl.color + '20', border: `1px solid ${dl.color}40`, color: dl.color }}
+                    onClick={(e) => { e.stopPropagation(); onCheckin(m.member_id); }}
+                  >
+                    <CheckCircle className="w-2.5 h-2.5" strokeWidth={2} />
+                    Check in today
+                  </button>
+                  {m.is_ghost && (
+                    <p className="text-[9px] text-[#6C6560] flex items-center gap-1.5 mt-1"><Share2 className="w-2.5 h-2.5" /> Invite from sidebar</p>
+                  )}
                 </div>
               </div>
             )}
