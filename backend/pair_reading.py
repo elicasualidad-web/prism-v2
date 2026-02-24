@@ -298,6 +298,12 @@ def render_pair_reading(
         "person_b": {"name": name_b, "style": _att_label(attachment_b), "traits": pb_traits},
         "friction": att_data.get("friction", ""),
         "direction": att_data.get("direction", ""),
+        "calc": [
+            f"Attachment is computed from planetary force scores: Anxiety Index = Moon×0.55 + Rahu×0.25 + (100−Saturn)×0.20. Avoidance Index = Saturn×0.45 + Ketu×0.35.",
+            f"{name_a}: Moon={_score(forces_a,'Moon')}, Saturn={_score(forces_a,'Saturn')}, Rahu={_score(forces_a,'Rahu')}, Ketu={_score(forces_a,'Ketu')} → {attachment_a.replace('_', ' ')}.",
+            f"{name_b}: Moon={_score(forces_b,'Moon')}, Saturn={_score(forces_b,'Saturn')}, Rahu={_score(forces_b,'Rahu')}, Ketu={_score(forces_b,'Ketu')} → {attachment_b.replace('_', ' ')}.",
+            "Thresholds: Anxious if Anxiety ≥ 65. Avoidant if Avoidance ≥ 55. Fearful if both. Secure otherwise.",
+        ],
     }
 
     # ── 5. Power Dynamic ──
@@ -313,6 +319,11 @@ def render_pair_reading(
         "breaks_when": power_data["breaks_when"],
         "dominant_person": dominant_person,
         "power_balance": round(abs(power_balance), 1),
+        "calc": [
+            f"Power imbalance score: {round(abs(power_balance), 1)}/100. Threshold: 0–20 = Even, 20–40 = Slight, 40+ = Uneven. Current: {power_tier.upper()}.",
+            "This measures how asymmetric the two planetary force distributions are — how much one person's total force signature outweighs the other's.",
+            "A high score does not mean one person is more powerful. It means the force vectors are more different in shape and weight.",
+        ],
     }
 
     # ── 6. Where This Pair Works ──
