@@ -10,13 +10,12 @@ const SIGN_NAMES = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Sc
 const signName = (idx) => SIGN_NAMES[((idx % 12) + 12) % 12] || '?';
 const P_SYM = { Sun:'☉', Moon:'☽', Mercury:'☿', Venus:'♀', Mars:'♂', Jupiter:'♃', Saturn:'♄', Rahu:'☊', Ketu:'☋' };
 
-const COLOR_A = '#6A00FF';   // violet
-const COLOR_B = '#FF8C00';   // amber
-const BG = '#0F0E0D';
-const RING_BG = '#1A1816';
-const BELT = '#2A2724';
-const DIVIDER = '#3A3733';
-const SIGN_TEXT = '#6B6560';
+const COLOR_A = '#8B5CF6';   // violet (brighter)
+const COLOR_B = '#F59E0B';   // amber (brighter)
+const RING_BG = '#1F1C1A';
+const BELT = '#2D2926';
+const DIVIDER = '#4A4540';
+const SIGN_TEXT = '#A09890';  // brighter for contrast
 
 // Aspect definitions
 const ASPECTS = [
