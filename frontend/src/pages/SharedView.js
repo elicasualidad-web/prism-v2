@@ -30,6 +30,7 @@ export default function SharedView() {
   const { t, lang, setLang, tRaw } = useI18n();
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [tab, setTab] = useState('individual'); // default — switches to 'pair' if no individual data
   const [acting, setActing] = useState(false);
   const [showRegForm, setShowRegForm] = useState(false);
   const [regUsername, setRegUsername] = useState("");
