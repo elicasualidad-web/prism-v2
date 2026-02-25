@@ -761,6 +761,7 @@ export default function MatchDetail() {
         <SignalStrip
           indices={indices} matchType={matchType} matchTypeKey={matchTypeKey}
           loopType={loopType} stressMode={stressMode} onStressToggle={() => setStressMode(!stressMode)}
+          mode={modeTab}
         />
 
         {/* ── Tab Switcher ── */}
