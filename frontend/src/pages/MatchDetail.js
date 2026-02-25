@@ -977,16 +977,40 @@ export default function MatchDetail() {
           )}
         </section>
 
-        {/* ── Dual Profile Cards + Mode Toggle ── */}
-        <MatchModeProfiles
-          myModes={myModes} theirModes={theirModes}
-          nameA={nameA} nameB={nameB}
-          pictureA={user?.picture} pictureB={tu.picture}
-          myPillars={data.my_pillars} theirPillars={data.target_pillars}
-          modeTab={modeTab} setModeTab={setModeTab}
-          myDominant={myDominant} theirDominant={theirDominant}
-          pairReading={pairReading}
-        />
+        {/* ── Dual Perception (from pair reading psychological section) ── */}
+        {(() => {
+          const psychSection = pairReading?.sections?.find(s => s.id === 'psychological');
+          if (!psychSection) return null;
+          const MODE_PERCEPTION_FRAME = {
+            closeness:  { aLabel: `How ${nameA} experiences ${nameB} intimately`, bLabel: `How ${nameB} experiences ${nameA} intimately` },
+            friendship: { aLabel: `How ${nameA} reads ${nameB} as a friend`,      bLabel: `How ${nameB} reads ${nameA} as a friend` },
+            build:      { aLabel: `How ${nameA} experiences ${nameB} at work`,    bLabel: `How ${nameB} experiences ${nameA} at work` },
+          };
+          const frame = MODE_PERCEPTION_FRAME[modeTab];
+          const meta = MODE_META[modeTab];
+          return (
+            <div className="border border-[#EAE5DD] rounded-2xl overflow-hidden mb-6">
+              <div className="px-6 py-3 border-b border-[#EAE5DD]" style={{ background: meta.color + '08' }}>
+                <p className="text-[8px] font-mono uppercase tracking-[0.3em]" style={{ color: meta.color }}>Dual Perception — how each sees the other</p>
+              </div>
+              <div className="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#EAE5DD]">
+                {[{ label: frame.aLabel, data: psychSection.a_perceives_b }, { label: frame.bLabel, data: psychSection.b_perceives_a }].map((side, i) => (
+                  <div key={i} className="p-5">
+                    <p className="text-[9px] font-mono text-[#8C8882] leading-relaxed mb-3">{side.label}</p>
+                    <div className="space-y-1.5">
+                      {side.data?.items?.slice(0, 3).map((item, j) => (
+                        <div key={j} className="flex items-start gap-2">
+                          <span className="w-1 h-1 rounded-full mt-1.5 flex-shrink-0" style={{ backgroundColor: meta.color + '80' }} />
+                          <p className="text-[11px] text-[#5C5852] leading-relaxed">{item}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          );
+        })()}
 
         {/* ── Tab Switcher ── */}
         <div className="flex items-center gap-1 pb-4 border-b border-[#EAE5DD] mb-2">
