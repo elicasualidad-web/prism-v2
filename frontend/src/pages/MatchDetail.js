@@ -8,7 +8,7 @@ import ArchetypeSymbol from '../components/ArchetypeSymbol';
 import { toast } from 'sonner';
 import SynastryChart from '../components/SynastryChart';
 import CompatibilityRadar from '../components/CompatibilityRadar';
-import { ArrowLeft, ChevronDown, UserPlus, MessageCircle, Zap, ZapOff } from 'lucide-react';
+import { ArrowLeft, ChevronDown, UserPlus, MessageCircle, Zap, ZapOff, Heart, Users, Layers } from 'lucide-react';
 
 // ─── Colors ───────────────────────────────────────────────────────────────────
 const COLOR_A = '#8B5CF6';
