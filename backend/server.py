@@ -540,7 +540,73 @@ async def update_profile(data: ProfileUpdate, user=Depends(get_current_user)):
     updated = await db.users.find_one({"user_id": user["user_id"]}, {"_id": 0})
     return updated
 
-@api_router.post("/profile/photos")
+@api_router.get("/profile/birth")
+async def get_birth_data_display(user=Depends(get_current_user)):
+    """Return decrypted birth info for display in settings."""
+    uid = user["user_id"]
+    bd = await db.birth_data.find_one({"user_id": uid}, {"_id": 0})
+    if not bd:
+        return {"birth_date": "", "birth_time": "", "city": "", "timezone": ""}
+    dec = decrypt_birth_data(bd)
+    return {
+        "birth_date": dec.get("birth_date", ""),
+        "birth_time": dec.get("birth_time", ""),
+        "city":       dec.get("city", ""),
+        "timezone":   dec.get("timezone", ""),
+        "latitude":   dec.get("latitude"),
+        "longitude":  dec.get("longitude"),
+    }
+
+
+@api_router.put("/profile/birth")
+async def update_birth_data(request: Request, user=Depends(get_current_user)):
+    """Update birth date, time, and/or birth location. Recomputes chart if date/time changes."""
+    uid = user["user_id"]
+    body = await request.json()
+    bd = await db.birth_data.find_one({"user_id": uid}, {"_id": 0})
+    existing = decrypt_birth_data(bd) if bd else {}
+
+    birth_date = body.get("birth_date", existing.get("birth_date", ""))
+    birth_time = body.get("birth_time", existing.get("birth_time", "12:00"))
+    city       = body.get("city", existing.get("city", ""))
+    timezone   = body.get("timezone", existing.get("timezone", "UTC"))
+    latitude   = body.get("latitude", existing.get("latitude", 0))
+    longitude  = body.get("longitude", existing.get("longitude", 0))
+
+    if not birth_date:
+        raise HTTPException(status_code=400, detail="Birth date required")
+
+    # Re-encrypt and store
+    new_record = encrypt_birth_data({
+        "user_id": uid, "birth_date": birth_date, "birth_time": birth_time,
+        "timezone": timezone, "latitude": float(latitude or 0), "longitude": float(longitude or 0),
+        "city": city, "encrypted": True,
+        "created_at": existing.get("created_at", datetime.now(timezone_utc := __import__('datetime', fromlist=['timezone']).timezone).utc.isoformat()),
+    })
+    new_record["updated_at"] = datetime.now(timezone.utc).isoformat()
+    await db.birth_data.update_one({"user_id": uid}, {"$set": new_record}, upsert=True)
+
+    # Recompute chart + profile if date or time changed
+    if birth_date != existing.get("birth_date") or birth_time != existing.get("birth_time") or \
+       city != existing.get("city"):
+        try:
+            profile = compute_full_profile(birth_date, birth_time, timezone, float(latitude or 0), float(longitude or 0))
+            await db.users.update_one({"user_id": uid}, {"$set": {
+                "structural_signature": profile["structural_signature"],
+                "pillars": profile["pillars"],
+            }})
+            await db.planetary_force_profiles.update_one({"user_id": uid}, {"$set": {**profile["forces"], "user_id": uid}}, upsert=True)
+            await db.pillar_profiles.update_one({"user_id": uid}, {"$set": {**profile["pillars"], "user_id": uid}}, upsert=True)
+            await db.chart_metadata.update_one({"user_id": uid}, {"$set": {"lagna_sign": profile["chart"].get("lagna_sign", 0), "D1": profile["chart"].get("D1", {}), "user_id": uid}}, upsert=True)
+            # Clear reading cache
+            await db.reading_cache.delete_one({"user_id": uid})
+        except Exception as e:
+            pass  # Birth update saved, chart recompute failed silently
+
+    return {"status": "ok", "birth_date": birth_date, "birth_time": birth_time, "city": city}
+
+
+
 async def add_photo(request: Request, user=Depends(get_current_user)):
     """Add a photo URL to the user's photos array (max 5)."""
     body = await request.json()
