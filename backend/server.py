@@ -3250,38 +3250,22 @@ MODE_FIELDS = {
 
 @api_router.get("/profile/modes")
 async def get_profile_modes(user=Depends(get_current_user)):
-    """Return all 3 mode profiles + unlock status + birth display info."""
+    """Return all 3 mode profiles + birth display info. All modes always available."""
     uid = user["user_id"]
-
-    # Unlock logic
-    conn_count = await db.connections.count_documents({
-        "$or": [{"user_id": uid}, {"target_user_id": uid}], "status": "accepted"
-    })
     birth_data = await db.birth_data.find_one({"user_id": uid}, {"_id": 0})
     bd = decrypt_birth_data(birth_data) if birth_data else {}
-    has_full_profile = bool(user.get("bio") and bd.get("birth_time") and (bd.get("city") or bd.get("latitude")))
 
-    unlocked = {
-        "friendship": True,
-        "closeness": conn_count >= 1,
-        "build": has_full_profile,
-    }
-
-    # Fetch stored mode docs
     modes = {}
     for mt in PROFILE_MODES:
         m = await db.profile_modes.find_one({"user_id": uid, "mode_type": mt}, {"_id": 0})
         modes[mt] = m or {"mode_type": mt, "description": ""}
-        modes[mt]["is_unlocked"] = unlocked[mt]
+        modes[mt]["is_unlocked"] = True  # All modes always available
 
-    # Birth display info (safe, formatted)
-    birth_display = {}
-    if bd:
-        birth_display = {
-            "date": bd.get("birth_date", ""),
-            "time": bd.get("birth_time", ""),
-            "city": bd.get("city", ""),
-        }
+    birth_display = {
+        "date": bd.get("birth_date", ""),
+        "time": bd.get("birth_time", ""),
+        "city": bd.get("city", ""),
+    }
 
     return {
         "modes": modes,
@@ -3290,6 +3274,20 @@ async def get_profile_modes(user=Depends(get_current_user)):
         "bio": user.get("bio", ""),
         "city": user.get("city", birth_display.get("city", "")),
     }
+
+
+@api_router.get("/profile/modes/{user_id}")
+async def get_user_profile_modes(user_id: str, user=Depends(get_current_user)):
+    """Get another user's mode profiles for the match page."""
+    modes = {}
+    for mt in PROFILE_MODES:
+        m = await db.profile_modes.find_one({"user_id": user_id, "mode_type": mt}, {"_id": 0}) or {}
+        modes[mt] = {
+            "mode_type": mt,
+            "description": m.get("description", ""),
+            **{k: m.get(k, "") for k in MODE_FIELDS.get(mt, []) if k != "visibility"},
+        }
+    return {"modes": modes}
 
 
 @api_router.put("/profile/modes/{mode_type}")
