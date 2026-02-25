@@ -941,14 +941,29 @@ export default function MatchDetail() {
               );
             })()}
           </div>
-            {/* Person B */}
-            <PersonProfile
-              name={tu.display_name} picture={tu.picture}
-              planets={data.target_chart?.planets} lagna={data.target_chart?.lagna_sign}
-              birthDisplay={theirModes?.birth_display}
-              currentCity={theirModes?.city}
-              color={COLOR_B} align="right"
-            />
+            {/* Right column: Person B profile + mode panel */}
+            <div className="flex flex-col gap-5">
+              <PersonProfile
+                name={tu.display_name} picture={tu.picture}
+                planets={data.target_chart?.planets} lagna={data.target_chart?.lagna_sign}
+                birthDisplay={theirModes?.birth_display}
+                currentCity={theirModes?.city}
+                color={COLOR_B} align="right"
+              />
+              {/* Brian's mode panel — parallel to center geometry */}
+              {(() => {
+                const meta = MODE_META[modeTab];
+                const theirModeData = { ...(theirModes?.modes?.[modeTab] || {}), mode_type: modeTab };
+                const theirScore = data.target_pillars?.[meta.pillarKey] || 0;
+                return (
+                  <ModeProfilePanel
+                    name={nameB} picture={tu.picture}
+                    modeData={theirModeData} pillarScore={theirScore}
+                    color={COLOR_B} align="right" modeColor={meta.color} isMe={false}
+                  />
+                );
+              })()}
+            </div>
           </div>
 
           {/* One-line truth — tight, no dead space */}
