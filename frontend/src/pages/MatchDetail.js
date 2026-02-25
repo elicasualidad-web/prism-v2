@@ -893,10 +893,10 @@ export default function MatchDetail() {
             />
           </div>
 
-          {/* One-line truth — smaller, kept as context */}
+          {/* One-line truth — tight, no dead space */}
           {oneLine && (
-            <div className="text-center mt-4 mb-2 px-4">
-              <p className="text-base font-light text-[#5C5852] mx-auto max-w-xl"
+            <div className="text-center mt-3 mb-0 px-4">
+              <p className="text-sm font-light text-[#8C8882] mx-auto max-w-xl"
                 style={{ fontFamily: "'Playfair Display', serif" }}>
                 {oneLine}
               </p>
