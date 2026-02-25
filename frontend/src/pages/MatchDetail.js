@@ -141,7 +141,9 @@ const MODE_SIGNALS = {
   ],
 };
 
-function SignalStrip({ indices, matchType, matchTypeKey, loopType, stressMode, onStressToggle }) {
+function SignalStrip({ indices, matchType, matchTypeKey, loopType, stressMode, onStressToggle, mode = 'closeness' }) {
+  const modeMeta = MODE_META[mode] || MODE_META.closeness;
+  const signals = MODE_SIGNALS[mode] || MODE_SIGNALS.closeness;
   const bestMove = (() => {
     const fr = indices?.friction || 0, at = indices?.attraction || 0;
     const st = indices?.stability || 0, re = indices?.resilience || 0;
