@@ -166,18 +166,31 @@ export default function Compass() {
 
         {/* ── Deck tabs ── */}
         {decks.length > 0 && (
-          <div className="flex gap-1.5 mb-6 overflow-x-auto pb-1">
-            {decks.map(d => (
-              <button key={d.deck_id} onClick={() => { setActiveDeck(d.deck_id); setSelected([]); }}
-                className={`px-4 py-1.5 rounded-full text-xs font-medium border transition-all whitespace-nowrap ${
-                  activeDeck === d.deck_id
-                    ? 'bg-[#2D2A26] text-[#FAF8F4] border-[#2D2A26]'
-                    : 'bg-transparent text-[#5C5852] border-[#EAE5DD] hover:border-[#2D2A26]/30 hover:text-[#2D2A26]'
-                }`}>
-                {d.name}
-                <span className="ml-1.5 text-[9px] opacity-40 font-mono">{d.member_count}</span>
-              </button>
-            ))}
+          <div className="flex gap-1.5 mb-6 overflow-x-auto pb-1 items-center">
+            {decks.map(d => {
+              const isActive = activeDeck === d.deck_id;
+              return (
+                <div key={d.deck_id} className="relative group flex-shrink-0">
+                  <button onClick={() => { setActiveDeck(d.deck_id); setSelected([]); }}
+                    className={`pl-4 pr-8 py-1.5 rounded-full text-xs font-medium border transition-all whitespace-nowrap ${
+                      isActive
+                        ? 'bg-[#2D2A26] text-[#FAF8F4] border-[#2D2A26]'
+                        : 'bg-transparent text-[#5C5852] border-[#EAE5DD] hover:border-[#2D2A26]/30 hover:text-[#2D2A26]'
+                    }`}>
+                    {d.name}
+                    <span className="ml-1.5 text-[9px] opacity-40 font-mono">{d.member_count}</span>
+                  </button>
+                  {/* Delete button — shows on hover or when active */}
+                  <button
+                    onClick={(e) => { e.stopPropagation(); handleDeleteDeck(d.deck_id); }}
+                    className={`absolute right-1.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full flex items-center justify-center transition-all
+                      ${isActive ? 'opacity-50 hover:opacity-100 hover:bg-[#FAF8F4]/20' : 'opacity-0 group-hover:opacity-60 hover:!opacity-100 hover:bg-[#EAE5DD]'}`}
+                    title="Delete deck">
+                    <X className="w-2.5 h-2.5" strokeWidth={2.5} style={{ color: isActive ? '#FAF8F4' : '#8C8882' }} />
+                  </button>
+                </div>
+              );
+            })}
           </div>
         )}
 
