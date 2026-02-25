@@ -556,7 +556,7 @@ async def save_onboarding_meta(request: Request, user=Depends(get_current_user))
     return {'status': 'ok'}
 
 
-
+@api_router.get("/profile/birth")
 async def get_birth_data_display(user=Depends(get_current_user)):
     """Return decrypted birth info for display in settings."""
     uid = user["user_id"]
