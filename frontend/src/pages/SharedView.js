@@ -204,6 +204,8 @@ export default function SharedView() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [tab, setTab] = useState('individual');
+  const [modeTab, setModeTab] = useState('closeness');
+  const [stressMode, setStressMode] = useState(false);
   const [acting, setActing] = useState(false);
   const [showRegForm, setShowRegForm] = useState(false);
   const [regUsername, setRegUsername] = useState('');
