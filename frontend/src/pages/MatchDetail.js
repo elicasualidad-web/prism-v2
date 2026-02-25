@@ -845,14 +845,13 @@ export default function MatchDetail() {
                 })}
               </div>
             </div>
-            <FusionSignature indices={indices} mode={modeTab} />
 
-            {/* 3. Signal bars — under geometry, above scores */}
+            {/* Signal bars — ABOVE geometry */}
             {(() => {
               const meta = MODE_META[modeTab];
               const signals = MODE_SIGNALS[modeTab] || MODE_SIGNALS.closeness;
               return (
-                <div className="mt-4 rounded-2xl border px-4 py-3 bg-[#FAF8F4] transition-all duration-500"
+                <div className="mb-4 rounded-2xl border px-4 py-3 bg-[#FAF8F4] transition-all duration-500"
                   style={{ borderColor: meta.color + '35' }}>
                   <p className="text-[7px] font-mono uppercase tracking-[0.3em] mb-3 transition-colors"
                     style={{ color: meta.color }}>
@@ -875,7 +874,10 @@ export default function MatchDetail() {
               );
             })()}
 
-            {/* 4. Score comparison — under signal bars */}
+            {/* Geometry */}
+            <FusionSignature indices={indices} mode={modeTab} />
+
+            {/* Score comparison */}
             {(() => {
               const meta = MODE_META[modeTab];
               const myScore = data.my_pillars?.[meta.pillarKey] || 0;
