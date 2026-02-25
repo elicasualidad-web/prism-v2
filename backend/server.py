@@ -174,6 +174,7 @@ class ProfileUpdate(BaseModel):
     username: Optional[str] = None
     email: Optional[str] = None
     language: Optional[str] = None  # en, es, pt, ar, he, de, ja, zh
+    city: Optional[str] = None  # current city of residence
 
 class ConnectionRequest(BaseModel):
     target_user_id: str
