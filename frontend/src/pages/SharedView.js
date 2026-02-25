@@ -331,6 +331,7 @@ export default function SharedView() {
         {(() => {
           const pureMech = pairReading?.sections?.find(s => s.id === 'pure_mechanics');
           const coreMech = pairReading?.sections?.find(s => s.id === 'core_mechanics');
+          // Fall back to flat invite report structure for older invites
           const personA = pureMech?.person_a;
           const personB = pureMech?.person_b;
           const traitsA = coreMech?.person_a?.traits || [];
