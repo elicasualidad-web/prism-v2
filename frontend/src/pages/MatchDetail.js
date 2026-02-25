@@ -442,32 +442,12 @@ function PairSection({ section, index, stressMode, nameA, nameB }) {
 
       case 'attachment':
         return (
-          <div className="space-y-6">
-            {section.headline && (
-              <p className="text-base font-light text-[#2D2A26]" style={{ fontFamily: "'Playfair Display', serif" }}>{section.headline}</p>
-            )}
-            <TriLane
-              nameA={nameA} nameB={nameB}
-              leftContent={
-                <div>
-                  <span className="inline-block text-[8px] font-mono px-2 py-0.5 rounded-full border border-[#EAE5DD] text-[#5C5852] mb-3">{section.person_a?.style}</span>
-                  <TraitList items={section.person_a?.traits} color={COLOR_A} />
-                </div>
-              }
-              centerContent={
-                (section.friction || section.direction) ? (
-                  <CenterCard label="The pattern" accent={accent}>
-                    {section.friction && <p className="text-sm text-[#2D2A26] leading-relaxed mb-2">{section.friction}</p>}
-                    {section.direction && <p className="text-sm text-[#5C5852] italic leading-relaxed">{section.direction}</p>}
-                  </CenterCard>
-                ) : null
-              }
-              rightContent={
-                <div>
-                  <span className="inline-block text-[8px] font-mono px-2 py-0.5 rounded-full border border-[#EAE5DD] text-[#5C5852] mb-3 md:ml-auto md:block md:text-right">{section.person_b?.style}</span>
-                  <TraitList items={section.person_b?.traits} color={COLOR_B} />
-                </div>
-              }
+          <div className="space-y-5">
+            {section.headline && <p className="text-base font-light text-[#2D2A26]" style={{ fontFamily: "'Playfair Display', serif" }}>{section.headline}</p>}
+            <TriLane nameA={nameA} nameB={nameB}
+              leftContent={<div className="space-y-2"><span className="inline-block text-[9px] font-mono px-2.5 py-1 rounded-full border border-[#EAE5DD] text-[#5C5852]">{section.person_a?.style}</span><ChipList items={section.person_a?.traits} color={COLOR_A} /></div>}
+              centerContent={(section.friction||section.direction)?<CenterCard label="The pattern" accent={accent}>{section.friction&&<p className="text-sm text-[#2D2A26] mb-1.5">{section.friction}</p>}{section.direction&&<p className="text-sm text-[#5C5852] italic">{section.direction}</p>}</CenterCard>:null}
+              rightContent={<div className="space-y-2 md:text-right"><span className="inline-block text-[9px] font-mono px-2.5 py-1 rounded-full border border-[#EAE5DD] text-[#5C5852]">{section.person_b?.style}</span><div className="flex flex-wrap gap-1.5 md:justify-end">{section.person_b?.traits?.map((t,i)=><Chip key={i} text={t} color={COLOR_B}/>)}</div></div>}
             />
             <CalcNote calc={section.calc} />
           </div>
@@ -476,16 +456,16 @@ function PairSection({ section, index, stressMode, nameA, nameB }) {
       case 'power':
         return (
           <div className="space-y-5">
-            {section.setup && (
-              <p className="text-base font-medium text-[#2D2A26] leading-relaxed">{section.setup}</p>
-            )}
+            {section.setup && <p className="text-base font-medium text-[#2D2A26]">{section.setup}</p>}
             <div className="grid md:grid-cols-2 gap-4">
-              <CenterCard label="Works when" accent="#2D9B2D">
-                <p className="text-sm text-[#2D2A26] leading-relaxed">{section.works_when}</p>
-              </CenterCard>
-              <CenterCard label="Breaks when" accent="#E40303">
-                <p className="text-sm text-[#2D2A26] leading-relaxed">{section.breaks_when}</p>
-              </CenterCard>
+              <div className="rounded-2xl p-5 border border-[#2D9B2D]/25 bg-[#2D9B2D]/[0.03]">
+                <div className="flex items-center gap-2 mb-3"><span className="w-2 h-2 rounded-full bg-[#2D9B2D]"/><p className="text-[8px] font-mono uppercase tracking-wider text-[#2D9B2D]">Works when</p></div>
+                <p className="text-sm text-[#2D2A26]">{section.works_when}</p>
+              </div>
+              <div className="rounded-2xl p-5 border border-[#E40303]/15 bg-[#E40303]/[0.03]">
+                <div className="flex items-center gap-2 mb-3"><span className="w-2 h-2 rounded-full bg-[#E40303]"/><p className="text-[8px] font-mono uppercase tracking-wider text-[#E40303]">Breaks when</p></div>
+                <p className="text-sm text-[#2D2A26]">{section.breaks_when}</p>
+              </div>
             </div>
             <CalcNote calc={section.calc} />
           </div>
@@ -493,39 +473,33 @@ function PairSection({ section, index, stressMode, nameA, nameB }) {
 
       case 'where_works':
         return (
-          <div className="space-y-5">
-            <div className="space-y-2">
+          <div className="space-y-4">
+            <div className="flex flex-wrap gap-2">
               {section.items?.map((item, i) => (
-                <div key={i} className="flex items-start gap-3">
-                  <span className="text-[8px] font-mono text-[#2D9B2D] mt-1.5 flex-shrink-0">{String(i + 1).padStart(2, '0')}</span>
-                  <p className="text-sm text-[#2D2A26] leading-relaxed">{item}</p>
+                <div key={i} className="flex items-start gap-2 bg-[#F6F3ED] border border-[#EAE5DD] rounded-xl px-3 py-2 flex-1 min-w-[180px]">
+                  <span className="text-[8px] font-mono text-[#2D9B2D] flex-shrink-0 mt-0.5">{String(i+1).padStart(2,'0')}</span>
+                  <p className="text-[11px] text-[#2D2A26] leading-snug">{item}</p>
                 </div>
               ))}
             </div>
-            {section.condition && (
-              <blockquote className="border-l-2 pl-5 border-[#2D9B2D]/30">
-                <p className="text-sm text-[#5C5852] italic leading-relaxed">{section.condition}</p>
-              </blockquote>
-            )}
+            {section.condition && <blockquote className="border-l-2 pl-4 border-[#2D9B2D]/40"><p className="text-sm text-[#5C5852] italic">{section.condition}</p></blockquote>}
             <CalcNote calc={section.calc} />
           </div>
         );
 
       case 'biggest_risk':
         return (
-          <div className="space-y-5">
-            <div className="space-y-2">
+          <div className="space-y-4">
+            <div className="flex flex-wrap gap-2">
               {section.risks?.map((risk, i) => (
-                <div key={i} className="flex items-start gap-3">
-                  <span className="w-1 h-1 rounded-full bg-[#E40303]/40 mt-2 flex-shrink-0" />
-                  <p className="text-sm text-[#2D2A26] leading-relaxed">{risk}</p>
+                <div key={i} className="flex items-start gap-2 bg-[#E40303]/[0.04] border border-[#E40303]/15 rounded-xl px-3 py-2 flex-1 min-w-[180px]">
+                  <span className="w-1 h-1 rounded-full bg-[#E40303]/50 mt-1.5 flex-shrink-0"/>
+                  <p className="text-[11px] text-[#2D2A26] leading-snug">{risk}</p>
                 </div>
               ))}
             </div>
             {section.core_risk && section.core_risk !== section.risks?.[0] && (
-              <blockquote className="border-l-2 pl-5" style={{ borderColor: '#E40303' + '40' }}>
-                <p className="text-sm text-[#2D2A26] italic leading-relaxed">{section.core_risk}</p>
-              </blockquote>
+              <blockquote className="border-l-2 pl-4 border-[#E40303]/30"><p className="text-sm text-[#2D2A26] italic">{section.core_risk}</p></blockquote>
             )}
             <CalcNote calc={section.calc} />
           </div>
