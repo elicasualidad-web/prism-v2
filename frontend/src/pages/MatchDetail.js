@@ -903,6 +903,7 @@ export default function MatchDetail() {
               name={tu.display_name} picture={tu.picture}
               planets={data.target_chart?.planets} lagna={data.target_chart?.lagna_sign}
               birthDisplay={theirModes?.birth_display}
+              currentCity={theirModes?.city}
               color={COLOR_B} align="right"
             />
           </div>
