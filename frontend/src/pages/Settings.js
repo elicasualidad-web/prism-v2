@@ -87,6 +87,7 @@ export default function Settings() {
         bio,
         interests,
         language: lang,
+        city: currentCity,
       };
       // Only include username if changed and allowed
       if (username !== (user?.username || '') && canChangeUsername) {
