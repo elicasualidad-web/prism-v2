@@ -841,9 +841,24 @@ export default function MatchDetail() {
           <div>
             <FusionSignature indices={indices} mode={modeTab} />
 
-            {/* Dynamic card — pushed down with mt-8 */}
+            {/* Mode toggle — between signature and dynamic card */}
+            <div className="mt-6 flex justify-center">
+              <div className="inline-flex rounded-xl border border-[#EAE5DD] overflow-hidden bg-[#FAF8F4] p-0.5 gap-0.5">
+                {Object.entries(MODE_META).map(([mode, c]) => (
+                  <button key={mode} onClick={() => setModeTab(mode)}
+                    className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-[11px] font-medium transition-all duration-300 focus:outline-none"
+                    style={modeTab === mode
+                      ? { backgroundColor: c.color, color: '#FAF8F4' }
+                      : { color: '#5C5852' }}>
+                    <span className="text-sm">{c.emoji}</span>
+                    {c.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Dynamic card */}
             {matchType && (() => {
-              // Collect all match types left→right: primary, secondary, tertiary
               const allTypes = [
                 { key: matchTypeKey, display: matchType, primary: true },
                 data.secondary_display && { key: match.secondary_match_type, display: data.secondary_display, primary: false },
@@ -851,8 +866,7 @@ export default function MatchDetail() {
               ].filter(Boolean);
 
               return (
-                <div className="mt-8 rounded-2xl border border-[#EAE5DD] bg-[#FAF8F4] px-5 py-4 space-y-3">
-                  {/* Match types — sorted left to right */}
+                <div className="mt-3 rounded-2xl border border-[#EAE5DD] bg-[#FAF8F4] px-5 py-4 space-y-3">
                   <div className="flex flex-wrap gap-2">
                     {allTypes.map(mt => (
                       <div key={mt.key} className="flex items-center gap-1.5 px-3 py-1.5 rounded-full"
@@ -864,21 +878,15 @@ export default function MatchDetail() {
                       </div>
                     ))}
                   </div>
-
-                  {/* Feels like — larger, more prominent */}
                   {matchInfo.feels_like && (
                     <p className="text-sm font-medium text-[#2D2A26]"
                       style={{ fontFamily: "'Playfair Display', serif" }}>
                       {matchInfo.feels_like}
                     </p>
                   )}
-
-                  {/* Description */}
                   {matchInfo.description && (
                     <p className="text-[11px] text-[#5C5852] leading-relaxed">{matchInfo.description}</p>
                   )}
-
-                  {/* Ease / Growth / Stability meters */}
                   {matchInfo.meters && (
                     <div className="grid grid-cols-3 gap-2.5 pt-2.5 border-t border-[#EAE5DD]">
                       {Object.entries(matchInfo.meters).map(([k, v]) => (
