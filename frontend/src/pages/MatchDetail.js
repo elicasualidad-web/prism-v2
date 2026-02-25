@@ -520,7 +520,7 @@ const VEDIC_TOOLTIP = {
     reads: 'High = frictionless social rhythm. Low = different social pacing. Gap = requires calibration, not incompatibility.',
   },
   build: {
-    title: 'Collaboration Index',
+    title: 'Collab',
     what: 'Measures structural alignment, execution compatibility, and shared work orientation. How well two systems build toward something together.',
     planets: 'Saturn (structure & discipline) · Mercury (precision & clarity) · Mars (execution drive & pace)',
     reads: 'High = strong co-creation potential. Low = different working styles. Gap = authority friction or pace mismatch.',
