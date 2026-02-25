@@ -494,9 +494,9 @@ function PairSection({ section, index, stressMode, nameA, nameB }) {
 
 // ─── Match Mode Profiles ───────────────────────────────────────────────────────
 const MODE_META = {
-  closeness:  { label: 'Closeness',  emoji: '❤️', color: '#E40303', pillarKey: 'intimacy_index',      desc: 'How each person bonds intimately' },
+  closeness:  { label: 'Intimacy',  emoji: '❤️', color: '#E40303', pillarKey: 'intimacy_index',      desc: 'How each person bonds intimately' },
   friendship: { label: 'Friendship', emoji: '🤝', color: '#1E7FCB', pillarKey: 'friendship_index',    desc: 'How each person shows up as a friend' },
-  build:      { label: 'Build',      emoji: '🛠', color: '#2D9B2D', pillarKey: 'collaboration_index', desc: 'How each person works and creates' },
+  build:      { label: 'Collab',    emoji: '🛠', color: '#2D9B2D', pillarKey: 'collaboration_index', desc: 'How each person works and creates' },
 };
 
 const MODE_FIELD_LABELS = {
