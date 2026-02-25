@@ -668,7 +668,7 @@ function MatchModeProfiles({ myModes, theirModes, nameA, nameB, pictureA, pictur
     <section className="border-b border-[#EAE5DD] py-8 transition-all duration-500"
       style={{ background: `radial-gradient(ellipse at 50% -20%, ${meta.color}08 0%, transparent 65%)` }}>
 
-      {/* Side-by-side profiles — FIRST */}
+      {/* Side-by-side profiles — FIRST, no toggle here (toggle is in hero center) */}
       <div className="grid md:grid-cols-[1fr_1px_1fr] gap-8 items-start mb-6">
         <ModeProfilePanel
           name={nameA}
