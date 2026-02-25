@@ -844,7 +844,7 @@ export default function MatchDetail() {
               color={COLOR_A} align="left"
             />
             {/* Center: score comparison + mode desc + toggle */}
-            <div>
+            <div className="flex flex-col items-center text-center">
               {(() => {
                 const meta = MODE_META[modeTab];
                 const myScore = data.my_pillars?.[meta.pillarKey] || 0;
