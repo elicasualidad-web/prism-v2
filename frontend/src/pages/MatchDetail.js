@@ -993,6 +993,34 @@ export default function MatchDetail() {
                   {matchInfo.description && (
                     <p className="text-[11px] text-[#5C5852] leading-relaxed">{matchInfo.description}</p>
                   )}
+                  {/* One directive — CTA */}
+                  {(() => {
+                    const fr = indices?.friction || 0, at = indices?.attraction || 0;
+                    const st = indices?.stability || 0, re = indices?.resilience || 0;
+                    const move =
+                      fr > 60 ? 'Name the real issue — don\'t manage around it.' :
+                      at > 70 && st < 50 ? 'Build shared context — the pull is real, the ground needs work.' :
+                      st > 70 && indices?.charge < 40 ? 'Add deliberate novelty — the ground is solid, add some spark.' :
+                      re > 60 ? 'Lean into difficulty — you repair unusually well.' :
+                      'Stay consistent — this dynamic rewards showing up.';
+                    return (
+                      <div className="border-t border-[#EAE5DD] pt-3 flex items-start gap-2">
+                        <div className="flex-1">
+                          <p className="text-[7px] font-mono uppercase tracking-wider text-[#8C8882] mb-1">If you do one thing</p>
+                          <p className="text-[11px] font-medium text-[#2D2A26] italic leading-relaxed">{move}</p>
+                        </div>
+                        {/* Compact stress toggle */}
+                        <button onClick={() => setStressMode(!stressMode)}
+                          className="flex-shrink-0 flex items-center gap-1 px-2 py-1 rounded-lg text-[8px] font-mono transition-all border"
+                          style={stressMode
+                            ? { backgroundColor: '#FF5A00', color: '#FAF8F4', borderColor: '#FF5A00' }
+                            : { color: '#8C8882', borderColor: '#EAE5DD' }}>
+                          <Zap className="w-2.5 h-2.5" strokeWidth={2} />
+                          {stressMode ? 'Stress' : 'Base'}
+                        </button>
+                      </div>
+                    );
+                  })()}
                   {matchInfo.meters && (
                     <div className="grid grid-cols-3 gap-2.5 pt-2.5 border-t border-[#EAE5DD]">
                       {[
