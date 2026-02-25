@@ -64,6 +64,7 @@ export const api = {
   getTargetModes: (userId) => request(`/profile/modes/${userId}`),
   updateProfileMode: (mode, data) => request(`/profile/modes/${mode}`, { method: 'PUT', body: JSON.stringify(data) }),
   setActiveMode: (mode) => request('/profile/active-mode', { method: 'PUT', body: JSON.stringify({ mode }) }),
+  saveOnboardingMeta: (data) => request('/profile/onboarding-meta', { method: 'PUT', body: JSON.stringify(data) }),
   acceptConnection: (connId) => request(`/connections/${connId}/accept`, { method: 'POST' }),
   declineConnection: (connId) => request(`/connections/${connId}/decline`, { method: 'POST' }),
   cancelConnection: (connId) => request(`/connections/${connId}/cancel`, { method: 'DELETE' }),
