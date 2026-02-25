@@ -147,11 +147,12 @@ function PersonProfile({ name, picture, planets, lagna, birthDisplay, currentCit
           </div>
         )}
 
-        {/* Birth date + time */}
-        {(birthDate || birthTime) && (
-          <div className={`flex gap-2 text-[9px] font-mono text-[#8C8882] ${isRight ? 'justify-end' : ''}`}>
+        {/* Birth date · time · Born in city */}
+        {(birthDate || birthTime || birthCity) && (
+          <div className={`flex flex-wrap gap-2 text-[9px] font-mono text-[#8C8882] ${isRight ? 'justify-end' : ''}`}>
             {birthDate && <span>{(() => { try { return new Date(birthDate + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); } catch { return birthDate; } })()}</span>}
             {birthTime && <span>{birthTime}</span>}
+            {birthCity && <span>Born in {birthCity}</span>}
           </div>
         )}
       </div>
