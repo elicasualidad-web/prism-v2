@@ -59,6 +59,7 @@ export const api = {
   clearReadingCache: () => request('/profile/reading', { method: 'DELETE' }),
   getProfileChart: () => request('/profile/chart'),
   getProfileModes: () => request('/profile/modes'),
+  getTargetModes: (userId) => request(`/profile/modes/${userId}`),
   updateProfileMode: (mode, data) => request(`/profile/modes/${mode}`, { method: 'PUT', body: JSON.stringify(data) }),
   setActiveMode: (mode) => request('/profile/active-mode', { method: 'PUT', body: JSON.stringify({ mode }) }),
   acceptConnection: (connId) => request(`/connections/${connId}/accept`, { method: 'POST' }),
