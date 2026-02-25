@@ -313,7 +313,8 @@ function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onAct
   );
 }
 
-
+// ── Tile config: color + icon per section ────────────────────────────────────
+const TILE_CONFIG = {
   cognitive:      { color: '#6A00FF', icon: Brain,         label: 'Cognitive Style' },
   emotional:      { color: '#E10098', icon: Heart,         label: 'Emotional Structure' },
   attachment:     { color: '#F59E0B', icon: Link2,         label: 'Attachment Profile' },
