@@ -5,7 +5,7 @@ import ArchetypeSymbol from '../components/ArchetypeSymbol';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
-import { ArrowRight, Shield, Trash2, CheckCircle, MapPin, ChevronDown, ChevronUp } from 'lucide-react';
+import { ArrowRight, Shield, Trash2, CheckCircle, MapPin, ChevronDown, ChevronUp, Heart, Users, Layers, Zap, ZapOff } from 'lucide-react';
 import LocationPicker from '../components/LocationPicker';
 import LanguagePicker from '../components/LanguagePicker';
 import { useI18n } from '../contexts/I18nContext';
@@ -13,7 +13,6 @@ import { useI18n } from '../contexts/I18nContext';
 const API = process.env.REACT_APP_BACKEND_URL;
 
 // ── Mode config (inline for SharedView) ──────────────────────────────────────
-import { Heart, Users, Layers, Zap, ZapOff } from 'lucide-react';
 
 const SV_MODE_META = {
   closeness:  { label: 'Intimacy',  Icon: Heart,  color: '#E40303', pillarKey: 'intimacy_index',      desc: 'How each person bonds intimately' },
