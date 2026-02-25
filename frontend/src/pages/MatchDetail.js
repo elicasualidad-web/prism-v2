@@ -635,7 +635,7 @@ function ModeProfilePanel({ name, picture, modeData, pillarScore, color, align =
         </div>
       </div>
 
-      {/* Mode description or empty CTA */}
+      {/* Mode description or structured placeholder */}
       {m.description ? (
         <p className="text-sm text-[#2D2A26] leading-relaxed">{m.description}</p>
       ) : isMe ? (
@@ -650,9 +650,20 @@ function ModeProfilePanel({ name, picture, modeData, pillarScore, color, align =
           </a>
         </div>
       ) : (
-        <p className="text-sm text-[#8C8882] italic">
-          {name?.split(' ')[0]} hasn't filled their {m.mode_type} profile yet.
-        </p>
+        /* Silhouette placeholder — structured, not dead text */
+        <div className="w-full space-y-2 opacity-50">
+          <div className="h-2 rounded-full bg-[#EAE5DD] w-full" />
+          <div className="h-2 rounded-full bg-[#EAE5DD] w-4/5" />
+          <div className="h-2 rounded-full bg-[#EAE5DD] w-3/5" />
+          <div className={`flex gap-1.5 mt-2 flex-wrap ${isRight ? 'justify-end' : ''}`}>
+            {[72, 56, 84].map((w, i) => (
+              <div key={i} className="h-5 rounded-full bg-[#EAE5DD]" style={{ width: w }} />
+            ))}
+          </div>
+          <p className="text-[9px] font-mono text-[#8C8882] mt-1 italic">
+            {name?.split(' ')[0]}'s {m.mode_type} profile not yet filled
+          </p>
+        </div>
       )}
 
       {/* Mode field chips */}
