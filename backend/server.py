@@ -540,7 +540,23 @@ async def update_profile(data: ProfileUpdate, user=Depends(get_current_user)):
     updated = await db.users.find_one({"user_id": user["user_id"]}, {"_id": 0})
     return updated
 
-@api_router.get("/profile/birth")
+@api_router.put("/profile/onboarding-meta")
+async def save_onboarding_meta(request: Request, user=Depends(get_current_user)):
+    """Save extended onboarding metadata: relational baseline, temporal calibration, intent, visibility."""
+    body = await request.json()
+    allowed = [
+        'relational_baseline', 'temporal_calibration',
+        'intent_primary', 'intent_secondary',
+        'visibility', 'matching_mode', 'preview_enabled',
+        'time_accuracy', 'before_sunrise',
+    ]
+    update = {k: v for k, v in body.items() if k in allowed}
+    if update:
+        await db.users.update_one({'user_id': user['user_id']}, {'$set': update})
+    return {'status': 'ok'}
+
+
+
 async def get_birth_data_display(user=Depends(get_current_user)):
     """Return decrypted birth info for display in settings."""
     uid = user["user_id"]
