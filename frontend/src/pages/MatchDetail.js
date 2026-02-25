@@ -109,12 +109,12 @@ function PersonProfile({ name, picture, planets, lagna, birthDisplay, color, ali
   const birthDate = birthDisplay?.date || '';
   const birthTime = birthDisplay?.time || '';
 
+  // Show exactly 3 zodiac cols: Sun, Moon, City (matches reference screenshot)
   const zodiacCols = [
     sunSign  && { val: sunSign,   label: 'Sun' },
     moonSign && { val: moonSign,  label: 'Moon' },
-    risingSign && { val: risingSign, label: 'Rising' },
-    !risingSign && city && { val: city, label: 'Location' },
-  ].filter(Boolean).slice(0, 3);
+    (city || risingSign) && { val: city || risingSign, label: city ? 'Location' : 'Rising' },
+  ].filter(Boolean);
 
   return (
     <div className={`flex ${isRight ? 'flex-row-reverse' : 'flex-row'} items-start gap-5`}>
