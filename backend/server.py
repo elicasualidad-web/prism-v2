@@ -3287,7 +3287,15 @@ async def get_user_profile_modes(user_id: str, user=Depends(get_current_user)):
             "description": m.get("description", ""),
             **{k: m.get(k, "") for k in MODE_FIELDS.get(mt, []) if k != "visibility"},
         }
-    return {"modes": modes}
+    # Include birth display info for the target user
+    birth_data = await db.birth_data.find_one({"user_id": user_id}, {"_id": 0})
+    bd = decrypt_birth_data(birth_data) if birth_data else {}
+    birth_display = {
+        "date": bd.get("birth_date", ""),
+        "time": bd.get("birth_time", ""),
+        "city": bd.get("city", ""),
+    }
+    return {"modes": modes, "birth_display": birth_display}
 
 
 @api_router.put("/profile/modes/{mode_type}")
