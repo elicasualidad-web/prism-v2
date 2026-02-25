@@ -514,7 +514,7 @@ const VEDIC_TOOLTIP = {
     reads: 'High = natural depth and pull. Low = surface-level connection. Gap between two = pacing mismatch in how quickly each opens.',
   },
   friendship: {
-    title: 'Friendship Index',
+    title: 'Friendship',
     what: 'Measures social harmony, shared values alignment, and ease of platonic connection. How naturally two people move through the same social field.',
     planets: 'Jupiter (shared meaning & expansion) · Mercury (communication resonance) · Sun (directional alignment)',
     reads: 'High = frictionless social rhythm. Low = different social pacing. Gap = requires calibration, not incompatibility.',
