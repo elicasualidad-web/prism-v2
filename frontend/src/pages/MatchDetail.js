@@ -807,6 +807,7 @@ export default function MatchDetail() {
           myPillars={data.my_pillars} theirPillars={data.target_pillars}
           modeTab={modeTab} setModeTab={setModeTab}
           myDominant={myDominant} theirDominant={theirDominant}
+          pairReading={pairReading}
         />
 
         {/* ── Signal Strip ── */}
