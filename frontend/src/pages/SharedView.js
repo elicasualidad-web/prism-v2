@@ -218,6 +218,8 @@ const SV_SIGNAL_DESCS = {
     power_imbalance:       { what: 'Equity of authority and influence between the two.',    planets: 'Sun · Saturn · Jupiter' },
   },
 };
+
+export default function SharedView() {
   const { shareId } = useParams();
   const [searchParams] = useSearchParams();
   const { login } = useAuth();
