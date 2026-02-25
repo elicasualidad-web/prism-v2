@@ -58,8 +58,21 @@ export default function Settings() {
       setPrimaryMode(user.primary_mode || 'intimacy');
       setExposureLevel(user.exposure_level || 'dynamics');
       setBio(user.bio || '');
+      setCurrentCity(user.city || '');
       setInterests(user.interests || []);
       setPhotos(user.photos || []);
+    }
+    // Load birth data for display/editing
+    api.getBirthData().then(bd => {
+      if (bd) {
+        setBirthDate(bd.birth_date || '');
+        setBirthTime(bd.birth_time || '');
+        setBirthCity(bd.city || '');
+        if (bd.latitude && bd.longitude) {
+          setBirthLocation({ city: bd.city, latitude: bd.latitude, longitude: bd.longitude, timezone: bd.timezone });
+        }
+      }
+    }).catch(() => {});
     }
     api.getBlockedUsers().then(setBlockedUsers).catch(() => {});
   }, [user]);
