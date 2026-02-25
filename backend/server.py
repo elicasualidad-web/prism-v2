@@ -3238,7 +3238,91 @@ async def clear_reading_cache(user=Depends(get_current_user)):
     return {"ok": True}
 
 
-@api_router.get("/profile/chart")
+# ─── PROFILE MODES (Closeness / Friendship / Build) ──────────────────────────
+
+PROFILE_MODES = ['closeness', 'friendship', 'build']
+
+MODE_FIELDS = {
+    'closeness': ['description', 'attachment_note', 'intimacy_pace', 'emotional_needs', 'visibility'],
+    'friendship': ['description', 'social_battery', 'hang_frequency', 'texting_rhythm', 'humor_tone', 'group_preference'],
+    'build': ['description', 'leadership_style', 'structure_preference', 'collaboration_type', 'decision_speed', 'feedback_style'],
+}
+
+@api_router.get("/profile/modes")
+async def get_profile_modes(user=Depends(get_current_user)):
+    """Return all 3 mode profiles + unlock status + birth display info."""
+    uid = user["user_id"]
+
+    # Unlock logic
+    conn_count = await db.connections.count_documents({
+        "$or": [{"user_id": uid}, {"target_user_id": uid}], "status": "accepted"
+    })
+    birth_data = await db.birth_data.find_one({"user_id": uid}, {"_id": 0})
+    bd = decrypt_birth_data(birth_data) if birth_data else {}
+    has_full_profile = bool(user.get("bio") and bd.get("birth_time") and (bd.get("city") or bd.get("latitude")))
+
+    unlocked = {
+        "friendship": True,
+        "closeness": conn_count >= 1,
+        "build": has_full_profile,
+    }
+
+    # Fetch stored mode docs
+    modes = {}
+    for mt in PROFILE_MODES:
+        m = await db.profile_modes.find_one({"user_id": uid, "mode_type": mt}, {"_id": 0})
+        modes[mt] = m or {"mode_type": mt, "description": ""}
+        modes[mt]["is_unlocked"] = unlocked[mt]
+
+    # Birth display info (safe, formatted)
+    birth_display = {}
+    if bd:
+        birth_display = {
+            "date": bd.get("birth_date", ""),
+            "time": bd.get("birth_time", ""),
+            "city": bd.get("city", ""),
+        }
+
+    return {
+        "modes": modes,
+        "active_mode": user.get("active_mode", "friendship"),
+        "birth_display": birth_display,
+        "bio": user.get("bio", ""),
+        "city": user.get("city", birth_display.get("city", "")),
+    }
+
+
+@api_router.put("/profile/modes/{mode_type}")
+async def update_profile_mode(mode_type: str, request: Request, user=Depends(get_current_user)):
+    """Update a specific mode profile."""
+    if mode_type not in PROFILE_MODES:
+        raise HTTPException(status_code=400, detail="Invalid mode type")
+    body = await request.json()
+    allowed = MODE_FIELDS.get(mode_type, [])
+    clean = {k: v for k, v in body.items() if k in allowed and isinstance(v, str)}
+    if not clean:
+        return {"status": "no-op"}
+    await db.profile_modes.update_one(
+        {"user_id": user["user_id"], "mode_type": mode_type},
+        {"$set": {**clean, "user_id": user["user_id"], "mode_type": mode_type,
+                  "updated_at": datetime.now(timezone.utc).isoformat()}},
+        upsert=True,
+    )
+    return {"status": "ok"}
+
+
+@api_router.put("/profile/active-mode")
+async def set_active_profile_mode(request: Request, user=Depends(get_current_user)):
+    """Set the user's active profile mode (used in Discovery)."""
+    body = await request.json()
+    mode = body.get("mode")
+    if mode not in PROFILE_MODES:
+        raise HTTPException(status_code=400, detail="Invalid mode")
+    await db.users.update_one({"user_id": user["user_id"]}, {"$set": {"active_mode": mode}})
+    return {"status": "ok", "active_mode": mode}
+
+
+
 async def get_profile_chart(user=Depends(get_current_user)):
     """Return user's D1 natal chart with Jyotish interpretations."""
     uid = user["user_id"]
