@@ -382,24 +382,28 @@ function PairSection({ section, index, stressMode, nameA, nameB }) {
 
       case 'core_mechanics':
         return (
-          <div className="space-y-6">
+          <div className="space-y-5">
             <TriLane
               nameA={nameA} nameB={nameB}
-              leftContent={<TraitList items={section.person_a?.traits} color={COLOR_A} />}
+              leftContent={<ChipList items={section.person_a?.traits} color={COLOR_A} />}
               centerContent={
                 section.dynamic ? (
                   <CenterCard label={section.dynamic.headline} dark>
-                    <div className="space-y-3">
-                      <div className="space-y-1.5">
-                        <p className="text-[10px] text-[#FAF8F4]/50 font-mono">{nameA} — <span className="text-[#FAF8F4]/80">{section.dynamic.a_wants}</span></p>
-                        <p className="text-[10px] text-[#FAF8F4]/50 font-mono">{nameB} — <span className="text-[#FAF8F4]/80">{section.dynamic.b_wants}</span></p>
+                    <div className="space-y-2.5">
+                      <div className="flex gap-2 items-start">
+                        <span className="text-[8px] font-mono text-[#FAF8F4]/40 flex-shrink-0 mt-0.5">{nameA}</span>
+                        <p className="text-[10px] text-[#FAF8F4]/75 leading-relaxed">{section.dynamic.a_wants}</p>
                       </div>
-                      <p className="text-[11px] text-[#FAF8F4]/40 italic border-t border-[#FAF8F4]/10 pt-3 leading-relaxed">{section.dynamic.consequence}</p>
+                      <div className="flex gap-2 items-start">
+                        <span className="text-[8px] font-mono text-[#FAF8F4]/40 flex-shrink-0 mt-0.5">{nameB}</span>
+                        <p className="text-[10px] text-[#FAF8F4]/75 leading-relaxed">{section.dynamic.b_wants}</p>
+                      </div>
+                      <p className="text-[10px] text-[#FAF8F4]/40 italic border-t border-[#FAF8F4]/10 pt-2">{section.dynamic.consequence}</p>
                     </div>
                   </CenterCard>
                 ) : null
               }
-              rightContent={<TraitList items={section.person_b?.traits} color={COLOR_B} />}
+              rightContent={<ChipList items={section.person_b?.traits} color={COLOR_B} />}
             />
             <CalcNote calc={section.calc} />
           </div>
