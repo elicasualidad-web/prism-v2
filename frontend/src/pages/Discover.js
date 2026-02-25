@@ -28,7 +28,12 @@ export default function Discover() {
   const navigate = useNavigate();
   const [matches, setMatches] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [lensKey, setLensKey] = useState(REVERSE_MAP[user?.primary_mode] || 'closeness');
+  const [lensKey, setLensKey] = useState(() => {
+    // Use active_mode from user (set on dashboard) if available
+    const saved = user?.active_mode;
+    if (saved && REVERSE_MAP[saved] === undefined && MODE_MAP[saved]) return saved;
+    return REVERSE_MAP[user?.primary_mode] || REVERSE_MAP[user?.active_mode] || 'closeness';
+  });
   const [city, setCity] = useState('');
   const [minScore, setMinScore] = useState([0]);
   const [sortBy, setSortBy] = useState('overall');
