@@ -2899,7 +2899,85 @@ async def invite_ghost(deck_id: str, member_id: str, user=Depends(get_current_us
     })
     return {"ok": True, "invite_id": invite_id}
 
-@api_router.get("/invite/{invite_id}")
+@api_router.post("/admin/migrate-invites")
+async def migrate_invites_pair_reading(request: Request):
+    """One-time migration: add pair_reading to existing invites that lack it."""
+    # Lightweight auth check via admin secret
+    body = await request.json()
+    if body.get("secret") != os.environ.get("ANALYTICS_SECRET", ""):
+        raise HTTPException(status_code=403, detail="Forbidden")
+
+    PLANETS_LIST = ["Sun","Moon","Mars","Mercury","Jupiter","Venus","Saturn","Rahu","Ketu"]
+    updated = 0
+    skipped = 0
+    errors = 0
+
+    async for invite in db.invites.find({"status": "pending"}, {"_id": 0}):
+        report = invite.get("report") or {}
+        if report.get("pair_reading"):
+            skipped += 1
+            continue  # already has pair_reading
+
+        try:
+            inviter_id = invite.get("inviter_id", "")
+            member_id  = invite.get("member_id", "")
+            deck_id    = invite.get("deck_id", "")
+
+            # Get inviter forces
+            fa_doc = await db.planetary_force_profiles.find_one({"user_id": inviter_id}, {"_id": 0}) or {}
+            fa_forces = {p: fa_doc.get(p, 50) for p in PLANETS_LIST}
+
+            # Get ghost forces from deck member or birth data
+            member = await db.deck_members.find_one({"deck_id": deck_id, "member_id": member_id}, {"_id": 0}) or {}
+            ghost_uid = member.get("user_id")
+            if ghost_uid:
+                fb_doc = await db.planetary_force_profiles.find_one({"user_id": ghost_uid}, {"_id": 0}) or {}
+                fb_forces = {p: fb_doc.get(p, 50) for p in PLANETS_LIST}
+            else:
+                # Ghost has birth data — try to compute
+                ghost_bd = member.get("birth_date") or ""
+                ghost_bt = member.get("birth_time") or "12:00"
+                ghost_tz = member.get("timezone") or "UTC"
+                ghost_lat = float(member.get("latitude") or 0)
+                ghost_lon = float(member.get("longitude") or 0)
+                if ghost_bd:
+                    try:
+                        prof = compute_full_profile(ghost_bd, ghost_bt, ghost_tz, ghost_lat, ghost_lon)
+                        fb_forces = {p: prof["forces"].get(p, 50) for p in PLANETS_LIST}
+                    except Exception:
+                        fb_forces = {p: 50 for p in PLANETS_LIST}
+                else:
+                    fb_forces = {p: 50 for p in PLANETS_LIST}
+
+            att_a = (report.get("attachment_a") or {}).get("raw", "secure_leaning")
+            att_b = (report.get("attachment_b") or {}).get("raw", "secure_leaning")
+            loop_type = report.get("loop_type", "high_harmony")
+            honest = report.get("honest_truth", "")
+            pi = report.get("power_balance", 0)
+            tagline = report.get("tagline", "")
+            name_a = invite.get("inviter_name", "").split()[0]
+            name_b = invite.get("ghost_name", "")
+
+            pr = _render_pair_reading(
+                name_a=name_a, name_b=name_b,
+                forces_a=fa_forces, forces_b=fb_forces,
+                attachment_a=att_a, attachment_b=att_b,
+                loop_type=loop_type, what_strengthens=[], what_weakens=[],
+                honest_truth=honest, power_balance=pi,
+                match_tagline=tagline, variation=0,
+            )
+            await db.invites.update_one(
+                {"invite_id": invite["invite_id"]},
+                {"$set": {"report.pair_reading": pr}}
+            )
+            updated += 1
+        except Exception as e:
+            errors += 1
+
+    return {"updated": updated, "skipped": skipped, "errors": errors}
+
+
+
 async def get_invite(invite_id: str, lang: str = "en"):
     """Public endpoint — no auth. Returns invite data for the claim page."""
     invite = await db.invites.find_one({"invite_id": invite_id}, {"_id": 0})
