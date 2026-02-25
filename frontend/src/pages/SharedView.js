@@ -44,13 +44,15 @@ const SV_SIGNALS = {
   ],
 };
 const MODE_DIAMOND_SV = {
-  default: { color: '#8B5CF6', beamA: '#E40303', beamB: '#8B5CF6', beamC: '#FF5A00', glowMult: 1.2 },
+  closeness:  { color: '#E40303', beamA: '#E40303', beamB: '#E10098', beamC: '#FF5A00', glowMult: 1.6 },
+  friendship: { color: '#1E7FCB', beamA: '#1E7FCB', beamB: '#4ADE80', beamC: '#2E5BFF', glowMult: 1.0 },
+  build:      { color: '#2D9B2D', beamA: '#2D9B2D', beamB: '#FFD400', beamC: '#00C2D1', glowMult: 1.2 },
 };
-function FusionSignatureSV({ indices }) {
+function FusionSignatureSV({ indices, mode = 'closeness' }) {
   const at = indices?.attraction || 50, st = indices?.stability || 50;
   const fr = indices?.friction || 50, ch = indices?.charge || 40;
-  const mc = MODE_DIAMOND_SV.default;
-  const diamondColor = fr > 60 ? '#FF5A00' : at > 70 ? '#8B5CF6' : st > 65 ? '#4ADE80' : '#FAF8F4';
+  const mc = MODE_DIAMOND_SV[mode] || MODE_DIAMOND_SV.closeness;
+  const diamondColor = mc.color;
   const glowR = (2 + (ch / 100) * 4) * mc.glowMult;
   return (
     <svg viewBox="-4 -4 328 88" className="w-full" style={{ maxHeight: 84 }}>
