@@ -455,6 +455,29 @@ export default function Settings() {
           <p>Your raw birth data is encrypted at rest (AES-256) and never shared. Only derived behavioral intelligence is visible to others.</p>
         </div>
       </main>
+
+      {/* Location pickers */}
+      {showBirthPicker && (
+        <LocationPicker
+          value={birthLocation}
+          onChange={(loc) => {
+            setBirthLocation(loc);
+            setBirthCity(loc?.city || '');
+            setShowBirthPicker(false);
+          }}
+          onClose={() => setShowBirthPicker(false)}
+        />
+      )}
+      {showCurrentCityPicker && (
+        <LocationPicker
+          value={currentCity ? { city: currentCity } : null}
+          onChange={(loc) => {
+            setCurrentCity(loc?.city || '');
+            setShowCurrentCityPicker(false);
+          }}
+          onClose={() => setShowCurrentCityPicker(false)}
+        />
+      )}
     </div>
   );
 }
