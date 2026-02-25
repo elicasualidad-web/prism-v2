@@ -837,52 +837,65 @@ export default function MatchDetail() {
               color={COLOR_A} align="left"
             />
           {/* Fusion Signature (center) */}
-          <div className="space-y-4">
+          <div>
             <FusionSignature indices={indices} mode={modeTab} />
 
-            {/* Dynamic type explanation card — replaces the badge */}
-            {matchType && (
-              <div className="rounded-2xl border border-[#EAE5DD] bg-[#FAF8F4] px-4 py-3.5 space-y-2">
-                {/* Match type name + PRIMARY badge */}
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-center gap-1.5 flex-1 min-w-0">
-                    <ArchetypeSymbol type={matchTypeKey} size={12} />
-                    <p className="text-base font-medium text-[#2D2A26] leading-tight"
-                      style={{ fontFamily: "'Playfair Display', serif" }}>
-                      {matchType}
-                    </p>
-                  </div>
-                  <span className="text-[7px] font-mono uppercase tracking-widest text-[#8C8882] border border-[#EAE5DD] px-1.5 py-0.5 rounded-full flex-shrink-0 mt-0.5">Primary</span>
-                </div>
+            {/* Dynamic card — pushed down with mt-5, cleaned up */}
+            {matchType && (() => {
+              // Collect all match types left→right: primary, secondary, tertiary
+              const allTypes = [
+                { key: matchTypeKey, display: matchType, primary: true },
+                data.secondary_display && { key: match.secondary_match_type, display: data.secondary_display, primary: false },
+                data.tertiary_display  && { key: match.tertiary_match_type,  display: data.tertiary_display,  primary: false },
+              ].filter(Boolean);
 
-                {/* Feels like */}
-                {matchInfo.feels_like && (
-                  <p className="text-[11px] text-[#5C5852] italic leading-snug">{matchInfo.feels_like}</p>
-                )}
-
-                {/* Description */}
-                {matchInfo.description && (
-                  <p className="text-[10px] text-[#8C8882] leading-relaxed">{matchInfo.description}</p>
-                )}
-
-                {/* Ease / Growth / Stability meters */}
-                {matchInfo.meters && (
-                  <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[#EAE5DD]">
-                    {Object.entries(matchInfo.meters).map(([k, v]) => (
-                      <div key={k}>
-                        <div className="flex items-center justify-between mb-1">
-                          <span className="text-[7px] font-mono uppercase text-[#8C8882]">{k}</span>
-                          <span className="text-[8px] font-mono text-[#5C5852]">{v}</span>
-                        </div>
-                        <div className="h-1.5 bg-[#EAE5DD] rounded-full overflow-hidden">
-                          <div className="h-full bg-[#2D2A26] rounded-full" style={{ width: `${v}%` }} />
-                        </div>
+              return (
+                <div className="mt-5 rounded-2xl border border-[#EAE5DD] bg-[#FAF8F4] px-5 py-4 space-y-3">
+                  {/* Match types — sorted left to right */}
+                  <div className="flex flex-wrap gap-2">
+                    {allTypes.map(mt => (
+                      <div key={mt.key} className="flex items-center gap-1.5 px-3 py-1.5 rounded-full"
+                        style={mt.primary
+                          ? { background: '#2D2A26', color: '#FAF8F4' }
+                          : { border: '1px solid #EAE5DD', color: '#5C5852', background: '#F6F3ED' }}>
+                        <ArchetypeSymbol type={mt.key} size={11} color={mt.primary ? '#FAF8F4' : undefined} />
+                        <span className="text-[11px] font-medium">{mt.display}</span>
                       </div>
                     ))}
                   </div>
-                )}
-              </div>
-            )}
+
+                  {/* Feels like — larger, more prominent */}
+                  {matchInfo.feels_like && (
+                    <p className="text-sm font-medium text-[#2D2A26]"
+                      style={{ fontFamily: "'Playfair Display', serif" }}>
+                      {matchInfo.feels_like}
+                    </p>
+                  )}
+
+                  {/* Description */}
+                  {matchInfo.description && (
+                    <p className="text-[11px] text-[#5C5852] leading-relaxed">{matchInfo.description}</p>
+                  )}
+
+                  {/* Ease / Growth / Stability meters */}
+                  {matchInfo.meters && (
+                    <div className="grid grid-cols-3 gap-2.5 pt-2.5 border-t border-[#EAE5DD]">
+                      {Object.entries(matchInfo.meters).map(([k, v]) => (
+                        <div key={k}>
+                          <div className="flex items-center justify-between mb-1">
+                            <span className="text-[8px] font-mono uppercase text-[#8C8882]">{k}</span>
+                            <span className="text-[9px] font-mono font-medium text-[#2D2A26]">{v}</span>
+                          </div>
+                          <div className="h-1.5 bg-[#EAE5DD] rounded-full overflow-hidden">
+                            <div className="h-full bg-[#2D2A26] rounded-full" style={{ width: `${v}%` }} />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })()}
           </div>
             {/* Person B */}
             <PersonProfile
