@@ -812,8 +812,9 @@ export default function MatchDetail() {
             />
           {/* Fusion Signature (center) */}
           <div>
-            {/* 1. Mode toggle — ABOVE geometry */}
-            <div className="flex justify-center mb-4">
+            {/* 1. Mode desc + toggle — ABOVE geometry */}
+            <div className="flex flex-col items-center gap-2 mb-4">
+              <p className="text-[9px] font-mono text-[#8C8882]">{MODE_META[modeTab].desc}</p>
               <div className="inline-flex rounded-xl border border-[#EAE5DD] overflow-hidden bg-[#FAF8F4] p-0.5 gap-0.5">
                 {Object.entries(MODE_META).map(([mode, c]) => {
                   const Icon = c.Icon;
