@@ -560,7 +560,7 @@ function ModeProfilePanel({ name, picture, dominant, modeData, pillarScore, colo
 }
 
 function MatchModeProfiles({ myModes, theirModes, nameA, nameB, pictureA, pictureB,
-  myPillars, theirPillars, modeTab, setModeTab, myDominant, theirDominant }) {
+  myPillars, theirPillars, modeTab, setModeTab, myDominant, theirDominant, pairReading }) {
 
   const meta = MODE_META[modeTab];
   const myModeData = { ...(myModes?.modes?.[modeTab] || {}), mode_type: modeTab };
@@ -568,58 +568,97 @@ function MatchModeProfiles({ myModes, theirModes, nameA, nameB, pictureA, pictur
   const myScore = myPillars?.[meta.pillarKey] || 0;
   const theirScore = theirPillars?.[meta.pillarKey] || 0;
 
+  // Dual perception from psychological section
+  const psychSection = pairReading?.sections?.find(s => s.id === 'psychological');
+  const MODE_PERCEPTION_FRAME = {
+    closeness:  { aLabel: `How ${nameA} experiences ${nameB} intimately`, bLabel: `How ${nameB} experiences ${nameA} intimately` },
+    friendship: { aLabel: `How ${nameA} reads ${nameB} as a friend`,     bLabel: `How ${nameB} reads ${nameA} as a friend` },
+    build:      { aLabel: `How ${nameA} experiences ${nameB} at work`,   bLabel: `How ${nameB} experiences ${nameA} at work` },
+  };
+  const frame = MODE_PERCEPTION_FRAME[modeTab];
+
   return (
-    <section className="border-b border-[#EAE5DD] py-8">
+    <section className="border-b border-[#EAE5DD] py-8 transition-all duration-500"
+      style={{ background: `radial-gradient(ellipse at 50% -20%, ${meta.color}08 0%, transparent 65%)` }}>
+
       {/* Mode toggle */}
       <div className="flex flex-col items-center mb-8">
         <p className="text-[8px] font-mono uppercase tracking-[0.35em] text-[#8C8882] mb-4">How each person shows up</p>
         <div className="inline-flex rounded-2xl border border-[#EAE5DD] overflow-hidden bg-[#FAF8F4] p-1 gap-1">
           {Object.entries(MODE_META).map(([mode, c]) => (
             <button key={mode} onClick={() => setModeTab(mode)}
-              className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-medium transition-all focus:outline-none ${
-                modeTab === mode ? 'text-[#FAF8F4]' : 'text-[#5C5852] hover:text-[#2D2A26]'
-              }`}
-              style={modeTab === mode ? { backgroundColor: c.color } : {}}>
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-medium transition-all duration-300 focus:outline-none"
+              style={modeTab === mode
+                ? { backgroundColor: c.color, color: '#FAF8F4' }
+                : { color: '#5C5852' }}>
               <span>{c.emoji}</span>
               {c.label}
             </button>
           ))}
         </div>
-        <p className="text-[9px] text-[#8C8882] mt-3 font-mono">{meta.desc}</p>
+        <p className="text-[9px] text-[#8C8882] mt-3 font-mono transition-all">{meta.desc}</p>
       </div>
 
       {/* Side-by-side profiles */}
-      <div className="grid md:grid-cols-[1fr_1px_1fr] gap-8 items-start">
-        {/* Left — Me */}
+      <div className="grid md:grid-cols-[1fr_1px_1fr] gap-8 items-start mb-8">
         <ModeProfilePanel
           name={nameA} picture={pictureA} dominant={myDominant}
           modeData={myModeData} pillarScore={myScore}
-          color={COLOR_A} align="left"
+          color={COLOR_A} align="left" modeColor={meta.color}
+          isMe={true}
         />
-
-        {/* Divider */}
         <div className="hidden md:block h-full w-px bg-[#EAE5DD]" />
-
-        {/* Right — Them */}
         <ModeProfilePanel
           name={nameB} picture={pictureB} dominant={theirDominant}
           modeData={theirModeData} pillarScore={theirScore}
-          color={COLOR_B} align="right"
+          color={COLOR_B} align="right" modeColor={meta.color}
+          isMe={false}
         />
       </div>
 
+      {/* Dual Perception — how each person experiences the other in this mode */}
+      {psychSection && (
+        <div className="border border-[#EAE5DD] rounded-2xl overflow-hidden mb-6">
+          <div className="px-6 py-3 border-b border-[#EAE5DD]"
+            style={{ background: meta.color + '08' }}>
+            <p className="text-[8px] font-mono uppercase tracking-[0.3em]" style={{ color: meta.color }}>
+              Dual Perception — how each sees the other
+            </p>
+          </div>
+          <div className="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#EAE5DD]">
+            {[
+              { label: frame.aLabel, data: psychSection.a_perceives_b },
+              { label: frame.bLabel, data: psychSection.b_perceives_a },
+            ].map((side, i) => (
+              <div key={i} className="p-5">
+                <p className="text-[9px] font-mono text-[#8C8882] leading-relaxed mb-3">{side.label}</p>
+                <div className="space-y-1.5">
+                  {side.data?.items?.slice(0, 3).map((item, j) => (
+                    <div key={j} className="flex items-start gap-2">
+                      <span className="w-1 h-1 rounded-full mt-1.5 flex-shrink-0"
+                        style={{ backgroundColor: meta.color + '80' }} />
+                      <p className="text-[11px] text-[#5C5852] leading-relaxed">{item}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* Score comparison footer */}
-      <div className="mt-8 pt-5 border-t border-[#EAE5DD] flex items-center justify-center gap-6">
+      <div className="flex items-center justify-center gap-6 pt-4 border-t border-[#EAE5DD]">
         <div className="flex items-center gap-2">
           <span className="text-[9px] font-mono text-[#8C8882]">{nameA}</span>
-          <span className="text-lg font-mono" style={{ color: COLOR_A }}>{Math.round(myScore)}</span>
+          <span className="text-xl font-mono transition-colors duration-300" style={{ color: COLOR_A }}>{Math.round(myScore)}</span>
         </div>
         <div className="flex flex-col items-center">
           <span className="text-[7px] font-mono uppercase tracking-wider text-[#8C8882]">{meta.label} gap</span>
-          <span className="text-sm font-mono text-[#2D2A26]">{Math.abs(Math.round(myScore - theirScore))}</span>
+          <span className="text-base font-mono text-[#2D2A26]">{Math.abs(Math.round(myScore - theirScore))}</span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-lg font-mono" style={{ color: COLOR_B }}>{Math.round(theirScore)}</span>
+          <span className="text-xl font-mono transition-colors duration-300" style={{ color: COLOR_B }}>{Math.round(theirScore)}</span>
           <span className="text-[9px] font-mono text-[#8C8882]">{nameB}</span>
         </div>
       </div>
