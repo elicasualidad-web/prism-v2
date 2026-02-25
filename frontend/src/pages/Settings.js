@@ -251,6 +251,19 @@ export default function Settings() {
             <Textarea value={bio} onChange={e => setBio(e.target.value)} placeholder="A brief reflection..." className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg min-h-[80px]" />
           </div>
 
+          {/* Current City */}
+          <div>
+            <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">Current City</Label>
+            <div className="flex gap-2">
+              <Input value={currentCity} onChange={e => setCurrentCity(e.target.value)} placeholder="Where you live now" className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg flex-1" />
+              <button onClick={() => setShowCurrentCityPicker(true)}
+                className="px-3 py-2 rounded-lg border border-[#EAE5DD] text-[#8C8882] hover:border-[#2D2A26]/30 hover:text-[#2D2A26] transition-colors flex-shrink-0">
+                <MapPin className="w-4 h-4" strokeWidth={1.5} />
+              </button>
+            </div>
+            <p className="text-[9px] text-[#8C8882] mt-1">Shows as "Lives in" on your match profile.</p>
+          </div>
+
           {/* Interests */}
           <div>
             <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">{t("settings.interests")}</Label>
