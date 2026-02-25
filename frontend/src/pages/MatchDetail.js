@@ -571,34 +571,26 @@ export default function MatchDetail() {
             />
           </div>
 
-          {/* One-line truth */}
+          {/* One-line truth — smaller, kept as context */}
           {oneLine && (
-            <div className="text-center mb-8 px-4">
-              <h1 className="text-3xl md:text-4xl lg:text-5xl font-light text-[#2D2A26] leading-[1.1] mx-auto max-w-2xl"
+            <div className="text-center mt-4 mb-2 px-4">
+              <p className="text-base font-light text-[#5C5852] mx-auto max-w-xl"
                 style={{ fontFamily: "'Playfair Display', serif" }}>
                 {oneLine}
-              </h1>
+              </p>
             </div>
           )}
-
-          {/* Actions */}
-          <div className="flex items-center justify-center gap-3">
-            {data.connection_status !== 'accepted' && (
-              <button onClick={handleConnect} disabled={connecting || data.connection_status === 'pending'}
-                className="flex items-center gap-2 px-5 py-2 rounded-xl bg-[#2D2A26] text-[#FAF8F4] text-xs hover:bg-[#2D2A26]/90 transition-colors disabled:opacity-60"
-                data-testid="connect-btn">
-                <UserPlus className="w-3.5 h-3.5" strokeWidth={1.5} />
-                {connecting ? t('match_detail.sending') : data.connection_status === 'pending' ? 'Pending' : t('match_detail.connect')}
-              </button>
-            )}
-            {data.connection_status === 'accepted' && (
-              <button onClick={() => navigate('/messages')}
-                className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[#EAE5DD] text-xs text-[#5C5852] hover:border-[#2D2A26]/30 transition-colors">
-                <MessageCircle className="w-3.5 h-3.5" strokeWidth={1.5} /> {t('match_detail.message')}
-              </button>
-            )}
-          </div>
         </section>
+
+        {/* ── Dual Profile Cards + Mode Toggle ── */}
+        <MatchModeProfiles
+          myModes={myModes} theirModes={theirModes}
+          nameA={nameA} nameB={nameB}
+          pictureA={user?.picture} pictureB={tu.picture}
+          myPillars={data.my_pillars} theirPillars={data.target_pillars}
+          modeTab={modeTab} setModeTab={setModeTab}
+          myDominant={myDominant} theirDominant={theirDominant}
+        />
 
         {/* ── Signal Strip ── */}
         <SignalStrip
