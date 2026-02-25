@@ -841,7 +841,7 @@ export default function MatchDetail() {
           <div>
             <FusionSignature indices={indices} mode={modeTab} />
 
-            {/* Dynamic card — pushed down with mt-5, cleaned up */}
+            {/* Dynamic card — pushed down with mt-8 */}
             {matchType && (() => {
               // Collect all match types left→right: primary, secondary, tertiary
               const allTypes = [
