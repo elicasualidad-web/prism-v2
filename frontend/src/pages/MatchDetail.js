@@ -984,17 +984,28 @@ export default function MatchDetail() {
                   )}
                   {matchInfo.meters && (
                     <div className="grid grid-cols-3 gap-2.5 pt-2.5 border-t border-[#EAE5DD]">
-                      {Object.entries(matchInfo.meters).map(([k, v]) => (
-                        <div key={k}>
-                          <div className="flex items-center justify-between mb-1">
-                            <span className="text-[8px] font-mono uppercase text-[#8C8882]">{k}</span>
-                            <span className="text-[9px] font-mono font-medium text-[#2D2A26]">{v}</span>
+                      {[
+                        { k: 'ease',      desc: 'How naturally you flow together without friction or effort.' },
+                        { k: 'growth',    desc: 'How much this dynamic challenges and expands both people.' },
+                        { k: 'stability', desc: 'How reliable and grounded the connection is over time.' },
+                      ].map(({ k, desc }) => {
+                        const v = matchInfo.meters[k] || 0;
+                        return (
+                          <div key={k} className="relative group cursor-help">
+                            <div className="flex items-center justify-between mb-1">
+                              <span className="text-[8px] font-mono uppercase text-[#8C8882] border-b border-dotted border-[#8C8882]/40">{k}</span>
+                              <span className="text-[9px] font-mono font-medium text-[#2D2A26]">{v}</span>
+                            </div>
+                            <div className="h-1.5 bg-[#EAE5DD] rounded-full overflow-hidden">
+                              <div className="h-full bg-[#2D2A26] rounded-full" style={{ width: `${v}%` }} />
+                            </div>
+                            <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-50 w-44 bg-[#2D2A26] text-[#FAF8F4] rounded-xl px-3 py-2 opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity shadow-xl">
+                              <p className="text-[8px] font-mono uppercase tracking-wider text-[#FAF8F4]/60 mb-1">{k}</p>
+                              <p className="text-[9px] text-[#FAF8F4]/75 leading-relaxed">{desc}</p>
+                            </div>
                           </div>
-                          <div className="h-1.5 bg-[#EAE5DD] rounded-full overflow-hidden">
-                            <div className="h-full bg-[#2D2A26] rounded-full" style={{ width: `${v}%` }} />
-                          </div>
-                        </div>
-                      ))}
+                        );
+                      })}
                     </div>
                   )}
                 </div>
