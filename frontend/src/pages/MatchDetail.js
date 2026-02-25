@@ -828,7 +828,7 @@ export default function MatchDetail() {
         {/* ── HERO: The Meet ── */}
         <section className="pb-10" data-testid="match-hero">
           {/* 3-column hero */}
-          <div className="grid grid-cols-[1fr_2fr_1fr] gap-8 items-start mb-8">
+          <div className="grid grid-cols-[1fr_1.6fr_1fr] gap-10 items-start mb-4">
             {/* Person A */}
             <PersonProfile
               name={user?.display_name} picture={user?.picture}
@@ -837,26 +837,27 @@ export default function MatchDetail() {
               color={COLOR_A} align="left"
             />
           {/* Fusion Signature (center) */}
-          <div className="space-y-5">
+          <div className="space-y-4">
             <FusionSignature indices={indices} mode={modeTab} />
 
             {/* Dynamic type explanation card — replaces the badge */}
             {matchType && (
-              <div className="rounded-2xl border border-[#EAE5DD] bg-[#FAF8F4] px-5 py-4 space-y-3">
-                {/* Match type name */}
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
+              <div className="rounded-2xl border border-[#EAE5DD] bg-[#FAF8F4] px-6 py-5 space-y-3">
+                {/* Match type name + PRIMARY badge */}
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-center gap-2 flex-1 min-w-0">
                     <ArchetypeSymbol type={matchTypeKey} size={14} />
-                    <p className="text-lg font-medium text-[#2D2A26]" style={{ fontFamily: "'Playfair Display', serif" }}>
+                    <p className="text-xl font-medium text-[#2D2A26] leading-tight"
+                      style={{ fontFamily: "'Playfair Display', serif" }}>
                       {matchType}
                     </p>
                   </div>
-                  <span className="text-[7px] font-mono uppercase tracking-widest text-[#8C8882] border border-[#EAE5DD] px-2 py-0.5 rounded-full">Primary</span>
+                  <span className="text-[7px] font-mono uppercase tracking-widest text-[#8C8882] border border-[#EAE5DD] px-2 py-0.5 rounded-full flex-shrink-0 mt-1">Primary</span>
                 </div>
 
-                {/* Feels like */}
+                {/* Feels like — single line */}
                 {matchInfo.feels_like && (
-                  <p className="text-sm text-[#5C5852] italic">{matchInfo.feels_like}</p>
+                  <p className="text-sm text-[#5C5852] italic leading-snug">{matchInfo.feels_like}</p>
                 )}
 
                 {/* Description */}
@@ -864,16 +865,16 @@ export default function MatchDetail() {
                   <p className="text-[11px] text-[#8C8882] leading-relaxed">{matchInfo.description}</p>
                 )}
 
-                {/* Ease / Growth / Stability meters */}
+                {/* Ease / Growth / Stability meters — thicker + readable */}
                 {matchInfo.meters && (
-                  <div className="grid grid-cols-3 gap-3 pt-1 border-t border-[#EAE5DD]">
+                  <div className="grid grid-cols-3 gap-3 pt-3 border-t border-[#EAE5DD]">
                     {Object.entries(matchInfo.meters).map(([k, v]) => (
                       <div key={k}>
-                        <div className="flex items-center justify-between mb-1">
-                          <span className="text-[7px] font-mono uppercase text-[#8C8882]">{k}</span>
-                          <span className="text-[8px] font-mono text-[#5C5852]">{v}</span>
+                        <div className="flex items-center justify-between mb-1.5">
+                          <span className="text-[8px] font-mono uppercase tracking-wide text-[#8C8882]">{k}</span>
+                          <span className="text-[9px] font-mono text-[#5C5852] font-medium">{v}</span>
                         </div>
-                        <div className="h-0.5 bg-[#EAE5DD] rounded-full overflow-hidden">
+                        <div className="h-1.5 bg-[#EAE5DD] rounded-full overflow-hidden">
                           <div className="h-full bg-[#2D2A26] rounded-full" style={{ width: `${v}%` }} />
                         </div>
                       </div>
