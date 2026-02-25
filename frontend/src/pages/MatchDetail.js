@@ -155,10 +155,15 @@ function SignalStrip({ indices, matchType, matchTypeKey, loopType, stressMode, o
   })();
 
   return (
-    <div className="border border-[#EAE5DD] rounded-2xl p-6 bg-[#FAF8F4] mb-8">
-      {/* 5 signal bars */}
+    <div className="border rounded-2xl p-6 bg-[#FAF8F4] mb-8 transition-all duration-500"
+      style={{ borderColor: modeMeta.color + '35' }}>
+      <p className="text-[8px] font-mono uppercase tracking-[0.35em] mb-4 transition-colors duration-300"
+        style={{ color: modeMeta.color }}>
+        {modeMeta.label} Signal
+      </p>
+      {/* Mode-specific signal bars */}
       <div className="grid grid-cols-5 gap-4 mb-5">
-        {SIGNAL_BARS.map(b => (
+        {signals.map(b => (
           <div key={b.key}>
             <div className="flex items-center justify-between mb-1.5">
               <span className="text-[8px] font-mono text-[#8C8882]">{b.label}</span>
