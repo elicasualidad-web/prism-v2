@@ -935,17 +935,15 @@ export default function MatchDetail() {
                     style={{ color: meta.color }}>
                     {meta.label} Signal
                   </p>
-                  <div className="grid grid-cols-5 gap-2">
+                  <div className="grid grid-cols-5 gap-3">
                     {signals.map(b => {
                       const desc = descs[b.key] || {};
                       return (
-                        <div key={b.key} className="relative group cursor-help">
-                          <div className="flex items-center justify-between mb-1">
-                            <span className="text-[7px] font-mono text-[#8C8882] leading-tight border-b border-dotted border-[#8C8882]/40">{b.label}</span>
-                            <span className="text-[8px] font-mono text-[#2D2A26]">{Math.round(indices?.[b.key] || 0)}</span>
-                          </div>
+                        <div key={b.key} className="relative group cursor-help text-center">
+                          <p className="text-[8px] font-mono text-[#8C8882] whitespace-nowrap mb-1 border-b border-dotted border-[#8C8882]/40 inline-block">{b.label}</p>
+                          <p className="text-[10px] font-mono text-[#2D2A26] mb-1.5">{Math.round(indices?.[b.key] || 0)}</p>
                           <div className="h-1 bg-[#EAE5DD] rounded-full overflow-hidden">
-                            <div className="h-full rounded-full" style={{ width: `${indices?.[b.key] || 0}%`, backgroundColor: b.color }} />
+                            <div className="h-full rounded-full mx-auto" style={{ width: `${indices?.[b.key] || 0}%`, backgroundColor: b.color }} />
                           </div>
                           {/* Tooltip */}
                           {desc.what && (
