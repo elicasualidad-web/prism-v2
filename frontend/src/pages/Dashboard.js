@@ -674,14 +674,15 @@ export default function Dashboard() {
           </section>
         )}
 
-        {/* ══ 6. INTELLIGENCE LAYERS ══ */}
+        {/* ══ 6. PROFILE MOSAIC — 01-11 intelligence layers, visual tiles ══ */}
         {journalSections.length > 0 && (
           <section className="py-10 border-b border-[#EAE5DD]" data-testid="reading-journal">
-            <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-2">Intelligence Layers</p>
-            <p className="text-xs text-[#8C8882] mb-8">Your behavioral architecture — expand to explore.</p>
-            {journalSections.map((section, i) => (
-              <ReadingCard key={section.id} section={section} index={i} />
-            ))}
+            <div className="flex items-end justify-between mb-2">
+              <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#8C8882]">Intelligence Layers</p>
+              <p className="text-[9px] text-[#8C8882] font-mono">{journalSections.length} layers · tap to expand</p>
+            </div>
+            <p className="text-xs text-[#8C8882] mb-8">Your behavioral architecture at a glance.</p>
+            <ProfileMosaic sections={journalSections} />
           </section>
         )}
 
