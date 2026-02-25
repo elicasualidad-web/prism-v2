@@ -508,7 +508,7 @@ const MODE_FIELD_LABELS = {
 // ─── Vedic index tooltip content per mode ─────────────────────────────────────
 const VEDIC_TOOLTIP = {
   closeness: {
-    title: 'Intimacy Index',
+    title: 'Intimacy',
     what: 'Measures emotional bonding capacity, depth of connection, and relational warmth. How much two systems naturally attune to each other at close range.',
     planets: 'Venus (bonding & attraction) · Moon (emotional attunement) · Mars (activation & desire)',
     reads: 'High = natural depth and pull. Low = surface-level connection. Gap between two = pacing mismatch in how quickly each opens.',
