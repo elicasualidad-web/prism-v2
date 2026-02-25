@@ -581,9 +581,23 @@ function MatchModeProfiles({ myModes, theirModes, nameA, nameB, pictureA, pictur
     <section className="border-b border-[#EAE5DD] py-8 transition-all duration-500"
       style={{ background: `radial-gradient(ellipse at 50% -20%, ${meta.color}08 0%, transparent 65%)` }}>
 
-      {/* Mode toggle */}
-      <div className="flex flex-col items-center mb-8">
-        <p className="text-[8px] font-mono uppercase tracking-[0.35em] text-[#8C8882] mb-4">How each person shows up</p>
+      {/* Side-by-side profiles — FIRST */}
+      <div className="grid md:grid-cols-[1fr_1px_1fr] gap-8 items-start mb-6">
+        <ModeProfilePanel
+          name={nameA}
+          modeData={myModeData} pillarScore={myScore}
+          color={COLOR_A} align="left" modeColor={meta.color} isMe={true}
+        />
+        <div className="hidden md:block h-full w-px bg-[#EAE5DD]" />
+        <ModeProfilePanel
+          name={nameB}
+          modeData={theirModeData} pillarScore={theirScore}
+          color={COLOR_B} align="right" modeColor={meta.color} isMe={false}
+        />
+      </div>
+
+      {/* Mode toggle — BELOW the profiles */}
+      <div className="flex flex-col items-center py-5 border-t border-b border-[#EAE5DD] mb-6">
         <div className="inline-flex rounded-2xl border border-[#EAE5DD] overflow-hidden bg-[#FAF8F4] p-1 gap-1">
           {Object.entries(MODE_META).map(([mode, c]) => (
             <button key={mode} onClick={() => setModeTab(mode)}
@@ -596,24 +610,7 @@ function MatchModeProfiles({ myModes, theirModes, nameA, nameB, pictureA, pictur
             </button>
           ))}
         </div>
-        <p className="text-[9px] text-[#8C8882] mt-3 font-mono transition-all">{meta.desc}</p>
-      </div>
-
-      {/* Side-by-side profiles */}
-      <div className="grid md:grid-cols-[1fr_1px_1fr] gap-8 items-start mb-8">
-        <ModeProfilePanel
-          name={nameA} picture={pictureA} dominant={myDominant}
-          modeData={myModeData} pillarScore={myScore}
-          color={COLOR_A} align="left" modeColor={meta.color}
-          isMe={true}
-        />
-        <div className="hidden md:block h-full w-px bg-[#EAE5DD]" />
-        <ModeProfilePanel
-          name={nameB} picture={pictureB} dominant={theirDominant}
-          modeData={theirModeData} pillarScore={theirScore}
-          color={COLOR_B} align="right" modeColor={meta.color}
-          isMe={false}
-        />
+        <p className="text-[9px] text-[#8C8882] mt-2 font-mono">{meta.desc}</p>
       </div>
 
       {/* Dual Perception — how each person experiences the other in this mode */}
