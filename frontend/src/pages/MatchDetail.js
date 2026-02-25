@@ -719,21 +719,6 @@ function MatchModeProfiles({ myModes, theirModes, nameA, nameB, pictureA, pictur
         </div>
       )}
 
-      {/* Score comparison footer */}
-      <div className="flex items-center justify-center gap-6 pt-4 border-t border-[#EAE5DD]">
-        <div className="flex items-center gap-2">
-          <span className="text-[9px] font-mono text-[#8C8882]">{nameA}</span>
-          <span className="text-xl font-mono transition-colors duration-300" style={{ color: COLOR_A }}>{Math.round(myScore)}</span>
-        </div>
-        <div className="flex flex-col items-center">
-          <span className="text-[7px] font-mono uppercase tracking-wider text-[#8C8882]">{meta.label} gap</span>
-          <span className="text-base font-mono text-[#2D2A26]">{Math.abs(Math.round(myScore - theirScore))}</span>
-        </div>
-        <div className="flex items-center gap-2">
-          <span className="text-xl font-mono transition-colors duration-300" style={{ color: COLOR_B }}>{Math.round(theirScore)}</span>
-          <span className="text-[9px] font-mono text-[#8C8882]">{nameB}</span>
-        </div>
-      </div>
     </section>
   );
 }
