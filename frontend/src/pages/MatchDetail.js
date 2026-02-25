@@ -800,74 +800,82 @@ export default function MatchDetail() {
 
         {/* ── HERO: The Meet ── */}
         <section className="pb-10" data-testid="match-hero">
-          {/* 3-column hero — mode panels parallel to geometry */}
-          <div className="grid grid-cols-[1fr_1.6fr_1fr] gap-10 items-start mb-4">
 
-            {/* Left column: Person A profile + mode panel */}
-            <div className="flex flex-col gap-5">
-              <PersonProfile
-                name={user?.display_name} picture={user?.picture}
-                planets={data.my_chart?.planets} lagna={data.my_chart?.lagna_sign}
-                birthDisplay={myModes?.birth_display}
-                currentCity={myModes?.city}
-                color={COLOR_A} align="left"
-              />
-              {/* Eli's mode panel — parallel to center geometry */}
+          {/* ROW 1: Person profiles + center score/toggle */}
+          <div className="grid grid-cols-[1fr_1.6fr_1fr] gap-10 items-start mb-6">
+            <PersonProfile
+              name={user?.display_name} picture={user?.picture}
+              planets={data.my_chart?.planets} lagna={data.my_chart?.lagna_sign}
+              birthDisplay={myModes?.birth_display} currentCity={myModes?.city}
+              color={COLOR_A} align="left"
+            />
+            {/* Center: score comparison + mode desc + toggle */}
+            <div>
               {(() => {
                 const meta = MODE_META[modeTab];
-                const myModeData = { ...(myModes?.modes?.[modeTab] || {}), mode_type: modeTab };
                 const myScore = data.my_pillars?.[meta.pillarKey] || 0;
+                const theirScore = data.target_pillars?.[meta.pillarKey] || 0;
                 return (
-                  <ModeProfilePanel
-                    name={nameA} picture={user?.picture}
-                    modeData={myModeData} pillarScore={myScore}
-                    color={COLOR_A} align="left" modeColor={meta.color} isMe={true}
-                  />
+                  <div className="flex items-center justify-center gap-5 mb-3">
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-[9px] font-mono text-[#8C8882]">{nameA}</span>
+                      <span className="text-2xl font-mono" style={{ color: COLOR_A }}>{Math.round(myScore)}</span>
+                    </div>
+                    <div className="text-center">
+                      <p className="text-[7px] font-mono uppercase tracking-wider text-[#8C8882]">{meta.label} gap</p>
+                      <p className="text-lg font-mono text-[#2D2A26]">{Math.abs(Math.round(myScore - theirScore))}</p>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-2xl font-mono" style={{ color: COLOR_B }}>{Math.round(theirScore)}</span>
+                      <span className="text-[9px] font-mono text-[#8C8882]">{nameB}</span>
+                    </div>
+                  </div>
                 );
               })()}
+              <div className="flex flex-col items-center gap-2">
+                <p className="text-[9px] font-mono text-[#8C8882]">{MODE_META[modeTab].desc}</p>
+                <div className="inline-flex rounded-xl border border-[#EAE5DD] overflow-hidden bg-[#FAF8F4] p-0.5 gap-0.5">
+                  {Object.entries(MODE_META).map(([mode, c]) => {
+                    const Icon = c.Icon;
+                    return (
+                      <button key={mode} onClick={() => setModeTab(mode)}
+                        className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-[11px] font-medium transition-all duration-300 focus:outline-none"
+                        style={modeTab === mode ? { backgroundColor: c.color, color: '#FAF8F4' } : { color: '#5C5852' }}>
+                        <Icon className="w-3 h-3 flex-shrink-0" strokeWidth={2} />
+                        {c.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
-          {/* Fusion Signature (center) */}
-          <div>
-            {/* Score comparison — very top */}
+            <PersonProfile
+              name={tu.display_name} picture={tu.picture}
+              planets={data.target_chart?.planets} lagna={data.target_chart?.lagna_sign}
+              birthDisplay={theirModes?.birth_display} currentCity={theirModes?.city}
+              color={COLOR_B} align="right"
+            />
+          </div>
+
+          {/* ROW 2: Mode panels aligned with geometry */}
+          <div className="grid grid-cols-[1fr_1.6fr_1fr] gap-10 items-start mb-4">
+
+            {/* Left: Eli mode panel */}
             {(() => {
               const meta = MODE_META[modeTab];
+              const myModeData = { ...(myModes?.modes?.[modeTab] || {}), mode_type: modeTab };
               const myScore = data.my_pillars?.[meta.pillarKey] || 0;
-              const theirScore = data.target_pillars?.[meta.pillarKey] || 0;
               return (
-                <div className="flex items-center justify-center gap-5 mb-4">
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-[9px] font-mono text-[#8C8882]">{nameA}</span>
-                    <span className="text-2xl font-mono" style={{ color: COLOR_A }}>{Math.round(myScore)}</span>
-                  </div>
-                  <div className="text-center">
-                    <p className="text-[7px] font-mono uppercase tracking-wider text-[#8C8882]">{meta.label} gap</p>
-                    <p className="text-lg font-mono text-[#2D2A26]">{Math.abs(Math.round(myScore - theirScore))}</p>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-2xl font-mono" style={{ color: COLOR_B }}>{Math.round(theirScore)}</span>
-                    <span className="text-[9px] font-mono text-[#8C8882]">{nameB}</span>
-                  </div>
-                </div>
+                <ModeProfilePanel
+                  name={nameA} picture={user?.picture}
+                  modeData={myModeData} pillarScore={myScore}
+                  color={COLOR_A} align="left" modeColor={meta.color} isMe={true}
+                />
               );
             })()}
 
-            {/* Mode desc + toggle */}
-            <div className="flex flex-col items-center gap-2 mb-4">
-              <p className="text-[9px] font-mono text-[#8C8882]">{MODE_META[modeTab].desc}</p>
-              <div className="inline-flex rounded-xl border border-[#EAE5DD] overflow-hidden bg-[#FAF8F4] p-0.5 gap-0.5">
-                {Object.entries(MODE_META).map(([mode, c]) => {
-                  const Icon = c.Icon;
-                  return (
-                    <button key={mode} onClick={() => setModeTab(mode)}
-                      className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-[11px] font-medium transition-all duration-300 focus:outline-none"
-                      style={modeTab === mode ? { backgroundColor: c.color, color: '#FAF8F4' } : { color: '#5C5852' }}>
-                      <Icon className="w-3 h-3 flex-shrink-0" strokeWidth={2} />
-                      {c.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+          {/* Center: signal bars + geometry + dynamic card */}
+          <div>
 
             {/* Signal bars — ABOVE geometry */}
             {(() => {
