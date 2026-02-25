@@ -834,6 +834,7 @@ export default function MatchDetail() {
               name={user?.display_name} picture={user?.picture}
               planets={data.my_chart?.planets} lagna={data.my_chart?.lagna_sign}
               birthDisplay={myModes?.birth_display}
+              currentCity={myModes?.city}
               color={COLOR_A} align="left"
             />
           {/* Fusion Signature (center) */}
