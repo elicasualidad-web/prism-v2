@@ -675,7 +675,7 @@ function MatchModeProfiles({ myModes, theirModes, nameA, nameB, pictureA, pictur
           modeData={myModeData} pillarScore={myScore}
           color={COLOR_A} align="left" modeColor={meta.color} isMe={true}
         />
-        <div className="hidden md:block h-full w-px bg-[#EAE5DD]" />
+        <div />{/* center spacer — aligns with hero geometry column */}
         <ModeProfilePanel
           name={nameB} picture={pictureB}
           modeData={theirModeData} pillarScore={theirScore}
