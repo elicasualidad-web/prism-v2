@@ -829,8 +829,31 @@ export default function MatchDetail() {
           <div>
             <FusionSignature indices={indices} mode={modeTab} />
 
-            {/* Mode toggle — separated from SVG */}
-            <div className="mt-16 flex justify-center">
+            {/* Score comparison — directly under geometry */}
+            {(() => {
+              const meta = MODE_META[modeTab];
+              const myScore = data.my_pillars?.[meta.pillarKey] || 0;
+              const theirScore = data.target_pillars?.[meta.pillarKey] || 0;
+              return (
+                <div className="flex items-center justify-center gap-5 mt-4 mb-1">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-[9px] font-mono text-[#8C8882]">{nameA}</span>
+                    <span className="text-2xl font-mono" style={{ color: COLOR_A }}>{Math.round(myScore)}</span>
+                  </div>
+                  <div className="text-center">
+                    <p className="text-[7px] font-mono uppercase tracking-wider text-[#8C8882]">{meta.label} gap</p>
+                    <p className="text-lg font-mono text-[#2D2A26]">{Math.abs(Math.round(myScore - theirScore))}</p>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-2xl font-mono" style={{ color: COLOR_B }}>{Math.round(theirScore)}</span>
+                    <span className="text-[9px] font-mono text-[#8C8882]">{nameB}</span>
+                  </div>
+                </div>
+              );
+            })()}
+
+            {/* Mode toggle — below score comparison */}
+            <div className="mt-5 flex justify-center">
               <div className="inline-flex rounded-xl border border-[#EAE5DD] overflow-hidden bg-[#FAF8F4] p-0.5 gap-0.5">
                   {Object.entries(MODE_META).map(([mode, c]) => {
                     const Icon = c.Icon;
