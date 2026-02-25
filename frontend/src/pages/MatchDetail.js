@@ -163,25 +163,25 @@ function PersonProfile({ name, picture, planets, lagna, birthDisplay, currentCit
 // ─── Signal Strip ─────────────────────────────────────────────────────────────
 const MODE_SIGNALS = {
   closeness: [
-    { key: 'attraction',            label: 'Intimacy Pull',        color: '#E40303' },
-    { key: 'charge',                label: 'Emotional Charge',     color: '#6A00FF' },
-    { key: 'resilience',            label: 'Repair Speed',         color: '#E10098' },
-    { key: 'stability',             label: 'Emotional Ground',     color: '#FFD400' },
-    { key: 'friction',              label: 'Vulnerability Gap',    color: '#FF5A00' },
+    { key: 'attraction',            label: 'Pull',      color: '#E40303' },
+    { key: 'charge',                label: 'Charge',    color: '#6A00FF' },
+    { key: 'resilience',            label: 'Repair',    color: '#E10098' },
+    { key: 'stability',             label: 'Ground',    color: '#FFD400' },
+    { key: 'friction',              label: 'Gap',       color: '#FF5A00' },
   ],
   friendship: [
-    { key: 'stability',             label: 'Relational Rhythm',    color: '#1E7FCB' },
-    { key: 'alignment',             label: 'Value Match',          color: '#2E5BFF' },
-    { key: 'structural_similarity', label: 'Social Pace',          color: '#00C2D1' },
-    { key: 'friction',              label: 'Conflict Tension',     color: '#FF5A00' },
-    { key: 'resilience',            label: 'Loyalty Factor',       color: '#4ADE80' },
+    { key: 'stability',             label: 'Rhythm',    color: '#1E7FCB' },
+    { key: 'alignment',             label: 'Values',    color: '#2E5BFF' },
+    { key: 'structural_similarity', label: 'Pace',      color: '#00C2D1' },
+    { key: 'friction',              label: 'Tension',   color: '#FF5A00' },
+    { key: 'resilience',            label: 'Loyalty',   color: '#4ADE80' },
   ],
   build: [
-    { key: 'alignment',             label: 'Authority Match',      color: '#FFD400' },
-    { key: 'structural_similarity', label: 'Structure Fit',        color: '#F59E0B' },
-    { key: 'stability',             label: 'Execution Stability',  color: '#2D9B2D' },
-    { key: 'friction',              label: 'Creative Tension',     color: '#FF5A00' },
-    { key: 'power_imbalance',       label: 'Power Balance',        color: '#00C2D1' },
+    { key: 'alignment',             label: 'Authority', color: '#FFD400' },
+    { key: 'structural_similarity', label: 'Structure', color: '#F59E0B' },
+    { key: 'stability',             label: 'Execution', color: '#2D9B2D' },
+    { key: 'friction',              label: 'Tension',   color: '#FF5A00' },
+    { key: 'power_imbalance',       label: 'Balance',   color: '#00C2D1' },
   ],
 };
 
