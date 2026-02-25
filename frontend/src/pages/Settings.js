@@ -7,9 +7,10 @@ import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
 import { Textarea } from '../components/ui/textarea';
-import { LogOut, Save, ShieldOff, Camera, X, Plus, Globe } from 'lucide-react';
+import { LogOut, Save, ShieldOff, Camera, X, Plus, Globe, MapPin } from 'lucide-react';
 import { toast } from 'sonner';
 import { useI18n, LANGUAGES } from '../contexts/I18nContext';
+import LocationPicker from '../components/LocationPicker';
 
 export default function Settings() {
   const { user, logout, refreshUser } = useAuth();
