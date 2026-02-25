@@ -515,17 +515,21 @@ const SV_SIGNAL_DESCS = {
                   {/* Ease / Growth / Stability */}
                   {(r.meters || idx.attraction) && (
                     <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[#EAE5DD]">
-                      {[{ k: 'ease', v: r.meters?.ease || Math.round((idx.attraction + idx.stability) / 2), l: 'Ease' },
-                        { k: 'growth', v: r.meters?.growth || Math.round((idx.charge || 50) * 0.8), l: 'Growth' },
-                        { k: 'stability', v: r.meters?.stability || Math.round(idx.stability || 50), l: 'Stability' }
+                      {[{ k: 'ease',      v: r.meters?.ease      || Math.round((idx.attraction + idx.stability) / 2), l: 'Ease',      desc: 'How naturally you flow together without friction or effort.' },
+                        { k: 'growth',    v: r.meters?.growth    || Math.round((idx.charge || 50) * 0.8),               l: 'Growth',    desc: 'How much this dynamic challenges and expands both people.' },
+                        { k: 'stability', v: r.meters?.stability || Math.round(idx.stability || 50),                    l: 'Stability', desc: 'How reliable and grounded the connection is over time.' },
                       ].map(m => (
-                        <div key={m.k}>
+                        <div key={m.k} className="relative group cursor-help">
                           <div className="flex items-center justify-between mb-1">
-                            <span className="text-[8px] font-mono uppercase text-[#8C8882]">{m.l}</span>
+                            <span className="text-[8px] font-mono uppercase text-[#8C8882] border-b border-dotted border-[#8C8882]/40">{m.l}</span>
                             <span className="text-[9px] font-mono font-medium text-[#2D2A26]">{Math.round(m.v || 0)}</span>
                           </div>
                           <div className="h-1.5 bg-[#EAE5DD] rounded-full overflow-hidden">
                             <div className="h-full bg-[#2D2A26] rounded-full" style={{ width: `${m.v || 0}%` }} />
+                          </div>
+                          <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-50 w-44 bg-[#2D2A26] text-[#FAF8F4] rounded-xl px-3 py-2 opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity shadow-xl">
+                            <p className="text-[8px] font-mono uppercase tracking-wider text-[#FAF8F4]/60 mb-1">{m.l}</p>
+                            <p className="text-[9px] text-[#FAF8F4]/75 leading-relaxed">{m.desc}</p>
                           </div>
                         </div>
                       ))}
