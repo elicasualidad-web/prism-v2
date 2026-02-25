@@ -21,9 +21,9 @@ const ROLES = [
 ];
 
 const LENSES = [
-  { key: 'intimacy',      label: 'Closeness',  icon: Heart,    color: '#E40303' },
+  { key: 'intimacy',      label: 'Intimacy',   icon: Heart,    color: '#E40303' },
   { key: 'friendship',    label: 'Friendship', icon: Sparkles, color: '#1E7FCB' },
-  { key: 'collaboration', label: 'Build',      icon: Blocks,   color: '#2D9B2D' },
+  { key: 'collaboration', label: 'Collab',     icon: Blocks,   color: '#2D9B2D' },
 ];
 
 export default function Compass() {
