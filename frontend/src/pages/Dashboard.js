@@ -6,10 +6,314 @@ import { useI18n } from '../contexts/I18nContext';
 import Navigation from '../components/Navigation';
 import PrismCard from '../components/PrismCard';
 import ArchetypeSymbol from '../components/ArchetypeSymbol';
-import { Compass, ChevronDown, ChevronUp, Brain, Heart, Link2, Zap, Moon, Target, Users, Briefcase, Activity, AlertTriangle, Star, Plus, Minus } from 'lucide-react';
+import { Compass, ChevronDown, ChevronUp, Brain, Heart, Link2, Zap, Moon, Target, Users, Briefcase, Activity, AlertTriangle, Star, Plus, Minus, Pencil, Check, X, Lock, Wrench, MapPin, Calendar, Clock } from 'lucide-react';
 
-// ── Tile config: color + icon per section ────────────────────────────────────
-const TILE_CONFIG = {
+// ─── Mode config ──────────────────────────────────────────────────────────────
+const MODE_CONFIG = {
+  closeness:  { label: 'Closeness',  emoji: '❤️', color: '#E10098', icon: Heart,   desc: 'How you bond intimately' },
+  friendship: { label: 'Friendship', emoji: '🤝', color: '#1E7FCB', icon: Users,   desc: 'How you show up as a friend' },
+  build:      { label: 'Build',      emoji: '🛠', color: '#FFD400', icon: Wrench,  desc: 'How you work and create' },
+};
+
+const MODE_FIELD_CONFIG = {
+  closeness: [
+    { key: 'description',    label: 'How you bond',        type: 'textarea', placeholder: 'Describe how intimacy works for you…' },
+    { key: 'attachment_note',label: 'Attachment note',     type: 'text',     placeholder: 'e.g. Secure when respected' },
+    { key: 'intimacy_pace',  label: 'Intimacy pace',       type: 'select',   options: ['slow', 'medium', 'fast', 'depends'] },
+    { key: 'emotional_needs',label: 'Emotional needs',     type: 'text',     placeholder: 'e.g. Consistency and presence' },
+    { key: 'visibility',     label: 'Who can see this',    type: 'select',   options: ['private', 'matched', 'connected'] },
+  ],
+  friendship: [
+    { key: 'description',      label: 'As a friend',       type: 'textarea', placeholder: 'Describe your friendship style…' },
+    { key: 'social_battery',   label: 'Social battery',    type: 'select',   options: ['low', 'medium', 'high'] },
+    { key: 'hang_frequency',   label: 'Hang frequency',    type: 'select',   options: ['daily', 'weekly', 'monthly', 'as needed'] },
+    { key: 'texting_rhythm',   label: 'Texting rhythm',    type: 'text',     placeholder: 'e.g. Slow replies, but always meaningful' },
+    { key: 'humor_tone',       label: 'Humor tone',        type: 'text',     placeholder: 'e.g. Dry, absurd, sarcastic' },
+    { key: 'group_preference', label: 'Group preference',  type: 'select',   options: ['1:1', 'small groups', 'mixed', 'all good'] },
+  ],
+  build: [
+    { key: 'description',          label: 'How you work',       type: 'textarea', placeholder: 'Describe your collaboration style…' },
+    { key: 'leadership_style',     label: 'Leadership style',   type: 'select',   options: ['leading', 'supporting', 'peer', 'depends on context'] },
+    { key: 'structure_preference', label: 'Structure need',     type: 'select',   options: ['highly structured', 'flexible', 'mixed'] },
+    { key: 'collaboration_type',   label: 'Collaboration type', type: 'text',     placeholder: 'e.g. Deep focus then async review' },
+    { key: 'decision_speed',       label: 'Decision speed',     type: 'select',   options: ['fast', 'deliberate', 'depends on stakes'] },
+    { key: 'feedback_style',       label: 'Feedback style',     type: 'text',     placeholder: 'e.g. Direct but warm' },
+  ],
+};
+
+// ─── Profile Mode Card ────────────────────────────────────────────────────────
+function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onActiveModeChange }) {
+  const [tab, setTab] = useState('friendship');
+  const [modesData, setModesData] = useState(null);
+  const [birthDisplay, setBirthDisplay] = useState({});
+  const [editing, setEditing] = useState(null); // mode being edited
+  const [editForm, setEditForm] = useState({});
+  const [activating, setActivating] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [editingBio, setEditingBio] = useState(false);
+  const [bio, setBio] = useState(profile?.bio || '');
+  const [localActiveMode, setLocalActiveMode] = useState(user?.active_mode || 'friendship');
+
+  useEffect(() => {
+    api.getProfileModes().then(d => {
+      setModesData(d);
+      setBirthDisplay(d.birth_display || {});
+      setBio(d.bio || profile?.bio || '');
+      setLocalActiveMode(d.active_mode || 'friendship');
+      setTab(d.active_mode || 'friendship');
+    }).catch(() => {});
+  }, []);
+
+  const startEdit = (modeType) => {
+    const m = modesData?.modes?.[modeType] || {};
+    setEditForm({ ...m });
+    setEditing(modeType);
+  };
+
+  const saveEdit = async () => {
+    setSaving(true);
+    try {
+      await api.updateProfileMode(editing, editForm);
+      setModesData(prev => ({
+        ...prev,
+        modes: { ...prev.modes, [editing]: { ...prev.modes[editing], ...editForm } },
+      }));
+      setEditing(null);
+    } catch { } finally { setSaving(false); }
+  };
+
+  const activateMode = async (modeType) => {
+    setActivating(true);
+    try {
+      await api.setActiveMode(modeType);
+      setLocalActiveMode(modeType);
+      onActiveModeChange?.(modeType);
+    } catch { } finally { setActivating(false); }
+  };
+
+  const saveBio = async () => {
+    try { await api.updateProfile({ bio }); } catch { }
+    setEditingBio(false);
+  };
+
+  const m = modesData?.modes?.[tab] || {};
+  const cfg = MODE_CONFIG[tab];
+  const isActive = localActiveMode === tab;
+  const isUnlocked = m.is_unlocked !== false;
+  const fields = MODE_FIELD_CONFIG[tab] || [];
+  const filledFields = fields.filter(f => m[f.key]);
+
+  const formatDate = (d) => {
+    if (!d) return null;
+    try { return new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); }
+    catch { return d; }
+  };
+
+  return (
+    <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl overflow-hidden">
+      {/* ── Identity row ── */}
+      <div className="p-6 border-b border-[#EAE5DD]">
+        <div className="flex items-start gap-4">
+          {/* Avatar */}
+          <div className="w-16 h-16 rounded-2xl overflow-hidden flex-shrink-0 border border-[#EAE5DD]"
+            style={{ background: '#2D2A26' + '15' }}>
+            {profile?.picture || user?.picture
+              ? <img src={profile?.picture || user?.picture} alt="" className="w-full h-full object-cover" />
+              : <div className="w-full h-full flex items-center justify-center text-xl font-semibold text-[#2D2A26]">
+                  {(profile?.display_name || user?.display_name || 'U').charAt(0)}
+                </div>}
+          </div>
+
+          {/* Name + identity */}
+          <div className="flex-1 min-w-0">
+            <p className="text-lg font-light text-[#2D2A26] mb-0.5" style={{ fontFamily: "'Playfair Display', serif" }}>
+              {profile?.display_name || user?.display_name}
+            </p>
+            {(domLabel || chartLagna) && (
+              <p className="text-[9px] font-mono text-[#8C8882] mb-2">
+                {[domLabel, chartLagna && `${chartLagna} Rising`].filter(Boolean).join(' · ')}
+              </p>
+            )}
+            {/* Birth info row */}
+            <div className="flex flex-wrap gap-3">
+              {birthDisplay.date && (
+                <span className="flex items-center gap-1 text-[9px] font-mono text-[#8C8882]">
+                  <Calendar className="w-2.5 h-2.5" strokeWidth={1.5} />
+                  {formatDate(birthDisplay.date)}
+                </span>
+              )}
+              {birthDisplay.time && (
+                <span className="flex items-center gap-1 text-[9px] font-mono text-[#8C8882]">
+                  <Clock className="w-2.5 h-2.5" strokeWidth={1.5} />
+                  {birthDisplay.time}
+                </span>
+              )}
+              {(birthDisplay.city || profile?.city) && (
+                <span className="flex items-center gap-1 text-[9px] font-mono text-[#8C8882]">
+                  <MapPin className="w-2.5 h-2.5" strokeWidth={1.5} />
+                  {birthDisplay.city || profile?.city}
+                </span>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Bio */}
+        <div className="mt-4">
+          {editingBio ? (
+            <div className="flex gap-2">
+              <textarea value={bio} onChange={e => setBio(e.target.value)} rows={2} autoFocus
+                className="flex-1 bg-[#F6F3ED] border border-[#EAE5DD] rounded-xl px-3 py-2 text-sm text-[#2D2A26] resize-none focus:outline-none focus:border-[#2D2A26]/40" />
+              <div className="flex flex-col gap-1">
+                <button onClick={saveBio} className="w-7 h-7 rounded-lg bg-[#2D2A26] text-[#FAF8F4] flex items-center justify-center hover:bg-[#2D2A26]/90">
+                  <Check className="w-3 h-3" strokeWidth={2.5} />
+                </button>
+                <button onClick={() => setEditingBio(false)} className="w-7 h-7 rounded-lg border border-[#EAE5DD] flex items-center justify-center text-[#8C8882] hover:border-[#2D2A26]/30">
+                  <X className="w-3 h-3" strokeWidth={2.5} />
+                </button>
+              </div>
+            </div>
+          ) : (
+            <button onClick={() => setEditingBio(true)}
+              className="w-full text-left group flex items-start gap-2">
+              <p className={`text-sm leading-relaxed flex-1 ${bio ? 'text-[#5C5852]' : 'text-[#8C8882] italic'}`}>
+                {bio || 'Add a bio…'}
+              </p>
+              <Pencil className="w-3 h-3 text-[#C0B8B0] group-hover:text-[#8C8882] mt-0.5 flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity" strokeWidth={1.5} />
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* ── Mode tabs ── */}
+      <div className="flex border-b border-[#EAE5DD]">
+        {Object.entries(MODE_CONFIG).map(([mode, c]) => {
+          const modeData = modesData?.modes?.[mode] || {};
+          const locked = modeData.is_unlocked === false;
+          const isAct = localActiveMode === mode;
+          return (
+            <button key={mode} onClick={() => setTab(mode)}
+              className={`flex-1 flex flex-col items-center gap-0.5 py-3 px-2 text-center transition-all relative focus:outline-none ${
+                tab === mode ? 'border-b-2' : 'border-b-2 border-transparent hover:bg-[#F6F3ED]'
+              }`}
+              style={{ borderBottomColor: tab === mode ? c.color : 'transparent' }}>
+              <span className="text-base">{c.emoji}</span>
+              <span className="text-[8px] font-mono" style={{ color: tab === mode ? c.color : '#8C8882' }}>
+                {c.label}
+              </span>
+              {isAct && !locked && (
+                <span className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full" style={{ backgroundColor: c.color }} />
+              )}
+              {locked && <Lock className="w-2 h-2 text-[#C0B8B0] absolute top-1 right-1" strokeWidth={2} />}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* ── Mode content ── */}
+      <div className="p-5">
+        {!isUnlocked ? (
+          /* Locked state */
+          <div className="text-center py-6">
+            <div className="w-10 h-10 rounded-full border border-dashed border-[#EAE5DD] flex items-center justify-center mx-auto mb-3">
+              <Lock className="w-4 h-4 text-[#C0B8B0]" strokeWidth={1.5} />
+            </div>
+            <p className="text-sm font-medium text-[#2D2A26] mb-1">
+              {tab === 'closeness' ? 'Closeness unlocks with your first connection' : 'Build unlocks when your profile is complete'}
+            </p>
+            <p className="text-[10px] text-[#8C8882]">
+              {tab === 'closeness' ? 'Accept a connection request to unlock this mode.' : 'Add bio, birth time, and location to unlock.'}
+            </p>
+          </div>
+        ) : editing === tab ? (
+          /* Edit form */
+          <div className="space-y-3 animate-fade-in">
+            {fields.map(f => (
+              <div key={f.key}>
+                <label className="text-[8px] font-mono uppercase tracking-wider text-[#8C8882] block mb-1">{f.label}</label>
+                {f.type === 'textarea' ? (
+                  <textarea value={editForm[f.key] || ''} onChange={e => setEditForm(p => ({ ...p, [f.key]: e.target.value }))}
+                    placeholder={f.placeholder} rows={3}
+                    className="w-full bg-[#F6F3ED] border border-[#EAE5DD] rounded-xl px-3 py-2 text-sm text-[#2D2A26] resize-none focus:outline-none focus:border-[#2D2A26]/40" />
+                ) : f.type === 'select' ? (
+                  <div className="flex flex-wrap gap-2">
+                    {f.options.map(o => (
+                      <button key={o} type="button" onClick={() => setEditForm(p => ({ ...p, [f.key]: o }))}
+                        className={`px-3 py-1 rounded-full text-[10px] font-mono transition-all border ${
+                          editForm[f.key] === o ? 'border-[#2D2A26] bg-[#2D2A26] text-[#FAF8F4]' : 'border-[#EAE5DD] text-[#5C5852] hover:border-[#2D2A26]/30'
+                        }`}>{o}</button>
+                    ))}
+                  </div>
+                ) : (
+                  <input type="text" value={editForm[f.key] || ''} onChange={e => setEditForm(p => ({ ...p, [f.key]: e.target.value }))}
+                    placeholder={f.placeholder}
+                    className="w-full bg-[#F6F3ED] border border-[#EAE5DD] rounded-xl px-3 py-2 text-sm text-[#2D2A26] focus:outline-none focus:border-[#2D2A26]/40" />
+                )}
+              </div>
+            ))}
+            <div className="flex gap-2 pt-1">
+              <button onClick={saveEdit} disabled={saving}
+                className="flex-1 py-2 rounded-xl bg-[#2D2A26] text-[#FAF8F4] text-xs font-medium hover:bg-[#2D2A26]/90 transition-colors disabled:opacity-60">
+                {saving ? 'Saving…' : `Save ${cfg.label} profile`}
+              </button>
+              <button onClick={() => setEditing(null)}
+                className="px-4 py-2 rounded-xl border border-[#EAE5DD] text-xs text-[#5C5852] hover:border-[#2D2A26]/30 transition-colors">
+                Cancel
+              </button>
+            </div>
+          </div>
+        ) : (
+          /* View mode */
+          <div className="animate-fade-in">
+            <div className="flex items-start justify-between mb-3">
+              <div>
+                <p className="text-[8px] font-mono uppercase tracking-wider mb-1" style={{ color: cfg.color }}>{cfg.label} Profile</p>
+                <p className="text-[10px] text-[#8C8882]">{cfg.desc}</p>
+              </div>
+              {isActive && (
+                <span className="text-[8px] font-mono px-2 py-0.5 rounded-full"
+                  style={{ backgroundColor: cfg.color + '15', color: cfg.color }}>ACTIVE</span>
+              )}
+            </div>
+
+            {m.description ? (
+              <p className="text-sm text-[#2D2A26] leading-relaxed mb-4">{m.description}</p>
+            ) : (
+              <p className="text-sm text-[#8C8882] italic mb-4">No {cfg.label.toLowerCase()} description yet.</p>
+            )}
+
+            {/* Filled fields as chips */}
+            {filledFields.length > 0 && (
+              <div className="flex flex-wrap gap-1.5 mb-4">
+                {filledFields.filter(f => f.key !== 'description' && f.key !== 'visibility').map(f => (
+                  <span key={f.key} className="text-[9px] font-mono px-2.5 py-1 rounded-full border border-[#EAE5DD] text-[#5C5852]">
+                    {f.label}: <span style={{ color: cfg.color }}>{m[f.key]}</span>
+                  </span>
+                ))}
+              </div>
+            )}
+
+            <div className="flex gap-2 pt-1 border-t border-[#EAE5DD]">
+              {!isActive && (
+                <button onClick={() => activateMode(tab)} disabled={activating}
+                  className="flex-1 py-2 rounded-xl text-xs font-medium transition-all border disabled:opacity-60"
+                  style={{ borderColor: cfg.color + '50', color: cfg.color, backgroundColor: cfg.color + '08' }}>
+                  {activating ? '…' : `Activate ${cfg.label}`}
+                </button>
+              )}
+              <button onClick={() => startEdit(tab)}
+                className={`${isActive ? 'flex-1' : ''} flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl border border-[#EAE5DD] text-xs text-[#5C5852] hover:border-[#2D2A26]/30 transition-colors`}>
+                <Pencil className="w-3 h-3" strokeWidth={1.5} /> Edit
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+
   cognitive:      { color: '#6A00FF', icon: Brain,         label: 'Cognitive Style' },
   emotional:      { color: '#E10098', icon: Heart,         label: 'Emotional Structure' },
   attachment:     { color: '#F59E0B', icon: Link2,         label: 'Attachment Profile' },
