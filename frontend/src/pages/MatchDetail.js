@@ -538,11 +538,24 @@ function ModeProfilePanel({ name, picture, dominant, modeData, pillarScore, colo
         </div>
       </div>
 
-      {/* Mode description */}
+      {/* Mode description or empty CTA */}
       {m.description ? (
-        <p className={`text-sm text-[#2D2A26] leading-relaxed`}>{m.description}</p>
+        <p className="text-sm text-[#2D2A26] leading-relaxed">{m.description}</p>
+      ) : isMe ? (
+        <div className="border-2 border-dashed rounded-xl p-4 text-center transition-all"
+          style={{ borderColor: modeColor + '40', background: modeColor + '05' }}>
+          <p className="text-xs font-medium text-[#2D2A26] mb-1">Your {m.mode_type} profile is empty</p>
+          <p className="text-[10px] text-[#8C8882] mb-3 leading-relaxed">
+            Adding it changes what {name?.split(' ')[0] || 'they'} sees about how you show up here.
+          </p>
+          <a href="/dashboard" className="text-[9px] font-mono underline" style={{ color: modeColor }}>
+            Complete this profile →
+          </a>
+        </div>
       ) : (
-        <p className="text-sm text-[#8C8882] italic">No {m.mode_type} description yet.</p>
+        <p className="text-sm text-[#8C8882] italic">
+          {name?.split(' ')[0]} hasn't filled their {m.mode_type} profile yet.
+        </p>
       )}
 
       {/* Mode field chips */}
