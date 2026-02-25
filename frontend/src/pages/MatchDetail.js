@@ -119,7 +119,7 @@ function PersonProfile({ name, picture, planets, lagna, birthDisplay, color, ali
   return (
     <div className={`flex ${isRight ? 'flex-row-reverse' : 'flex-row'} items-start gap-5`}>
       {/* Rounded-rectangle avatar */}
-      <div className="flex-shrink-0 w-[72px] h-[88px] rounded-[18px] overflow-hidden"
+      <div className="flex-shrink-0 w-[52px] h-[64px] rounded-[14px] overflow-hidden"
         style={{ background: color + '18', border: `1.5px solid ${color}30` }}>
         {picture
           ? <img src={picture} alt="" className="w-full h-full object-cover" />
