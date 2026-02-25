@@ -638,6 +638,7 @@ export default function Dashboard() {
   const [dailyMatches, setDailyMatches] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showCelebs, setShowCelebs] = useState(false);
+  const [activeMode, setActiveMode] = useState(user?.active_mode || 'friendship');
 
   const loadData = async (celebToggle) => {
     try {
