@@ -851,7 +851,7 @@ export default function MatchDetail() {
               ].filter(Boolean);
 
               return (
-                <div className="mt-5 rounded-2xl border border-[#EAE5DD] bg-[#FAF8F4] px-5 py-4 space-y-3">
+                <div className="mt-8 rounded-2xl border border-[#EAE5DD] bg-[#FAF8F4] px-5 py-4 space-y-3">
                   {/* Match types — sorted left to right */}
                   <div className="flex flex-wrap gap-2">
                     {allTypes.map(mt => (
