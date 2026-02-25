@@ -73,7 +73,6 @@ export default function Settings() {
         }
       }
     }).catch(() => {});
-    }
     api.getBlockedUsers().then(setBlockedUsers).catch(() => {});
   }, [user]);
 
