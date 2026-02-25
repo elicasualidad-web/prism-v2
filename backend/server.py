@@ -531,6 +531,9 @@ async def update_profile(data: ProfileUpdate, user=Depends(get_current_user)):
     if data.language is not None and data.language in ("en", "es", "pt", "ar", "he", "de", "ja", "zh"):
         updates["language"] = data.language
 
+    if data.city is not None:
+        updates["city"] = data.city.strip()
+
     if updates:
         updates["updated_at"] = now.isoformat()
         await db.users.update_one({"user_id": user["user_id"]}, {"$set": updates})
