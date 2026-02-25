@@ -12,7 +12,37 @@ import { useI18n } from '../contexts/I18nContext';
 
 const API = process.env.REACT_APP_BACKEND_URL;
 
-// ── Inline FusionSignature (same as MatchDetail) ──────────────────────────────
+// ── Mode config (inline for SharedView) ──────────────────────────────────────
+import { Heart, Users, Layers, Zap, ZapOff } from 'lucide-react';
+
+const SV_MODE_META = {
+  closeness:  { label: 'Intimacy',  Icon: Heart,  color: '#E40303', pillarKey: 'intimacy_index',      desc: 'How each person bonds intimately' },
+  friendship: { label: 'Friendship', Icon: Users,  color: '#1E7FCB', pillarKey: 'friendship_index',    desc: 'How each person shows up as a friend' },
+  build:      { label: 'Collab',    Icon: Layers, color: '#2D9B2D', pillarKey: 'collaboration_index', desc: 'How each person works and creates' },
+};
+const SV_SIGNALS = {
+  closeness: [
+    { key: 'attraction', label: 'Pull',    color: '#E40303' },
+    { key: 'charge',     label: 'Charge',  color: '#6A00FF' },
+    { key: 'resilience', label: 'Repair',  color: '#E10098' },
+    { key: 'stability',  label: 'Ground',  color: '#FFD400' },
+    { key: 'friction',   label: 'Gap',     color: '#FF5A00' },
+  ],
+  friendship: [
+    { key: 'stability',             label: 'Rhythm',  color: '#1E7FCB' },
+    { key: 'alignment',             label: 'Values',  color: '#2E5BFF' },
+    { key: 'structural_similarity', label: 'Pace',    color: '#00C2D1' },
+    { key: 'friction',              label: 'Tension', color: '#FF5A00' },
+    { key: 'resilience',            label: 'Loyalty', color: '#4ADE80' },
+  ],
+  build: [
+    { key: 'alignment',             label: 'Authority', color: '#FFD400' },
+    { key: 'structural_similarity', label: 'Structure', color: '#F59E0B' },
+    { key: 'stability',             label: 'Execution', color: '#2D9B2D' },
+    { key: 'friction',              label: 'Tension',   color: '#FF5A00' },
+    { key: 'power_imbalance',       label: 'Balance',   color: '#00C2D1' },
+  ],
+};
 const MODE_DIAMOND_SV = {
   default: { color: '#8B5CF6', beamA: '#E40303', beamB: '#8B5CF6', beamC: '#FF5A00', glowMult: 1.2 },
 };
