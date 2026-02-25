@@ -840,17 +840,29 @@ export default function MatchDetail() {
                 const theirScore = data.target_pillars?.[meta.pillarKey] || 0;
                 return (
                   <div className="flex items-center justify-center gap-5 mb-3">
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-1.5 group relative cursor-help">
                       <span className="text-[9px] font-mono text-[#8C8882]">{nameA}</span>
                       <span className="text-2xl font-mono" style={{ color: COLOR_A }}>{Math.round(myScore)}</span>
+                      <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-50 w-44 bg-[#2D2A26] text-[#FAF8F4] rounded-xl px-3 py-2 opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity shadow-xl">
+                        <p className="text-[8px] font-mono uppercase tracking-wider mb-1" style={{ color: COLOR_A }}>{nameA}</p>
+                        <p className="text-[9px] text-[#FAF8F4]/70">{meta.label} score derived from {meta.label === 'Intimacy' ? 'Venus, Moon & Mars' : meta.label === 'Friendship' ? 'Jupiter, Mercury & Sun' : 'Saturn, Mercury & Mars'} planetary forces.</p>
+                      </div>
                     </div>
-                    <div className="text-center">
-                      <p className="text-[7px] font-mono uppercase tracking-wider text-[#8C8882]">{meta.label} gap</p>
+                    <div className="text-center group relative cursor-help">
+                      <p className="text-[7px] font-mono uppercase tracking-wider text-[#8C8882] border-b border-dotted border-[#8C8882]/40">{meta.label} gap</p>
                       <p className="text-lg font-mono text-[#2D2A26]">{Math.abs(Math.round(myScore - theirScore))}</p>
+                      <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-50 w-52 bg-[#2D2A26] text-[#FAF8F4] rounded-xl px-3 py-2 opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity shadow-xl">
+                        <p className="text-[8px] font-mono uppercase tracking-wider text-[#FAF8F4]/60 mb-1">{meta.label} Gap</p>
+                        <p className="text-[9px] text-[#FAF8F4]/70 leading-relaxed">Difference between both scores. Under 10 = closely matched. Over 25 = different {meta.label.toLowerCase()} pacing.</p>
+                      </div>
                     </div>
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-1.5 group relative cursor-help">
                       <span className="text-2xl font-mono" style={{ color: COLOR_B }}>{Math.round(theirScore)}</span>
                       <span className="text-[9px] font-mono text-[#8C8882]">{nameB}</span>
+                      <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-50 w-44 bg-[#2D2A26] text-[#FAF8F4] rounded-xl px-3 py-2 opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity shadow-xl">
+                        <p className="text-[8px] font-mono uppercase tracking-wider mb-1" style={{ color: COLOR_B }}>{nameB}</p>
+                        <p className="text-[9px] text-[#FAF8F4]/70">{meta.label} score derived from {meta.label === 'Intimacy' ? 'Venus, Moon & Mars' : meta.label === 'Friendship' ? 'Jupiter, Mercury & Sun' : 'Saturn, Mercury & Mars'} planetary forces.</p>
+                      </div>
                     </div>
                   </div>
                 );
