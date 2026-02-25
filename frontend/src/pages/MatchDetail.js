@@ -832,16 +832,19 @@ export default function MatchDetail() {
             {/* Mode toggle — separated from SVG */}
             <div className="mt-10 flex justify-center">
               <div className="inline-flex rounded-xl border border-[#EAE5DD] overflow-hidden bg-[#FAF8F4] p-0.5 gap-0.5">
-                {Object.entries(MODE_META).map(([mode, c]) => (
-                  <button key={mode} onClick={() => setModeTab(mode)}
-                    className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-[11px] font-medium transition-all duration-300 focus:outline-none"
-                    style={modeTab === mode
-                      ? { backgroundColor: c.color, color: '#FAF8F4' }
-                      : { color: '#5C5852' }}>
-                    <span className="text-sm">{c.emoji}</span>
-                    {c.label}
-                  </button>
-                ))}
+                  {Object.entries(MODE_META).map(([mode, c]) => {
+                    const Icon = c.Icon;
+                    return (
+                      <button key={mode} onClick={() => setModeTab(mode)}
+                        className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-[11px] font-medium transition-all duration-300 focus:outline-none"
+                        style={modeTab === mode
+                          ? { backgroundColor: c.color, color: '#FAF8F4' }
+                          : { color: '#5C5852' }}>
+                        <Icon className="w-3 h-3 flex-shrink-0" strokeWidth={2} />
+                        {c.label}
+                      </button>
+                    );
+                  })}
               </div>
             </div>
 
