@@ -117,13 +117,29 @@ function PersonProfile({ name, picture, dominant, color, align = 'left' }) {
 }
 
 // ─── Signal Strip ─────────────────────────────────────────────────────────────
-const SIGNAL_BARS = [
-  { key: 'attraction', label: 'Pull',       color: '#E10600' },
-  { key: 'friction',   label: 'Friction',   color: '#FF5A00' },
-  { key: 'stability',  label: 'Stability',  color: '#FFD400' },
-  { key: 'charge',     label: 'Charge',     color: COLOR_A  },
-  { key: 'resilience', label: 'Resilience', color: '#E10098' },
-];
+const MODE_SIGNALS = {
+  closeness: [
+    { key: 'attraction',            label: 'Intimacy Pull',        color: '#E40303' },
+    { key: 'charge',                label: 'Emotional Charge',     color: '#6A00FF' },
+    { key: 'resilience',            label: 'Repair Speed',         color: '#E10098' },
+    { key: 'stability',             label: 'Emotional Ground',     color: '#FFD400' },
+    { key: 'friction',              label: 'Vulnerability Gap',    color: '#FF5A00' },
+  ],
+  friendship: [
+    { key: 'stability',             label: 'Relational Rhythm',    color: '#1E7FCB' },
+    { key: 'alignment',             label: 'Value Match',          color: '#2E5BFF' },
+    { key: 'structural_similarity', label: 'Social Pace',          color: '#00C2D1' },
+    { key: 'friction',              label: 'Conflict Tension',     color: '#FF5A00' },
+    { key: 'resilience',            label: 'Loyalty Factor',       color: '#4ADE80' },
+  ],
+  build: [
+    { key: 'alignment',             label: 'Authority Match',      color: '#FFD400' },
+    { key: 'structural_similarity', label: 'Structure Fit',        color: '#F59E0B' },
+    { key: 'stability',             label: 'Execution Stability',  color: '#2D9B2D' },
+    { key: 'friction',              label: 'Creative Tension',     color: '#FF5A00' },
+    { key: 'power_imbalance',       label: 'Power Balance',        color: '#00C2D1' },
+  ],
+};
 
 function SignalStrip({ indices, matchType, matchTypeKey, loopType, stressMode, onStressToggle }) {
   const bestMove = (() => {
