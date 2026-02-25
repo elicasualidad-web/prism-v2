@@ -383,6 +383,54 @@ export default function Settings() {
           </div>
         </div>
 
+        {/* ── Natal Info ── */}
+        <div className="mt-6 bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-8 prism-shadow space-y-5">
+          <div>
+            <h2 className="text-base font-medium text-[#2D2A26] mb-0.5">Natal Information</h2>
+            <p className="text-xs text-[#8C8882]">Changes here recompute your chart and behavioral profile.</p>
+          </div>
+
+          {/* Birth Date */}
+          <div>
+            <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">Birth Date</Label>
+            <Input type="date" value={birthDate} onChange={e => setBirthDate(e.target.value)}
+              className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg" />
+          </div>
+
+          {/* Birth Time */}
+          <div>
+            <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">Birth Time</Label>
+            <Input type="time" value={birthTime} onChange={e => setBirthTime(e.target.value)}
+              className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg" />
+            <p className="text-[9px] text-[#8C8882] mt-1">Precise time improves Rising sign and house accuracy.</p>
+          </div>
+
+          {/* Birth Location */}
+          <div>
+            <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">Birth Location</Label>
+            <div className="flex gap-2">
+              <div className="flex-1 px-3 py-2 bg-[#F6F3ED] border border-[#EAE5DD] rounded-lg text-sm text-[#2D2A26] flex items-center gap-2 min-h-[40px]">
+                <MapPin className="w-3.5 h-3.5 text-[#8C8882] flex-shrink-0" strokeWidth={1.5} />
+                <span className={birthLocation?.city || birthCity ? 'text-[#2D2A26]' : 'text-[#8C8882]'}>
+                  {birthLocation?.city || birthCity || 'Set birth location'}
+                </span>
+              </div>
+              <button onClick={() => setShowBirthPicker(true)}
+                className="px-4 py-2 rounded-lg border border-[#EAE5DD] text-xs text-[#5C5852] hover:border-[#2D2A26]/30 hover:text-[#2D2A26] transition-colors flex-shrink-0">
+                Change
+              </button>
+            </div>
+            <p className="text-[9px] text-[#8C8882] mt-1">Shows as "Born in" on your match profile.</p>
+          </div>
+
+          {/* Save birth data */}
+          <Button onClick={handleSaveBirth} disabled={savingBirth || !birthDate}
+            className="w-full bg-[#2D2A26] text-[#FAF8F4] rounded-lg gap-2">
+            <Save className="w-4 h-4" strokeWidth={1.5} />
+            {savingBirth ? 'Updating chart…' : 'Save Natal Info'}
+          </Button>
+        </div>
+
         {/* Blocked users */}
         <div className="mt-6 bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 prism-shadow">
           <div className="flex items-center gap-2 mb-4">
