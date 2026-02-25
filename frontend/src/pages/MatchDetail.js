@@ -305,6 +305,39 @@ function TriLane({ nameA, nameB, colorA = COLOR_A, colorB = COLOR_B, leftContent
   );
 }
 
+// ─── Visual components for pair sections ─────────────────────────────────────
+function Chip({ text, color = '#2D2A26', size = 'sm' }) {
+  return (
+    <span className={`inline-flex items-center ${size === 'xs' ? 'text-[9px] px-2 py-0.5' : 'text-[10px] px-2.5 py-1'} rounded-full leading-snug`}
+      style={{ border: `1px solid ${color}30`, backgroundColor: color + '0A', color: '#2D2A26' }}>
+      {text}
+    </span>
+  );
+}
+
+function ChipList({ items = [], color, size }) {
+  return (
+    <div className="flex flex-wrap gap-1.5">
+      {items.map((t, i) => <Chip key={i} text={t} color={color} size={size} />)}
+    </div>
+  );
+}
+
+function PersonCard({ name, dominant, traits = [], stabilizes = [], color, align = 'left' }) {
+  const isRight = align === 'right';
+  const all = [...(stabilizes || []), ...(traits || [])].slice(0, 6);
+  return (
+    <div className={`space-y-2.5 ${isRight ? 'text-right' : ''}`}>
+      {dominant && (
+        <p className="text-xs font-mono text-[#8C8882] italic">{dominant}</p>
+      )}
+      <div className={`flex flex-wrap gap-1.5 ${isRight ? 'justify-end' : ''}`}>
+        {all.map((t, i) => <Chip key={i} text={t} color={color} />)}
+      </div>
+    </div>
+  );
+}
+
 // ─── PairSection ──────────────────────────────────────────────────────────────
 const SECTION_ACCENTS = {
   pure_mechanics: '#2D2A26',
@@ -324,14 +357,12 @@ function PairSection({ section, index, stressMode, nameA, nameB }) {
     switch (section.id) {
       case 'pure_mechanics':
         return (
-          <div className="space-y-6">
+          <div className="space-y-5">
             <TriLane
               nameA={nameA} nameB={nameB}
               leftContent={
-                <div>
-                  <p className="text-xs font-medium text-[#2D2A26] mb-3">{section.person_a?.dominant}</p>
-                  <TraitList items={section.person_a?.stabilizes} color={COLOR_A} />
-                </div>
+                <PersonCard dominant={section.person_a?.dominant}
+                  stabilizes={section.person_a?.stabilizes} color={COLOR_A} align="left" />
               }
               centerContent={
                 section.difference_note ? (
@@ -341,10 +372,8 @@ function PairSection({ section, index, stressMode, nameA, nameB }) {
                 ) : null
               }
               rightContent={
-                <div>
-                  <p className="text-xs font-medium text-[#2D2A26] mb-3 md:text-right">{section.person_b?.dominant}</p>
-                  <TraitList items={section.person_b?.stabilizes} color={COLOR_B} />
-                </div>
+                <PersonCard dominant={section.person_b?.dominant}
+                  stabilizes={section.person_b?.stabilizes} color={COLOR_B} align="right" />
               }
             />
             <CalcNote calc={section.calc} />
