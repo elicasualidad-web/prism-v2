@@ -99,7 +99,7 @@ function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onAct
   const m = modesData?.modes?.[tab] || {};
   const cfg = MODE_CONFIG[tab];
   const isActive = localActiveMode === tab;
-  const isUnlocked = m.is_unlocked !== false;
+  const isUnlocked = true; // All modes always available
   const fields = MODE_FIELD_CONFIG[tab] || [];
   const filledFields = fields.filter(f => m[f.key]);
 
