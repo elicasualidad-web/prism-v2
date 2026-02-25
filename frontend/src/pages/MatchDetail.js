@@ -505,7 +505,7 @@ const MODE_FIELD_LABELS = {
   build:      { leadership_style: 'Leads as', structure_preference: 'Structure', collaboration_type: 'Collaborates', decision_speed: 'Decides', feedback_style: 'Feedback' },
 };
 
-function ModeProfilePanel({ name, picture, dominant, modeData, pillarScore, color, align = 'left', modeColor, isMe }) {
+function ModeProfilePanel({ name, modeData, pillarScore, color, align = 'left', modeColor, isMe }) {
   const m = modeData || {};
   const fields = Object.entries(MODE_FIELD_LABELS[m.mode_type || 'friendship'] || {});
   const filledFields = fields.filter(([k]) => m[k]);
@@ -513,22 +513,9 @@ function ModeProfilePanel({ name, picture, dominant, modeData, pillarScore, colo
 
   return (
     <div className={`flex flex-col gap-4 ${isRight ? 'items-end text-right' : 'items-start'}`}>
-      {/* Identity */}
-      <div className={`flex items-center gap-3 ${isRight ? 'flex-row-reverse' : ''}`}>
-        <div className="w-12 h-12 rounded-xl overflow-hidden flex-shrink-0 border-2"
-          style={{ borderColor: color + '60', background: color + '15' }}>
-          {picture
-            ? <img src={picture} alt="" className="w-full h-full object-cover" />
-            : <div className="w-full h-full flex items-center justify-center font-bold text-base" style={{ color }}>{name?.charAt(0)}</div>}
-        </div>
-        <div>
-          <p className="text-sm font-medium text-[#2D2A26]">{name}</p>
-          {dominant && <p className="text-[9px] font-mono mt-0.5" style={{ color: color + 'AA' }}>{dominant}</p>}
-        </div>
-      </div>
 
       {/* Vedic score */}
-      <div className={`w-full ${isRight ? 'text-right' : ''}`}>
+      <div className="w-full">
         <div className="flex items-center justify-between mb-1">
           <span className="text-[8px] font-mono text-[#8C8882] uppercase">Vedic Index</span>
           <span className="text-sm font-mono" style={{ color }}>{Math.round(pillarScore || 0)}</span>
@@ -542,11 +529,11 @@ function ModeProfilePanel({ name, picture, dominant, modeData, pillarScore, colo
       {m.description ? (
         <p className="text-sm text-[#2D2A26] leading-relaxed">{m.description}</p>
       ) : isMe ? (
-        <div className="border-2 border-dashed rounded-xl p-4 text-center transition-all"
+        <div className="w-full border-2 border-dashed rounded-xl p-4 text-center transition-all"
           style={{ borderColor: modeColor + '40', background: modeColor + '05' }}>
           <p className="text-xs font-medium text-[#2D2A26] mb-1">Your {m.mode_type} profile is empty</p>
           <p className="text-[10px] text-[#8C8882] mb-3 leading-relaxed">
-            Adding it changes what {name?.split(' ')[0] || 'they'} sees about how you show up here.
+            Adding it changes what they see about how you show up here.
           </p>
           <a href="/dashboard" className="text-[9px] font-mono underline" style={{ color: modeColor }}>
             Complete this profile →
