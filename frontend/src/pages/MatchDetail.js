@@ -834,11 +834,13 @@ export default function MatchDetail() {
         {/* ── HERO: The Meet ── */}
         <section className="pb-10" data-testid="match-hero">
           {/* 3-column hero */}
-          <div className="grid grid-cols-[1fr_2fr_1fr] gap-8 items-center mb-8">
+          <div className="grid grid-cols-[1fr_2fr_1fr] gap-8 items-start mb-8">
             {/* Person A */}
             <PersonProfile
-              name={nameA} picture={user?.picture}
-              dominant={myDominant} color={COLOR_A} align="left"
+              name={user?.display_name} picture={user?.picture}
+              planets={data.my_chart?.planets} lagna={data.my_chart?.lagna_sign}
+              birthDisplay={myModes?.birth_display}
+              color={COLOR_A} align="left"
             />
           {/* Fusion Signature (center) */}
           <div className="space-y-5">
