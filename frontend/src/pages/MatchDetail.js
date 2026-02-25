@@ -552,19 +552,19 @@ const MODE_FIELD_LABELS = {
 // ─── Vedic index tooltip content per mode ─────────────────────────────────────
 const VEDIC_TOOLTIP = {
   closeness: {
-    title: 'Intimacy',
+    title: 'Planetary forces calculation for Intimacy',
     what: 'Measures emotional bonding capacity, depth of connection, and relational warmth. How much two systems naturally attune to each other at close range.',
     planets: 'Venus (bonding & attraction) · Moon (emotional attunement) · Mars (activation & desire)',
     reads: 'High = natural depth and pull. Low = surface-level connection. Gap between two = pacing mismatch in how quickly each opens.',
   },
   friendship: {
-    title: 'Friendship',
+    title: 'Planetary forces calculation for Friendship',
     what: 'Measures social harmony, shared values alignment, and ease of platonic connection. How naturally two people move through the same social field.',
     planets: 'Jupiter (shared meaning & expansion) · Mercury (communication resonance) · Sun (directional alignment)',
     reads: 'High = frictionless social rhythm. Low = different social pacing. Gap = requires calibration, not incompatibility.',
   },
   build: {
-    title: 'Collab',
+    title: 'Planetary forces calculation for Collab',
     what: 'Measures structural alignment, execution compatibility, and shared work orientation. How well two systems build toward something together.',
     planets: 'Saturn (structure & discipline) · Mercury (precision & clarity) · Mars (execution drive & pace)',
     reads: 'High = strong co-creation potential. Low = different working styles. Gap = authority friction or pace mismatch.',
