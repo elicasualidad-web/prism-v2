@@ -481,14 +481,45 @@ export default function SharedView() {
                 </div>
               </div>
 
-              {/* Right: ghost (viewer) */}
-              <div className="flex flex-col items-end gap-2">
-                <div className="w-12 h-14 rounded-[14px] border border-[#F59E0B]/30 bg-[#F59E0B]/10 flex-shrink-0 flex items-center justify-center text-lg font-light" style={{ color: '#F59E0B70' }}>
-                  {data.ghost_name?.charAt(0)}
+              {/* Right: ghost + characteristics */}
+              <div className="flex flex-col gap-3 items-end text-right">
+                <div className="flex items-center gap-3 flex-row-reverse">
+                  <div className="w-12 h-14 rounded-[14px] border border-[#F59E0B]/30 bg-[#F59E0B]/10 flex-shrink-0 flex items-center justify-center text-lg font-light" style={{ color: '#F59E0B70' }}>
+                    {data.ghost_name?.charAt(0)}
+                  </div>
+                  <div className="text-right">
+                    <p className="text-xl font-light text-[#2D2A26]" style={{ fontFamily: "'Playfair Display', serif" }}>{data.ghost_name}</p>
+                    {personB?.dominant && <p className="text-[9px] font-mono text-[#F59E0B]/80 mt-0.5">{personB.dominant}</p>}
+                  </div>
                 </div>
-                <p className="text-xl font-light text-[#2D2A26] text-right" style={{ fontFamily: "'Playfair Display', serif" }}>{data.ghost_name}</p>
+                {/* Stabilizes through */}
+                {personB?.stabilizes?.length > 0 && (
+                  <div className="space-y-1.5 w-full">
+                    <p className="text-[7px] font-mono uppercase tracking-[0.25em] text-[#8C8882]">Characteristics</p>
+                    {personB.stabilizes.slice(0, 4).map((s, i) => (
+                      <div key={i} className="flex items-start gap-1.5 justify-end">
+                        <p className="text-[11px] text-[#5C5852] leading-snug">{s}</p>
+                        <span className="w-1 h-1 rounded-full bg-[#F59E0B]/40 mt-1.5 flex-shrink-0" />
+                      </div>
+                    ))}
+                  </div>
+                )}
+                {/* Behavioral patterns */}
+                {traitsB.length > 0 && (
+                  <div className="space-y-1.5 w-full">
+                    <p className="text-[7px] font-mono uppercase tracking-[0.25em] text-[#8C8882]">Patterns</p>
+                    {traitsB.slice(0, 3).map((t, i) => (
+                      <div key={i} className="flex items-start gap-1.5 justify-end">
+                        <p className="text-[11px] text-[#8C8882] leading-snug">{t}</p>
+                        <span className="w-1 h-1 rounded-full bg-[#F59E0B]/25 mt-1.5 flex-shrink-0" />
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
+          );
+        })()}
 
             {/* ── Pair Reading Sections (same as MatchDetail) ── */}
             {pairReading?.sections?.filter(s => s.id !== 'one_line_truth').map((section, i) => (
