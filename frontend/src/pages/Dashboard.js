@@ -703,43 +703,17 @@ export default function Dashboard() {
         data-testid="dashboard-hero"
         style={{ background: `radial-gradient(ellipse 60% 90% at 85% 30%, ${domColor}14 0%, transparent 65%), #F6F3ED` }}>
 
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-12 py-14 grid md:grid-cols-[1fr_320px] gap-10 items-center">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-12 py-14 grid md:grid-cols-[1fr_320px] gap-10 items-start">
 
-          {/* Left — editorial heading */}
-          <div>
-            <div className="flex items-center gap-3 mb-5">
-              <span className="text-[9px] font-mono uppercase tracking-[0.3em] text-[#8C8882]">{firstName}</span>
-              <span className="h-px w-8 bg-[#EAE5DD]" />
-              {domLabel && (
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-[9px] font-mono uppercase tracking-wider"
-                  style={{ borderColor: domColor + '50', color: domColor, backgroundColor: domColor + '12' }}>
-                  <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: domColor }} />
-                  {domLabel}
-                </span>
-              )}
-            </div>
-
-            {oneLine ? (
-              <h1 className="text-4xl md:text-5xl font-light leading-[1.1] text-[#2D2A26] mb-7 max-w-2xl"
-                style={{ fontFamily: "'Playfair Display', serif" }}>
-                {oneLine.split('. ').map((s, i, arr) => (
-                  <span key={i}>{i === arr.length - 1 ? s : <>{s}. </>}</span>
-                ))}
-              </h1>
-            ) : (
-              <h1 className="text-4xl md:text-5xl font-light text-[#2D2A26] mb-7"
-                style={{ fontFamily: "'Playfair Display', serif" }}>
-                {t('dashboard.welcome', { name: firstName })}
-              </h1>
-            )}
-
-            <div className="flex items-center gap-3">
-              <button onClick={() => navigate('/discover')}
-                className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2D2A26] text-[#FAF8F4] text-xs hover:bg-[#2D2A26]/90 transition-colors">
-                <Compass className="w-3.5 h-3.5" strokeWidth={1.5} /> Explore your field
-              </button>
-            </div>
-          </div>
+          {/* Left — Profile Mode Card (replaces one-line truth) */}
+          <ProfileModeCard
+            profile={profile}
+            user={user}
+            domLabel={domLabel}
+            domPlanet={domPlanet}
+            chartLagna={chart?.lagna_name}
+            onActiveModeChange={(mode) => setActiveMode(mode)}
+          />
 
           {/* Right — Snapshot Panel (the "above fold" data) */}
           {topForces.some(f => f.score > 0) && (
