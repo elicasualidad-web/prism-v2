@@ -100,20 +100,19 @@ const SIGN_NAMES = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Sc
 const getSign = (planets, name) => { const p = planets?.find(x => x.name === name); return p !== undefined ? (SIGN_NAMES[p.sign] || '') : ''; };
 
 // ─── Person Profile (hero) — matches screenshot style ─────────────────────────
-function PersonProfile({ name, picture, planets, lagna, birthDisplay, color, align = 'left' }) {
+function PersonProfile({ name, picture, planets, lagna, birthDisplay, currentCity, color, align = 'left' }) {
   const isRight = align === 'right';
   const sunSign  = getSign(planets, 'Sun');
   const moonSign = getSign(planets, 'Moon');
-  const risingSign = lagna !== undefined ? (SIGN_NAMES[lagna] || '') : '';
-  const city = birthDisplay?.city || '';
+  const birthCity = birthDisplay?.city || '';
   const birthDate = birthDisplay?.date || '';
   const birthTime = birthDisplay?.time || '';
 
-  // Show exactly 3 zodiac cols: Sun, Moon, City (matches reference screenshot)
+  // Zodiac cols: Sun, Moon, Lives in (current city)
   const zodiacCols = [
     sunSign  && { val: sunSign,   label: 'Sun' },
     moonSign && { val: moonSign,  label: 'Moon' },
-    (city || risingSign) && { val: city || risingSign, label: city ? 'Location' : 'Rising' },
+    currentCity && { val: currentCity, label: 'Lives in' },
   ].filter(Boolean);
 
   return (
