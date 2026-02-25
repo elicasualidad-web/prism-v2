@@ -130,19 +130,19 @@ function PersonProfile({ name, picture, planets, lagna, birthDisplay, color, ali
 
       {/* Info stack */}
       <div className={isRight ? 'text-right' : ''}>
-        {/* Full name — large serif */}
-        <h2 className="text-3xl md:text-4xl font-light text-[#2D2A26] leading-none mb-3"
+        {/* Full name */}
+        <h2 className="text-xl font-light text-[#2D2A26] leading-none mb-2"
           style={{ fontFamily: "'Playfair Display', serif" }}>
           {name}
         </h2>
 
         {/* Zodiac grid */}
         {zodiacCols.length > 0 && (
-          <div className={`flex gap-5 mb-2.5 ${isRight ? 'justify-end' : ''}`}>
+          <div className={`flex gap-4 mb-1.5 ${isRight ? 'justify-end' : ''}`}>
             {zodiacCols.map(col => (
               <div key={col.label} className={isRight ? 'text-right' : ''}>
-                <p className="text-base text-[#2D2A26] whitespace-nowrap">{col.val}</p>
-                <p className="text-sm text-[#8C8882]">{col.label}</p>
+                <p className="text-sm text-[#2D2A26] whitespace-nowrap">{col.val}</p>
+                <p className="text-[10px] text-[#8C8882]">{col.label}</p>
               </div>
             ))}
           </div>
@@ -150,7 +150,7 @@ function PersonProfile({ name, picture, planets, lagna, birthDisplay, color, ali
 
         {/* Birth date + time */}
         {(birthDate || birthTime) && (
-          <div className={`flex gap-3 text-[10px] font-mono text-[#8C8882] ${isRight ? 'justify-end' : ''}`}>
+          <div className={`flex gap-2 text-[9px] font-mono text-[#8C8882] ${isRight ? 'justify-end' : ''}`}>
             {birthDate && <span>{(() => { try { return new Date(birthDate + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); } catch { return birthDate; } })()}</span>}
             {birthTime && <span>{birthTime}</span>}
           </div>
