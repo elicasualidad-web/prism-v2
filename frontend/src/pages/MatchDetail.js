@@ -549,7 +549,30 @@ const MODE_FIELD_LABELS = {
   build:      { leadership_style: 'Leads as', structure_preference: 'Structure', collaboration_type: 'Collaborates', decision_speed: 'Decides', feedback_style: 'Feedback' },
 };
 
-// ─── Vedic index tooltip content per mode ─────────────────────────────────────
+// ─── Signal bar descriptions for hover tooltips ───────────────────────────────
+const SIGNAL_DESCRIPTIONS = {
+  closeness: {
+    attraction:   { what: 'Magnetic pull toward closeness and bonding depth.',          planets: 'Venus · Moon · Mars' },
+    charge:       { what: 'Intensity of the energetic exchange between both systems.',  planets: 'Mars · Rahu · Venus' },
+    resilience:   { what: 'How quickly the bond recovers and repairs after friction.',  planets: 'Moon · Jupiter · Saturn' },
+    stability:    { what: 'Strength and consistency of the emotional foundation.',      planets: 'Saturn · Moon · Jupiter' },
+    friction:     { what: 'Difference in how each person opens emotionally.',           planets: 'Saturn · Mars · Ketu' },
+  },
+  friendship: {
+    stability:             { what: 'How well your social rhythms and paces match.',          planets: 'Jupiter · Mercury · Sun' },
+    alignment:             { what: 'Alignment of core values, worldview and direction.',     planets: 'Jupiter · Sun · Saturn' },
+    structural_similarity: { what: 'Similarity in social battery, pace and energy.',        planets: 'Mercury · Moon · Saturn' },
+    friction:              { what: 'Tendency toward tension in group or social settings.',   planets: 'Mars · Saturn · Rahu' },
+    resilience:            { what: 'Depth of loyalty, reliability and long-term commitment.',planets: 'Saturn · Moon · Ketu' },
+  },
+  build: {
+    alignment:             { what: 'How aligned you are in leadership style and direction.', planets: 'Sun · Saturn · Jupiter' },
+    structural_similarity: { what: 'Compatibility in work style, systems and structure.',   planets: 'Saturn · Mercury · Mars' },
+    stability:             { what: 'Consistency and follow-through in execution.',          planets: 'Saturn · Sun · Mars' },
+    friction:              { what: 'Productive tension that drives innovation forward.',     planets: 'Mars · Rahu · Mercury' },
+    power_imbalance:       { what: 'Equity of authority and influence between the two.',    planets: 'Sun · Saturn · Jupiter' },
+  },
+};
 const VEDIC_TOOLTIP = {
   closeness: {
     title: 'Planetary forces calculation for Intimacy',
