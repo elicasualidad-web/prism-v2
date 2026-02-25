@@ -6,7 +6,209 @@ import { useI18n } from '../contexts/I18nContext';
 import Navigation from '../components/Navigation';
 import PrismCard from '../components/PrismCard';
 import ArchetypeSymbol from '../components/ArchetypeSymbol';
-import { Compass, ChevronDown, ChevronUp } from 'lucide-react';
+import { Compass, ChevronDown, ChevronUp, Brain, Heart, Link2, Zap, Moon, Target, Users, Briefcase, Activity, AlertTriangle, Star, Plus, Minus } from 'lucide-react';
+
+// ── Tile config: color + icon per section ────────────────────────────────────
+const TILE_CONFIG = {
+  cognitive:      { color: '#6A00FF', icon: Brain,         label: 'Cognitive Style' },
+  emotional:      { color: '#E10098', icon: Heart,         label: 'Emotional Structure' },
+  attachment:     { color: '#F59E0B', icon: Link2,         label: 'Attachment Profile' },
+  conflict:       { color: '#FF5A00', icon: Zap,           label: 'Conflict Pattern' },
+  shadow:         { color: '#2D2A26', icon: Moon,          label: 'Shadow Mechanics' },
+  power:          { color: '#E40303', icon: Target,        label: 'Power & Identity' },
+  relationship:   { color: '#1E7FCB', icon: Users,         label: 'Relational Pattern' },
+  business:       { color: '#FFD400', icon: Briefcase,     label: 'How You Contribute' },
+  nervous_system: { color: '#00C2D1', icon: Activity,      label: 'Activation Profile' },
+  core_fear:      { color: '#9333EA', icon: AlertTriangle, label: 'Core Fear' },
+  core_strength:  { color: '#2D9B2D', icon: Star,          label: 'Core Strength' },
+};
+
+// ── Extract the primary signal + traits for a tile ───────────────────────────
+function extractTileSignal(section) {
+  const signal = section.headline || section.primary || section.style || section.strength || '';
+  const mainTraits = (
+    section.patterns || section.bonds_through || section.capacity ||
+    section.best_as || section.attracted_to || section.under_stress ||
+    section.tied_to || section.fears || []
+  ).slice(0, 3);
+  const counterTraits = (
+    section.detaches_when || section.dislikes || section.repelled_by ||
+    section.escalates_when || section.when_hurt || []
+  ).slice(0, 2);
+  const note = section.growth_edge || section.does_not || section.pattern ||
+    section.default_response?.[0] || section.note || '';
+  return { signal, mainTraits, counterTraits, note };
+}
+
+// ── Profile Mosaic component ─────────────────────────────────────────────────
+function ProfileMosaic({ sections }) {
+  const [expanded, setExpanded] = useState(null);
+
+  const toggle = (id) => setExpanded(prev => prev === id ? null : id);
+
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      {sections.map((section, idx) => {
+        const cfg = TILE_CONFIG[section.id] || { color: '#2D2A26', icon: Brain, label: section.title };
+        const Icon = cfg.icon;
+        const { signal, mainTraits, counterTraits, note } = extractTileSignal(section);
+        const isExp = expanded === section.id;
+        const isDark = section.id === 'shadow';
+
+        return (
+          <div key={section.id}
+            className={`rounded-2xl transition-all duration-300 overflow-hidden ${
+              isDark ? 'bg-[#2D2A26]' : 'bg-[#FAF8F4] border border-[#EAE5DD]'
+            } ${isExp ? 'lg:col-span-1' : ''}`}>
+
+            {/* Tile header */}
+            <div className="p-5">
+              <div className="flex items-start justify-between mb-4">
+                <div className="flex items-center gap-2">
+                  <div className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0"
+                    style={{ backgroundColor: cfg.color + (isDark ? '30' : '15') }}>
+                    <Icon className="w-3.5 h-3.5" style={{ color: cfg.color }} strokeWidth={1.5} />
+                  </div>
+                  <div>
+                    <p className="text-[7px] font-mono uppercase tracking-[0.25em]"
+                      style={{ color: isDark ? cfg.color + 'CC' : cfg.color }}>
+                      {String(idx + 1).padStart(2, '0')}
+                    </p>
+                    <p className="text-[9px] font-mono text-[#8C8882]" style={{ color: isDark ? '#8C8882' : '#8C8882' }}>
+                      {cfg.label}
+                    </p>
+                  </div>
+                </div>
+                <button onClick={() => toggle(section.id)}
+                  className="w-6 h-6 rounded-full flex items-center justify-center transition-colors flex-shrink-0 focus:outline-none"
+                  style={{ backgroundColor: cfg.color + '15', color: cfg.color }}>
+                  {isExp ? <Minus className="w-2.5 h-2.5" strokeWidth={2.5} /> : <Plus className="w-2.5 h-2.5" strokeWidth={2.5} />}
+                </button>
+              </div>
+
+              {/* Primary signal */}
+              {signal && (
+                <p className={`text-sm font-medium leading-snug mb-3 ${isDark ? 'text-[#FAF8F4]' : 'text-[#2D2A26]'}`}
+                  style={{ fontFamily: "'Playfair Display', serif" }}>
+                  {signal.length > 80 ? signal.slice(0, 80) + '…' : signal}
+                </p>
+              )}
+
+              {/* Main trait chips */}
+              {mainTraits.length > 0 && (
+                <div className="flex flex-wrap gap-1.5 mb-2">
+                  {mainTraits.map((t, i) => (
+                    <span key={i} className="text-[9px] font-mono px-2 py-0.5 rounded-full"
+                      style={{ backgroundColor: cfg.color + '12', color: cfg.color }}>
+                      {t.length > 32 ? t.slice(0, 32) + '…' : t}
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              {/* Counter trait chips (detaches / dislikes / repelled) */}
+              {counterTraits.length > 0 && (
+                <div className="flex flex-wrap gap-1.5">
+                  {counterTraits.map((t, i) => (
+                    <span key={i} className="text-[9px] font-mono px-2 py-0.5 rounded-full"
+                      style={{ backgroundColor: '#EAE5DD', color: '#5C5852' }}>
+                      {t.length > 32 ? t.slice(0, 32) + '…' : t}
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              {/* Note */}
+              {!isExp && note && (
+                <p className={`text-[10px] italic mt-3 leading-relaxed border-t pt-2 ${
+                  isDark ? 'text-[#FAF8F4]/40 border-[#FAF8F4]/10' : 'text-[#8C8882] border-[#EAE5DD]'
+                }`}>
+                  {note.length > 80 ? note.slice(0, 80) + '…' : note}
+                </p>
+              )}
+            </div>
+
+            {/* Expanded detail */}
+            {isExp && (
+              <div className={`px-5 pb-5 pt-2 border-t animate-fade-in ${
+                isDark ? 'border-[#FAF8F4]/10' : 'border-[#EAE5DD]'
+              }`}>
+                <ExpandedTileContent section={section} isDark={isDark} color={cfg.color} />
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+// ── Expanded tile content (full section detail) ───────────────────────────────
+function ExpandedTileContent({ section, isDark, color }) {
+  const textPrimary = isDark ? 'text-[#FAF8F4]/80' : 'text-[#2D2A26]';
+  const textSecondary = isDark ? 'text-[#FAF8F4]/50' : 'text-[#5C5852]';
+  const labelColor = isDark ? color + 'CC' : color;
+
+  const SubLabel = ({ children }) => (
+    <p className="text-[7px] font-mono uppercase tracking-[0.25em] mt-4 mb-1.5" style={{ color: labelColor }}>{children}</p>
+  );
+  const Item = ({ text }) => (
+    <p className={`text-[11px] mb-1 leading-relaxed ${textSecondary}`}>· {text}</p>
+  );
+
+  const listFields = [
+    ['patterns', 'Patterns'], ['prefers', 'Prefers'], ['dislikes', 'Dislikes'],
+    ['bonds_through', 'Bonds through'], ['detaches_when', 'Detaches when'],
+    ['escalates_when', 'Escalates when'], ['default_response', 'Default response'],
+    ['tied_to', 'Tied to'], ['attracted_to', 'Drawn to'], ['repelled_by', 'Repelled by'],
+    ['best_as', 'Excels as'], ['struggles_when', 'Struggles when'],
+    ['calm_requires', 'Calm requires'], ['capacity', 'Capacity'],
+    ['when_hurt', 'When hurt'], ['fears', 'Fears'],
+    ['under_stress', 'Under stress'],
+  ];
+
+  return (
+    <div className="space-y-0.5">
+      {section.headline && !['cognitive','attachment'].includes(section.id) && (
+        <p className={`text-[11px] leading-relaxed mb-3 ${textSecondary} italic`}>{section.headline}</p>
+      )}
+      {section.strength && section.id === 'core_strength' && (
+        <p className={`text-sm font-light leading-relaxed mb-3 ${textPrimary}`}
+          style={{ fontFamily: "'Playfair Display', serif" }}>{section.strength}</p>
+      )}
+      {section.detail && <p className={`text-[11px] leading-relaxed mb-3 ${textSecondary}`}>{section.detail}</p>}
+      {listFields.map(([field, label]) => section[field]?.length > 0 && (
+        <div key={field}>
+          <SubLabel>{label}</SubLabel>
+          {section[field].map((x, i) => <Item key={i} text={x} />)}
+        </div>
+      ))}
+      {section.note && <p className={`text-[10px] italic mt-3 ${textSecondary}`}>{section.note}</p>}
+      {section.pattern && <p className={`text-[10px] italic mt-3 ${textSecondary}`}>{section.pattern}</p>}
+      {section.does_not && <p className={`text-[11px] mt-2 ${textSecondary}`}>Does not {section.does_not}.</p>}
+      {section.would_rather && <p className={`text-[11px] mt-2 ${textSecondary}`}>Would rather {section.would_rather}.</p>}
+      {section.risk && <p className={`text-[10px] italic mt-2 ${textSecondary}`}>{section.risk}</p>}
+      {section.growth_edge && (
+        <div className={`border-l-2 pl-3 mt-3 ${isDark ? 'border-[#FAF8F4]/20' : 'border-[#EAE5DD]'}`}>
+          <SubLabel>Growth edge</SubLabel>
+          <p className={`text-[11px] ${textPrimary}`}>{section.growth_edge}</p>
+        </div>
+      )}
+      {/* nervous_system special layout */}
+      {section.threat && (
+        <div className="grid grid-cols-3 gap-2 mt-3">
+          {[['Threat', section.threat], ['Chaos', section.chaos], ['Pressure', section.pressure]].map(([l, v]) => (
+            <div key={l} className={`rounded-lg p-2 ${isDark ? 'bg-[#FAF8F4]/5' : 'bg-[#F6F3ED]'}`}>
+              <p className="text-[7px] font-mono uppercase" style={{ color: labelColor }}>{l}</p>
+              <p className={`text-[10px] mt-0.5 ${textSecondary}`}>{v}</p>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 
 // ── Planet system ────────────────────────────────────────────────────────────
 const PLANET_COLORS = {
