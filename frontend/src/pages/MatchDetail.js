@@ -471,28 +471,28 @@ export default function MatchDetail() {
 
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [connecting, setConnecting] = useState(false);
   const [activeTab, setActiveTab] = useState('reading');
   const [stressMode, setStressMode] = useState(false);
+  const [myModes, setMyModes] = useState(null);
+  const [theirModes, setTheirModes] = useState(null);
+  const [modeTab, setModeTab] = useState('closeness');
 
   useEffect(() => {
     setLoading(true);
-    api.getCompatibility(userId, lang)
-      .then(d => setData(d))
-      .catch(e => {
-        if (e.status === 403) toast.error('Connect first to see this dynamic');
-        else toast.error('Failed to load');
-        navigate('/discover');
-      })
-      .finally(() => setLoading(false));
+    Promise.all([
+      api.getCompatibility(userId, lang),
+      api.getProfileModes().catch(() => null),
+      api.getTargetModes(userId).catch(() => null),
+    ]).then(([compat, my, their]) => {
+      setData(compat);
+      setMyModes(my);
+      setTheirModes(their);
+    }).catch(e => {
+      if (e.status === 403) toast.error('Connect first to see this dynamic');
+      else toast.error('Failed to load');
+      navigate('/discover');
+    }).finally(() => setLoading(false));
   }, [userId, lang, navigate]);
-
-  const handleConnect = async () => {
-    setConnecting(true);
-    try { await api.sendConnectionRequest(userId, ''); toast.success('Connection request sent'); }
-    catch (e) { toast.error(e.message); }
-    finally { setConnecting(false); }
-  };
 
   if (loading) return (
     <div className="min-h-screen bg-[#F6F3ED]"><Navigation />
