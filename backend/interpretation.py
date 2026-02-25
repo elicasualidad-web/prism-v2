@@ -283,6 +283,13 @@ def _get_mechanism(planet, sign, tone="direct", lang="en"):
     # Fallback to English
     entry = PLANET_SIGN_MECHANISMS.get(planet, {}).get(sign)
     if entry is None:
+        # Planet-level fallback before generic
+        _PLANET_FALLBACK = {
+            "Rahu": "moves toward intensity — the drive to exceed what has already been done",
+            "Ketu": "releases attachment to what no longer holds meaning — wisdom over noise",
+        }
+        if planet in _PLANET_FALLBACK:
+            return _PLANET_FALLBACK[planet]
         return "operates in their own way"
     if isinstance(entry, tuple):
         return entry[min(idx, len(entry) - 1)]
