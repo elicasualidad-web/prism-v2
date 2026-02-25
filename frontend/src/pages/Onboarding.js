@@ -1,343 +1,635 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { api } from '../lib/api';
-import { useI18n } from '../contexts/I18nContext';
-import { Button } from '../components/ui/button';
-import { Input } from '../components/ui/input';
-import { Label } from '../components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
-import { Calendar } from '../components/ui/calendar';
-import { Popover, PopoverContent, PopoverTrigger } from '../components/ui/popover';
-import { CalendarIcon, MapPin, Clock, ArrowRight, ArrowLeft } from 'lucide-react';
-import { format } from 'date-fns';
 import { toast } from 'sonner';
+import { ArrowRight, ArrowLeft, MapPin, Search, Zap, Network } from 'lucide-react';
+import LocationPicker from '../components/LocationPicker';
 
-const TIMEZONES = [
-  'America/New_York', 'America/Chicago', 'America/Denver', 'America/Los_Angeles',
-  'America/Anchorage', 'Pacific/Honolulu', 'Europe/London', 'Europe/Paris',
-  'Europe/Berlin', 'Europe/Moscow', 'Asia/Dubai', 'Asia/Kolkata', 'Asia/Bangkok',
-  'Asia/Shanghai', 'Asia/Tokyo', 'Asia/Seoul', 'Australia/Sydney',
-  'Pacific/Auckland', 'Africa/Cairo', 'America/Sao_Paulo'
+// ─── Constants ────────────────────────────────────────────────────────────────
+
+const TOTAL_STEPS = 7;
+
+const RELATIONSHIP_STYLES = [
+  { value: 'loyal',       label: 'Loyal',        desc: 'Deep, consistent, long-term' },
+  { value: 'intense',     label: 'Intense',       desc: 'High charge, high investment' },
+  { value: 'independent', label: 'Independent',   desc: 'Parallel growth, low enmeshment' },
+  { value: 'cyclical',    label: 'Cyclical',       desc: 'Rhythmic closeness and distance' },
+];
+const CONFLICT_STYLES = [
+  { value: 'direct',      label: 'Direct',        desc: 'Name it immediately' },
+  { value: 'avoidant',    label: 'Avoidant',       desc: 'Smooth before confronting' },
+  { value: 'analytical',  label: 'Analytical',    desc: 'Understand before reacting' },
+  { value: 'emotional',   label: 'Emotional',     desc: 'Feel fully before resolving' },
+];
+const LIFE_PACINGS = [
+  { value: 'stable',        label: 'Stable',          desc: 'Consistent, low disruption' },
+  { value: 'growth_driven', label: 'Growth-driven',   desc: 'Always building something' },
+  { value: 'reactive',      label: 'Reactive',         desc: 'Shaped by what comes' },
+  { value: 'adaptive',      label: 'Adaptive',         desc: 'Intentional flexibility' },
+];
+const INTENTS = [
+  { value: 'romantic',       label: 'Romantic connection',      icon: '❤' },
+  { value: 'partnership',    label: 'Long-term partnership',    icon: '⟡' },
+  { value: 'friendship',     label: 'Friendship',               icon: '◎' },
+  { value: 'creative',       label: 'Creative collaboration',   icon: '◇' },
+  { value: 'business',       label: 'Business alignment',       icon: '△' },
+  { value: 'exploration',    label: 'Exploration',              icon: '○' },
+];
+const VISIBILITY_OPTIONS = [
+  { value: 'public',        label: 'Public',        desc: 'Visible in the network' },
+  { value: 'matches_only',  label: 'Matches Only',  desc: 'Shown only to high-match profiles' },
+  { value: 'private',       label: 'Private',       desc: 'Invisible, browse only' },
+];
+const MATCHING_MODES = [
+  { value: 'open',           label: 'Open',            desc: 'Receive all compatible signals' },
+  { value: 'intentional',    label: 'Intentional Only', desc: 'Accept only direct connections' },
+  { value: 'quiet',          label: 'Explore Quietly',  desc: 'Low profile, selective engagement' },
 ];
 
-const MODES = [
-  { value: 'intimacy', label: 'Intimacy', desc: 'Find deep 1:1 connections with structural alignment', color: '#E40303' },
-  { value: 'friendship', label: 'Friendship', desc: 'Discover compatible behavioral rhythms for lasting bonds', color: '#1E7FCB' },
-  { value: 'collaboration', label: 'Collaboration', desc: 'Form high-coherence teams and partnerships', color: '#2D9B2D' },
-];
+// ─── Signal Strength Meter ────────────────────────────────────────────────────
+function SignalMeter({ score }) {
+  const color = score < 30 ? '#E40303' : score < 60 ? '#FFD400' : score < 80 ? '#1E7FCB' : '#2D9B2D';
+  const label = score < 30 ? 'Weak' : score < 60 ? 'Moderate' : score < 80 ? 'Strong' : 'Precise';
+  return (
+    <div className="w-full">
+      <div className="flex items-center justify-between mb-1.5">
+        <span className="text-[8px] font-mono uppercase tracking-[0.3em] text-[#8C8882]">Signal Strength</span>
+        <span className="text-[9px] font-mono font-medium" style={{ color }}>{label} · {score}%</span>
+      </div>
+      <div className="h-1.5 bg-[#2D2A26]/10 rounded-full overflow-hidden">
+        <div className="h-full rounded-full transition-all duration-700" style={{ width: `${score}%`, backgroundColor: color }} />
+      </div>
+    </div>
+  );
+}
 
-const EXPOSURE_LEVELS = [
-  { value: 'ghost', label: 'Ghost', desc: 'Minimal visibility — browse without being seen' },
-  { value: 'vibe', label: 'Vibe', desc: 'Show behavioral tendencies, hide specifics' },
-  { value: 'dynamics', label: 'Dynamics', desc: 'Full derived intelligence visible to connections' },
-];
+// ─── Choice Button ────────────────────────────────────────────────────────────
+function Choice({ item, selected, onSelect, color = '#2D2A26' }) {
+  const isSelected = selected === item.value;
+  return (
+    <button onClick={() => onSelect(item.value)}
+      className="w-full text-left px-5 py-4 rounded-2xl border-2 transition-all duration-200 focus:outline-none"
+      style={isSelected
+        ? { borderColor: color, backgroundColor: color + '10' }
+        : { borderColor: '#EAE5DD', backgroundColor: '#FAF8F4' }}>
+      <div className="flex items-center justify-between">
+        <div>
+          <p className="text-sm font-medium text-[#2D2A26]">{item.label}</p>
+          {item.desc && <p className="text-[11px] text-[#8C8882] mt-0.5">{item.desc}</p>}
+        </div>
+        {item.icon && <span className="text-lg text-[#8C8882]">{item.icon}</span>}
+        {isSelected && <div className="w-2 h-2 rounded-full ml-3" style={{ backgroundColor: color }} />}
+      </div>
+    </button>
+  );
+}
 
+// ─── Step wrapper ─────────────────────────────────────────────────────────────
+function StepFrame({ step, framing, title, children }) {
+  return (
+    <div className="animate-fade-in">
+      <div className="text-center mb-8">
+        <p className="text-[8px] font-mono uppercase tracking-[0.35em] text-[#8C8882] mb-3">
+          Step {step} of {TOTAL_STEPS}
+        </p>
+        <h2 className="text-3xl font-light text-[#2D2A26] mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>
+          {title}
+        </h2>
+        <p className="text-sm text-[#8C8882] leading-relaxed max-w-sm mx-auto">{framing}</p>
+      </div>
+      {children}
+    </div>
+  );
+}
+
+// ─── Main Onboarding ──────────────────────────────────────────────────────────
 export default function Onboarding() {
   const { user, setUser } = useAuth();
   const navigate = useNavigate();
   const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(false);
 
-  const [birthDate, setBirthDate] = useState(null);
+  // Step 1 — Identity Anchor
+  const [birthDate, setBirthDate] = useState('');
   const [birthTime, setBirthTime] = useState('');
-  const [tz, setTz] = useState('America/New_York');
-  const [city, setCity] = useState('');
-  const [lat, setLat] = useState('');
-  const [lng, setLng] = useState('');
+  const [location, setLocation] = useState(null); // {city, latitude, longitude, timezone}
+  const [timeAccuracy, setTimeAccuracy] = useState('exact'); // exact | approximate | unknown
+  const [beforeSunrise, setBeforeSunrise] = useState(null); // true | false | null
+  const [showLocationPicker, setShowLocationPicker] = useState(false);
   const [displayName, setDisplayName] = useState(user?.name || '');
-  const [primaryMode, setPrimaryMode] = useState('intimacy');
-  const [exposureLevel, setExposureLevel] = useState('dynamics');
-  const [citySuggestions, setCitySuggestions] = useState([]);
 
-  const handleSubmit = async () => {
-    if (!birthDate || !birthTime || !city || !lat || !lng) {
-      toast.error('Please fill in all birth data fields');
+  // Step 2 — Relational Baseline
+  const [relStyle, setRelStyle] = useState('');
+  const [conflictStyle, setConflictStyle] = useState('');
+  const [lifePacing, setLifePacing] = useState('');
+
+  // Step 3 — Temporal Calibration
+  const [lifeYears, setLifeYears] = useState(['', '', '']);
+
+  // Step 4 — Intent Layer
+  const [intentPrimary, setIntentPrimary] = useState('');
+  const [intentSecondary, setIntentSecondary] = useState('');
+
+  // Step 5 — Visibility & Control
+  const [visibility, setVisibility] = useState('public');
+  const [matchingMode, setMatchingMode] = useState('open');
+  const [previewEnabled, setPreviewEnabled] = useState(true);
+
+  // Step 6 — Activation result
+  const [activationData, setActivationData] = useState(null);
+
+  // Step 7 — First Connection
+  const [firstConnName, setFirstConnName] = useState('');
+  const [firstConnBirth, setFirstConnBirth] = useState('');
+  const [firstConnResult, setFirstConnResult] = useState(null);
+
+  // Signal Strength (step 1)
+  const signalScore = (() => {
+    let s = 0;
+    if (birthDate) s += 20;
+    if (birthTime) s += 30;
+    if (location) s += 25;
+    if (timeAccuracy === 'exact') s += 15;
+    else if (timeAccuracy === 'approximate') s += 8;
+    if (beforeSunrise !== null) s += 10;
+    return Math.min(s, 100);
+  })();
+
+  const next = () => setStep(s => Math.min(s + 1, TOTAL_STEPS));
+  const back = () => setStep(s => Math.max(s - 1, 1));
+
+  // Step 1 → submit birth data
+  const handleStep1Submit = async () => {
+    if (!birthDate || !birthTime || !location) {
+      toast.error('Birth date, time and location are required');
       return;
     }
     setLoading(true);
     try {
-      const result = await api.onboard({
-        birth_date: format(birthDate, 'yyyy-MM-dd'),
+      await api.onboard({
+        birth_date: birthDate,
         birth_time: birthTime,
-        timezone: tz,
-        latitude: parseFloat(lat),
-        longitude: parseFloat(lng),
-        city,
-        display_name: displayName,
-        primary_mode: primaryMode,
-        exposure_level: exposureLevel,
+        timezone: location.timezone || 'UTC',
+        latitude: location.latitude,
+        longitude: location.longitude,
+        city: location.city,
+        display_name: displayName || user?.name,
+        primary_mode: 'intimacy',
+        exposure_level: 'dynamics',
+        time_accuracy: timeAccuracy,
+        before_sunrise: beforeSunrise,
       });
-      toast.success('Profile computed successfully');
-      const updatedUser = await api.getMe();
-      setUser(updatedUser);
-      navigate('/dashboard', { replace: true });
-    } catch (e) {
-      toast.error(e.message || 'Onboarding failed');
-    } finally {
-      setLoading(false);
-    }
+      next();
+    } catch (e) { toast.error(e.message || 'Failed'); }
+    finally { setLoading(false); }
   };
 
+  // Step 6 → generate activation
+  const handleActivation = async () => {
+    setLoading(true);
+    try {
+      // Save meta from steps 2-5
+      await api.saveOnboardingMeta({
+        relational_baseline: { relationship_style: relStyle, conflict_style: conflictStyle, life_pacing: lifePacing },
+        temporal_calibration: lifeYears.filter(Boolean),
+        intent_primary: intentPrimary,
+        intent_secondary: intentSecondary,
+        visibility, matching_mode: matchingMode, preview_enabled: previewEnabled,
+      });
+      const updatedUser = await api.getMe();
+      setUser(updatedUser);
+      // Build activation summary from profile
+      const chart = await api.getProfileChart().catch(() => null);
+      const dominant = chart?.dominant_planet || updatedUser.structural_signature || 'Venus';
+      setActivationData({ dominant, signal: signalScore, user: updatedUser });
+      next();
+    } catch (e) { toast.error(e.message || 'Failed'); }
+    finally { setLoading(false); }
+  };
+
+  // Step 7 → first compatibility
+  const handleFirstConn = async () => {
+    if (!firstConnName || !firstConnBirth) return;
+    setLoading(true);
+    try {
+      const result = await api.quickCompat({ name: firstConnName, birth_date: firstConnBirth });
+      setFirstConnResult(result);
+    } catch { toast.error('Could not compute compatibility'); }
+    finally { setLoading(false); }
+  };
+
+  const handleEnterNetwork = () => navigate('/dashboard', { replace: true });
+
   return (
-    <div className="min-h-screen bg-[#F6F3ED] flex items-center justify-center px-4 py-12" data-testid="onboarding-page">
+    <div className="min-h-screen bg-[#0F0E0D] flex items-center justify-center px-4 py-10" data-testid="onboarding-page">
       <div className="w-full max-w-lg">
-        {/* Progress */}
-        <div className="flex gap-2 mb-8">
-          {[1, 2, 3].map(s => (
-            <div key={s} className={`h-1 flex-1 rounded-full transition-all duration-300 ${s <= step ? 'bg-[#2D2A26]' : 'bg-[#EAE5DD]'}`} />
+
+        {/* Progress dots */}
+        <div className="flex items-center justify-center gap-2 mb-10">
+          {Array.from({ length: TOTAL_STEPS }).map((_, i) => (
+            <div key={i} className="rounded-full transition-all duration-300"
+              style={{
+                width: step === i + 1 ? 24 : 6,
+                height: 6,
+                backgroundColor: i + 1 < step ? '#FAF8F4' : step === i + 1 ? '#FAF8F4' : '#3A3733',
+              }} />
           ))}
         </div>
 
-        <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-8 prism-shadow animate-fade-in">
-          {/* Step 1: Birth Data */}
-          {step === 1 && (
-            <div>
-              <h2 className="text-3xl font-normal text-[#2D2A26] mb-2">
-                Your Birth Data
-              </h2>
-              <p className="text-sm text-[#5C5852] mb-8">This data is encrypted and never shared. Only derived intelligence is visible.</p>
+        {/* ── Step 1: Identity Anchor ── */}
+        {step === 1 && (
+          <StepFrame step={1}
+            title="Identity Anchor"
+            framing="Your birth data defines your structural position in the compatibility network. Precise inputs create a stronger signal.">
 
-              <div className="space-y-5">
-                <div>
-                  <Label className="text-[#2D2A26] text-sm font-medium mb-2 block">Display Name</Label>
-                  <Input
-                    data-testid="onboarding-name"
-                    value={displayName}
-                    onChange={e => setDisplayName(e.target.value)}
-                    placeholder="How others see you"
-                    className="bg-[#F6F3ED] border-[#EAE5DD] focus:border-[#2D2A26] rounded-lg"
-                  />
-                </div>
+            <div className="space-y-4">
+              {/* Display name */}
+              <div>
+                <label className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882] block mb-1.5">Your name</label>
+                <input value={displayName} onChange={e => setDisplayName(e.target.value)} placeholder="How you appear in the network"
+                  className="w-full bg-[#1A1816] border border-[#2A2520] rounded-xl px-4 py-3 text-sm text-[#FAF8F4] placeholder-[#5C5852] focus:outline-none focus:border-[#FAF8F4]/30" />
+              </div>
 
-                <div>
-                  <Label className="text-[#2D2A26] text-sm font-medium mb-2 block">Date of Birth</Label>
-                  <Popover>
-                    <PopoverTrigger asChild>
-                      <Button
-                        data-testid="onboarding-birth-date"
-                        variant="outline"
-                        className="w-full justify-start text-left font-normal bg-[#F6F3ED] border-[#EAE5DD] hover:bg-[#F4EFE7] rounded-lg"
-                      >
-                        <CalendarIcon className="mr-2 h-4 w-4 text-[#8C8882]" strokeWidth={1.5} />
-                        {birthDate ? format(birthDate, 'MMMM d, yyyy') : <span className="text-[#8C8882]">Select date</span>}
-                      </Button>
-                    </PopoverTrigger>
-                    <PopoverContent className="w-auto p-0 bg-[#FAF8F4] border-[#EAE5DD]" align="start">
-                      <Calendar
-                        mode="single"
-                        selected={birthDate}
-                        onSelect={setBirthDate}
-                        captionLayout="dropdown-buttons"
-                        fromYear={1940}
-                        toYear={2010}
-                      />
-                    </PopoverContent>
-                  </Popover>
-                </div>
+              {/* Birth date */}
+              <div>
+                <label className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882] block mb-1.5">Birth date *</label>
+                <input type="date" value={birthDate} onChange={e => setBirthDate(e.target.value)}
+                  className="w-full bg-[#1A1816] border border-[#2A2520] rounded-xl px-4 py-3 text-sm text-[#FAF8F4] focus:outline-none focus:border-[#FAF8F4]/30" />
+              </div>
 
-                <div>
-                  <Label className="text-[#2D2A26] text-sm font-medium mb-2 block">
-                    <Clock className="inline w-4 h-4 mr-1" strokeWidth={1.5} /> Exact Time of Birth
-                  </Label>
-                  <Input
-                    data-testid="onboarding-birth-time"
-                    type="time"
-                    value={birthTime}
-                    onChange={e => setBirthTime(e.target.value)}
-                    className="bg-[#F6F3ED] border-[#EAE5DD] focus:border-[#2D2A26] rounded-lg"
-                  />
-                </div>
+              {/* Birth time */}
+              <div>
+                <label className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882] block mb-1.5">Exact birth time * (24h)</label>
+                <input type="time" value={birthTime} onChange={e => setBirthTime(e.target.value)}
+                  className="w-full bg-[#1A1816] border border-[#2A2520] rounded-xl px-4 py-3 text-sm text-[#FAF8F4] focus:outline-none focus:border-[#FAF8F4]/30" />
+              </div>
 
-                <div>
-                  <Label className="text-[#2D2A26] text-sm font-medium mb-2 block">Timezone</Label>
-                  <Select value={tz} onValueChange={setTz}>
-                    <SelectTrigger data-testid="onboarding-timezone" className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent className="bg-[#FAF8F4] border-[#EAE5DD]">
-                      {TIMEZONES.map(t => <SelectItem key={t} value={t}>{t}</SelectItem>)}
-                    </SelectContent>
-                  </Select>
-                </div>
-
-                <div>
-                  <Label className="text-[#2D2A26] text-sm font-medium mb-2 block">
-                    <MapPin className="inline w-4 h-4 mr-1" strokeWidth={1.5} /> Birth City
-                  </Label>
-                  <div className="relative">
-                    <Input
-                      data-testid="onboarding-city"
-                      value={city}
-                      onChange={e => {
-                        setCity(e.target.value);
-                        if (e.target.value.length >= 2) {
-                          fetch(`${process.env.REACT_APP_BACKEND_URL}/api/cities/search?q=${encodeURIComponent(e.target.value)}&limit=6`)
-                            .then(r => r.json())
-                            .then(setCitySuggestions)
-                            .catch(() => {});
-                        } else {
-                          setCitySuggestions([]);
-                        }
-                      }}
-                      placeholder="Start typing a city name..."
-                      className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg"
-                      autoComplete="off"
-                    />
-                    {citySuggestions.length > 0 && (
-                      <div className="absolute z-20 top-full mt-1 w-full bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl shadow-lg overflow-hidden">
-                        {citySuggestions.map((s, i) => (
-                          <button
-                            key={i}
-                            type="button"
-                            className="w-full text-left px-4 py-2.5 text-sm hover:bg-[#F4EFE7] transition-colors flex justify-between items-center"
-                            onClick={() => {
-                              setCity(s.city);
-                              setLat(String(s.lat));
-                              setLng(String(s.lng));
-                              setTz(s.tz);
-                              setCitySuggestions([]);
-                            }}
-                          >
-                            <span className="text-[#2D2A26]">{s.city}, {s.country}</span>
-                            <span className="text-xs text-[#8C8882]">{s.tz}</span>
-                          </button>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                  {lat && lng && (
-                    <p className="text-xs text-[#8C8882] mt-1">
-                      Coordinates: {parseFloat(lat).toFixed(4)}, {parseFloat(lng).toFixed(4)} · {tz}
-                    </p>
-                  )}
-                </div>
-
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <Label className="text-[#2D2A26] text-xs font-medium mb-1 block text-[#8C8882]">Latitude (auto-filled)</Label>
-                    <Input
-                      data-testid="onboarding-lat"
-                      type="number"
-                      step="any"
-                      value={lat}
-                      onChange={e => setLat(e.target.value)}
-                      placeholder="40.7128"
-                      className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-sm"
-                    />
-                  </div>
-                  <div>
-                    <Label className="text-[#2D2A26] text-xs font-medium mb-1 block text-[#8C8882]">Longitude (auto-filled)</Label>
-                    <Input
-                      data-testid="onboarding-lng"
-                      type="number"
-                      step="any"
-                      value={lng}
-                      onChange={e => setLng(e.target.value)}
-                      placeholder="-74.0060"
-                      className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg"
-                    />
-                  </div>
+              {/* Time accuracy */}
+              <div>
+                <label className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882] block mb-2">Time accuracy</label>
+                <div className="grid grid-cols-3 gap-2">
+                  {[{ v: 'exact', l: 'Exact' }, { v: 'approximate', l: 'Approximate' }, { v: 'unknown', l: 'Unknown' }].map(a => (
+                    <button key={a.v} onClick={() => setTimeAccuracy(a.v)}
+                      className="py-2 rounded-xl text-xs font-medium transition-all border focus:outline-none"
+                      style={timeAccuracy === a.v
+                        ? { backgroundColor: '#FAF8F4', color: '#2D2A26', borderColor: '#FAF8F4' }
+                        : { backgroundColor: 'transparent', color: '#5C5852', borderColor: '#2A2520' }}>
+                      {a.l}
+                    </button>
+                  ))}
                 </div>
               </div>
 
-              <Button
-                data-testid="onboarding-next-1"
-                onClick={() => setStep(2)}
-                className="w-full mt-8 bg-[#2D2A26] text-[#FAF8F4] hover:bg-[#2D2A26]/90 rounded-lg py-5 gap-2"
-              >
-                Continue <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
-              </Button>
+              {/* Before/after sunrise */}
+              <div>
+                <label className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882] block mb-2">Born before sunrise?</label>
+                <div className="grid grid-cols-3 gap-2">
+                  {[{ v: true, l: 'Before' }, { v: false, l: 'After' }, { v: null, l: 'Unknown' }].map(a => (
+                    <button key={String(a.v)} onClick={() => setBeforeSunrise(a.v)}
+                      className="py-2 rounded-xl text-xs font-medium transition-all border focus:outline-none"
+                      style={beforeSunrise === a.v
+                        ? { backgroundColor: '#FAF8F4', color: '#2D2A26', borderColor: '#FAF8F4' }
+                        : { backgroundColor: 'transparent', color: '#5C5852', borderColor: '#2A2520' }}>
+                      {a.l}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Birth location */}
+              <div>
+                <label className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882] block mb-1.5">Birth location *</label>
+                <button onClick={() => setShowLocationPicker(true)}
+                  className="w-full flex items-center gap-3 bg-[#1A1816] border border-[#2A2520] rounded-xl px-4 py-3 text-sm text-left transition-colors hover:border-[#FAF8F4]/20 focus:outline-none">
+                  <MapPin className="w-4 h-4 text-[#5C5852] flex-shrink-0" strokeWidth={1.5} />
+                  <span className={location?.city ? 'text-[#FAF8F4]' : 'text-[#5C5852]'}>
+                    {location?.city ? `${location.city} (${location.latitude?.toFixed(2)}, ${location.longitude?.toFixed(2)})` : 'Search city and country...'}
+                  </span>
+                </button>
+              </div>
+
+              {/* Signal Strength */}
+              <div className="bg-[#1A1816] border border-[#2A2520] rounded-xl p-4 mt-2">
+                <SignalMeter score={signalScore} />
+                {timeAccuracy !== 'exact' && (
+                  <p className="text-[9px] text-[#5C5852] mt-2 font-mono">Exact birth time significantly improves Rising sign accuracy.</p>
+                )}
+              </div>
+
+              <button onClick={handleStep1Submit} disabled={loading || !birthDate || !birthTime || !location}
+                className="w-full py-4 rounded-2xl bg-[#FAF8F4] text-[#2D2A26] font-medium text-sm flex items-center justify-center gap-2 hover:bg-white transition-colors disabled:opacity-40 disabled:cursor-not-allowed mt-2">
+                {loading ? <div className="w-4 h-4 border-2 border-[#2D2A26] border-t-transparent rounded-full animate-spin" /> : <><span>Generate structural node</span><ArrowRight className="w-4 h-4" strokeWidth={2} /></>}
+              </button>
             </div>
-          )}
+          </StepFrame>
+        )}
 
-          {/* Step 2: Discovery Mode */}
-          {step === 2 && (
-            <div>
-              <h2 className="text-3xl font-normal text-[#2D2A26] mb-2">
-                Discovery Mode
-              </h2>
-              <p className="text-sm text-[#5C5852] mb-8">Choose your primary lens for discovering connections.</p>
+        {/* ── Step 2: Relational Baseline ── */}
+        {step === 2 && (
+          <StepFrame step={2}
+            title="Relational Baseline"
+            framing="This defines how your compatibility patterns express inside the network.">
+            <div className="space-y-6">
+              {[
+                { label: 'Relationship style', choices: RELATIONSHIP_STYLES, val: relStyle, set: setRelStyle },
+                { label: 'Conflict style', choices: CONFLICT_STYLES, val: conflictStyle, set: setConflictStyle },
+                { label: 'Life pacing', choices: LIFE_PACINGS, val: lifePacing, set: setLifePacing },
+              ].map(group => (
+                <div key={group.label}>
+                  <p className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882] mb-2">{group.label}</p>
+                  <div className="grid grid-cols-2 gap-2">
+                    {group.choices.map(c => (
+                      <button key={c.value} onClick={() => group.set(c.value)} data-testid={`ob-${c.value}`}
+                        className="text-left px-4 py-3 rounded-xl border transition-all focus:outline-none"
+                        style={group.val === c.value
+                          ? { borderColor: '#FAF8F4', backgroundColor: '#FAF8F4', color: '#2D2A26' }
+                          : { borderColor: '#2A2520', backgroundColor: '#1A1816', color: '#A09890' }}>
+                        <p className="text-xs font-medium">{c.label}</p>
+                        <p className="text-[9px] opacity-70 mt-0.5">{c.desc}</p>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+            <NavButtons back={back} next={next} nextDisabled={!relStyle || !conflictStyle || !lifePacing} />
+          </StepFrame>
+        )}
 
-              <div className="space-y-3">
-                {MODES.map(m => (
-                  <button
-                    key={m.value}
-                    data-testid={`onboarding-mode-${m.value}`}
-                    onClick={() => setPrimaryMode(m.value)}
-                    className={`w-full text-left p-5 rounded-xl border transition-all duration-200 ${
-                      primaryMode === m.value
-                        ? 'border-[#2D2A26] bg-[#F6F3ED]'
-                        : 'border-[#EAE5DD] bg-[#FAF8F4] hover:border-[#2D2A26]/30'
-                    }`}
-                  >
-                    <div className="flex items-center gap-3">
-                      <div className="w-3 h-3 rounded-full" style={{ backgroundColor: m.color }} />
-                      <span className="font-medium text-[#2D2A26]">{m.label}</span>
+        {/* ── Step 3: Temporal Calibration ── */}
+        {step === 3 && (
+          <StepFrame step={3}
+            title="Temporal Calibration"
+            framing="Life events sharpen your compatibility signal.">
+            <div className="space-y-4">
+              {lifeYears.map((y, i) => (
+                <div key={i}>
+                  <label className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882] block mb-1.5">
+                    Major event {i + 1}
+                  </label>
+                  <input type="number" value={y} onChange={e => setLifeYears(prev => prev.map((v, j) => j === i ? e.target.value : v))}
+                    min="1950" max={new Date().getFullYear()}
+                    placeholder={['Relocation or major move', 'Significant relationship', 'Career shift or loss'][i]}
+                    className="w-full bg-[#1A1816] border border-[#2A2520] rounded-xl px-4 py-3 text-sm text-[#FAF8F4] placeholder-[#5C5852] focus:outline-none focus:border-[#FAF8F4]/30" />
+                </div>
+              ))}
+              {/* Precision indicator */}
+              <div className="bg-[#1A1816] border border-[#2A2520] rounded-xl p-4">
+                <div className="flex items-center justify-between mb-1.5">
+                  <span className="text-[8px] font-mono uppercase tracking-wider text-[#8C8882]">Precision</span>
+                  <span className="text-[9px] font-mono text-[#FAF8F4]">{lifeYears.filter(Boolean).length * 33}%</span>
+                </div>
+                <div className="h-1 bg-[#2A2520] rounded-full overflow-hidden">
+                  <div className="h-full bg-[#2D9B2D] rounded-full transition-all duration-500"
+                    style={{ width: `${lifeYears.filter(Boolean).length * 33}%` }} />
+                </div>
+                <p className="text-[9px] text-[#5C5852] mt-2">Each year validates timing alignment in your chart.</p>
+              </div>
+            </div>
+            <NavButtons back={back} next={next} skipLabel="Skip for now" />
+          </StepFrame>
+        )}
+
+        {/* ── Step 4: Intent Layer ── */}
+        {step === 4 && (
+          <StepFrame step={4}
+            title="Intent Layer"
+            framing="What are you here to build?">
+            <div className="space-y-5">
+              <div>
+                <p className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882] mb-3">Primary intent</p>
+                <div className="grid grid-cols-2 gap-2">
+                  {INTENTS.map(i => (
+                    <button key={i.value} onClick={() => setIntentPrimary(i.value)}
+                      className="flex items-center gap-3 text-left px-4 py-3 rounded-xl border transition-all focus:outline-none"
+                      style={intentPrimary === i.value
+                        ? { borderColor: '#FAF8F4', backgroundColor: '#FAF8F4', color: '#2D2A26' }
+                        : { borderColor: '#2A2520', backgroundColor: '#1A1816', color: '#A09890' }}>
+                      <span>{i.icon}</span>
+                      <span className="text-xs font-medium">{i.label}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+              {intentPrimary && (
+                <div>
+                  <p className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882] mb-3">Secondary intent (optional)</p>
+                  <div className="grid grid-cols-2 gap-2">
+                    {INTENTS.filter(i => i.value !== intentPrimary).map(i => (
+                      <button key={i.value} onClick={() => setIntentSecondary(p => p === i.value ? '' : i.value)}
+                        className="flex items-center gap-3 text-left px-4 py-3 rounded-xl border transition-all focus:outline-none"
+                        style={intentSecondary === i.value
+                          ? { borderColor: '#5C5852', backgroundColor: '#2A2520', color: '#FAF8F4' }
+                          : { borderColor: '#1A1816', backgroundColor: '#111009', color: '#5C5852' }}>
+                        <span>{i.icon}</span>
+                        <span className="text-xs">{i.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+            <NavButtons back={back} next={next} nextDisabled={!intentPrimary} />
+          </StepFrame>
+        )}
+
+        {/* ── Step 5: Visibility & Control ── */}
+        {step === 5 && (
+          <StepFrame step={5}
+            title="Visibility & Control"
+            framing="You control how your compatibility signal appears.">
+            <div className="space-y-6">
+              {[
+                { label: 'Profile visibility', options: VISIBILITY_OPTIONS, val: visibility, set: setVisibility },
+                { label: 'Matching mode', options: MATCHING_MODES, val: matchingMode, set: setMatchingMode },
+              ].map(group => (
+                <div key={group.label}>
+                  <p className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882] mb-2">{group.label}</p>
+                  <div className="space-y-2">
+                    {group.options.map(o => (
+                      <button key={o.value} onClick={() => group.set(o.value)}
+                        className="w-full flex items-center justify-between px-4 py-3 rounded-xl border transition-all focus:outline-none"
+                        style={group.val === o.value
+                          ? { borderColor: '#FAF8F4', backgroundColor: '#1A1816' }
+                          : { borderColor: '#2A2520', backgroundColor: '#111009' }}>
+                        <div>
+                          <p className="text-sm font-medium text-[#FAF8F4]">{o.label}</p>
+                          <p className="text-[10px] text-[#5C5852] mt-0.5">{o.desc}</p>
+                        </div>
+                        {group.val === o.value && <div className="w-2 h-2 rounded-full bg-[#FAF8F4] flex-shrink-0" />}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ))}
+              {/* Preview toggle */}
+              <div className="flex items-center justify-between bg-[#1A1816] border border-[#2A2520] rounded-xl px-4 py-3">
+                <div>
+                  <p className="text-sm font-medium text-[#FAF8F4]">Allow preview visibility</p>
+                  <p className="text-[10px] text-[#5C5852] mt-0.5">Others can see partial profile before connecting</p>
+                </div>
+                <button onClick={() => setPreviewEnabled(p => !p)}
+                  className="w-10 h-6 rounded-full transition-colors relative flex-shrink-0 ml-4"
+                  style={{ backgroundColor: previewEnabled ? '#FAF8F4' : '#2A2520' }}>
+                  <div className="w-4 h-4 rounded-full bg-[#2D2A26] absolute top-1 transition-all"
+                    style={{ left: previewEnabled ? '22px' : '4px' }} />
+                </button>
+              </div>
+            </div>
+            <NavButtons back={back} next={handleActivation} nextLabel="Generate signature" loading={loading} />
+          </StepFrame>
+        )}
+
+        {/* ── Step 6: Activation ── */}
+        {step === 6 && (
+          <StepFrame step={6}
+            title="Activation"
+            framing="Your compatibility signature is generated.">
+            <div className="space-y-5">
+              {activationData ? (
+                <>
+                  {/* Signature display */}
+                  <div className="bg-[#1A1816] border border-[#2A2520] rounded-2xl p-6 text-center space-y-4">
+                    <div className="w-16 h-16 rounded-full border border-[#FAF8F4]/20 flex items-center justify-center mx-auto">
+                      <Zap className="w-7 h-7 text-[#FAF8F4]/60" strokeWidth={1.5} />
                     </div>
-                    <p className="text-sm text-[#5C5852] mt-2 ml-6">{m.desc}</p>
-                  </button>
-                ))}
-              </div>
-
-              <div className="flex gap-3 mt-8">
-                <Button variant="outline" onClick={() => setStep(1)} className="flex-1 border-[#EAE5DD] rounded-lg py-5 gap-2">
-                  <ArrowLeft className="w-4 h-4" strokeWidth={1.5} /> Back
-                </Button>
-                <Button
-                  data-testid="onboarding-next-2"
-                  onClick={() => setStep(3)}
-                  className="flex-1 bg-[#2D2A26] text-[#FAF8F4] hover:bg-[#2D2A26]/90 rounded-lg py-5 gap-2"
-                >
-                  Continue <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
-                </Button>
-              </div>
+                    <div>
+                      <p className="text-[8px] font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-1">Dominant Force</p>
+                      <p className="text-2xl font-light text-[#FAF8F4]" style={{ fontFamily: "'Playfair Display', serif" }}>
+                        {activationData.dominant}
+                      </p>
+                    </div>
+                    <div className="grid grid-cols-2 gap-4 pt-3 border-t border-[#2A2520]">
+                      <div>
+                        <p className="text-[8px] font-mono text-[#5C5852] uppercase tracking-wider mb-1">Signal Strength</p>
+                        <p className="text-xl font-mono text-[#FAF8F4]">{activationData.signal}%</p>
+                      </div>
+                      <div>
+                        <p className="text-[8px] font-mono text-[#5C5852] uppercase tracking-wider mb-1">Network Node</p>
+                        <p className="text-xl font-mono text-[#FAF8F4]">Active</p>
+                      </div>
+                    </div>
+                  </div>
+                  <SignalMeter score={activationData.signal} />
+                  <div className="grid grid-cols-2 gap-3">
+                    <button onClick={next}
+                      className="py-3.5 rounded-2xl bg-[#FAF8F4] text-[#2D2A26] font-medium text-sm flex items-center justify-center gap-2">
+                      <Network className="w-4 h-4" strokeWidth={2} /> Enter Network
+                    </button>
+                    <button onClick={back}
+                      className="py-3.5 rounded-2xl border border-[#2A2520] text-[#8C8882] text-sm hover:border-[#FAF8F4]/30 transition-colors">
+                      Refine Precision
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <div className="text-center py-12">
+                  <div className="w-8 h-8 border-2 border-[#FAF8F4] border-t-transparent rounded-full animate-spin mx-auto" />
+                  <p className="text-[#8C8882] text-sm mt-3">Computing signature…</p>
+                </div>
+              )}
             </div>
-          )}
+          </StepFrame>
+        )}
 
-          {/* Step 3: Exposure Level */}
-          {step === 3 && (
-            <div>
-              <h2 className="text-3xl font-normal text-[#2D2A26] mb-2">
-                Exposure Level
-              </h2>
-              <p className="text-sm text-[#5C5852] mb-8">Control how much of your derived intelligence others can see.</p>
-
-              <div className="space-y-3">
-                {EXPOSURE_LEVELS.map(e => (
-                  <button
-                    key={e.value}
-                    data-testid={`onboarding-exposure-${e.value}`}
-                    onClick={() => setExposureLevel(e.value)}
-                    className={`w-full text-left p-5 rounded-xl border transition-all duration-200 ${
-                      exposureLevel === e.value
-                        ? 'border-[#2D2A26] bg-[#F6F3ED]'
-                        : 'border-[#EAE5DD] bg-[#FAF8F4] hover:border-[#2D2A26]/30'
-                    }`}
-                  >
-                    <span className="font-medium text-[#2D2A26]">{e.label}</span>
-                    <p className="text-sm text-[#5C5852] mt-1">{e.desc}</p>
-                  </button>
-                ))}
-              </div>
-
-              <div className="flex gap-3 mt-8">
-                <Button variant="outline" onClick={() => setStep(2)} className="flex-1 border-[#EAE5DD] rounded-lg py-5 gap-2">
-                  <ArrowLeft className="w-4 h-4" strokeWidth={1.5} /> Back
-                </Button>
-                <Button
-                  data-testid="onboarding-submit"
-                  onClick={handleSubmit}
-                  disabled={loading}
-                  className="flex-1 bg-[#2D2A26] text-[#FAF8F4] hover:bg-[#2D2A26]/90 rounded-lg py-5 gap-2"
-                >
-                  {loading ? 'Computing Profile...' : 'Compute My Profile'}
-                </Button>
-              </div>
+        {/* ── Step 7: First Connection ── */}
+        {step === 7 && (
+          <StepFrame step={7}
+            title="First Connection"
+            framing="Run your first compatibility.">
+            <div className="space-y-4">
+              {!firstConnResult ? (
+                <>
+                  <div>
+                    <label className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882] block mb-1.5">Their name</label>
+                    <input value={firstConnName} onChange={e => setFirstConnName(e.target.value)} placeholder="Name"
+                      className="w-full bg-[#1A1816] border border-[#2A2520] rounded-xl px-4 py-3 text-sm text-[#FAF8F4] placeholder-[#5C5852] focus:outline-none focus:border-[#FAF8F4]/30" />
+                  </div>
+                  <div>
+                    <label className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882] block mb-1.5">Birth date</label>
+                    <input type="date" value={firstConnBirth} onChange={e => setFirstConnBirth(e.target.value)}
+                      className="w-full bg-[#1A1816] border border-[#2A2520] rounded-xl px-4 py-3 text-sm text-[#FAF8F4] focus:outline-none focus:border-[#FAF8F4]/30" />
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <button onClick={handleFirstConn} disabled={loading || !firstConnName || !firstConnBirth}
+                      className="py-3.5 rounded-2xl bg-[#FAF8F4] text-[#2D2A26] font-medium text-sm flex items-center justify-center gap-2 disabled:opacity-40">
+                      {loading ? <div className="w-4 h-4 border-2 border-[#2D2A26] border-t-transparent rounded-full animate-spin" /> : 'Run compatibility'}
+                    </button>
+                    <button onClick={handleEnterNetwork}
+                      className="py-3.5 rounded-2xl border border-[#2A2520] text-[#8C8882] text-sm hover:border-[#FAF8F4]/30 transition-colors">
+                      Skip for now
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <div className="space-y-4">
+                  <div className="bg-[#1A1816] border border-[#2A2520] rounded-2xl p-6 text-center">
+                    <p className="text-[8px] font-mono uppercase tracking-wider text-[#8C8882] mb-2">{firstConnName}</p>
+                    <p className="text-xl font-light text-[#FAF8F4] mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
+                      {firstConnResult.match_type || 'Curious Together'}
+                    </p>
+                    <div className="grid grid-cols-3 gap-4 border-t border-[#2A2520] pt-4">
+                      {[
+                        { l: 'Attraction', v: firstConnResult.attraction, c: '#E40303' },
+                        { l: 'Stability', v: firstConnResult.stability, c: '#FFD400' },
+                        { l: 'Friction', v: firstConnResult.friction, c: '#FF5A00' },
+                      ].map(m => (
+                        <div key={m.l}>
+                          <p className="text-[8px] font-mono text-[#5C5852] uppercase mb-1">{m.l}</p>
+                          <p className="text-lg font-mono" style={{ color: m.c }}>{Math.round(m.v || 0)}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <button onClick={handleEnterNetwork}
+                      className="py-3.5 rounded-2xl bg-[#FAF8F4] text-[#2D2A26] font-medium text-sm">
+                      Enter Network
+                    </button>
+                    <button className="py-3.5 rounded-2xl border border-[#2A2520] text-[#8C8882] text-sm">
+                      Full Breakdown
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
-          )}
-        </div>
+          </StepFrame>
+        )}
+
+        {/* Location picker modal */}
+        {showLocationPicker && (
+          <LocationPicker
+            value={location}
+            onChange={loc => { setLocation(loc); setShowLocationPicker(false); }}
+            onClose={() => setShowLocationPicker(false)}
+          />
+        )}
       </div>
+    </div>
+  );
+}
+
+// ─── Nav Buttons ──────────────────────────────────────────────────────────────
+function NavButtons({ back, next, nextDisabled = false, nextLabel = 'Continue', skipLabel, loading = false }) {
+  return (
+    <div className="flex gap-3 mt-8">
+      <button onClick={back}
+        className="px-5 py-3.5 rounded-2xl border border-[#2A2520] text-[#8C8882] text-sm hover:border-[#FAF8F4]/20 transition-colors flex items-center gap-2">
+        <ArrowLeft className="w-4 h-4" strokeWidth={1.5} /> Back
+      </button>
+      <button onClick={next} disabled={nextDisabled || loading}
+        className="flex-1 py-3.5 rounded-2xl bg-[#FAF8F4] text-[#2D2A26] font-medium text-sm flex items-center justify-center gap-2 hover:bg-white transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+        {loading
+          ? <div className="w-4 h-4 border-2 border-[#2D2A26] border-t-transparent rounded-full animate-spin" />
+          : <><span>{nextLabel}</span><ArrowRight className="w-4 h-4" strokeWidth={2} /></>}
+      </button>
+      {skipLabel && (
+        <button onClick={next}
+          className="px-4 py-3.5 rounded-2xl border border-[#2A2520] text-[#5C5852] text-xs hover:text-[#8C8882] transition-colors">
+          {skipLabel}
+        </button>
+      )}
     </div>
   );
 }
