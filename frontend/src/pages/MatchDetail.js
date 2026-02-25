@@ -830,7 +830,7 @@ export default function MatchDetail() {
             <FusionSignature indices={indices} mode={modeTab} />
 
             {/* Mode toggle — separated from SVG */}
-            <div className="mt-10 flex justify-center">
+            <div className="mt-16 flex justify-center">
               <div className="inline-flex rounded-xl border border-[#EAE5DD] overflow-hidden bg-[#FAF8F4] p-0.5 gap-0.5">
                   {Object.entries(MODE_META).map(([mode, c]) => {
                     const Icon = c.Icon;
