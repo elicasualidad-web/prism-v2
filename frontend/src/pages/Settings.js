@@ -104,6 +104,24 @@ export default function Settings() {
     finally { setSaving(false); }
   };
 
+  const handleSaveBirth = async () => {
+    if (!birthDate) { toast.error('Birth date is required'); return; }
+    setSavingBirth(true);
+    try {
+      await api.updateBirthData({
+        birth_date: birthDate,
+        birth_time: birthTime || '12:00',
+        city: birthLocation?.city || birthCity,
+        latitude: birthLocation?.latitude,
+        longitude: birthLocation?.longitude,
+        timezone: birthLocation?.timezone || 'UTC',
+      });
+      setBirthCity(birthLocation?.city || birthCity);
+      toast.success('Birth data updated — chart recomputed');
+    } catch (e) { toast.error(e.message || 'Failed to update'); }
+    finally { setSavingBirth(false); }
+  };
+
   const handlePhotoUpload = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
