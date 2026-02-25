@@ -337,17 +337,60 @@ export default function SharedView() {
                 <p className="text-xl font-light text-[#2D2A26]" style={{ fontFamily: "'Playfair Display', serif" }}>{data.inviter_name}</p>
               </div>
 
-              {/* Center: geometry + scores + dynamic card */}
+              {/* Center: geometry + signals + dynamic card */}
               <div>
                 {/* Score comparison */}
                 <div className="flex items-center justify-center gap-4 mb-3">
-                  <div className="flex items-center gap-1.5"><span className="text-[9px] font-mono text-[#8C8882]">{data.inviter_name}</span><span className="text-xl font-mono" style={{ color: '#8B5CF6' }}>{Math.round(idx.attraction || 0)}</span></div>
-                  <div className="text-center"><p className="text-[7px] font-mono uppercase tracking-wider text-[#8C8882]">Attraction</p></div>
+                  <div className="flex items-center gap-1.5"><span className="text-[9px] font-mono text-[#8C8882]">{data.inviter_name}</span><span className="text-xl font-mono" style={{ color: '#8B5CF6' }}>{Math.round(idx[SV_MODE_META[modeTab].pillarKey] || idx.attraction || 0)}</span></div>
+                  <div className="text-center group relative cursor-help">
+                    <p className="text-[7px] font-mono uppercase tracking-wider text-[#8C8882] border-b border-dotted border-[#8C8882]/40">{SV_MODE_META[modeTab].label} gap</p>
+                    <p className="text-base font-mono text-[#2D2A26]">{Math.abs(Math.round((idx[SV_MODE_META[modeTab].pillarKey] || idx.attraction || 0) - (idx.stability || 0)))}</p>
+                  </div>
                   <div className="flex items-center gap-1.5"><span className="text-xl font-mono" style={{ color: '#F59E0B' }}>{Math.round(idx.stability || 0)}</span><span className="text-[9px] font-mono text-[#8C8882]">{data.ghost_name}</span></div>
                 </div>
 
+                {/* Mode desc + toggle */}
+                <div className="flex flex-col items-center gap-2 mb-3">
+                  <p className="text-[9px] font-mono text-[#8C8882]">{SV_MODE_META[modeTab].desc}</p>
+                  <div className="inline-flex rounded-xl border border-[#EAE5DD] overflow-hidden bg-[#FAF8F4] p-0.5 gap-0.5">
+                    {Object.entries(SV_MODE_META).map(([mode, c]) => {
+                      const Icon = c.Icon;
+                      return (
+                        <button key={mode} onClick={() => setModeTab(mode)}
+                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-medium transition-all duration-300 focus:outline-none"
+                          style={modeTab === mode ? { backgroundColor: c.color, color: '#FAF8F4' } : { color: '#5C5852' }}>
+                          <Icon className="w-3 h-3" strokeWidth={2} />{c.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Signal bars */}
+                {(() => {
+                  const meta = SV_MODE_META[modeTab];
+                  const signals = SV_SIGNALS[modeTab] || SV_SIGNALS.closeness;
+                  return (
+                    <div className="mb-3 rounded-2xl border px-4 py-3 bg-[#FAF8F4]"
+                      style={{ borderColor: meta.color + '35' }}>
+                      <p className="text-[7px] font-mono uppercase tracking-[0.3em] mb-3" style={{ color: meta.color }}>{meta.label} Signal</p>
+                      <div className="grid grid-cols-5 gap-3">
+                        {signals.map(b => (
+                          <div key={b.key} className="text-center">
+                            <p className="text-[8px] font-mono text-[#8C8882] whitespace-nowrap mb-1">{b.label}</p>
+                            <p className="text-[10px] font-mono text-[#2D2A26] mb-1.5">{Math.round(idx[b.key] || 0)}</p>
+                            <div className="h-1 bg-[#EAE5DD] rounded-full overflow-hidden">
+                              <div className="h-full rounded-full" style={{ width: `${idx[b.key] || 0}%`, backgroundColor: b.color }} />
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })()}
+
                 {/* FusionSignature */}
-                <FusionSignatureSV indices={idx} />
+                <FusionSignatureSV indices={idx} mode={modeTab} />
 
                 {/* Dynamic card */}
                 <div className="mt-4 rounded-2xl border border-[#EAE5DD] bg-[#FAF8F4] px-4 py-3.5 space-y-2">
@@ -356,17 +399,48 @@ export default function SharedView() {
                       <ArchetypeSymbol type={r.match_type} size={12} />
                       <p className="text-base font-medium text-[#2D2A26]" style={{ fontFamily: "'Playfair Display', serif" }}>{r.match_type_display || r.match_type}</p>
                     </div>
-                    <span className="text-[7px] font-mono text-[#8C8882] border border-[#EAE5DD] px-1.5 py-0.5 rounded-full mt-0.5">Primary</span>
+                    <span className="text-[7px] font-mono text-[#8C8882] border border-[#EAE5DD] px-1.5 py-0.5 rounded-full mt-0.5 flex-shrink-0">Primary</span>
                   </div>
                   {r.tagline && <p className="text-sm font-medium text-[#2D2A26]" style={{ fontFamily: "'Playfair Display', serif" }}>{r.tagline}</p>}
-                  {r.feels_like && <p className="text-[11px] text-[#5C5852] italic">{r.feels_like}</p>}
-                  {r.description && <p className="text-[11px] text-[#8C8882] leading-relaxed">{r.description}</p>}
-                  {/* 3 key bars */}
-                  <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[#EAE5DD]">
-                    {[{ k:'attraction',l:'Pull',c:'#E40303'},{k:'stability',l:'Ground',c:'#FFD400'},{k:'friction',l:'Tension',c:'#FF5A00'}].map(b=>(
-                      <div key={b.k}><div className="flex items-center justify-between mb-1"><span className="text-[7px] font-mono text-[#8C8882] uppercase">{b.l}</span><span className="text-[8px] font-mono text-[#2D2A26]">{Math.round(idx[b.k]||0)}</span></div><div className="h-1 bg-[#EAE5DD] rounded-full overflow-hidden"><div className="h-full rounded-full" style={{width:`${idx[b.k]||0}%`,backgroundColor:b.c}}/></div></div>
-                    ))}
-                  </div>
+                  {(r.feels_like || r.description) && <p className="text-[11px] text-[#5C5852] italic leading-relaxed">{r.feels_like || r.description}</p>}
+                  {/* CTA + stress toggle */}
+                  {(() => {
+                    const fr2 = idx.friction || 0, at2 = idx.attraction || 0, st2 = idx.stability || 0;
+                    const move = fr2 > 60 ? "Name the real issue — don't manage around it." : at2 > 70 && st2 < 50 ? 'Build shared context — the pull is real.' : st2 > 70 ? 'Add deliberate novelty — the ground is solid.' : 'Stay consistent — this dynamic rewards showing up.';
+                    return (
+                      <div className="border-t border-[#EAE5DD] pt-2.5 flex items-start gap-2">
+                        <div className="flex-1">
+                          <p className="text-[7px] font-mono uppercase tracking-wider text-[#8C8882] mb-0.5">If you do one thing</p>
+                          <p className="text-[11px] font-medium text-[#2D2A26] italic">{move}</p>
+                        </div>
+                        <button onClick={() => setStressMode(s => !s)}
+                          className="flex-shrink-0 flex items-center gap-1 px-2 py-1 rounded-lg text-[8px] font-mono border transition-all"
+                          style={stressMode ? { backgroundColor: '#FF5A00', color: '#FAF8F4', borderColor: '#FF5A00' } : { color: '#8C8882', borderColor: '#EAE5DD' }}>
+                          {stressMode ? <Zap className="w-2.5 h-2.5" strokeWidth={2} /> : <ZapOff className="w-2.5 h-2.5" strokeWidth={2} />}
+                          {stressMode ? 'Stress' : 'Base'}
+                        </button>
+                      </div>
+                    );
+                  })()}
+                  {/* Ease / Growth / Stability */}
+                  {(r.meters || idx.attraction) && (
+                    <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[#EAE5DD]">
+                      {[{ k: 'ease', v: r.meters?.ease || Math.round((idx.attraction + idx.stability) / 2), l: 'Ease' },
+                        { k: 'growth', v: r.meters?.growth || Math.round((idx.charge || 50) * 0.8), l: 'Growth' },
+                        { k: 'stability', v: r.meters?.stability || Math.round(idx.stability || 50), l: 'Stability' }
+                      ].map(m => (
+                        <div key={m.k}>
+                          <div className="flex items-center justify-between mb-1">
+                            <span className="text-[8px] font-mono uppercase text-[#8C8882]">{m.l}</span>
+                            <span className="text-[9px] font-mono font-medium text-[#2D2A26]">{Math.round(m.v || 0)}</span>
+                          </div>
+                          <div className="h-1.5 bg-[#EAE5DD] rounded-full overflow-hidden">
+                            <div className="h-full bg-[#2D2A26] rounded-full" style={{ width: `${m.v || 0}%` }} />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </div>
 
