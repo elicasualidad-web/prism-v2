@@ -683,21 +683,9 @@ function MatchModeProfiles({ myModes, theirModes, nameA, nameB, pictureA, pictur
         />
       </div>
 
-      {/* Mode toggle — BELOW the profiles */}
-      <div className="flex flex-col items-center py-5 border-t border-b border-[#EAE5DD] mb-6">
-        <div className="inline-flex rounded-2xl border border-[#EAE5DD] overflow-hidden bg-[#FAF8F4] p-1 gap-1">
-          {Object.entries(MODE_META).map(([mode, c]) => (
-            <button key={mode} onClick={() => setModeTab(mode)}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-medium transition-all duration-300 focus:outline-none"
-              style={modeTab === mode
-                ? { backgroundColor: c.color, color: '#FAF8F4' }
-                : { color: '#5C5852' }}>
-              <span>{c.emoji}</span>
-              {c.label}
-            </button>
-          ))}
-        </div>
-        <p className="text-[9px] text-[#8C8882] mt-2 font-mono">{meta.desc}</p>
+      {/* Mode label (passive, not interactive — toggle is above) */}
+      <div className="flex justify-center py-4 border-t border-b border-[#EAE5DD] mb-6">
+        <p className="text-[9px] font-mono text-[#8C8882]">{meta.desc}</p>
       </div>
 
       {/* Dual Perception — how each person experiences the other in this mode */}
