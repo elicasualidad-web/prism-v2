@@ -411,13 +411,13 @@ function PairSection({ section, index, stressMode, nameA, nameB }) {
 
       case 'psychological':
         return (
-          <div className="space-y-6">
+          <div className="space-y-5">
             <TriLane
               nameA={nameA} nameB={nameB}
               leftContent={
-                <div>
-                  <p className="text-[8px] font-mono text-[#8C8882] mb-2 leading-relaxed">{section.a_perceives_b?.label}</p>
-                  <TraitList items={section.a_perceives_b?.items} color={stressMode ? '#FF5A00' : COLOR_A} />
+                <div className="space-y-2">
+                  <p className="text-[8px] font-mono text-[#8C8882] leading-relaxed">{section.a_perceives_b?.label}</p>
+                  <ChipList items={section.a_perceives_b?.items} color={stressMode ? '#FF5A00' : COLOR_A} />
                 </div>
               }
               centerContent={
@@ -428,9 +428,11 @@ function PairSection({ section, index, stressMode, nameA, nameB }) {
                 ) : null
               }
               rightContent={
-                <div>
-                  <p className="text-[8px] font-mono text-[#8C8882] mb-2 md:text-right leading-relaxed">{section.b_perceives_a?.label}</p>
-                  <TraitList items={section.b_perceives_a?.items} color={stressMode ? '#FF8C00' : COLOR_B} />
+                <div className="space-y-2 md:text-right">
+                  <p className="text-[8px] font-mono text-[#8C8882] leading-relaxed">{section.b_perceives_a?.label}</p>
+                  <div className="flex flex-wrap gap-1.5 md:justify-end">
+                    {section.b_perceives_a?.items?.map((t, i) => <Chip key={i} text={t} color={stressMode ? '#FF8C00' : COLOR_B} />)}
+                  </div>
                 </div>
               }
             />
