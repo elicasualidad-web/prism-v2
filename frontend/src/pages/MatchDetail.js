@@ -505,7 +505,7 @@ const MODE_FIELD_LABELS = {
   build:      { leadership_style: 'Leads as', structure_preference: 'Structure', collaboration_type: 'Collaborates', decision_speed: 'Decides', feedback_style: 'Feedback' },
 };
 
-function ModeProfilePanel({ name, picture, dominant, modeData, pillarScore, color, align = 'left' }) {
+function ModeProfilePanel({ name, picture, dominant, modeData, pillarScore, color, align = 'left', modeColor, isMe }) {
   const m = modeData || {};
   const fields = Object.entries(MODE_FIELD_LABELS[m.mode_type || 'friendship'] || {});
   const filledFields = fields.filter(([k]) => m[k]);
