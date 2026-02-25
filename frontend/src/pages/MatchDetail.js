@@ -138,19 +138,13 @@ function PersonProfile({ name, picture, planets, lagna, birthDisplay, color, ali
 
         {/* Zodiac grid */}
         {zodiacCols.length > 0 && (
-          <div className={`flex gap-6 mb-2 ${isRight ? 'justify-end' : ''}`}>
+          <div className={`flex gap-5 mb-2.5 ${isRight ? 'justify-end' : ''}`}>
             {zodiacCols.map(col => (
               <div key={col.label} className={isRight ? 'text-right' : ''}>
-                <p className="text-base text-[#2D2A26]">{col.val}</p>
+                <p className="text-base text-[#2D2A26] whitespace-nowrap">{col.val}</p>
                 <p className="text-sm text-[#8C8882]">{col.label}</p>
               </div>
             ))}
-            {city && risingSign && (
-              <div className={isRight ? 'text-right' : ''}>
-                <p className="text-base text-[#2D2A26]">{city}</p>
-                <p className="text-sm text-[#8C8882]">Location</p>
-              </div>
-            )}
           </div>
         )}
 
