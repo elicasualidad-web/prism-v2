@@ -462,6 +462,141 @@ function PairSection({ section, index, stressMode, nameA, nameB }) {
   );
 }
 
+// ─── Match Mode Profiles ───────────────────────────────────────────────────────
+const MODE_META = {
+  closeness:  { label: 'Closeness',  emoji: '❤️', color: '#E10098', pillarKey: 'intimacy_index',      desc: 'How each person bonds intimately' },
+  friendship: { label: 'Friendship', emoji: '🤝', color: '#1E7FCB', pillarKey: 'friendship_index',    desc: 'How each person shows up as a friend' },
+  build:      { label: 'Build',      emoji: '🛠', color: '#FFD400', pillarKey: 'collaboration_index', desc: 'How each person works and creates' },
+};
+
+const MODE_FIELD_LABELS = {
+  closeness:  { attachment_note: 'Attachment', intimacy_pace: 'Pace', emotional_needs: 'Needs' },
+  friendship: { social_battery: 'Battery', hang_frequency: 'Hang freq', texting_rhythm: 'Texts', humor_tone: 'Humor', group_preference: 'Group' },
+  build:      { leadership_style: 'Leads as', structure_preference: 'Structure', collaboration_type: 'Collaborates', decision_speed: 'Decides', feedback_style: 'Feedback' },
+};
+
+function ModeProfilePanel({ name, picture, dominant, modeData, pillarScore, color, align = 'left' }) {
+  const m = modeData || {};
+  const fields = Object.entries(MODE_FIELD_LABELS[m.mode_type || 'friendship'] || {});
+  const filledFields = fields.filter(([k]) => m[k]);
+  const isRight = align === 'right';
+
+  return (
+    <div className={`flex flex-col gap-4 ${isRight ? 'items-end text-right' : 'items-start'}`}>
+      {/* Identity */}
+      <div className={`flex items-center gap-3 ${isRight ? 'flex-row-reverse' : ''}`}>
+        <div className="w-12 h-12 rounded-xl overflow-hidden flex-shrink-0 border-2"
+          style={{ borderColor: color + '60', background: color + '15' }}>
+          {picture
+            ? <img src={picture} alt="" className="w-full h-full object-cover" />
+            : <div className="w-full h-full flex items-center justify-center font-bold text-base" style={{ color }}>{name?.charAt(0)}</div>}
+        </div>
+        <div>
+          <p className="text-sm font-medium text-[#2D2A26]">{name}</p>
+          {dominant && <p className="text-[9px] font-mono mt-0.5" style={{ color: color + 'AA' }}>{dominant}</p>}
+        </div>
+      </div>
+
+      {/* Vedic score */}
+      <div className={`w-full ${isRight ? 'text-right' : ''}`}>
+        <div className="flex items-center justify-between mb-1">
+          <span className="text-[8px] font-mono text-[#8C8882] uppercase">Vedic Index</span>
+          <span className="text-sm font-mono" style={{ color }}>{Math.round(pillarScore || 0)}</span>
+        </div>
+        <div className="h-1 bg-[#EAE5DD] rounded-full overflow-hidden">
+          <div className="h-full rounded-full" style={{ width: `${pillarScore || 0}%`, backgroundColor: color }} />
+        </div>
+      </div>
+
+      {/* Mode description */}
+      {m.description ? (
+        <p className={`text-sm text-[#2D2A26] leading-relaxed`}>{m.description}</p>
+      ) : (
+        <p className="text-sm text-[#8C8882] italic">No {m.mode_type} description yet.</p>
+      )}
+
+      {/* Mode field chips */}
+      {filledFields.length > 0 && (
+        <div className={`flex flex-wrap gap-1.5 ${isRight ? 'justify-end' : ''}`}>
+          {filledFields.map(([k, label]) => (
+            <span key={k} className="text-[9px] font-mono px-2 py-0.5 rounded-full border border-[#EAE5DD] text-[#5C5852]">
+              {label}: <span style={{ color }}>{m[k]}</span>
+            </span>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function MatchModeProfiles({ myModes, theirModes, nameA, nameB, pictureA, pictureB,
+  myPillars, theirPillars, modeTab, setModeTab, myDominant, theirDominant }) {
+
+  const meta = MODE_META[modeTab];
+  const myModeData = { ...(myModes?.modes?.[modeTab] || {}), mode_type: modeTab };
+  const theirModeData = { ...(theirModes?.modes?.[modeTab] || {}), mode_type: modeTab };
+  const myScore = myPillars?.[meta.pillarKey] || 0;
+  const theirScore = theirPillars?.[meta.pillarKey] || 0;
+
+  return (
+    <section className="border-b border-[#EAE5DD] py-8">
+      {/* Mode toggle */}
+      <div className="flex flex-col items-center mb-8">
+        <p className="text-[8px] font-mono uppercase tracking-[0.35em] text-[#8C8882] mb-4">How each person shows up</p>
+        <div className="inline-flex rounded-2xl border border-[#EAE5DD] overflow-hidden bg-[#FAF8F4] p-1 gap-1">
+          {Object.entries(MODE_META).map(([mode, c]) => (
+            <button key={mode} onClick={() => setModeTab(mode)}
+              className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-medium transition-all focus:outline-none ${
+                modeTab === mode ? 'text-[#FAF8F4]' : 'text-[#5C5852] hover:text-[#2D2A26]'
+              }`}
+              style={modeTab === mode ? { backgroundColor: c.color } : {}}>
+              <span>{c.emoji}</span>
+              {c.label}
+            </button>
+          ))}
+        </div>
+        <p className="text-[9px] text-[#8C8882] mt-3 font-mono">{meta.desc}</p>
+      </div>
+
+      {/* Side-by-side profiles */}
+      <div className="grid md:grid-cols-[1fr_1px_1fr] gap-8 items-start">
+        {/* Left — Me */}
+        <ModeProfilePanel
+          name={nameA} picture={pictureA} dominant={myDominant}
+          modeData={myModeData} pillarScore={myScore}
+          color={COLOR_A} align="left"
+        />
+
+        {/* Divider */}
+        <div className="hidden md:block h-full w-px bg-[#EAE5DD]" />
+
+        {/* Right — Them */}
+        <ModeProfilePanel
+          name={nameB} picture={pictureB} dominant={theirDominant}
+          modeData={theirModeData} pillarScore={theirScore}
+          color={COLOR_B} align="right"
+        />
+      </div>
+
+      {/* Score comparison footer */}
+      <div className="mt-8 pt-5 border-t border-[#EAE5DD] flex items-center justify-center gap-6">
+        <div className="flex items-center gap-2">
+          <span className="text-[9px] font-mono text-[#8C8882]">{nameA}</span>
+          <span className="text-lg font-mono" style={{ color: COLOR_A }}>{Math.round(myScore)}</span>
+        </div>
+        <div className="flex flex-col items-center">
+          <span className="text-[7px] font-mono uppercase tracking-wider text-[#8C8882]">{meta.label} gap</span>
+          <span className="text-sm font-mono text-[#2D2A26]">{Math.abs(Math.round(myScore - theirScore))}</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <span className="text-lg font-mono" style={{ color: COLOR_B }}>{Math.round(theirScore)}</span>
+          <span className="text-[9px] font-mono text-[#8C8882]">{nameB}</span>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 // ─── Main MatchDetail ─────────────────────────────────────────────────────────
 export default function MatchDetail() {
   const { userId } = useParams();
