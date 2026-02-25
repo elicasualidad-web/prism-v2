@@ -39,9 +39,9 @@ function CalcNote({ calc }) {
 
 // ─── Geometric Prism Fusion Signature ─────────────────────────────────────────
 const MODE_DIAMOND = {
-  closeness:  { color: '#E10098', beamA: '#E40303', beamB: '#E10098', beamC: '#FF5A00', glowMult: 1.6 },
+  closeness:  { color: '#E40303', beamA: '#E40303', beamB: '#FF5A00', beamC: '#E10098', glowMult: 1.6 },
   friendship: { color: '#1E7FCB', beamA: '#1E7FCB', beamB: '#4ADE80', beamC: '#2E5BFF', glowMult: 1.0 },
-  build:      { color: '#FFD400', beamA: '#FFD400', beamB: '#2D9B2D', beamC: '#FF5A00', glowMult: 1.2 },
+  build:      { color: '#2D9B2D', beamA: '#2D9B2D', beamB: '#FFD400', beamC: '#00C2D1', glowMult: 1.2 },
 };
 
 function FusionSignature({ indices, mode = 'closeness' }) {
