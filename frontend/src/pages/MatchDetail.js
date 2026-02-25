@@ -891,8 +891,10 @@ export default function MatchDetail() {
           </div>
             {/* Person B */}
             <PersonProfile
-              name={nameB} picture={tu.picture}
-              dominant={theirDominant} color={COLOR_B} align="right"
+              name={tu.display_name} picture={tu.picture}
+              planets={data.target_chart?.planets} lagna={data.target_chart?.lagna_sign}
+              birthDisplay={theirModes?.birth_display}
+              color={COLOR_B} align="right"
             />
           </div>
 
