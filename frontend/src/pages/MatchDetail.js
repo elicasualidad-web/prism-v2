@@ -571,7 +571,7 @@ const VEDIC_TOOLTIP = {
   },
 };
 
-function ModeProfilePanel({ name, modeData, pillarScore, color, align = 'left', modeColor, isMe }) {
+function ModeProfilePanel({ name, picture, modeData, pillarScore, color, align = 'left', modeColor, isMe }) {
   const m = modeData || {};
   const fields = Object.entries(MODE_FIELD_LABELS[m.mode_type || 'friendship'] || {});
   const filledFields = fields.filter(([k]) => m[k]);
@@ -579,7 +579,18 @@ function ModeProfilePanel({ name, modeData, pillarScore, color, align = 'left', 
   const tip = VEDIC_TOOLTIP[m.mode_type] || VEDIC_TOOLTIP.friendship;
 
   return (
-    <div className={`flex flex-col gap-4 ${isRight ? 'items-end text-right' : 'items-start'}`}>
+    <div className={`flex flex-col gap-3 ${isRight ? 'items-end text-right' : 'items-start'}`}>
+
+      {/* Avatar + name header */}
+      <div className={`flex items-center gap-2.5 ${isRight ? 'flex-row-reverse' : ''}`}>
+        <div className="w-9 h-9 rounded-xl overflow-hidden flex-shrink-0"
+          style={{ border: `1.5px solid ${color}40`, background: color + '15' }}>
+          {picture
+            ? <img src={picture} alt="" className="w-full h-full object-cover" />
+            : <div className="w-full h-full flex items-center justify-center text-sm font-semibold" style={{ color }}>{name?.charAt(0)}</div>}
+        </div>
+        <p className="text-sm font-medium text-[#2D2A26]">{name}</p>
+      </div>
 
       {/* Vedic score + hover tooltip — label text only is hoverable */}
       <div className="w-full">
