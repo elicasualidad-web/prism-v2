@@ -800,16 +800,32 @@ export default function MatchDetail() {
 
         {/* ── HERO: The Meet ── */}
         <section className="pb-10" data-testid="match-hero">
-          {/* 3-column hero */}
+          {/* 3-column hero — mode panels parallel to geometry */}
           <div className="grid grid-cols-[1fr_1.6fr_1fr] gap-10 items-start mb-4">
-            {/* Person A */}
-            <PersonProfile
-              name={user?.display_name} picture={user?.picture}
-              planets={data.my_chart?.planets} lagna={data.my_chart?.lagna_sign}
-              birthDisplay={myModes?.birth_display}
-              currentCity={myModes?.city}
-              color={COLOR_A} align="left"
-            />
+
+            {/* Left column: Person A profile + mode panel */}
+            <div className="flex flex-col gap-5">
+              <PersonProfile
+                name={user?.display_name} picture={user?.picture}
+                planets={data.my_chart?.planets} lagna={data.my_chart?.lagna_sign}
+                birthDisplay={myModes?.birth_display}
+                currentCity={myModes?.city}
+                color={COLOR_A} align="left"
+              />
+              {/* Eli's mode panel — parallel to center geometry */}
+              {(() => {
+                const meta = MODE_META[modeTab];
+                const myModeData = { ...(myModes?.modes?.[modeTab] || {}), mode_type: modeTab };
+                const myScore = data.my_pillars?.[meta.pillarKey] || 0;
+                return (
+                  <ModeProfilePanel
+                    name={nameA} picture={user?.picture}
+                    modeData={myModeData} pillarScore={myScore}
+                    color={COLOR_A} align="left" modeColor={meta.color} isMe={true}
+                  />
+                );
+              })()}
+            </div>
           {/* Fusion Signature (center) */}
           <div>
             {/* 1. Mode desc + toggle — ABOVE geometry */}
