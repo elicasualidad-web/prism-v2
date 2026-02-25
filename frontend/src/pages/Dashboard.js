@@ -201,10 +201,9 @@ function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onAct
               <span className="text-[8px] font-mono" style={{ color: tab === mode ? c.color : '#8C8882' }}>
                 {c.label}
               </span>
-              {isAct && !locked && (
+              {isAct && (
                 <span className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full" style={{ backgroundColor: c.color }} />
               )}
-              {locked && <Lock className="w-2 h-2 text-[#C0B8B0] absolute top-1 right-1" strokeWidth={2} />}
             </button>
           );
         })}
