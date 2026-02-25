@@ -543,7 +543,7 @@ function ModeProfilePanel({ name, modeData, pillarScore, color, align = 'left', 
           {/* Hoverable label */}
           <div className="relative group cursor-help">
             <span className="text-[8px] font-mono text-[#8C8882] uppercase border-b border-dotted border-[#8C8882]/50">
-              Vedic Index
+              {tip.title}
             </span>
             {/* Tooltip panel */}
             <div className={`absolute bottom-full mb-2 z-50 w-72 bg-[#2D2A26] text-[#FAF8F4] rounded-2xl px-4 py-4
