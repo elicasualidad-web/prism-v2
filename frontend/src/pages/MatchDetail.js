@@ -682,13 +682,13 @@ function MatchModeProfiles({ myModes, theirModes, nameA, nameB, pictureA, pictur
       {/* Side-by-side profiles — FIRST, no toggle here (toggle is in hero center) */}
       <div className="grid md:grid-cols-[1fr_1px_1fr] gap-8 items-start mb-6">
         <ModeProfilePanel
-          name={nameA}
+          name={nameA} picture={pictureA}
           modeData={myModeData} pillarScore={myScore}
           color={COLOR_A} align="left" modeColor={meta.color} isMe={true}
         />
         <div className="hidden md:block h-full w-px bg-[#EAE5DD]" />
         <ModeProfilePanel
-          name={nameB}
+          name={nameB} picture={pictureB}
           modeData={theirModeData} pillarScore={theirScore}
           color={COLOR_B} align="right" modeColor={meta.color} isMe={false}
         />
