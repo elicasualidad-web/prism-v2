@@ -812,9 +812,55 @@ export default function MatchDetail() {
             />
           {/* Fusion Signature (center) */}
           <div>
+            {/* 1. Mode toggle — ABOVE geometry */}
+            <div className="flex justify-center mb-4">
+              <div className="inline-flex rounded-xl border border-[#EAE5DD] overflow-hidden bg-[#FAF8F4] p-0.5 gap-0.5">
+                {Object.entries(MODE_META).map(([mode, c]) => {
+                  const Icon = c.Icon;
+                  return (
+                    <button key={mode} onClick={() => setModeTab(mode)}
+                      className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-[11px] font-medium transition-all duration-300 focus:outline-none"
+                      style={modeTab === mode ? { backgroundColor: c.color, color: '#FAF8F4' } : { color: '#5C5852' }}>
+                      <Icon className="w-3 h-3 flex-shrink-0" strokeWidth={2} />
+                      {c.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* 2. Geometry */}
             <FusionSignature indices={indices} mode={modeTab} />
 
-            {/* Score comparison — directly under geometry */}
+            {/* 3. Signal bars — under geometry, above scores */}
+            {(() => {
+              const meta = MODE_META[modeTab];
+              const signals = MODE_SIGNALS[modeTab] || MODE_SIGNALS.closeness;
+              return (
+                <div className="mt-4 rounded-2xl border px-4 py-3 bg-[#FAF8F4] transition-all duration-500"
+                  style={{ borderColor: meta.color + '35' }}>
+                  <p className="text-[7px] font-mono uppercase tracking-[0.3em] mb-3 transition-colors"
+                    style={{ color: meta.color }}>
+                    {meta.label} Signal
+                  </p>
+                  <div className="grid grid-cols-5 gap-2">
+                    {signals.map(b => (
+                      <div key={b.key}>
+                        <div className="flex items-center justify-between mb-1">
+                          <span className="text-[7px] font-mono text-[#8C8882] leading-tight">{b.label}</span>
+                          <span className="text-[8px] font-mono text-[#2D2A26]">{Math.round(indices?.[b.key] || 0)}</span>
+                        </div>
+                        <div className="h-1 bg-[#EAE5DD] rounded-full overflow-hidden">
+                          <div className="h-full rounded-full" style={{ width: `${indices?.[b.key] || 0}%`, backgroundColor: b.color }} />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              );
+            })()}
+
+            {/* 4. Score comparison — under signal bars */}
             {(() => {
               const meta = MODE_META[modeTab];
               const myScore = data.my_pillars?.[meta.pillarKey] || 0;
@@ -837,51 +883,26 @@ export default function MatchDetail() {
               );
             })()}
 
-            {/* Mode toggle — below score comparison */}
-            <div className="mt-5 flex justify-center">
-              <div className="inline-flex rounded-xl border border-[#EAE5DD] overflow-hidden bg-[#FAF8F4] p-0.5 gap-0.5">
-                  {Object.entries(MODE_META).map(([mode, c]) => {
-                    const Icon = c.Icon;
-                    return (
-                      <button key={mode} onClick={() => setModeTab(mode)}
-                        className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-[11px] font-medium transition-all duration-300 focus:outline-none"
-                        style={modeTab === mode
-                          ? { backgroundColor: c.color, color: '#FAF8F4' }
-                          : { color: '#5C5852' }}>
-                        <Icon className="w-3 h-3 flex-shrink-0" strokeWidth={2} />
-                        {c.label}
-                      </button>
-                    );
-                  })}
-              </div>
-            </div>
-
-            {/* Dynamic card */}
+            {/* 5. Dynamic card — bottom */}
             {matchType && (() => {
               const allTypes = [
                 { key: matchTypeKey, display: matchType, primary: true },
                 data.secondary_display && { key: match.secondary_match_type, display: data.secondary_display, primary: false },
                 data.tertiary_display  && { key: match.tertiary_match_type,  display: data.tertiary_display,  primary: false },
               ].filter(Boolean);
-
               return (
                 <div className="mt-3 rounded-2xl border border-[#EAE5DD] bg-[#FAF8F4] px-5 py-4 space-y-3">
                   <div className="flex flex-wrap gap-2">
                     {allTypes.map(mt => (
                       <div key={mt.key} className="flex items-center gap-1.5 px-3 py-1.5 rounded-full"
-                        style={mt.primary
-                          ? { background: '#2D2A26', color: '#FAF8F4' }
-                          : { border: '1px solid #EAE5DD', color: '#5C5852', background: '#F6F3ED' }}>
+                        style={mt.primary ? { background: '#2D2A26', color: '#FAF8F4' } : { border: '1px solid #EAE5DD', color: '#5C5852', background: '#F6F3ED' }}>
                         <ArchetypeSymbol type={mt.key} size={11} color={mt.primary ? '#FAF8F4' : undefined} />
                         <span className="text-[11px] font-medium">{mt.display}</span>
                       </div>
                     ))}
                   </div>
                   {matchInfo.feels_like && (
-                    <p className="text-sm font-medium text-[#2D2A26]"
-                      style={{ fontFamily: "'Playfair Display', serif" }}>
-                      {matchInfo.feels_like}
-                    </p>
+                    <p className="text-sm font-medium text-[#2D2A26]" style={{ fontFamily: "'Playfair Display', serif" }}>{matchInfo.feels_like}</p>
                   )}
                   {matchInfo.description && (
                     <p className="text-[11px] text-[#5C5852] leading-relaxed">{matchInfo.description}</p>
