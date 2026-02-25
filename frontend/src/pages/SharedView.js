@@ -82,39 +82,69 @@ const SECTION_ACCENT_SV = {
   biggest_risk: '#E40303', emotional_undercurrent: '#8B5CF6',
 };
 
+function ChipSV({ text, color = '#2D2A26' }) {
+  return (
+    <span className="inline-flex items-center text-[10px] px-2.5 py-1 rounded-full leading-snug"
+      style={{ border: `1px solid ${color}30`, backgroundColor: color + '0A', color: '#2D2A26' }}>
+      {text}
+    </span>
+  );
+}
+
 function PairSectionSV({ section, index }) {
   const [open, setOpen] = useState(index < 2);
   const accent = SECTION_ACCENT_SV[section.id] || '#2D2A26';
-
-  const Trait = ({ text }) => (
-    <div className="flex items-start gap-2 py-0.5">
-      <span className="w-1 h-1 rounded-full bg-[#2D2A26]/30 mt-2 flex-shrink-0" />
-      <p className="text-sm text-[#2D2A26] leading-relaxed">{text}</p>
-    </div>
-  );
+  const COLOR_A_SV = '#8B5CF6', COLOR_B_SV = '#F59E0B';
 
   const body = (() => {
     switch (section.id) {
-      case 'pure_mechanics': case 'core_mechanics':
+      case 'pure_mechanics':
         return (
-          <div className="grid md:grid-cols-2 gap-8 pt-2">
+          <div className="grid md:grid-cols-2 gap-6">
             {[section.person_a, section.person_b].map((p, i) => p && (
               <div key={i}>
-                <p className="text-xs font-medium text-[#2D2A26] mb-3 pb-2 border-b border-[#EAE5DD]">{p.name}</p>
-                <div className="space-y-1">{(p.stabilizes || p.traits || []).map((t, j) => <Trait key={j} text={t} />)}</div>
+                {p.dominant && <p className="text-[9px] font-mono text-[#8C8882] italic mb-2">{p.dominant}</p>}
+                <div className="flex flex-wrap gap-1.5">
+                  {(p.stabilizes||p.traits||[]).map((t,j)=><ChipSV key={j} text={t} color={i===0?COLOR_A_SV:COLOR_B_SV}/>)}
+                </div>
               </div>
             ))}
             {section.difference_note && <blockquote className="col-span-2 border-l-2 border-[#EAE5DD] pl-4 italic text-sm text-[#5C5852]">{section.difference_note}</blockquote>}
-            {section.dynamic && <div className="col-span-2 bg-[#2D2A26] rounded-2xl p-5"><p className="text-sm font-medium text-[#FAF8F4] mb-2">{section.dynamic.headline}</p><p className="text-[11px] text-[#FAF8F4]/55 italic">{section.dynamic.consequence}</p></div>}
+            {section.dynamic && (
+              <div className="col-span-2 bg-[#2D2A26] rounded-2xl p-5">
+                <p className="text-sm font-medium text-[#FAF8F4] mb-2">{section.dynamic.headline}</p>
+                <p className="text-[11px] text-[#FAF8F4]/55 italic">{section.dynamic.consequence}</p>
+              </div>
+            )}
+          </div>
+        );
+      case 'core_mechanics':
+        return (
+          <div className="space-y-4">
+            <div className="grid md:grid-cols-2 gap-6">
+              {[section.person_a, section.person_b].map((p,i)=>p&&(
+                <div key={i} className="flex flex-wrap gap-1.5">
+                  {(p.traits||[]).map((t,j)=><ChipSV key={j} text={t} color={i===0?COLOR_A_SV:COLOR_B_SV}/>)}
+                </div>
+              ))}
+            </div>
+            {section.dynamic && (
+              <div className="bg-[#2D2A26] rounded-2xl p-5">
+                <p className="text-sm font-medium text-[#FAF8F4] mb-2">{section.dynamic.headline}</p>
+                <p className="text-[11px] text-[#FAF8F4]/55 italic">{section.dynamic.consequence}</p>
+              </div>
+            )}
           </div>
         );
       case 'psychological':
         return (
-          <div className="space-y-5 pt-2">
-            {[section.a_perceives_b, section.b_perceives_a].map((b, i) => b && (
-              <div key={i} className="grid md:grid-cols-[160px_1fr] gap-4">
+          <div className="space-y-5">
+            {[section.a_perceives_b, section.b_perceives_a].map((b,i)=>b&&(
+              <div key={i} className="grid md:grid-cols-[150px_1fr] gap-3 items-start">
                 <p className="text-[8px] font-mono text-[#8C8882] leading-relaxed">{b.label}</p>
-                <div className="space-y-1">{b.items?.slice(0, 3).map((item, j) => <Trait key={j} text={item} />)}</div>
+                <div className="flex flex-wrap gap-1.5">
+                  {b.items?.slice(0,3).map((t,j)=><ChipSV key={j} text={t} color={i===0?COLOR_A_SV:COLOR_B_SV}/>)}
+                </div>
               </div>
             ))}
             {section.note && <p className="text-sm text-[#5C5852] italic border-l-2 border-[#EAE5DD] pl-4">{section.note}</p>}
@@ -122,56 +152,75 @@ function PairSectionSV({ section, index }) {
         );
       case 'attachment':
         return (
-          <div className="space-y-5 pt-2">
-            {section.headline && <p className="text-base font-light text-[#2D2A26]" style={{ fontFamily: "'Playfair Display', serif" }}>{section.headline}</p>}
-            <div className="grid md:grid-cols-2 gap-8">
-              {[section.person_a, section.person_b].map((p, i) => p && (
-                <div key={i}>
-                  <div className="flex items-center gap-2 mb-2 pb-2 border-b border-[#EAE5DD]">
-                    <p className="text-xs font-medium text-[#2D2A26]">{p.name}</p>
-                    <span className="text-[8px] font-mono px-2 py-0.5 rounded-full bg-[#F4EFE7] text-[#8C8882]">{p.style}</span>
+          <div className="space-y-4">
+            {section.headline && <p className="text-base font-light text-[#2D2A26]" style={{ fontFamily:"'Playfair Display',serif" }}>{section.headline}</p>}
+            <div className="grid md:grid-cols-2 gap-6">
+              {[section.person_a, section.person_b].map((p,i)=>p&&(
+                <div key={i} className="space-y-2">
+                  <span className="inline-block text-[9px] font-mono px-2.5 py-1 rounded-full border border-[#EAE5DD] text-[#5C5852]">{p.style}</span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {p.traits?.map((t,j)=><ChipSV key={j} text={t} color={i===0?COLOR_A_SV:COLOR_B_SV}/>)}
                   </div>
-                  <div className="space-y-1">{p.traits?.map((t, j) => <Trait key={j} text={t} />)}</div>
                 </div>
               ))}
             </div>
-            {(section.friction || section.direction) && (
-              <div className="border-l-2 border-[#EAE5DD] pl-4 space-y-1">
-                {section.friction && <p className="text-sm text-[#2D2A26]">{section.friction}</p>}
-                {section.direction && <p className="text-sm text-[#5C5852] italic">{section.direction}</p>}
+            {(section.friction||section.direction) && (
+              <div className="border-l-2 border-[#EAE5DD] pl-4">
+                {section.friction&&<p className="text-sm text-[#2D2A26] mb-1">{section.friction}</p>}
+                {section.direction&&<p className="text-sm text-[#5C5852] italic">{section.direction}</p>}
               </div>
             )}
           </div>
         );
       case 'power':
         return (
-          <div className="space-y-4 pt-2">
+          <div className="space-y-4">
             {section.setup && <p className="text-sm font-medium text-[#2D2A26]">{section.setup}</p>}
             <div className="grid md:grid-cols-2 gap-4">
-              <div className="p-4 rounded-2xl border border-[#2D9B2D]/20 bg-[#2D9B2D]/[0.03]"><p className="text-[8px] font-mono text-[#2D9B2D] mb-2 uppercase tracking-wide">Works when</p><p className="text-sm text-[#2D2A26]">{section.works_when}</p></div>
-              <div className="p-4 rounded-2xl border border-[#E40303]/15 bg-[#E40303]/[0.03]"><p className="text-[8px] font-mono text-[#E40303] mb-2 uppercase tracking-wide">Breaks when</p><p className="text-sm text-[#2D2A26]">{section.breaks_when}</p></div>
+              <div className="p-4 rounded-2xl border border-[#2D9B2D]/20 bg-[#2D9B2D]/[0.03]">
+                <div className="flex items-center gap-2 mb-2"><span className="w-2 h-2 rounded-full bg-[#2D9B2D]"/><p className="text-[8px] font-mono uppercase tracking-wide text-[#2D9B2D]">Works when</p></div>
+                <p className="text-sm text-[#2D2A26]">{section.works_when}</p>
+              </div>
+              <div className="p-4 rounded-2xl border border-[#E40303]/15 bg-[#E40303]/[0.03]">
+                <div className="flex items-center gap-2 mb-2"><span className="w-2 h-2 rounded-full bg-[#E40303]"/><p className="text-[8px] font-mono uppercase tracking-wide text-[#E40303]">Breaks when</p></div>
+                <p className="text-sm text-[#2D2A26]">{section.breaks_when}</p>
+              </div>
             </div>
           </div>
         );
       case 'where_works':
         return (
-          <div className="space-y-4 pt-2">
-            <div className="space-y-2">{section.items?.map((item, i) => <div key={i} className="flex items-start gap-3"><span className="text-[8px] font-mono text-[#2D9B2D] mt-1.5">{String(i+1).padStart(2,'0')}</span><p className="text-sm text-[#2D2A26]">{item}</p></div>)}</div>
-            {section.condition && <blockquote className="border-l-2 border-[#2D9B2D]/40 pl-4 text-sm italic text-[#5C5852]">{section.condition}</blockquote>}
+          <div className="space-y-4">
+            <div className="flex flex-wrap gap-2">
+              {section.items?.map((item,i)=>(
+                <div key={i} className="flex items-start gap-2 bg-[#F6F3ED] border border-[#EAE5DD] rounded-xl px-3 py-2 flex-1 min-w-[160px]">
+                  <span className="text-[8px] font-mono text-[#2D9B2D] flex-shrink-0 mt-0.5">{String(i+1).padStart(2,'0')}</span>
+                  <p className="text-[11px] text-[#2D2A26] leading-snug">{item}</p>
+                </div>
+              ))}
+            </div>
+            {section.condition && <blockquote className="border-l-2 border-[#2D9B2D]/40 pl-4"><p className="text-sm text-[#5C5852] italic">{section.condition}</p></blockquote>}
           </div>
         );
       case 'biggest_risk':
         return (
-          <div className="space-y-4 pt-2">
-            <div className="space-y-2">{section.risks?.map((r, i) => <div key={i} className="flex items-start gap-3"><span className="w-1 h-1 rounded-full bg-[#E40303]/40 mt-2 flex-shrink-0" /><p className="text-sm text-[#2D2A26]">{r}</p></div>)}</div>
-            {section.core_risk && section.core_risk !== section.risks?.[0] && <blockquote className="border-l-2 border-[#E40303]/30 pl-4 text-sm italic text-[#2D2A26]">{section.core_risk}</blockquote>}
+          <div className="space-y-4">
+            <div className="flex flex-wrap gap-2">
+              {section.risks?.map((r,i)=>(
+                <div key={i} className="flex items-start gap-2 bg-[#E40303]/[0.04] border border-[#E40303]/15 rounded-xl px-3 py-2 flex-1 min-w-[160px]">
+                  <span className="w-1 h-1 rounded-full bg-[#E40303]/50 mt-1.5 flex-shrink-0"/>
+                  <p className="text-[11px] text-[#2D2A26] leading-snug">{r}</p>
+                </div>
+              ))}
+            </div>
+            {section.core_risk && section.core_risk !== section.risks?.[0] && <blockquote className="border-l-2 border-[#E40303]/30 pl-4"><p className="text-sm text-[#2D2A26] italic">{section.core_risk}</p></blockquote>}
           </div>
         );
       case 'emotional_undercurrent':
         return (
           <div className="bg-[#1E1C1A] rounded-2xl px-8 py-10 mt-2">
             <p className="text-[8px] font-mono uppercase tracking-[0.35em] text-[#FAF8F4]/30 mb-5">Emotional Undercurrent</p>
-            <p className="text-xl font-light text-[#FAF8F4] leading-relaxed" style={{ fontFamily: "'Playfair Display', serif" }}>{section.text}</p>
+            <p className="text-xl font-light text-[#FAF8F4] leading-relaxed" style={{ fontFamily:"'Playfair Display',serif" }}>{section.text}</p>
           </div>
         );
       default: return null;
@@ -185,10 +234,10 @@ function PairSectionSV({ section, index }) {
       <button onClick={() => setOpen(!open)} className="w-full flex items-center justify-between py-5 text-left group focus:outline-none">
         <div className="flex items-center gap-3">
           <span className="text-[9px] font-mono text-[#C0B8B0]">{String(index+1).padStart(2,'0')}</span>
-          <h3 className="text-xl font-light text-[#2D2A26] group-hover:translate-x-1 transition-transform" style={{ fontFamily: "'Playfair Display', serif" }}>{section.title}</h3>
+          <h3 className="text-xl font-light text-[#2D2A26] group-hover:translate-x-1 transition-transform" style={{ fontFamily:"'Playfair Display',serif" }}>{section.title}</h3>
           <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: accent + '70' }} />
         </div>
-        {open ? <ChevronUp className="w-4 h-4 text-[#C0B8B0]" strokeWidth={1.5} /> : <ChevronDown className="w-4 h-4 text-[#C0B8B0]" strokeWidth={1.5} />}
+        {open ? <ChevronUp className="w-4 h-4 text-[#C0B8B0]" strokeWidth={1.5}/> : <ChevronDown className="w-4 h-4 text-[#C0B8B0]" strokeWidth={1.5}/>}
       </button>
       {open && <div className="pb-8 -mt-1 animate-fade-in">{body}</div>}
     </div>
