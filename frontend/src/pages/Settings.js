@@ -30,6 +30,7 @@ export default function Settings() {
   const [showBirthPicker, setShowBirthPicker] = useState(false);
   const [showCurrentCityPicker, setShowCurrentCityPicker] = useState(false);
   const [savingBirth, setSavingBirth] = useState(false);
+  const [birthDataLoaded, setBirthDataLoaded] = useState(false);
   const [interests, setInterests] = useState([]);
   const [newInterest, setNewInterest] = useState('');
   const [photos, setPhotos] = useState([]);
@@ -62,17 +63,23 @@ export default function Settings() {
       setInterests(user.interests || []);
       setPhotos(user.photos || []);
     }
-    // Load birth data for display/editing
+    // Load birth data — pre-fill all natal fields with existing values
     api.getBirthData().then(bd => {
       if (bd) {
         setBirthDate(bd.birth_date || '');
         setBirthTime(bd.birth_time || '');
         setBirthCity(bd.city || '');
         if (bd.latitude && bd.longitude) {
-          setBirthLocation({ city: bd.city, latitude: bd.latitude, longitude: bd.longitude, timezone: bd.timezone });
+          setBirthLocation({
+            city: bd.city,
+            latitude: bd.latitude,
+            longitude: bd.longitude,
+            timezone: bd.timezone,
+          });
         }
       }
-    }).catch(() => {});
+      setBirthDataLoaded(true);
+    }).catch(() => setBirthDataLoaded(true));
     api.getBlockedUsers().then(setBlockedUsers).catch(() => {});
   }, [user]);
 
