@@ -38,14 +38,21 @@ function CalcNote({ calc }) {
 }
 
 // ─── Geometric Prism Fusion Signature ─────────────────────────────────────────
-function FusionSignature({ indices }) {
+const MODE_DIAMOND = {
+  closeness:  { color: '#E10098', beamA: '#E40303', beamB: '#E10098', beamC: '#FF5A00', glowMult: 1.6 },
+  friendship: { color: '#1E7FCB', beamA: '#1E7FCB', beamB: '#4ADE80', beamC: '#2E5BFF', glowMult: 1.0 },
+  build:      { color: '#FFD400', beamA: '#FFD400', beamB: '#2D9B2D', beamC: '#FF5A00', glowMult: 1.2 },
+};
+
+function FusionSignature({ indices, mode = 'closeness' }) {
   const at = indices?.attraction || 50;
   const st = indices?.stability || 50;
   const fr = indices?.friction || 50;
   const ch = indices?.charge || 40;
 
-  const diamondColor = fr > 60 ? '#FF5A00' : at > 70 ? COLOR_A : st > 65 ? '#4ADE80' : '#FAF8F4';
-  const glowR = 2 + (ch / 100) * 5;
+  const mc = MODE_DIAMOND[mode] || MODE_DIAMOND.closeness;
+  const diamondColor = mc.color;
+  const glowR = (2 + (ch / 100) * 4) * mc.glowMult;
 
   return (
     <svg viewBox="0 0 320 80" className="w-full" style={{ maxHeight: 80 }}>
