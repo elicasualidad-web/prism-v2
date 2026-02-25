@@ -2811,6 +2811,25 @@ async def invite_ghost(deck_id: str, member_id: str, user=Depends(get_current_us
                     "confidence": confidence,
                     "has_birth_time": has_time,
                 }
+                # Add pair_reading sections (same as compatibility endpoint)
+                try:
+                    PLANETS_LIST = ["Sun","Moon","Mars","Mercury","Jupiter","Venus","Saturn","Rahu","Ketu"]
+                    fa_forces = {p: fa["forces"].get(p, 50) for p in PLANETS_LIST}
+                    fb_forces = {p: fb["forces"].get(p, 50) for p in PLANETS_LIST}
+                    pr = _render_pair_reading(
+                        name_a=user.get("display_name", user.get("name", "")).split()[0],
+                        name_b=member.get("name", ""),
+                        forces_a=fa_forces, forces_b=fb_forces,
+                        attachment_a=att_a, attachment_b=att_b,
+                        loop_type=lt["type"],
+                        what_strengthens=[], what_weakens=[],
+                        honest_truth=honest, power_balance=pi,
+                        match_tagline=match_info.get("tagline", ""),
+                        variation=0,
+                    )
+                    full_report["pair_reading"] = pr
+                except Exception:
+                    full_report["pair_reading"] = None
 
                 # ─ Ghost's INDIVIDUAL reading ─
                 PLANET_HUMAN = {
