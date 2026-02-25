@@ -304,50 +304,10 @@ export default function SharedView() {
           </div>
         </div>
 
-        {/* Tab switcher */}
-        {r && ind && (
-          <div className="flex items-center gap-2 bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-1 mb-8 max-w-sm mx-auto">
-            <button onClick={() => setTab('individual')} className={`flex-1 py-2.5 rounded-xl text-xs font-medium transition-all ${effectiveTab === 'individual' ? 'bg-[#2D2A26] text-[#FAF8F4] shadow-sm' : 'text-[#5C5852]'}`}>Your Reading</button>
-            <button onClick={() => setTab('pair')} className={`flex-1 py-2.5 rounded-xl text-xs font-medium transition-all ${effectiveTab === 'pair' ? 'bg-[#2D2A26] text-[#FAF8F4] shadow-sm' : 'text-[#5C5852]'}`}>You × {data.inviter_name}</button>
-          </div>
-        )}
+        {/* Tab switcher removed — pair reading is the unified view */}
 
-        {/* INDIVIDUAL TAB */}
-        {effectiveTab === 'individual' && ind && (
-          <div className="space-y-4 animate-fade-in max-w-2xl mx-auto">
-            <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 text-center">
-              <p className="text-[9px] font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-3">Prism's reading of you</p>
-              <h2 className="text-2xl font-light text-[#2D2A26] mb-1">{data.ghost_name}</h2>
-              <p className="text-sm text-[#5C5852]">Based on your birth data, here's how you show up.</p>
-            </div>
-            {ind.top_forces?.length > 0 && (
-              <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-5">
-                <p className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882] mb-4">Strongest Signals</p>
-                <div className="space-y-3">
-                  {ind.top_forces.map(f => (
-                    <div key={f.planet} className="flex items-center gap-3">
-                      <div className="w-2 h-2 rounded-full flex-shrink-0" style={{ backgroundColor: f.color || '#2D2A26' }} />
-                      <div className="flex-1">
-                        <div className="flex items-center justify-between mb-0.5"><p className="text-xs font-medium text-[#2D2A26]">{f.label}</p><span className="text-[10px] font-mono text-[#5C5852]">{f.score}</span></div>
-                        <div className="h-1.5 bg-[#EAE5DD] rounded-full overflow-hidden"><div className="h-full rounded-full" style={{ width: `${f.score}%`, backgroundColor: f.color || '#2D2A26' }} /></div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-            {ind.attachment && (
-              <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-5">
-                <p className="text-[9px] font-mono uppercase tracking-wider text-[#6B3FA0] mb-2">How you bond</p>
-                <p className="text-sm font-medium text-[#2D2A26] mb-1">{ind.attachment.label}</p>
-                <p className="text-sm text-[#5C5852]">{ind.attachment.description}</p>
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* PAIR TAB — matches MatchDetail format */}
-        {(effectiveTab === 'pair' || !ind) && r && (
+        {/* PAIR READING — full view */}
+        {r && (
           <div className="animate-fade-in">
 
         {/* ── Hero: two profiles + FusionSignature ── */}
