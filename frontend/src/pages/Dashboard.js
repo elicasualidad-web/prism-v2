@@ -10,9 +10,9 @@ import { Compass, ChevronDown, ChevronUp, Brain, Heart, Link2, Zap, Moon, Target
 
 // ─── Mode config ──────────────────────────────────────────────────────────────
 const MODE_CONFIG = {
-  closeness:  { label: 'Closeness',  emoji: '❤️', color: '#E10098', icon: Heart,   desc: 'How you bond intimately' },
+  closeness:  { label: 'Closeness',  emoji: '❤️', color: '#E40303', icon: Heart,   desc: 'How you bond intimately' },
   friendship: { label: 'Friendship', emoji: '🤝', color: '#1E7FCB', icon: Users,   desc: 'How you show up as a friend' },
-  build:      { label: 'Build',      emoji: '🛠', color: '#FFD400', icon: Wrench,  desc: 'How you work and create' },
+  build:      { label: 'Build',      emoji: '🛠', color: '#2D9B2D', icon: Wrench,  desc: 'How you work and create' },
 };
 
 const MODE_FIELD_CONFIG = {
