@@ -840,24 +840,53 @@ export default function MatchDetail() {
               name={nameA} picture={user?.picture}
               dominant={myDominant} color={COLOR_A} align="left"
             />
-            {/* Fusion Signature (center) */}
-            <div className="space-y-4">
-              <FusionSignature indices={indices} mode={modeTab} />
-              {/* Match type badges */}
-              <div className="flex flex-wrap items-center justify-center gap-2">
-                <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#2D2A26] text-[#FAF8F4]">
-                  <ArchetypeSymbol type={matchTypeKey} color="#FAF8F4" size={13} />
-                  <span className="text-[10px] font-medium">{matchType}</span>
-                  <span className="text-[8px] text-[#FAF8F4]/40 font-mono uppercase">Primary</span>
+          {/* Fusion Signature (center) */}
+          <div className="space-y-5">
+            <FusionSignature indices={indices} mode={modeTab} />
+
+            {/* Dynamic type explanation card — replaces the badge */}
+            {matchType && (
+              <div className="rounded-2xl border border-[#EAE5DD] bg-[#FAF8F4] px-5 py-4 space-y-3">
+                {/* Match type name */}
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <ArchetypeSymbol type={matchTypeKey} size={14} />
+                    <p className="text-lg font-medium text-[#2D2A26]" style={{ fontFamily: "'Playfair Display', serif" }}>
+                      {matchType}
+                    </p>
+                  </div>
+                  <span className="text-[7px] font-mono uppercase tracking-widest text-[#8C8882] border border-[#EAE5DD] px-2 py-0.5 rounded-full">Primary</span>
                 </div>
-                {match.secondary_match_type && (
-                  <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[#EAE5DD] bg-[#FAF8F4]">
-                    <ArchetypeSymbol type={match.secondary_match_type} size={11} />
-                    <span className="text-[9px] text-[#5C5852]">{data.secondary_display || match.secondary_match_type}</span>
+
+                {/* Feels like */}
+                {matchInfo.feels_like && (
+                  <p className="text-sm text-[#5C5852] italic">{matchInfo.feels_like}</p>
+                )}
+
+                {/* Description */}
+                {matchInfo.description && (
+                  <p className="text-[11px] text-[#8C8882] leading-relaxed">{matchInfo.description}</p>
+                )}
+
+                {/* Ease / Growth / Stability meters */}
+                {matchInfo.meters && (
+                  <div className="grid grid-cols-3 gap-3 pt-1 border-t border-[#EAE5DD]">
+                    {Object.entries(matchInfo.meters).map(([k, v]) => (
+                      <div key={k}>
+                        <div className="flex items-center justify-between mb-1">
+                          <span className="text-[7px] font-mono uppercase text-[#8C8882]">{k}</span>
+                          <span className="text-[8px] font-mono text-[#5C5852]">{v}</span>
+                        </div>
+                        <div className="h-0.5 bg-[#EAE5DD] rounded-full overflow-hidden">
+                          <div className="h-full bg-[#2D2A26] rounded-full" style={{ width: `${v}%` }} />
+                        </div>
+                      </div>
+                    ))}
                   </div>
                 )}
               </div>
-            </div>
+            )}
+          </div>
             {/* Person B */}
             <PersonProfile
               name={nameB} picture={tu.picture}
