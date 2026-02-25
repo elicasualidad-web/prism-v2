@@ -829,8 +829,6 @@ export default function MatchDetail() {
                 })}
               </div>
             </div>
-
-            {/* 2. Geometry */}
             <FusionSignature indices={indices} mode={modeTab} />
 
             {/* 3. Signal bars — under geometry, above scores */}
