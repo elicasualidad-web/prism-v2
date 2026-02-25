@@ -577,13 +577,14 @@ async def update_birth_data(request: Request, user=Depends(get_current_user)):
         raise HTTPException(status_code=400, detail="Birth date required")
 
     # Re-encrypt and store
+    now_str = datetime.now(timezone.utc).isoformat()
     new_record = encrypt_birth_data({
         "user_id": uid, "birth_date": birth_date, "birth_time": birth_time,
         "timezone": timezone, "latitude": float(latitude or 0), "longitude": float(longitude or 0),
         "city": city, "encrypted": True,
-        "created_at": existing.get("created_at", datetime.now(timezone_utc := __import__('datetime', fromlist=['timezone']).timezone).utc.isoformat()),
+        "created_at": existing.get("created_at", now_str),
     })
-    new_record["updated_at"] = datetime.now(timezone.utc).isoformat()
+    new_record["updated_at"] = now_str
     await db.birth_data.update_one({"user_id": uid}, {"$set": new_record}, upsert=True)
 
     # Recompute chart + profile if date or time changed
