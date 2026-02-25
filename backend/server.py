@@ -585,7 +585,7 @@ async def update_birth_data(request: Request, user=Depends(get_current_user)):
     birth_date = body.get("birth_date", existing.get("birth_date", ""))
     birth_time = body.get("birth_time", existing.get("birth_time", "12:00"))
     city       = body.get("city", existing.get("city", ""))
-    timezone   = body.get("timezone", existing.get("timezone", "UTC"))
+    tz_str     = body.get("timezone", existing.get("timezone", "UTC"))  # renamed to avoid shadowing datetime.timezone
     latitude   = body.get("latitude", existing.get("latitude", 0))
     longitude  = body.get("longitude", existing.get("longitude", 0))
 
@@ -596,7 +596,7 @@ async def update_birth_data(request: Request, user=Depends(get_current_user)):
     now_str = datetime.now(timezone.utc).isoformat()
     new_record = encrypt_birth_data({
         "user_id": uid, "birth_date": birth_date, "birth_time": birth_time,
-        "timezone": timezone, "latitude": float(latitude or 0), "longitude": float(longitude or 0),
+        "timezone": tz_str, "latitude": float(latitude or 0), "longitude": float(longitude or 0),
         "city": city, "encrypted": True,
         "created_at": existing.get("created_at", now_str),
     })
@@ -607,7 +607,7 @@ async def update_birth_data(request: Request, user=Depends(get_current_user)):
     if birth_date != existing.get("birth_date") or birth_time != existing.get("birth_time") or \
        city != existing.get("city"):
         try:
-            profile = compute_full_profile(birth_date, birth_time, timezone, float(latitude or 0), float(longitude or 0))
+            profile = compute_full_profile(birth_date, birth_time, tz_str, float(latitude or 0), float(longitude or 0))
             await db.users.update_one({"user_id": uid}, {"$set": {
                 "structural_signature": profile["structural_signature"],
                 "pillars": profile["pillars"],
