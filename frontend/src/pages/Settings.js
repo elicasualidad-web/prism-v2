@@ -22,6 +22,14 @@ export default function Settings() {
   const [primaryMode, setPrimaryMode] = useState('intimacy');
   const [exposureLevel, setExposureLevel] = useState('dynamics');
   const [bio, setBio] = useState('');
+  const [currentCity, setCurrentCity] = useState('');
+  const [birthDate, setBirthDate] = useState('');
+  const [birthTime, setBirthTime] = useState('');
+  const [birthCity, setBirthCity] = useState('');
+  const [birthLocation, setBirthLocation] = useState(null); // {city, latitude, longitude, timezone}
+  const [showBirthPicker, setShowBirthPicker] = useState(false);
+  const [showCurrentCityPicker, setShowCurrentCityPicker] = useState(false);
+  const [savingBirth, setSavingBirth] = useState(false);
   const [interests, setInterests] = useState([]);
   const [newInterest, setNewInterest] = useState('');
   const [photos, setPhotos] = useState([]);
