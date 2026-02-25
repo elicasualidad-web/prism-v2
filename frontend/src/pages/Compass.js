@@ -84,6 +84,21 @@ export default function Compass() {
   const handleAddUser = async (userId) => { await api.addDeckMember(activeDeck, { user_id: userId, role: addRole }); setSearchQ(''); setSearchResults([]); setShowAdd(false); loadDeck(activeDeck); loadPhysics(activeDeck, lens); toast.success('Added'); };
   const handleAddGhost = async () => { if (!ghostName.trim()) return; await api.addDeckMember(activeDeck, { name: ghostName.trim(), birth_date: ghostBirth || null, birth_time: ghostTime || null, latitude: ghostLocation?.latitude || null, longitude: ghostLocation?.longitude || null, city: ghostLocation?.city || null, timezone: ghostLocation?.timezone || null, role: addRole }); setGhostName(''); setGhostBirth(''); setGhostTime(''); setGhostLocation(null); setShowAdd(false); loadDeck(activeDeck); loadPhysics(activeDeck, lens); toast.success('Ghost profile added'); };
   const handleRemove = async (mid) => { await api.removeDeckMember(activeDeck, mid); loadDeck(activeDeck); loadPhysics(activeDeck, lens); };
+  const handleDeleteDeck = async (deckId) => {
+    if (!window.confirm(`Delete this deck? This removes all members from the map.`)) return;
+    try {
+      await api.deleteDeck(deckId);
+      toast.success('Deck deleted');
+      const remaining = decks.filter(d => d.deck_id !== deckId);
+      setDecks(remaining);
+      if (activeDeck === deckId) {
+        setActiveDeck(remaining[0]?.deck_id || null);
+        setDeckData(null);
+        setPhysics(null);
+        setSelected([]);
+      }
+    } catch { toast.error('Failed to delete deck'); }
+  };
   const handleInviteGhost = async (memberId) => {
     try { const r = await api.inviteGhost(activeDeck, memberId); await navigator.clipboard.writeText(`${window.location.origin}/invite/${r.invite_id}`); toast.success('Invite link copied — send it to them'); }
     catch { toast.error('Failed to generate invite'); }
