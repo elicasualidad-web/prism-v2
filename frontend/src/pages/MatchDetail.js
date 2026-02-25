@@ -505,19 +505,62 @@ const MODE_FIELD_LABELS = {
   build:      { leadership_style: 'Leads as', structure_preference: 'Structure', collaboration_type: 'Collaborates', decision_speed: 'Decides', feedback_style: 'Feedback' },
 };
 
+// ─── Vedic index tooltip content per mode ─────────────────────────────────────
+const VEDIC_TOOLTIP = {
+  closeness: {
+    title: 'Intimacy Index',
+    what: 'Measures emotional bonding capacity, depth of connection, and relational warmth. How much two systems naturally attune to each other at close range.',
+    planets: 'Venus (bonding & attraction) · Moon (emotional attunement) · Mars (activation & desire)',
+    reads: 'High = natural depth and pull. Low = surface-level connection. Gap between two = pacing mismatch in how quickly each opens.',
+  },
+  friendship: {
+    title: 'Friendship Index',
+    what: 'Measures social harmony, shared values alignment, and ease of platonic connection. How naturally two people move through the same social field.',
+    planets: 'Jupiter (shared meaning & expansion) · Mercury (communication resonance) · Sun (directional alignment)',
+    reads: 'High = frictionless social rhythm. Low = different social pacing. Gap = requires calibration, not incompatibility.',
+  },
+  build: {
+    title: 'Collaboration Index',
+    what: 'Measures structural alignment, execution compatibility, and shared work orientation. How well two systems build toward something together.',
+    planets: 'Saturn (structure & discipline) · Mercury (precision & clarity) · Mars (execution drive & pace)',
+    reads: 'High = strong co-creation potential. Low = different working styles. Gap = authority friction or pace mismatch.',
+  },
+};
+
 function ModeProfilePanel({ name, modeData, pillarScore, color, align = 'left', modeColor, isMe }) {
   const m = modeData || {};
   const fields = Object.entries(MODE_FIELD_LABELS[m.mode_type || 'friendship'] || {});
   const filledFields = fields.filter(([k]) => m[k]);
   const isRight = align === 'right';
+  const tip = VEDIC_TOOLTIP[m.mode_type] || VEDIC_TOOLTIP.friendship;
 
   return (
     <div className={`flex flex-col gap-4 ${isRight ? 'items-end text-right' : 'items-start'}`}>
 
-      {/* Vedic score */}
+      {/* Vedic score + hover tooltip */}
       <div className="w-full">
         <div className="flex items-center justify-between mb-1">
-          <span className="text-[8px] font-mono text-[#8C8882] uppercase">Vedic Index</span>
+          {/* Hoverable label */}
+          <div className="relative group cursor-help">
+            <span className="text-[8px] font-mono text-[#8C8882] uppercase border-b border-dotted border-[#8C8882]/50">
+              Vedic Index
+            </span>
+            {/* Tooltip panel */}
+            <div className={`absolute bottom-full mb-2 z-50 w-72 bg-[#2D2A26] text-[#FAF8F4] rounded-2xl px-4 py-4
+              opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity duration-200 shadow-2xl
+              ${isRight ? 'right-0' : 'left-0'}`}>
+              <p className="text-[8px] font-mono uppercase tracking-[0.3em] mb-2" style={{ color: modeColor }}>{tip.title}</p>
+              <p className="text-[10px] text-[#FAF8F4]/75 leading-relaxed mb-3">{tip.what}</p>
+              <div className="border-t border-[#FAF8F4]/10 pt-3 mb-2">
+                <p className="text-[7px] font-mono uppercase tracking-wider text-[#FAF8F4]/40 mb-1">Computed from</p>
+                <p className="text-[9px] text-[#FAF8F4]/65 leading-relaxed">{tip.planets}</p>
+              </div>
+              <div className="border-t border-[#FAF8F4]/10 pt-3">
+                <p className="text-[7px] font-mono uppercase tracking-wider text-[#FAF8F4]/40 mb-1">How to read it</p>
+                <p className="text-[9px] text-[#FAF8F4]/65 leading-relaxed italic">{tip.reads}</p>
+              </div>
+            </div>
+          </div>
           <span className="text-sm font-mono" style={{ color }}>{Math.round(pillarScore || 0)}</span>
         </div>
         <div className="h-1 bg-[#EAE5DD] rounded-full overflow-hidden">
