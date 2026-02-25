@@ -55,7 +55,7 @@ function FusionSignature({ indices, mode = 'closeness' }) {
   const glowR = (2 + (ch / 100) * 4) * mc.glowMult;
 
   return (
-    <svg viewBox="0 0 320 64" className="w-full" style={{ maxHeight: 64 }}>
+    <svg viewBox="-4 -4 328 88" className="w-full" style={{ maxHeight: 84 }}>
       <defs>
         <filter id="prism-glow">
           <feGaussianBlur stdDeviation={glowR} result="blur" />
