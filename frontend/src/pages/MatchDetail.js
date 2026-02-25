@@ -713,7 +713,7 @@ export default function MatchDetail() {
             />
             {/* Fusion Signature (center) */}
             <div className="space-y-4">
-              <FusionSignature indices={indices} />
+              <FusionSignature indices={indices} mode={modeTab} />
               {/* Match type badges */}
               <div className="flex flex-wrap items-center justify-center gap-2">
                 <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#2D2A26] text-[#FAF8F4]">
