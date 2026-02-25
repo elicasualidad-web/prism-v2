@@ -958,13 +958,6 @@ export default function MatchDetail() {
           pairReading={pairReading}
         />
 
-        {/* ── Signal Strip ── */}
-        <SignalStrip
-          indices={indices} matchType={matchType} matchTypeKey={matchTypeKey}
-          loopType={loopType} stressMode={stressMode} onStressToggle={() => setStressMode(!stressMode)}
-          mode={modeTab}
-        />
-
         {/* ── Tab Switcher ── */}
         <div className="flex items-center gap-1 pb-4 border-b border-[#EAE5DD] mb-2">
           {[{ id: 'reading', label: 'Pair Reading' }, { id: 'indices', label: 'Planetary Forces' }].map(tab => (
