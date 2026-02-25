@@ -900,10 +900,11 @@ export default function MatchDetail() {
           {/* Center: signal bars + geometry + dynamic card */}
           <div>
 
-            {/* Signal bars — ABOVE geometry */}
+            {/* Signal bars with hover tooltips */}
             {(() => {
               const meta = MODE_META[modeTab];
               const signals = MODE_SIGNALS[modeTab] || MODE_SIGNALS.closeness;
+              const descs = SIGNAL_DESCRIPTIONS[modeTab] || {};
               return (
                 <div className="mb-4 rounded-2xl border px-4 py-3 bg-[#FAF8F4] transition-all duration-500"
                   style={{ borderColor: meta.color + '35' }}>
@@ -912,17 +913,31 @@ export default function MatchDetail() {
                     {meta.label} Signal
                   </p>
                   <div className="grid grid-cols-5 gap-2">
-                    {signals.map(b => (
-                      <div key={b.key}>
-                        <div className="flex items-center justify-between mb-1">
-                          <span className="text-[7px] font-mono text-[#8C8882] leading-tight">{b.label}</span>
-                          <span className="text-[8px] font-mono text-[#2D2A26]">{Math.round(indices?.[b.key] || 0)}</span>
+                    {signals.map(b => {
+                      const desc = descs[b.key] || {};
+                      return (
+                        <div key={b.key} className="relative group cursor-help">
+                          <div className="flex items-center justify-between mb-1">
+                            <span className="text-[7px] font-mono text-[#8C8882] leading-tight border-b border-dotted border-[#8C8882]/40">{b.label}</span>
+                            <span className="text-[8px] font-mono text-[#2D2A26]">{Math.round(indices?.[b.key] || 0)}</span>
+                          </div>
+                          <div className="h-1 bg-[#EAE5DD] rounded-full overflow-hidden">
+                            <div className="h-full rounded-full" style={{ width: `${indices?.[b.key] || 0}%`, backgroundColor: b.color }} />
+                          </div>
+                          {/* Tooltip */}
+                          {desc.what && (
+                            <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-50 w-52
+                              bg-[#2D2A26] text-[#FAF8F4] rounded-xl px-3 py-2.5
+                              opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity duration-200 shadow-xl">
+                              <p className="text-[8px] font-mono uppercase tracking-wider mb-1" style={{ color: b.color }}>{b.label}</p>
+                              <p className="text-[9px] text-[#FAF8F4]/75 leading-relaxed mb-2">{desc.what}</p>
+                              <p className="text-[7px] font-mono text-[#FAF8F4]/40 uppercase tracking-wider mb-0.5">Vedic lens</p>
+                              <p className="text-[8px] text-[#FAF8F4]/60">{desc.planets}</p>
+                            </div>
+                          )}
                         </div>
-                        <div className="h-1 bg-[#EAE5DD] rounded-full overflow-hidden">
-                          <div className="h-full rounded-full" style={{ width: `${indices?.[b.key] || 0}%`, backgroundColor: b.color }} />
-                        </div>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 </div>
               );
