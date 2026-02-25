@@ -92,7 +92,7 @@ function ChipSV({ text, color = '#2D2A26' }) {
 }
 
 function PairSectionSV({ section, index }) {
-  const [open, setOpen] = useState(index < 2);
+  const [open, setOpen] = useState(true); // all sections open by default on invite
   const accent = SECTION_ACCENT_SV[section.id] || '#2D2A26';
   const COLOR_A_SV = '#8B5CF6', COLOR_B_SV = '#F59E0B';
 
