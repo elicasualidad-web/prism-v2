@@ -95,21 +95,71 @@ function FusionSignature({ indices, mode = 'closeness' }) {
   );
 }
 
-// ─── Person Profile (hero side column) ────────────────────────────────────────
-function PersonProfile({ name, picture, dominant, color, align = 'left' }) {
+// ─── Sign names ───────────────────────────────────────────────────────────────
+const SIGN_NAMES = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+const getSign = (planets, name) => { const p = planets?.find(x => x.name === name); return p !== undefined ? (SIGN_NAMES[p.sign] || '') : ''; };
+
+// ─── Person Profile (hero) — matches screenshot style ─────────────────────────
+function PersonProfile({ name, picture, planets, lagna, birthDisplay, color, align = 'left' }) {
   const isRight = align === 'right';
+  const sunSign  = getSign(planets, 'Sun');
+  const moonSign = getSign(planets, 'Moon');
+  const risingSign = lagna !== undefined ? (SIGN_NAMES[lagna] || '') : '';
+  const city = birthDisplay?.city || '';
+  const birthDate = birthDisplay?.date || '';
+  const birthTime = birthDisplay?.time || '';
+
+  const zodiacCols = [
+    sunSign  && { val: sunSign,   label: 'Sun' },
+    moonSign && { val: moonSign,  label: 'Moon' },
+    risingSign && { val: risingSign, label: 'Rising' },
+    !risingSign && city && { val: city, label: 'Location' },
+  ].filter(Boolean).slice(0, 3);
+
   return (
-    <div className={`flex flex-col ${isRight ? 'items-end text-right' : 'items-start'} gap-3`}>
-      <div className="w-14 h-14 rounded-2xl overflow-hidden border-2 flex-shrink-0"
-        style={{ borderColor: color + '60', background: color + '15' }}>
+    <div className={`flex ${isRight ? 'flex-row-reverse' : 'flex-row'} items-start gap-5`}>
+      {/* Rounded-rectangle avatar */}
+      <div className="flex-shrink-0 w-[72px] h-[88px] rounded-[18px] overflow-hidden"
+        style={{ background: color + '18', border: `1.5px solid ${color}30` }}>
         {picture
           ? <img src={picture} alt="" className="w-full h-full object-cover" />
-          : <div className="w-full h-full flex items-center justify-center text-lg font-semibold" style={{ color }}>{name?.charAt(0)}</div>}
+          : <div className="w-full h-full flex items-center justify-center text-3xl font-light" style={{ color: color + '80' }}>
+              {name?.charAt(0)}
+            </div>}
       </div>
-      <div>
-        <p className="text-base font-medium text-[#2D2A26]" style={{ fontFamily: "'Playfair Display', serif" }}>{name?.split(' ')[0]}</p>
-        {dominant && (
-          <p className="text-[9px] font-mono mt-0.5" style={{ color: color + 'AA' }}>{dominant}</p>
+
+      {/* Info stack */}
+      <div className={isRight ? 'text-right' : ''}>
+        {/* Full name — large serif */}
+        <h2 className="text-3xl md:text-4xl font-light text-[#2D2A26] leading-none mb-3"
+          style={{ fontFamily: "'Playfair Display', serif" }}>
+          {name}
+        </h2>
+
+        {/* Zodiac grid */}
+        {zodiacCols.length > 0 && (
+          <div className={`flex gap-6 mb-2 ${isRight ? 'justify-end' : ''}`}>
+            {zodiacCols.map(col => (
+              <div key={col.label} className={isRight ? 'text-right' : ''}>
+                <p className="text-base text-[#2D2A26]">{col.val}</p>
+                <p className="text-sm text-[#8C8882]">{col.label}</p>
+              </div>
+            ))}
+            {city && risingSign && (
+              <div className={isRight ? 'text-right' : ''}>
+                <p className="text-base text-[#2D2A26]">{city}</p>
+                <p className="text-sm text-[#8C8882]">Location</p>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Birth date + time */}
+        {(birthDate || birthTime) && (
+          <div className={`flex gap-3 text-[10px] font-mono text-[#8C8882] ${isRight ? 'justify-end' : ''}`}>
+            {birthDate && <span>{(() => { try { return new Date(birthDate + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); } catch { return birthDate; } })()}</span>}
+            {birthTime && <span>{birthTime}</span>}
+          </div>
         )}
       </div>
     </div>
