@@ -65,9 +65,9 @@ function FusionSignatureSV({ indices, mode = 'closeness' }) {
           <stop offset="100%" stopColor={diamondColor} stopOpacity="0" />
         </radialGradient>
       </defs>
-      <line x1="10" y1="40" x2="310" y2="40" stroke="#E40303" strokeWidth={0.8 + at / 120} strokeOpacity="0.35" />
-      <line x1="10" y1="22" x2="310" y2="58" stroke="#4ADE80" strokeWidth={0.6 + st / 130} strokeOpacity="0.25" />
-      <line x1="10" y1="58" x2="310" y2="22" stroke="#FF5A00" strokeWidth={0.6 + fr / 130} strokeOpacity="0.25" />
+      <line x1="10" y1="40" x2="310" y2="40" stroke={mc.beamA} strokeWidth={0.8 + at / 120} strokeOpacity="0.35" />
+      <line x1="10" y1="22" x2="310" y2="58" stroke={mc.beamB} strokeWidth={0.6 + st / 130} strokeOpacity="0.25" />
+      <line x1="10" y1="58" x2="310" y2="22" stroke={mc.beamC} strokeWidth={0.6 + fr / 130} strokeOpacity="0.25" />
       <path d="M0,0 L135,40 L0,80 Z" fill="#8B5CF620" stroke="#8B5CF6" strokeWidth="1.5" strokeOpacity="0.55" strokeLinejoin="round" />
       <path d="M320,0 L185,40 L320,80 Z" fill="#F59E0B20" stroke="#F59E0B" strokeWidth="1.5" strokeOpacity="0.55" strokeLinejoin="round" />
       <path d="M135,40 L160,16 L185,40 L160,64 Z" fill="url(#sv-dia)" stroke={diamondColor} strokeWidth="1.8" filter="url(#sv-glow)" strokeLinejoin="round" />
