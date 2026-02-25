@@ -327,14 +327,51 @@ export default function SharedView() {
         {(effectiveTab === 'pair' || !ind) && r && (
           <div className="animate-fade-in">
 
-            {/* ── Hero: two profiles + FusionSignature ── */}
+        {/* ── Hero: two profiles + FusionSignature ── */}
+        {(() => {
+          const pureMech = pairReading?.sections?.find(s => s.id === 'pure_mechanics');
+          const coreMech = pairReading?.sections?.find(s => s.id === 'core_mechanics');
+          const personA = pureMech?.person_a;
+          const personB = pureMech?.person_b;
+          const traitsA = coreMech?.person_a?.traits || [];
+          const traitsB = coreMech?.person_b?.traits || [];
+          return (
             <div className="grid grid-cols-[1fr_1.6fr_1fr] gap-8 items-start mb-6">
-              {/* Left: inviter */}
-              <div className="flex flex-col items-start gap-2">
-                <div className="w-12 h-14 rounded-[14px] overflow-hidden border border-[#8B5CF6]/30 bg-[#8B5CF6]/10 flex-shrink-0">
-                  {data.inviter_picture ? <img src={data.inviter_picture} alt="" className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center text-lg font-light text-[#8B5CF6]/70">{data.inviter_name?.charAt(0)}</div>}
+              {/* Left: inviter + characteristics */}
+              <div className="flex flex-col gap-3">
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-14 rounded-[14px] overflow-hidden border border-[#8B5CF6]/30 bg-[#8B5CF6]/10 flex-shrink-0">
+                    {data.inviter_picture ? <img src={data.inviter_picture} alt="" className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center text-lg font-light text-[#8B5CF6]/70">{data.inviter_name?.charAt(0)}</div>}
+                  </div>
+                  <div>
+                    <p className="text-xl font-light text-[#2D2A26]" style={{ fontFamily: "'Playfair Display', serif" }}>{data.inviter_name}</p>
+                    {personA?.dominant && <p className="text-[9px] font-mono text-[#8B5CF6]/80 mt-0.5">{personA.dominant}</p>}
+                  </div>
                 </div>
-                <p className="text-xl font-light text-[#2D2A26]" style={{ fontFamily: "'Playfair Display', serif" }}>{data.inviter_name}</p>
+                {/* Stabilizes through */}
+                {personA?.stabilizes?.length > 0 && (
+                  <div className="space-y-1.5">
+                    <p className="text-[7px] font-mono uppercase tracking-[0.25em] text-[#8C8882]">Characteristics</p>
+                    {personA.stabilizes.slice(0, 4).map((s, i) => (
+                      <div key={i} className="flex items-start gap-1.5">
+                        <span className="w-1 h-1 rounded-full bg-[#8B5CF6]/40 mt-1.5 flex-shrink-0" />
+                        <p className="text-[11px] text-[#5C5852] leading-snug">{s}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                {/* Behavioral patterns */}
+                {traitsA.length > 0 && (
+                  <div className="space-y-1.5">
+                    <p className="text-[7px] font-mono uppercase tracking-[0.25em] text-[#8C8882]">Patterns</p>
+                    {traitsA.slice(0, 3).map((t, i) => (
+                      <div key={i} className="flex items-start gap-1.5">
+                        <span className="w-1 h-1 rounded-full bg-[#8B5CF6]/25 mt-1.5 flex-shrink-0" />
+                        <p className="text-[11px] text-[#8C8882] leading-snug">{t}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
 
               {/* Center: geometry + signals + dynamic card */}
