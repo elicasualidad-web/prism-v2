@@ -829,8 +829,8 @@ export default function MatchDetail() {
           <div>
             <FusionSignature indices={indices} mode={modeTab} />
 
-            {/* Mode toggle — between signature and dynamic card */}
-            <div className="mt-6 flex justify-center">
+            {/* Mode toggle — separated from SVG */}
+            <div className="mt-10 flex justify-center">
               <div className="inline-flex rounded-xl border border-[#EAE5DD] overflow-hidden bg-[#FAF8F4] p-0.5 gap-0.5">
                 {Object.entries(MODE_META).map(([mode, c]) => (
                   <button key={mode} onClick={() => setModeTab(mode)}
