@@ -581,15 +581,15 @@ function ModeProfilePanel({ name, modeData, pillarScore, color, align = 'left', 
   return (
     <div className={`flex flex-col gap-4 ${isRight ? 'items-end text-right' : 'items-start'}`}>
 
-      {/* Vedic score + hover tooltip */}
+      {/* Vedic score + hover tooltip — label text only is hoverable */}
       <div className="w-full">
         <div className="flex items-center justify-between mb-1">
-          {/* Hoverable label */}
-          <div className="relative group cursor-help">
+          {/* Only the label text triggers the tooltip */}
+          <div className="relative group inline-block cursor-help">
             <span className="text-[8px] font-mono text-[#8C8882] uppercase border-b border-dotted border-[#8C8882]/50">
-              {tip.title}
+              Planetary forces
             </span>
-            {/* Tooltip panel */}
+            {/* Tooltip */}
             <div className={`absolute bottom-full mb-2 z-50 w-72 bg-[#2D2A26] text-[#FAF8F4] rounded-2xl px-4 py-4
               opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity duration-200 shadow-2xl
               ${isRight ? 'right-0' : 'left-0'}`}>
