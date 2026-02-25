@@ -2977,7 +2977,7 @@ async def migrate_invites_pair_reading(request: Request):
     return {"updated": updated, "skipped": skipped, "errors": errors}
 
 
-
+@api_router.get("/invite/{invite_id}")
 async def get_invite(invite_id: str, lang: str = "en"):
     """Public endpoint — no auth. Returns invite data for the claim page."""
     invite = await db.invites.find_one({"invite_id": invite_id}, {"_id": 0})
