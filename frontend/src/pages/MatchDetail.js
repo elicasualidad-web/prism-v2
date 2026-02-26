@@ -44,7 +44,7 @@ const MODE_DIAMOND = {
   build:      { color: '#2D9B2D', beamA: '#2D9B2D', beamB: '#FFD400', beamC: '#00C2D1', glowMult: 1.2 },
 };
 
-function FusionSignature({ indices, mode = 'closeness' }) {
+function FusionSignature({ indices, mode = 'closeness', emptyA = false, emptyB = false }) {
   const at = indices?.attraction || 50;
   const st = indices?.stability || 50;
   const fr = indices?.friction || 50;
