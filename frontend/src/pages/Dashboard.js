@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { api } from '../lib/api';
@@ -6,7 +6,31 @@ import { useI18n } from '../contexts/I18nContext';
 import Navigation from '../components/Navigation';
 import PrismCard from '../components/PrismCard';
 import ArchetypeSymbol from '../components/ArchetypeSymbol';
-import { Compass, ChevronDown, ChevronUp, Brain, Heart, Link2, Zap, Moon, Target, Users, Briefcase, Activity, AlertTriangle, Star, Plus, Minus, Pencil, Check, X, Lock, Wrench, MapPin, Calendar, Clock } from 'lucide-react';
+import { Compass, ChevronDown, ChevronUp, Brain, Heart, Link2, Zap, Moon, Target, Users, Briefcase, Activity, AlertTriangle, Star, Plus, Minus, Pencil, Check, X, Lock, Wrench, MapPin, Calendar, Clock, Camera, ImagePlus } from 'lucide-react';
+
+const MODE_PHOTO_RULES = {
+  closeness:  { label: 'Portrait only',             allowed: ['Self portrait', 'Self full body', 'Lifestyle self'], blocked: ['Group shots', 'Objects only', 'Memes'] },
+  friendship: { label: 'People + moments + things', allowed: ['With friends', 'Group moments', 'Hobbies + pets'], blocked: [] },
+  build:      { label: 'Work + proof + tools',      allowed: ['Work setup', 'Projects + tools', 'Portfolio shots'], blocked: [] },
+};
+
+async function compressPhoto(file) {
+  return new Promise((resolve) => {
+    const img = new window.Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      const maxW = 800;
+      let w = img.width, h = img.height;
+      if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+      const canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      resolve(canvas.toDataURL('image/jpeg', 0.80));
+      URL.revokeObjectURL(url);
+    };
+    img.src = url;
+  });
+}
 
 // ─── Mode config ──────────────────────────────────────────────────────────────
 const MODE_CONFIG = {
