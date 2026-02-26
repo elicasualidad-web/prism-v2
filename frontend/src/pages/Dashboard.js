@@ -292,6 +292,41 @@ function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onAct
                 )}
               </div>
             ))}
+
+            {/* Photo upload section */}
+            <div>
+              <div className="flex items-center justify-between mb-1.5">
+                <label className="text-[8px] font-mono uppercase tracking-wider text-[#8C8882]">
+                  Photos · {photoRules.label}
+                </label>
+                <span className="text-[8px] text-[#8C8882]">{(editForm.photos || m.photos || []).length}/3</span>
+              </div>
+              {/* Allowed types */}
+              <div className="flex flex-wrap gap-1 mb-2">
+                {photoRules.allowed.map(a => <span key={a} className="text-[8px] text-[#2D9B2D] bg-[#2D9B2D]/8 px-1.5 py-0.5 rounded">✓ {a}</span>)}
+                {photoRules.blocked.map(b => <span key={b} className="text-[8px] text-[#E40303]/60 bg-[#E40303]/5 px-1.5 py-0.5 rounded">✕ {b}</span>)}
+              </div>
+              {/* Photo grid */}
+              <div className="flex gap-2">
+                {(editForm.photos || m.photos || []).map((photo, i) => (
+                  <div key={i} className="relative w-16 h-16 rounded-xl overflow-hidden group">
+                    <img src={photo} alt="" className="w-full h-full object-cover" />
+                    <button onClick={() => handleRemovePhoto(i)}
+                      className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+                      <X className="w-4 h-4 text-white" strokeWidth={2.5} />
+                    </button>
+                  </div>
+                ))}
+                {(editForm.photos || m.photos || []).length < 3 && (
+                  <button onClick={() => photoInputRef.current?.click()} disabled={uploadingPhoto}
+                    className="w-16 h-16 rounded-xl border-2 border-dashed border-[#EAE5DD] flex items-center justify-center text-[#8C8882] hover:border-[#2D2A26]/30 transition-colors flex-shrink-0">
+                    {uploadingPhoto ? <div className="w-3 h-3 border-2 border-[#2D2A26] border-t-transparent rounded-full animate-spin" /> : <Camera className="w-4 h-4" strokeWidth={1.5} />}
+                  </button>
+                )}
+                <input ref={photoInputRef} type="file" accept="image/*" className="hidden" onChange={handleAddPhoto} />
+              </div>
+            </div>
+
             <div className="flex gap-2 pt-1">
               <button onClick={saveEdit} disabled={saving}
                 className="flex-1 py-2 rounded-xl bg-[#2D2A26] text-[#FAF8F4] text-xs font-medium hover:bg-[#2D2A26]/90 transition-colors disabled:opacity-60">
