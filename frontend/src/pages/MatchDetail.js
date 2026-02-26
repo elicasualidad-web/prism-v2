@@ -727,27 +727,13 @@ function ModeProfilePanel({ name, picture, modeData, pillarScore, color, align =
         <div className="w-full border-2 border-dashed rounded-xl p-4 text-center transition-all"
           style={{ borderColor: modeColor + '40', background: modeColor + '05' }}>
           <p className="text-xs font-medium text-[#2D2A26] mb-1">Your {m.mode_type} profile is empty</p>
-          <p className="text-[10px] text-[#8C8882] mb-3 leading-relaxed">
-            Adding it changes what they see about how you show up here.
-          </p>
-          <a href="/dashboard" className="text-[9px] font-mono underline" style={{ color: modeColor }}>
-            Complete this profile →
-          </a>
+          <p className="text-[10px] text-[#8C8882] mb-3 leading-relaxed">Adding it changes what they see.</p>
+          <a href="/dashboard" className="text-[9px] font-mono underline" style={{ color: modeColor }}>Complete this profile →</a>
         </div>
       ) : (
-        <div className="w-full space-y-2">
-          <div className="opacity-40 space-y-1.5">
-            <div className="h-2 rounded-full bg-[#EAE5DD] w-full" />
-            <div className="h-2 rounded-full bg-[#EAE5DD] w-4/5" />
-            <div className="h-2 rounded-full bg-[#EAE5DD] w-3/5" />
-          </div>
-          <p className="text-[10px] font-mono italic" style={{ color: modeColor + '80' }}>
-            This star is unclaimed in {m.mode_type || 'this mode'}.
-          </p>
-          <a href="/compass" className="text-[9px] font-mono underline" style={{ color: modeColor }}>
-            Invite them to complete it →
-          </a>
-        </div>
+        <p className="text-sm text-[#8C8882] italic">
+          {name?.split(' ')[0]}'s {m.mode_type} profile not yet filled.
+        </p>
       )}
 
       {/* Mode field chips */}
