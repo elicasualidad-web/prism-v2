@@ -3490,7 +3490,10 @@ async def update_profile_mode(mode_type: str, request: Request, user=Depends(get
         raise HTTPException(status_code=400, detail="Invalid mode type")
     body = await request.json()
     allowed = MODE_FIELDS.get(mode_type, [])
-    clean = {k: v for k, v in body.items() if k in allowed and isinstance(v, str)}
+    clean = {k: v for k, v in body.items() if k in allowed and (isinstance(v, (str, list)))}
+    # Validate photos — must be list of strings
+    if 'photos' in clean and not isinstance(clean['photos'], list):
+        clean.pop('photos')
     if not clean:
         return {"status": "no-op"}
     await db.profile_modes.update_one(
