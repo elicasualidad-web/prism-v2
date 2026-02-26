@@ -662,15 +662,30 @@ const VEDIC_TOOLTIP = {
   },
 };
 
-function ModeProfilePanel({ name, picture, modeData, pillarScore, color, align = 'left', modeColor, isMe }) {
+function ModeProfilePanel({ name, picture, modeData, pillarScore, color, align = 'left', modeColor, isMe, modeTab = 'closeness' }) {
   const m = modeData || {};
   const fields = Object.entries(MODE_FIELD_LABELS[m.mode_type || 'friendship'] || {});
   const filledFields = fields.filter(([k]) => m[k]);
   const isRight = align === 'right';
   const tip = VEDIC_TOOLTIP[m.mode_type] || VEDIC_TOOLTIP.friendship;
+  const broadcast = MODE_BROADCAST[modeTab] || {};
+  const broadcastLabel = isMe ? broadcast.self : broadcast.other;
+  const modePhotos = m.photos || [];
 
   return (
     <div className={`flex flex-col gap-3 ${isRight ? 'items-end text-right' : 'items-start'}`}>
+
+      {/* Broadcast tag */}
+      {broadcastLabel && (
+        <p className="text-[8px] font-mono uppercase tracking-[0.25em]" style={{ color: modeColor + '90' }}>
+          {broadcastLabel}
+        </p>
+      )}
+
+      {/* Photo fan */}
+      {modePhotos.length > 0 && (
+        <PhotoFan photos={modePhotos} color={color} side={isRight ? 'right' : 'left'} label="" />
+      )}
 
       {/* Vedic score + hover tooltip — label text only is hoverable */}
       <div className="w-full">
