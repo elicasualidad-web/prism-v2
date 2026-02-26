@@ -461,7 +461,7 @@ function PairSection({ section, index, stateMode = 'baseline', nameA, nameB }) {
                 <div className="space-y-2 md:text-right">
                   <p className="text-[8px] font-mono text-[#8C8882] leading-relaxed">{section.b_perceives_a?.label}</p>
                   <div className="flex flex-wrap gap-1.5 md:justify-end">
-                    {section.b_perceives_a?.items?.map((t, i) => <Chip key={i} text={t} color={stressMode ? '#FF8C00' : COLOR_B} />)}
+                    {section.b_perceives_a?.items?.map((t, i) => <Chip key={i} text={t} color={stateMode === 'conflict' ? '#FF8C00' : stateMode === 'activated' ? '#F59E0B' : COLOR_B} />)}
                   </div>
                 </div>
               }
