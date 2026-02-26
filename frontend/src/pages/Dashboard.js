@@ -70,13 +70,15 @@ function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onAct
   const [tab, setTab] = useState('friendship');
   const [modesData, setModesData] = useState(null);
   const [birthDisplay, setBirthDisplay] = useState({});
-  const [editing, setEditing] = useState(null); // mode being edited
+  const [editing, setEditing] = useState(null);
   const [editForm, setEditForm] = useState({});
   const [activating, setActivating] = useState(false);
   const [saving, setSaving] = useState(false);
   const [editingBio, setEditingBio] = useState(false);
   const [bio, setBio] = useState(profile?.bio || '');
   const [localActiveMode, setLocalActiveMode] = useState(user?.active_mode || 'friendship');
+  const [uploadingPhoto, setUploadingPhoto] = useState(false);
+  const photoInputRef = useRef(null);
 
   useEffect(() => {
     api.getProfileModes().then(d => {
