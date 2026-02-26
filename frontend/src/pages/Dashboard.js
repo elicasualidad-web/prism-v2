@@ -113,6 +113,8 @@ function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onAct
     const currentPhotos = editForm.photos || m.photos || [];
     setEditForm(prev => ({ ...prev, photos: currentPhotos.filter((_, i) => i !== idx) }));
   };
+
+  const saveEdit = async () => {
     setSaving(true);
     try {
       await api.updateProfileMode(editing, editForm);
