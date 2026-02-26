@@ -126,6 +126,42 @@ const STATE_CTA = {
     fr > 70 ? 'Tension is elevated. Don\'t resolve it too quickly — let it be felt first.' :
     'Something got triggered. Slow down before responding.',
 };
+// ─── Mode broadcast tags ──────────────────────────────────────────────────────
+const MODE_BROADCAST = {
+  closeness:  { self: "What I'm like up close", other: "What they're like up close" },
+  friendship: { self: 'How I hang',             other: 'How they hang' },
+  build:      { self: 'How I build',            other: 'How they build' },
+};
+
+// ─── Photo Fan ────────────────────────────────────────────────────────────────
+function PhotoFan({ photos = [], color, side = 'left', label }) {
+  if (!photos.length) return (
+    <div className="flex flex-col gap-1">
+      <p className="text-[8px] font-mono" style={{ color: color + '80' }}>{label}</p>
+      <div className="w-14 h-14 rounded-xl border-2 border-dashed flex items-center justify-center opacity-30"
+        style={{ borderColor: color + '50' }}>
+        <span className="text-xl opacity-50" style={{ color }}>○</span>
+      </div>
+    </div>
+  );
+  const rots = side === 'left' ? [-8, -2, 4] : [8, 2, -4];
+  const txs  = side === 'left' ? [-6, -2, 2] : [6, 2, -2];
+  return (
+    <div className="flex flex-col gap-1.5">
+      <p className="text-[8px] font-mono" style={{ color: color + 'CC' }}>{label}</p>
+      <div className="relative" style={{ width: 56, height: 56 }}>
+        {photos.slice(0, 3).map((photo, i) => (
+          <div key={i} className="absolute inset-0"
+            style={{ transform: `rotate(${rots[i]}deg) translateX(${txs[i]}px)`, zIndex: i + 1, transition: `all 0.5s ease ${i * 0.1}s` }}>
+            <img src={photo} alt="" className="w-14 h-14 rounded-xl object-cover shadow-sm"
+              style={{ border: `2px solid ${color}50` }} />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 const SIGN_NAMES = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
 const getSign = (planets, name) => { const p = planets?.find(x => x.name === name); return p !== undefined ? (SIGN_NAMES[p.sign] || '') : ''; };
 
