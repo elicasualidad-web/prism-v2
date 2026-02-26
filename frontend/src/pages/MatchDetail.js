@@ -732,20 +732,20 @@ function ModeProfilePanel({ name, picture, modeData, pillarScore, color, align =
             Complete this profile →
           </a>
         </div>
-      ) : (
-        /* Silhouette placeholder — structured, not dead text */
-        <div className="w-full space-y-2 opacity-50">
-          <div className="h-2 rounded-full bg-[#EAE5DD] w-full" />
-          <div className="h-2 rounded-full bg-[#EAE5DD] w-4/5" />
-          <div className="h-2 rounded-full bg-[#EAE5DD] w-3/5" />
-          <div className={`flex gap-1.5 mt-2 flex-wrap ${isRight ? 'justify-end' : ''}`}>
-            {[72, 56, 84].map((w, i) => (
-              <div key={i} className="h-5 rounded-full bg-[#EAE5DD]" style={{ width: w }} />
-            ))}
+      ) : !isMe ? (
+        /* Upgraded empty state — "this star is unclaimed" */
+        <div className="w-full space-y-2">
+          <div className="opacity-40 space-y-1.5">
+            <div className="h-2 rounded-full bg-[#EAE5DD] w-full" />
+            <div className="h-2 rounded-full bg-[#EAE5DD] w-4/5" />
+            <div className="h-2 rounded-full bg-[#EAE5DD] w-3/5" />
           </div>
-          <p className="text-[9px] font-mono text-[#8C8882] mt-1 italic">
-            {name?.split(' ')[0]}'s {m.mode_type} profile not yet filled
+          <p className="text-[10px] font-mono italic" style={{ color: modeColor + '80' }}>
+            This star is unclaimed in {m.mode_type || 'this mode'}.
           </p>
+          <a href="/compass" className="text-[9px] font-mono underline" style={{ color: modeColor }}>
+            Invite them to complete it →
+          </a>
         </div>
       )}
 
