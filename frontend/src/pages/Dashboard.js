@@ -362,13 +362,9 @@ function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onAct
               <p className="text-sm text-[#8C8882] italic mb-3">No {cfg.label.toLowerCase()} description yet.</p>
             )}
 
-            {/* Mode photos */}
+            {/* Mode photos with lightbox */}
             {modePhotos.length > 0 && (
-              <div className="flex gap-2 mb-3">
-                {modePhotos.map((photo, i) => (
-                  <img key={i} src={photo} alt="" className="w-14 h-14 rounded-xl object-cover border border-[#EAE5DD]" />
-                ))}
-              </div>
+              <PhotoLightbox photos={modePhotos} />
             )}
 
             {/* Filled fields as chips */}
