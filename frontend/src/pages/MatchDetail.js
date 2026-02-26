@@ -749,7 +749,7 @@ function ModeProfilePanel({ name, picture, modeData, pillarScore, color, align =
             Invite them to complete it →
           </a>
         </div>
-      )}
+      ) : null}
 
       {/* Mode field chips */}
       {filledFields.length > 0 && (
