@@ -95,7 +95,37 @@ function FusionSignature({ indices, mode = 'closeness' }) {
   );
 }
 
-// ─── Sign names ───────────────────────────────────────────────────────────────
+// ─── State config ─────────────────────────────────────────────────────────────
+const STATES = {
+  baseline:  { label: 'Baseline',  color: '#2D2A26', desc: 'How this dynamic operates day to day' },
+  activated: { label: 'Activated', color: '#8B5CF6', desc: 'When chemistry and charge are elevated' },
+  conflict:  { label: 'Conflict',  color: '#FF5A00', desc: 'When friction rises and tension builds' },
+};
+
+// State-specific signal emphasis (which key to highlight)
+const STATE_EMPHASIS = {
+  baseline:  { closeness: 'attraction',   friendship: 'stability',  build: 'alignment' },
+  activated: { closeness: 'charge',       friendship: 'resilience', build: 'friction' },
+  conflict:  { closeness: 'friction',     friendship: 'friction',   build: 'friction' },
+};
+
+// State-specific CTA
+const STATE_CTA = {
+  baseline: (fr, at, st, re) =>
+    fr > 60 ? "Name the real issue — don't manage around it." :
+    at > 70 && st < 50 ? 'Build shared context — the pull is real, the ground needs work.' :
+    st > 70 ? 'Add deliberate novelty — the ground is solid, add some spark.' :
+    re > 60 ? 'Lean into difficulty — you repair unusually well.' :
+    'Stay consistent — this dynamic rewards showing up.',
+  activated: (fr, at) =>
+    at > 70 ? 'This is a high-charge moment. Use it to go deeper — ask what neither says normally.' :
+    fr > 50 ? 'The charge is there but friction clouds it. Name one thing clearly.' :
+    'Something is activating here. Follow the energy, don\'t intellectualize it.',
+  conflict: (fr, re) =>
+    re > 60 ? 'Friction is high, but repair is fast. Name what\'s actually happening.' :
+    fr > 70 ? 'Tension is elevated. Don\'t resolve it too quickly — let it be felt first.' :
+    'Something got triggered. Slow down before responding.',
+};
 const SIGN_NAMES = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
 const getSign = (planets, name) => { const p = planets?.find(x => x.name === name); return p !== undefined ? (SIGN_NAMES[p.sign] || '') : ''; };
 
