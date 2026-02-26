@@ -1050,7 +1050,9 @@ export default function MatchDetail() {
             })()}
 
             {/* Geometry */}
-            <FusionSignature indices={indices} mode={modeTab} />
+            <FusionSignature indices={indices} mode={modeTab}
+              emptyA={!myModes?.modes?.[modeTab]?.description}
+              emptyB={!theirModes?.modes?.[modeTab]?.description} />
 
             {/* 5. Dynamic card — bottom */}
             {matchType && (() => {
