@@ -1145,7 +1145,7 @@ export default function MatchDetail() {
                 <ModeProfilePanel
                   name={nameB} picture={tu.picture}
                   modeData={theirModeData} pillarScore={theirScore}
-                  color={COLOR_B} align="right" modeColor={meta.color} isMe={false}
+                  color={COLOR_B} align="right" modeColor={meta.color} isMe={false} modeTab={modeTab}
                 />
               );
             })()}
