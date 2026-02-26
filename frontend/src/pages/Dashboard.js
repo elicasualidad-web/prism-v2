@@ -144,6 +144,9 @@ function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onAct
   const isUnlocked = true; // All modes always available
   const fields = MODE_FIELD_CONFIG[tab] || [];
   const filledFields = fields.filter(f => m[f.key]);
+  const photoRules = MODE_PHOTO_RULES[tab] || MODE_PHOTO_RULES.friendship;
+  const modePhotos = m.photos || [];
+  const filledFields = fields.filter(f => m[f.key]);
 
   const formatDate = (d) => {
     if (!d) return null;
