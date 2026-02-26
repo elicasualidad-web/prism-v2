@@ -788,15 +788,15 @@ function MatchModeProfiles({ myModes, theirModes, nameA, nameB, pictureA, pictur
       {/* Mode profiles — same grid as hero so panels sit under the person names */}
       <div className="grid grid-cols-[1fr_1.6fr_1fr] gap-10 items-start mb-6">
         <ModeProfilePanel
-          name={nameA} picture={pictureA}
+          name={nameA}
           modeData={myModeData} pillarScore={myScore}
-          color={COLOR_A} align="left" modeColor={meta.color} isMe={true}
+          color={COLOR_A} align="left" modeColor={meta.color} isMe={true} modeTab={modeTab}
         />
         <div />{/* center spacer — aligns with hero geometry column */}
         <ModeProfilePanel
-          name={nameB} picture={pictureB}
+          name={nameB}
           modeData={theirModeData} pillarScore={theirScore}
-          color={COLOR_B} align="right" modeColor={meta.color} isMe={false}
+          color={COLOR_B} align="right" modeColor={meta.color} isMe={false} modeTab={modeTab}
         />
       </div>
 
