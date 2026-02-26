@@ -135,32 +135,49 @@ const MODE_BROADCAST = {
   build:      { self: 'How I build',            other: 'How they build' },
 };
 
-// ─── Photo Fan ────────────────────────────────────────────────────────────────
+// ─── Photo Fan with lightbox ──────────────────────────────────────────────────
 function PhotoFan({ photos = [], color, side = 'left', label }) {
+  const [lightbox, setLightbox] = useState(null);
+
   if (!photos.length) return (
     <div className="flex flex-col gap-1">
-      <p className="text-[8px] font-mono" style={{ color: color + '80' }}>{label}</p>
-      <div className="w-14 h-14 rounded-xl border-2 border-dashed flex items-center justify-center opacity-30"
+      <div className="w-14 h-14 rounded-xl border-2 border-dashed flex items-center justify-center opacity-25"
         style={{ borderColor: color + '50' }}>
         <span className="text-xl opacity-50" style={{ color }}>○</span>
       </div>
     </div>
   );
+
   const rots = side === 'left' ? [-8, -2, 4] : [8, 2, -4];
   const txs  = side === 'left' ? [-6, -2, 2] : [6, 2, -2];
+
   return (
-    <div className="flex flex-col gap-1.5">
-      <p className="text-[8px] font-mono" style={{ color: color + 'CC' }}>{label}</p>
+    <>
       <div className="relative" style={{ width: 56, height: 56 }}>
         {photos.slice(0, 3).map((photo, i) => (
-          <div key={i} className="absolute inset-0"
-            style={{ transform: `rotate(${rots[i]}deg) translateX(${txs[i]}px)`, zIndex: i + 1, transition: `all 0.5s ease ${i * 0.1}s` }}>
-            <img src={photo} alt="" className="w-14 h-14 rounded-xl object-cover shadow-sm"
+          <button key={i} className="absolute inset-0 focus:outline-none"
+            style={{ transform: `rotate(${rots[i]}deg) translateX(${txs[i]}px)`, zIndex: i + 1, transition: `all 0.5s ease ${i * 0.1}s` }}
+            onClick={() => setLightbox(photo)}>
+            <img src={photo} alt="" className="w-14 h-14 rounded-xl object-cover shadow-sm hover:scale-105 transition-transform"
               style={{ border: `2px solid ${color}50` }} />
-          </div>
+          </button>
         ))}
       </div>
-    </div>
+
+      {/* Lightbox */}
+      {lightbox && (
+        <div className="fixed inset-0 z-[9999] bg-black/80 flex items-center justify-center p-6 backdrop-blur-sm"
+          onClick={() => setLightbox(null)}>
+          <img src={lightbox} alt="" className="max-w-full max-h-full rounded-2xl shadow-2xl object-contain"
+            style={{ maxHeight: '85vh', maxWidth: '85vw' }}
+            onClick={e => e.stopPropagation()} />
+          <button onClick={() => setLightbox(null)}
+            className="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-white/20 transition-colors text-xl">
+            ×
+          </button>
+        </div>
+      )}
+    </>
   );
 }
 
