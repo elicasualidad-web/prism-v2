@@ -447,7 +447,7 @@ function PairSection({ section, index, stateMode = 'baseline', nameA, nameB }) {
               leftContent={
                 <div className="space-y-2">
                   <p className="text-[8px] font-mono text-[#8C8882] leading-relaxed">{section.a_perceives_b?.label}</p>
-                  <ChipList items={section.a_perceives_b?.items} color={stressMode ? '#FF5A00' : COLOR_A} />
+                  <ChipList items={section.a_perceives_b?.items} color={stateMode === 'conflict' ? '#FF5A00' : stateMode === 'activated' ? '#8B5CF6' : COLOR_A} />
                 </div>
               }
               centerContent={
