@@ -270,14 +270,7 @@ function SignalStrip({ indices, matchType, matchTypeKey, loopType, stressMode, o
             <p className="text-[10px] text-[#2D2A26] italic">{bestMove}</p>
           </div>
         </div>
-        {/* Stress toggle */}
-        <button onClick={onStressToggle}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[9px] font-medium transition-all border ${
-            stressMode ? 'bg-[#FF5A00] text-white border-[#FF5A00]' : 'border-[#EAE5DD] text-[#8C8882] hover:border-[#2D2A26]/30'
-          }`}>
-          {stressMode ? <Zap className="w-2.5 h-2.5" /> : <ZapOff className="w-2.5 h-2.5" />}
-          {stressMode ? 'Under Stress' : 'Baseline'}
-        </button>
+        {/* Stress toggle removed — state control is in dynamic card */}
       </div>
     </div>
   );
