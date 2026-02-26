@@ -734,8 +734,7 @@ function ModeProfilePanel({ name, picture, modeData, pillarScore, color, align =
             Complete this profile →
           </a>
         </div>
-      ) : !isMe ? (
-        /* Upgraded empty state — "this star is unclaimed" */
+      ) : (
         <div className="w-full space-y-2">
           <div className="opacity-40 space-y-1.5">
             <div className="h-2 rounded-full bg-[#EAE5DD] w-full" />
@@ -749,7 +748,7 @@ function ModeProfilePanel({ name, picture, modeData, pillarScore, color, align =
             Invite them to complete it →
           </a>
         </div>
-      ) : null}
+      )}
 
       {/* Mode field chips */}
       {filledFields.length > 0 && (
