@@ -398,6 +398,34 @@ function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onAct
   );
 }
 
+// ─── Photo Lightbox ───────────────────────────────────────────────────────────
+function PhotoLightbox({ photos = [] }) {
+  const [open, setOpen] = useState(null);
+  if (!photos.length) return null;
+  return (
+    <>
+      <div className="flex gap-2 mb-3 flex-wrap">
+        {photos.map((photo, i) => (
+          <button key={i} onClick={() => setOpen(photo)} className="focus:outline-none group">
+            <img src={photo} alt="" className="w-14 h-14 rounded-xl object-cover border border-[#EAE5DD] group-hover:scale-105 transition-transform shadow-sm" />
+          </button>
+        ))}
+      </div>
+      {open && (
+        <div className="fixed inset-0 z-[9999] bg-black/80 flex items-center justify-center p-6 backdrop-blur-sm"
+          onClick={() => setOpen(null)}>
+          <img src={open} alt="" className="rounded-2xl shadow-2xl object-contain max-h-[85vh] max-w-[85vw]"
+            onClick={e => e.stopPropagation()} />
+          <button onClick={() => setOpen(null)}
+            className="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-white/20 text-xl">
+            ×
+          </button>
+        </div>
+      )}
+    </>
+  );
+}
+
 // ── Tile config: color + icon per section ────────────────────────────────────
 const TILE_CONFIG = {
   cognitive:      { color: '#6A00FF', icon: Brain,         label: 'Cognitive Style' },
