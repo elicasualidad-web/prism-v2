@@ -380,7 +380,7 @@ const SECTION_ACCENTS = {
   emotional_undercurrent: COLOR_A,
 };
 
-function PairSection({ section, index, stressMode, nameA, nameB }) {
+function PairSection({ section, index, stateMode = 'baseline', nameA, nameB }) {
   const accent = SECTION_ACCENTS[section.id] || '#2D2A26';
 
   const body = (() => {
