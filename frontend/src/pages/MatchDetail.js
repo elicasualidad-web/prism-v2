@@ -72,13 +72,15 @@ function FusionSignature({ indices, mode = 'closeness', emptyA = false, emptyB =
       <line x1="10" y1="22" x2="310" y2="58" stroke={mc.beamB} strokeWidth={0.6 + st / 130} strokeOpacity="0.25" />
       <line x1="10" y1="58" x2="310" y2="22" stroke={mc.beamC} strokeWidth={0.6 + fr / 130} strokeOpacity="0.25" />
 
-      {/* Left triangle — Person A */}
+      {/* Left triangle — dim when Person A has no mode data */}
       <path d="M0,0 L135,40 L0,80 Z"
-        fill={COLOR_A + '06'} stroke={COLOR_A} strokeWidth="1.5" strokeOpacity="0.55" strokeLinejoin="round" />
+        fill={COLOR_A + '06'} stroke={COLOR_A} strokeWidth="1.5"
+        strokeOpacity={emptyA ? '0.18' : '0.55'} opacity={emptyA ? '0.35' : '1'} strokeLinejoin="round" />
 
-      {/* Right triangle — Person B */}
+      {/* Right triangle — dim when Person B has no mode data */}
       <path d="M320,0 L185,40 L320,80 Z"
-        fill={COLOR_B + '06'} stroke={COLOR_B} strokeWidth="1.5" strokeOpacity="0.55" strokeLinejoin="round" />
+        fill={COLOR_B + '06'} stroke={COLOR_B} strokeWidth="1.5"
+        strokeOpacity={emptyB ? '0.18' : '0.55'} opacity={emptyB ? '0.35' : '1'} strokeLinejoin="round" />
 
       {/* Center prism diamond */}
       <path d="M135,40 L160,16 L185,40 L160,64 Z"
