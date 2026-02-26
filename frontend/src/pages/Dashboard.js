@@ -356,9 +356,18 @@ function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onAct
             </div>
 
             {m.description ? (
-              <p className="text-sm text-[#2D2A26] leading-relaxed mb-4">{m.description}</p>
+              <p className="text-sm text-[#2D2A26] leading-relaxed mb-3">{m.description}</p>
             ) : (
-              <p className="text-sm text-[#8C8882] italic mb-4">No {cfg.label.toLowerCase()} description yet.</p>
+              <p className="text-sm text-[#8C8882] italic mb-3">No {cfg.label.toLowerCase()} description yet.</p>
+            )}
+
+            {/* Mode photos */}
+            {modePhotos.length > 0 && (
+              <div className="flex gap-2 mb-3">
+                {modePhotos.map((photo, i) => (
+                  <img key={i} src={photo} alt="" className="w-14 h-14 rounded-xl object-cover border border-[#EAE5DD]" />
+                ))}
+              </div>
             )}
 
             {/* Filled fields as chips */}
