@@ -806,7 +806,7 @@ export default function MatchDetail() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState('reading');
-  const [stressMode, setStressMode] = useState(false);
+  const [stateMode, setStateMode] = useState('baseline'); // baseline | activated | conflict
   const [myModes, setMyModes] = useState(null);
   const [theirModes, setTheirModes] = useState(null);
   const [modeTab, setModeTab] = useState('closeness');
