@@ -1163,7 +1163,7 @@ export default function MatchDetail() {
         {activeTab === 'reading' && (
           <section data-testid="pair-reading-section">
             {pairReading?.sections?.filter(s => s.id !== 'one_line_truth').map((section, i) => (
-              <PairSection key={section.id} section={section} index={i} stressMode={stressMode} nameA={nameA} nameB={nameB} />
+              <PairSection key={section.id} section={section} index={i} stateMode={stateMode} nameA={nameA} nameB={nameB} />
             ))}
 
             {/* One-Line Truth footer */}
