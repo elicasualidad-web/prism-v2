@@ -96,7 +96,23 @@ function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onAct
     setEditing(modeType);
   };
 
-  const saveEdit = async () => {
+  const handleAddPhoto = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingPhoto(true);
+    try {
+      const dataUrl = await compressPhoto(file);
+      const currentPhotos = editForm.photos || m.photos || [];
+      if (currentPhotos.length >= 3) { toast.error('Max 3 photos per mode'); return; }
+      setEditForm(prev => ({ ...prev, photos: [...currentPhotos, dataUrl] }));
+    } catch { toast.error('Failed to process image'); }
+    finally { setUploadingPhoto(false); e.target.value = ''; }
+  };
+
+  const handleRemovePhoto = (idx) => {
+    const currentPhotos = editForm.photos || m.photos || [];
+    setEditForm(prev => ({ ...prev, photos: currentPhotos.filter((_, i) => i !== idx) }));
+  };
     setSaving(true);
     try {
       await api.updateProfileMode(editing, editForm);
