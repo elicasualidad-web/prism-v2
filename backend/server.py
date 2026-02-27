@@ -572,11 +572,12 @@ async def generate_synastry_sigil(
 
     body = await request.json()
     mode    = body.get("mode", "closeness")
-    style   = body.get("style", "cosmic")
+    style   = "cosmic"
+    theme   = body.get("theme", "dark")   # "dark" or "light"
     force_regen = body.get("force_regen", False)
 
     uid = user["user_id"]
-    cache_key = get_cache_key(uid, target_user_id, mode)
+    cache_key = get_cache_key(uid, target_user_id, mode, theme)
 
     # Check cache first
     if not force_regen:
