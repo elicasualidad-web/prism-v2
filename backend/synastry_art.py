@@ -4,13 +4,21 @@ Generates controlled AI image prompts from pair compatibility data.
 Stays on-brand: abstract, editorial, no faces, no text artifacts.
 """
 
-# ── Style Presets ──────────────────────────────────────────────────────────────
-STYLE_PRESETS = {
-    "editorial": "elegant editorial poster art, clean composition, sophisticated minimal design, Vogue aesthetic, high contrast, fine art quality",
-    "cosmic":    "deep space aesthetic, nebula interference waves, bioluminescent cosmic forces, astronomical illustration, dark field with luminous elements",
-    "neon":      "neon light painting on dark background, glowing plasma tendrils, electric interference patterns, cyberpunk editorial",
-    "minimal":   "minimalist abstract art, clean negative space, precise geometric forms, museum poster quality, monochromatic with single accent",
-    "cinematic": "cinematic wide-format composition, atmospheric depth, film grain, dramatic chiaroscuro lighting, editorial photography style",
+# ── Theme Presets ──────────────────────────────────────────────────────────────
+# Dark mode: deep space, black backgrounds, glowing luminous elements
+# Light mode: airy cosmic, soft cream and warm light backgrounds, delicate forms
+
+THEME_PRESETS = {
+    "dark": {
+        "base": "deep space cosmic aesthetic, nebula interference waves, bioluminescent orbital forces, dark field with luminous glowing elements, rich dark background, high contrast light emission",
+        "bg_color": "deep black and midnight navy background",
+        "quality": "glowing luminous forms against darkness, fine radiant detail",
+    },
+    "light": {
+        "base": "soft luminous cosmic aesthetic, gentle nebula diffusion, delicate interference waves, warm cream and ivory field with ethereal floating forms, airy atmospheric depth",
+        "bg_color": "warm cream and pale ivory background, soft natural light",
+        "quality": "delicate translucent forms on light ground, soft diffused edges, watercolor-like cosmic washes",
+    },
 }
 
 # ── Color palette map (from 9-index system) ────────────────────────────────────
