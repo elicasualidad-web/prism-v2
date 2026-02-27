@@ -679,24 +679,36 @@ const VEDIC_TOOLTIP = {
   },
 };
 
-// ─── Scrollable photo strip ───────────────────────────────────────────────────
+// ─── Scrollable photo strip — one at a time, large, snap scroll ───────────────
 function ScrollablePhotos({ photos = [], color, align = 'left' }) {
   const [lightbox, setLightbox] = useState(null);
   if (!photos.length) return null;
-  const isRight = align === 'right';
+
   return (
     <>
-      <div className={`w-full flex gap-2 overflow-x-auto pb-1 ${isRight ? 'flex-row-reverse' : ''}`}
-        style={{ scrollbarWidth: 'none', WebkitOverflowScrolling: 'touch' }}>
-        {photos.map((photo, i) => (
-          <button key={i} onClick={() => setLightbox(photo)}
-            className="flex-shrink-0 focus:outline-none group">
-            <img src={photo} alt=""
-              className="h-20 w-20 rounded-xl object-cover group-hover:scale-105 transition-transform shadow-sm"
-              style={{ border: `2px solid ${color}45` }} />
-          </button>
-        ))}
+      <div className="w-full rounded-xl overflow-hidden" style={{ border: `1.5px solid ${color}35` }}>
+        {/* Snap scroll container — one photo at a time */}
+        <div className="flex overflow-x-auto snap-x snap-mandatory"
+          style={{ scrollbarWidth: 'none', WebkitOverflowScrolling: 'touch' }}>
+          {photos.map((photo, i) => (
+            <button key={i} onClick={() => setLightbox(photo)}
+              className="flex-shrink-0 w-full snap-start focus:outline-none">
+              <img src={photo} alt=""
+                className="w-full object-cover"
+                style={{ height: 300, display: 'block' }} />
+            </button>
+          ))}
+        </div>
+        {/* Dot indicators */}
+        {photos.length > 1 && (
+          <div className="flex gap-1.5 justify-center py-2" style={{ backgroundColor: color + '08' }}>
+            {photos.map((_, i) => (
+              <div key={i} className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: color + '60' }} />
+            ))}
+          </div>
+        )}
       </div>
+
       {lightbox && (
         <div className="fixed inset-0 z-[9999] bg-black/80 flex items-center justify-center p-6 backdrop-blur-sm"
           onClick={() => setLightbox(null)}>
