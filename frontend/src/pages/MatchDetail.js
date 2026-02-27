@@ -907,10 +907,12 @@ export default function MatchDetail() {
       api.getCompatibility(userId, lang),
       api.getProfileModes().catch(() => null),
       api.getTargetModes(userId).catch(() => null),
-    ]).then(([compat, my, their]) => {
+      api.getJyotishSynastry(userId).catch(() => null),
+    ]).then(([compat, my, their, jyotish]) => {
       setData(compat);
       setMyModes(my);
       setTheirModes(their);
+      if (jyotish && jyotish.type) setJyotishSynastry(jyotish);
     }).catch(e => {
       if (e.status === 403) toast.error('Connect first to see this dynamic');
       else toast.error('Failed to load');
