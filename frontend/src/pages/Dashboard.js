@@ -312,6 +312,34 @@ function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onAct
               </div>
             ))}
 
+            {/* Contextual interests chip picker */}
+            {(() => {
+              const interestCfg = MODE_INTERESTS[tab];
+              const selected = editForm.interests || m.interests || [];
+              const toggle = (tag) => {
+                const cur = editForm.interests || m.interests || [];
+                setEditForm(p => ({ ...p, interests: cur.includes(tag) ? cur.filter(x => x !== tag) : [...cur, tag] }));
+              };
+              return (
+                <div>
+                  <label className="text-[8px] font-mono uppercase tracking-wider text-[#8C8882] block mb-2">
+                    {interestCfg.label}
+                  </label>
+                  <div className="flex flex-wrap gap-1.5">
+                    {interestCfg.suggestions.map(tag => (
+                      <button key={tag} type="button" onClick={() => toggle(tag)}
+                        className="px-2.5 py-1 rounded-full text-[10px] font-medium transition-all border"
+                        style={selected.includes(tag)
+                          ? { backgroundColor: cfg.color, color: '#FAF8F4', borderColor: cfg.color }
+                          : { backgroundColor: 'transparent', borderColor: '#EAE5DD', color: '#5C5852' }}>
+                        {tag}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              );
+            })()}
+
             {/* Photo upload section */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
