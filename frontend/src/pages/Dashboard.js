@@ -718,43 +718,43 @@ function ReadingCard({ section, index }) {
   const th = T(dark);
   const [open, setOpen] = useState(false);
 
-  const SubLabel = ({ children, color = '#8C8882' }) => (
+  const SubLabel = ({ children, color }) => (
     <div className="flex items-center gap-2 mt-4 mb-2">
-      <span className="w-3 h-px" style={{ backgroundColor: color + '60' }} />
-      <p className="text-xs font-mono uppercase tracking-[0.25em]" style={{ color }}>{children}</p>
+      <span className="w-3 h-px" style={{ backgroundColor: (color || th.t3) + '60' }} />
+      <p className="text-xs font-mono uppercase tracking-[0.25em]" style={{ color: color || th.t3 }}>{children}</p>
     </div>
   );
 
   const renderBody = () => {
     if (section.id === 'core_os') return (
       <div className="grid grid-cols-3 gap-6 pt-1">
-        <div><SubLabel color="#2D9B2D">Thrives</SubLabel>{section.thrives?.map((x, i) => <p key={i} className="text-sm text-[#5C5852] mb-1.5">· {x}</p>)}</div>
-        <div><SubLabel color="#E40303">Struggles</SubLabel>{section.struggles?.map((x, i) => <p key={i} className="text-sm text-[#5C5852] mb-1.5">· {x}</p>)}</div>
-        <div><SubLabel color="#1E7FCB">Needs</SubLabel>{section.needs?.map((x, i) => <p key={i} className="text-sm text-[#5C5852] mb-1.5">· {x}</p>)}</div>
+        <div><SubLabel color="#2D9B2D">Thrives</SubLabel>{section.thrives?.map((x, i) => <p key={i} className="text-sm mb-1.5" style={{ color: th.t2 }}>· {x}</p>)}</div>
+        <div><SubLabel color="#E40303">Struggles</SubLabel>{section.struggles?.map((x, i) => <p key={i} className="text-sm mb-1.5" style={{ color: th.t2 }}>· {x}</p>)}</div>
+        <div><SubLabel color="#1E7FCB">Needs</SubLabel>{section.needs?.map((x, i) => <p key={i} className="text-sm mb-1.5" style={{ color: th.t2 }}>· {x}</p>)}</div>
       </div>
     );
     if (section.id === 'shadow') return (
       <div className="space-y-4 pt-1">
         <SubLabel>Under stress</SubLabel>
-        {section.under_stress?.map((x, i) => <p key={i} className="text-sm text-[#5C5852] mb-1.5">· {x}</p>)}
+        {section.under_stress?.map((x, i) => <p key={i} className="text-sm mb-1.5" style={{ color: th.t2 }}>· {x}</p>)}
         {section.internal_narrative && (
-          <div className="bg-[#F4EFE7] rounded-xl p-4 mt-3">
+          <div className="rounded-xl p-4 mt-3" style={{ background: dark ? '#1C1410' : '#F4EFE7' }}>
             <SubLabel>Internal narrative</SubLabel>
-            <p className="text-sm text-[#2D2A26] italic">{section.internal_narrative}</p>
+            <p className="text-sm italic" style={{ color: th.t1 }}>{section.internal_narrative}</p>
           </div>
         )}
         {section.growth_edge && (
-          <div className="border-l-2 border-[#2D2A26] pl-4 mt-3">
+          <div className="border-l-2 pl-4 mt-3" style={{ borderColor: th.t1 }}>
             <SubLabel>Growth edge</SubLabel>
-            <p className="text-sm text-[#2D2A26]">{section.growth_edge}</p>
+            <p className="text-sm" style={{ color: th.t1 }}>{section.growth_edge}</p>
           </div>
         )}
       </div>
     );
     if (section.id === 'core_strength') return (
       <div className="pt-1">
-        <p className="text-xl font-light text-[#2D2A26] mb-3" style={{ fontFamily: "'Playfair Display', serif" }}>{section.strength}</p>
-        <p className="text-sm text-[#5C5852] leading-relaxed">{section.detail}</p>
+        <p className="text-xl font-light mb-3" style={{ fontFamily: "'Playfair Display', serif", color: th.t1 }}>{section.strength}</p>
+        <p className="text-sm leading-relaxed" style={{ color: th.t2 }}>{section.detail}</p>
       </div>
     );
 
@@ -762,27 +762,27 @@ function ReadingCard({ section, index }) {
       'escalates_when', 'default_response', 'tied_to', 'attracted_to', 'repelled_by',
       'best_as', 'struggles_when', 'calm_requires', 'capacity', 'when_hurt', 'fears'];
     const FIELD_COLORS = {
-      patterns: '#2D2A26', prefers: '#2D9B2D', dislikes: '#E40303',
+      patterns: th.t1, prefers: '#2D9B2D', dislikes: '#E40303',
       bonds_through: '#1E7FCB', detaches_when: '#FF5A00', escalates_when: '#FF5A00',
       when_hurt: '#E40303', fears: '#FF5A00', capacity: '#2D9B2D',
     };
     return (
       <div className="pt-1">
-        {section.headline && <p className="text-sm font-medium text-[#2D2A26] mb-3">{section.headline}</p>}
-        {section.primary && <p className="text-sm font-medium text-[#2D2A26] mb-3">{section.primary}</p>}
-        {section.style && <p className="text-sm font-medium text-[#2D2A26] mb-3">{section.style}</p>}
+        {section.headline && <p className="text-sm font-medium mb-3" style={{ color: th.t1 }}>{section.headline}</p>}
+        {section.primary && <p className="text-sm font-medium mb-3" style={{ color: th.t1 }}>{section.primary}</p>}
+        {section.style && <p className="text-sm font-medium mb-3" style={{ color: th.t1 }}>{section.style}</p>}
         {listFields.map(f => section[f]?.length > 0 && (
           <div key={f}>
-            <SubLabel color={FIELD_COLORS[f] || '#8C8882'}>{f.replace(/_/g, ' ')}</SubLabel>
-            {section[f].map((x, i) => <p key={i} className="text-sm text-[#5C5852] mb-1">· {x}</p>)}
+            <SubLabel color={FIELD_COLORS[f]}>{f.replace(/_/g, ' ')}</SubLabel>
+            {section[f].map((x, i) => <p key={i} className="text-sm mb-1" style={{ color: th.t2 }}>· {x}</p>)}
           </div>
         ))}
-        {section.note && <blockquote className="text-sm text-[#5C5852] italic border-l-2 border-[#EAE5DD] pl-4 mt-4">{section.note}</blockquote>}
-        {section.pattern && <p className="text-sm text-[#5C5852] italic mt-3">{section.pattern}</p>}
-        {section.does_not && <p className="text-sm text-[#2D2A26] mt-3">Does not {section.does_not}</p>}
-        {section.growth_edge && <div className="border-l-2 border-[#2D2A26] pl-4 mt-4"><p className="text-sm text-[#2D2A26]">{section.growth_edge}</p></div>}
-        {section.risk && <p className="text-xs text-[#8C8882] italic mt-3">{section.risk}</p>}
-        {section.strength && section.id !== 'core_strength' && <p className="text-sm font-medium text-[#2D2A26] mt-3">{section.strength}</p>}
+        {section.note && <blockquote className="text-sm italic border-l-2 pl-4 mt-4" style={{ color: th.t2, borderColor: th.bd }}>{section.note}</blockquote>}
+        {section.pattern && <p className="text-sm italic mt-3" style={{ color: th.t2 }}>{section.pattern}</p>}
+        {section.does_not && <p className="text-sm mt-3" style={{ color: th.t1 }}>Does not {section.does_not}</p>}
+        {section.growth_edge && <div className="border-l-2 pl-4 mt-4" style={{ borderColor: th.t1 }}><p className="text-sm" style={{ color: th.t1 }}>{section.growth_edge}</p></div>}
+        {section.risk && <p className="text-xs italic mt-3" style={{ color: th.t3 }}>{section.risk}</p>}
+        {section.strength && section.id !== 'core_strength' && <p className="text-sm font-medium mt-3" style={{ color: th.t1 }}>{section.strength}</p>}
       </div>
     );
   };
