@@ -969,14 +969,15 @@ export default function MatchDetail() {
   const navigate = useNavigate();
   const { user } = useAuth();
   const { t, lang, tRaw } = useI18n();
+  const { dark } = useTheme();
 
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState('reading');
   const [stateMode, setStateMode] = useState('baseline');
   const [jyotishSynastry, setJyotishSynastry] = useState(null);
-  const [sigil, setSigil] = useState(null);   // { image_base64, style, cached }
-  const [sigilLoading, setSigilLoading] = useState(false); // baseline | activated | conflict
+  const [sigil, setSigil] = useState(null);
+  const [sigilLoading, setSigilLoading] = useState(false);
   const [myModes, setMyModes] = useState(null);
   const [theirModes, setTheirModes] = useState(null);
   const [modeTab, setModeTab] = useState('closeness');
@@ -1000,10 +1001,11 @@ export default function MatchDetail() {
     }).finally(() => setLoading(false));
   }, [userId, lang, navigate]);
 
-  const handleGenerateSigil = async (style = 'cosmic', forceRegen = false) => {
+  const handleGenerateSigil = async (forceRegen = false) => {
     setSigilLoading(true);
+    const theme = dark ? 'dark' : 'light';
     try {
-      const result = await api.generateSynastrySignil(userId, modeTab, style, forceRegen);
+      const result = await api.generateSynastrySignil(userId, modeTab, theme, forceRegen);
       setSigil(result);
     } catch (e) { toast.error('Generation failed. Try again.'); }
     finally { setSigilLoading(false); }
