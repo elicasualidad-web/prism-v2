@@ -412,10 +412,22 @@ function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onAct
 
             {/* Filled fields as chips */}
             {filledFields.length > 0 && (
-              <div className="flex flex-wrap gap-1.5 mb-4">
+              <div className="flex flex-wrap gap-1.5 mb-3">
                 {filledFields.filter(f => f.key !== 'description' && f.key !== 'visibility').map(f => (
                   <span key={f.key} className="text-[9px] font-mono px-2.5 py-1 rounded-full border border-[#EAE5DD] text-[#5C5852]">
                     {f.label}: <span style={{ color: cfg.color }}>{m[f.key]}</span>
+                  </span>
+                ))}
+              </div>
+            )}
+
+            {/* Selected interests */}
+            {(m.interests || []).length > 0 && (
+              <div className="flex flex-wrap gap-1.5 mb-3">
+                {(m.interests || []).map(tag => (
+                  <span key={tag} className="text-[9px] px-2.5 py-1 rounded-full border font-medium"
+                    style={{ borderColor: cfg.color + '40', backgroundColor: cfg.color + '0A', color: '#2D2A26' }}>
+                    {tag}
                   </span>
                 ))}
               </div>
