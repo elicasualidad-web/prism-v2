@@ -71,7 +71,7 @@ function FusionSignature({ indices, mode = 'closeness', emptyA = false, emptyB =
   })();
 
   return (
-    <svg viewBox="-4 -4 328 88" className="w-full" style={{ maxHeight: 84 }}>
+    <svg viewBox="-4 -4 328 120" className="w-full" style={{ minHeight: 110 }}>
       <defs>
         <filter id="prism-glow">
           <feGaussianBlur stdDeviation={glowR} result="blur" />
