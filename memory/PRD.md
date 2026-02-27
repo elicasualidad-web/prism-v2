@@ -196,6 +196,14 @@ Pastel palette: Blush #F4B6B6, Peach #F6C8A8, Butter #F6E6A8, Sage #BFD8C1, Sky 
 - **CompatibilityRadar** + SynastryChart side-by-side in equal 2-column grid (370px each)
 - Tested: iteration_13.json — 100% pass rate (16/16 tests)
 
+### Synastry Sigil as Dynamic Card Background (Feb 2026)
+- **Auto-generation**: `handleGenerateSigil` and sigil `useEffect` moved before early returns in `MatchDetail.js` to comply with React hooks rules
+- **Dynamic Type card**: Now uses `sigil?.image_base64` as CSS `backgroundImage` with `bg-black/65` dark overlay
+- **Adaptive text**: `tc` color config switches text colors between dark (no sigil) and white/cream (with sigil) for all card elements
+- **SIGIL badge**: Top-right badge shows `sigil · {style}` when sigil is loaded
+- **SynastrySigilSection**: Unchanged — still shows full image below with regenerate controls
+- Tested: iteration_14.json — 100% pass rate (5/5 tests)
+
 ---
 
 ## Pending / Roadmap
