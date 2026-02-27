@@ -679,6 +679,37 @@ const VEDIC_TOOLTIP = {
   },
 };
 
+// ─── Scrollable photo strip ───────────────────────────────────────────────────
+function ScrollablePhotos({ photos = [], color, align = 'left' }) {
+  const [lightbox, setLightbox] = useState(null);
+  if (!photos.length) return null;
+  const isRight = align === 'right';
+  return (
+    <>
+      <div className={`w-full flex gap-2 overflow-x-auto pb-1 ${isRight ? 'flex-row-reverse' : ''}`}
+        style={{ scrollbarWidth: 'none', WebkitOverflowScrolling: 'touch' }}>
+        {photos.map((photo, i) => (
+          <button key={i} onClick={() => setLightbox(photo)}
+            className="flex-shrink-0 focus:outline-none group">
+            <img src={photo} alt=""
+              className="h-20 w-20 rounded-xl object-cover group-hover:scale-105 transition-transform shadow-sm"
+              style={{ border: `2px solid ${color}45` }} />
+          </button>
+        ))}
+      </div>
+      {lightbox && (
+        <div className="fixed inset-0 z-[9999] bg-black/80 flex items-center justify-center p-6 backdrop-blur-sm"
+          onClick={() => setLightbox(null)}>
+          <img src={lightbox} alt="" className="rounded-2xl shadow-2xl object-contain max-h-[85vh] max-w-[85vw]"
+            onClick={e => e.stopPropagation()} />
+          <button onClick={() => setLightbox(null)}
+            className="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-white/20 text-xl">×</button>
+        </div>
+      )}
+    </>
+  );
+}
+
 function ModeProfilePanel({ name, picture, modeData, pillarScore, color, align = 'left', modeColor, isMe, modeTab = 'closeness' }) {
   const m = modeData || {};
   const fields = Object.entries(MODE_FIELD_LABELS[m.mode_type || 'friendship'] || {});
