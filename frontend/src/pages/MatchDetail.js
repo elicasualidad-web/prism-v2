@@ -184,7 +184,7 @@ function PhotoFan({ photos = [], color, side = 'left', label }) {
 const SIGN_NAMES = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
 const getSign = (planets, name) => { const p = planets?.find(x => x.name === name); return p !== undefined ? (SIGN_NAMES[p.sign] || '') : ''; };
 
-// ─── Person Profile (hero) — matches screenshot style ─────────────────────────
+// ─── Person Profile (hero) ────────────────────────────────────────────────────
 function PersonProfile({ name, picture, planets, lagna, birthDisplay, currentCity, color, align = 'left' }) {
   const isRight = align === 'right';
   const sunSign  = getSign(planets, 'Sun');
@@ -193,12 +193,55 @@ function PersonProfile({ name, picture, planets, lagna, birthDisplay, currentCit
   const birthDate = birthDisplay?.date || '';
   const birthTime = birthDisplay?.time || '';
 
-  // Zodiac cols: Sun, Moon, Lives in (current city)
   const zodiacCols = [
     sunSign  && { val: sunSign,   label: 'Sun' },
     moonSign && { val: moonSign,  label: 'Moon' },
     currentCity && { val: currentCity, label: 'Lives in' },
   ].filter(Boolean);
+
+  return (
+    <div className={`flex flex-col gap-3 ${isRight ? 'items-end text-right' : 'items-start'}`}>
+      {/* Avatar row — always left-to-right, just flip alignment */}
+      <div className={`flex items-center gap-3 ${isRight ? 'flex-row-reverse' : ''}`}>
+        <div className="flex-shrink-0 w-[52px] h-[64px] rounded-[14px] overflow-hidden"
+          style={{ background: color + '18', border: `1.5px solid ${color}30` }}>
+          {picture
+            ? <img src={picture} alt="" className="w-full h-full object-cover" />
+            : <div className="w-full h-full flex items-center justify-center text-lg font-light" style={{ color: color + '80' }}>
+                {name?.charAt(0)}
+              </div>}
+        </div>
+        <div className={isRight ? 'text-right' : ''}>
+          <h2 className="text-xl font-light text-[#2D2A26] leading-none"
+            style={{ fontFamily: "'Playfair Display', serif" }}>
+            {name}
+          </h2>
+        </div>
+      </div>
+
+      {/* Zodiac row */}
+      {zodiacCols.length > 0 && (
+        <div className={`flex gap-5 flex-wrap ${isRight ? 'justify-end' : ''}`}>
+          {zodiacCols.map(col => (
+            <div key={col.label} className={isRight ? 'text-right' : ''}>
+              <p className="text-sm text-[#2D2A26] whitespace-nowrap">{col.val}</p>
+              <p className="text-xs text-[#8C8882]">{col.label}</p>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Birth date · time · Born in city */}
+      {(birthDate || birthTime || birthCity) && (
+        <div className={`flex flex-wrap gap-2 text-xs font-mono text-[#8C8882] ${isRight ? 'justify-end' : ''}`}>
+          {birthDate && <span>{(() => { try { return new Date(birthDate + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); } catch { return birthDate; } })()}</span>}
+          {birthTime && <span>{birthTime}</span>}
+          {birthCity && <span>Born in {birthCity}</span>}
+        </div>
+      )}
+    </div>
+  );
+}
 
   return (
     <div className={`flex ${isRight ? 'flex-row-reverse' : 'flex-row'} items-start gap-5`}>
