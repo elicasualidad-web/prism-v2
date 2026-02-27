@@ -877,6 +877,8 @@ export default function Dashboard() {
   const { user } = useAuth();
   const { t } = useI18n();
   const navigate = useNavigate();
+  const { dark } = useTheme();
+  const th = T(dark);
   const [profile, setProfile] = useState(null);
   const [reading, setReading] = useState(null);
   const [forces, setForces] = useState(null);
