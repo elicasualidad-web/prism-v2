@@ -65,11 +65,11 @@ export default function Navigation() {
   };
 
   return (
-    <nav className="sticky top-0 z-50 bg-[#F6F3ED]/80 backdrop-blur-md border-b border-[#EAE5DD]" data-testid="main-nav">
+    <nav className={`sticky top-0 z-50 backdrop-blur-md border-b ${dark ? 'bg-[#111009]/90 border-[#2D2A26]' : 'bg-[#F6F3ED]/80 border-[#EAE5DD]'}`} data-testid="main-nav">
       <div className="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between">
         <button data-testid="nav-logo" onClick={() => navigate('/dashboard')} className="flex items-center gap-2 hover:opacity-80 transition-opacity">
           <img src="https://customer-assets.emergentagent.com/job_78377fb4-d020-439f-9801-f81b39bfd530/artifacts/k4re7kdu_image.png" alt="Prism" className="h-8 w-8 object-contain rounded-lg" />
-          <span className="text-sm font-medium tracking-[0.25em] uppercase text-[#2D2A26] font-mono">Prism</span>
+          <span className={`text-sm font-medium tracking-[0.25em] uppercase font-mono ${dark ? 'text-[#FAF8F4]' : 'text-[#2D2A26]'}`}>Prism</span>
         </button>
 
         <div className="hidden md:flex items-center gap-1">
@@ -78,7 +78,11 @@ export default function Navigation() {
             const Icon = item.icon;
             return (
               <button key={item.path} data-testid={`nav-${t(item.key).toLowerCase()}`} onClick={() => navigate(item.path)}
-                className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${isActive ? 'bg-[#2D2A26] text-[#FAF8F4]' : 'text-[#5C5852] hover:bg-[#F4EFE7] hover:text-[#2D2A26]'}`}>
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+                  isActive
+                    ? dark ? 'bg-[#FAF8F4]/15 text-[#FAF8F4]' : 'bg-[#2D2A26] text-[#FAF8F4]'
+                    : dark ? 'text-[#A8A29C] hover:bg-[#FAF8F4]/08 hover:text-[#FAF8F4]' : 'text-[#5C5852] hover:bg-[#F4EFE7] hover:text-[#2D2A26]'
+                }`}>
                 <Icon className="w-4 h-4" strokeWidth={1.5} />
                 {t(item.key)}
               </button>
@@ -89,21 +93,25 @@ export default function Navigation() {
         <div className="hidden md:flex items-center gap-3">
           {/* Beta Feedback */}
           <button onClick={() => navigate('/feedback')}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#EAE5DD] text-[10px] font-mono text-[#5C5852] hover:border-[#2D2A26]/30 hover:text-[#2D2A26] transition-all"
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-[10px] font-mono transition-all ${
+              dark ? 'border-[#2D2A26] text-[#6B6560] hover:border-[#FAF8F4]/20 hover:text-[#A8A29C]' : 'border-[#EAE5DD] text-[#5C5852] hover:border-[#2D2A26]/30 hover:text-[#2D2A26]'
+            }`}
             data-testid="nav-feedback">
             <span className="w-1.5 h-1.5 rounded-full bg-[#FFD400] flex-shrink-0" />
             Beta Feedback
           </button>
 
           {/* Theme toggle */}
-          <button onClick={toggle} className="p-2 rounded-lg text-[#5C5852] hover:bg-[#F4EFE7] hover:text-[#2D2A26] transition-colors" data-testid="theme-toggle">
+          <button onClick={toggle}
+            className={`p-2 rounded-lg transition-colors ${dark ? 'text-[#A8A29C] hover:bg-[#FAF8F4]/08 hover:text-[#FAF8F4]' : 'text-[#5C5852] hover:bg-[#F4EFE7] hover:text-[#2D2A26]'}`}
+            data-testid="theme-toggle">
             {dark ? <Sun className="w-4 h-4" strokeWidth={1.5} /> : <Moon className="w-4 h-4" strokeWidth={1.5} />}
           </button>
 
           {/* Notification bell */}
           <div ref={ref} className="relative">
             <button data-testid="nav-notifications" onClick={() => setShowNotifs(!showNotifs)}
-              className="relative p-2 rounded-lg text-[#5C5852] hover:bg-[#F4EFE7] hover:text-[#2D2A26] transition-colors">
+              className={`relative p-2 rounded-lg transition-colors ${dark ? 'text-[#A8A29C] hover:bg-[#FAF8F4]/08 hover:text-[#FAF8F4]' : 'text-[#5C5852] hover:bg-[#F4EFE7] hover:text-[#2D2A26]'}`}>
               <Bell className="w-5 h-5" strokeWidth={1.5} />
               {unread > 0 && (
                 <span className="absolute -top-0.5 -right-0.5 w-4 h-4 bg-[#E40303] text-white text-[9px] font-bold rounded-full flex items-center justify-center" data-testid="notif-badge">
@@ -113,23 +121,25 @@ export default function Navigation() {
             </button>
 
             {showNotifs && (
-              <div className="absolute right-0 top-12 w-80 bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl shadow-lg overflow-hidden z-50 animate-fade-in" data-testid="notif-dropdown">
-                <div className="flex items-center justify-between px-4 py-3 border-b border-[#EAE5DD]">
-                  <span className="text-sm font-medium text-[#2D2A26]">Notifications</span>
+              <div className={`absolute right-0 top-12 w-80 border rounded-2xl shadow-lg overflow-hidden z-50 animate-fade-in ${dark ? 'bg-[#1C1A16] border-[#2D2A26]' : 'bg-[#FAF8F4] border-[#EAE5DD]'}`} data-testid="notif-dropdown">
+                <div className={`flex items-center justify-between px-4 py-3 border-b ${dark ? 'border-[#2D2A26]' : 'border-[#EAE5DD]'}`}>
+                  <span className={`text-sm font-medium ${dark ? 'text-[#FAF8F4]' : 'text-[#2D2A26]'}`}>Notifications</span>
                   {unread > 0 && (
-                    <button onClick={markAllRead} className="text-[10px] text-[#8C8882] hover:text-[#2D2A26] transition-colors">Mark all read</button>
+                    <button onClick={markAllRead} className={`text-[10px] transition-colors ${dark ? 'text-[#6B6560] hover:text-[#A8A29C]' : 'text-[#8C8882] hover:text-[#2D2A26]'}`}>Mark all read</button>
                   )}
                 </div>
                 <div className="max-h-72 overflow-auto">
                   {notifs.length === 0 ? (
-                    <p className="px-4 py-6 text-center text-sm text-[#8C8882]">No notifications yet</p>
+                    <p className={`px-4 py-6 text-center text-sm ${dark ? 'text-[#6B6560]' : 'text-[#8C8882]'}`}>No notifications yet</p>
                   ) : (
                     notifs.map(n => (
                       <button key={n.notification_id} onClick={() => handleNotifClick(n)} data-testid={`notif-item-${n.notification_id}`}
-                        className={`w-full text-left px-4 py-3 border-b border-[#EAE5DD] hover:bg-[#F4EFE7] transition-colors ${!n.read ? 'bg-[#F6F3ED]' : ''}`}>
-                        <p className="text-xs font-medium text-[#2D2A26]">{n.title}</p>
-                        <p className="text-[10px] text-[#5C5852] mt-0.5">{n.body}</p>
-                        <p className="text-[9px] text-[#8C8882] mt-1">{new Date(n.created_at).toLocaleDateString()}</p>
+                        className={`w-full text-left px-4 py-3 border-b transition-colors ${dark
+                          ? `border-[#2D2A26] hover:bg-[#FAF8F4]/05 ${!n.read ? 'bg-[#FAF8F4]/03' : ''}`
+                          : `border-[#EAE5DD] hover:bg-[#F4EFE7] ${!n.read ? 'bg-[#F6F3ED]' : ''}`}`}>
+                        <p className={`text-xs font-medium ${dark ? 'text-[#FAF8F4]' : 'text-[#2D2A26]'}`}>{n.title}</p>
+                        <p className={`text-[10px] mt-0.5 ${dark ? 'text-[#A8A29C]' : 'text-[#5C5852]'}`}>{n.body}</p>
+                        <p className={`text-[9px] mt-1 ${dark ? 'text-[#6B6560]' : 'text-[#8C8882]'}`}>{new Date(n.created_at).toLocaleDateString()}</p>
                       </button>
                     ))
                   )}
@@ -138,11 +148,11 @@ export default function Navigation() {
             )}
           </div>
 
-          <div className="w-9 h-9 rounded-xl overflow-hidden border border-[#EAE5DD]">
+          <div className={`w-9 h-9 rounded-xl overflow-hidden border ${dark ? 'border-[#2D2A26]' : 'border-[#EAE5DD]'}`}>
             {user?.picture ? (
               <img src={user.picture} alt="" className="w-full h-full object-cover" />
             ) : (
-              <div className="w-full h-full bg-[#F4EFE7] flex items-center justify-center text-sm text-[#8C8882]">
+              <div className={`w-full h-full flex items-center justify-center text-sm ${dark ? 'bg-[#1C1A16] text-[#6B6560]' : 'bg-[#F4EFE7] text-[#8C8882]'}`}>
                 {user?.name?.charAt(0) || '?'}
               </div>
             )}
@@ -151,13 +161,17 @@ export default function Navigation() {
       </div>
 
       {/* Mobile Nav */}
-      <div className="md:hidden flex justify-around border-t border-[#EAE5DD] bg-[#FAF8F4] py-2">
+      <div className={`md:hidden flex justify-around border-t py-2 ${dark ? 'border-[#2D2A26] bg-[#111009]' : 'border-[#EAE5DD] bg-[#FAF8F4]'}`}>
         {NAV_ITEMS.slice(0, 5).map(item => {
           const isActive = pathname.startsWith(item.path);
           const Icon = item.icon;
           return (
             <button key={item.path} onClick={() => navigate(item.path)}
-              className={`flex flex-col items-center gap-1 px-3 py-1 rounded-lg text-xs transition-colors ${isActive ? 'text-[#2D2A26]' : 'text-[#8C8882]'}`}>
+              className={`flex flex-col items-center gap-1 px-3 py-1 rounded-lg text-xs transition-colors ${
+                isActive
+                  ? dark ? 'text-[#FAF8F4]' : 'text-[#2D2A26]'
+                  : dark ? 'text-[#6B6560]' : 'text-[#8C8882]'
+              }`}>
               <Icon className="w-5 h-5" strokeWidth={1.5} />
               {t(item.key)}
             </button>
