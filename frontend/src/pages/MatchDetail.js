@@ -1026,6 +1026,15 @@ export default function MatchDetail() {
   const loopTypeObj = data.deeper_patterns?.loop_type || {};
   const loopType = loopTypeObj.display || (loopTypeObj.type || '').replace(/_/g, ' ');
 
+  const handleGenerateSigil = async (style = 'cosmic', forceRegen = false) => {
+    setSigilLoading(true);
+    try {
+      const result = await api.generateSynastrySignil(userId, modeTab, style, forceRegen);
+      setSigil(result);
+    } catch (e) { toast.error('Generation failed. Try again.'); }
+    finally { setSigilLoading(false); }
+  };
+
   // Which name is A vs B
   const nameA = user?.display_name?.split(' ')[0] || 'You';
   const nameB = tu.display_name?.split(' ')[0] || 'Them';
