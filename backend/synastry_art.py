@@ -74,10 +74,12 @@ def compile_synastry_prompt(
     style: str = "cosmic",
     name_a: str = "",
     name_b: str = "",
+    theme: str = "dark",
 ) -> str:
     """
     Compile a controlled image generation prompt from pair compatibility data.
     Returns a prompt string optimized for GPT Image 1.
+    theme: "dark" = deep space / black bg, "light" = airy cream / light bg
     """
     at  = indices.get("attraction", 50)
     fr  = indices.get("friction",   50)
@@ -98,7 +100,12 @@ def compile_synastry_prompt(
     match_aesthetic = MATCH_TYPE_AESTHETIC.get(match_type, "two abstract forces meeting at a central collision point")
     loop_visual = LOOP_VISUALS.get(loop_type or "", "")
     mode_atm = MODE_ATMOSPHERE.get(mode, MODE_ATMOSPHERE["closeness"])
-    style_desc = STYLE_PRESETS.get(style, STYLE_PRESETS["cosmic"])
+
+    # Theme-driven base style
+    t = THEME_PRESETS.get(theme, THEME_PRESETS["dark"])
+    style_base = t["base"]
+    bg_color = t["bg_color"]
+    quality = t["quality"]
 
     # Force descriptors
     force_desc = []
@@ -125,11 +132,12 @@ def compile_synastry_prompt(
         # Force qualities
         f"Energy qualities: {forces_str}",
 
-        # Colors
-        f"Color palette: {colors}, deep black background",
+        # Colors + background
+        f"Color palette: {colors}, {bg_color}",
 
-        # Style
-        style_desc,
+        # Style and quality
+        style_base,
+        quality,
 
         # Hard constraints — always included
         "IMPORTANT: no human faces, no readable text, no random letters or numbers, no clutter, no logos, no photorealistic people",
