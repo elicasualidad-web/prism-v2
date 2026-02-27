@@ -1411,10 +1411,14 @@ export default function MatchDetail() {
         })()}
 
         {/* ── Tab Switcher ── */}
-        <div className="flex items-center gap-1 pb-4 border-b border-[#EAE5DD] mb-2">
+        <div className={`flex items-center gap-1 pb-4 border-b mb-2 ${dark ? 'border-[#2D2A26]' : 'border-[#EAE5DD]'}`}>
           {[{ id: 'reading', label: 'Pair Reading' }, { id: 'indices', label: 'Planetary Forces' }, { id: 'vedic', label: 'Vedic Astrology Reading' }].map(tab => (
             <button key={tab.id} onClick={() => setActiveTab(tab.id)}
-              className={`px-5 py-2 rounded-full text-xs font-medium transition-all ${activeTab === tab.id ? 'bg-[#2D2A26] text-[#FAF8F4]' : 'text-[#5C5852] hover:text-[#2D2A26]'}`}>
+              className={`px-5 py-2 rounded-full text-xs font-medium transition-all ${
+                activeTab === tab.id
+                  ? dark ? 'bg-[#FAF8F4]/15 text-[#FAF8F4]' : 'bg-[#2D2A26] text-[#FAF8F4]'
+                  : dark ? 'text-[#A8A29C] hover:text-[#FAF8F4]' : 'text-[#5C5852] hover:text-[#2D2A26]'
+              }`}>
               {tab.label}
             </button>
           ))}
