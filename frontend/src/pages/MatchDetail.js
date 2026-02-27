@@ -892,12 +892,17 @@ function MatchModeProfiles({ myModes, theirModes, nameA, nameB, pictureA, pictur
 
 // ─── Vedic Synastry Section (Match Detail) ───────────────────────────────────
 function VedicSynastrySectionMD({ section, index, nameA, nameB }) {
+  const { dark } = useTheme();
+  const t1 = dark ? '#FAF8F4' : '#2D2A26';
+  const t2 = dark ? '#A8A29C' : '#5C5852';
+  const t3 = dark ? '#6B6560' : '#8C8882';
+  const bd = dark ? '#2D2A26' : '#EAE5DD';
+  const bg = dark ? '#111009' : '#F6F3ED';
   const [open, setOpen] = useState(index < 3);
 
   const renderBody = () => {
-    // Karmic sentence / contrast / closing
     if (section.sentence) return (
-      <div className="bg-[#2D2A26] rounded-2xl px-8 py-8">
+      <div className="rounded-2xl px-8 py-8" style={{ background: dark ? '#1C1A16' : '#2D2A26' }}>
         <p className="text-xl font-light text-[#FAF8F4] leading-relaxed whitespace-pre-line"
           style={{ fontFamily: "'Playfair Display', serif" }}>{section.sentence}</p>
       </div>
@@ -905,28 +910,27 @@ function VedicSynastrySectionMD({ section, index, nameA, nameB }) {
     if (section.lines) return (
       <div className="space-y-2">
         {section.lines.filter(Boolean).map((line, i) => (
-          <p key={i} className="text-sm text-[#2D2A26] leading-relaxed italic">{line}</p>
+          <p key={i} className="text-sm leading-relaxed italic" style={{ color: t1 }}>{line}</p>
         ))}
       </div>
     );
 
     return (
       <div className="space-y-5">
-        {/* Two-person columns if person data exists */}
         {(section.person_a_solar || section.person_a_planet || section.person_a) && (
           <div className="grid md:grid-cols-2 gap-6">
             {[section.person_a_solar || section.person_a_planet || section.person_a,
               section.person_b_solar || section.person_b_planet || section.person_b].map((p, i) => p && (
               <div key={i}>
-                <p className="text-xs font-mono uppercase tracking-wider text-[#8C8882] mb-2">{p.name || (i === 0 ? nameA : nameB)}</p>
-                {p.carries && <div className="flex flex-wrap gap-1.5">{p.carries.map((t,j)=><span key={j} className="text-xs px-2.5 py-1 rounded-full bg-[#F6F3ED] border border-[#EAE5DD] text-[#2D2A26]">{t}</span>)}</div>}
-                {p.brings && <div className="flex flex-wrap gap-1.5">{p.brings.map((t,j)=><span key={j} className="text-xs px-2.5 py-1 rounded-full bg-[#F6F3ED] border border-[#EAE5DD] text-[#2D2A26]">{t}</span>)}</div>}
+                <p className="text-xs font-mono uppercase tracking-wider mb-2" style={{ color: t3 }}>{p.name || (i === 0 ? nameA : nameB)}</p>
+                {p.carries && <div className="flex flex-wrap gap-1.5">{p.carries.map((t,j)=><span key={j} className="text-xs px-2.5 py-1 rounded-full border" style={{ background: bg, borderColor: bd, color: t1 }}>{t}</span>)}</div>}
+                {p.brings && <div className="flex flex-wrap gap-1.5">{p.brings.map((t,j)=><span key={j} className="text-xs px-2.5 py-1 rounded-full border" style={{ background: bg, borderColor: bd, color: t1 }}>{t}</span>)}</div>}
                 {p.becomes && <div className="flex flex-wrap gap-1.5">{p.becomes.map((t,j)=><span key={j} className="text-xs px-2.5 py-1 rounded-full border border-[#2D9B2D]/30 text-[#2D9B2D] bg-[#2D9B2D]/5">{t}</span>)}</div>}
-                {p.sign && <p className="text-sm text-[#2D2A26] mt-1">Sun: <strong>{p.sign}</strong></p>}
-                {p.tone && <p className="text-xs text-[#8C8882] mt-1">{p.tone}</p>}
-                {p.dominant && <p className="text-xs text-[#8C8882] mt-1">Dominant: {p.dominant}</p>}
-                {p.style && <p className="text-xs text-[#8C8882] italic mt-1">{p.style}</p>}
-                {p.response && <p className="text-xs text-[#5C5852] mt-1">{p.response}</p>}
+                {p.sign && <p className="text-sm mt-1" style={{ color: t1 }}>Sun: <strong>{p.sign}</strong></p>}
+                {p.tone && <p className="text-xs mt-1" style={{ color: t3 }}>{p.tone}</p>}
+                {p.dominant && <p className="text-xs mt-1" style={{ color: t3 }}>Dominant: {p.dominant}</p>}
+                {p.style && <p className="text-xs italic mt-1" style={{ color: t3 }}>{p.style}</p>}
+                {p.response && <p className="text-xs mt-1" style={{ color: t2 }}>{p.response}</p>}
               </div>
             ))}
           </div>
