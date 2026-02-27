@@ -9,6 +9,17 @@ import PrismCard from '../components/PrismCard';
 import ArchetypeSymbol from '../components/ArchetypeSymbol';
 import { Compass, ChevronDown, ChevronUp, Brain, Heart, Link2, Zap, Moon, Target, Users, Briefcase, Activity, AlertTriangle, Star, Plus, Minus, Pencil, Check, X, Lock, Wrench, MapPin, Calendar, Clock, Camera, ImagePlus } from 'lucide-react';
 
+// ─── Dark-mode theme helper ───────────────────────────────────────────────────
+const T = (dark) => ({
+  bg:      dark ? '#111009' : '#F6F3ED',
+  bgCard:  dark ? '#1C1A16' : '#FAF8F4',
+  bgInput: dark ? '#0F0D0A' : '#F6F3ED',
+  bd:      dark ? '#2D2A26' : '#EAE5DD',
+  t1:      dark ? '#FAF8F4' : '#2D2A26',
+  t2:      dark ? '#A8A29C' : '#5C5852',
+  t3:      dark ? '#6B6560' : '#8C8882',
+});
+
 const MODE_PHOTO_RULES = {
   closeness:  { label: 'Portrait only',             allowed: ['Self portrait', 'Self full body', 'Lifestyle self'], blocked: ['Group shots', 'Objects only', 'Memes'] },
   friendship: { label: 'People + moments + things', allowed: ['With friends', 'Group moments', 'Hobbies + pets'], blocked: [] },
