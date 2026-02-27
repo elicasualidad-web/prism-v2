@@ -613,6 +613,7 @@ async def generate_synastry_sigil(
         style=style,
         name_a=name_a,
         name_b=name_b,
+        theme=theme,
     )
 
     # Generate image
