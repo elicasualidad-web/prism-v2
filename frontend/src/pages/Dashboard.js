@@ -536,8 +536,9 @@ function extractTileSignal(section) {
 
 // ── Profile Mosaic component ─────────────────────────────────────────────────
 function ProfileMosaic({ sections }) {
+  const { dark } = useTheme();
+  const th = T(dark);
   const [expanded, setExpanded] = useState(null);
-
   const toggle = (id) => setExpanded(prev => prev === id ? null : id);
 
   return (
@@ -547,30 +548,30 @@ function ProfileMosaic({ sections }) {
         const Icon = cfg.icon;
         const { signal, mainTraits, counterTraits, note } = extractTileSignal(section);
         const isExp = expanded === section.id;
-        const isDark = section.id === 'shadow';
+        const isShadow = section.id === 'shadow';
+        const tileBg = isShadow ? (dark ? '#2A1A0F' : '#2D2A26') : th.bgCard;
+        const tileBorder = isShadow ? 'none' : `1px solid ${th.bd}`;
+        const textPrimary = isShadow ? '#FAF8F4' : th.t1;
+        const textMuted = isShadow ? 'rgba(250,248,244,0.40)' : th.t3;
+        const borderFaint = isShadow ? 'rgba(250,248,244,0.10)' : th.bd;
 
         return (
           <div key={section.id}
-            className={`rounded-2xl transition-all duration-300 overflow-hidden ${
-              isDark ? 'bg-[#2D2A26]' : 'bg-[#FAF8F4] border border-[#EAE5DD]'
-            } ${isExp ? 'lg:col-span-1' : ''}`}>
+            className={`rounded-2xl transition-all duration-300 overflow-hidden ${isExp ? 'lg:col-span-1' : ''}`}
+            style={{ background: tileBg, border: tileBorder }}>
 
-            {/* Tile header */}
             <div className="p-5">
               <div className="flex items-start justify-between mb-4">
                 <div className="flex items-center gap-2">
                   <div className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0"
-                    style={{ backgroundColor: cfg.color + (isDark ? '30' : '15') }}>
+                    style={{ backgroundColor: cfg.color + '30' }}>
                     <Icon className="w-3.5 h-3.5" style={{ color: cfg.color }} strokeWidth={1.5} />
                   </div>
                   <div>
-                    <p className="text-xs font-mono uppercase tracking-[0.25em]"
-                      style={{ color: isDark ? cfg.color + 'CC' : cfg.color }}>
+                    <p className="text-xs font-mono uppercase tracking-[0.25em]" style={{ color: cfg.color }}>
                       {String(idx + 1).padStart(2, '0')}
                     </p>
-                    <p className="text-xs font-mono text-[#8C8882]" style={{ color: isDark ? '#8C8882' : '#8C8882' }}>
-                      {cfg.label}
-                    </p>
+                    <p className="text-xs font-mono" style={{ color: textMuted }}>{cfg.label}</p>
                   </div>
                 </div>
                 <button onClick={() => toggle(section.id)}
@@ -580,15 +581,13 @@ function ProfileMosaic({ sections }) {
                 </button>
               </div>
 
-              {/* Primary signal */}
               {signal && (
-                <p className={`text-base font-medium leading-snug mb-4 ${isDark ? 'text-[#FAF8F4]' : 'text-[#2D2A26]'}`}
-                  style={{ fontFamily: "'Playfair Display', serif" }}>
+                <p className="text-base font-medium leading-snug mb-4"
+                  style={{ fontFamily: "'Playfair Display', serif", color: textPrimary }}>
                   {signal.length > 80 ? signal.slice(0, 80) + '…' : signal}
                 </p>
               )}
 
-              {/* Main trait chips */}
               {mainTraits.length > 0 && (
                 <div className="flex flex-wrap gap-1.5 mb-2">
                   {mainTraits.map((t, i) => (
@@ -600,23 +599,20 @@ function ProfileMosaic({ sections }) {
                 </div>
               )}
 
-              {/* Counter trait chips (detaches / dislikes / repelled) */}
               {counterTraits.length > 0 && (
                 <div className="flex flex-wrap gap-1.5">
                   {counterTraits.map((t, i) => (
                     <span key={i} className="text-xs font-mono px-2 py-0.5 rounded-full"
-                      style={{ backgroundColor: '#EAE5DD', color: '#5C5852' }}>
+                      style={{ backgroundColor: th.bd, color: th.t2 }}>
                       {t.length > 32 ? t.slice(0, 32) + '…' : t}
                     </span>
                   ))}
                 </div>
               )}
 
-              {/* Note */}
               {!isExp && note && (
-                <p className={`text-xs italic mt-3 leading-relaxed border-t pt-2 ${
-                  isDark ? 'text-[#FAF8F4]/40 border-[#FAF8F4]/10' : 'text-[#8C8882] border-[#EAE5DD]'
-                }`}>
+                <p className="text-xs italic mt-3 leading-relaxed border-t pt-2"
+                  style={{ color: textMuted, borderColor: borderFaint }}>
                   {note.length > 80 ? note.slice(0, 80) + '…' : note}
                 </p>
               )}
