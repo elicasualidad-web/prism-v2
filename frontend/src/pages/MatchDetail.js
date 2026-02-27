@@ -1403,6 +1403,34 @@ export default function MatchDetail() {
             )}
           </section>
         )}
+
+        {/* ── Vedic Astrology Tab ── */}
+        {activeTab === 'vedic' && (
+          <section className="py-6" data-testid="vedic-synastry-section">
+            {jyotishSynastry ? (
+              <>
+                {/* Header */}
+                <div className="mb-8">
+                  <p className="text-sm font-mono uppercase tracking-[0.2em] text-[#8C8882] mb-1">Classical Jyotish · Psychological & Karmic Synastry</p>
+                  <h2 className="text-3xl font-light text-[#2D2A26] mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>
+                    {nameA} × {nameB}
+                  </h2>
+                  {jyotishSynastry.core_axis && (
+                    <p className="text-sm text-[#8C8882] font-mono">Core Axis: {jyotishSynastry.core_axis}</p>
+                  )}
+                </div>
+                {/* Sections */}
+                {jyotishSynastry.sections?.map((section, i) => (
+                  <VedicSynastrySectionMD key={section.title} section={section} index={i} nameA={nameA} nameB={nameB} />
+                ))}
+              </>
+            ) : (
+              <div className="flex items-center justify-center py-16">
+                <div className="w-5 h-5 border-2 border-[#2D2A26] border-t-transparent rounded-full animate-spin" />
+              </div>
+            )}
+          </section>
+        )}
       </div>
     </div>
   );
