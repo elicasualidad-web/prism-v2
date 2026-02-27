@@ -699,9 +699,9 @@ function ModeProfilePanel({ name, picture, modeData, pillarScore, color, align =
         </p>
       )}
 
-      {/* Photo fan */}
+      {/* Scrollable photo strip — replaces fan, fills empty space beside dynamic card */}
       {modePhotos.length > 0 && (
-        <PhotoFan photos={modePhotos} color={color} side={isRight ? 'right' : 'left'} label="" />
+        <ScrollablePhotos photos={modePhotos} color={color} align={isRight ? 'right' : 'left'} />
       )}
 
       {/* Vedic score + hover tooltip — label text only is hoverable */}
