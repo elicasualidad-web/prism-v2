@@ -1282,86 +1282,128 @@ export default function MatchDetail() {
 
             {/* 5. Dynamic card — bottom */}
             {matchType && (() => {
+              const hasSigil = !!sigil?.image_base64;
+              const tc = hasSigil ? {
+                primary:   '#FFFFFF',
+                secondary: 'rgba(255,255,255,0.85)',
+                muted:     'rgba(255,255,255,0.60)',
+                border:    'rgba(255,255,255,0.20)',
+                track:     'rgba(255,255,255,0.25)',
+                fill:      'rgba(255,255,255,0.90)',
+                pillSecBg: 'rgba(255,255,255,0.12)',
+                pillSecBorder: 'rgba(255,255,255,0.25)',
+              } : {
+                primary:   '#2D2A26',
+                secondary: '#5C5852',
+                muted:     '#8C8882',
+                border:    '#EAE5DD',
+                track:     '#EAE5DD',
+                fill:      '#2D2A26',
+                pillSecBg: '#F6F3ED',
+                pillSecBorder: '#EAE5DD',
+              };
               const allTypes = [
                 { key: matchTypeKey, display: matchType, primary: true },
                 data.secondary_display && { key: match.secondary_match_type, display: data.secondary_display, primary: false },
                 data.tertiary_display  && { key: match.tertiary_match_type,  display: data.tertiary_display,  primary: false },
               ].filter(Boolean);
               return (
-                <div className="mt-3 rounded-2xl border border-[#EAE5DD] bg-[#FAF8F4] px-5 py-4 space-y-3">
-                  <div className="flex flex-wrap gap-2">
-                    {allTypes.map(mt => (
-                      <div key={mt.key} className="flex items-center gap-1.5 px-3 py-1.5 rounded-full"
-                        style={mt.primary ? { background: '#2D2A26', color: '#FAF8F4' } : { border: '1px solid #EAE5DD', color: '#5C5852', background: '#F6F3ED' }}>
-                        <ArchetypeSymbol type={mt.key} size={11} color={mt.primary ? '#FAF8F4' : undefined} />
-                        <span className="text-sm font-medium">{mt.display}</span>
-                      </div>
-                    ))}
-                  </div>
-                  {matchInfo.feels_like && (
-                    <p className="text-sm font-medium text-[#2D2A26]" style={{ fontFamily: "'Playfair Display', serif" }}>{matchInfo.feels_like}</p>
+                <div className="mt-3 rounded-2xl overflow-hidden relative"
+                  style={{
+                    border: `1px solid ${tc.border}`,
+                    ...(hasSigil ? {
+                      backgroundImage: `url(data:image/png;base64,${sigil.image_base64})`,
+                      backgroundSize: 'cover',
+                      backgroundPosition: 'center',
+                    } : { background: '#FAF8F4' })
+                  }}>
+                  {/* Dark overlay for legibility */}
+                  {hasSigil && (
+                    <div className="absolute inset-0 bg-black/65 backdrop-blur-[1px]" />
                   )}
-                  {matchInfo.description && (
-                    <p className="text-sm text-[#5C5852] leading-relaxed">{matchInfo.description}</p>
-                  )}
-                  {/* One directive — CTA */}
-                  {(() => {
-                    const fr = indices?.friction || 0, at = indices?.attraction || 0;
-                    const st = indices?.stability || 0, re = indices?.resilience || 0;
-                    const cta = stateMode === 'activated'
-                      ? STATE_CTA.activated(fr, at)
-                      : stateMode === 'conflict'
-                      ? STATE_CTA.conflict(fr, re)
-                      : STATE_CTA.baseline(fr, at, st, re);
-                    const sc = STATES[stateMode];
-                    return (
-                      <div className="border-t border-[#EAE5DD] pt-3 space-y-3">
-                        {/* 3-state toggle */}
-                        <div className="flex gap-1">
-                          {Object.entries(STATES).map(([k, s]) => (
-                            <button key={k} onClick={() => setStateMode(k)}
-                              className="flex-1 py-1.5 rounded-lg text-xs font-medium transition-all border focus:outline-none"
-                              style={stateMode === k
-                                ? { backgroundColor: s.color, color: '#FAF8F4', borderColor: s.color }
-                                : { color: '#8C8882', borderColor: '#EAE5DD' }}>
-                              {s.label}
-                            </button>
-                          ))}
-                        </div>
-                        <p className="text-xs font-mono text-[#8C8882] italic">{sc.desc}</p>
-                        <div>
-                          <p className="text-xs font-mono uppercase tracking-wider text-[#8C8882] mb-0.5">If you do one thing</p>
-                          <p className="text-sm font-medium leading-relaxed italic" style={{ color: sc.color }}>{cta}</p>
-                        </div>
-                      </div>
-                    );
-                  })()}
-                  {matchInfo.meters && (
-                    <div className="grid grid-cols-3 gap-2.5 pt-2.5 border-t border-[#EAE5DD]">
-                      {[
-                        { k: 'ease',      desc: 'How naturally you flow together without friction or effort.' },
-                        { k: 'growth',    desc: 'How much this dynamic challenges and expands both people.' },
-                        { k: 'stability', desc: 'How reliable and grounded the connection is over time.' },
-                      ].map(({ k, desc }) => {
-                        const v = matchInfo.meters[k] || 0;
-                        return (
-                          <div key={k} className="relative group cursor-help">
-                            <div className="flex items-center justify-between mb-1">
-                              <span className="text-xs font-mono uppercase text-[#8C8882] border-b border-dotted border-[#8C8882]/40">{k}</span>
-                              <span className="text-xs font-mono font-medium text-[#2D2A26]">{v}</span>
-                            </div>
-                            <div className="h-1.5 bg-[#EAE5DD] rounded-full overflow-hidden">
-                              <div className="h-full bg-[#2D2A26] rounded-full" style={{ width: `${v}%` }} />
-                            </div>
-                            <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-50 w-44 bg-[#2D2A26] text-[#FAF8F4] rounded-xl px-3 py-2 opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity shadow-xl">
-                              <p className="text-xs font-mono uppercase tracking-wider text-[#FAF8F4]/60 mb-1">{k}</p>
-                              <p className="text-xs text-[#FAF8F4]/75 leading-relaxed">{desc}</p>
-                            </div>
-                          </div>
-                        );
-                      })}
+                  {/* Sigil badge */}
+                  {hasSigil && (
+                    <div className="absolute top-3 right-3 z-10 bg-black/40 backdrop-blur-sm rounded-lg px-2 py-1">
+                      <p className="text-[9px] font-mono text-white/50 uppercase tracking-wider">sigil · {sigil.style}</p>
                     </div>
                   )}
+                  <div className="relative z-10 px-5 py-4 space-y-3">
+                    <div className="flex flex-wrap gap-2">
+                      {allTypes.map(mt => (
+                        <div key={mt.key} className="flex items-center gap-1.5 px-3 py-1.5 rounded-full"
+                          style={mt.primary
+                            ? { background: hasSigil ? 'rgba(255,255,255,0.18)' : '#2D2A26', color: '#FAF8F4', border: hasSigil ? '1px solid rgba(255,255,255,0.30)' : 'none' }
+                            : { border: `1px solid ${tc.pillSecBorder}`, color: tc.secondary, background: tc.pillSecBg }}>
+                          <ArchetypeSymbol type={mt.key} size={11} color="#FAF8F4" />
+                          <span className="text-sm font-medium">{mt.display}</span>
+                        </div>
+                      ))}
+                    </div>
+                    {matchInfo.feels_like && (
+                      <p className="text-sm font-medium" style={{ fontFamily: "'Playfair Display', serif", color: tc.primary }}>{matchInfo.feels_like}</p>
+                    )}
+                    {matchInfo.description && (
+                      <p className="text-sm leading-relaxed" style={{ color: tc.secondary }}>{matchInfo.description}</p>
+                    )}
+                    {/* One directive — CTA */}
+                    {(() => {
+                      const fr = indices?.friction || 0, at = indices?.attraction || 0;
+                      const st = indices?.stability || 0, re = indices?.resilience || 0;
+                      const cta = stateMode === 'activated'
+                        ? STATE_CTA.activated(fr, at)
+                        : stateMode === 'conflict'
+                        ? STATE_CTA.conflict(fr, re)
+                        : STATE_CTA.baseline(fr, at, st, re);
+                      const sc = STATES[stateMode];
+                      return (
+                        <div className="pt-3 space-y-3" style={{ borderTop: `1px solid ${tc.border}` }}>
+                          {/* 3-state toggle */}
+                          <div className="flex gap-1">
+                            {Object.entries(STATES).map(([k, s]) => (
+                              <button key={k} onClick={() => setStateMode(k)}
+                                className="flex-1 py-1.5 rounded-lg text-xs font-medium transition-all border focus:outline-none"
+                                style={stateMode === k
+                                  ? { backgroundColor: s.color, color: '#FAF8F4', borderColor: s.color }
+                                  : { color: tc.muted, borderColor: tc.border, background: hasSigil ? 'rgba(0,0,0,0.25)' : 'transparent' }}>
+                                {s.label}
+                              </button>
+                            ))}
+                          </div>
+                          <p className="text-xs font-mono italic" style={{ color: tc.muted }}>{sc.desc}</p>
+                          <div>
+                            <p className="text-xs font-mono uppercase tracking-wider mb-0.5" style={{ color: tc.muted }}>If you do one thing</p>
+                            <p className="text-sm font-medium leading-relaxed italic" style={{ color: hasSigil ? '#FFFFFF' : sc.color, textShadow: hasSigil ? '0 1px 4px rgba(0,0,0,0.5)' : 'none' }}>{cta}</p>
+                          </div>
+                        </div>
+                      );
+                    })()}
+                    {matchInfo.meters && (
+                      <div className="grid grid-cols-3 gap-2.5 pt-2.5" style={{ borderTop: `1px solid ${tc.border}` }}>
+                        {[
+                          { k: 'ease',      desc: 'How naturally you flow together without friction or effort.' },
+                          { k: 'growth',    desc: 'How much this dynamic challenges and expands both people.' },
+                          { k: 'stability', desc: 'How reliable and grounded the connection is over time.' },
+                        ].map(({ k, desc }) => {
+                          const v = matchInfo.meters[k] || 0;
+                          return (
+                            <div key={k} className="relative group cursor-help">
+                              <div className="flex items-center justify-between mb-1">
+                                <span className="text-xs font-mono uppercase border-b border-dotted" style={{ color: tc.muted, borderColor: tc.muted + '60' }}>{k}</span>
+                                <span className="text-xs font-mono font-medium" style={{ color: tc.primary }}>{v}</span>
+                              </div>
+                              <div className="h-1.5 rounded-full overflow-hidden" style={{ background: tc.track }}>
+                                <div className="h-full rounded-full" style={{ width: `${v}%`, background: tc.fill }} />
+                              </div>
+                              <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-50 w-44 bg-[#2D2A26] text-[#FAF8F4] rounded-xl px-3 py-2 opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity shadow-xl">
+                                <p className="text-xs font-mono uppercase tracking-wider text-[#FAF8F4]/60 mb-1">{k}</p>
+                                <p className="text-xs text-[#FAF8F4]/75 leading-relaxed">{desc}</p>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
                 </div>
               );
             })()}
