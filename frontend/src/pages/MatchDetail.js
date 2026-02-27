@@ -1125,6 +1125,13 @@ export default function MatchDetail() {
     finally { setSigilLoading(false); }
   };
 
+  // Auto-generate sigil when page loads
+  useEffect(() => {
+    if (data && userId && !sigil && !sigilLoading) {
+      handleGenerateSigil('cosmic', false);
+    }
+  }, [data, userId]); // eslint-disable-line
+
   // Which name is A vs B
   const nameA = user?.display_name?.split(' ')[0] || 'You';
   const nameB = tu.display_name?.split(' ')[0] || 'Them';
