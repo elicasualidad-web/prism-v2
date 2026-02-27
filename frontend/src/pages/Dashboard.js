@@ -94,6 +94,8 @@ const MODE_FIELD_CONFIG = {
 
 // ─── Profile Mode Card ────────────────────────────────────────────────────────
 function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onActiveModeChange }) {
+  const { dark } = useTheme();
+  const th = T(dark);
   const [tab, setTab] = useState('friendship');
   const [modesData, setModesData] = useState(null);
   const [birthDisplay, setBirthDisplay] = useState({});
