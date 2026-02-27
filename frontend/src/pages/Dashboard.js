@@ -14,6 +14,21 @@ const MODE_PHOTO_RULES = {
   build:      { label: 'Work + proof + tools',      allowed: ['Work setup', 'Projects + tools', 'Portfolio shots'], blocked: [] },
 };
 
+const MODE_INTERESTS = {
+  closeness: {
+    label: 'Intimacy & Connection',
+    suggestions: ['slow-burn', 'direct', 'physical touch', 'words of affirmation', 'acts of service', 'quality time', 'deep presence', 'playful', 'romantic', 'sensual', 'intellectual bond', 'spiritual connection', 'consistency', 'spontaneity', 'emotional depth', 'vulnerability'],
+  },
+  friendship: {
+    label: 'Interests & Vibe',
+    suggestions: ['travel', 'food & dining', 'music', 'hiking', 'art', 'gaming', 'reading', 'movies', 'cooking', 'photography', 'fitness', 'concerts', 'one-on-one', 'group hangs', 'spontaneous plans', 'coffee dates', 'deep convos', 'humor', 'sports', 'nature', 'nightlife', 'creativity'],
+  },
+  build: {
+    label: 'Skills & Focus',
+    suggestions: ['product', 'design', 'engineering', 'marketing', 'writing', 'strategy', 'operations', 'research', 'async-first', 'visual thinker', 'analytical', 'systems', 'creative direction', 'tech', 'startup', 'impact-driven', 'data', 'brand', 'growth', 'finance', 'consulting'],
+  },
+};
+
 async function compressPhoto(file) {
   return new Promise((resolve) => {
     const img = new window.Image();
