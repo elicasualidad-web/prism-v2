@@ -940,7 +940,7 @@ export default function MatchDetail() {
                   <div className="flex items-center justify-center gap-5 mb-3">
                     <div className="flex items-center gap-1.5 group relative cursor-help">
                       <span className="text-xs font-mono text-[#8C8882]">{nameA}</span>
-                      <span className="text-2xl font-mono" style={{ color: COLOR_A }}>{Math.round(myScore)}</span>
+                      <span className="text-3xl font-mono" style={{ color: COLOR_A }}>{Math.round(myScore)}</span>
                       <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-50 w-44 bg-[#2D2A26] text-[#FAF8F4] rounded-xl px-3 py-2 opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity shadow-xl">
                         <p className="text-xs font-mono uppercase tracking-wider mb-1" style={{ color: COLOR_A }}>{nameA}</p>
                         <p className="text-xs text-[#FAF8F4]/70">{meta.label} score derived from {meta.label === 'Intimacy' ? 'Venus, Moon & Mars' : meta.label === 'Friendship' ? 'Jupiter, Mercury & Sun' : 'Saturn, Mercury & Mars'} planetary forces.</p>
@@ -955,7 +955,7 @@ export default function MatchDetail() {
                       </div>
                     </div>
                     <div className="flex items-center gap-1.5 group relative cursor-help">
-                      <span className="text-2xl font-mono" style={{ color: COLOR_B }}>{Math.round(theirScore)}</span>
+                      <span className="text-3xl font-mono" style={{ color: COLOR_B }}>{Math.round(theirScore)}</span>
                       <span className="text-xs font-mono text-[#8C8882]">{nameB}</span>
                       <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-50 w-44 bg-[#2D2A26] text-[#FAF8F4] rounded-xl px-3 py-2 opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity shadow-xl">
                         <p className="text-xs font-mono uppercase tracking-wider mb-1" style={{ color: COLOR_B }}>{nameB}</p>
