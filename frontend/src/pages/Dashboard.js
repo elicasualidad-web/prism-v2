@@ -721,6 +721,8 @@ const PLANETS = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn',
 
 // ── Intelligence layer (fix: outline-none on focus) ──────────────────────────
 function ReadingCard({ section, index }) {
+  const { dark } = useTheme();
+  const th = T(dark);
   const [open, setOpen] = useState(false);
 
   const SubLabel = ({ children, color = '#8C8882' }) => (
