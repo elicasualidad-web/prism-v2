@@ -83,16 +83,16 @@ function FusionSignature({ indices, mode = 'closeness', emptyA = false, emptyB =
         </radialGradient>
       </defs>
 
-      <line x1="10" y1="40" x2="310" y2="40" stroke={mc.beamA} strokeWidth={0.8 + at / 120} strokeOpacity="0.35" />
-      <line x1="10" y1="22" x2="310" y2="58" stroke={mc.beamB} strokeWidth={0.6 + st / 130} strokeOpacity="0.25" />
-      <line x1="10" y1="58" x2="310" y2="22" stroke={mc.beamC} strokeWidth={0.6 + fr / 130} strokeOpacity="0.25" />
+      <line x1="10" y1="58" x2="310" y2="58" stroke={mc.beamA} strokeWidth={0.8 + at / 120} strokeOpacity="0.35" />
+      <line x1="10" y1="30" x2="310" y2="86" stroke={mc.beamB} strokeWidth={0.6 + st / 130} strokeOpacity="0.25" />
+      <line x1="10" y1="86" x2="310" y2="30" stroke={mc.beamC} strokeWidth={0.6 + fr / 130} strokeOpacity="0.25" />
 
       <g dangerouslySetInnerHTML={{ __html: geo }} />
 
-      <path d="M135,40 L160,16 L185,40 L160,64 Z"
+      <path d="M135,58 L160,30 L185,58 L160,86 Z"
         fill="url(#diamond-grad)" stroke={diamondColor} strokeWidth="2"
         filter="url(#prism-glow)" strokeLinejoin="round" />
-      <circle cx="160" cy="40" r="4" fill={diamondColor} filter="url(#prism-glow)" />
+      <circle cx="160" cy="58" r="4" fill={diamondColor} filter="url(#prism-glow)" />
     </svg>
   );
 }
