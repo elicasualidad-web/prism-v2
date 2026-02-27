@@ -640,13 +640,14 @@ async def generate_synastry_sigil(
                 "user_id_b": target_user_id,
                 "mode": mode,
                 "style": style,
+                "theme": theme,
                 "image_base64": image_base64,
                 "prompt": prompt,
                 "generated_at": datetime.now(timezone.utc).isoformat(),
             }},
             upsert=True,
         )
-        return {"image_base64": image_base64, "cached": False, "style": style}
+        return {"image_base64": image_base64, "cached": False, "style": style, "theme": theme}
 
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Image generation failed: {str(e)}")
