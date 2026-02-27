@@ -270,51 +270,6 @@ export default function Settings() {
             <p className="text-[9px] text-[#8C8882] mt-1">Shows as "Lives in" on your match profile.</p>
           </div>
 
-          {/* Interests */}
-          <div>
-            <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">{t("settings.interests")}</Label>
-            <div className="flex flex-wrap gap-2 mb-2">
-              {interests.map((int, i) => (
-                <span key={i} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs bg-[#F4EFE7] text-[#2D2A26] border border-[#EAE5DD]">
-                  {int}
-                  <button onClick={() => setInterests(interests.filter((_, j) => j !== i))} className="text-[#8C8882] hover:text-[#E40303]">
-                    <X className="w-3 h-3" strokeWidth={2} />
-                  </button>
-                </span>
-              ))}
-            </div>
-            <div className="flex gap-2">
-              <Input value={newInterest} onChange={e => setNewInterest(e.target.value)} placeholder="Add interest..."
-                className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-sm flex-1"
-                onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); addInterest(); } }} />
-              <Button onClick={addInterest} variant="outline" size="sm" className="border-[#EAE5DD] rounded-lg">
-                <Plus className="w-4 h-4" strokeWidth={1.5} />
-              </Button>
-            </div>
-          </div>
-
-          {/* Photos */}
-          <div>
-            <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">Photos ({photos.length}/5)</Label>
-            <div className="flex gap-3 flex-wrap">
-              {photos.map((p, i) => (
-                <div key={i} className="relative w-20 h-20 rounded-xl overflow-hidden border border-[#EAE5DD] group">
-                  <img src={p} alt="" className="w-full h-full object-cover" />
-                  <button onClick={() => handleRemovePhoto(i)}
-                    className="absolute top-1 right-1 w-5 h-5 bg-black/50 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                    <X className="w-3 h-3 text-white" strokeWidth={2} />
-                  </button>
-                </div>
-              ))}
-              {photos.length < 5 && (
-                <label className="w-20 h-20 rounded-xl border-2 border-dashed border-[#EAE5DD] flex items-center justify-center cursor-pointer hover:border-[#2D2A26]/30 transition-colors">
-                  <Plus className="w-5 h-5 text-[#8C8882]" strokeWidth={1.5} />
-                  <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={handlePhotoUpload} />
-                </label>
-              )}
-            </div>
-          </div>
-
           {/* Mode + Exposure */}
           <div className="grid grid-cols-2 gap-4">
             <div>
