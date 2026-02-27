@@ -61,11 +61,11 @@ function FusionSignature({ indices, mode = 'closeness', emptyA = false, emptyB =
     const aO  = emptyA ? 0.3 : 1;
     const bO  = emptyB ? 0.3 : 1;
     if (mode === 'closeness') return `
-      <ellipse cx="67" cy="40" rx="68" ry="38" fill="${COLOR_A}15" stroke="${COLOR_A}" stroke-width="2.2" stroke-opacity="${aOp}" opacity="${aO}"/>
-      <ellipse cx="253" cy="40" rx="68" ry="38" fill="${rightColor}15" stroke="${rightColor}" stroke-width="2.2" stroke-opacity="${bOp}" opacity="${bO}"/>`;
+      <ellipse cx="67" cy="40" rx="68" ry="38" fill="${COLOR_A}" fill-opacity="0.1" stroke="${COLOR_A}" stroke-width="2.2" stroke-opacity="${aOp}" opacity="${aO}"/>
+      <ellipse cx="253" cy="40" rx="68" ry="38" fill="${rightColor}" fill-opacity="0.1" stroke="${rightColor}" stroke-width="2.2" stroke-opacity="${bOp}" opacity="${bO}"/>`;
     if (mode === 'friendship') return `
-      <circle cx="100" cy="40" r="72" fill="${COLOR_A}12" stroke="${COLOR_A}" stroke-width="2" stroke-opacity="${aOp}" opacity="${aO}"/>
-      <circle cx="220" cy="40" r="72" fill="${rightColor}12" stroke="${rightColor}" stroke-width="2" stroke-opacity="${bOp}" opacity="${bO}"/>`;
+      <circle cx="100" cy="40" r="72" fill="${COLOR_A}" fill-opacity="0.08" stroke="${COLOR_A}" stroke-width="2" stroke-opacity="${aOp}" opacity="${aO}"/>
+      <circle cx="220" cy="40" r="72" fill="${rightColor}" fill-opacity="0.08" stroke="${rightColor}" stroke-width="2" stroke-opacity="${bOp}" opacity="${bO}"/>`;
     const ld = [28,48,68].flatMap(x=>[16,32,48,64].map(y=>`<circle cx="${x}" cy="${y}" r="1.5" fill="${COLOR_A}" fill-opacity="0.35"/>`)).join('');
     const rd = [252,272,292].flatMap(x=>[16,32,48,64].map(y=>`<circle cx="${x}" cy="${y}" r="1.5" fill="${rightColor}" fill-opacity="0.35"/>`)).join('');
     return `
