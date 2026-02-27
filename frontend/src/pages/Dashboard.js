@@ -795,21 +795,21 @@ function ReadingCard({ section, index }) {
   };
 
   return (
-    <div className="border-t border-[#EAE5DD]">
+    <div className="border-t" style={{ borderColor: th.bd }}>
       <button
         onClick={() => setOpen(!open)}
         className="w-full flex items-start justify-between py-5 text-left group focus:outline-none focus-visible:outline-none"
         data-testid={`dash-reading-${section.id}`}>
         <div className="flex items-center gap-4">
-          <span className="text-sm font-mono font-bold text-[#8C8882]">{String(index + 1).padStart(2, '0')}</span>
-          <h3 className="text-xl font-light text-[#2D2A26] group-hover:translate-x-1 transition-transform duration-200"
-            style={{ fontFamily: "'Playfair Display', serif" }}>
+          <span className="text-sm font-mono font-bold" style={{ color: th.t3 }}>{String(index + 1).padStart(2, '0')}</span>
+          <h3 className="text-xl font-light group-hover:translate-x-1 transition-transform duration-200"
+            style={{ fontFamily: "'Playfair Display', serif", color: th.t1 }}>
             {section.title}
           </h3>
         </div>
         {open
-          ? <ChevronUp className="w-4 h-4 text-[#C0B8B0] mt-0.5 flex-shrink-0" strokeWidth={1.5} />
-          : <ChevronDown className="w-4 h-4 text-[#C0B8B0] mt-0.5 flex-shrink-0" strokeWidth={1.5} />}
+          ? <ChevronUp className="w-4 h-4 mt-0.5 flex-shrink-0" strokeWidth={1.5} style={{ color: th.t3 }} />
+          : <ChevronDown className="w-4 h-4 mt-0.5 flex-shrink-0" strokeWidth={1.5} style={{ color: th.t3 }} />}
       </button>
       {open && (
         <div className="pb-8 -mt-1 animate-fade-in">{renderBody()}</div>
