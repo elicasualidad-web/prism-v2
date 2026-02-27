@@ -243,51 +243,6 @@ function PersonProfile({ name, picture, planets, lagna, birthDisplay, currentCit
   );
 }
 
-  return (
-    <div className={`flex ${isRight ? 'flex-row-reverse' : 'flex-row'} items-start gap-5`}>
-      {/* Rounded-rectangle avatar */}
-      <div className="flex-shrink-0 w-[52px] h-[64px] rounded-[14px] overflow-hidden"
-        style={{ background: color + '18', border: `1.5px solid ${color}30` }}>
-        {picture
-          ? <img src={picture} alt="" className="w-full h-full object-cover" />
-          : <div className="w-full h-full flex items-center justify-center text-3xl font-light" style={{ color: color + '80' }}>
-              {name?.charAt(0)}
-            </div>}
-      </div>
-
-      {/* Info stack */}
-      <div className={isRight ? 'text-right' : ''}>
-        {/* Full name */}
-        <h2 className="text-xl font-light text-[#2D2A26] leading-none mb-2"
-          style={{ fontFamily: "'Playfair Display', serif" }}>
-          {name}
-        </h2>
-
-        {/* Zodiac grid */}
-        {zodiacCols.length > 0 && (
-          <div className={`flex gap-4 mb-1.5 ${isRight ? 'justify-end' : ''}`}>
-            {zodiacCols.map(col => (
-              <div key={col.label} className={isRight ? 'text-right' : ''}>
-                <p className="text-sm text-[#2D2A26] whitespace-nowrap">{col.val}</p>
-                <p className="text-xs text-[#8C8882]">{col.label}</p>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {/* Birth date · time · Born in city */}
-        {(birthDate || birthTime || birthCity) && (
-          <div className={`flex flex-wrap gap-2 text-xs font-mono text-[#8C8882] ${isRight ? 'justify-end' : ''}`}>
-            {birthDate && <span>{(() => { try { return new Date(birthDate + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); } catch { return birthDate; } })()}</span>}
-            {birthTime && <span>{birthTime}</span>}
-            {birthCity && <span>Born in {birthCity}</span>}
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
-
 // ─── Signal Strip ─────────────────────────────────────────────────────────────
 const MODE_SIGNALS = {
   closeness: [
