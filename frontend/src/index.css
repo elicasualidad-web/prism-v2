@@ -167,6 +167,22 @@ body::before {
 .dark .bg-\[\#EAE5DD\] { background-color: var(--prism-border) !important; }
 .dark .bg-\[\#F6F3ED\]\/80 { background-color: color-mix(in srgb, var(--prism-bg) 80%, transparent) !important; }
 
+/* ── Dark mode HOVER states ─────────────────────────────────────────────────── */
+/* Text hovers: prevent hover turning text dark-on-dark */
+.dark .hover\:text-\[\#2D2A26\]:hover { color: var(--prism-text) !important; }
+.dark .group:hover .group-hover\:text-\[\#2D2A26\] { color: var(--prism-text) !important; }
+.dark .group:hover .group-hover\:text-\[\#8C8882\] { color: var(--prism-text-secondary) !important; }
+
+/* Background hovers: map light hovers to dark equivalents */
+.dark .hover\:bg-\[\#F4EFE7\]:hover { background-color: var(--prism-muted) !important; }
+.dark .hover\:bg-\[\#F6F3ED\]:hover { background-color: var(--prism-bg) !important; }
+.dark .hover\:bg-\[\#EAE5DD\]\/50:hover { background-color: rgba(42, 46, 53, 0.5) !important; }
+
+/* Border hovers */
+.dark .hover\:border-\[\#2D2A26\]\/30:hover { border-color: var(--prism-border) !important; }
+.dark .hover\:border-\[\#2D2A26\]:hover { border-color: var(--prism-text) !important; }
+.dark .group:hover .group-hover\:border-\[\#8C8882\] { border-color: var(--prism-text-muted) !important; }
+
 /* Dark mode scrollbar */
 .dark ::-webkit-scrollbar-track { background: var(--prism-bg); }
 .dark ::-webkit-scrollbar-thumb { background: var(--prism-border); }
