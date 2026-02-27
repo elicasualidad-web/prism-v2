@@ -777,9 +777,9 @@ function ReadingCard({ section, index }) {
         onClick={() => setOpen(!open)}
         className="w-full flex items-start justify-between py-5 text-left group focus:outline-none focus-visible:outline-none"
         data-testid={`dash-reading-${section.id}`}>
-        <div className="flex items-center gap-3">
-          <span className="text-xs font-mono text-[#C0B8B0]">{String(index + 1).padStart(2, '0')}</span>
-          <h3 className="text-lg font-light text-[#2D2A26] group-hover:translate-x-1 transition-transform duration-200"
+        <div className="flex items-center gap-4">
+          <span className="text-sm font-mono font-bold text-[#8C8882]">{String(index + 1).padStart(2, '0')}</span>
+          <h3 className="text-xl font-light text-[#2D2A26] group-hover:translate-x-1 transition-transform duration-200"
             style={{ fontFamily: "'Playfair Display', serif" }}>
             {section.title}
           </h3>
