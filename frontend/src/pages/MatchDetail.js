@@ -1281,7 +1281,7 @@ export default function MatchDetail() {
                                 className="flex-1 py-1.5 rounded-lg text-xs font-medium transition-all border focus:outline-none"
                                 style={stateMode === k
                                   ? { backgroundColor: s.color, color: '#FAF8F4', borderColor: s.color }
-                                  : { color: tc.muted, borderColor: tc.border, background: hasSigil ? 'rgba(0,0,0,0.25)' : 'transparent' }}>
+                                  : { color: tc.muted, borderColor: tc.border, background: hasSigil ? (dark ? 'rgba(0,0,0,0.25)' : 'rgba(255,255,255,0.35)') : 'transparent' }}>
                                 {s.label}
                               </button>
                             ))}
@@ -1289,7 +1289,7 @@ export default function MatchDetail() {
                           <p className="text-xs font-mono italic" style={{ color: tc.muted }}>{sc.desc}</p>
                           <div>
                             <p className="text-xs font-mono uppercase tracking-wider mb-0.5" style={{ color: tc.muted }}>If you do one thing</p>
-                            <p className="text-sm font-medium leading-relaxed italic" style={{ color: hasSigil ? '#FFFFFF' : sc.color, textShadow: hasSigil ? '0 1px 4px rgba(0,0,0,0.5)' : 'none' }}>{cta}</p>
+                            <p className="text-sm font-medium leading-relaxed italic" style={{ color: hasSigil ? tc.primary : sc.color, textShadow: hasSigil && dark ? '0 1px 4px rgba(0,0,0,0.5)' : 'none' }}>{cta}</p>
                           </div>
                         </div>
                       );
