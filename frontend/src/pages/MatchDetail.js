@@ -295,8 +295,8 @@ function SignalStrip({ indices, matchType, matchTypeKey, loopType, stressMode, o
         {signals.map(b => (
           <div key={b.key}>
             <div className="flex items-center justify-between mb-1.5">
-              <span className="text-xs font-mono text-[#8C8882]">{b.label}</span>
-              <span className="text-xs font-mono text-[#2D2A26]">{Math.round(indices?.[b.key] || 0)}</span>
+              <span className="text-xs font-medium text-[#5C5852]">{b.label}</span>
+              <span className="text-sm font-mono font-medium text-[#2D2A26]">{Math.round(indices?.[b.key] || 0)}</span>
             </div>
             <div className="h-0.5 bg-[#EAE5DD] rounded-full overflow-hidden">
               <div className="h-full rounded-full transition-all duration-700"
