@@ -1231,6 +1231,7 @@ export default function MatchDetail() {
                 data.tertiary_display  && { key: match.tertiary_match_type,  display: data.tertiary_display,  primary: false },
               ].filter(Boolean);
               return (
+                <>
                 <div className="mt-3 rounded-2xl overflow-hidden relative"
                   style={{
                     border: `1px solid ${tc.border}`,
@@ -1245,19 +1246,16 @@ export default function MatchDetail() {
                     <div className={`absolute inset-0 backdrop-blur-[1px] ${dark ? 'bg-black/65' : 'bg-white/55'}`} />
                   )}
                   <div className="relative z-10 px-5 py-4 space-y-3">
-                    <div className="flex flex-wrap gap-2">
-                      {allTypes.map(mt => (
-                        <div key={mt.key} className="flex items-center gap-1.5 px-3 py-1.5 rounded-full"
-                          style={mt.primary
-                            ? { background: hasSigil ? (dark ? 'rgba(255,255,255,0.18)' : 'rgba(45,42,38,0.75)') : '#2D2A26', color: '#FAF8F4', border: hasSigil ? `1px solid ${dark ? 'rgba(255,255,255,0.30)' : 'rgba(45,42,38,0.4)'}` : 'none' }
-                            : { border: `1px solid ${tc.pillSecBorder}`, color: tc.secondary, background: tc.pillSecBg }}>
-                          <ArchetypeSymbol type={mt.key} size={11} color="#FAF8F4" />
-                          <span className="text-sm font-medium">{mt.display}</span>
-                        </div>
-                      ))}
-                    </div>
                     {matchInfo.feels_like && (
-                      <p className="text-sm font-medium" style={{ fontFamily: "'Playfair Display', serif", color: tc.primary }}>{matchInfo.feels_like}</p>
+                      <p style={{
+                        fontFamily: "'Playfair Display', serif",
+                        color: tc.primary,
+                        fontSize: '1.25rem',
+                        fontWeight: 600,
+                        lineHeight: 1.25,
+                        letterSpacing: '-0.01em',
+                        textShadow: hasSigil && dark ? '0 1px 8px rgba(0,0,0,0.6)' : 'none',
+                      }}>{matchInfo.feels_like}</p>
                     )}
                     {matchInfo.description && (
                       <p className="text-sm leading-relaxed" style={{ color: tc.secondary }}>{matchInfo.description}</p>
@@ -1322,6 +1320,32 @@ export default function MatchDetail() {
                     )}
                   </div>
                 </div>
+
+                {/* ── Match type banner — below card, ordered primary → secondary → tertiary ── */}
+                <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                  {allTypes.map((mt, i) => (
+                    <div key={mt.key}
+                      className="flex items-center gap-1.5 rounded-full transition-all"
+                      style={i === 0 ? {
+                        background: '#2D2A26',
+                        color: '#FAF8F4',
+                        padding: '5px 12px 5px 10px',
+                        fontSize: '0.8125rem',
+                        fontWeight: 500,
+                      } : {
+                        border: '1px solid #EAE5DD',
+                        color: '#5C5852',
+                        background: '#F6F3ED',
+                        padding: '4px 10px 4px 8px',
+                        fontSize: '0.75rem',
+                        fontWeight: 400,
+                      }}>
+                      <ArchetypeSymbol type={mt.key} size={i === 0 ? 11 : 10} color={i === 0 ? '#FAF8F4' : '#8C8882'} />
+                      <span>{mt.display}</span>
+                    </div>
+                  ))}
+                </div>
+                </>
               );
             })()}
           </div>
