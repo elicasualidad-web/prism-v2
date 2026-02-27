@@ -204,6 +204,12 @@ Pastel palette: Blush #F4B6B6, Peach #F6C8A8, Butter #F6E6A8, Sage #BFD8C1, Sky 
 - **SynastrySigilSection**: Unchanged — still shows full image below with regenerate controls
 - Tested: iteration_14.json — 100% pass rate (5/5 tests)
 
+### Dashboard Dark Mode (Feb 2026)
+- **Full dark mode adaptation** of all Dashboard components using a `T(dark)` theme helper
+- `ProfileModeCard`, `ProfileMosaic`, `ExpandedTileContent`, `ReadingCard`, `VedicSection`, and main `Dashboard` all call `useTheme()` and use `T(dark)` for all colors
+- Theme: `bg #111009`, `bgCard #1C1A16`, `border #2D2A26`, `text #FAF8F4 / #A8A29C / #6B6560`
+- Also: Match page Dynamic Type card banner moved below card, `feels_like` made more prominent, SynastrySigilSection removed
+
 ---
 
 ## Pending / Roadmap
