@@ -1089,6 +1089,22 @@ export default function MatchDetail() {
     }).finally(() => setLoading(false));
   }, [userId, lang, navigate]);
 
+  const handleGenerateSigil = async (style = 'cosmic', forceRegen = false) => {
+    setSigilLoading(true);
+    try {
+      const result = await api.generateSynastrySignil(userId, modeTab, style, forceRegen);
+      setSigil(result);
+    } catch (e) { toast.error('Generation failed. Try again.'); }
+    finally { setSigilLoading(false); }
+  };
+
+  // Auto-generate sigil when data is ready
+  useEffect(() => {
+    if (data && userId && !sigil && !sigilLoading) {
+      handleGenerateSigil('cosmic', false);
+    }
+  }, [data, userId]); // eslint-disable-line
+
   if (loading) return (
     <div className="min-h-screen bg-[#F6F3ED]"><Navigation />
       <div className="flex items-center justify-center h-64">
