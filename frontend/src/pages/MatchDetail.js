@@ -61,10 +61,8 @@ function FusionSignature({ indices, mode = 'closeness', emptyA = false, emptyB =
     const aO  = emptyA ? 0.3 : 1;
     const bO  = emptyB ? 0.3 : 1;
     if (mode === 'closeness') return `
-      <path d="M0,40 C10,-5 70,-10 135,40 C70,90 10,85 0,40 Z"
-        fill="${COLOR_A}18" stroke="${COLOR_A}" stroke-width="2.2" stroke-opacity="${aOp}" opacity="${aO}" stroke-linejoin="round"/>
-      <path d="M320,40 C310,-5 250,-10 185,40 C250,90 310,85 320,40 Z"
-        fill="${rightColor}18" stroke="${rightColor}" stroke-width="2.2" stroke-opacity="${bOp}" opacity="${bO}" stroke-linejoin="round"/>`;
+      <ellipse cx="67" cy="40" rx="68" ry="38" fill="${COLOR_A}15" stroke="${COLOR_A}" stroke-width="2.2" stroke-opacity="${aOp}" opacity="${aO}"/>
+      <ellipse cx="253" cy="40" rx="68" ry="38" fill="${rightColor}15" stroke="${rightColor}" stroke-width="2.2" stroke-opacity="${bOp}" opacity="${bO}"/>`;
     if (mode === 'friendship') return `
       <circle cx="100" cy="40" r="72" fill="${COLOR_A}12" stroke="${COLOR_A}" stroke-width="2" stroke-opacity="${aOp}" opacity="${aO}"/>
       <circle cx="220" cy="40" r="72" fill="${rightColor}12" stroke="${rightColor}" stroke-width="2" stroke-opacity="${bOp}" opacity="${bO}"/>`;
