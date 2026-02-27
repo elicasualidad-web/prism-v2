@@ -62,6 +62,8 @@ export const api = {
   updateBirthData: (data) => request('/profile/birth', { method: 'PUT', body: JSON.stringify(data) }),
   getJyotishReading: () => request('/profile/jyotish'),
   getJyotishSynastry: (userId) => request(`/compatibility/${userId}/jyotish`),
+  generateSynastrySignil: (userId, mode, style, forceRegen = false) =>
+    request(`/compatibility/${userId}/sigil`, { method: 'POST', body: JSON.stringify({ mode, style, force_regen: forceRegen }) }),
   getProfileModes: () => request('/profile/modes'),
   getTargetModes: (userId) => request(`/profile/modes/${userId}`),
   updateProfileMode: (mode, data) => request(`/profile/modes/${mode}`, { method: 'PUT', body: JSON.stringify(data) }),
