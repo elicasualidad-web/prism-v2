@@ -428,7 +428,13 @@ const SECTION_ACCENTS = {
 };
 
 function PairSection({ section, index, stateMode = 'baseline', nameA, nameB }) {
+  const { dark } = useTheme();
   const accent = SECTION_ACCENTS[section.id] || '#2D2A26';
+  const t1 = dark ? '#FAF8F4' : '#2D2A26';
+  const t2 = dark ? '#A8A29C' : '#5C5852';
+  const t3 = dark ? '#6B6560' : '#8C8882';
+  const bd = dark ? '#2D2A26' : '#EAE5DD';
+  const bg = dark ? '#111009' : '#F6F3ED';
 
   const body = (() => {
     switch (section.id) {
