@@ -3427,9 +3427,9 @@ async def clear_reading_cache(user=Depends(get_current_user)):
 PROFILE_MODES = ['closeness', 'friendship', 'build']
 
 MODE_FIELDS = {
-    'closeness': ['description', 'attachment_note', 'intimacy_pace', 'emotional_needs', 'visibility', 'photos'],
-    'friendship': ['description', 'social_battery', 'hang_frequency', 'texting_rhythm', 'humor_tone', 'group_preference', 'photos'],
-    'build': ['description', 'leadership_style', 'structure_preference', 'collaboration_type', 'decision_speed', 'feedback_style', 'photos'],
+    'closeness': ['description', 'attachment_note', 'intimacy_pace', 'emotional_needs', 'visibility', 'photos', 'interests'],
+    'friendship': ['description', 'social_battery', 'hang_frequency', 'texting_rhythm', 'humor_tone', 'group_preference', 'photos', 'interests'],
+    'build': ['description', 'leadership_style', 'structure_preference', 'collaboration_type', 'decision_speed', 'feedback_style', 'photos', 'interests'],
 }
 
 @api_router.get("/profile/modes")
