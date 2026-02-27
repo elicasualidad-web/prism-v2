@@ -1196,7 +1196,8 @@ export default function MatchDetail() {
             {/* 5. Dynamic card — bottom */}
             {matchType && (() => {
               const hasSigil = !!sigil?.image_base64;
-              const tc = hasSigil ? {
+              // For dark sigil: white text; for light sigil: dark text (same as no-sigil)
+              const tc = hasSigil ? (dark ? {
                 primary:   '#FFFFFF',
                 secondary: 'rgba(255,255,255,0.85)',
                 muted:     'rgba(255,255,255,0.60)',
@@ -1206,6 +1207,15 @@ export default function MatchDetail() {
                 pillSecBg: 'rgba(255,255,255,0.12)',
                 pillSecBorder: 'rgba(255,255,255,0.25)',
               } : {
+                primary:   '#2D2A26',
+                secondary: '#5C5852',
+                muted:     '#8C8882',
+                border:    'rgba(45,42,38,0.15)',
+                track:     'rgba(45,42,38,0.12)',
+                fill:      '#2D2A26',
+                pillSecBg: 'rgba(250,248,244,0.65)',
+                pillSecBorder: 'rgba(45,42,38,0.15)',
+              }) : {
                 primary:   '#2D2A26',
                 secondary: '#5C5852',
                 muted:     '#8C8882',
@@ -1230,9 +1240,9 @@ export default function MatchDetail() {
                       backgroundPosition: 'center',
                     } : { background: '#FAF8F4' })
                   }}>
-                  {/* Dark overlay for legibility */}
+                  {/* Overlay for legibility — dark in dark mode, light in light mode */}
                   {hasSigil && (
-                    <div className="absolute inset-0 bg-black/65 backdrop-blur-[1px]" />
+                    <div className={`absolute inset-0 backdrop-blur-[1px] ${dark ? 'bg-black/65' : 'bg-white/55'}`} />
                   )}
                   <div className="relative z-10 px-5 py-4 space-y-3">
                     <div className="flex flex-wrap gap-2">
