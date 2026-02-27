@@ -937,34 +937,34 @@ function VedicSynastrySectionMD({ section, index, nameA, nameB }) {
         )}
         {/* Text content */}
         {section.opening && <p className="text-sm font-medium text-[#2D2A26] whitespace-pre-line">{section.opening}</p>}
-        {section.description && <p className="text-sm text-[#5C5852] leading-relaxed whitespace-pre-line">{section.description}</p>}
-        {section.dynamic_aligned && <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-4"><p className="text-xs font-mono uppercase tracking-wider text-[#2D9B2D] mb-2">When aligned</p><p className="text-sm text-[#2D2A26] whitespace-pre-line">{section.dynamic_aligned}</p></div>}
-        {section.dynamic_misaligned && <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-4"><p className="text-xs font-mono uppercase tracking-wider text-[#E40303] mb-2">When misaligned</p><p className="text-sm text-[#2D2A26] whitespace-pre-line">{section.dynamic_misaligned}</p></div>}
-        {section.gift && <div className="flex items-start gap-3"><span className="w-1 h-1 rounded-full bg-[#2D9B2D] mt-2 flex-shrink-0"/><div><p className="text-xs font-mono text-[#2D9B2D] uppercase tracking-wider mb-1">Gift</p><p className="text-sm text-[#2D2A26]">{section.gift}</p></div></div>}
-        {section.risk && <div className="flex items-start gap-3"><span className="w-1 h-1 rounded-full bg-[#E40303] mt-2 flex-shrink-0"/><div><p className="text-xs font-mono text-[#E40303] uppercase tracking-wider mb-1">Risk</p><p className="text-sm text-[#2D2A26]">{section.risk}</p></div></div>}
-        {section.synthesis && <p className="text-sm text-[#5C5852] italic border-l-2 border-[#EAE5DD] pl-4 whitespace-pre-line">{section.synthesis}</p>}
-        {section.loop && <div className="bg-[#2D2A26] rounded-xl p-4"><p className="text-sm text-[#FAF8F4]/75 whitespace-pre-line">{section.loop}</p></div>}
-        {section.metaphor && <p className="text-sm italic text-[#2D2A26] whitespace-pre-line">{section.metaphor}</p>}
-        {section.condition && <p className="text-sm text-[#5C5852] italic whitespace-pre-line border-l-2 border-[#EAE5DD] pl-4">{section.condition}</p>}
-        {section.core_risk && <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-4"><p className="text-sm text-[#2D2A26] whitespace-pre-line">{section.core_risk}</p></div>}
-        {section.warning && <p className="text-sm text-[#5C5852] whitespace-pre-line leading-relaxed">{section.warning}</p>}
-        {section.together && <p className="text-sm text-[#2D2A26] whitespace-pre-line">{section.together}</p>}
-        {section.works_best_when && <><p className="text-xs font-mono uppercase tracking-wider text-[#2D9B2D] mb-2 mt-3">Works best when</p>{section.works_best_when.map((t,i)=><p key={i} className="text-sm text-[#5C5852] mb-1">· {t}</p>)}</>}
-        {section.fails_when && <><p className="text-xs font-mono uppercase tracking-wider text-[#E40303] mb-2 mt-3">Fails when</p>{section.fails_when.map((t,i)=><p key={i} className="text-sm text-[#5C5852] mb-1">· {t}</p>)}</>}
+        {section.description && <p className="text-sm leading-relaxed whitespace-pre-line" style={{ color: t2 }}>{section.description}</p>}
+        {section.dynamic_aligned && <div className="border rounded-xl p-4" style={{ background: dark ? '#0F1A0F' : '#FAF8F4', borderColor: bd }}><p className="text-xs font-mono uppercase tracking-wider text-[#2D9B2D] mb-2">When aligned</p><p className="text-sm whitespace-pre-line" style={{ color: t1 }}>{section.dynamic_aligned}</p></div>}
+        {section.dynamic_misaligned && <div className="border rounded-xl p-4" style={{ background: dark ? '#1A0F0F' : '#FAF8F4', borderColor: bd }}><p className="text-xs font-mono uppercase tracking-wider text-[#E40303] mb-2">When misaligned</p><p className="text-sm whitespace-pre-line" style={{ color: t1 }}>{section.dynamic_misaligned}</p></div>}
+        {section.gift && <div className="flex items-start gap-3"><span className="w-1 h-1 rounded-full bg-[#2D9B2D] mt-2 flex-shrink-0"/><div><p className="text-xs font-mono text-[#2D9B2D] uppercase tracking-wider mb-1">Gift</p><p className="text-sm" style={{ color: t1 }}>{section.gift}</p></div></div>}
+        {section.risk && <div className="flex items-start gap-3"><span className="w-1 h-1 rounded-full bg-[#E40303] mt-2 flex-shrink-0"/><div><p className="text-xs font-mono text-[#E40303] uppercase tracking-wider mb-1">Risk</p><p className="text-sm" style={{ color: t1 }}>{section.risk}</p></div></div>}
+        {section.synthesis && <p className="text-sm italic border-l-2 pl-4 whitespace-pre-line" style={{ color: t2, borderColor: bd }}>{section.synthesis}</p>}
+        {section.loop && <div className="rounded-xl p-4" style={{ background: dark ? '#1C1A16' : '#2D2A26' }}><p className="text-sm text-[#FAF8F4]/75 whitespace-pre-line">{section.loop}</p></div>}
+        {section.metaphor && <p className="text-sm italic whitespace-pre-line" style={{ color: t1 }}>{section.metaphor}</p>}
+        {section.condition && <p className="text-sm italic whitespace-pre-line border-l-2 pl-4" style={{ color: t2, borderColor: bd }}>{section.condition}</p>}
+        {section.core_risk && <div className="border rounded-xl p-4" style={{ background: bg, borderColor: bd }}><p className="text-sm whitespace-pre-line" style={{ color: t1 }}>{section.core_risk}</p></div>}
+        {section.warning && <p className="text-sm whitespace-pre-line leading-relaxed" style={{ color: t2 }}>{section.warning}</p>}
+        {section.together && <p className="text-sm whitespace-pre-line" style={{ color: t1 }}>{section.together}</p>}
+        {section.works_best_when && <><p className="text-xs font-mono uppercase tracking-wider text-[#2D9B2D] mb-2 mt-3">Works best when</p>{section.works_best_when.map((t,i)=><p key={i} className="text-sm mb-1" style={{ color: t2 }}>· {t}</p>)}</>}
+        {section.fails_when && <><p className="text-xs font-mono uppercase tracking-wider text-[#E40303] mb-2 mt-3">Fails when</p>{section.fails_when.map((t,i)=><p key={i} className="text-sm mb-1" style={{ color: t2 }}>· {t}</p>)}</>}
       </div>
     );
   };
 
   return (
-    <div className="border-t border-[#EAE5DD]">
+    <div className="border-t" style={{ borderColor: bd }}>
       <button onClick={() => setOpen(!open)}
         className="w-full flex items-center justify-between py-5 text-left group focus:outline-none">
         <div className="flex items-center gap-4">
-          <span className="text-sm font-mono font-bold text-[#8C8882] flex-shrink-0">{String(index + 1).padStart(2, '0')}</span>
-          <h3 className="text-2xl font-light text-[#2D2A26] group-hover:translate-x-1 transition-transform"
-            style={{ fontFamily: "'Playfair Display', serif" }}>{section.title}</h3>
+          <span className="text-sm font-mono font-bold flex-shrink-0" style={{ color: t3 }}>{String(index + 1).padStart(2, '0')}</span>
+          <h3 className="text-2xl font-light group-hover:translate-x-1 transition-transform"
+            style={{ fontFamily: "'Playfair Display', serif", color: t1 }}>{section.title}</h3>
         </div>
-        {open ? <ChevronUp className="w-4 h-4 text-[#C0B8B0]" strokeWidth={1.5} /> : <ChevronDown className="w-4 h-4 text-[#C0B8B0]" strokeWidth={1.5} />}
+        {open ? <ChevronUp className="w-4 h-4" strokeWidth={1.5} style={{ color: t3 }} /> : <ChevronDown className="w-4 h-4" strokeWidth={1.5} style={{ color: t3 }} />}
       </button>
       {open && <div className="pb-8 -mt-1 animate-fade-in">{renderBody()}</div>}
     </div>
