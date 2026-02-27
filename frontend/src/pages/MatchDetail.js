@@ -53,26 +53,27 @@ function FusionSignature({ indices, mode = 'closeness', emptyA = false, emptyB =
   const mc = MODE_DIAMOND[mode] || MODE_DIAMOND.closeness;
   const diamondColor = mc.color;
   const glowR = (2 + (ch / 100) * 4) * mc.glowMult;
-  const rightColor = '#E8940A';
+  // Right color — warmer coral for intimacy, standard amber for others
+  const rightColor = mode === 'closeness' ? '#E0607A' : '#E8940A';
 
-  // Build geometry as SVG string — bypasses React 19 SVG namespace bug
   const geo = (() => {
-    const aOp = emptyA ? 0.2 : 0.6;
-    const bOp = emptyB ? 0.2 : 0.6;
+    const aOp = emptyA ? 0.2 : 0.75;
+    const bOp = emptyB ? 0.2 : 0.75;
+    const aO  = emptyA ? 0.3 : 1;
+    const bO  = emptyB ? 0.3 : 1;
     if (mode === 'closeness') return `
       <path d="M0,40 C10,-5 70,-10 135,40 C70,90 10,85 0,40 Z"
-        fill="${COLOR_A}0A" stroke="${COLOR_A}" stroke-width="1.8" stroke-opacity="${aOp}" opacity="${emptyA ? 0.3 : 1}" stroke-linejoin="round"/>
+        fill="${COLOR_A}18" stroke="${COLOR_A}" stroke-width="2.2" stroke-opacity="${aOp}" opacity="${aO}" stroke-linejoin="round"/>
       <path d="M320,40 C310,-5 250,-10 185,40 C250,90 310,85 320,40 Z"
-        fill="${rightColor}0A" stroke="${rightColor}" stroke-width="1.8" stroke-opacity="${bOp}" opacity="${emptyB ? 0.3 : 1}" stroke-linejoin="round"/>`;
+        fill="${rightColor}18" stroke="${rightColor}" stroke-width="2.2" stroke-opacity="${bOp}" opacity="${bO}" stroke-linejoin="round"/>`;
     if (mode === 'friendship') return `
-      <circle cx="100" cy="40" r="72" fill="${COLOR_A}07" stroke="${COLOR_A}" stroke-width="1.5" stroke-opacity="${aOp}" opacity="${emptyA ? 0.3 : 1}"/>
-      <circle cx="220" cy="40" r="72" fill="${rightColor}07" stroke="${rightColor}" stroke-width="1.5" stroke-opacity="${bOp}" opacity="${emptyB ? 0.3 : 1}"/>`;
-    // build — bracket frames + dot grid
-    const ld = [28,48,68].flatMap(x=>[16,32,48,64].map(y=>`<circle cx="${x}" cy="${y}" r="1.2" fill="${COLOR_A}" fill-opacity="0.25"/>`)).join('');
-    const rd = [252,272,292].flatMap(x=>[16,32,48,64].map(y=>`<circle cx="${x}" cy="${y}" r="1.2" fill="${rightColor}" fill-opacity="0.25"/>`)).join('');
+      <circle cx="100" cy="40" r="72" fill="${COLOR_A}12" stroke="${COLOR_A}" stroke-width="2" stroke-opacity="${aOp}" opacity="${aO}"/>
+      <circle cx="220" cy="40" r="72" fill="${rightColor}12" stroke="${rightColor}" stroke-width="2" stroke-opacity="${bOp}" opacity="${bO}"/>`;
+    const ld = [28,48,68].flatMap(x=>[16,32,48,64].map(y=>`<circle cx="${x}" cy="${y}" r="1.5" fill="${COLOR_A}" fill-opacity="0.35"/>`)).join('');
+    const rd = [252,272,292].flatMap(x=>[16,32,48,64].map(y=>`<circle cx="${x}" cy="${y}" r="1.5" fill="${rightColor}" fill-opacity="0.35"/>`)).join('');
     return `
-      <path d="M8,4 L8,76 M8,4 L72,4 M8,76 L72,76" fill="none" stroke="${COLOR_A}" stroke-width="2" stroke-linecap="round" stroke-opacity="${aOp}" opacity="${emptyA ? 0.3 : 1}"/>
-      <path d="M312,4 L312,76 M312,4 L248,4 M312,76 L248,76" fill="none" stroke="${rightColor}" stroke-width="2" stroke-linecap="round" stroke-opacity="${bOp}" opacity="${emptyB ? 0.3 : 1}"/>
+      <path d="M8,4 L8,76 M8,4 L72,4 M8,76 L72,76" fill="none" stroke="${COLOR_A}" stroke-width="2.5" stroke-linecap="round" stroke-opacity="${aOp}" opacity="${aO}"/>
+      <path d="M312,4 L312,76 M312,4 L248,4 M312,76 L248,76" fill="none" stroke="${rightColor}" stroke-width="2.5" stroke-linecap="round" stroke-opacity="${bOp}" opacity="${bO}"/>
       ${ld}${rd}`;
   })();
 
@@ -89,22 +90,16 @@ function FusionSignature({ indices, mode = 'closeness', emptyA = false, emptyB =
         </radialGradient>
       </defs>
 
-      {/* Force beams */}
       <line x1="10" y1="40" x2="310" y2="40" stroke={mc.beamA} strokeWidth={0.8 + at / 120} strokeOpacity="0.35" />
       <line x1="10" y1="22" x2="310" y2="58" stroke={mc.beamB} strokeWidth={0.6 + st / 130} strokeOpacity="0.25" />
       <line x1="10" y1="58" x2="310" y2="22" stroke={mc.beamC} strokeWidth={0.6 + fr / 130} strokeOpacity="0.25" />
 
-      {/* Mode geometry via dangerouslySetInnerHTML — bypasses React 19 SVG namespace bug */}
       <g dangerouslySetInnerHTML={{ __html: geo }} />
 
-      {/* Center collision diamond */}
       <path d="M135,40 L160,16 L185,40 L160,64 Z"
-        fill="url(#diamond-grad)" stroke={diamondColor} strokeWidth="1.8"
+        fill="url(#diamond-grad)" stroke={diamondColor} strokeWidth="2"
         filter="url(#prism-glow)" strokeLinejoin="round" />
-      <circle cx="160" cy="40" r="3.5" fill={diamondColor} filter="url(#prism-glow)" />
-
-      <text x="10" y="76" fontSize="6" fill={COLOR_A} fillOpacity="0.5" fontFamily="monospace">{Math.round(at)} pull</text>
-      <text x="295" y="76" fontSize="6" fill={rightColor} fillOpacity="0.5" fontFamily="monospace" textAnchor="end">{Math.round(fr)} friction</text>
+      <circle cx="160" cy="40" r="4" fill={diamondColor} filter="url(#prism-glow)" />
     </svg>
   );
 }
