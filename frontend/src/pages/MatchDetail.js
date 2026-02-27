@@ -1239,14 +1239,14 @@ export default function MatchDetail() {
               <div className="mb-12 grid md:grid-cols-2 gap-6 items-start" data-testid="chart-section">
                 {data.my_chart && data.target_chart && (
                   <div>
-                    <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-2">{t('match_detail.synastry_title')}</p>
+                    <p className="text-sm font-mono uppercase tracking-[0.2em] text-[#8C8882] mb-2">{t('match_detail.synastry_title')}</p>
                     <p className="text-xs text-[#8C8882] mb-4">{t('match_detail.synastry_desc')}</p>
                     <SynastryChart chartA={data.my_chart} chartB={data.target_chart} nameA={nameA} nameB={nameB} size={370} />
                   </div>
                 )}
                 {data.my_forces && data.target_forces && (
                   <div>
-                    <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-2">Planetary Force Web</p>
+                    <p className="text-sm font-mono uppercase tracking-[0.2em] text-[#8C8882] mb-2">Planetary Force Web</p>
                     <p className="text-xs text-[#8C8882] mb-4">9 planetary forces overlaid — the gap between shapes is the structural difference.</p>
                     <div className="h-[370px]">
                       <CompatibilityRadar myForces={data.my_forces} theirForces={data.target_forces} />
@@ -1257,7 +1257,7 @@ export default function MatchDetail() {
             )}
 
             {/* 9 index bars */}
-            <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-6">{t('match_detail.how_you_move')}</p>
+            <p className="text-sm font-mono uppercase tracking-[0.2em] text-[#8C8882] mb-6">{t('match_detail.how_you_move')}</p>
             <div className="space-y-4 mb-12">
               {[
                 { key: 'attraction', val: indices.attraction, color: '#E10600' },
@@ -1303,7 +1303,7 @@ export default function MatchDetail() {
               ];
               return (
                 <div className="mb-12" data-testid="vedic-lens-comparison">
-                  <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-6">Vedic Lens — How You Show Up Together</p>
+                  <p className="text-sm font-mono uppercase tracking-[0.2em] text-[#8C8882] mb-6">Vedic Lens — How You Show Up Together</p>
                   <div className="space-y-6">
                     {lenses.map(lens => {
                       const myScore = Math.round(me[lens.key] || 50), themScore = Math.round(them[lens.key] || 50);

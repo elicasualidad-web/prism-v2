@@ -887,7 +887,7 @@ export default function Dashboard() {
           {/* Right — Snapshot Panel (the "above fold" data) */}
           {topForces.some(f => f.score > 0) && (
             <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 space-y-5">
-              <p className="text-xs font-mono uppercase tracking-[0.35em] text-[#8C8882]">Current Signal</p>
+              <p className="text-sm font-mono uppercase tracking-[0.2em] text-[#8C8882]">Current Signal</p>
 
               {/* Dominant force — big */}
               <div className="flex items-end justify-between pb-4 border-b border-[#EAE5DD]">
@@ -984,7 +984,7 @@ export default function Dashboard() {
         {sortedForces.some(f => f.score > 0) && (
           <section className="py-10 border-b border-[#EAE5DD]" data-testid="planet-forces">
             <div className="flex items-end justify-between mb-8">
-              <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882]">Signal Strength</p>
+              <p className="text-sm font-mono uppercase tracking-[0.2em] text-[#8C8882]">Signal Strength</p>
               <p className="text-xs font-mono text-[#8C8882]">Planetary forces 0–100</p>
             </div>
             <div className="flex items-end gap-2 md:gap-3 h-44">
@@ -1035,7 +1035,7 @@ export default function Dashboard() {
         {/* ══ 4. CORE ARCHITECTURE ══ */}
         {coreOS && (
           <section className="py-10 border-b border-[#EAE5DD]" data-testid="core-architecture">
-            <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-8">Core Architecture</p>
+            <p className="text-sm font-mono uppercase tracking-[0.2em] text-[#8C8882] mb-8">Core Architecture</p>
             <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#EAE5DD] border border-[#EAE5DD] rounded-2xl overflow-hidden">
               {[
                 { label: 'Thrives on', items: coreOS.thrives, color: '#2D9B2D', bg: '#2D9B2D06' },
@@ -1068,7 +1068,7 @@ export default function Dashboard() {
           <section className="py-10 border-b border-[#EAE5DD]" data-testid="jyotish-chart">
             <div className="flex items-end justify-between mb-8">
               <div>
-                <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-1">Your Chart</p>
+                <p className="text-sm font-mono uppercase tracking-[0.2em] text-[#8C8882] mb-1">Your Chart</p>
                 <h2 className="text-2xl font-light text-[#2D2A26]" style={{ fontFamily: "'Playfair Display', serif" }}>
                   Planetary Placements
                 </h2>
@@ -1126,7 +1126,7 @@ export default function Dashboard() {
         {journalSections.length > 0 && (
           <section className="py-10 border-b border-[#EAE5DD]" data-testid="reading-journal">
             <div className="flex items-end justify-between mb-2">
-              <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882]">Intelligence Layers</p>
+              <p className="text-sm font-mono uppercase tracking-[0.2em] text-[#8C8882]">Intelligence Layers</p>
               <p className="text-xs text-[#8C8882] font-mono">{journalSections.length} layers · tap to expand</p>
             </div>
             <p className="text-xs text-[#8C8882] mb-8">Your behavioral architecture at a glance.</p>
@@ -1138,7 +1138,7 @@ export default function Dashboard() {
         <section className="py-12" data-testid="your-field">
           <div className="flex items-end justify-between mb-8">
             <div>
-              <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-1">Your Field</p>
+              <p className="text-sm font-mono uppercase tracking-[0.2em] text-[#8C8882] mb-1">Your Field</p>
               <h2 className="text-2xl font-light text-[#2D2A26]" style={{ fontFamily: "'Playfair Display', serif" }}>Who complements you</h2>
             </div>
             <div className="flex items-center gap-3">
