@@ -18,7 +18,7 @@ export default function CompatibilityRadar({ myForces, theirForces }) {
           <PolarGrid stroke="#EAE5DD" />
           <PolarAngleAxis dataKey="planet" tick={{ fontSize: 10, fill: '#5C5852', fontFamily: 'Inter' }} />
           <Radar dataKey="you" stroke="#6A00FF" fill="#6A00FF" fillOpacity={0.2} strokeWidth={1.5} name="You" />
-          <Radar dataKey="them" stroke="#E10600" fill="#E10600" fillOpacity={0.2} strokeWidth={1.5} name="Them" />
+          <Radar dataKey="them" stroke="#F59E0B" fill="#F59E0B" fillOpacity={0.2} strokeWidth={1.5} name="Them" />
           <Legend
             wrapperStyle={{ fontSize: '11px', fontFamily: 'Inter' }}
           />
