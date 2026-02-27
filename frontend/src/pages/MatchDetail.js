@@ -53,8 +53,8 @@ function FusionSignature({ indices, mode = 'closeness', emptyA = false, emptyB =
   const mc = MODE_DIAMOND[mode] || MODE_DIAMOND.closeness;
   const diamondColor = mc.color;
   const glowR = (2 + (ch / 100) * 4) * mc.glowMult;
-  // Right color — warmer coral for intimacy, standard amber for others
-  const rightColor = mode === 'closeness' ? '#E0607A' : '#E8940A';
+  // Right color — hot pink for intimacy (clearly not orange), amber for others
+  const rightColor = mode === 'closeness' ? '#F472B6' : '#E8940A';
 
   const geo = (() => {
     const aOp = emptyA ? 0.2 : 0.75;
