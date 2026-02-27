@@ -1014,7 +1014,7 @@ export default function MatchDetail() {
   // Auto-generate sigil when data is ready
   useEffect(() => {
     if (data && userId && !sigil && !sigilLoading) {
-      handleGenerateSigil('cosmic', false);
+      handleGenerateSigil(false);
     }
   }, [data, userId]); // eslint-disable-line
 
