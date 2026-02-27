@@ -561,7 +561,7 @@ function ProfileMosaic({ sections }) {
 
               {/* Primary signal */}
               {signal && (
-                <p className={`text-sm font-medium leading-snug mb-3 ${isDark ? 'text-[#FAF8F4]' : 'text-[#2D2A26]'}`}
+                <p className={`text-base font-medium leading-snug mb-4 ${isDark ? 'text-[#FAF8F4]' : 'text-[#2D2A26]'}`}
                   style={{ fontFamily: "'Playfair Display', serif" }}>
                   {signal.length > 80 ? signal.slice(0, 80) + '…' : signal}
                 </p>
