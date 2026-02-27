@@ -885,6 +885,83 @@ function MatchModeProfiles({ myModes, theirModes, nameA, nameB, pictureA, pictur
   );
 }
 
+// ─── Vedic Synastry Section (Match Detail) ───────────────────────────────────
+function VedicSynastrySectionMD({ section, index, nameA, nameB }) {
+  const [open, setOpen] = useState(index < 3);
+
+  const renderBody = () => {
+    // Karmic sentence / contrast / closing
+    if (section.sentence) return (
+      <div className="bg-[#2D2A26] rounded-2xl px-8 py-8">
+        <p className="text-xl font-light text-[#FAF8F4] leading-relaxed whitespace-pre-line"
+          style={{ fontFamily: "'Playfair Display', serif" }}>{section.sentence}</p>
+      </div>
+    );
+    if (section.lines) return (
+      <div className="space-y-2">
+        {section.lines.filter(Boolean).map((line, i) => (
+          <p key={i} className="text-sm text-[#2D2A26] leading-relaxed italic">{line}</p>
+        ))}
+      </div>
+    );
+
+    return (
+      <div className="space-y-5">
+        {/* Two-person columns if person data exists */}
+        {(section.person_a_solar || section.person_a_planet || section.person_a) && (
+          <div className="grid md:grid-cols-2 gap-6">
+            {[section.person_a_solar || section.person_a_planet || section.person_a,
+              section.person_b_solar || section.person_b_planet || section.person_b].map((p, i) => p && (
+              <div key={i}>
+                <p className="text-xs font-mono uppercase tracking-wider text-[#8C8882] mb-2">{p.name || (i === 0 ? nameA : nameB)}</p>
+                {p.carries && <div className="flex flex-wrap gap-1.5">{p.carries.map((t,j)=><span key={j} className="text-xs px-2.5 py-1 rounded-full bg-[#F6F3ED] border border-[#EAE5DD] text-[#2D2A26]">{t}</span>)}</div>}
+                {p.brings && <div className="flex flex-wrap gap-1.5">{p.brings.map((t,j)=><span key={j} className="text-xs px-2.5 py-1 rounded-full bg-[#F6F3ED] border border-[#EAE5DD] text-[#2D2A26]">{t}</span>)}</div>}
+                {p.becomes && <div className="flex flex-wrap gap-1.5">{p.becomes.map((t,j)=><span key={j} className="text-xs px-2.5 py-1 rounded-full border border-[#2D9B2D]/30 text-[#2D9B2D] bg-[#2D9B2D]/5">{t}</span>)}</div>}
+                {p.sign && <p className="text-sm text-[#2D2A26] mt-1">Sun: <strong>{p.sign}</strong></p>}
+                {p.tone && <p className="text-xs text-[#8C8882] mt-1">{p.tone}</p>}
+                {p.dominant && <p className="text-xs text-[#8C8882] mt-1">Dominant: {p.dominant}</p>}
+                {p.style && <p className="text-xs text-[#8C8882] italic mt-1">{p.style}</p>}
+                {p.response && <p className="text-xs text-[#5C5852] mt-1">{p.response}</p>}
+              </div>
+            ))}
+          </div>
+        )}
+        {/* Text content */}
+        {section.opening && <p className="text-sm font-medium text-[#2D2A26] whitespace-pre-line">{section.opening}</p>}
+        {section.description && <p className="text-sm text-[#5C5852] leading-relaxed whitespace-pre-line">{section.description}</p>}
+        {section.dynamic_aligned && <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-4"><p className="text-xs font-mono uppercase tracking-wider text-[#2D9B2D] mb-2">When aligned</p><p className="text-sm text-[#2D2A26] whitespace-pre-line">{section.dynamic_aligned}</p></div>}
+        {section.dynamic_misaligned && <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-4"><p className="text-xs font-mono uppercase tracking-wider text-[#E40303] mb-2">When misaligned</p><p className="text-sm text-[#2D2A26] whitespace-pre-line">{section.dynamic_misaligned}</p></div>}
+        {section.gift && <div className="flex items-start gap-3"><span className="w-1 h-1 rounded-full bg-[#2D9B2D] mt-2 flex-shrink-0"/><div><p className="text-xs font-mono text-[#2D9B2D] uppercase tracking-wider mb-1">Gift</p><p className="text-sm text-[#2D2A26]">{section.gift}</p></div></div>}
+        {section.risk && <div className="flex items-start gap-3"><span className="w-1 h-1 rounded-full bg-[#E40303] mt-2 flex-shrink-0"/><div><p className="text-xs font-mono text-[#E40303] uppercase tracking-wider mb-1">Risk</p><p className="text-sm text-[#2D2A26]">{section.risk}</p></div></div>}
+        {section.synthesis && <p className="text-sm text-[#5C5852] italic border-l-2 border-[#EAE5DD] pl-4 whitespace-pre-line">{section.synthesis}</p>}
+        {section.loop && <div className="bg-[#2D2A26] rounded-xl p-4"><p className="text-sm text-[#FAF8F4]/75 whitespace-pre-line">{section.loop}</p></div>}
+        {section.metaphor && <p className="text-sm italic text-[#2D2A26] whitespace-pre-line">{section.metaphor}</p>}
+        {section.condition && <p className="text-sm text-[#5C5852] italic whitespace-pre-line border-l-2 border-[#EAE5DD] pl-4">{section.condition}</p>}
+        {section.core_risk && <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-4"><p className="text-sm text-[#2D2A26] whitespace-pre-line">{section.core_risk}</p></div>}
+        {section.warning && <p className="text-sm text-[#5C5852] whitespace-pre-line leading-relaxed">{section.warning}</p>}
+        {section.together && <p className="text-sm text-[#2D2A26] whitespace-pre-line">{section.together}</p>}
+        {section.works_best_when && <><p className="text-xs font-mono uppercase tracking-wider text-[#2D9B2D] mb-2 mt-3">Works best when</p>{section.works_best_when.map((t,i)=><p key={i} className="text-sm text-[#5C5852] mb-1">· {t}</p>)}</>}
+        {section.fails_when && <><p className="text-xs font-mono uppercase tracking-wider text-[#E40303] mb-2 mt-3">Fails when</p>{section.fails_when.map((t,i)=><p key={i} className="text-sm text-[#5C5852] mb-1">· {t}</p>)}</>}
+      </div>
+    );
+  };
+
+  return (
+    <div className="border-t border-[#EAE5DD]">
+      <button onClick={() => setOpen(!open)}
+        className="w-full flex items-center justify-between py-5 text-left group focus:outline-none">
+        <div className="flex items-center gap-4">
+          <span className="text-sm font-mono font-bold text-[#8C8882] flex-shrink-0">{String(index + 1).padStart(2, '0')}</span>
+          <h3 className="text-2xl font-light text-[#2D2A26] group-hover:translate-x-1 transition-transform"
+            style={{ fontFamily: "'Playfair Display', serif" }}>{section.title}</h3>
+        </div>
+        {open ? <ChevronUp className="w-4 h-4 text-[#C0B8B0]" strokeWidth={1.5} /> : <ChevronDown className="w-4 h-4 text-[#C0B8B0]" strokeWidth={1.5} />}
+      </button>
+      {open && <div className="pb-8 -mt-1 animate-fade-in">{renderBody()}</div>}
+    </div>
+  );
+}
+
 // ─── Main MatchDetail ─────────────────────────────────────────────────────────
 export default function MatchDetail() {
   const { userId } = useParams();
