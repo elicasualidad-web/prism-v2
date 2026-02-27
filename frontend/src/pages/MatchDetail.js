@@ -1234,12 +1234,6 @@ export default function MatchDetail() {
                   {hasSigil && (
                     <div className="absolute inset-0 bg-black/65 backdrop-blur-[1px]" />
                   )}
-                  {/* Sigil badge */}
-                  {hasSigil && (
-                    <div className="absolute top-3 right-3 z-10 bg-black/40 backdrop-blur-sm rounded-lg px-2 py-1">
-                      <p className="text-[9px] font-mono text-white/50 uppercase tracking-wider">sigil · {sigil.style}</p>
-                    </div>
-                  )}
                   <div className="relative z-10 px-5 py-4 space-y-3">
                     <div className="flex flex-wrap gap-2">
                       {allTypes.map(mt => (
