@@ -1180,55 +1180,74 @@ export default function Dashboard() {
           </section>
         )}
 
-        {/* ══ 6. VEDIC ASTROLOGY READING ══ */}
-        {jyotishReading && (
-          <section className="py-10 border-b border-[#EAE5DD]" data-testid="vedic-reading">
-            <div className="mb-8">
-              <p className="text-sm font-mono uppercase tracking-[0.2em] text-[#8C8882] mb-1">Classical Jyotish</p>
-              <h2 className="text-2xl font-light text-[#2D2A26]" style={{ fontFamily: "'Playfair Display', serif" }}>
-                Vedic Astrology Reading
-              </h2>
-              {jyotishReading.birth_signature && (
-                <div className="flex flex-wrap gap-4 mt-3">
-                  {[
-                    { l: 'Sun', v: jyotishReading.birth_signature.sun },
-                    { l: 'Moon', v: jyotishReading.birth_signature.moon },
-                    { l: 'Nakshatra', v: jyotishReading.birth_signature.nakshatra },
-                    { l: 'Lagna', v: jyotishReading.birth_signature.lagna },
-                  ].filter(x => x.v).map(x => (
-                    <div key={x.l}>
-                      <p className="text-xs font-mono text-[#8C8882] uppercase tracking-wider">{x.l}</p>
-                      <p className="text-sm font-medium text-[#2D2A26]">{x.v}</p>
-                    </div>
-                  ))}
-                  {jyotishReading.birth_signature.chart_theme && (
-                    <div className="border-l border-[#EAE5DD] pl-4">
-                      <p className="text-xs font-mono text-[#8C8882] uppercase tracking-wider">Theme</p>
-                      <p className="text-sm font-medium text-[#2D2A26]">{jyotishReading.birth_signature.chart_theme}</p>
-                    </div>
-                  )}
-                </div>
-              )}
+        {/* ══ 6/7. READING LAYERS — toggle between Classical Jyotish and Intelligence Layers ══ */}
+        <section className="py-10 border-b border-[#EAE5DD]">
+          {/* Layer selector */}
+          <div className="flex items-end justify-between mb-8">
+            <div>
+              <div className="inline-flex rounded-2xl border border-[#EAE5DD] overflow-hidden bg-[#FAF8F4] p-1 gap-1">
+                <button onClick={() => setReadingLayer('intelligence')}
+                  className={`px-5 py-2 rounded-xl text-xs font-medium transition-all focus:outline-none ${readingLayer === 'intelligence' ? 'bg-[#2D2A26] text-[#FAF8F4]' : 'text-[#5C5852] hover:text-[#2D2A26]'}`}>
+                  Intelligence Layers
+                </button>
+                <button onClick={() => setReadingLayer('jyotish')}
+                  className={`px-5 py-2 rounded-xl text-xs font-medium transition-all focus:outline-none ${readingLayer === 'jyotish' ? 'bg-[#2D2A26] text-[#FAF8F4]' : 'text-[#5C5852] hover:text-[#2D2A26]'}`}
+                  disabled={!jyotishReading}>
+                  Classical Jyotish
+                </button>
+              </div>
             </div>
-            <div className="space-y-0">
-              {jyotishReading.sections?.map((section, i) => (
-                <VedicSection key={section.title} section={section} index={i} />
-              ))}
-            </div>
-          </section>
-        )}
+            <p className="text-xs text-[#8C8882] font-mono">
+              {readingLayer === 'jyotish' ? 'Psychological & karmic · Vedic system' : 'Behavioral architecture · Prism system'}
+            </p>
+          </div>
 
-        {/* ══ 7. PROFILE MOSAIC ══ */}
-        {journalSections.length > 0 && (
-          <section className="py-10 border-b border-[#EAE5DD]" data-testid="reading-journal">
-            <div className="flex items-end justify-between mb-2">
-              <p className="text-sm font-mono uppercase tracking-[0.2em] text-[#8C8882]">Intelligence Layers</p>
-              <p className="text-xs text-[#8C8882] font-mono">{journalSections.length} layers · tap to expand</p>
+          {/* Intelligence Layers */}
+          {readingLayer === 'intelligence' && journalSections.length > 0 && (
+            <div>
+              <p className="text-xs text-[#8C8882] mb-8">Your behavioral architecture at a glance.</p>
+              <ProfileMosaic sections={journalSections} />
             </div>
-            <p className="text-xs text-[#8C8882] mb-8">Your behavioral architecture at a glance.</p>
-            <ProfileMosaic sections={journalSections} />
-          </section>
-        )}
+          )}
+
+          {/* Classical Jyotish */}
+          {readingLayer === 'jyotish' && (
+            jyotishReading ? (
+              <div>
+                {jyotishReading.birth_signature && (
+                  <div className="flex flex-wrap gap-5 mb-8 pb-6 border-b border-[#EAE5DD]">
+                    {[
+                      { l: 'Sun',       v: jyotishReading.birth_signature.sun },
+                      { l: 'Moon',      v: jyotishReading.birth_signature.moon },
+                      { l: 'Nakshatra', v: jyotishReading.birth_signature.nakshatra },
+                      { l: 'Lagna',     v: jyotishReading.birth_signature.lagna },
+                    ].filter(x => x.v).map(x => (
+                      <div key={x.l}>
+                        <p className="text-xs font-mono text-[#8C8882] uppercase tracking-wider mb-0.5">{x.l}</p>
+                        <p className="text-base font-medium text-[#2D2A26]">{x.v}</p>
+                      </div>
+                    ))}
+                    {jyotishReading.birth_signature.chart_theme && (
+                      <div className="border-l border-[#EAE5DD] pl-5">
+                        <p className="text-xs font-mono text-[#8C8882] uppercase tracking-wider mb-0.5">Theme</p>
+                        <p className="text-base font-medium text-[#2D2A26]">{jyotishReading.birth_signature.chart_theme}</p>
+                      </div>
+                    )}
+                  </div>
+                )}
+                <div>
+                  {jyotishReading.sections?.map((section, i) => (
+                    <VedicSection key={section.title} section={section} index={i} />
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <div className="flex items-center justify-center py-16">
+                <div className="w-5 h-5 border-2 border-[#2D2A26] border-t-transparent rounded-full animate-spin" />
+              </div>
+            )
+          )}
+        </section>
 
         {/* ══ 7. YOUR FIELD ══ */}
         <section className="py-12" data-testid="your-field">
