@@ -895,7 +895,8 @@ export default function MatchDetail() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState('reading');
-  const [stateMode, setStateMode] = useState('baseline'); // baseline | activated | conflict
+  const [stateMode, setStateMode] = useState('baseline');
+  const [jyotishSynastry, setJyotishSynastry] = useState(null); // baseline | activated | conflict
   const [myModes, setMyModes] = useState(null);
   const [theirModes, setTheirModes] = useState(null);
   const [modeTab, setModeTab] = useState('closeness');
