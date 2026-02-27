@@ -56,21 +56,17 @@ function FusionSignature({ indices, mode = 'closeness', emptyA = false, emptyB =
   const rightColor = '#E8940A'; // consistent amber for Person B across all modes
 
   const geo = (() => {
-    const aOp = emptyA ? 0.2 : 0.75;
-    const bOp = emptyB ? 0.2 : 0.75;
-    const aO  = emptyA ? 0.3 : 1;
-    const bO  = emptyB ? 0.3 : 1;
     if (mode === 'closeness') return `
-      <ellipse cx="67" cy="40" rx="68" ry="38" fill="${COLOR_A}" fill-opacity="0.1" stroke="${COLOR_A}" stroke-width="2.2" stroke-opacity="${aOp}" opacity="${aO}"/>
-      <ellipse cx="253" cy="40" rx="68" ry="38" fill="${rightColor}" fill-opacity="0.1" stroke="${rightColor}" stroke-width="2.2" stroke-opacity="${bOp}" opacity="${bO}"/>`;
+      <ellipse cx="67" cy="40" rx="68" ry="38" fill="${COLOR_A}" fill-opacity="0.1" stroke="${COLOR_A}" stroke-width="2.2" stroke-opacity="0.75"/>
+      <ellipse cx="253" cy="40" rx="68" ry="38" fill="${rightColor}" fill-opacity="0.1" stroke="${rightColor}" stroke-width="2.2" stroke-opacity="0.75"/>`;
     if (mode === 'friendship') return `
-      <circle cx="100" cy="40" r="72" fill="${COLOR_A}" fill-opacity="0.08" stroke="${COLOR_A}" stroke-width="2" stroke-opacity="${aOp}" opacity="${aO}"/>
-      <circle cx="220" cy="40" r="72" fill="${rightColor}" fill-opacity="0.08" stroke="${rightColor}" stroke-width="2" stroke-opacity="${bOp}" opacity="${bO}"/>`;
+      <circle cx="100" cy="40" r="72" fill="${COLOR_A}" fill-opacity="0.08" stroke="${COLOR_A}" stroke-width="2" stroke-opacity="0.75"/>
+      <circle cx="220" cy="40" r="72" fill="${rightColor}" fill-opacity="0.08" stroke="${rightColor}" stroke-width="2" stroke-opacity="0.75"/>`;
     const ld = [28,48,68].flatMap(x=>[16,32,48,64].map(y=>`<circle cx="${x}" cy="${y}" r="1.5" fill="${COLOR_A}" fill-opacity="0.35"/>`)).join('');
     const rd = [252,272,292].flatMap(x=>[16,32,48,64].map(y=>`<circle cx="${x}" cy="${y}" r="1.5" fill="${rightColor}" fill-opacity="0.35"/>`)).join('');
     return `
-      <path d="M8,4 L8,76 M8,4 L72,4 M8,76 L72,76" fill="none" stroke="${COLOR_A}" stroke-width="2.5" stroke-linecap="round" stroke-opacity="${aOp}" opacity="${aO}"/>
-      <path d="M312,4 L312,76 M312,4 L248,4 M312,76 L248,76" fill="none" stroke="${rightColor}" stroke-width="2.5" stroke-linecap="round" stroke-opacity="${bOp}" opacity="${bO}"/>
+      <path d="M8,4 L8,76 M8,4 L72,4 M8,76 L72,76" fill="none" stroke="${COLOR_A}" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.75"/>
+      <path d="M312,4 L312,76 M312,4 L248,4 M312,76 L248,76" fill="none" stroke="${rightColor}" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.75"/>
       ${ld}${rd}`;
   })();
 
