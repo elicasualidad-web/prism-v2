@@ -725,7 +725,7 @@ function ModeProfilePanel({ name, picture, modeData, pillarScore, color, align =
 
       {/* Broadcast tag */}
       {broadcastLabel && (
-        <p className="text-xs font-mono uppercase tracking-[0.25em]" style={{ color: modeColor + '90' }}>
+        <p className="text-xs font-mono uppercase tracking-[0.25em] whitespace-nowrap" style={{ color: modeColor + '90' }}>
           {broadcastLabel}
         </p>
       )}
