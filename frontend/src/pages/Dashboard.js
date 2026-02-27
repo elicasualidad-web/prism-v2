@@ -191,26 +191,26 @@ function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onAct
               {profile?.display_name || user?.display_name}
             </p>
             {(domLabel || chartLagna) && (
-              <p className="text-[9px] font-mono text-[#8C8882] mb-2">
+              <p className="text-xs font-mono text-[#8C8882] mb-2">
                 {[domLabel, chartLagna && `${chartLagna} Rising`].filter(Boolean).join(' · ')}
               </p>
             )}
             {/* Birth info row */}
             <div className="flex flex-wrap gap-3">
               {birthDisplay.date && (
-                <span className="flex items-center gap-1 text-[9px] font-mono text-[#8C8882]">
+                <span className="flex items-center gap-1 text-xs font-mono text-[#8C8882]">
                   <Calendar className="w-2.5 h-2.5" strokeWidth={1.5} />
                   {formatDate(birthDisplay.date)}
                 </span>
               )}
               {birthDisplay.time && (
-                <span className="flex items-center gap-1 text-[9px] font-mono text-[#8C8882]">
+                <span className="flex items-center gap-1 text-xs font-mono text-[#8C8882]">
                   <Clock className="w-2.5 h-2.5" strokeWidth={1.5} />
                   {birthDisplay.time}
                 </span>
               )}
               {(birthDisplay.city || profile?.city) && (
-                <span className="flex items-center gap-1 text-[9px] font-mono text-[#8C8882]">
+                <span className="flex items-center gap-1 text-xs font-mono text-[#8C8882]">
                   <MapPin className="w-2.5 h-2.5" strokeWidth={1.5} />
                   {birthDisplay.city || profile?.city}
                 </span>
@@ -259,7 +259,7 @@ function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onAct
               }`}
               style={{ borderBottomColor: tab === mode ? c.color : 'transparent' }}>
               <span className="text-base">{c.emoji}</span>
-              <span className="text-[8px] font-mono" style={{ color: tab === mode ? c.color : '#8C8882' }}>
+              <span className="text-xs font-mono" style={{ color: tab === mode ? c.color : '#8C8882' }}>
                 {c.label}
               </span>
               {isAct && (
@@ -281,7 +281,7 @@ function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onAct
             <p className="text-sm font-medium text-[#2D2A26] mb-1">
               {tab === 'closeness' ? 'Closeness unlocks with your first connection' : 'Build unlocks when your profile is complete'}
             </p>
-            <p className="text-[10px] text-[#8C8882]">
+            <p className="text-xs text-[#8C8882]">
               {tab === 'closeness' ? 'Accept a connection request to unlock this mode.' : 'Add bio, birth time, and location to unlock.'}
             </p>
           </div>
@@ -290,7 +290,7 @@ function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onAct
           <div className="space-y-3 animate-fade-in">
             {fields.map(f => (
               <div key={f.key}>
-                <label className="text-[8px] font-mono uppercase tracking-wider text-[#8C8882] block mb-1">{f.label}</label>
+                <label className="text-xs font-mono uppercase tracking-wider text-[#8C8882] block mb-1">{f.label}</label>
                 {f.type === 'textarea' ? (
                   <textarea value={editForm[f.key] || ''} onChange={e => setEditForm(p => ({ ...p, [f.key]: e.target.value }))}
                     placeholder={f.placeholder} rows={3}
@@ -299,7 +299,7 @@ function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onAct
                   <div className="flex flex-wrap gap-2">
                     {f.options.map(o => (
                       <button key={o} type="button" onClick={() => setEditForm(p => ({ ...p, [f.key]: o }))}
-                        className={`px-3 py-1 rounded-full text-[10px] font-mono transition-all border ${
+                        className={`px-3 py-1 rounded-full text-xs font-mono transition-all border ${
                           editForm[f.key] === o ? 'border-[#2D2A26] bg-[#2D2A26] text-[#FAF8F4]' : 'border-[#EAE5DD] text-[#5C5852] hover:border-[#2D2A26]/30'
                         }`}>{o}</button>
                     ))}
@@ -322,13 +322,13 @@ function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onAct
               };
               return (
                 <div>
-                  <label className="text-[8px] font-mono uppercase tracking-wider text-[#8C8882] block mb-2">
+                  <label className="text-xs font-mono uppercase tracking-wider text-[#8C8882] block mb-2">
                     {interestCfg.label}
                   </label>
                   <div className="flex flex-wrap gap-1.5">
                     {interestCfg.suggestions.map(tag => (
                       <button key={tag} type="button" onClick={() => toggle(tag)}
-                        className="px-2.5 py-1 rounded-full text-[10px] font-medium transition-all border"
+                        className="px-2.5 py-1 rounded-full text-xs font-medium transition-all border"
                         style={selected.includes(tag)
                           ? { backgroundColor: cfg.color, color: '#FAF8F4', borderColor: cfg.color }
                           : { backgroundColor: 'transparent', borderColor: '#EAE5DD', color: '#5C5852' }}>
@@ -343,15 +343,15 @@ function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onAct
             {/* Photo upload section */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="text-[8px] font-mono uppercase tracking-wider text-[#8C8882]">
+                <label className="text-xs font-mono uppercase tracking-wider text-[#8C8882]">
                   Photos · {photoRules.label}
                 </label>
-                <span className="text-[8px] text-[#8C8882]">{(editForm.photos || m.photos || []).length}/3</span>
+                <span className="text-xs text-[#8C8882]">{(editForm.photos || m.photos || []).length}/3</span>
               </div>
               {/* Allowed types */}
               <div className="flex flex-wrap gap-1 mb-2">
-                {photoRules.allowed.map(a => <span key={a} className="text-[8px] text-[#2D9B2D] bg-[#2D9B2D]/8 px-1.5 py-0.5 rounded">✓ {a}</span>)}
-                {photoRules.blocked.map(b => <span key={b} className="text-[8px] text-[#E40303]/60 bg-[#E40303]/5 px-1.5 py-0.5 rounded">✕ {b}</span>)}
+                {photoRules.allowed.map(a => <span key={a} className="text-xs text-[#2D9B2D] bg-[#2D9B2D]/8 px-1.5 py-0.5 rounded">✓ {a}</span>)}
+                {photoRules.blocked.map(b => <span key={b} className="text-xs text-[#E40303]/60 bg-[#E40303]/5 px-1.5 py-0.5 rounded">✕ {b}</span>)}
               </div>
               {/* Photo grid */}
               <div className="flex gap-2">
@@ -390,11 +390,11 @@ function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onAct
           <div className="animate-fade-in">
             <div className="flex items-start justify-between mb-3">
               <div>
-                <p className="text-[8px] font-mono uppercase tracking-wider mb-1" style={{ color: cfg.color }}>{cfg.label} Profile</p>
-                <p className="text-[10px] text-[#8C8882]">{cfg.desc}</p>
+                <p className="text-xs font-mono uppercase tracking-wider mb-1" style={{ color: cfg.color }}>{cfg.label} Profile</p>
+                <p className="text-xs text-[#8C8882]">{cfg.desc}</p>
               </div>
               {isActive && (
-                <span className="text-[8px] font-mono px-2 py-0.5 rounded-full"
+                <span className="text-xs font-mono px-2 py-0.5 rounded-full"
                   style={{ backgroundColor: cfg.color + '15', color: cfg.color }}>ACTIVE</span>
               )}
             </div>
@@ -414,7 +414,7 @@ function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onAct
             {filledFields.length > 0 && (
               <div className="flex flex-wrap gap-1.5 mb-3">
                 {filledFields.filter(f => f.key !== 'description' && f.key !== 'visibility').map(f => (
-                  <span key={f.key} className="text-[9px] font-mono px-2.5 py-1 rounded-full border border-[#EAE5DD] text-[#5C5852]">
+                  <span key={f.key} className="text-xs font-mono px-2.5 py-1 rounded-full border border-[#EAE5DD] text-[#5C5852]">
                     {f.label}: <span style={{ color: cfg.color }}>{m[f.key]}</span>
                   </span>
                 ))}
@@ -425,7 +425,7 @@ function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onAct
             {(m.interests || []).length > 0 && (
               <div className="flex flex-wrap gap-1.5 mb-3">
                 {(m.interests || []).map(tag => (
-                  <span key={tag} className="text-[9px] px-2.5 py-1 rounded-full border font-medium"
+                  <span key={tag} className="text-xs px-2.5 py-1 rounded-full border font-medium"
                     style={{ borderColor: cfg.color + '40', backgroundColor: cfg.color + '0A', color: '#2D2A26' }}>
                     {tag}
                   </span>
@@ -543,11 +543,11 @@ function ProfileMosaic({ sections }) {
                     <Icon className="w-3.5 h-3.5" style={{ color: cfg.color }} strokeWidth={1.5} />
                   </div>
                   <div>
-                    <p className="text-[7px] font-mono uppercase tracking-[0.25em]"
+                    <p className="text-xs font-mono uppercase tracking-[0.25em]"
                       style={{ color: isDark ? cfg.color + 'CC' : cfg.color }}>
                       {String(idx + 1).padStart(2, '0')}
                     </p>
-                    <p className="text-[9px] font-mono text-[#8C8882]" style={{ color: isDark ? '#8C8882' : '#8C8882' }}>
+                    <p className="text-xs font-mono text-[#8C8882]" style={{ color: isDark ? '#8C8882' : '#8C8882' }}>
                       {cfg.label}
                     </p>
                   </div>
@@ -571,7 +571,7 @@ function ProfileMosaic({ sections }) {
               {mainTraits.length > 0 && (
                 <div className="flex flex-wrap gap-1.5 mb-2">
                   {mainTraits.map((t, i) => (
-                    <span key={i} className="text-[9px] font-mono px-2 py-0.5 rounded-full"
+                    <span key={i} className="text-xs font-mono px-2 py-0.5 rounded-full"
                       style={{ backgroundColor: cfg.color + '12', color: cfg.color }}>
                       {t.length > 32 ? t.slice(0, 32) + '…' : t}
                     </span>
@@ -583,7 +583,7 @@ function ProfileMosaic({ sections }) {
               {counterTraits.length > 0 && (
                 <div className="flex flex-wrap gap-1.5">
                   {counterTraits.map((t, i) => (
-                    <span key={i} className="text-[9px] font-mono px-2 py-0.5 rounded-full"
+                    <span key={i} className="text-xs font-mono px-2 py-0.5 rounded-full"
                       style={{ backgroundColor: '#EAE5DD', color: '#5C5852' }}>
                       {t.length > 32 ? t.slice(0, 32) + '…' : t}
                     </span>
@@ -593,7 +593,7 @@ function ProfileMosaic({ sections }) {
 
               {/* Note */}
               {!isExp && note && (
-                <p className={`text-[10px] italic mt-3 leading-relaxed border-t pt-2 ${
+                <p className={`text-xs italic mt-3 leading-relaxed border-t pt-2 ${
                   isDark ? 'text-[#FAF8F4]/40 border-[#FAF8F4]/10' : 'text-[#8C8882] border-[#EAE5DD]'
                 }`}>
                   {note.length > 80 ? note.slice(0, 80) + '…' : note}
@@ -623,10 +623,10 @@ function ExpandedTileContent({ section, isDark, color }) {
   const labelColor = isDark ? color + 'CC' : color;
 
   const SubLabel = ({ children }) => (
-    <p className="text-[7px] font-mono uppercase tracking-[0.25em] mt-4 mb-1.5" style={{ color: labelColor }}>{children}</p>
+    <p className="text-xs font-mono uppercase tracking-[0.25em] mt-4 mb-1.5" style={{ color: labelColor }}>{children}</p>
   );
   const Item = ({ text }) => (
-    <p className={`text-[11px] mb-1 leading-relaxed ${textSecondary}`}>· {text}</p>
+    <p className={`text-sm mb-1 leading-relaxed ${textSecondary}`}>· {text}</p>
   );
 
   const listFields = [
@@ -643,28 +643,28 @@ function ExpandedTileContent({ section, isDark, color }) {
   return (
     <div className="space-y-0.5">
       {section.headline && !['cognitive','attachment'].includes(section.id) && (
-        <p className={`text-[11px] leading-relaxed mb-3 ${textSecondary} italic`}>{section.headline}</p>
+        <p className={`text-sm leading-relaxed mb-3 ${textSecondary} italic`}>{section.headline}</p>
       )}
       {section.strength && section.id === 'core_strength' && (
         <p className={`text-sm font-light leading-relaxed mb-3 ${textPrimary}`}
           style={{ fontFamily: "'Playfair Display', serif" }}>{section.strength}</p>
       )}
-      {section.detail && <p className={`text-[11px] leading-relaxed mb-3 ${textSecondary}`}>{section.detail}</p>}
+      {section.detail && <p className={`text-sm leading-relaxed mb-3 ${textSecondary}`}>{section.detail}</p>}
       {listFields.map(([field, label]) => section[field]?.length > 0 && (
         <div key={field}>
           <SubLabel>{label}</SubLabel>
           {section[field].map((x, i) => <Item key={i} text={x} />)}
         </div>
       ))}
-      {section.note && <p className={`text-[10px] italic mt-3 ${textSecondary}`}>{section.note}</p>}
-      {section.pattern && <p className={`text-[10px] italic mt-3 ${textSecondary}`}>{section.pattern}</p>}
-      {section.does_not && <p className={`text-[11px] mt-2 ${textSecondary}`}>Does not {section.does_not}.</p>}
-      {section.would_rather && <p className={`text-[11px] mt-2 ${textSecondary}`}>Would rather {section.would_rather}.</p>}
-      {section.risk && <p className={`text-[10px] italic mt-2 ${textSecondary}`}>{section.risk}</p>}
+      {section.note && <p className={`text-xs italic mt-3 ${textSecondary}`}>{section.note}</p>}
+      {section.pattern && <p className={`text-xs italic mt-3 ${textSecondary}`}>{section.pattern}</p>}
+      {section.does_not && <p className={`text-sm mt-2 ${textSecondary}`}>Does not {section.does_not}.</p>}
+      {section.would_rather && <p className={`text-sm mt-2 ${textSecondary}`}>Would rather {section.would_rather}.</p>}
+      {section.risk && <p className={`text-xs italic mt-2 ${textSecondary}`}>{section.risk}</p>}
       {section.growth_edge && (
         <div className={`border-l-2 pl-3 mt-3 ${isDark ? 'border-[#FAF8F4]/20' : 'border-[#EAE5DD]'}`}>
           <SubLabel>Growth edge</SubLabel>
-          <p className={`text-[11px] ${textPrimary}`}>{section.growth_edge}</p>
+          <p className={`text-sm ${textPrimary}`}>{section.growth_edge}</p>
         </div>
       )}
       {/* nervous_system special layout */}
@@ -672,8 +672,8 @@ function ExpandedTileContent({ section, isDark, color }) {
         <div className="grid grid-cols-3 gap-2 mt-3">
           {[['Threat', section.threat], ['Chaos', section.chaos], ['Pressure', section.pressure]].map(([l, v]) => (
             <div key={l} className={`rounded-lg p-2 ${isDark ? 'bg-[#FAF8F4]/5' : 'bg-[#F6F3ED]'}`}>
-              <p className="text-[7px] font-mono uppercase" style={{ color: labelColor }}>{l}</p>
-              <p className={`text-[10px] mt-0.5 ${textSecondary}`}>{v}</p>
+              <p className="text-xs font-mono uppercase" style={{ color: labelColor }}>{l}</p>
+              <p className={`text-xs mt-0.5 ${textSecondary}`}>{v}</p>
             </div>
           ))}
         </div>
@@ -705,7 +705,7 @@ function ReadingCard({ section, index }) {
   const SubLabel = ({ children, color = '#8C8882' }) => (
     <div className="flex items-center gap-2 mt-4 mb-2">
       <span className="w-3 h-px" style={{ backgroundColor: color + '60' }} />
-      <p className="text-[8px] font-mono uppercase tracking-[0.25em]" style={{ color }}>{children}</p>
+      <p className="text-xs font-mono uppercase tracking-[0.25em]" style={{ color }}>{children}</p>
     </div>
   );
 
@@ -778,7 +778,7 @@ function ReadingCard({ section, index }) {
         className="w-full flex items-start justify-between py-5 text-left group focus:outline-none focus-visible:outline-none"
         data-testid={`dash-reading-${section.id}`}>
         <div className="flex items-center gap-3">
-          <span className="text-[9px] font-mono text-[#C0B8B0]">{String(index + 1).padStart(2, '0')}</span>
+          <span className="text-xs font-mono text-[#C0B8B0]">{String(index + 1).padStart(2, '0')}</span>
           <h3 className="text-lg font-light text-[#2D2A26] group-hover:translate-x-1 transition-transform duration-200"
             style={{ fontFamily: "'Playfair Display', serif" }}>
             {section.title}
@@ -887,12 +887,12 @@ export default function Dashboard() {
           {/* Right — Snapshot Panel (the "above fold" data) */}
           {topForces.some(f => f.score > 0) && (
             <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 space-y-5">
-              <p className="text-[8px] font-mono uppercase tracking-[0.35em] text-[#8C8882]">Current Signal</p>
+              <p className="text-xs font-mono uppercase tracking-[0.35em] text-[#8C8882]">Current Signal</p>
 
               {/* Dominant force — big */}
               <div className="flex items-end justify-between pb-4 border-b border-[#EAE5DD]">
                 <div>
-                  <p className="text-[8px] font-mono text-[#8C8882] mb-0.5 uppercase tracking-wider">Dominant</p>
+                  <p className="text-xs font-mono text-[#8C8882] mb-0.5 uppercase tracking-wider">Dominant</p>
                   <p className="text-sm font-medium text-[#2D2A26]">{domLabel}</p>
                 </div>
                 <p className="text-3xl font-mono font-light" style={{ color: domColor }}>
@@ -905,8 +905,8 @@ export default function Dashboard() {
                 {topForces.map(f => (
                   <div key={f.planet}>
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-[9px] font-mono text-[#8C8882]">{f.label}</span>
-                      <span className="text-[9px] font-mono" style={{ color: f.color }}>{Math.round(f.score)}</span>
+                      <span className="text-xs font-mono text-[#8C8882]">{f.label}</span>
+                      <span className="text-xs font-mono" style={{ color: f.color }}>{Math.round(f.score)}</span>
                     </div>
                     <div className="h-0.5 bg-[#EAE5DD] rounded-full overflow-hidden">
                       <div className="h-full rounded-full transition-all duration-700"
@@ -936,14 +936,14 @@ export default function Dashboard() {
                 <div className="border border-[#EAE5DD] rounded-2xl p-6 bg-[#FAF8F4] flex flex-col">
                   <div className="flex items-center gap-2 mb-4">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#2D9B2D]" />
-                    <p className="text-[8px] font-mono uppercase tracking-[0.3em] text-[#2D9B2D]">Core Strength</p>
+                    <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#2D9B2D]">Core Strength</p>
                   </div>
                   <p className="text-base font-light text-[#2D2A26] leading-snug flex-1"
                     style={{ fontFamily: "'Playfair Display', serif" }}>
                     {coreStrength.strength}
                   </p>
                   {coreStrength.detail && (
-                    <p className="text-[11px] text-[#8C8882] leading-relaxed mt-3 border-t border-[#EAE5DD] pt-3">
+                    <p className="text-sm text-[#8C8882] leading-relaxed mt-3 border-t border-[#EAE5DD] pt-3">
                       {coreStrength.detail.slice(0, 140)}{coreStrength.detail.length > 140 ? '…' : ''}
                     </p>
                   )}
@@ -955,11 +955,11 @@ export default function Dashboard() {
                 <div className="bg-[#2D2A26] rounded-2xl p-6 flex flex-col">
                   <div className="flex items-center gap-2 mb-4">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#FF5A00]" />
-                    <p className="text-[8px] font-mono uppercase tracking-[0.3em] text-[#FAF8F4]/40">Under Stress</p>
+                    <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#FAF8F4]/40">Under Stress</p>
                   </div>
                   <div className="flex-1 space-y-2">
                     {shadowSection.under_stress?.slice(0, 3).map((x, i) => (
-                      <p key={i} className="text-[11px] text-[#FAF8F4]/65 leading-relaxed">· {x}</p>
+                      <p key={i} className="text-sm text-[#FAF8F4]/65 leading-relaxed">· {x}</p>
                     ))}
                   </div>
                 </div>
@@ -971,7 +971,7 @@ export default function Dashboard() {
                   style={{ background: domColor + '08', border: `1px solid ${domColor}30` }}>
                   <div className="flex items-center gap-2 mb-4">
                     <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: domColor }} />
-                    <p className="text-[8px] font-mono uppercase tracking-[0.3em]" style={{ color: domColor }}>Growth Edge</p>
+                    <p className="text-xs font-mono uppercase tracking-[0.3em]" style={{ color: domColor }}>Growth Edge</p>
                   </div>
                   <p className="text-sm text-[#2D2A26] leading-relaxed flex-1">{shadowSection.growth_edge}</p>
                 </div>
@@ -984,8 +984,8 @@ export default function Dashboard() {
         {sortedForces.some(f => f.score > 0) && (
           <section className="py-10 border-b border-[#EAE5DD]" data-testid="planet-forces">
             <div className="flex items-end justify-between mb-8">
-              <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#8C8882]">Signal Strength</p>
-              <p className="text-[9px] font-mono text-[#8C8882]">Planetary forces 0–100</p>
+              <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882]">Signal Strength</p>
+              <p className="text-xs font-mono text-[#8C8882]">Planetary forces 0–100</p>
             </div>
             <div className="flex items-end gap-2 md:gap-3 h-44">
               {sortedForces.map(f => {
@@ -1004,13 +1004,13 @@ export default function Dashboard() {
                           boxShadow: isTop ? `0 0 12px ${f.color}60` : 'none',
                         }} />
                       {isTop && (
-                        <div className="absolute -top-6 left-1/2 -translate-x-1/2 text-[9px] font-mono whitespace-nowrap font-medium"
+                        <div className="absolute -top-6 left-1/2 -translate-x-1/2 text-xs font-mono whitespace-nowrap font-medium"
                           style={{ color: f.color }}>
                           {Math.round(f.score)}
                         </div>
                       )}
                     </div>
-                    <p className="text-[7px] md:text-[8px] font-mono uppercase text-center leading-tight transition-colors"
+                    <p className="text-xs md:text-xs font-mono uppercase text-center leading-tight transition-colors"
                       style={{ color: isTop ? f.color : '#8C8882' }}>
                       {f.planet}
                     </p>
@@ -1022,7 +1022,7 @@ export default function Dashboard() {
             {/* Dominant force labels */}
             <div className="mt-5 flex flex-wrap gap-2">
               {sortedForces.filter(f => f.score >= 55).map(f => (
-                <span key={f.planet} className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[9px] font-mono border"
+                <span key={f.planet} className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono border"
                   style={{ borderColor: f.color + '40', color: f.color, backgroundColor: f.color + '10' }}>
                   <span className="w-1 h-1 rounded-full" style={{ backgroundColor: f.color }} />
                   {f.label}
@@ -1035,7 +1035,7 @@ export default function Dashboard() {
         {/* ══ 4. CORE ARCHITECTURE ══ */}
         {coreOS && (
           <section className="py-10 border-b border-[#EAE5DD]" data-testid="core-architecture">
-            <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-8">Core Architecture</p>
+            <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-8">Core Architecture</p>
             <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#EAE5DD] border border-[#EAE5DD] rounded-2xl overflow-hidden">
               {[
                 { label: 'Thrives on', items: coreOS.thrives, color: '#2D9B2D', bg: '#2D9B2D06' },
@@ -1043,7 +1043,7 @@ export default function Dashboard() {
                 { label: 'Needs', items: coreOS.needs, color: '#1E7FCB', bg: '#1E7FCB06' },
               ].map(col => (
                 <div key={col.label} className="p-7" style={{ backgroundColor: col.bg }}>
-                  <p className="text-[8px] font-mono uppercase tracking-[0.3em] mb-5" style={{ color: col.color }}>{col.label}</p>
+                  <p className="text-xs font-mono uppercase tracking-[0.3em] mb-5" style={{ color: col.color }}>{col.label}</p>
                   <div className="space-y-2.5">
                     {col.items?.map((item, i) => (
                       <div key={i} className="flex items-start gap-2.5">
@@ -1068,13 +1068,13 @@ export default function Dashboard() {
           <section className="py-10 border-b border-[#EAE5DD]" data-testid="jyotish-chart">
             <div className="flex items-end justify-between mb-8">
               <div>
-                <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-1">Your Chart</p>
+                <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-1">Your Chart</p>
                 <h2 className="text-2xl font-light text-[#2D2A26]" style={{ fontFamily: "'Playfair Display', serif" }}>
                   Planetary Placements
                 </h2>
               </div>
               <div className="text-right">
-                <p className="text-[8px] font-mono text-[#8C8882] uppercase tracking-wider">Rising</p>
+                <p className="text-xs font-mono text-[#8C8882] uppercase tracking-wider">Rising</p>
                 <p className="text-sm font-medium text-[#2D2A26]">{chart.lagna_name}</p>
               </div>
             </div>
@@ -1093,23 +1093,23 @@ export default function Dashboard() {
                       <div className="flex-1 min-w-0">
                         <div className="flex flex-wrap items-center gap-1.5 mb-1.5">
                           <span className="text-sm font-medium text-[#2D2A26]">{p.planet}</span>
-                          <span className="text-[9px] text-[#8C8882]">—</span>
-                          <span className="text-[9px] font-mono text-[#8C8882]">{p.label}</span>
-                          <span className="text-[9px] font-mono px-2 py-0.5 rounded-full bg-[#F4EFE7] text-[#2D2A26]">{p.sign_name} · H{p.house}</span>
-                          <span className="text-[8px] font-mono text-[#8C8882]">{p.degree}°</span>
+                          <span className="text-xs text-[#8C8882]">—</span>
+                          <span className="text-xs font-mono text-[#8C8882]">{p.label}</span>
+                          <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-[#F4EFE7] text-[#2D2A26]">{p.sign_name} · H{p.house}</span>
+                          <span className="text-xs font-mono text-[#8C8882]">{p.degree}°</span>
                           {p.dignity && (
-                            <span className="text-[8px] font-mono uppercase px-1.5 py-0.5 rounded"
+                            <span className="text-xs font-mono uppercase px-1.5 py-0.5 rounded"
                               style={{ color: dignityColor, backgroundColor: dignityColor + '15' }}>{dignityLabel}</span>
                           )}
                           {p.retrograde && (
-                            <span className="text-[8px] font-mono text-[#FF5A00] px-1.5 py-0.5 rounded bg-[#FF5A00]/10">℞ Retro</span>
+                            <span className="text-xs font-mono text-[#FF5A00] px-1.5 py-0.5 rounded bg-[#FF5A00]/10">℞ Retro</span>
                           )}
                         </div>
                         {p.interpretation && <p className="text-sm text-[#5C5852] leading-relaxed">{p.interpretation}</p>}
                       </div>
                       <div className="flex-shrink-0 text-right">
                         <p className="text-base font-mono font-medium" style={{ color: pColor }}>{p.force_score}</p>
-                        <p className="text-[8px] font-mono text-[#8C8882]">force</p>
+                        <p className="text-xs font-mono text-[#8C8882]">force</p>
                       </div>
                     </div>
                   </div>
@@ -1117,7 +1117,7 @@ export default function Dashboard() {
               })}
             </div>
             {!chart.has_birth_time && (
-              <p className="text-[9px] text-[#8C8882] font-mono mt-3">* Houses approximate without exact birth time.</p>
+              <p className="text-xs text-[#8C8882] font-mono mt-3">* Houses approximate without exact birth time.</p>
             )}
           </section>
         )}
@@ -1126,8 +1126,8 @@ export default function Dashboard() {
         {journalSections.length > 0 && (
           <section className="py-10 border-b border-[#EAE5DD]" data-testid="reading-journal">
             <div className="flex items-end justify-between mb-2">
-              <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#8C8882]">Intelligence Layers</p>
-              <p className="text-[9px] text-[#8C8882] font-mono">{journalSections.length} layers · tap to expand</p>
+              <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882]">Intelligence Layers</p>
+              <p className="text-xs text-[#8C8882] font-mono">{journalSections.length} layers · tap to expand</p>
             </div>
             <p className="text-xs text-[#8C8882] mb-8">Your behavioral architecture at a glance.</p>
             <ProfileMosaic sections={journalSections} />
@@ -1138,7 +1138,7 @@ export default function Dashboard() {
         <section className="py-12" data-testid="your-field">
           <div className="flex items-end justify-between mb-8">
             <div>
-              <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-1">Your Field</p>
+              <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-1">Your Field</p>
               <h2 className="text-2xl font-light text-[#2D2A26]" style={{ fontFamily: "'Playfair Display', serif" }}>Who complements you</h2>
             </div>
             <div className="flex items-center gap-3">

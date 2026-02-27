@@ -21,7 +21,7 @@ function CalcNote({ calc }) {
   return (
     <div className="mt-6 pt-4 border-t border-[#EAE5DD]/60">
       <button onClick={() => setOpen(!open)}
-        className="flex items-center gap-1.5 text-[8px] font-mono uppercase tracking-[0.25em] text-[#C0B8B0] hover:text-[#8C8882] transition-colors group">
+        className="flex items-center gap-1.5 text-xs font-mono uppercase tracking-[0.25em] text-[#C0B8B0] hover:text-[#8C8882] transition-colors group">
         <span className="w-3 h-px bg-current opacity-50" />
         {open ? 'hide methodology' : 'how Prism computed this'}
         <ChevronDown className={`w-2.5 h-2.5 transition-transform ${open ? 'rotate-180' : ''}`} />
@@ -29,7 +29,7 @@ function CalcNote({ calc }) {
       {open && (
         <div className="mt-3 pl-4 border-l border-[#EAE5DD] space-y-1 animate-fade-in">
           {calc.map((note, i) => (
-            <p key={i} className="text-[9px] text-[#A09890] leading-relaxed font-mono">{note}</p>
+            <p key={i} className="text-xs text-[#A09890] leading-relaxed font-mono">{note}</p>
           ))}
         </div>
       )}
@@ -226,7 +226,7 @@ function PersonProfile({ name, picture, planets, lagna, birthDisplay, currentCit
             {zodiacCols.map(col => (
               <div key={col.label} className={isRight ? 'text-right' : ''}>
                 <p className="text-sm text-[#2D2A26] whitespace-nowrap">{col.val}</p>
-                <p className="text-[10px] text-[#8C8882]">{col.label}</p>
+                <p className="text-xs text-[#8C8882]">{col.label}</p>
               </div>
             ))}
           </div>
@@ -234,7 +234,7 @@ function PersonProfile({ name, picture, planets, lagna, birthDisplay, currentCit
 
         {/* Birth date · time · Born in city */}
         {(birthDate || birthTime || birthCity) && (
-          <div className={`flex flex-wrap gap-2 text-[9px] font-mono text-[#8C8882] ${isRight ? 'justify-end' : ''}`}>
+          <div className={`flex flex-wrap gap-2 text-xs font-mono text-[#8C8882] ${isRight ? 'justify-end' : ''}`}>
             {birthDate && <span>{(() => { try { return new Date(birthDate + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); } catch { return birthDate; } })()}</span>}
             {birthTime && <span>{birthTime}</span>}
             {birthCity && <span>Born in {birthCity}</span>}
@@ -286,7 +286,7 @@ function SignalStrip({ indices, matchType, matchTypeKey, loopType, stressMode, o
   return (
     <div className="border rounded-2xl p-6 bg-[#FAF8F4] mb-8 transition-all duration-500"
       style={{ borderColor: modeMeta.color + '35' }}>
-      <p className="text-[8px] font-mono uppercase tracking-[0.35em] mb-4 transition-colors duration-300"
+      <p className="text-xs font-mono uppercase tracking-[0.35em] mb-4 transition-colors duration-300"
         style={{ color: modeMeta.color }}>
         {modeMeta.label} Signal
       </p>
@@ -295,8 +295,8 @@ function SignalStrip({ indices, matchType, matchTypeKey, loopType, stressMode, o
         {signals.map(b => (
           <div key={b.key}>
             <div className="flex items-center justify-between mb-1.5">
-              <span className="text-[8px] font-mono text-[#8C8882]">{b.label}</span>
-              <span className="text-[10px] font-mono text-[#2D2A26]">{Math.round(indices?.[b.key] || 0)}</span>
+              <span className="text-xs font-mono text-[#8C8882]">{b.label}</span>
+              <span className="text-xs font-mono text-[#2D2A26]">{Math.round(indices?.[b.key] || 0)}</span>
             </div>
             <div className="h-0.5 bg-[#EAE5DD] rounded-full overflow-hidden">
               <div className="h-full rounded-full transition-all duration-700"
@@ -312,17 +312,17 @@ function SignalStrip({ indices, matchType, matchTypeKey, loopType, stressMode, o
           {matchTypeKey && (
             <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[#EAE5DD] bg-[#F6F3ED]">
               <ArchetypeSymbol type={matchTypeKey} size={11} />
-              <span className="text-[9px] font-mono text-[#5C5852]">{matchType}</span>
+              <span className="text-xs font-mono text-[#5C5852]">{matchType}</span>
             </div>
           )}
           {loopType && (
-            <span className="text-[9px] font-mono text-[#8C8882] px-2.5 py-1 rounded-full bg-[#F6F3ED] border border-[#EAE5DD]">
+            <span className="text-xs font-mono text-[#8C8882] px-2.5 py-1 rounded-full bg-[#F6F3ED] border border-[#EAE5DD]">
               Loop: {loopType}
             </span>
           )}
           <div className="border-l border-[#EAE5DD] pl-3 hidden md:block">
-            <p className="text-[9px] font-mono text-[#5C5852] uppercase tracking-wider mb-0.5">If you do one thing</p>
-            <p className="text-[10px] text-[#2D2A26] italic">{bestMove}</p>
+            <p className="text-xs font-mono text-[#5C5852] uppercase tracking-wider mb-0.5">If you do one thing</p>
+            <p className="text-xs text-[#2D2A26] italic">{bestMove}</p>
           </div>
         </div>
         {/* Stress toggle removed — state control is in dynamic card */}
@@ -336,14 +336,14 @@ function CenterCard({ label, children, accent = '#2D2A26', dark = false }) {
   if (dark) {
     return (
       <div className="rounded-xl p-5" style={{ background: '#1E1C1A', border: `1px solid ${accent}25` }}>
-        {label && <p className="text-[8px] font-mono uppercase tracking-[0.3em] mb-3" style={{ color: accent + '80' }}>{label}</p>}
+        {label && <p className="text-xs font-mono uppercase tracking-[0.3em] mb-3" style={{ color: accent + '80' }}>{label}</p>}
         {children}
       </div>
     );
   }
   return (
     <div className="rounded-xl p-5" style={{ background: accent + '06', border: `1px solid ${accent}20` }}>
-      {label && <p className="text-[8px] font-mono uppercase tracking-[0.3em] mb-3" style={{ color: accent }}>{label}</p>}
+      {label && <p className="text-xs font-mono uppercase tracking-[0.3em] mb-3" style={{ color: accent }}>{label}</p>}
       {children}
     </div>
   );
@@ -356,7 +356,7 @@ function TraitList({ items = [], color = '#2D2A26' }) {
       {items.map((t, i) => (
         <div key={i} className="flex items-start gap-2">
           <span className="w-1 h-1 rounded-full mt-1.5 flex-shrink-0" style={{ backgroundColor: color + '60' }} />
-          <p className="text-[11px] text-[#2D2A26] leading-relaxed">{t}</p>
+          <p className="text-sm text-[#2D2A26] leading-relaxed">{t}</p>
         </div>
       ))}
     </div>
@@ -369,14 +369,14 @@ function TriLane({ nameA, nameB, colorA = COLOR_A, colorB = COLOR_B, leftContent
     <div className="grid md:grid-cols-[1fr_1.3fr_1fr] gap-6 md:gap-8 items-start">
       {/* Left — Person A */}
       <div>
-        <p className="text-[8px] font-mono uppercase tracking-[0.3em] mb-3" style={{ color: colorA + '90' }}>{nameA}</p>
+        <p className="text-xs font-mono uppercase tracking-[0.3em] mb-3" style={{ color: colorA + '90' }}>{nameA}</p>
         {leftContent}
       </div>
       {/* Center — The Dynamic */}
       <div>{centerContent}</div>
       {/* Right — Person B */}
       <div>
-        <p className="text-[8px] font-mono uppercase tracking-[0.3em] mb-3 md:text-right" style={{ color: colorB + '90' }}>{nameB}</p>
+        <p className="text-xs font-mono uppercase tracking-[0.3em] mb-3 md:text-right" style={{ color: colorB + '90' }}>{nameB}</p>
         {rightContent}
       </div>
     </div>
@@ -386,7 +386,7 @@ function TriLane({ nameA, nameB, colorA = COLOR_A, colorB = COLOR_B, leftContent
 // ─── Visual components for pair sections ─────────────────────────────────────
 function Chip({ text, color = '#2D2A26', size = 'sm' }) {
   return (
-    <span className={`inline-flex items-center ${size === 'xs' ? 'text-[9px] px-2 py-0.5' : 'text-[10px] px-2.5 py-1'} rounded-full leading-snug`}
+    <span className={`inline-flex items-center ${size === 'xs' ? 'text-xs px-2 py-0.5' : 'text-xs px-2.5 py-1'} rounded-full leading-snug`}
       style={{ border: `1px solid ${color}30`, backgroundColor: color + '0A', color: '#2D2A26' }}>
       {text}
     </span>
@@ -469,14 +469,14 @@ function PairSection({ section, index, stateMode = 'baseline', nameA, nameB }) {
                   <CenterCard label={section.dynamic.headline} dark>
                     <div className="space-y-2.5">
                       <div className="flex gap-2 items-start">
-                        <span className="text-[8px] font-mono text-[#FAF8F4]/40 flex-shrink-0 mt-0.5">{nameA}</span>
-                        <p className="text-[10px] text-[#FAF8F4]/75 leading-relaxed">{section.dynamic.a_wants}</p>
+                        <span className="text-xs font-mono text-[#FAF8F4]/40 flex-shrink-0 mt-0.5">{nameA}</span>
+                        <p className="text-xs text-[#FAF8F4]/75 leading-relaxed">{section.dynamic.a_wants}</p>
                       </div>
                       <div className="flex gap-2 items-start">
-                        <span className="text-[8px] font-mono text-[#FAF8F4]/40 flex-shrink-0 mt-0.5">{nameB}</span>
-                        <p className="text-[10px] text-[#FAF8F4]/75 leading-relaxed">{section.dynamic.b_wants}</p>
+                        <span className="text-xs font-mono text-[#FAF8F4]/40 flex-shrink-0 mt-0.5">{nameB}</span>
+                        <p className="text-xs text-[#FAF8F4]/75 leading-relaxed">{section.dynamic.b_wants}</p>
                       </div>
-                      <p className="text-[10px] text-[#FAF8F4]/40 italic border-t border-[#FAF8F4]/10 pt-2">{section.dynamic.consequence}</p>
+                      <p className="text-xs text-[#FAF8F4]/40 italic border-t border-[#FAF8F4]/10 pt-2">{section.dynamic.consequence}</p>
                     </div>
                   </CenterCard>
                 ) : null
@@ -494,7 +494,7 @@ function PairSection({ section, index, stateMode = 'baseline', nameA, nameB }) {
               nameA={nameA} nameB={nameB}
               leftContent={
                 <div className="space-y-2">
-                  <p className="text-[8px] font-mono text-[#8C8882] leading-relaxed">{section.a_perceives_b?.label}</p>
+                  <p className="text-xs font-mono text-[#8C8882] leading-relaxed">{section.a_perceives_b?.label}</p>
                   <ChipList items={section.a_perceives_b?.items} color={stateMode === 'conflict' ? '#FF5A00' : stateMode === 'activated' ? '#8B5CF6' : COLOR_A} />
                 </div>
               }
@@ -507,7 +507,7 @@ function PairSection({ section, index, stateMode = 'baseline', nameA, nameB }) {
               }
               rightContent={
                 <div className="space-y-2 md:text-right">
-                  <p className="text-[8px] font-mono text-[#8C8882] leading-relaxed">{section.b_perceives_a?.label}</p>
+                  <p className="text-xs font-mono text-[#8C8882] leading-relaxed">{section.b_perceives_a?.label}</p>
                   <div className="flex flex-wrap gap-1.5 md:justify-end">
                     {section.b_perceives_a?.items?.map((t, i) => <Chip key={i} text={t} color={stateMode === 'conflict' ? '#FF8C00' : stateMode === 'activated' ? '#F59E0B' : COLOR_B} />)}
                   </div>
@@ -523,9 +523,9 @@ function PairSection({ section, index, stateMode = 'baseline', nameA, nameB }) {
           <div className="space-y-5">
             {section.headline && <p className="text-base font-light text-[#2D2A26]" style={{ fontFamily: "'Playfair Display', serif" }}>{section.headline}</p>}
             <TriLane nameA={nameA} nameB={nameB}
-              leftContent={<div className="space-y-2"><span className="inline-block text-[9px] font-mono px-2.5 py-1 rounded-full border border-[#EAE5DD] text-[#5C5852]">{section.person_a?.style}</span><ChipList items={section.person_a?.traits} color={COLOR_A} /></div>}
+              leftContent={<div className="space-y-2"><span className="inline-block text-xs font-mono px-2.5 py-1 rounded-full border border-[#EAE5DD] text-[#5C5852]">{section.person_a?.style}</span><ChipList items={section.person_a?.traits} color={COLOR_A} /></div>}
               centerContent={(section.friction||section.direction)?<CenterCard label="The pattern" accent={accent}>{section.friction&&<p className="text-sm text-[#2D2A26] mb-1.5">{section.friction}</p>}{section.direction&&<p className="text-sm text-[#5C5852] italic">{section.direction}</p>}</CenterCard>:null}
-              rightContent={<div className="space-y-2 md:text-right"><span className="inline-block text-[9px] font-mono px-2.5 py-1 rounded-full border border-[#EAE5DD] text-[#5C5852]">{section.person_b?.style}</span><div className="flex flex-wrap gap-1.5 md:justify-end">{section.person_b?.traits?.map((t,i)=><Chip key={i} text={t} color={COLOR_B}/>)}</div></div>}
+              rightContent={<div className="space-y-2 md:text-right"><span className="inline-block text-xs font-mono px-2.5 py-1 rounded-full border border-[#EAE5DD] text-[#5C5852]">{section.person_b?.style}</span><div className="flex flex-wrap gap-1.5 md:justify-end">{section.person_b?.traits?.map((t,i)=><Chip key={i} text={t} color={COLOR_B}/>)}</div></div>}
             />
             <CalcNote calc={section.calc} />
           </div>
@@ -537,11 +537,11 @@ function PairSection({ section, index, stateMode = 'baseline', nameA, nameB }) {
             {section.setup && <p className="text-base font-medium text-[#2D2A26]">{section.setup}</p>}
             <div className="grid md:grid-cols-2 gap-4">
               <div className="rounded-2xl p-5 border border-[#2D9B2D]/25 bg-[#2D9B2D]/[0.03]">
-                <div className="flex items-center gap-2 mb-3"><span className="w-2 h-2 rounded-full bg-[#2D9B2D]"/><p className="text-[8px] font-mono uppercase tracking-wider text-[#2D9B2D]">Works when</p></div>
+                <div className="flex items-center gap-2 mb-3"><span className="w-2 h-2 rounded-full bg-[#2D9B2D]"/><p className="text-xs font-mono uppercase tracking-wider text-[#2D9B2D]">Works when</p></div>
                 <p className="text-sm text-[#2D2A26]">{section.works_when}</p>
               </div>
               <div className="rounded-2xl p-5 border border-[#E40303]/15 bg-[#E40303]/[0.03]">
-                <div className="flex items-center gap-2 mb-3"><span className="w-2 h-2 rounded-full bg-[#E40303]"/><p className="text-[8px] font-mono uppercase tracking-wider text-[#E40303]">Breaks when</p></div>
+                <div className="flex items-center gap-2 mb-3"><span className="w-2 h-2 rounded-full bg-[#E40303]"/><p className="text-xs font-mono uppercase tracking-wider text-[#E40303]">Breaks when</p></div>
                 <p className="text-sm text-[#2D2A26]">{section.breaks_when}</p>
               </div>
             </div>
@@ -555,8 +555,8 @@ function PairSection({ section, index, stateMode = 'baseline', nameA, nameB }) {
             <div className="flex flex-wrap gap-2">
               {section.items?.map((item, i) => (
                 <div key={i} className="flex items-start gap-2 bg-[#F6F3ED] border border-[#EAE5DD] rounded-xl px-3 py-2 flex-1 min-w-[180px]">
-                  <span className="text-[8px] font-mono text-[#2D9B2D] flex-shrink-0 mt-0.5">{String(i+1).padStart(2,'0')}</span>
-                  <p className="text-[11px] text-[#2D2A26] leading-snug">{item}</p>
+                  <span className="text-xs font-mono text-[#2D9B2D] flex-shrink-0 mt-0.5">{String(i+1).padStart(2,'0')}</span>
+                  <p className="text-sm text-[#2D2A26] leading-snug">{item}</p>
                 </div>
               ))}
             </div>
@@ -572,7 +572,7 @@ function PairSection({ section, index, stateMode = 'baseline', nameA, nameB }) {
               {section.risks?.map((risk, i) => (
                 <div key={i} className="flex items-start gap-2 bg-[#E40303]/[0.04] border border-[#E40303]/15 rounded-xl px-3 py-2 flex-1 min-w-[180px]">
                   <span className="w-1 h-1 rounded-full bg-[#E40303]/50 mt-1.5 flex-shrink-0"/>
-                  <p className="text-[11px] text-[#2D2A26] leading-snug">{risk}</p>
+                  <p className="text-sm text-[#2D2A26] leading-snug">{risk}</p>
                 </div>
               ))}
             </div>
@@ -587,7 +587,7 @@ function PairSection({ section, index, stateMode = 'baseline', nameA, nameB }) {
         return (
           <div className="space-y-4">
             <div className="bg-[#1E1C1A] rounded-2xl px-8 py-10 -mx-1">
-              <p className="text-[8px] font-mono uppercase tracking-[0.35em] text-[#FAF8F4]/30 mb-5">Emotional Undercurrent</p>
+              <p className="text-xs font-mono uppercase tracking-[0.35em] text-[#FAF8F4]/30 mb-5">Emotional Undercurrent</p>
               <p className="text-xl md:text-2xl font-light text-[#FAF8F4] leading-relaxed"
                 style={{ fontFamily: "'Playfair Display', serif" }}>{section.text}</p>
               {section.loop_undercurrent && section.loop_undercurrent !== section.text && (
@@ -612,7 +612,7 @@ function PairSection({ section, index, stateMode = 'baseline', nameA, nameB }) {
       style={{ animationDelay: `${index * 40}ms` }}>
       {/* Section header */}
       <div className="flex items-center gap-3 mb-6">
-        <span className="text-[8px] font-mono text-[#C0B8B0] tracking-widest">{String(index + 1).padStart(2, '0')}</span>
+        <span className="text-xs font-mono text-[#C0B8B0] tracking-widest">{String(index + 1).padStart(2, '0')}</span>
         <h3 className="text-xl font-light text-[#2D2A26]" style={{ fontFamily: "'Playfair Display', serif" }}>
           {section.title}
         </h3>
@@ -696,7 +696,7 @@ function ModeProfilePanel({ name, picture, modeData, pillarScore, color, align =
 
       {/* Broadcast tag */}
       {broadcastLabel && (
-        <p className="text-[8px] font-mono uppercase tracking-[0.25em]" style={{ color: modeColor + '90' }}>
+        <p className="text-xs font-mono uppercase tracking-[0.25em]" style={{ color: modeColor + '90' }}>
           {broadcastLabel}
         </p>
       )}
@@ -711,22 +711,22 @@ function ModeProfilePanel({ name, picture, modeData, pillarScore, color, align =
         <div className="flex items-center justify-between mb-1">
           {/* Only the label text triggers the tooltip */}
           <div className="relative group inline-block cursor-help">
-            <span className="text-[8px] font-mono text-[#8C8882] uppercase border-b border-dotted border-[#8C8882]/50">
+            <span className="text-xs font-mono text-[#8C8882] uppercase border-b border-dotted border-[#8C8882]/50">
               {tip.title.replace('Planetary forces calculation for ', '')} · Planetary forces
             </span>
             {/* Tooltip */}
             <div className={`absolute bottom-full mb-2 z-50 w-72 bg-[#2D2A26] text-[#FAF8F4] rounded-2xl px-4 py-4
               opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity duration-200 shadow-2xl
               ${isRight ? 'right-0' : 'left-0'}`}>
-              <p className="text-[8px] font-mono uppercase tracking-[0.3em] mb-2" style={{ color: modeColor }}>{tip.title}</p>
-              <p className="text-[10px] text-[#FAF8F4]/75 leading-relaxed mb-3">{tip.what}</p>
+              <p className="text-xs font-mono uppercase tracking-[0.3em] mb-2" style={{ color: modeColor }}>{tip.title}</p>
+              <p className="text-xs text-[#FAF8F4]/75 leading-relaxed mb-3">{tip.what}</p>
               <div className="border-t border-[#FAF8F4]/10 pt-3 mb-2">
-                <p className="text-[7px] font-mono uppercase tracking-wider text-[#FAF8F4]/40 mb-1">Computed from</p>
-                <p className="text-[9px] text-[#FAF8F4]/65 leading-relaxed">{tip.planets}</p>
+                <p className="text-xs font-mono uppercase tracking-wider text-[#FAF8F4]/40 mb-1">Computed from</p>
+                <p className="text-xs text-[#FAF8F4]/65 leading-relaxed">{tip.planets}</p>
               </div>
               <div className="border-t border-[#FAF8F4]/10 pt-3">
-                <p className="text-[7px] font-mono uppercase tracking-wider text-[#FAF8F4]/40 mb-1">How to read it</p>
-                <p className="text-[9px] text-[#FAF8F4]/65 leading-relaxed italic">{tip.reads}</p>
+                <p className="text-xs font-mono uppercase tracking-wider text-[#FAF8F4]/40 mb-1">How to read it</p>
+                <p className="text-xs text-[#FAF8F4]/65 leading-relaxed italic">{tip.reads}</p>
               </div>
             </div>
           </div>
@@ -744,8 +744,8 @@ function ModeProfilePanel({ name, picture, modeData, pillarScore, color, align =
         <div className="w-full border-2 border-dashed rounded-xl p-4 text-center transition-all"
           style={{ borderColor: modeColor + '40', background: modeColor + '05' }}>
           <p className="text-xs font-medium text-[#2D2A26] mb-1">Your {m.mode_type} profile is empty</p>
-          <p className="text-[10px] text-[#8C8882] mb-3 leading-relaxed">Adding it changes what they see.</p>
-          <a href="/dashboard" className="text-[9px] font-mono underline" style={{ color: modeColor }}>Complete this profile →</a>
+          <p className="text-xs text-[#8C8882] mb-3 leading-relaxed">Adding it changes what they see.</p>
+          <a href="/dashboard" className="text-xs font-mono underline" style={{ color: modeColor }}>Complete this profile →</a>
         </div>
       ) : (
         <p className="text-sm text-[#8C8882] italic">
@@ -757,7 +757,7 @@ function ModeProfilePanel({ name, picture, modeData, pillarScore, color, align =
       {filledFields.length > 0 && (
         <div className={`flex flex-wrap gap-1.5 ${isRight ? 'justify-end' : ''}`}>
           {filledFields.map(([k, label]) => (
-            <span key={k} className="text-[9px] font-mono px-2 py-0.5 rounded-full border border-[#EAE5DD] text-[#5C5852]">
+            <span key={k} className="text-xs font-mono px-2 py-0.5 rounded-full border border-[#EAE5DD] text-[#5C5852]">
               {label}: <span style={{ color }}>{m[k]}</span>
             </span>
           ))}
@@ -806,7 +806,7 @@ function MatchModeProfiles({ myModes, theirModes, nameA, nameB, pictureA, pictur
 
       {/* Mode label (passive, not interactive — toggle is above) */}
       <div className="flex justify-center py-4 border-t border-b border-[#EAE5DD] mb-6">
-        <p className="text-[9px] font-mono text-[#8C8882]">{meta.desc}</p>
+        <p className="text-xs font-mono text-[#8C8882]">{meta.desc}</p>
       </div>
 
       {/* Dual Perception — how each person experiences the other in this mode */}
@@ -814,7 +814,7 @@ function MatchModeProfiles({ myModes, theirModes, nameA, nameB, pictureA, pictur
         <div className="border border-[#EAE5DD] rounded-2xl overflow-hidden mb-6">
           <div className="px-6 py-3 border-b border-[#EAE5DD]"
             style={{ background: meta.color + '08' }}>
-            <p className="text-[8px] font-mono uppercase tracking-[0.3em]" style={{ color: meta.color }}>
+            <p className="text-xs font-mono uppercase tracking-[0.3em]" style={{ color: meta.color }}>
               Dual Perception — how each sees the other
             </p>
           </div>
@@ -824,13 +824,13 @@ function MatchModeProfiles({ myModes, theirModes, nameA, nameB, pictureA, pictur
               { label: frame.bLabel, data: psychSection.b_perceives_a },
             ].map((side, i) => (
               <div key={i} className="p-5">
-                <p className="text-[9px] font-mono text-[#8C8882] leading-relaxed mb-3">{side.label}</p>
+                <p className="text-xs font-mono text-[#8C8882] leading-relaxed mb-3">{side.label}</p>
                 <div className="space-y-1.5">
                   {side.data?.items?.slice(0, 3).map((item, j) => (
                     <div key={j} className="flex items-start gap-2">
                       <span className="w-1 h-1 rounded-full mt-1.5 flex-shrink-0"
                         style={{ backgroundColor: meta.color + '80' }} />
-                      <p className="text-[11px] text-[#5C5852] leading-relaxed">{item}</p>
+                      <p className="text-sm text-[#5C5852] leading-relaxed">{item}</p>
                     </div>
                   ))}
                 </div>
@@ -939,40 +939,40 @@ export default function MatchDetail() {
                 return (
                   <div className="flex items-center justify-center gap-5 mb-3">
                     <div className="flex items-center gap-1.5 group relative cursor-help">
-                      <span className="text-[9px] font-mono text-[#8C8882]">{nameA}</span>
+                      <span className="text-xs font-mono text-[#8C8882]">{nameA}</span>
                       <span className="text-2xl font-mono" style={{ color: COLOR_A }}>{Math.round(myScore)}</span>
                       <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-50 w-44 bg-[#2D2A26] text-[#FAF8F4] rounded-xl px-3 py-2 opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity shadow-xl">
-                        <p className="text-[8px] font-mono uppercase tracking-wider mb-1" style={{ color: COLOR_A }}>{nameA}</p>
-                        <p className="text-[9px] text-[#FAF8F4]/70">{meta.label} score derived from {meta.label === 'Intimacy' ? 'Venus, Moon & Mars' : meta.label === 'Friendship' ? 'Jupiter, Mercury & Sun' : 'Saturn, Mercury & Mars'} planetary forces.</p>
+                        <p className="text-xs font-mono uppercase tracking-wider mb-1" style={{ color: COLOR_A }}>{nameA}</p>
+                        <p className="text-xs text-[#FAF8F4]/70">{meta.label} score derived from {meta.label === 'Intimacy' ? 'Venus, Moon & Mars' : meta.label === 'Friendship' ? 'Jupiter, Mercury & Sun' : 'Saturn, Mercury & Mars'} planetary forces.</p>
                       </div>
                     </div>
                     <div className="text-center group relative cursor-help">
-                      <p className="text-[7px] font-mono uppercase tracking-wider text-[#8C8882] border-b border-dotted border-[#8C8882]/40">{meta.label} gap</p>
+                      <p className="text-xs font-mono uppercase tracking-wider text-[#8C8882] border-b border-dotted border-[#8C8882]/40">{meta.label} gap</p>
                       <p className="text-lg font-mono text-[#2D2A26]">{Math.abs(Math.round(myScore - theirScore))}</p>
                       <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-50 w-52 bg-[#2D2A26] text-[#FAF8F4] rounded-xl px-3 py-2 opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity shadow-xl">
-                        <p className="text-[8px] font-mono uppercase tracking-wider text-[#FAF8F4]/60 mb-1">{meta.label} Gap</p>
-                        <p className="text-[9px] text-[#FAF8F4]/70 leading-relaxed">Difference between both scores. Under 10 = closely matched. Over 25 = different {meta.label.toLowerCase()} pacing.</p>
+                        <p className="text-xs font-mono uppercase tracking-wider text-[#FAF8F4]/60 mb-1">{meta.label} Gap</p>
+                        <p className="text-xs text-[#FAF8F4]/70 leading-relaxed">Difference between both scores. Under 10 = closely matched. Over 25 = different {meta.label.toLowerCase()} pacing.</p>
                       </div>
                     </div>
                     <div className="flex items-center gap-1.5 group relative cursor-help">
                       <span className="text-2xl font-mono" style={{ color: COLOR_B }}>{Math.round(theirScore)}</span>
-                      <span className="text-[9px] font-mono text-[#8C8882]">{nameB}</span>
+                      <span className="text-xs font-mono text-[#8C8882]">{nameB}</span>
                       <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-50 w-44 bg-[#2D2A26] text-[#FAF8F4] rounded-xl px-3 py-2 opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity shadow-xl">
-                        <p className="text-[8px] font-mono uppercase tracking-wider mb-1" style={{ color: COLOR_B }}>{nameB}</p>
-                        <p className="text-[9px] text-[#FAF8F4]/70">{meta.label} score derived from {meta.label === 'Intimacy' ? 'Venus, Moon & Mars' : meta.label === 'Friendship' ? 'Jupiter, Mercury & Sun' : 'Saturn, Mercury & Mars'} planetary forces.</p>
+                        <p className="text-xs font-mono uppercase tracking-wider mb-1" style={{ color: COLOR_B }}>{nameB}</p>
+                        <p className="text-xs text-[#FAF8F4]/70">{meta.label} score derived from {meta.label === 'Intimacy' ? 'Venus, Moon & Mars' : meta.label === 'Friendship' ? 'Jupiter, Mercury & Sun' : 'Saturn, Mercury & Mars'} planetary forces.</p>
                       </div>
                     </div>
                   </div>
                 );
               })()}
               <div className="flex flex-col items-center gap-2">
-                <p className="text-[9px] font-mono text-[#8C8882]">{MODE_META[modeTab].desc}</p>
+                <p className="text-xs font-mono text-[#8C8882]">{MODE_META[modeTab].desc}</p>
                 <div className="inline-flex rounded-xl border border-[#EAE5DD] overflow-hidden bg-[#FAF8F4] p-0.5 gap-0.5">
                   {Object.entries(MODE_META).map(([mode, c]) => {
                     const Icon = c.Icon;
                     return (
                       <button key={mode} onClick={() => setModeTab(mode)}
-                        className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-[11px] font-medium transition-all duration-300 focus:outline-none"
+                        className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all duration-300 focus:outline-none"
                         style={modeTab === mode ? { backgroundColor: c.color, color: '#FAF8F4' } : { color: '#5C5852' }}>
                         <Icon className="w-3 h-3 flex-shrink-0" strokeWidth={2} />
                         {c.label}
@@ -1018,7 +1018,7 @@ export default function MatchDetail() {
               return (
                 <div className="mb-4 rounded-2xl border px-4 py-3 bg-[#FAF8F4] transition-all duration-500"
                   style={{ borderColor: meta.color + '35' }}>
-                  <p className="text-[7px] font-mono uppercase tracking-[0.3em] mb-3 transition-colors"
+                  <p className="text-xs font-mono uppercase tracking-[0.3em] mb-3 transition-colors"
                     style={{ color: meta.color }}>
                     {meta.label} Signal
                   </p>
@@ -1027,8 +1027,8 @@ export default function MatchDetail() {
                       const desc = descs[b.key] || {};
                       return (
                         <div key={b.key} className="relative group cursor-help text-center">
-                          <p className="text-[8px] font-mono text-[#8C8882] whitespace-nowrap mb-1 border-b border-dotted border-[#8C8882]/40 inline-block">{b.label}</p>
-                          <p className="text-[10px] font-mono text-[#2D2A26] mb-1.5">{Math.round(indices?.[b.key] || 0)}</p>
+                          <p className="text-xs font-mono text-[#8C8882] whitespace-nowrap mb-1 border-b border-dotted border-[#8C8882]/40 inline-block">{b.label}</p>
+                          <p className="text-xs font-mono text-[#2D2A26] mb-1.5">{Math.round(indices?.[b.key] || 0)}</p>
                           <div className="h-1 bg-[#EAE5DD] rounded-full overflow-hidden">
                             <div className="h-full rounded-full mx-auto" style={{ width: `${indices?.[b.key] || 0}%`, backgroundColor: b.color }} />
                           </div>
@@ -1037,10 +1037,10 @@ export default function MatchDetail() {
                             <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-50 w-52
                               bg-[#2D2A26] text-[#FAF8F4] rounded-xl px-3 py-2.5
                               opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity duration-200 shadow-xl">
-                              <p className="text-[8px] font-mono uppercase tracking-wider mb-1" style={{ color: b.color }}>{b.label}</p>
-                              <p className="text-[9px] text-[#FAF8F4]/75 leading-relaxed mb-2">{desc.what}</p>
-                              <p className="text-[7px] font-mono text-[#FAF8F4]/40 uppercase tracking-wider mb-0.5">Vedic lens</p>
-                              <p className="text-[8px] text-[#FAF8F4]/60">{desc.planets}</p>
+                              <p className="text-xs font-mono uppercase tracking-wider mb-1" style={{ color: b.color }}>{b.label}</p>
+                              <p className="text-xs text-[#FAF8F4]/75 leading-relaxed mb-2">{desc.what}</p>
+                              <p className="text-xs font-mono text-[#FAF8F4]/40 uppercase tracking-wider mb-0.5">Vedic lens</p>
+                              <p className="text-xs text-[#FAF8F4]/60">{desc.planets}</p>
                             </div>
                           )}
                         </div>
@@ -1070,7 +1070,7 @@ export default function MatchDetail() {
                       <div key={mt.key} className="flex items-center gap-1.5 px-3 py-1.5 rounded-full"
                         style={mt.primary ? { background: '#2D2A26', color: '#FAF8F4' } : { border: '1px solid #EAE5DD', color: '#5C5852', background: '#F6F3ED' }}>
                         <ArchetypeSymbol type={mt.key} size={11} color={mt.primary ? '#FAF8F4' : undefined} />
-                        <span className="text-[11px] font-medium">{mt.display}</span>
+                        <span className="text-sm font-medium">{mt.display}</span>
                       </div>
                     ))}
                   </div>
@@ -1078,7 +1078,7 @@ export default function MatchDetail() {
                     <p className="text-sm font-medium text-[#2D2A26]" style={{ fontFamily: "'Playfair Display', serif" }}>{matchInfo.feels_like}</p>
                   )}
                   {matchInfo.description && (
-                    <p className="text-[11px] text-[#5C5852] leading-relaxed">{matchInfo.description}</p>
+                    <p className="text-sm text-[#5C5852] leading-relaxed">{matchInfo.description}</p>
                   )}
                   {/* One directive — CTA */}
                   {(() => {
@@ -1096,7 +1096,7 @@ export default function MatchDetail() {
                         <div className="flex gap-1">
                           {Object.entries(STATES).map(([k, s]) => (
                             <button key={k} onClick={() => setStateMode(k)}
-                              className="flex-1 py-1.5 rounded-lg text-[9px] font-medium transition-all border focus:outline-none"
+                              className="flex-1 py-1.5 rounded-lg text-xs font-medium transition-all border focus:outline-none"
                               style={stateMode === k
                                 ? { backgroundColor: s.color, color: '#FAF8F4', borderColor: s.color }
                                 : { color: '#8C8882', borderColor: '#EAE5DD' }}>
@@ -1104,10 +1104,10 @@ export default function MatchDetail() {
                             </button>
                           ))}
                         </div>
-                        <p className="text-[9px] font-mono text-[#8C8882] italic">{sc.desc}</p>
+                        <p className="text-xs font-mono text-[#8C8882] italic">{sc.desc}</p>
                         <div>
-                          <p className="text-[7px] font-mono uppercase tracking-wider text-[#8C8882] mb-0.5">If you do one thing</p>
-                          <p className="text-[11px] font-medium leading-relaxed italic" style={{ color: sc.color }}>{cta}</p>
+                          <p className="text-xs font-mono uppercase tracking-wider text-[#8C8882] mb-0.5">If you do one thing</p>
+                          <p className="text-sm font-medium leading-relaxed italic" style={{ color: sc.color }}>{cta}</p>
                         </div>
                       </div>
                     );
@@ -1123,15 +1123,15 @@ export default function MatchDetail() {
                         return (
                           <div key={k} className="relative group cursor-help">
                             <div className="flex items-center justify-between mb-1">
-                              <span className="text-[8px] font-mono uppercase text-[#8C8882] border-b border-dotted border-[#8C8882]/40">{k}</span>
-                              <span className="text-[9px] font-mono font-medium text-[#2D2A26]">{v}</span>
+                              <span className="text-xs font-mono uppercase text-[#8C8882] border-b border-dotted border-[#8C8882]/40">{k}</span>
+                              <span className="text-xs font-mono font-medium text-[#2D2A26]">{v}</span>
                             </div>
                             <div className="h-1.5 bg-[#EAE5DD] rounded-full overflow-hidden">
                               <div className="h-full bg-[#2D2A26] rounded-full" style={{ width: `${v}%` }} />
                             </div>
                             <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-50 w-44 bg-[#2D2A26] text-[#FAF8F4] rounded-xl px-3 py-2 opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity shadow-xl">
-                              <p className="text-[8px] font-mono uppercase tracking-wider text-[#FAF8F4]/60 mb-1">{k}</p>
-                              <p className="text-[9px] text-[#FAF8F4]/75 leading-relaxed">{desc}</p>
+                              <p className="text-xs font-mono uppercase tracking-wider text-[#FAF8F4]/60 mb-1">{k}</p>
+                              <p className="text-xs text-[#FAF8F4]/75 leading-relaxed">{desc}</p>
                             </div>
                           </div>
                         );
@@ -1182,17 +1182,17 @@ export default function MatchDetail() {
           return (
             <div className="border border-[#EAE5DD] rounded-2xl overflow-hidden mb-6">
               <div className="px-6 py-3 border-b border-[#EAE5DD]" style={{ background: meta.color + '08' }}>
-                <p className="text-[8px] font-mono uppercase tracking-[0.3em]" style={{ color: meta.color }}>Dual Perception — how each sees the other</p>
+                <p className="text-xs font-mono uppercase tracking-[0.3em]" style={{ color: meta.color }}>Dual Perception — how each sees the other</p>
               </div>
               <div className="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#EAE5DD]">
                 {[{ label: frame.aLabel, data: psychSection.a_perceives_b }, { label: frame.bLabel, data: psychSection.b_perceives_a }].map((side, i) => (
                   <div key={i} className="p-5">
-                    <p className="text-[9px] font-mono text-[#8C8882] leading-relaxed mb-3">{side.label}</p>
+                    <p className="text-xs font-mono text-[#8C8882] leading-relaxed mb-3">{side.label}</p>
                     <div className="space-y-1.5">
                       {side.data?.items?.slice(0, 3).map((item, j) => (
                         <div key={j} className="flex items-start gap-2">
                           <span className="w-1 h-1 rounded-full mt-1.5 flex-shrink-0" style={{ backgroundColor: meta.color + '80' }} />
-                          <p className="text-[11px] text-[#5C5852] leading-relaxed">{item}</p>
+                          <p className="text-sm text-[#5C5852] leading-relaxed">{item}</p>
                         </div>
                       ))}
                     </div>
@@ -1223,12 +1223,12 @@ export default function MatchDetail() {
             {/* One-Line Truth footer */}
             {oneLine && (
               <div className="bg-[#2D2A26] rounded-2xl p-10 text-center my-10">
-                <p className="text-[8px] font-mono uppercase tracking-[0.35em] text-[#FAF8F4]/30 mb-4">One-Line Truth</p>
+                <p className="text-xs font-mono uppercase tracking-[0.35em] text-[#FAF8F4]/30 mb-4">One-Line Truth</p>
                 <p className="text-xl md:text-2xl font-light text-[#FAF8F4] leading-relaxed max-w-lg mx-auto"
                   style={{ fontFamily: "'Playfair Display', serif" }}>{oneLine}</p>
               </div>
             )}
-            <p className="text-center text-[8px] font-mono text-[#C0B8B0] pb-10">Pure mechanics · {matchType} · Prism Engine v2</p>
+            <p className="text-center text-xs font-mono text-[#C0B8B0] pb-10">Pure mechanics · {matchType} · Prism Engine v2</p>
           </section>
         )}
 
@@ -1239,14 +1239,14 @@ export default function MatchDetail() {
               <div className="mb-12 grid md:grid-cols-2 gap-6 items-start" data-testid="chart-section">
                 {data.my_chart && data.target_chart && (
                   <div>
-                    <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-2">{t('match_detail.synastry_title')}</p>
+                    <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-2">{t('match_detail.synastry_title')}</p>
                     <p className="text-xs text-[#8C8882] mb-4">{t('match_detail.synastry_desc')}</p>
                     <SynastryChart chartA={data.my_chart} chartB={data.target_chart} nameA={nameA} nameB={nameB} size={370} />
                   </div>
                 )}
                 {data.my_forces && data.target_forces && (
                   <div>
-                    <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-2">Planetary Force Web</p>
+                    <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-2">Planetary Force Web</p>
                     <p className="text-xs text-[#8C8882] mb-4">9 planetary forces overlaid — the gap between shapes is the structural difference.</p>
                     <div className="h-[370px]">
                       <CompatibilityRadar myForces={data.my_forces} theirForces={data.target_forces} />
@@ -1257,7 +1257,7 @@ export default function MatchDetail() {
             )}
 
             {/* 9 index bars */}
-            <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-6">{t('match_detail.how_you_move')}</p>
+            <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-6">{t('match_detail.how_you_move')}</p>
             <div className="space-y-4 mb-12">
               {[
                 { key: 'attraction', val: indices.attraction, color: '#E10600' },
@@ -1282,10 +1282,10 @@ export default function MatchDetail() {
                     <span className="text-xs font-mono text-[#5C5852] w-8 text-right">{Math.round(idx.val || 0)}</span>
                     {tipObj.what && (
                       <div className="absolute left-28 -top-1 z-20 ml-2 w-72 bg-[#2D2A26] text-[#FAF8F4] rounded-xl px-4 py-3 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-xl" style={{ bottom: 'auto', top: '-100px' }}>
-                        <p className="text-[10px] font-medium mb-2">{tipObj.what}</p>
-                        <p className="text-[8px] text-[#FAF8F4]/40 uppercase tracking-wider mb-1">Computed from</p>
-                        <p className="text-[9px] text-[#FAF8F4]/70 mb-2">{tipObj.how}</p>
-                        <p className="text-[9px] text-[#FAF8F4]/50 italic">{tipObj.reads}</p>
+                        <p className="text-xs font-medium mb-2">{tipObj.what}</p>
+                        <p className="text-xs text-[#FAF8F4]/40 uppercase tracking-wider mb-1">Computed from</p>
+                        <p className="text-xs text-[#FAF8F4]/70 mb-2">{tipObj.how}</p>
+                        <p className="text-xs text-[#FAF8F4]/50 italic">{tipObj.reads}</p>
                       </div>
                     )}
                   </div>
@@ -1303,7 +1303,7 @@ export default function MatchDetail() {
               ];
               return (
                 <div className="mb-12" data-testid="vedic-lens-comparison">
-                  <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-6">Vedic Lens — How You Show Up Together</p>
+                  <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-6">Vedic Lens — How You Show Up Together</p>
                   <div className="space-y-6">
                     {lenses.map(lens => {
                       const myScore = Math.round(me[lens.key] || 50), themScore = Math.round(them[lens.key] || 50);
@@ -1317,14 +1317,14 @@ export default function MatchDetail() {
                               <p className="text-sm font-medium text-[#2D2A26]">{lens.label}</p>
                               <p className="text-xs text-[#8C8882] mt-0.5">{lens.sub}</p>
                             </div>
-                            <span className="text-[9px] font-mono px-2 py-0.5 rounded-full border" style={{ borderColor: gapColor + '40', color: gapColor, backgroundColor: gapColor + '10' }}>{gapLabel}</span>
+                            <span className="text-xs font-mono px-2 py-0.5 rounded-full border" style={{ borderColor: gapColor + '40', color: gapColor, backgroundColor: gapColor + '10' }}>{gapLabel}</span>
                           </div>
                           <div className="space-y-3">
                             {[{ name: nameA, score: myScore }, { name: nameB, score: themScore }].map(p => (
                               <div key={p.name}>
                                 <div className="flex items-center justify-between mb-1.5">
-                                  <span className="text-[10px] font-mono text-[#8C8882]">{p.name}</span>
-                                  <span className="text-[10px] font-mono text-[#5C5852]">{p.score}</span>
+                                  <span className="text-xs font-mono text-[#8C8882]">{p.name}</span>
+                                  <span className="text-xs font-mono text-[#5C5852]">{p.score}</span>
                                 </div>
                                 <div className="relative h-2 bg-[#EAE5DD] rounded-full overflow-hidden">
                                   <div className="h-full rounded-full transition-all duration-700" style={{ width: `${p.score}%`, backgroundColor: lens.color, opacity: 0.8 }} />
@@ -1333,8 +1333,8 @@ export default function MatchDetail() {
                             ))}
                           </div>
                           <div className="flex justify-between mt-2">
-                            <span className="text-[8px] text-[#8C8882] font-mono">{lens.lowLabel}</span>
-                            <span className="text-[8px] text-[#8C8882] font-mono">{lens.highLabel}</span>
+                            <span className="text-xs text-[#8C8882] font-mono">{lens.lowLabel}</span>
+                            <span className="text-xs text-[#8C8882] font-mono">{lens.highLabel}</span>
                           </div>
                         </div>
                       );
@@ -1348,11 +1348,11 @@ export default function MatchDetail() {
             {(data.deeper_patterns?.what_strengthens?.length > 0 || data.deeper_patterns?.what_weakens?.length > 0) && (
               <div className="grid md:grid-cols-2 gap-4">
                 <div className="border border-[#2D9B2D]/20 rounded-xl p-5">
-                  <p className="text-[9px] font-mono uppercase tracking-widest text-[#2D9B2D] mb-3">{t('match_detail.what_feels_steady')}</p>
+                  <p className="text-xs font-mono uppercase tracking-widest text-[#2D9B2D] mb-3">{t('match_detail.what_feels_steady')}</p>
                   {data.deeper_patterns?.what_strengthens?.map((s, i) => <p key={i} className="text-sm text-[#5C5852] mb-1.5">· {s}</p>)}
                 </div>
                 <div className="border border-[#E40303]/20 rounded-xl p-5">
-                  <p className="text-[9px] font-mono uppercase tracking-widest text-[#E40303] mb-3">{t('match_detail.where_tension')}</p>
+                  <p className="text-xs font-mono uppercase tracking-widest text-[#E40303] mb-3">{t('match_detail.where_tension')}</p>
                   {data.deeper_patterns?.what_weakens?.map((r, i) => <p key={i} className="text-sm text-[#5C5852] mb-1.5">· {r}</p>)}
                 </div>
               </div>
