@@ -613,12 +613,10 @@ function PairSection({ section, index, stateMode = 'baseline', nameA, nameB }) {
   if (!body || section.id === 'one_line_truth') return null;
 
   return (
-    <div className="py-8 border-t border-[#EAE5DD]"
-      style={{ animationDelay: `${index * 40}ms` }}>
-      {/* Section header */}
+    <div className="py-8 border-t" style={{ borderColor: bd, animationDelay: `${index * 40}ms` }}>
       <div className="flex items-center gap-4 mb-7">
-        <span className="text-sm font-mono font-bold text-[#8C8882] flex-shrink-0">{String(index + 1).padStart(2, '0')}</span>
-        <h3 className="text-2xl font-light text-[#2D2A26]" style={{ fontFamily: "'Playfair Display', serif" }}>
+        <span className="text-sm font-mono font-bold flex-shrink-0" style={{ color: t3 }}>{String(index + 1).padStart(2, '0')}</span>
+        <h3 className="text-2xl font-light" style={{ fontFamily: "'Playfair Display', serif", color: t1 }}>
           {section.title}
         </h3>
         <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ backgroundColor: accent + '80' }} />
