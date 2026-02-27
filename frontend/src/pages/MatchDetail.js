@@ -1249,7 +1249,7 @@ export default function MatchDetail() {
 
         {/* ── Tab Switcher ── */}
         <div className="flex items-center gap-1 pb-4 border-b border-[#EAE5DD] mb-2">
-          {[{ id: 'reading', label: 'Pair Reading' }, { id: 'indices', label: 'Planetary Forces' }].map(tab => (
+          {[{ id: 'reading', label: 'Pair Reading' }, { id: 'indices', label: 'Planetary Forces' }, { id: 'vedic', label: 'Vedic Astrology Reading' }].map(tab => (
             <button key={tab.id} onClick={() => setActiveTab(tab.id)}
               className={`px-5 py-2 rounded-full text-xs font-medium transition-all ${activeTab === tab.id ? 'bg-[#2D2A26] text-[#FAF8F4]' : 'text-[#5C5852] hover:text-[#2D2A26]'}`}>
               {tab.label}
