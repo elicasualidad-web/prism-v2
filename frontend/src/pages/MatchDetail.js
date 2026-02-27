@@ -1341,14 +1341,6 @@ export default function MatchDetail() {
           )}
         </section>
 
-        {/* ── Synastry Sigil ── */}
-        <SynastrySigilSection
-          sigil={sigil} loading={sigilLoading}
-          onGenerate={handleGenerateSigil}
-          nameA={nameA} nameB={nameB}
-          matchType={matchType} modeTab={modeTab}
-        />
-
         {/* ── Dual Perception ── */}
         {(() => {
           const psychSection = pairReading?.sections?.find(s => s.id === 'psychological');
