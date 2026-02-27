@@ -1249,7 +1249,7 @@ export default function MatchDetail() {
                       {allTypes.map(mt => (
                         <div key={mt.key} className="flex items-center gap-1.5 px-3 py-1.5 rounded-full"
                           style={mt.primary
-                            ? { background: hasSigil ? 'rgba(255,255,255,0.18)' : '#2D2A26', color: '#FAF8F4', border: hasSigil ? '1px solid rgba(255,255,255,0.30)' : 'none' }
+                            ? { background: hasSigil ? (dark ? 'rgba(255,255,255,0.18)' : 'rgba(45,42,38,0.75)') : '#2D2A26', color: '#FAF8F4', border: hasSigil ? `1px solid ${dark ? 'rgba(255,255,255,0.30)' : 'rgba(45,42,38,0.4)'}` : 'none' }
                             : { border: `1px solid ${tc.pillSecBorder}`, color: tc.secondary, background: tc.pillSecBg }}>
                           <ArchetypeSymbol type={mt.key} size={11} color="#FAF8F4" />
                           <span className="text-sm font-medium">{mt.display}</span>
