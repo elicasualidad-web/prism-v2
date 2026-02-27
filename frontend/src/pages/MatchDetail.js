@@ -1102,6 +1102,42 @@ export default function MatchDetail() {
                   })}
                 </div>
               </div>
+
+              {/* Signal bars — immediately under mode buttons */}
+              {(() => {
+                const meta2 = MODE_META[modeTab];
+                const signals2 = SV_SIGNALS?.[modeTab] || MODE_SIGNALS[modeTab] || MODE_SIGNALS.closeness;
+                const descs2 = SIGNAL_DESCRIPTIONS[modeTab] || {};
+                return (
+                  <div className="mt-3 rounded-2xl border px-4 py-3 bg-[#FAF8F4] transition-all duration-500"
+                    style={{ borderColor: meta2.color + '35' }}>
+                    <p className="text-xs font-mono uppercase tracking-[0.2em] mb-3 transition-colors"
+                      style={{ color: meta2.color }}>{meta2.label} Signal</p>
+                    <div className="grid grid-cols-5 gap-3">
+                      {signals2.map(b => {
+                        const desc = descs2[b.key] || {};
+                        return (
+                          <div key={b.key} className="relative group cursor-help text-center">
+                            <p className="text-xs font-mono text-[#8C8882] whitespace-nowrap mb-1 border-b border-dotted border-[#8C8882]/40 inline-block">{b.label}</p>
+                            <p className="text-sm font-mono font-medium text-[#2D2A26] mb-1.5">{Math.round(indices?.[b.key] || 0)}</p>
+                            <div className="h-1 bg-[#EAE5DD] rounded-full overflow-hidden">
+                              <div className="h-full rounded-full" style={{ width: `${indices?.[b.key] || 0}%`, backgroundColor: b.color }} />
+                            </div>
+                            {desc.what && (
+                              <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-50 w-52 bg-[#2D2A26] text-[#FAF8F4] rounded-xl px-3 py-2.5 opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity shadow-xl">
+                                <p className="text-xs font-mono uppercase tracking-wider mb-1" style={{ color: b.color }}>{b.label}</p>
+                                <p className="text-xs text-[#FAF8F4]/75 leading-relaxed mb-2">{desc.what}</p>
+                                <p className="text-[10px] font-mono text-[#FAF8F4]/40 uppercase tracking-wider mb-0.5">Vedic lens</p>
+                                <p className="text-xs text-[#FAF8F4]/60">{desc.planets}</p>
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })()}
             </div>
             <PersonProfile
               name={tu.display_name} picture={tu.picture}
