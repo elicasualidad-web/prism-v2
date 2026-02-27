@@ -620,10 +620,8 @@ function ProfileMosaic({ sections }) {
 
             {/* Expanded detail */}
             {isExp && (
-              <div className={`px-5 pb-5 pt-2 border-t animate-fade-in ${
-                isDark ? 'border-[#FAF8F4]/10' : 'border-[#EAE5DD]'
-              }`}>
-                <ExpandedTileContent section={section} isDark={isDark} color={cfg.color} />
+              <div className="px-5 pb-5 pt-2 border-t animate-fade-in" style={{ borderColor: borderFaint }}>
+                <ExpandedTileContent section={section} isShadow={isShadow} color={cfg.color} dark={dark} th={th} />
               </div>
             )}
           </div>
@@ -633,17 +631,17 @@ function ProfileMosaic({ sections }) {
   );
 }
 
-// ── Expanded tile content (full section detail) ───────────────────────────────
-function ExpandedTileContent({ section, isDark, color }) {
-  const textPrimary = isDark ? 'text-[#FAF8F4]/80' : 'text-[#2D2A26]';
-  const textSecondary = isDark ? 'text-[#FAF8F4]/50' : 'text-[#5C5852]';
-  const labelColor = isDark ? color + 'CC' : color;
+// ── Expanded tile content ─────────────────────────────────────────────────────
+function ExpandedTileContent({ section, isShadow, color, dark, th }) {
+  const textPrimary = isShadow ? 'rgba(250,248,244,0.80)' : th.t1;
+  const textSecondary = isShadow ? 'rgba(250,248,244,0.50)' : th.t2;
+  const labelColor = isShadow ? color + 'CC' : color;
 
   const SubLabel = ({ children }) => (
     <p className="text-xs font-mono uppercase tracking-[0.25em] mt-4 mb-1.5" style={{ color: labelColor }}>{children}</p>
   );
   const Item = ({ text }) => (
-    <p className={`text-sm mb-1 leading-relaxed ${textSecondary}`}>· {text}</p>
+    <p className="text-sm mb-1 leading-relaxed" style={{ color: textSecondary }}>· {text}</p>
   );
 
   const listFields = [
