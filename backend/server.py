@@ -556,7 +556,101 @@ async def save_onboarding_meta(request: Request, user=Depends(get_current_user))
     return {'status': 'ok'}
 
 
-@api_router.get("/profile/jyotish")
+@api_router.post("/compatibility/{target_user_id}/sigil")
+async def generate_synastry_sigil(
+    target_user_id: str,
+    request: Request,
+    user=Depends(get_current_user)
+):
+    """
+    Generate or retrieve a cached Synastry Sigil image for this pair.
+    Expensive (GPT Image 1) — result is cached per pair+mode in MongoDB.
+    """
+    import base64
+    import os
+    from synastry_art import compile_synastry_prompt, get_cache_key
+
+    body = await request.json()
+    mode    = body.get("mode", "closeness")
+    style   = body.get("style", "cosmic")
+    force_regen = body.get("force_regen", False)
+
+    uid = user["user_id"]
+    cache_key = get_cache_key(uid, target_user_id, mode)
+
+    # Check cache first
+    if not force_regen:
+        cached = await db.synastry_sigils.find_one({"cache_key": cache_key}, {"_id": 0})
+        if cached and cached.get("image_base64"):
+            return {"image_base64": cached["image_base64"], "cached": True, "style": cached.get("style", style)}
+
+    # Need compatibility data for the prompt
+    compat_data = await db.compatibility_cache.find_one({"user_id_a": uid, "user_id_b": target_user_id}, {"_id": 0})
+    if not compat_data:
+        compat_data = await db.compatibility_cache.find_one({"user_id_a": target_user_id, "user_id_b": uid}, {"_id": 0})
+
+    # Build indices from available data
+    indices = {}
+    match_type = "Curious Together"
+    loop_type  = ""
+    name_a = (user.get("display_name") or user.get("name", "")).split()[0]
+    target_u = await db.users.find_one({"user_id": target_user_id}, {"_id": 0, "display_name": 1, "name": 1})
+    name_b = ((target_u or {}).get("display_name") or (target_u or {}).get("name", "")).split()[0]
+
+    if compat_data:
+        indices   = compat_data.get("indices", {})
+        match_type = compat_data.get("match_type_display") or compat_data.get("match_type", "Curious Together")
+        loop_type  = (compat_data.get("deeper_patterns") or {}).get("loop_type", {})
+        if isinstance(loop_type, dict): loop_type = loop_type.get("type", "")
+
+    # Compile prompt
+    prompt = compile_synastry_prompt(
+        match_type=match_type,
+        loop_type=loop_type,
+        indices=indices,
+        mode=mode,
+        style=style,
+        name_a=name_a,
+        name_b=name_b,
+    )
+
+    # Generate image
+    try:
+        from emergentintegrations.llm.openai.image_generation import OpenAIImageGeneration
+        api_key = os.environ.get("EMERGENT_LLM_KEY", "")
+        image_gen = OpenAIImageGeneration(api_key=api_key)
+        images = await image_gen.generate_images(
+            prompt=prompt,
+            model="gpt-image-1",
+            number_of_images=1,
+        )
+        if not images:
+            raise HTTPException(status_code=500, detail="No image generated")
+
+        image_base64 = base64.b64encode(images[0]).decode("utf-8")
+
+        # Cache result
+        await db.synastry_sigils.update_one(
+            {"cache_key": cache_key},
+            {"$set": {
+                "cache_key": cache_key,
+                "user_id_a": uid,
+                "user_id_b": target_user_id,
+                "mode": mode,
+                "style": style,
+                "image_base64": image_base64,
+                "prompt": prompt,
+                "generated_at": datetime.now(timezone.utc).isoformat(),
+            }},
+            upsert=True,
+        )
+        return {"image_base64": image_base64, "cached": False, "style": style}
+
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Image generation failed: {str(e)}")
+
+
+
 async def get_jyotish_reading(user=Depends(get_current_user), lang: str = "en"):
     """Generate individual Jyotish reading from the user's chart."""
     from jyotish_reading import render_jyotish_reading
