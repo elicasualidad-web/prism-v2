@@ -148,8 +148,8 @@ def compile_synastry_prompt(
     return " — ".join(p for p in prompt_parts if p)
 
 
-def get_cache_key(user_id_a: str, user_id_b: str, mode: str) -> str:
-    """Generate a stable cache key for a pair+mode combination."""
+def get_cache_key(user_id_a: str, user_id_b: str, mode: str, theme: str = "dark") -> str:
+    """Generate a stable cache key for a pair+mode+theme combination."""
     # Sort IDs for consistency regardless of who opens the page
     ids = sorted([user_id_a, user_id_b])
-    return f"synastry_sigil_{ids[0]}_{ids[1]}_{mode}"
+    return f"synastry_sigil_{ids[0]}_{ids[1]}_{mode}_{theme}"
