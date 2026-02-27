@@ -832,51 +832,47 @@ function MatchModeProfiles({ myModes, theirModes, nameA, nameB, pictureA, pictur
   const frame = MODE_PERCEPTION_FRAME[modeTab];
 
   return (
-    <section className="border-b border-[#EAE5DD] py-8 transition-all duration-500"
-      style={{ background: `radial-gradient(ellipse at 50% -20%, ${meta.color}08 0%, transparent 65%)` }}>
+    <section className="border-b py-8 transition-all duration-500"
+      style={{ borderColor: dark ? '#2D2A26' : '#EAE5DD',
+        background: `radial-gradient(ellipse at 50% -20%, ${meta.color}08 0%, transparent 65%)` }}>
 
-      {/* Mode profiles — same grid as hero so panels sit under the person names */}
       <div className="grid grid-cols-[1fr_1.6fr_1fr] gap-10 items-start mb-6">
         <ModeProfilePanel
-          name={nameA}
-          modeData={myModeData} pillarScore={myScore}
+          name={nameA} modeData={myModeData} pillarScore={myScore}
           color={COLOR_A} align="left" modeColor={meta.color} isMe={true} modeTab={modeTab}
         />
-        <div />{/* center spacer — aligns with hero geometry column */}
+        <div />
         <ModeProfilePanel
-          name={nameB}
-          modeData={theirModeData} pillarScore={theirScore}
+          name={nameB} modeData={theirModeData} pillarScore={theirScore}
           color={COLOR_B} align="right" modeColor={meta.color} isMe={false} modeTab={modeTab}
         />
       </div>
 
-      {/* Mode label (passive, not interactive — toggle is above) */}
-      <div className="flex justify-center py-4 border-t border-b border-[#EAE5DD] mb-6">
-        <p className="text-xs font-mono text-[#8C8882]">{meta.desc}</p>
+      <div className="flex justify-center py-4 border-t border-b mb-6"
+        style={{ borderColor: dark ? '#2D2A26' : '#EAE5DD' }}>
+        <p className="text-xs font-mono" style={{ color: dark ? '#6B6560' : '#8C8882' }}>{meta.desc}</p>
       </div>
 
-      {/* Dual Perception — how each person experiences the other in this mode */}
       {psychSection && (
-        <div className="border border-[#EAE5DD] rounded-2xl overflow-hidden mb-6">
-          <div className="px-6 py-3 border-b border-[#EAE5DD]"
-            style={{ background: meta.color + '08' }}>
+        <div className="border rounded-2xl overflow-hidden mb-6"
+          style={{ borderColor: dark ? '#2D2A26' : '#EAE5DD' }}>
+          <div className="px-6 py-3 border-b" style={{ background: meta.color + '08', borderColor: dark ? '#2D2A26' : '#EAE5DD' }}>
             <p className="text-xs font-mono uppercase tracking-[0.3em]" style={{ color: meta.color }}>
               Dual Perception — how each sees the other
             </p>
           </div>
-          <div className="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#EAE5DD]">
+          <div className="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x" style={{ borderColor: dark ? '#2D2A26' : '#EAE5DD' }}>
             {[
               { label: frame.aLabel, data: psychSection.a_perceives_b },
               { label: frame.bLabel, data: psychSection.b_perceives_a },
             ].map((side, i) => (
-              <div key={i} className="p-5">
-                <p className="text-xs font-mono text-[#8C8882] leading-relaxed mb-3">{side.label}</p>
+              <div key={i} className="p-5" style={{ borderColor: dark ? '#2D2A26' : '#EAE5DD' }}>
+                <p className="text-xs font-mono leading-relaxed mb-3" style={{ color: dark ? '#6B6560' : '#8C8882' }}>{side.label}</p>
                 <div className="space-y-1.5">
                   {side.data?.items?.slice(0, 3).map((item, j) => (
                     <div key={j} className="flex items-start gap-2">
-                      <span className="w-1 h-1 rounded-full mt-1.5 flex-shrink-0"
-                        style={{ backgroundColor: meta.color + '80' }} />
-                      <p className="text-sm text-[#5C5852] leading-relaxed">{item}</p>
+                      <span className="w-1 h-1 rounded-full mt-1.5 flex-shrink-0" style={{ backgroundColor: meta.color + '80' }} />
+                      <p className="text-sm leading-relaxed" style={{ color: dark ? '#A8A29C' : '#5C5852' }}>{item}</p>
                     </div>
                   ))}
                 </div>
@@ -885,7 +881,6 @@ function MatchModeProfiles({ myModes, theirModes, nameA, nameB, pictureA, pictur
           </div>
         </div>
       )}
-
     </section>
   );
 }
