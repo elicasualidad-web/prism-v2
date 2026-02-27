@@ -1050,13 +1050,13 @@ export default function MatchDetail() {
   const nameB = tu.display_name?.split(' ')[0] || 'Them';
 
   return (
-    <div className="min-h-screen bg-[#F6F3ED]">
+    <div className={`min-h-screen ${dark ? 'bg-[#111009]' : 'bg-[#F6F3ED]'}`}>
       <Navigation />
       <div className="max-w-[1100px] mx-auto px-6 lg:px-10">
 
         {/* Back */}
         <button onClick={() => navigate(-1)}
-          className="flex items-center gap-1.5 text-xs text-[#8C8882] hover:text-[#2D2A26] transition-colors py-6"
+          className={`flex items-center gap-1.5 text-xs transition-colors py-6 ${dark ? 'text-[#6B6560] hover:text-[#A8A29C]' : 'text-[#8C8882] hover:text-[#2D2A26]'}`}
           data-testid="match-back-btn">
           <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.5} /> {t('match_detail.back')}
         </button>
