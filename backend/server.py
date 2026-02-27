@@ -556,7 +556,41 @@ async def save_onboarding_meta(request: Request, user=Depends(get_current_user))
     return {'status': 'ok'}
 
 
-@api_router.get("/profile/birth")
+@api_router.get("/profile/jyotish")
+async def get_jyotish_reading(user=Depends(get_current_user), lang: str = "en"):
+    """Generate individual Jyotish reading from the user's chart."""
+    from jyotish_reading import render_jyotish_reading
+    uid = user["user_id"]
+    chart = await db.chart_metadata.find_one({"user_id": uid}, {"_id": 0})
+    forces_doc = await db.planetary_force_profiles.find_one({"user_id": uid}, {"_id": 0})
+    if not chart or not forces_doc:
+        raise HTTPException(status_code=404, detail="Chart not found. Complete onboarding first.")
+    forces = {p: forces_doc.get(p, 50) for p in ["Sun","Moon","Mars","Mercury","Jupiter","Venus","Saturn","Rahu","Ketu"]}
+    name = user.get("display_name") or user.get("name", "")
+    return render_jyotish_reading(chart, forces, name, lang)
+
+
+@api_router.get("/compatibility/{target_user_id}/jyotish")
+async def get_jyotish_synastry(target_user_id: str, user=Depends(get_current_user), lang: str = "en"):
+    """Generate Jyotish synastry reading for two users."""
+    from jyotish_synastry import render_jyotish_synastry
+    uid = user["user_id"]
+    chart_a = await db.chart_metadata.find_one({"user_id": uid}, {"_id": 0})
+    chart_b = await db.chart_metadata.find_one({"user_id": target_user_id}, {"_id": 0})
+    if not chart_a or not chart_b:
+        raise HTTPException(status_code=404, detail="One or both charts not found.")
+    forces_a_doc = await db.planetary_force_profiles.find_one({"user_id": uid}, {"_id": 0}) or {}
+    forces_b_doc = await db.planetary_force_profiles.find_one({"user_id": target_user_id}, {"_id": 0}) or {}
+    PLANETS = ["Sun","Moon","Mars","Mercury","Jupiter","Venus","Saturn","Rahu","Ketu"]
+    forces_a = {p: forces_a_doc.get(p, 50) for p in PLANETS}
+    forces_b = {p: forces_b_doc.get(p, 50) for p in PLANETS}
+    target_user = await db.users.find_one({"user_id": target_user_id}, {"_id": 0, "display_name": 1, "name": 1})
+    name_a = user.get("display_name") or user.get("name", "")
+    name_b = (target_user or {}).get("display_name") or (target_user or {}).get("name", "")
+    return render_jyotish_synastry(chart_a, chart_b, forces_a, forces_b, name_a, name_b, lang)
+
+
+
 async def get_birth_data_display(user=Depends(get_current_user)):
     """Return decrypted birth info for display in settings."""
     uid = user["user_id"]
