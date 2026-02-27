@@ -185,46 +185,45 @@ function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onAct
   };
 
   return (
-    <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl overflow-hidden">
+    <div className="rounded-2xl overflow-hidden border" style={{ background: th.bgCard, borderColor: th.bd }}>
       {/* ── Identity row ── */}
-      <div className="p-6 border-b border-[#EAE5DD]">
+      <div className="p-6 border-b" style={{ borderColor: th.bd }}>
         <div className="flex items-start gap-4">
           {/* Avatar */}
-          <div className="w-16 h-16 rounded-2xl overflow-hidden flex-shrink-0 border border-[#EAE5DD]"
-            style={{ background: '#2D2A26' + '15' }}>
+          <div className="w-16 h-16 rounded-2xl overflow-hidden flex-shrink-0 border" style={{ borderColor: th.bd, background: th.t1 + '15' }}>
             {profile?.picture || user?.picture
               ? <img src={profile?.picture || user?.picture} alt="" className="w-full h-full object-cover" />
-              : <div className="w-full h-full flex items-center justify-center text-xl font-semibold text-[#2D2A26]">
+              : <div className="w-full h-full flex items-center justify-center text-xl font-semibold" style={{ color: th.t1 }}>
                   {(profile?.display_name || user?.display_name || 'U').charAt(0)}
                 </div>}
           </div>
 
           {/* Name + identity */}
           <div className="flex-1 min-w-0">
-            <p className="text-lg font-light text-[#2D2A26] mb-0.5" style={{ fontFamily: "'Playfair Display', serif" }}>
+            <p className="text-lg font-light mb-0.5" style={{ fontFamily: "'Playfair Display', serif", color: th.t1 }}>
               {profile?.display_name || user?.display_name}
             </p>
             {(domLabel || chartLagna) && (
-              <p className="text-xs font-mono text-[#8C8882] mb-2">
+              <p className="text-xs font-mono mb-2" style={{ color: th.t3 }}>
                 {[domLabel, chartLagna && `${chartLagna} Rising`].filter(Boolean).join(' · ')}
               </p>
             )}
             {/* Birth info row */}
             <div className="flex flex-wrap gap-3">
               {birthDisplay.date && (
-                <span className="flex items-center gap-1 text-xs font-mono text-[#8C8882]">
+                <span className="flex items-center gap-1 text-xs font-mono" style={{ color: th.t3 }}>
                   <Calendar className="w-2.5 h-2.5" strokeWidth={1.5} />
                   {formatDate(birthDisplay.date)}
                 </span>
               )}
               {birthDisplay.time && (
-                <span className="flex items-center gap-1 text-xs font-mono text-[#8C8882]">
+                <span className="flex items-center gap-1 text-xs font-mono" style={{ color: th.t3 }}>
                   <Clock className="w-2.5 h-2.5" strokeWidth={1.5} />
                   {birthDisplay.time}
                 </span>
               )}
               {(birthDisplay.city || profile?.city) && (
-                <span className="flex items-center gap-1 text-xs font-mono text-[#8C8882]">
+                <span className="flex items-center gap-1 text-xs font-mono" style={{ color: th.t3 }}>
                   <MapPin className="w-2.5 h-2.5" strokeWidth={1.5} />
                   {birthDisplay.city || profile?.city}
                 </span>
@@ -238,42 +237,47 @@ function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onAct
           {editingBio ? (
             <div className="flex gap-2">
               <textarea value={bio} onChange={e => setBio(e.target.value)} rows={2} autoFocus
-                className="flex-1 bg-[#F6F3ED] border border-[#EAE5DD] rounded-xl px-3 py-2 text-sm text-[#2D2A26] resize-none focus:outline-none focus:border-[#2D2A26]/40" />
+                className="flex-1 rounded-xl px-3 py-2 text-sm resize-none focus:outline-none"
+                style={{ background: th.bgInput, border: `1px solid ${th.bd}`, color: th.t1 }} />
               <div className="flex flex-col gap-1">
-                <button onClick={saveBio} className="w-7 h-7 rounded-lg bg-[#2D2A26] text-[#FAF8F4] flex items-center justify-center hover:bg-[#2D2A26]/90">
+                <button onClick={saveBio} className="w-7 h-7 rounded-lg flex items-center justify-center hover:opacity-90"
+                  style={{ background: th.t1, color: th.bgCard }}>
                   <Check className="w-3 h-3" strokeWidth={2.5} />
                 </button>
-                <button onClick={() => setEditingBio(false)} className="w-7 h-7 rounded-lg border border-[#EAE5DD] flex items-center justify-center text-[#8C8882] hover:border-[#2D2A26]/30">
+                <button onClick={() => setEditingBio(false)} className="w-7 h-7 rounded-lg border flex items-center justify-center transition-colors"
+                  style={{ borderColor: th.bd, color: th.t3 }}>
                   <X className="w-3 h-3" strokeWidth={2.5} />
                 </button>
               </div>
             </div>
           ) : (
-            <button onClick={() => setEditingBio(true)}
-              className="w-full text-left group flex items-start gap-2">
-              <p className={`text-sm leading-relaxed flex-1 ${bio ? 'text-[#5C5852]' : 'text-[#8C8882] italic'}`}>
+            <button onClick={() => setEditingBio(true)} className="w-full text-left group flex items-start gap-2">
+              <p className="text-sm leading-relaxed flex-1" style={{ color: bio ? th.t2 : th.t3, fontStyle: bio ? 'normal' : 'italic' }}>
                 {bio || 'Add a bio…'}
               </p>
-              <Pencil className="w-3 h-3 text-[#C0B8B0] group-hover:text-[#8C8882] mt-0.5 flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity" strokeWidth={1.5} />
+              <Pencil className="w-3 h-3 mt-0.5 flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity" style={{ color: th.t3 }} strokeWidth={1.5} />
             </button>
           )}
         </div>
       </div>
 
       {/* ── Mode tabs ── */}
-      <div className="flex border-b border-[#EAE5DD]">
+      <div className="flex border-b" style={{ borderColor: th.bd }}>
         {Object.entries(MODE_CONFIG).map(([mode, c]) => {
           const modeData = modesData?.modes?.[mode] || {};
           const locked = modeData.is_unlocked === false;
           const isAct = localActiveMode === mode;
           return (
             <button key={mode} onClick={() => setTab(mode)}
-              className={`flex-1 flex flex-col items-center gap-0.5 py-3 px-2 text-center transition-all relative focus:outline-none ${
-                tab === mode ? 'border-b-2' : 'border-b-2 border-transparent hover:bg-[#F6F3ED]'
-              }`}
-              style={{ borderBottomColor: tab === mode ? c.color : 'transparent' }}>
+              className="flex-1 flex flex-col items-center gap-0.5 py-3 px-2 text-center transition-all relative focus:outline-none border-b-2"
+              style={{
+                borderBottomColor: tab === mode ? c.color : 'transparent',
+                background: tab !== mode ? 'transparent' : undefined,
+              }}
+              onMouseEnter={e => { if (tab !== mode) e.currentTarget.style.background = th.bg; }}
+              onMouseLeave={e => { if (tab !== mode) e.currentTarget.style.background = 'transparent'; }}>
               <span className="text-base">{c.emoji}</span>
-              <span className="text-xs font-mono" style={{ color: tab === mode ? c.color : '#8C8882' }}>
+              <span className="text-xs font-mono" style={{ color: tab === mode ? c.color : th.t3 }}>
                 {c.label}
               </span>
               {isAct && (
@@ -289,13 +293,13 @@ function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onAct
         {!isUnlocked ? (
           /* Locked state */
           <div className="text-center py-6">
-            <div className="w-10 h-10 rounded-full border border-dashed border-[#EAE5DD] flex items-center justify-center mx-auto mb-3">
-              <Lock className="w-4 h-4 text-[#C0B8B0]" strokeWidth={1.5} />
+            <div className="w-10 h-10 rounded-full border-dashed border flex items-center justify-center mx-auto mb-3" style={{ borderColor: th.bd }}>
+              <Lock className="w-4 h-4" strokeWidth={1.5} style={{ color: th.t3 }} />
             </div>
-            <p className="text-sm font-medium text-[#2D2A26] mb-1">
+            <p className="text-sm font-medium mb-1" style={{ color: th.t1 }}>
               {tab === 'closeness' ? 'Closeness unlocks with your first connection' : 'Build unlocks when your profile is complete'}
             </p>
-            <p className="text-xs text-[#8C8882]">
+            <p className="text-xs" style={{ color: th.t3 }}>
               {tab === 'closeness' ? 'Accept a connection request to unlock this mode.' : 'Add bio, birth time, and location to unlock.'}
             </p>
           </div>
@@ -304,24 +308,29 @@ function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onAct
           <div className="space-y-3 animate-fade-in">
             {fields.map(f => (
               <div key={f.key}>
-                <label className="text-xs font-mono uppercase tracking-wider text-[#8C8882] block mb-1">{f.label}</label>
+                <label className="text-xs font-mono uppercase tracking-wider block mb-1" style={{ color: th.t3 }}>{f.label}</label>
                 {f.type === 'textarea' ? (
                   <textarea value={editForm[f.key] || ''} onChange={e => setEditForm(p => ({ ...p, [f.key]: e.target.value }))}
                     placeholder={f.placeholder} rows={3}
-                    className="w-full bg-[#F6F3ED] border border-[#EAE5DD] rounded-xl px-3 py-2 text-sm text-[#2D2A26] resize-none focus:outline-none focus:border-[#2D2A26]/40" />
+                    className="w-full rounded-xl px-3 py-2 text-sm resize-none focus:outline-none"
+                    style={{ background: th.bgInput, border: `1px solid ${th.bd}`, color: th.t1 }} />
                 ) : f.type === 'select' ? (
                   <div className="flex flex-wrap gap-2">
                     {f.options.map(o => (
                       <button key={o} type="button" onClick={() => setEditForm(p => ({ ...p, [f.key]: o }))}
-                        className={`px-3 py-1 rounded-full text-xs font-mono transition-all border ${
-                          editForm[f.key] === o ? 'border-[#2D2A26] bg-[#2D2A26] text-[#FAF8F4]' : 'border-[#EAE5DD] text-[#5C5852] hover:border-[#2D2A26]/30'
-                        }`}>{o}</button>
+                        className="px-3 py-1 rounded-full text-xs font-mono transition-all border"
+                        style={editForm[f.key] === o
+                          ? { borderColor: th.t1, background: th.t1, color: th.bgCard }
+                          : { borderColor: th.bd, color: th.t2, background: 'transparent' }}>
+                        {o}
+                      </button>
                     ))}
                   </div>
                 ) : (
                   <input type="text" value={editForm[f.key] || ''} onChange={e => setEditForm(p => ({ ...p, [f.key]: e.target.value }))}
                     placeholder={f.placeholder}
-                    className="w-full bg-[#F6F3ED] border border-[#EAE5DD] rounded-xl px-3 py-2 text-sm text-[#2D2A26] focus:outline-none focus:border-[#2D2A26]/40" />
+                    className="w-full rounded-xl px-3 py-2 text-sm focus:outline-none"
+                    style={{ background: th.bgInput, border: `1px solid ${th.bd}`, color: th.t1 }} />
                 )}
               </div>
             ))}
@@ -336,7 +345,7 @@ function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onAct
               };
               return (
                 <div>
-                  <label className="text-xs font-mono uppercase tracking-wider text-[#8C8882] block mb-2">
+                  <label className="text-xs font-mono uppercase tracking-wider block mb-2" style={{ color: th.t3 }}>
                     {interestCfg.label}
                   </label>
                   <div className="flex flex-wrap gap-1.5">
@@ -345,7 +354,7 @@ function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onAct
                         className="px-2.5 py-1 rounded-full text-xs font-medium transition-all border"
                         style={selected.includes(tag)
                           ? { backgroundColor: cfg.color, color: '#FAF8F4', borderColor: cfg.color }
-                          : { backgroundColor: 'transparent', borderColor: '#EAE5DD', color: '#5C5852' }}>
+                          : { backgroundColor: 'transparent', borderColor: th.bd, color: th.t2 }}>
                         {tag}
                       </button>
                     ))}
@@ -357,17 +366,15 @@ function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onAct
             {/* Photo upload section */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="text-xs font-mono uppercase tracking-wider text-[#8C8882]">
+                <label className="text-xs font-mono uppercase tracking-wider" style={{ color: th.t3 }}>
                   Photos · {photoRules.label}
                 </label>
-                <span className="text-xs text-[#8C8882]">{(editForm.photos || m.photos || []).length}/3</span>
+                <span className="text-xs" style={{ color: th.t3 }}>{(editForm.photos || m.photos || []).length}/3</span>
               </div>
-              {/* Allowed types */}
               <div className="flex flex-wrap gap-1 mb-2">
                 {photoRules.allowed.map(a => <span key={a} className="text-xs text-[#2D9B2D] bg-[#2D9B2D]/8 px-1.5 py-0.5 rounded">✓ {a}</span>)}
                 {photoRules.blocked.map(b => <span key={b} className="text-xs text-[#E40303]/60 bg-[#E40303]/5 px-1.5 py-0.5 rounded">✕ {b}</span>)}
               </div>
-              {/* Photo grid */}
               <div className="flex gap-2">
                 {(editForm.photos || m.photos || []).map((photo, i) => (
                   <div key={i} className="relative w-16 h-16 rounded-xl overflow-hidden group">
@@ -380,8 +387,9 @@ function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onAct
                 ))}
                 {(editForm.photos || m.photos || []).length < 3 && (
                   <button onClick={() => photoInputRef.current?.click()} disabled={uploadingPhoto}
-                    className="w-16 h-16 rounded-xl border-2 border-dashed border-[#EAE5DD] flex items-center justify-center text-[#8C8882] hover:border-[#2D2A26]/30 transition-colors flex-shrink-0">
-                    {uploadingPhoto ? <div className="w-3 h-3 border-2 border-[#2D2A26] border-t-transparent rounded-full animate-spin" /> : <Camera className="w-4 h-4" strokeWidth={1.5} />}
+                    className="w-16 h-16 rounded-xl border-2 border-dashed flex items-center justify-center transition-colors flex-shrink-0"
+                    style={{ borderColor: th.bd, color: th.t3 }}>
+                    {uploadingPhoto ? <div className="w-3 h-3 border-2 border-t-transparent rounded-full animate-spin" style={{ borderColor: th.t1 }} /> : <Camera className="w-4 h-4" strokeWidth={1.5} />}
                   </button>
                 )}
                 <input ref={photoInputRef} type="file" accept="image/*" className="hidden" onChange={handleAddPhoto} />
@@ -390,11 +398,13 @@ function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onAct
 
             <div className="flex gap-2 pt-1">
               <button onClick={saveEdit} disabled={saving}
-                className="flex-1 py-2 rounded-xl bg-[#2D2A26] text-[#FAF8F4] text-xs font-medium hover:bg-[#2D2A26]/90 transition-colors disabled:opacity-60">
+                className="flex-1 py-2 rounded-xl text-xs font-medium transition-colors disabled:opacity-60"
+                style={{ background: th.t1, color: th.bgCard }}>
                 {saving ? 'Saving…' : `Save ${cfg.label} profile`}
               </button>
               <button onClick={() => setEditing(null)}
-                className="px-4 py-2 rounded-xl border border-[#EAE5DD] text-xs text-[#5C5852] hover:border-[#2D2A26]/30 transition-colors">
+                className="px-4 py-2 rounded-xl border text-xs transition-colors"
+                style={{ borderColor: th.bd, color: th.t2 }}>
                 Cancel
               </button>
             </div>
@@ -405,7 +415,7 @@ function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onAct
             <div className="flex items-start justify-between mb-3">
               <div>
                 <p className="text-xs font-mono uppercase tracking-wider mb-1" style={{ color: cfg.color }}>{cfg.label} Profile</p>
-                <p className="text-xs text-[#8C8882]">{cfg.desc}</p>
+                <p className="text-xs" style={{ color: th.t3 }}>{cfg.desc}</p>
               </div>
               {isActive && (
                 <span className="text-xs font-mono px-2 py-0.5 rounded-full"
@@ -414,40 +424,36 @@ function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onAct
             </div>
 
             {m.description ? (
-              <p className="text-sm text-[#2D2A26] leading-relaxed mb-3">{m.description}</p>
+              <p className="text-sm leading-relaxed mb-3" style={{ color: th.t1 }}>{m.description}</p>
             ) : (
-              <p className="text-sm text-[#8C8882] italic mb-3">No {cfg.label.toLowerCase()} description yet.</p>
+              <p className="text-sm italic mb-3" style={{ color: th.t3 }}>No {cfg.label.toLowerCase()} description yet.</p>
             )}
 
-            {/* Mode photos with lightbox */}
-            {modePhotos.length > 0 && (
-              <PhotoLightbox photos={modePhotos} />
-            )}
+            {modePhotos.length > 0 && <PhotoLightbox photos={modePhotos} />}
 
-            {/* Filled fields as chips */}
             {filledFields.length > 0 && (
               <div className="flex flex-wrap gap-1.5 mb-3">
                 {filledFields.filter(f => f.key !== 'description' && f.key !== 'visibility').map(f => (
-                  <span key={f.key} className="text-xs font-mono px-2.5 py-1 rounded-full border border-[#EAE5DD] text-[#5C5852]">
+                  <span key={f.key} className="text-xs font-mono px-2.5 py-1 rounded-full border"
+                    style={{ borderColor: th.bd, color: th.t2 }}>
                     {f.label}: <span style={{ color: cfg.color }}>{m[f.key]}</span>
                   </span>
                 ))}
               </div>
             )}
 
-            {/* Selected interests */}
             {(m.interests || []).length > 0 && (
               <div className="flex flex-wrap gap-1.5 mb-3">
                 {(m.interests || []).map(tag => (
                   <span key={tag} className="text-xs px-2.5 py-1 rounded-full border font-medium"
-                    style={{ borderColor: cfg.color + '40', backgroundColor: cfg.color + '0A', color: '#2D2A26' }}>
+                    style={{ borderColor: cfg.color + '40', backgroundColor: cfg.color + '0A', color: th.t1 }}>
                     {tag}
                   </span>
                 ))}
               </div>
             )}
 
-            <div className="flex gap-2 pt-1 border-t border-[#EAE5DD]">
+            <div className="flex gap-2 pt-1 border-t" style={{ borderColor: th.bd }}>
               {!isActive && (
                 <button onClick={() => activateMode(tab)} disabled={activating}
                   className="flex-1 py-2 rounded-xl text-xs font-medium transition-all border disabled:opacity-60"
@@ -456,7 +462,8 @@ function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onAct
                 </button>
               )}
               <button onClick={() => startEdit(tab)}
-                className={`${isActive ? 'flex-1' : ''} flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl border border-[#EAE5DD] text-xs text-[#5C5852] hover:border-[#2D2A26]/30 transition-colors`}>
+                className={`${isActive ? 'flex-1' : ''} flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl border text-xs transition-colors`}
+                style={{ borderColor: th.bd, color: th.t2 }}>
                 <Pencil className="w-3 h-3" strokeWidth={1.5} /> Edit
               </button>
             </div>
