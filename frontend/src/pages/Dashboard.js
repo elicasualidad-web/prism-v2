@@ -823,6 +823,8 @@ export default function Dashboard() {
       if (rd && !rd.detail) setReading(rd);
       if (ch && !ch.detail) setChart(ch);
       setForces(prof?.forces || null);
+      // Load Jyotish reading in background
+      api.getJyotishReading().then(j => { if (j && j.type) setJyotishReading(j); }).catch(() => {});
     } catch (e) {
       if (e.message?.includes('onboarding')) navigate('/onboarding');
     } finally {
