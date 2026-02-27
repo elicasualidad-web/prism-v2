@@ -130,9 +130,9 @@ const STATE_CTA = {
 };
 // ─── Mode broadcast tags ──────────────────────────────────────────────────────
 const MODE_BROADCAST = {
-  closeness:  { self: "What I'm like up close", other: "What they're like up close" },
-  friendship: { self: 'How I hang',             other: 'How they hang' },
-  build:      { self: 'How I build',            other: 'How they build' },
+  closeness:  { self: 'How I connect',  other: 'How they connect' },
+  friendship: { self: 'How I hang',     other: 'How they hang' },
+  build:      { self: 'How I build',    other: 'How they build' },
 };
 
 // ─── Photo Fan with lightbox ──────────────────────────────────────────────────
