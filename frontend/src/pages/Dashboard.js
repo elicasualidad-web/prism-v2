@@ -820,52 +820,52 @@ function ReadingCard({ section, index }) {
 
 // ─── Vedic Section Accordion ─────────────────────────────────────────────────
 function VedicSection({ section, index }) {
+  const { dark } = useTheme();
+  const th = T(dark);
   const [open, setOpen] = useState(index < 2);
   const title = section.title || '';
 
   const renderBody = () => {
-    // Karmic sentence
     if (section.sentence) return (
-      <div className="bg-[#2D2A26] rounded-2xl px-8 py-8">
-        <p className="text-xl font-light text-[#FAF8F4] leading-relaxed whitespace-pre-line"
-          style={{ fontFamily: "'Playfair Display', serif" }}>{section.sentence}</p>
+      <div className="rounded-2xl px-8 py-8" style={{ background: th.t1 === '#FAF8F4' ? '#FAF8F4' : '#2D2A26' }}>
+        <p className="text-xl font-light leading-relaxed whitespace-pre-line"
+          style={{ fontFamily: "'Playfair Display', serif", color: th.t1 === '#FAF8F4' ? '#2D2A26' : '#FAF8F4' }}>{section.sentence}</p>
       </div>
     );
-    // Contrast summary
     if (section.lines) return (
       <div className="space-y-2">
         {section.lines.filter(Boolean).map((line, i) => (
-          <p key={i} className="text-sm text-[#2D2A26] leading-relaxed">{line}</p>
+          <p key={i} className="text-sm leading-relaxed" style={{ color: th.t1 }}>{line}</p>
         ))}
       </div>
     );
     return (
       <div className="space-y-4">
-        {section.core && <p className="text-base font-medium text-[#2D2A26]">{section.core}</p>}
-        {section.synthesis && <p className="text-sm text-[#5C5852] italic leading-relaxed whitespace-pre-line">{section.synthesis}</p>}
-        {section.traits && <div className="flex flex-wrap gap-2">{section.traits.map((t,i)=><span key={i} className="text-xs px-3 py-1 rounded-full bg-[#F6F3ED] border border-[#EAE5DD] text-[#2D2A26]">{t}</span>)}</div>}
-        {section.needs && <><p className="text-xs font-mono uppercase tracking-wider text-[#8C8882] mt-3 mb-1">Needs</p><div className="flex flex-wrap gap-2">{section.needs.map((t,i)=><span key={i} className="text-xs px-3 py-1 rounded-full border border-[#2D9B2D]/30 text-[#2D9B2D] bg-[#2D9B2D]/5">{t}</span>)}</div></>}
-        {section.struggles && <><p className="text-xs font-mono uppercase tracking-wider text-[#8C8882] mt-3 mb-1">Struggles with</p><div className="flex flex-wrap gap-2">{section.struggles.map((t,i)=><span key={i} className="text-xs px-3 py-1 rounded-full border border-[#E40303]/20 text-[#E40303] bg-[#E40303]/5">{t}</span>)}</div></>}
-        {section.core_sentence && <blockquote className="border-l-2 border-[#2D2A26] pl-4 mt-2"><p className="text-base font-medium text-[#2D2A26]" style={{ fontFamily: "'Playfair Display', serif" }}>"{section.core_sentence}"</p></blockquote>}
-        {section.items && <div className="space-y-1.5">{section.items.map((t,i)=><div key={i} className="flex items-start gap-2"><span className="w-1 h-1 rounded-full bg-[#2D2A26]/30 mt-2 flex-shrink-0"/><p className="text-sm text-[#2D2A26]">{t}</p></div>)}</div>}
-        {section.core_shadow && <p className="text-sm italic text-[#5C5852] border-l-2 border-[#EAE5DD] pl-4 mt-3">{section.core_shadow}</p>}
-        {section.closing && <p className="text-sm italic text-[#5C5852] border-l-2 border-[#EAE5DD] pl-4 mt-3">{section.closing}</p>}
-        {section.signature_behavior && <p className="text-sm italic text-[#2D2A26] whitespace-pre-line mt-3">{section.signature_behavior}</p>}
-        {section.money_pattern && <p className="text-sm text-[#5C5852] whitespace-pre-line mt-3 leading-relaxed">{section.money_pattern}</p>}
+        {section.core && <p className="text-base font-medium" style={{ color: th.t1 }}>{section.core}</p>}
+        {section.synthesis && <p className="text-sm italic leading-relaxed whitespace-pre-line" style={{ color: th.t2 }}>{section.synthesis}</p>}
+        {section.traits && <div className="flex flex-wrap gap-2">{section.traits.map((t,i)=><span key={i} className="text-xs px-3 py-1 rounded-full border" style={{ background: th.bg, borderColor: th.bd, color: th.t1 }}>{t}</span>)}</div>}
+        {section.needs && <><p className="text-xs font-mono uppercase tracking-wider mt-3 mb-1" style={{ color: th.t3 }}>Needs</p><div className="flex flex-wrap gap-2">{section.needs.map((t,i)=><span key={i} className="text-xs px-3 py-1 rounded-full border border-[#2D9B2D]/30 text-[#2D9B2D] bg-[#2D9B2D]/5">{t}</span>)}</div></>}
+        {section.struggles && <><p className="text-xs font-mono uppercase tracking-wider mt-3 mb-1" style={{ color: th.t3 }}>Struggles with</p><div className="flex flex-wrap gap-2">{section.struggles.map((t,i)=><span key={i} className="text-xs px-3 py-1 rounded-full border border-[#E40303]/20 text-[#E40303] bg-[#E40303]/5">{t}</span>)}</div></>}
+        {section.core_sentence && <blockquote className="border-l-2 pl-4 mt-2" style={{ borderColor: th.t1 }}><p className="text-base font-medium" style={{ fontFamily: "'Playfair Display', serif", color: th.t1 }}>"{section.core_sentence}"</p></blockquote>}
+        {section.items && <div className="space-y-1.5">{section.items.map((t,i)=><div key={i} className="flex items-start gap-2"><span className="w-1 h-1 rounded-full mt-2 flex-shrink-0" style={{ background: th.t3 }}/><p className="text-sm" style={{ color: th.t1 }}>{t}</p></div>)}</div>}
+        {section.core_shadow && <p className="text-sm italic border-l-2 pl-4 mt-3" style={{ color: th.t2, borderColor: th.bd }}>{section.core_shadow}</p>}
+        {section.closing && <p className="text-sm italic border-l-2 pl-4 mt-3" style={{ color: th.t2, borderColor: th.bd }}>{section.closing}</p>}
+        {section.signature_behavior && <p className="text-sm italic whitespace-pre-line mt-3" style={{ color: th.t1 }}>{section.signature_behavior}</p>}
+        {section.money_pattern && <p className="text-sm whitespace-pre-line mt-3 leading-relaxed" style={{ color: th.t2 }}>{section.money_pattern}</p>}
       </div>
     );
   };
 
   return (
-    <div className="border-t border-[#EAE5DD]">
+    <div className="border-t" style={{ borderColor: th.bd }}>
       <button onClick={() => setOpen(!open)}
         className="w-full flex items-center justify-between py-5 text-left group focus:outline-none">
         <div className="flex items-center gap-4">
-          <span className="text-sm font-mono font-bold text-[#8C8882] flex-shrink-0">{String(index + 1).padStart(2, '0')}</span>
-          <h3 className="text-xl font-light text-[#2D2A26] group-hover:translate-x-1 transition-transform"
-            style={{ fontFamily: "'Playfair Display', serif" }}>{title}</h3>
+          <span className="text-sm font-mono font-bold flex-shrink-0" style={{ color: th.t3 }}>{String(index + 1).padStart(2, '0')}</span>
+          <h3 className="text-xl font-light group-hover:translate-x-1 transition-transform"
+            style={{ fontFamily: "'Playfair Display', serif", color: th.t1 }}>{title}</h3>
         </div>
-        {open ? <ChevronUp className="w-4 h-4 text-[#C0B8B0]" strokeWidth={1.5} /> : <ChevronDown className="w-4 h-4 text-[#C0B8B0]" strokeWidth={1.5} />}
+        {open ? <ChevronUp className="w-4 h-4" strokeWidth={1.5} style={{ color: th.t3 }} /> : <ChevronDown className="w-4 h-4" strokeWidth={1.5} style={{ color: th.t3 }} />}
       </button>
       {open && <div className="pb-8 -mt-1 animate-fade-in">{renderBody()}</div>}
     </div>
