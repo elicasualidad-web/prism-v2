@@ -721,7 +721,7 @@ function ModeProfilePanel({ name, picture, modeData, pillarScore, color, align =
   const modePhotos = m.photos || [];
 
   return (
-    <div className={`flex flex-col gap-3 ${isRight ? 'items-end text-right' : 'items-start'}`}>
+    <div className={`flex flex-col gap-3 justify-between ${isRight ? 'items-end text-right' : 'items-start'}`}>
 
       {/* Broadcast tag */}
       {broadcastLabel && (
