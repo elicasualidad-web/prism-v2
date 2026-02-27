@@ -611,12 +611,12 @@ function PairSection({ section, index, stateMode = 'baseline', nameA, nameB }) {
     <div className="py-8 border-t border-[#EAE5DD]"
       style={{ animationDelay: `${index * 40}ms` }}>
       {/* Section header */}
-      <div className="flex items-center gap-3 mb-6">
-        <span className="text-xs font-mono text-[#C0B8B0] tracking-widest">{String(index + 1).padStart(2, '0')}</span>
-        <h3 className="text-xl font-light text-[#2D2A26]" style={{ fontFamily: "'Playfair Display', serif" }}>
+      <div className="flex items-center gap-4 mb-7">
+        <span className="text-sm font-mono font-bold text-[#8C8882] flex-shrink-0">{String(index + 1).padStart(2, '0')}</span>
+        <h3 className="text-2xl font-light text-[#2D2A26]" style={{ fontFamily: "'Playfair Display', serif" }}>
           {section.title}
         </h3>
-        <span className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: accent + '60' }} />
+        <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ backgroundColor: accent + '80' }} />
       </div>
       {body}
     </div>
