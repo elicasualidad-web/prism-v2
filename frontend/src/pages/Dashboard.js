@@ -863,6 +863,7 @@ export default function Dashboard() {
   const [showCelebs, setShowCelebs] = useState(false);
   const [activeMode, setActiveMode] = useState(user?.active_mode || 'friendship');
   const [jyotishReading, setJyotishReading] = useState(null);
+  const [readingLayer, setReadingLayer] = useState('intelligence'); // 'intelligence' | 'jyotish'
 
   const loadData = async (celebToggle) => {
     try {
