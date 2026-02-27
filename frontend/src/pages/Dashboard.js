@@ -658,37 +658,36 @@ function ExpandedTileContent({ section, isShadow, color, dark, th }) {
   return (
     <div className="space-y-0.5">
       {section.headline && !['cognitive','attachment'].includes(section.id) && (
-        <p className={`text-sm leading-relaxed mb-3 ${textSecondary} italic`}>{section.headline}</p>
+        <p className="text-sm leading-relaxed mb-3 italic" style={{ color: textSecondary }}>{section.headline}</p>
       )}
       {section.strength && section.id === 'core_strength' && (
-        <p className={`text-sm font-light leading-relaxed mb-3 ${textPrimary}`}
-          style={{ fontFamily: "'Playfair Display', serif" }}>{section.strength}</p>
+        <p className="text-sm font-light leading-relaxed mb-3"
+          style={{ fontFamily: "'Playfair Display', serif", color: textPrimary }}>{section.strength}</p>
       )}
-      {section.detail && <p className={`text-sm leading-relaxed mb-3 ${textSecondary}`}>{section.detail}</p>}
+      {section.detail && <p className="text-sm leading-relaxed mb-3" style={{ color: textSecondary }}>{section.detail}</p>}
       {listFields.map(([field, label]) => section[field]?.length > 0 && (
         <div key={field}>
           <SubLabel>{label}</SubLabel>
           {section[field].map((x, i) => <Item key={i} text={x} />)}
         </div>
       ))}
-      {section.note && <p className={`text-xs italic mt-3 ${textSecondary}`}>{section.note}</p>}
-      {section.pattern && <p className={`text-xs italic mt-3 ${textSecondary}`}>{section.pattern}</p>}
-      {section.does_not && <p className={`text-sm mt-2 ${textSecondary}`}>Does not {section.does_not}.</p>}
-      {section.would_rather && <p className={`text-sm mt-2 ${textSecondary}`}>Would rather {section.would_rather}.</p>}
-      {section.risk && <p className={`text-xs italic mt-2 ${textSecondary}`}>{section.risk}</p>}
+      {section.note && <p className="text-xs italic mt-3" style={{ color: textSecondary }}>{section.note}</p>}
+      {section.pattern && <p className="text-xs italic mt-3" style={{ color: textSecondary }}>{section.pattern}</p>}
+      {section.does_not && <p className="text-sm mt-2" style={{ color: textSecondary }}>Does not {section.does_not}.</p>}
+      {section.would_rather && <p className="text-sm mt-2" style={{ color: textSecondary }}>Would rather {section.would_rather}.</p>}
+      {section.risk && <p className="text-xs italic mt-2" style={{ color: textSecondary }}>{section.risk}</p>}
       {section.growth_edge && (
-        <div className={`border-l-2 pl-3 mt-3 ${isDark ? 'border-[#FAF8F4]/20' : 'border-[#EAE5DD]'}`}>
+        <div className="border-l-2 pl-3 mt-3" style={{ borderColor: isShadow ? 'rgba(250,248,244,0.20)' : th.bd }}>
           <SubLabel>Growth edge</SubLabel>
-          <p className={`text-sm ${textPrimary}`}>{section.growth_edge}</p>
+          <p className="text-sm" style={{ color: textPrimary }}>{section.growth_edge}</p>
         </div>
       )}
-      {/* nervous_system special layout */}
       {section.threat && (
         <div className="grid grid-cols-3 gap-2 mt-3">
           {[['Threat', section.threat], ['Chaos', section.chaos], ['Pressure', section.pressure]].map(([l, v]) => (
-            <div key={l} className={`rounded-lg p-2 ${isDark ? 'bg-[#FAF8F4]/5' : 'bg-[#F6F3ED]'}`}>
+            <div key={l} className="rounded-lg p-2" style={{ background: isShadow ? 'rgba(250,248,244,0.05)' : th.bg }}>
               <p className="text-xs font-mono uppercase" style={{ color: labelColor }}>{l}</p>
-              <p className={`text-xs mt-0.5 ${textSecondary}`}>{v}</p>
+              <p className="text-xs mt-0.5" style={{ color: textSecondary }}>{v}</p>
             </div>
           ))}
         </div>
