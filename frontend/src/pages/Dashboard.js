@@ -1125,7 +1125,45 @@ export default function Dashboard() {
           </section>
         )}
 
-        {/* ══ 6. PROFILE MOSAIC — 01-11 intelligence layers, visual tiles ══ */}
+        {/* ══ 6. VEDIC ASTROLOGY READING ══ */}
+        {jyotishReading && (
+          <section className="py-10 border-b border-[#EAE5DD]" data-testid="vedic-reading">
+            <div className="mb-8">
+              <p className="text-sm font-mono uppercase tracking-[0.2em] text-[#8C8882] mb-1">Classical Jyotish</p>
+              <h2 className="text-2xl font-light text-[#2D2A26]" style={{ fontFamily: "'Playfair Display', serif" }}>
+                Vedic Astrology Reading
+              </h2>
+              {jyotishReading.birth_signature && (
+                <div className="flex flex-wrap gap-4 mt-3">
+                  {[
+                    { l: 'Sun', v: jyotishReading.birth_signature.sun },
+                    { l: 'Moon', v: jyotishReading.birth_signature.moon },
+                    { l: 'Nakshatra', v: jyotishReading.birth_signature.nakshatra },
+                    { l: 'Lagna', v: jyotishReading.birth_signature.lagna },
+                  ].filter(x => x.v).map(x => (
+                    <div key={x.l}>
+                      <p className="text-xs font-mono text-[#8C8882] uppercase tracking-wider">{x.l}</p>
+                      <p className="text-sm font-medium text-[#2D2A26]">{x.v}</p>
+                    </div>
+                  ))}
+                  {jyotishReading.birth_signature.chart_theme && (
+                    <div className="border-l border-[#EAE5DD] pl-4">
+                      <p className="text-xs font-mono text-[#8C8882] uppercase tracking-wider">Theme</p>
+                      <p className="text-sm font-medium text-[#2D2A26]">{jyotishReading.birth_signature.chart_theme}</p>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+            <div className="space-y-0">
+              {jyotishReading.sections?.map((section, i) => (
+                <VedicSection key={section.title} section={section} index={i} />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* ══ 7. PROFILE MOSAIC ══ */}
         {journalSections.length > 0 && (
           <section className="py-10 border-b border-[#EAE5DD]" data-testid="reading-journal">
             <div className="flex items-end justify-between mb-2">
