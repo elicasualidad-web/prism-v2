@@ -18,7 +18,7 @@ import subprocess
 import time
 
 # Use the public endpoint from frontend .env
-BASE_URL = "https://chart-redesign.preview.emergentagent.com/api"
+BASE_URL = "https://compatibility-lens.preview.emergentagent.com/api"
 
 class PrismAPITester:
     def __init__(self):
