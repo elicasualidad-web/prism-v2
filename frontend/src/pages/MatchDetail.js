@@ -1106,7 +1106,7 @@ export default function MatchDetail() {
               {/* Signal bars — immediately under mode buttons */}
               {(() => {
                 const meta2 = MODE_META[modeTab];
-                const signals2 = SV_SIGNALS?.[modeTab] || MODE_SIGNALS[modeTab] || MODE_SIGNALS.closeness;
+                const signals2 = MODE_SIGNALS[modeTab] || MODE_SIGNALS.closeness;
                 const descs2 = SIGNAL_DESCRIPTIONS[modeTab] || {};
                 return (
                   <div className="mt-3 rounded-2xl border px-4 py-3 bg-[#FAF8F4] transition-all duration-500"
