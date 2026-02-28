@@ -45,7 +45,7 @@ const MODE_DIAMOND = {
   build:      { color: '#2D9B2D', beamA: '#2D9B2D', beamB: '#FFD400', beamC: '#00C2D1', glowMult: 1.2 },
 };
 
-function FusionSignature({ indices, mode = 'closeness', emptyA = false, emptyB = false }) {
+function FusionSignature({ indices, mode = 'closeness', emptyA = false, emptyB = false, centerType = null, centerTooltip = null }) {
   const at = indices?.attraction || 50;
   const st = indices?.stability || 50;
   const fr = indices?.friction || 50;
@@ -58,8 +58,12 @@ function FusionSignature({ indices, mode = 'closeness', emptyA = false, emptyB =
 
   const geo = (() => {
     if (mode === 'closeness') return `
-      <ellipse cx="67" cy="58" rx="68" ry="52" fill="${COLOR_A}" fill-opacity="0.1" stroke="${COLOR_A}" stroke-width="2.2" stroke-opacity="0.75"/>
-      <ellipse cx="253" cy="58" rx="68" ry="52" fill="${rightColor}" fill-opacity="0.1" stroke="${rightColor}" stroke-width="2.2" stroke-opacity="0.75"/>`;
+      <path d="M72,58 C72,24 116,24 146,58 C176,92 220,92 248,58 C276,24 242,24 212,58 C182,92 138,92 108,58 C78,24 44,24 72,58 Z"
+            fill="none" stroke="${COLOR_A}" stroke-width="2.6" stroke-opacity="0.78" stroke-linecap="round"/>
+      <path d="M72,58 C72,92 116,92 146,58 C176,24 220,24 248,58 C276,92 242,92 212,58 C182,24 138,24 108,58 C78,92 44,92 72,58 Z"
+            fill="none" stroke="${rightColor}" stroke-width="2.2" stroke-opacity="0.72" stroke-linecap="round"/>
+      <circle cx="110" cy="58" r="42" fill="${COLOR_A}" fill-opacity="0.08"/>
+      <circle cx="210" cy="58" r="42" fill="${rightColor}" fill-opacity="0.08"/>`;
     if (mode === 'friendship') return `
       <circle cx="100" cy="58" r="85" fill="${COLOR_A}" fill-opacity="0.08" stroke="${COLOR_A}" stroke-width="2" stroke-opacity="0.75"/>
       <circle cx="220" cy="58" r="85" fill="${rightColor}" fill-opacity="0.08" stroke="${rightColor}" stroke-width="2" stroke-opacity="0.75"/>`;
@@ -72,29 +76,44 @@ function FusionSignature({ indices, mode = 'closeness', emptyA = false, emptyB =
   })();
 
   return (
-    <svg viewBox="-4 -4 328 120" className="w-full" style={{ minHeight: 110 }}>
-      <defs>
-        <filter id="prism-glow">
-          <feGaussianBlur stdDeviation={glowR} result="blur" />
-          <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-        </filter>
-        <radialGradient id="diamond-grad" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor={diamondColor} stopOpacity="0.45" />
-          <stop offset="100%" stopColor={diamondColor} stopOpacity="0" />
-        </radialGradient>
-      </defs>
+    <div className="relative">
+      <svg viewBox="-4 -4 328 120" className="w-full" style={{ minHeight: 110 }}>
+        <defs>
+          <filter id="prism-glow">
+            <feGaussianBlur stdDeviation={glowR} result="blur" />
+            <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+        </defs>
 
-      <line x1="10" y1="58" x2="310" y2="58" stroke={mc.beamA} strokeWidth={0.8 + at / 120} strokeOpacity="0.35" />
-      <line x1="10" y1="30" x2="310" y2="86" stroke={mc.beamB} strokeWidth={0.6 + st / 130} strokeOpacity="0.25" />
-      <line x1="10" y1="86" x2="310" y2="30" stroke={mc.beamC} strokeWidth={0.6 + fr / 130} strokeOpacity="0.25" />
+        <line x1="10" y1="58" x2="310" y2="58" stroke={mc.beamA} strokeWidth={0.8 + at / 120} strokeOpacity="0.35" />
+        <line x1="10" y1="30" x2="310" y2="86" stroke={mc.beamB} strokeWidth={0.6 + st / 130} strokeOpacity="0.25" />
+        <line x1="10" y1="86" x2="310" y2="30" stroke={mc.beamC} strokeWidth={0.6 + fr / 130} strokeOpacity="0.25" />
 
-      <g dangerouslySetInnerHTML={{ __html: geo }} />
+        <g dangerouslySetInnerHTML={{ __html: geo }} />
+      </svg>
 
-      <path d="M135,58 L160,30 L185,58 L160,86 Z"
-        fill="url(#diamond-grad)" stroke={diamondColor} strokeWidth="2"
-        filter="url(#prism-glow)" strokeLinejoin="round" />
-      <circle cx="160" cy="58" r="4" fill={diamondColor} filter="url(#prism-glow)" />
-    </svg>
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+        <div className="relative group pointer-events-auto">
+          <div className="w-14 h-14 rounded-full border-2 bg-[#FAF8F4]/95 backdrop-blur-sm flex items-center justify-center shadow-lg"
+            style={{ borderColor: `${diamondColor}AA`, boxShadow: `0 0 0 3px ${diamondColor}22, 0 10px 24px rgba(0,0,0,0.18)` }}>
+            {centerType ? <ArchetypeSymbol type={centerType} size={24} color={diamondColor} /> : <div className="w-3 h-3 rounded-full" style={{ backgroundColor: diamondColor }} />}
+          </div>
+          {centerTooltip && (
+            <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-50 w-72 bg-[#2D2A26] text-[#FAF8F4] rounded-xl px-3 py-3 opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity shadow-xl">
+              <p className="text-xs font-mono uppercase tracking-[0.25em] text-[#FAF8F4]/70 mb-1">Dynamic match</p>
+              {centerTooltip.title && <p className="text-sm font-medium mb-1">{centerTooltip.title}</p>}
+              {centerTooltip.description && <p className="text-xs text-[#FAF8F4]/80 leading-relaxed mb-2">{centerTooltip.description}</p>}
+              {centerTooltip.vedic && (
+                <>
+                  <p className="text-[10px] font-mono uppercase tracking-wider text-[#FAF8F4]/45 mb-0.5">Vedic lens</p>
+                  <p className="text-xs text-[#FAF8F4]/70 leading-relaxed">{centerTooltip.vedic}</p>
+                </>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -183,20 +202,47 @@ function PhotoFan({ photos = [], color, side = 'left', label }) {
 }
 
 const SIGN_NAMES = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
-const getSign = (planets, name) => { const p = planets?.find(x => x.name === name); return p !== undefined ? (SIGN_NAMES[p.sign] || '') : ''; };
+// Keep zodiac symbols consistent with SynastryChart internal set
+const ZODIAC_CHARS = ['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];
+const ZODIAC_FONT = "'Noto Sans Symbols','Apple Symbols','Segoe UI Symbol','Symbola',serif";
+const getSign = (planets, name) => {
+  const p = planets?.find(x => x.name === name);
+  if (p === undefined || p?.sign === undefined || p?.sign === null) return '';
+  return SIGN_NAMES[p.sign] || '';
+};
+const getSignGlyph = (planets, name) => {
+  const p = planets?.find(x => x.name === name);
+  if (p === undefined || p?.sign === undefined || p?.sign === null) return '';
+  return ZODIAC_CHARS[p.sign] || '';
+};
 
 // ─── Person Profile (hero) ────────────────────────────────────────────────────
 function PersonProfile({ name, picture, planets, lagna, birthDisplay, currentCity, color, align = 'left' }) {
   const isRight = align === 'right';
   const sunSign  = getSign(planets, 'Sun');
   const moonSign = getSign(planets, 'Moon');
-  const birthCity = birthDisplay?.city || '';
-  const birthDate = birthDisplay?.date || '';
-  const birthTime = birthDisplay?.time || '';
+  const sunGlyph = getSignGlyph(planets, 'Sun');
+  const moonGlyph = getSignGlyph(planets, 'Moon');
+
+  const rawBirthCity = birthDisplay?.city || '';
+  const rawBirthDate = birthDisplay?.date || '';
+  const rawBirthTime = birthDisplay?.time || '';
+  const looksEncrypted = (v) => typeof v === 'string' && /^gAAAAA[\w-]+={0,2}$/.test(v.trim());
+
+  const birthCity = looksEncrypted(rawBirthCity) ? '' : rawBirthCity;
+  const birthTime = looksEncrypted(rawBirthTime) ? '' : rawBirthTime;
+
+  const birthDate = (() => {
+    if (!rawBirthDate || looksEncrypted(rawBirthDate)) return '';
+    const d = new Date(`${rawBirthDate}T12:00:00`);
+    return Number.isNaN(d.getTime())
+      ? ''
+      : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  })();
 
   const zodiacCols = [
-    sunSign  && { val: sunSign,   label: 'Sun' },
-    moonSign && { val: moonSign,  label: 'Moon' },
+    sunSign  && { val: sunSign, glyph: sunGlyph, label: 'Sun', glyphColor: '#F59E0B', glow: '0 0 10px rgba(245,158,11,0.45)' },
+    moonSign && { val: moonSign, glyph: moonGlyph, label: 'Moon', glyphColor: '#60A5FA', glow: '0 0 10px rgba(96,165,250,0.45)' },
     currentCity && { val: currentCity, label: 'Lives in' },
   ].filter(Boolean);
 
@@ -225,8 +271,30 @@ function PersonProfile({ name, picture, planets, lagna, birthDisplay, currentCit
         <div className={`flex gap-5 flex-wrap ${isRight ? 'justify-end' : ''}`}>
           {zodiacCols.map(col => (
             <div key={col.label} className={isRight ? 'text-right' : ''}>
-              <p className="text-sm text-[#2D2A26] whitespace-nowrap">{col.val}</p>
-              <p className="text-xs text-[#8C8882]">{col.label}</p>
+              {col.glyph ? (
+                <div className="text-sm text-[#2D2A26] whitespace-nowrap flex items-center gap-3.5">
+                  <div className="flex flex-col items-center leading-none min-w-[30px]">
+                    <span
+                      className="text-2xl"
+                      style={{
+                        fontFamily: ZODIAC_FONT,
+                        lineHeight: 1,
+                        color: col.glyphColor || '#2D2A26',
+                        textShadow: col.glow || 'none'
+                      }}
+                    >
+                      {col.glyph}
+                    </span>
+                    <span className="text-[10px] text-[#8C8882] mt-1">{col.label}</span>
+                  </div>
+                  <span className="relative top-[2px]">{col.val}</span>
+                </div>
+              ) : (
+                <>
+                  <p className="text-sm text-[#2D2A26] whitespace-nowrap">{col.val}</p>
+                  <p className="text-xs text-[#8C8882] mt-1">{col.label}</p>
+                </>
+              )}
             </div>
           ))}
         </div>
@@ -235,7 +303,7 @@ function PersonProfile({ name, picture, planets, lagna, birthDisplay, currentCit
       {/* Birth date · time · Born in city */}
       {(birthDate || birthTime || birthCity) && (
         <div className={`flex flex-wrap gap-2 text-xs font-mono text-[#8C8882] ${isRight ? 'justify-end' : ''}`}>
-          {birthDate && <span>{(() => { try { return new Date(birthDate + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); } catch { return birthDate; } })()}</span>}
+          {birthDate && <span>{birthDate}</span>}
           {birthTime && <span>{birthTime}</span>}
           {birthCity && <span>Born in {birthCity}</span>}
         </div>
@@ -747,11 +815,6 @@ function ModeProfilePanel({ name, picture, modeData, pillarScore, color, align =
         </p>
       )}
 
-      {/* Scrollable photo strip — replaces fan, fills empty space beside dynamic card */}
-      {modePhotos.length > 0 && (
-        <ScrollablePhotos photos={modePhotos} color={color} align={isRight ? 'right' : 'left'} />
-      )}
-
       {/* Vedic score + hover tooltip — label text only is hoverable */}
       <div className="w-full">
         <div className="flex items-center justify-between mb-1">
@@ -807,6 +870,16 @@ function ModeProfilePanel({ name, picture, modeData, pillarScore, color, align =
               {label}: <span style={{ color }}>{m[k]}</span>
             </span>
           ))}
+        </div>
+      )}
+
+      {/* Public photos under profile fields */}
+      {modePhotos.length > 0 && (
+        <div className="w-full">
+          <p className={`text-[10px] font-mono uppercase tracking-[0.22em] text-[#8C8882] mb-2 ${isRight ? 'text-right' : ''}`}>
+            Public photos
+          </p>
+          <ScrollablePhotos photos={modePhotos} color={color} align={isRight ? 'right' : 'left'} />
         </div>
       )}
     </div>
@@ -981,9 +1054,11 @@ export default function MatchDetail() {
   const [jyotishSynastry, setJyotishSynastry] = useState(null);
   const [sigil, setSigil] = useState(null);
   const [sigilLoading, setSigilLoading] = useState(false);
+  const [sigilByMatch, setSigilByMatch] = useState({});
   const [myModes, setMyModes] = useState(null);
   const [theirModes, setTheirModes] = useState(null);
   const [modeTab, setModeTab] = useState('closeness');
+  const [selectedMatchKey, setSelectedMatchKey] = useState(null);
 
   useEffect(() => {
     setLoading(true);
@@ -1004,22 +1079,60 @@ export default function MatchDetail() {
     }).finally(() => setLoading(false));
   }, [userId, lang, navigate]);
 
-  const handleGenerateSigil = async (forceRegen = false) => {
+  const handleGenerateSigil = async (forceRegen = false, matchKeyOverride = null) => {
+    if (!data) return;
+    const m = data.match || {};
+    const key = matchKeyOverride || selectedMatchKey || m.primary_match_type;
+    const variant = key === m.secondary_match_type ? 'secondary' : key === m.tertiary_match_type ? 'third' : 'primary';
+
+    // Use local cache unless forced
+    if (!forceRegen && sigilByMatch[key]) {
+      setSigil(sigilByMatch[key]);
+      return;
+    }
+
     setSigilLoading(true);
     const theme = dark ? 'dark' : 'light';
     try {
-      const result = await api.generateSynastrySignil(userId, modeTab, theme, forceRegen);
+      const result = await api.generateSynastrySignil(userId, modeTab, theme, forceRegen, variant, key || '');
       setSigil(result);
+      setSigilByMatch(prev => ({ ...prev, [key]: result }));
     } catch (e) { toast.error('Generation failed. Try again.'); }
     finally { setSigilLoading(false); }
   };
 
-  // Auto-generate sigil when data is ready
+  // Auto-generate sigil when data is ready (primary first)
   useEffect(() => {
-    if (data && userId && !sigil && !sigilLoading) {
-      handleGenerateSigil(false);
+    if (data && userId && !sigilLoading) {
+      const primary = data?.match?.primary_match_type || null;
+      if (primary && !sigilByMatch[primary]) handleGenerateSigil(false, primary);
     }
   }, [data, userId]); // eslint-disable-line
+
+  // Keep selected match-type tab valid/clickable (primary/secondary/tertiary)
+  useEffect(() => {
+    if (!data) return;
+    const m = data.match || {};
+    const keys = [
+      m.primary_match_type,
+      data.secondary_display ? m.secondary_match_type : null,
+      data.tertiary_display ? m.tertiary_match_type : null,
+    ].filter(Boolean);
+    if (!keys.length) return;
+    if (!selectedMatchKey || !keys.includes(selectedMatchKey)) {
+      setSelectedMatchKey(keys[0]);
+    }
+  }, [data, selectedMatchKey]);
+
+
+  useEffect(() => {
+    if (!data || !selectedMatchKey) return;
+    if (sigilByMatch[selectedMatchKey]) {
+      setSigil(sigilByMatch[selectedMatchKey]);
+      return;
+    }
+    handleGenerateSigil(false, selectedMatchKey);
+  }, [selectedMatchKey, data]); // eslint-disable-line
 
   if (loading) return (
     <div className="min-h-screen bg-[#F6F3ED]"><Navigation />
@@ -1037,7 +1150,16 @@ export default function MatchDetail() {
   const matchType = data.match_display || match.primary_match_type;
   const matchTypeKey = match.primary_match_type;
   const matchInfo = data.match_info || {};
-  const oneLine = pairReading?.sections?.find(s => s.id === 'one_line_truth')?.text || matchInfo.tagline || '';
+  const allTypes = [
+    { key: matchTypeKey, display: matchType, primary: true },
+    data.secondary_display && { key: match.secondary_match_type, display: data.secondary_display, primary: false },
+    data.tertiary_display && { key: match.tertiary_match_type, display: data.tertiary_display, primary: false },
+  ].filter(Boolean);
+  const activeMatch = allTypes.find((x) => x.key === selectedMatchKey) || allTypes[0] || null;
+  const activeMatchInfo = (data.all_match_info && activeMatch?.key && data.all_match_info[activeMatch.key])
+    ? { ...matchInfo, ...data.all_match_info[activeMatch.key] }
+    : matchInfo;
+  const oneLine = pairReading?.sections?.find(s => s.id === 'one_line_truth')?.text || activeMatchInfo.tagline || '';
 
   // Extract dominant planets from section data
   const pureMech = pairReading?.sections?.find(s => s.id === 'pure_mechanics');
@@ -1192,9 +1314,18 @@ export default function MatchDetail() {
           <div>
 
             {/* Geometry — bigger, fills space */}
-            <FusionSignature indices={indices} mode={modeTab}
+            <FusionSignature
+              indices={indices}
+              mode={modeTab}
+              centerType={activeMatch?.key || matchTypeKey}
+              centerTooltip={{
+                title: activeMatch?.display || matchType,
+                description: activeMatchInfo?.description || activeMatchInfo?.feels_like || '',
+                vedic: (VEDIC_TOOLTIP[modeTab] || VEDIC_TOOLTIP.closeness)?.planets || ''
+              }}
               emptyA={!myModes?.modes?.[modeTab]?.description}
-              emptyB={!theirModes?.modes?.[modeTab]?.description} />
+              emptyB={!theirModes?.modes?.[modeTab]?.description}
+            />
 
             {/* 5. Dynamic card — bottom */}
             {matchType && (() => {
@@ -1228,11 +1359,6 @@ export default function MatchDetail() {
                 pillSecBg: '#F6F3ED',
                 pillSecBorder: '#EAE5DD',
               };
-              const allTypes = [
-                { key: matchTypeKey, display: matchType, primary: true },
-                data.secondary_display && { key: match.secondary_match_type, display: data.secondary_display, primary: false },
-                data.tertiary_display  && { key: match.tertiary_match_type,  display: data.tertiary_display,  primary: false },
-              ].filter(Boolean);
               return (
                 <>
                 <div className="mt-3 rounded-2xl overflow-hidden relative"
@@ -1249,7 +1375,7 @@ export default function MatchDetail() {
                     <div className={`absolute inset-0 backdrop-blur-[1px] ${dark ? 'bg-black/65' : 'bg-white/55'}`} />
                   )}
                   <div className="relative z-10 px-5 py-4 space-y-3">
-                    {matchInfo.feels_like && (
+                    {activeMatchInfo.feels_like && (
                       <p style={{
                         fontFamily: "'Playfair Display', serif",
                         color: tc.primary,
@@ -1258,10 +1384,10 @@ export default function MatchDetail() {
                         lineHeight: 1.25,
                         letterSpacing: '-0.01em',
                         textShadow: hasSigil && dark ? '0 1px 8px rgba(0,0,0,0.6)' : 'none',
-                      }}>{matchInfo.feels_like}</p>
+                      }}>{activeMatchInfo.feels_like}</p>
                     )}
-                    {matchInfo.description && (
-                      <p className="text-sm leading-relaxed" style={{ color: tc.secondary }}>{matchInfo.description}</p>
+                    {activeMatchInfo.description && (
+                      <p className="text-sm leading-relaxed" style={{ color: tc.secondary }}>{activeMatchInfo.description}</p>
                     )}
                     {/* One directive — CTA */}
                     {(() => {
@@ -1326,27 +1452,33 @@ export default function MatchDetail() {
 
                 {/* ── Match type banner — below card, ordered primary → secondary → tertiary ── */}
                 <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                  {allTypes.map((mt, i) => (
-                    <div key={mt.key}
-                      className="flex items-center gap-1.5 rounded-full transition-all"
-                      style={i === 0 ? {
-                        background: '#2D2A26',
-                        color: '#FAF8F4',
-                        padding: '5px 12px 5px 10px',
-                        fontSize: '0.8125rem',
-                        fontWeight: 500,
-                      } : {
-                        border: '1px solid #EAE5DD',
-                        color: '#5C5852',
-                        background: '#F6F3ED',
-                        padding: '4px 10px 4px 8px',
-                        fontSize: '0.75rem',
-                        fontWeight: 400,
-                      }}>
-                      <ArchetypeSymbol type={mt.key} size={i === 0 ? 11 : 10} color={i === 0 ? '#FAF8F4' : '#8C8882'} />
-                      <span>{mt.display}</span>
-                    </div>
-                  ))}
+                  {allTypes.map((mt, i) => {
+                    const isActive = activeMatch?.key === mt.key;
+                    return (
+                      <button
+                        key={mt.key}
+                        type="button"
+                        onClick={() => setSelectedMatchKey(mt.key)}
+                        className="flex items-center gap-1.5 rounded-full transition-all"
+                        style={isActive ? {
+                          background: '#2D2A26',
+                          color: '#FAF8F4',
+                          padding: '5px 12px 5px 10px',
+                          fontSize: '0.8125rem',
+                          fontWeight: 500,
+                        } : {
+                          border: '1px solid #EAE5DD',
+                          color: '#5C5852',
+                          background: '#F6F3ED',
+                          padding: '4px 10px 4px 8px',
+                          fontSize: '0.75rem',
+                          fontWeight: 400,
+                        }}>
+                        <ArchetypeSymbol type={mt.key} size={isActive ? 11 : 10} color={isActive ? '#FAF8F4' : '#8C8882'} />
+                        <span>{mt.display}</span>
+                      </button>
+                    );
+                  })}
                 </div>
                 </>
               );
