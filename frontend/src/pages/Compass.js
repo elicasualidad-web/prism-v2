@@ -421,7 +421,15 @@ export default function Compass() {
           </div>
         ) : null}
 
-        {showMap && <LocationPicker value={ghostLocation} onChange={(loc) => { setGhostLocation(loc); setShowMap(false); }} onClose={() => setShowMap(false)} />}
+        {showMap && <LocationPicker value={ghostLocation} onChange={(loc) => {
+          if (editingId) {
+            setEditData(prev => ({ ...prev, city: loc.city, latitude: loc.latitude, longitude: loc.longitude, timezone: loc.timezone }));
+            setShowMap(false);
+          } else {
+            setGhostLocation(loc);
+            setShowMap(false);
+          }
+        }} onClose={() => setShowMap(false)} />}
       </main>
     </div>
   );
