@@ -1376,7 +1376,7 @@ export default function MatchDetail() {
                   )}
                   <div className="relative z-10 px-5 py-4 space-y-3 h-full overflow-y-auto">
                     {activeMatchInfo.feels_like && (
-                      <p style={{
+                      <p className="min-h-[64px] flex items-start" style={{
                         fontFamily: "'Playfair Display', serif",
                         color: tc.primary,
                         fontSize: '1.25rem',
@@ -1387,7 +1387,7 @@ export default function MatchDetail() {
                       }}>{activeMatchInfo.feels_like}</p>
                     )}
                     {activeMatchInfo.description && (
-                      <p className="text-sm leading-relaxed" style={{ color: tc.secondary }}>{activeMatchInfo.description}</p>
+                      <p className="text-sm leading-relaxed min-h-[66px]" style={{ color: tc.secondary }}>{activeMatchInfo.description}</p>
                     )}
                     {/* One directive — CTA */}
                     {(() => {
@@ -1400,7 +1400,7 @@ export default function MatchDetail() {
                         : STATE_CTA.baseline(fr, at, st, re);
                       const sc = STATES[stateMode];
                       return (
-                        <div className="pt-3 space-y-3" style={{ borderTop: `1px solid ${tc.border}` }}>
+                        <div className="pt-3 space-y-3 min-h-[170px]" style={{ borderTop: `1px solid ${tc.border}` }}>
                           {/* 3-state toggle */}
                           <div className="flex gap-1">
                             {Object.entries(STATES).map(([k, s]) => (
@@ -1422,7 +1422,7 @@ export default function MatchDetail() {
                       );
                     })()}
                     {matchInfo.meters && (
-                      <div className="grid grid-cols-3 gap-2.5 pt-2.5" style={{ borderTop: `1px solid ${tc.border}` }}>
+                      <div className="grid grid-cols-3 gap-2.5 pt-2.5 min-h-[86px]" style={{ borderTop: `1px solid ${tc.border}` }}>
                         {[
                           { k: 'ease',      desc: 'How naturally you flow together without friction or effort.' },
                           { k: 'growth',    desc: 'How much this dynamic challenges and expands both people.' },
