@@ -9,6 +9,7 @@ import httpx
 import random
 import hashlib
 import json
+import asyncio
 from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict
 from typing import List, Optional
@@ -634,20 +635,28 @@ async def generate_synastry_sigil(
     # Generate image (local Stable Diffusion service)
     try:
         local_sd_url = os.environ.get("LOCAL_SD_URL", "http://127.0.0.1:7861/generate")
+        image_base64 = None
+        last_status = None
         async with httpx.AsyncClient(timeout=240.0) as client:
-            r = await client.post(local_sd_url, json={
-                "prompt": prompt,
-                "width": 512,
-                "height": 512,
-                "guidance_scale": 0.0,
-                "steps": 6,
-            })
-        if r.status_code != 200:
-            raise HTTPException(status_code=500, detail=f"Image generation failed: local SD returned {r.status_code}")
-        payload = r.json()
-        image_base64 = payload.get("image_base64")
+            for attempt in range(3):
+                steps = 6 if attempt == 0 else 4
+                r = await client.post(local_sd_url, json={
+                    "prompt": prompt,
+                    "width": 512,
+                    "height": 512,
+                    "guidance_scale": 0.0,
+                    "steps": steps,
+                })
+                last_status = r.status_code
+                if r.status_code == 200:
+                    payload = r.json()
+                    image_base64 = payload.get("image_base64")
+                    if image_base64:
+                        break
+                await asyncio.sleep(0.35)
+
         if not image_base64:
-            raise HTTPException(status_code=500, detail="Image generation failed: local SD empty image response.")
+            raise HTTPException(status_code=500, detail=f"Image generation failed: local SD returned {last_status}")
 
         # Cache result
         await db.synastry_sigils.update_one(
