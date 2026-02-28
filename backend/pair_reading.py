@@ -344,6 +344,35 @@ def render_pair_reading(
     perc_a_sees_b = _apply_lens(base_a_sees_b, dom_a[0], attachment_a)
     perc_b_sees_a = _apply_lens(base_b_sees_a, dom_b[0], attachment_b)
 
+    def _dedupe_with_fallback(items: list, fallback_pool: list, lens_text: str):
+        out = []
+        seen = set()
+        for it in items:
+            key = (it or '').lower().strip()
+            if key and key not in seen:
+                out.append(it)
+                seen.add(key)
+        for cand in fallback_pool:
+            ckey = (cand or '').lower().strip()
+            if ckey and ckey not in seen:
+                out.append(f"{cand} — filtered through {lens_text}")
+                seen.add(ckey)
+            if len(out) >= 3:
+                break
+        return out[:3]
+
+    # ensure each side has 3 UNIQUE lines before cross-side dedupe
+    perc_a_sees_b = _dedupe_with_fallback(
+        perc_a_sees_b,
+        STRESS_PERCEPTION.get(dom_b[0], []) + STRESS_PERCEPTION.get('Mercury', []),
+        _observer_lens(dom_a[0], attachment_a)[0],
+    )
+    perc_b_sees_a = _dedupe_with_fallback(
+        perc_b_sees_a,
+        STRESS_PERCEPTION.get(dom_a[0], []) + STRESS_PERCEPTION.get('Ketu', []),
+        _observer_lens(dom_b[0], attachment_b)[0],
+    )
+
     # enforce directional uniqueness (avoid mirrored wording)
     normalized_a = {x.lower().strip() for x in perc_a_sees_b}
     fallback_for_b = STRESS_PERCEPTION.get(dom_b[0], STRESS_PERCEPTION["Mercury"]) + STRESS_PERCEPTION.get("Ketu", [])
