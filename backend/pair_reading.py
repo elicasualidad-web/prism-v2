@@ -344,16 +344,19 @@ def render_pair_reading(
     perc_a_sees_b = _apply_lens(base_a_sees_b, dom_a[0], attachment_a)
     perc_b_sees_a = _apply_lens(base_b_sees_a, dom_b[0], attachment_b)
 
+    def _norm_line(x: str) -> str:
+        return (x or '').split('—')[0].lower().strip()
+
     def _dedupe_with_fallback(items: list, fallback_pool: list, lens_text: str):
         out = []
         seen = set()
         for it in items:
-            key = (it or '').lower().strip()
+            key = _norm_line(it)
             if key and key not in seen:
                 out.append(it)
                 seen.add(key)
         for cand in fallback_pool:
-            ckey = (cand or '').lower().strip()
+            ckey = _norm_line(cand)
             if ckey and ckey not in seen:
                 out.append(f"{cand} — filtered through {lens_text}")
                 seen.add(ckey)
@@ -374,13 +377,13 @@ def render_pair_reading(
     )
 
     # enforce directional uniqueness (avoid mirrored wording)
-    normalized_a = {x.lower().strip() for x in perc_a_sees_b}
+    normalized_a = {_norm_line(x) for x in perc_a_sees_b}
     fallback_for_b = STRESS_PERCEPTION.get(dom_b[0], STRESS_PERCEPTION["Mercury"]) + STRESS_PERCEPTION.get("Ketu", [])
     for i, txt in enumerate(list(perc_b_sees_a)):
-        if txt.lower().strip() in normalized_a:
+        if _norm_line(txt) in normalized_a:
             alt = None
             for cand in fallback_for_b:
-                if cand.lower().strip() not in normalized_a and cand.lower().strip() not in {y.lower().strip() for y in perc_b_sees_a}:
+                if _norm_line(cand) not in normalized_a and _norm_line(cand) not in {_norm_line(y) for y in perc_b_sees_a}:
                     alt = cand
                     break
             if alt:
