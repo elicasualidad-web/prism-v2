@@ -52,7 +52,7 @@ export default function Compass() {
   const [showMap, setShowMap] = useState(false);
   const [editingId, setEditingId] = useState(null);
   const [editData, setEditData] = useState({});
-  const [peopleOpen, setPeopleOpen] = useState(false);
+  const [peopleOpen, setPeopleOpen] = useState(true);
 
   // ── Temporal drift: localStorage per deck ──
   const [checkins, setCheckins] = useState({});
