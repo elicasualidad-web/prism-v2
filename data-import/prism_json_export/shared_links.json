@@ -1,0 +1,18 @@
+[
+  {
+    "share_id": "share_9667e06a4279",
+    "deck_id": "deck_8c1a943db399",
+    "owner_id": "user_726cee89d53d",
+    "owner_name": "Ali",
+    "active": true,
+    "created_at": "2026-02-22T15:58:53.128742+00:00"
+  },
+  {
+    "share_id": "share_c1c9b1b8b281",
+    "deck_id": "deck_da7d170607ac",
+    "owner_id": "user_cfd9a3b52821",
+    "owner_name": "Eli Freeman",
+    "active": true,
+    "created_at": "2026-02-22T16:01:04.775922+00:00"
+  }
+]

@@ -1,0 +1,506 @@
+[
+  {
+    "message_id": "msg_4ac98ac9bf6f",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_cfd9a3b52821",
+    "content": "hey",
+    "created_at": "2026-02-21T22:43:13.639901+00:00"
+  },
+  {
+    "message_id": "msg_e58d4600976f",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_cfd9a3b52821",
+    "content": "functiona isso?",
+    "created_at": "2026-02-21T22:43:19.439817+00:00"
+  },
+  {
+    "message_id": "msg_1a184749d413",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "yes",
+    "created_at": "2026-02-21T23:59:10.264990+00:00"
+  },
+  {
+    "message_id": "msg_915fca9f4354",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "funcionou",
+    "created_at": "2026-02-21T23:59:12.715554+00:00"
+  },
+  {
+    "message_id": "msg_5c36ff356afc",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "hehe",
+    "created_at": "2026-02-21T23:59:14.261855+00:00"
+  },
+  {
+    "message_id": "msg_86ffb39f9ff0",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "hola tica",
+    "created_at": "2026-02-21T23:59:16.805326+00:00"
+  },
+  {
+    "message_id": "msg_3f9fae44d1f4",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_cfd9a3b52821",
+    "content": "ahhh",
+    "created_at": "2026-02-21T23:59:54.148020+00:00"
+  },
+  {
+    "message_id": "msg_d527d54a8dcb",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_cfd9a3b52821",
+    "content": "q loco",
+    "created_at": "2026-02-21T23:59:56.065602+00:00"
+  },
+  {
+    "message_id": "msg_027ffa5d5721",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_cfd9a3b52821",
+    "content": "funciona hehe",
+    "created_at": "2026-02-21T23:59:57.854063+00:00"
+  },
+  {
+    "message_id": "msg_074375eee3c2",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_cfd9a3b52821",
+    "content": "q bom",
+    "created_at": "2026-02-22T00:00:00.294360+00:00"
+  },
+  {
+    "message_id": "msg_7e0bff76aecb",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "manda monte",
+    "created_at": "2026-02-22T00:00:23.561412+00:00"
+  },
+  {
+    "message_id": "msg_2aa5f5d6d126",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "de cosa",
+    "created_at": "2026-02-22T00:00:25.028274+00:00"
+  },
+  {
+    "message_id": "msg_371486cf866b",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "aleatorias",
+    "created_at": "2026-02-22T00:00:27.176191+00:00"
+  },
+  {
+    "message_id": "msg_e97924ce52f3",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "testar",
+    "created_at": "2026-02-22T00:00:29.523420+00:00"
+  },
+  {
+    "message_id": "msg_188cb3f63a5b",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "123",
+    "created_at": "2026-02-22T00:00:30.529377+00:00"
+  },
+  {
+    "message_id": "msg_fca8d5a1d6c7",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "123",
+    "created_at": "2026-02-22T00:00:31.021191+00:00"
+  },
+  {
+    "message_id": "msg_8c4f130b0190",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "123",
+    "created_at": "2026-02-22T00:00:31.638551+00:00"
+  },
+  {
+    "message_id": "msg_06fa088a2623",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "31232",
+    "created_at": "2026-02-22T00:00:32.326575+00:00"
+  },
+  {
+    "message_id": "msg_f7968f3ad1dc",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "3213",
+    "created_at": "2026-02-22T00:00:32.996173+00:00"
+  },
+  {
+    "message_id": "msg_257ee34ab8b8",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "13",
+    "created_at": "2026-02-22T00:00:33.518234+00:00"
+  },
+  {
+    "message_id": "msg_dacdb7fa9d5c",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": ",sd",
+    "created_at": "2026-02-22T00:00:46.616200+00:00"
+  },
+  {
+    "message_id": "msg_1189c0aeab9c",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "a",
+    "created_at": "2026-02-22T00:00:47.107628+00:00"
+  },
+  {
+    "message_id": "msg_58242e4614b9",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "s",
+    "created_at": "2026-02-22T00:00:48.208599+00:00"
+  },
+  {
+    "message_id": "msg_250ae7784a45",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": ",",
+    "created_at": "2026-02-22T00:00:49.393331+00:00"
+  },
+  {
+    "message_id": "msg_654d2f145ba3",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": ".",
+    "created_at": "2026-02-22T00:00:49.927144+00:00"
+  },
+  {
+    "message_id": "msg_081fdccc5baa",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "!!!!",
+    "created_at": "2026-02-22T00:00:51.412117+00:00"
+  },
+  {
+    "message_id": "msg_a2e1d0f8463f",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "---",
+    "created_at": "2026-02-22T00:00:54.115265+00:00"
+  },
+  {
+    "message_id": "msg_8f0b19b6ff84",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "acepta",
+    "created_at": "2026-02-22T00:01:01.661460+00:00"
+  },
+  {
+    "message_id": "msg_7ee04f7bda39",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "palavroes?",
+    "created_at": "2026-02-22T00:01:07.093418+00:00"
+  },
+  {
+    "message_id": "msg_68f8b15a226e",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "adskksad\\",
+    "created_at": "2026-02-22T00:01:58.190927+00:00"
+  },
+  {
+    "message_id": "msg_889e7f8c9ba2",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "d",
+    "created_at": "2026-02-22T00:01:58.997363+00:00"
+  },
+  {
+    "message_id": "msg_15491b7f1972",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "ad",
+    "created_at": "2026-02-22T00:01:59.398976+00:00"
+  },
+  {
+    "message_id": "msg_7d8194e371a5",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "sf",
+    "created_at": "2026-02-22T00:01:59.880057+00:00"
+  },
+  {
+    "message_id": "msg_788ce3cbdae8",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "afsfajlfv;absfaf",
+    "created_at": "2026-02-22T00:02:01.278357+00:00"
+  },
+  {
+    "message_id": "msg_c7c79b2b691e",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "f",
+    "created_at": "2026-02-22T00:02:01.726089+00:00"
+  },
+  {
+    "message_id": "msg_c926c7a7db91",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "nnkfnksknknknpn",
+    "created_at": "2026-02-22T00:02:02.746095+00:00"
+  },
+  {
+    "message_id": "msg_961e61af591c",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "nkknpknp",
+    "created_at": "2026-02-22T00:02:03.387753+00:00"
+  },
+  {
+    "message_id": "msg_e8f487b50967",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "kfsnaknkfnksnaknf",
+    "created_at": "2026-02-22T00:02:04.313906+00:00"
+  },
+  {
+    "message_id": "msg_83459a53d6ae",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "fsankn",
+    "created_at": "2026-02-22T00:02:04.793763+00:00"
+  },
+  {
+    "message_id": "msg_8ce8d630c155",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "fasnk",
+    "created_at": "2026-02-22T00:02:05.313567+00:00"
+  },
+  {
+    "message_id": "msg_fb524d1ee053",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "fknfn",
+    "created_at": "2026-02-22T00:02:05.757305+00:00"
+  },
+  {
+    "message_id": "msg_ae0de66df835",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "nkfnkaf",
+    "created_at": "2026-02-22T00:02:06.174086+00:00"
+  },
+  {
+    "message_id": "msg_762c18923df6",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "nksnfkaank",
+    "created_at": "2026-02-22T00:02:06.677740+00:00"
+  },
+  {
+    "message_id": "msg_09539ace7705",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "fnknk",
+    "created_at": "2026-02-22T00:02:07.205905+00:00"
+  },
+  {
+    "message_id": "msg_a2deaa47afd6",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "nkkna",
+    "created_at": "2026-02-22T00:02:07.633481+00:00"
+  },
+  {
+    "message_id": "msg_256aa55cdf07",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "nk;ask;nfasnk",
+    "created_at": "2026-02-22T00:02:08.157762+00:00"
+  },
+  {
+    "message_id": "msg_d0a6809c054b",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "nkfask",
+    "created_at": "2026-02-22T00:02:08.632254+00:00"
+  },
+  {
+    "message_id": "msg_0d483d16243f",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "nkfankfakn",
+    "created_at": "2026-02-22T00:02:09.129581+00:00"
+  },
+  {
+    "message_id": "msg_9d05a1c2ef46",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "knfkn",
+    "created_at": "2026-02-22T00:02:09.540015+00:00"
+  },
+  {
+    "message_id": "msg_378ac0a00fe1",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "nkafknafkn",
+    "created_at": "2026-02-22T00:02:10.087508+00:00"
+  },
+  {
+    "message_id": "msg_cb3dea6d3e18",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "knafkn",
+    "created_at": "2026-02-22T00:02:10.646073+00:00"
+  },
+  {
+    "message_id": "msg_429af7fa71d7",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "nkfakn;afsnksafk",
+    "created_at": "2026-02-22T00:02:11.353624+00:00"
+  },
+  {
+    "message_id": "msg_b396a59b11db",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "afknafnka",
+    "created_at": "2026-02-22T00:02:11.932108+00:00"
+  },
+  {
+    "message_id": "msg_d4f4dbabaa3b",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "nkfkn",
+    "created_at": "2026-02-22T00:02:12.355912+00:00"
+  },
+  {
+    "message_id": "msg_a8028ae1c8cf",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "afknknfakn",
+    "created_at": "2026-02-22T00:02:12.994532+00:00"
+  },
+  {
+    "message_id": "msg_0a87086062f7",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "kn;a",
+    "created_at": "2026-02-22T00:02:13.484994+00:00"
+  },
+  {
+    "message_id": "msg_791a76a52324",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "k",
+    "created_at": "2026-02-22T00:02:13.888559+00:00"
+  },
+  {
+    "message_id": "msg_08006b25f356",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "nkakn",
+    "created_at": "2026-02-22T00:02:14.347828+00:00"
+  },
+  {
+    "message_id": "msg_09c7e4259fb4",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "afnkaf",
+    "created_at": "2026-02-22T00:02:15.012631+00:00"
+  },
+  {
+    "message_id": "msg_4c3c3c3963ad",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "anknka",
+    "created_at": "2026-02-22T00:02:16.196951+00:00"
+  },
+  {
+    "message_id": "msg_414e1497ec34",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "/exit",
+    "created_at": "2026-02-22T00:02:21.048805+00:00"
+  },
+  {
+    "message_id": "msg_e9bfc1509444",
+    "conversation_id": "conn_4cd52f9871e1",
+    "sender_id": "user_add593cc42c5",
+    "content": "/exit",
+    "created_at": "2026-02-22T00:02:28.338486+00:00"
+  },
+  {
+    "message_id": "msg_453b2194f970",
+    "conversation_id": "conv_8a8c99e6258a",
+    "sender_id": "user_cfd9a3b52821",
+    "content": "yo",
+    "created_at": "2026-02-23T01:44:01.441175+00:00"
+  },
+  {
+    "message_id": "msg_54c663cd2eec",
+    "conversation_id": "conv_509c8ae5b749",
+    "sender_id": "user_cfd9a3b52821",
+    "content": "hey",
+    "created_at": "2026-02-23T01:46:50.297194+00:00"
+  },
+  {
+    "message_id": "msg_b21bb186086b",
+    "conversation_id": "conv_509c8ae5b749",
+    "sender_id": "user_cfd9a3b52821",
+    "content": "hey",
+    "created_at": "2026-02-23T02:02:07.132925+00:00"
+  },
+  {
+    "message_id": "msg_72bd86fc63d1",
+    "conversation_id": "conv_509c8ae5b749",
+    "sender_id": "user_cfd9a3b52821",
+    "content": "how does this shit work",
+    "created_at": "2026-02-23T02:02:46.062243+00:00"
+  },
+  {
+    "message_id": "msg_53d27d894cf6",
+    "conversation_id": "conv_509c8ae5b749",
+    "sender_id": "user_cfd9a3b52821",
+    "content": "ok",
+    "created_at": "2026-02-23T02:11:41.436078+00:00"
+  },
+  {
+    "message_id": "msg_6ec851917525",
+    "conversation_id": "conv_509c8ae5b749",
+    "sender_id": "user_cfd9a3b52821",
+    "content": "ok",
+    "created_at": "2026-02-23T02:11:42.314513+00:00"
+  },
+  {
+    "message_id": "msg_8f6b9b8f77eb",
+    "conversation_id": "conv_509c8ae5b749",
+    "sender_id": "user_cfd9a3b52821",
+    "content": "ok",
+    "created_at": "2026-02-23T02:11:43.478937+00:00"
+  },
+  {
+    "message_id": "msg_c955d5992ed3",
+    "conversation_id": "conn_f6d5a9a3531a",
+    "sender_id": "user_b7bbea39a13c",
+    "content": "testing testing",
+    "created_at": "2026-02-23T12:27:02.840639+00:00"
+  },
+  {
+    "message_id": "msg_4224bfe179e3",
+    "conversation_id": "conv_b6f42a3b2c78",
+    "sender_id": "user_cfd9a3b52821",
+    "content": "yo",
+    "created_at": "2026-02-23T12:53:44.381225+00:00"
+  },
+  {
+    "message_id": "msg_adf6e23316b7",
+    "conversation_id": "conv_b6f42a3b2c78",
+    "sender_id": "user_cfd9a3b52821",
+    "content": "niggah",
+    "created_at": "2026-02-23T12:53:52.279160+00:00"
+  }
+]

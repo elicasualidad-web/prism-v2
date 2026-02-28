@@ -1,0 +1,12 @@
+[
+  {
+    "task_id": "task_ab7b5bdf6254",
+    "thread_id": "thread_c6269eeeb028",
+    "title": "TEST_task_title",
+    "status": "done",
+    "assignee_id": null,
+    "created_by": "user_726cee89d53d",
+    "created_at": "2026-02-21T18:11:50.707480+00:00",
+    "updated_at": "2026-02-21T18:11:50.866826+00:00"
+  }
+]

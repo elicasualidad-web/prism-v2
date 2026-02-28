@@ -1,0 +1,587 @@
+[
+  {
+    "circle_id": "circle_ceef7ddc54a2",
+    "name": "ok",
+    "created_by": "user_726cee89d53d",
+    "members": [
+      "user_04b1978c512c",
+      "user_726cee89d53d"
+    ],
+    "coherence": {
+      "group_coherence": 89.84,
+      "power_imbalance": 1.07,
+      "stability_risk": 8.67,
+      "group_math_version": "1.0.0"
+    },
+    "created_at": "2026-02-21T04:11:08.940032+00:00"
+  },
+  {
+    "circle_id": "circle_2ad45c134de4",
+    "name": "Dream Team",
+    "created_by": "user_726cee89d53d",
+    "members": [
+      "user_726cee89d53d",
+      "user_a6e952c9b770",
+      "user_9c52fd6f2fab",
+      "user_c7588b9cfd7a",
+      "user_04b1978c512c"
+    ],
+    "coherence": {
+      "group_coherence": 71.41,
+      "power_imbalance": 6.59,
+      "stability_risk": 28.98,
+      "group_math_version": "1.0.0",
+      "mean_attraction": 78.43,
+      "mean_friction": 19.11,
+      "mean_repair": 83.1,
+      "member_count": 5,
+      "pair_count": 10,
+      "strongest_bond": {
+        "i": 0,
+        "j": 2,
+        "attraction": 84.26,
+        "friction": 12.12,
+        "stability": 92.39,
+        "repair": 92.03,
+        "power_imbalance": 17.18,
+        "structural_similarity": 89.46
+      },
+      "hottest_edge": {
+        "i": 1,
+        "j": 4,
+        "attraction": 73.69,
+        "friction": 33.21,
+        "stability": 37.7,
+        "repair": 68.2,
+        "power_imbalance": 10.92,
+        "structural_similarity": 45.07
+      },
+      "weakest_repair": {
+        "i": 1,
+        "j": 4,
+        "attraction": 73.69,
+        "friction": 33.21,
+        "stability": 37.7,
+        "repair": 68.2,
+        "power_imbalance": 10.92,
+        "structural_similarity": 45.07
+      },
+      "stabilizer_index": 0,
+      "activator_index": 4,
+      "member_avg_stability": [
+        79.8,
+        70.3,
+        78.0,
+        78.2,
+        49.6
+      ],
+      "member_avg_friction": [
+        14.4,
+        23.2,
+        17.6,
+        16.8,
+        23.6
+      ],
+      "all_pairs": [
+        {
+          "i": 1,
+          "j": 4,
+          "attraction": 73.69,
+          "friction": 33.21,
+          "stability": 37.7,
+          "repair": 68.2,
+          "power_imbalance": 10.92,
+          "structural_similarity": 45.07
+        },
+        {
+          "i": 3,
+          "j": 4,
+          "attraction": 71.61,
+          "friction": 21.51,
+          "stability": 57.52,
+          "repair": 73.45,
+          "power_imbalance": 7.29,
+          "structural_similarity": 63.52
+        },
+        {
+          "i": 0,
+          "j": 1,
+          "attraction": 77.05,
+          "friction": 19.68,
+          "stability": 83.52,
+          "repair": 79.26,
+          "power_imbalance": 15.89,
+          "structural_similarity": 80.9
+        },
+        {
+          "i": 2,
+          "j": 4,
+          "attraction": 85.41,
+          "friction": 22.64,
+          "stability": 51.52,
+          "repair": 80.97,
+          "power_imbalance": 12.21,
+          "structural_similarity": 54.17
+        },
+        {
+          "i": 0,
+          "j": 3,
+          "attraction": 64.81,
+          "friction": 8.63,
+          "stability": 91.96,
+          "repair": 84.51,
+          "power_imbalance": 12.27,
+          "structural_similarity": 91.24
+        },
+        {
+          "i": 0,
+          "j": 4,
+          "attraction": 84.39,
+          "friction": 17.12,
+          "stability": 51.52,
+          "repair": 85.33,
+          "power_imbalance": 4.99,
+          "structural_similarity": 58.85
+        },
+        {
+          "i": 2,
+          "j": 3,
+          "attraction": 72.65,
+          "friction": 16.27,
+          "stability": 85.8,
+          "repair": 85.36,
+          "power_imbalance": 4.93,
+          "structural_similarity": 74.25
+        },
+        {
+          "i": 1,
+          "j": 2,
+          "attraction": 85.0,
+          "friction": 19.25,
+          "stability": 82.46,
+          "repair": 87.22,
+          "power_imbalance": 1.29,
+          "structural_similarity": 83.46
+        },
+        {
+          "i": 0,
+          "j": 2,
+          "attraction": 84.26,
+          "friction": 12.12,
+          "stability": 92.39,
+          "repair": 92.03,
+          "power_imbalance": 17.18,
+          "structural_similarity": 89.46
+        },
+        {
+          "i": 1,
+          "j": 3,
+          "attraction": 85.46,
+          "friction": 20.64,
+          "stability": 77.56,
+          "repair": 94.67,
+          "power_imbalance": 3.64,
+          "structural_similarity": 76.33
+        }
+      ]
+    },
+    "created_at": "2026-02-21T06:57:17.429082+00:00"
+  },
+  {
+    "circle_id": "circle_e0a48416da1f",
+    "name": "Family",
+    "created_by": "user_726cee89d53d",
+    "members": [
+      "user_4135be7f152a",
+      "user_f1c94a6c43c9",
+      "user_70a4c566e4ac",
+      "user_726cee89d53d"
+    ],
+    "coherence": {
+      "group_coherence": 60.47,
+      "power_imbalance": 14.16,
+      "stability_risk": 60.75,
+      "group_math_version": "1.0.0",
+      "mean_attraction": 62.58,
+      "mean_friction": 46.59,
+      "mean_repair": 65.66,
+      "member_count": 4,
+      "pair_count": 6,
+      "strongest_bond": {
+        "i": 1,
+        "j": 3,
+        "attraction": 70.51,
+        "friction": 27.85,
+        "stability": 83.47,
+        "repair": 76.73,
+        "power_imbalance": 18.06,
+        "structural_similarity": 88.23
+      },
+      "hottest_edge": {
+        "i": 0,
+        "j": 2,
+        "attraction": 63.76,
+        "friction": 66.82,
+        "stability": 47.61,
+        "repair": 59.28,
+        "power_imbalance": 54.06,
+        "structural_similarity": 27.1
+      },
+      "weakest_repair": {
+        "i": 0,
+        "j": 1,
+        "attraction": 61.92,
+        "friction": 52.13,
+        "stability": 54.84,
+        "repair": 47.14,
+        "power_imbalance": 61.02,
+        "structural_similarity": 35.17
+      },
+      "stabilizer_index": 3,
+      "activator_index": 2,
+      "member_avg_stability": [
+        59.2,
+        70.3,
+        61.3,
+        74.1
+      ],
+      "member_avg_friction": [
+        51.1,
+        43.5,
+        55.1,
+        36.7
+      ],
+      "all_pairs": [
+        {
+          "i": 0,
+          "j": 1,
+          "attraction": 61.92,
+          "friction": 52.13,
+          "stability": 54.84,
+          "repair": 47.14,
+          "power_imbalance": 61.02,
+          "structural_similarity": 35.17
+        },
+        {
+          "i": 0,
+          "j": 3,
+          "attraction": 70.07,
+          "friction": 34.43,
+          "stability": 75.12,
+          "repair": 52.6,
+          "power_imbalance": 43.5,
+          "structural_similarity": 54.42
+        },
+        {
+          "i": 0,
+          "j": 2,
+          "attraction": 63.76,
+          "friction": 66.82,
+          "stability": 47.61,
+          "repair": 59.28,
+          "power_imbalance": 54.06,
+          "structural_similarity": 27.1
+        },
+        {
+          "i": 1,
+          "j": 2,
+          "attraction": 59.61,
+          "friction": 50.49,
+          "stability": 72.52,
+          "repair": 70.05,
+          "power_imbalance": 7.23,
+          "structural_similarity": 51.44
+        },
+        {
+          "i": 1,
+          "j": 3,
+          "attraction": 70.51,
+          "friction": 27.85,
+          "stability": 83.47,
+          "repair": 76.73,
+          "power_imbalance": 18.06,
+          "structural_similarity": 88.23
+        },
+        {
+          "i": 2,
+          "j": 3,
+          "attraction": 49.61,
+          "friction": 47.84,
+          "stability": 63.63,
+          "repair": 88.17,
+          "power_imbalance": 10.85,
+          "structural_similarity": 54.96
+        }
+      ]
+    },
+    "created_at": "2026-02-21T14:49:11.871420+00:00"
+  },
+  {
+    "circle_id": "circle_6416c4625e24",
+    "name": "TEST_Thread_Circle",
+    "created_by": "user_726cee89d53d",
+    "members": [
+      "user_726cee89d53d",
+      "user_772a640772a8",
+      "user_f1c94a6c43c9"
+    ],
+    "coherence": {
+      "group_coherence": 64.09,
+      "power_imbalance": 4.93,
+      "stability_risk": 46.09,
+      "group_math_version": "1.0.0",
+      "mean_attraction": 69.32,
+      "mean_friction": 40.67,
+      "mean_repair": 62.62,
+      "member_count": 3,
+      "pair_count": 3,
+      "strongest_bond": {
+        "i": 0,
+        "j": 2,
+        "attraction": 70.51,
+        "friction": 27.85,
+        "stability": 83.47,
+        "repair": 76.73,
+        "power_imbalance": 18.06,
+        "structural_similarity": 88.23
+      },
+      "hottest_edge": {
+        "i": 1,
+        "j": 2,
+        "attraction": 73.69,
+        "friction": 48.41,
+        "stability": 69.33,
+        "repair": 46.36,
+        "power_imbalance": 6.66,
+        "structural_similarity": 47.04
+      },
+      "weakest_repair": {
+        "i": 1,
+        "j": 2,
+        "attraction": 73.69,
+        "friction": 48.41,
+        "stability": 69.33,
+        "repair": 46.36,
+        "power_imbalance": 6.66,
+        "structural_similarity": 47.04
+      },
+      "stabilizer_index": 2,
+      "activator_index": 1,
+      "member_avg_stability": [
+        68.4,
+        61.3,
+        76.4
+      ],
+      "member_avg_friction": [
+        36.8,
+        47.1,
+        38.1
+      ],
+      "all_pairs": [
+        {
+          "i": 1,
+          "j": 2,
+          "attraction": 73.69,
+          "friction": 48.41,
+          "stability": 69.33,
+          "repair": 46.36,
+          "power_imbalance": 6.66,
+          "structural_similarity": 47.04
+        },
+        {
+          "i": 0,
+          "j": 1,
+          "attraction": 63.75,
+          "friction": 45.75,
+          "stability": 53.29,
+          "repair": 64.78,
+          "power_imbalance": 11.42,
+          "structural_similarity": 36.25
+        },
+        {
+          "i": 0,
+          "j": 2,
+          "attraction": 70.51,
+          "friction": 27.85,
+          "stability": 83.47,
+          "repair": 76.73,
+          "power_imbalance": 18.06,
+          "structural_similarity": 88.23
+        }
+      ]
+    },
+    "created_at": "2026-02-21T18:11:50.119348+00:00"
+  },
+  {
+    "circle_id": "circle_fb32e237bb22",
+    "name": "family",
+    "created_by": "user_cfd9a3b52821",
+    "members": [
+      "user_70a4c566e4ac",
+      "user_726cee89d53d",
+      "user_f1c94a6c43c9",
+      "user_4135be7f152a",
+      "user_cfd9a3b52821"
+    ],
+    "coherence": {
+      "group_coherence": 63.72,
+      "power_imbalance": 13.02,
+      "stability_risk": 59.48,
+      "group_math_version": "1.0.0",
+      "mean_attraction": 62.04,
+      "mean_friction": 42.37,
+      "mean_repair": 65.02,
+      "member_count": 5,
+      "pair_count": 10,
+      "strongest_bond": {
+        "i": 1,
+        "j": 4,
+        "attraction": 55.63,
+        "friction": 18.33,
+        "stability": 83.66,
+        "repair": 70.76,
+        "power_imbalance": 10.17,
+        "structural_similarity": 88.6
+      },
+      "hottest_edge": {
+        "i": 0,
+        "j": 3,
+        "attraction": 63.76,
+        "friction": 66.82,
+        "stability": 47.61,
+        "repair": 59.28,
+        "power_imbalance": 54.06,
+        "structural_similarity": 27.1
+      },
+      "weakest_repair": {
+        "i": 2,
+        "j": 3,
+        "attraction": 61.92,
+        "friction": 52.13,
+        "stability": 54.84,
+        "repair": 47.14,
+        "power_imbalance": 61.02,
+        "structural_similarity": 35.17
+      },
+      "stabilizer_index": 1,
+      "activator_index": 0,
+      "member_avg_stability": [
+        59.7,
+        76.5,
+        68.3,
+        62.4,
+        68.3
+      ],
+      "member_avg_friction": [
+        53.7,
+        32.1,
+        42.7,
+        47.3,
+        36.0
+      ],
+      "all_pairs": [
+        {
+          "i": 2,
+          "j": 3,
+          "attraction": 61.92,
+          "friction": 52.13,
+          "stability": 54.84,
+          "repair": 47.14,
+          "power_imbalance": 61.02,
+          "structural_similarity": 35.17
+        },
+        {
+          "i": 2,
+          "j": 4,
+          "attraction": 65.56,
+          "friction": 40.35,
+          "stability": 62.47,
+          "repair": 47.49,
+          "power_imbalance": 28.17,
+          "structural_similarity": 67.51
+        },
+        {
+          "i": 1,
+          "j": 3,
+          "attraction": 70.07,
+          "friction": 34.43,
+          "stability": 75.12,
+          "repair": 52.6,
+          "power_imbalance": 43.5,
+          "structural_similarity": 54.42
+        },
+        {
+          "i": 0,
+          "j": 3,
+          "attraction": 63.76,
+          "friction": 66.82,
+          "stability": 47.61,
+          "repair": 59.28,
+          "power_imbalance": 54.06,
+          "structural_similarity": 27.1
+        },
+        {
+          "i": 3,
+          "j": 4,
+          "attraction": 83.15,
+          "friction": 35.64,
+          "stability": 71.92,
+          "repair": 60.56,
+          "power_imbalance": 33.49,
+          "structural_similarity": 60.94
+        },
+        {
+          "i": 0,
+          "j": 2,
+          "attraction": 59.61,
+          "friction": 50.49,
+          "stability": 72.52,
+          "repair": 70.05,
+          "power_imbalance": 7.23,
+          "structural_similarity": 51.44
+        },
+        {
+          "i": 1,
+          "j": 4,
+          "attraction": 55.63,
+          "friction": 18.33,
+          "stability": 83.66,
+          "repair": 70.76,
+          "power_imbalance": 10.17,
+          "structural_similarity": 88.6
+        },
+        {
+          "i": 1,
+          "j": 2,
+          "attraction": 70.51,
+          "friction": 27.85,
+          "stability": 83.47,
+          "repair": 76.73,
+          "power_imbalance": 18.06,
+          "structural_similarity": 88.23
+        },
+        {
+          "i": 0,
+          "j": 4,
+          "attraction": 40.59,
+          "friction": 49.78,
+          "stability": 55.07,
+          "repair": 77.43,
+          "power_imbalance": 20.99,
+          "structural_similarity": 59.13
+        },
+        {
+          "i": 0,
+          "j": 1,
+          "attraction": 49.61,
+          "friction": 47.84,
+          "stability": 63.63,
+          "repair": 88.17,
+          "power_imbalance": 10.85,
+          "structural_similarity": 54.96
+        }
+      ]
+    },
+    "created_at": "2026-02-21T18:22:18.293589+00:00"
+  }
+]

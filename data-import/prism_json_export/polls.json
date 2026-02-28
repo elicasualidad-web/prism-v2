@@ -1,0 +1,26 @@
+[
+  {
+    "poll_id": "poll_4e846fd86c29",
+    "thread_id": "thread_67d431dbb081",
+    "question": "TEST_poll_question?",
+    "options": [
+      {
+        "text": "Option A",
+        "votes": [
+          "user_726cee89d53d"
+        ]
+      },
+      {
+        "text": "Option B",
+        "votes": []
+      },
+      {
+        "text": "Option C",
+        "votes": []
+      }
+    ],
+    "deadline": null,
+    "created_by": "user_726cee89d53d",
+    "created_at": "2026-02-21T18:11:50.453434+00:00"
+  }
+]

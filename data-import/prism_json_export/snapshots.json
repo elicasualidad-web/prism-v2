@@ -1,0 +1,369 @@
+[
+  {
+    "snapshot_id": "snap_f09e2f009838",
+    "created_by": "user_726cee89d53d",
+    "user_a": {
+      "display_name": "Ali",
+      "sun_sign": "Taurus",
+      "moon_sign": "Capricorn"
+    },
+    "user_b": {
+      "display_name": "Brian",
+      "sun_sign": "Capricorn",
+      "moon_sign": "Virgo"
+    },
+    "indices": {
+      "attraction": 94.62,
+      "friction": 8.67,
+      "stability": 86.33,
+      "power_imbalance": 3.54,
+      "repair": 94.95,
+      "structural_similarity": 95.11
+    },
+    "match": {
+      "primary_match_type": "Dreamer & Doer",
+      "secondary_match_type": "Handle with Care",
+      "confidence_score": 33.89,
+      "classification_version": "1.0.0"
+    },
+    "match_info": {
+      "tagline": "Complementary force, unified direction",
+      "description": "Aligned solar force creates shared purpose. Stability enables effective collaboration.",
+      "color": "butter"
+    },
+    "explanations": {
+      "reasons": [
+        "Similar planetary force distributions create natural understanding.",
+        "Moon, Mercury, and Jupiter alignment enables effective conflict resolution.",
+        "Match confidence of 34% based on threshold evaluation."
+      ],
+      "primary_risk": "No significant structural risk detected at this threshold level.",
+      "next_move": "Share perspectives on areas of divergence to expand mutual understanding."
+    },
+    "compatibility_math_version": "1.0.0",
+    "classification_version": "1.0.0",
+    "created_at": "2026-02-21T01:52:31.015871+00:00",
+    "immutable": true
+  },
+  {
+    "snapshot_id": "snap_39fcbe36f277",
+    "created_by": "user_726cee89d53d",
+    "user_a": {
+      "display_name": "Ali",
+      "sun_sign": "Taurus",
+      "moon_sign": "Capricorn"
+    },
+    "user_b": {
+      "display_name": "Heliana",
+      "sun_sign": "Pisces",
+      "moon_sign": "Virgo"
+    },
+    "indices": {
+      "attraction": 89.85,
+      "friction": 6.38,
+      "stability": 95.72,
+      "power_imbalance": 7.0,
+      "repair": 91.07,
+      "structural_similarity": 96.18
+    },
+    "match": {
+      "primary_match_type": "Dreamer & Doer",
+      "secondary_match_type": "Handle with Care",
+      "confidence_score": 36.86,
+      "classification_version": "1.0.0"
+    },
+    "match_info": {
+      "tagline": "Complementary force, unified direction",
+      "description": "Aligned solar force creates shared purpose. Stability enables effective collaboration.",
+      "color": "butter"
+    },
+    "explanations": {
+      "reasons": [
+        "Similar planetary force distributions create natural understanding.",
+        "Saturn balance and structural similarity create a steady foundation.",
+        "Match confidence of 37% based on threshold evaluation."
+      ],
+      "primary_risk": "No significant structural risk detected at this threshold level.",
+      "next_move": "Share perspectives on areas of divergence to expand mutual understanding."
+    },
+    "compatibility_math_version": "1.0.0",
+    "classification_version": "1.0.0",
+    "created_at": "2026-02-21T04:09:00.838688+00:00",
+    "immutable": true
+  },
+  {
+    "snapshot_id": "snap_26be7c1c0aaf",
+    "created_by": "user_726cee89d53d",
+    "user_a": {
+      "display_name": "Ali",
+      "sun_sign": "Taurus",
+      "moon_sign": "Capricorn"
+    },
+    "user_b": {
+      "display_name": "Heliana",
+      "sun_sign": "Pisces",
+      "moon_sign": "Virgo"
+    },
+    "indices": {
+      "attraction": 89.85,
+      "friction": 6.38,
+      "stability": 95.72,
+      "power_imbalance": 7.0,
+      "repair": 91.07,
+      "structural_similarity": 96.18
+    },
+    "match": {
+      "primary_match_type": "Dreamer & Doer",
+      "secondary_match_type": "Handle with Care",
+      "confidence_score": 36.86,
+      "classification_version": "1.0.0"
+    },
+    "match_info": {
+      "tagline": "Complementary force, unified direction",
+      "description": "Aligned solar force creates shared purpose. Stability enables effective collaboration.",
+      "color": "butter"
+    },
+    "explanations": {
+      "reasons": [
+        "Similar planetary force distributions create natural understanding.",
+        "Saturn balance and structural similarity create a steady foundation.",
+        "Match confidence of 37% based on threshold evaluation."
+      ],
+      "primary_risk": "No significant structural risk detected at this threshold level.",
+      "next_move": "Share perspectives on areas of divergence to expand mutual understanding."
+    },
+    "compatibility_math_version": "1.0.0",
+    "classification_version": "1.0.0",
+    "created_at": "2026-02-21T04:22:08.932535+00:00",
+    "immutable": true
+  },
+  {
+    "snapshot_id": "snap_315432537be2",
+    "created_by": "user_726cee89d53d",
+    "user_a": {
+      "display_name": "Ali",
+      "sun_sign": "Taurus",
+      "moon_sign": "Capricorn"
+    },
+    "user_b": {
+      "display_name": "Heliana",
+      "sun_sign": "Pisces",
+      "moon_sign": "Virgo"
+    },
+    "indices": {
+      "attraction": 89.85,
+      "friction": 6.38,
+      "stability": 95.72,
+      "power_imbalance": 7.0,
+      "repair": 91.07,
+      "structural_similarity": 96.18
+    },
+    "match": {
+      "primary_match_type": "Dreamer & Doer",
+      "secondary_match_type": "Handle with Care",
+      "confidence_score": 36.86,
+      "classification_version": "1.0.0"
+    },
+    "match_info": {
+      "tagline": "Complementary force, unified direction",
+      "description": "Aligned solar force creates shared purpose. Stability enables effective collaboration.",
+      "color": "butter"
+    },
+    "explanations": {
+      "reasons": [
+        "Similar planetary force distributions create natural understanding.",
+        "Saturn balance and structural similarity create a steady foundation.",
+        "Match confidence of 37% based on threshold evaluation."
+      ],
+      "primary_risk": "No significant structural risk detected at this threshold level.",
+      "next_move": "Share perspectives on areas of divergence to expand mutual understanding."
+    },
+    "compatibility_math_version": "1.0.0",
+    "classification_version": "1.0.0",
+    "created_at": "2026-02-21T04:22:10.125238+00:00",
+    "immutable": true
+  },
+  {
+    "snapshot_id": "snap_7920cf9fd659",
+    "created_by": "user_726cee89d53d",
+    "user_a": {
+      "display_name": "Ali",
+      "sun_sign": "Taurus",
+      "moon_sign": "Capricorn"
+    },
+    "user_b": {
+      "display_name": "Heliana",
+      "sun_sign": "Pisces",
+      "moon_sign": "Virgo"
+    },
+    "indices": {
+      "attraction": 89.85,
+      "friction": 6.38,
+      "stability": 95.72,
+      "power_imbalance": 7.0,
+      "repair": 91.07,
+      "structural_similarity": 96.18
+    },
+    "match": {
+      "primary_match_type": "Dreamer & Doer",
+      "secondary_match_type": "Handle with Care",
+      "confidence_score": 36.86,
+      "classification_version": "1.0.0"
+    },
+    "match_info": {
+      "tagline": "Complementary force, unified direction",
+      "description": "Aligned solar force creates shared purpose. Stability enables effective collaboration.",
+      "color": "butter"
+    },
+    "explanations": {
+      "reasons": [
+        "Similar planetary force distributions create natural understanding.",
+        "Saturn balance and structural similarity create a steady foundation.",
+        "Match confidence of 37% based on threshold evaluation."
+      ],
+      "primary_risk": "No significant structural risk detected at this threshold level.",
+      "next_move": "Share perspectives on areas of divergence to expand mutual understanding."
+    },
+    "compatibility_math_version": "1.0.0",
+    "classification_version": "1.0.0",
+    "created_at": "2026-02-21T04:22:10.920836+00:00",
+    "immutable": true
+  },
+  {
+    "snapshot_id": "snap_f98f3d53065a",
+    "created_by": "user_726cee89d53d",
+    "user_a": {
+      "display_name": "Ali",
+      "sun_sign": "Taurus",
+      "moon_sign": "Capricorn"
+    },
+    "user_b": {
+      "display_name": "Heliana",
+      "sun_sign": "Pisces",
+      "moon_sign": "Virgo"
+    },
+    "indices": {
+      "attraction": 89.85,
+      "friction": 6.38,
+      "stability": 95.72,
+      "power_imbalance": 7.0,
+      "repair": 91.07,
+      "structural_similarity": 96.18
+    },
+    "match": {
+      "primary_match_type": "Dreamer & Doer",
+      "secondary_match_type": "Handle with Care",
+      "confidence_score": 36.86,
+      "classification_version": "1.0.0"
+    },
+    "match_info": {
+      "tagline": "Complementary force, unified direction",
+      "description": "Aligned solar force creates shared purpose. Stability enables effective collaboration.",
+      "color": "butter"
+    },
+    "explanations": {
+      "reasons": [
+        "Similar planetary force distributions create natural understanding.",
+        "Saturn balance and structural similarity create a steady foundation.",
+        "Match confidence of 37% based on threshold evaluation."
+      ],
+      "primary_risk": "No significant structural risk detected at this threshold level.",
+      "next_move": "Share perspectives on areas of divergence to expand mutual understanding."
+    },
+    "compatibility_math_version": "1.0.0",
+    "classification_version": "1.0.0",
+    "created_at": "2026-02-21T04:22:11.129478+00:00",
+    "immutable": true
+  },
+  {
+    "snapshot_id": "snap_b1cc77186a4a",
+    "created_by": "user_726cee89d53d",
+    "user_a": {
+      "display_name": "Ali",
+      "sun_sign": "Taurus",
+      "moon_sign": "Capricorn"
+    },
+    "user_b": {
+      "display_name": "Heliana",
+      "sun_sign": "Pisces",
+      "moon_sign": "Virgo"
+    },
+    "indices": {
+      "attraction": 89.85,
+      "friction": 6.38,
+      "stability": 95.72,
+      "power_imbalance": 7.0,
+      "repair": 91.07,
+      "structural_similarity": 96.18
+    },
+    "match": {
+      "primary_match_type": "Dreamer & Doer",
+      "secondary_match_type": "Handle with Care",
+      "confidence_score": 36.86,
+      "classification_version": "1.0.0"
+    },
+    "match_info": {
+      "tagline": "Complementary force, unified direction",
+      "description": "Aligned solar force creates shared purpose. Stability enables effective collaboration.",
+      "color": "butter"
+    },
+    "explanations": {
+      "reasons": [
+        "Similar planetary force distributions create natural understanding.",
+        "Saturn balance and structural similarity create a steady foundation.",
+        "Match confidence of 37% based on threshold evaluation."
+      ],
+      "primary_risk": "No significant structural risk detected at this threshold level.",
+      "next_move": "Share perspectives on areas of divergence to expand mutual understanding."
+    },
+    "compatibility_math_version": "1.0.0",
+    "classification_version": "1.0.0",
+    "created_at": "2026-02-21T04:22:11.391337+00:00",
+    "immutable": true
+  },
+  {
+    "snapshot_id": "snap_74a7421afc6b",
+    "created_by": "user_726cee89d53d",
+    "user_a": {
+      "display_name": "Ali",
+      "sun_sign": "Taurus",
+      "moon_sign": "Capricorn"
+    },
+    "user_b": {
+      "display_name": "Shakira",
+      "sun_sign": "Capricorn",
+      "moon_sign": "Cancer"
+    },
+    "indices": {
+      "attraction": 77.05,
+      "friction": 19.68,
+      "stability": 83.52,
+      "power_imbalance": 15.89,
+      "repair": 79.26,
+      "structural_similarity": 80.9
+    },
+    "match": {
+      "primary_match_type": "Handle with Care",
+      "secondary_match_type": "Dreamer & Doer",
+      "confidence_score": 20.04,
+      "classification_version": "1.1.0"
+    },
+    "match_info": {
+      "tagline": "Beautiful \u2014 if you're honest with it.",
+      "description": "Handle with Care pairs feel light and kind. But harmony without honesty becomes fragile. Speak early. The foundation supports it.",
+      "color": "dusty_rose"
+    },
+    "explanations": {
+      "reasons": [
+        "At its core, this connection is stable. When friction appears, the tendency is to find a way back.",
+        "Similar internal wiring reduces the need for constant translation between you."
+      ],
+      "primary_risk": "No immediate fault line. The foundation is solid. Attention keeps it strong.",
+      "next_move": "Name the direction. It strengthens everything else."
+    },
+    "compatibility_math_version": "1.1.0",
+    "classification_version": "1.1.0",
+    "created_at": "2026-02-21T13:43:22.691955+00:00",
+    "immutable": true
+  }
+]

@@ -1,0 +1,730 @@
+[
+  {
+    "user_id": "test-user-1771633249",
+    "collaboration_index": 60.1,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 60.31,
+    "intimacy_index": 48.4,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_726cee89d53d",
+    "collaboration_index": 42.77,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 56.97,
+    "intimacy_index": 55.21,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_04b1978c512c",
+    "collaboration_index": 51.45,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 50.06,
+    "intimacy_index": 51.78,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_0a3a4ab211ba",
+    "collaboration_index": 45.8,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 33.58,
+    "intimacy_index": 41.38,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_3877de5dc4cd",
+    "collaboration_index": 56.93,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 33.07,
+    "intimacy_index": 21.67,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_39c58e4f92e9",
+    "collaboration_index": 48.62,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 54.94,
+    "intimacy_index": 44.9,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_b4b480648d51",
+    "collaboration_index": 58.0,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 57.03,
+    "intimacy_index": 53.72,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_fdf4c3bc447f",
+    "collaboration_index": 50.33,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 41.03,
+    "intimacy_index": 47.04,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_61584f619b88",
+    "collaboration_index": 54.8,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 50.31,
+    "intimacy_index": 51.35,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_2890c8eaf558",
+    "collaboration_index": 42.51,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 51.25,
+    "intimacy_index": 56.61,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_6266d9f78913",
+    "collaboration_index": 44.69,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 30.86,
+    "intimacy_index": 21.77,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_ee8c28f7f23b",
+    "collaboration_index": 58.81,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 32.52,
+    "intimacy_index": 34.58,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_d4060a42d038",
+    "collaboration_index": 36.75,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 41.14,
+    "intimacy_index": 53.13,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_d17abd4a34a5",
+    "collaboration_index": 40.7,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 57.58,
+    "intimacy_index": 39.77,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_d63a46241b06",
+    "collaboration_index": 56.05,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 55.6,
+    "intimacy_index": 49.76,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_da1f8817c179",
+    "collaboration_index": 49.48,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 43.23,
+    "intimacy_index": 46.04,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_66a79e5285aa",
+    "collaboration_index": 54.28,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 48.41,
+    "intimacy_index": 55.69,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_772a640772a8",
+    "collaboration_index": 48.33,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 43.74,
+    "intimacy_index": 51.11,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_c7588b9cfd7a",
+    "collaboration_index": 47.55,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 68.63,
+    "intimacy_index": 63.84,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_bd3b46482f36",
+    "collaboration_index": 33.91,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 36.23,
+    "intimacy_index": 48.52,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_fa5d3dff2c22",
+    "collaboration_index": 32.39,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 40.11,
+    "intimacy_index": 45.69,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_5813f470fb3a",
+    "collaboration_index": 33.97,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 46.95,
+    "intimacy_index": 51.59,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_9c52fd6f2fab",
+    "collaboration_index": 44.93,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 63.56,
+    "intimacy_index": 66.3,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_1a9cae7e67dc",
+    "collaboration_index": 35.19,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 57.45,
+    "intimacy_index": 62.75,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_96e04433bd65",
+    "collaboration_index": 50.57,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 57.47,
+    "intimacy_index": 46.41,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_8b8b69e26bfb",
+    "collaboration_index": 57.97,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 54.35,
+    "intimacy_index": 54.26,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_8981e5f57bbd",
+    "collaboration_index": 55.75,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 37.88,
+    "intimacy_index": 49.4,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_e9dbf1f5d246",
+    "collaboration_index": 54.41,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 48.89,
+    "intimacy_index": 40.19,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_b02bb27974e5",
+    "collaboration_index": 47.99,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 45.6,
+    "intimacy_index": 52.68,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_ebe975f94e9c",
+    "collaboration_index": 45.3,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 34.89,
+    "intimacy_index": 47.15,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_778a71fcdfe9",
+    "collaboration_index": 45.07,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 43.48,
+    "intimacy_index": 43.57,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_d64f61a75485",
+    "collaboration_index": 42.09,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 40.32,
+    "intimacy_index": 34.87,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_92cf5ae801ca",
+    "collaboration_index": 57.29,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 70.77,
+    "intimacy_index": 52.5,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_46000c04624f",
+    "collaboration_index": 54.93,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 66.46,
+    "intimacy_index": 49.68,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_b6430e3ad92c",
+    "collaboration_index": 50.24,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 45.04,
+    "intimacy_index": 49.81,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_c516a5720e99",
+    "collaboration_index": 39.97,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 53.78,
+    "intimacy_index": 51.92,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_d407c385c021",
+    "collaboration_index": 34.95,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 28.11,
+    "intimacy_index": 45.52,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_af52fddbf8b5",
+    "collaboration_index": 57.21,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 56.83,
+    "intimacy_index": 53.11,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_80c43ac97d20",
+    "collaboration_index": 40.84,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 43.09,
+    "intimacy_index": 59.89,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_c709fc481319",
+    "collaboration_index": 51.23,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 63.25,
+    "intimacy_index": 55.83,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_b233bcd8bade",
+    "collaboration_index": 57.65,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 53.98,
+    "intimacy_index": 58.14,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_b25b38a7d43d",
+    "collaboration_index": 68.05,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 52.63,
+    "intimacy_index": 61.59,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_2faf8b6a180f",
+    "collaboration_index": 34.4,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 42.83,
+    "intimacy_index": 45.0,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_a6e952c9b770",
+    "collaboration_index": 49.44,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 67.55,
+    "intimacy_index": 71.83,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_347492f52628",
+    "collaboration_index": 40.2,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 54.73,
+    "intimacy_index": 55.66,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_cac6eaf09531",
+    "collaboration_index": 46.42,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 35.75,
+    "intimacy_index": 40.29,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_f38cdf10a922",
+    "collaboration_index": 39.88,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 40.53,
+    "intimacy_index": 48.53,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_db21d90b25d4",
+    "collaboration_index": 53.83,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 44.06,
+    "intimacy_index": 48.22,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_09b96fc80536",
+    "collaboration_index": 47.35,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 60.73,
+    "intimacy_index": 61.84,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_7b31e9b8d9b4",
+    "collaboration_index": 60.74,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 56.68,
+    "intimacy_index": 49.27,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_263bf95fe5c1",
+    "collaboration_index": 65.23,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 60.27,
+    "intimacy_index": 59.04,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_dc42545f996e",
+    "collaboration_index": 61.29,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 52.05,
+    "intimacy_index": 48.4,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_5762a7707356",
+    "collaboration_index": 58.87,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 41.58,
+    "intimacy_index": 53.09,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_0e7cf4d5bff4",
+    "collaboration_index": 39.92,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 48.9,
+    "intimacy_index": 42.13,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_a66ca10bf198",
+    "collaboration_index": 52.61,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 53.08,
+    "intimacy_index": 49.18,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_e3d330de1129",
+    "collaboration_index": 46.02,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 45.97,
+    "intimacy_index": 57.92,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_0aa2192ccf3b",
+    "collaboration_index": 56.22,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 62.19,
+    "intimacy_index": 47.23,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_34f4e5d31ede",
+    "collaboration_index": 42.06,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 37.95,
+    "intimacy_index": 44.28,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_44fd6db151df",
+    "collaboration_index": 51.23,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 47.49,
+    "intimacy_index": 49.56,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_c29c5f9c8988",
+    "collaboration_index": 56.66,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 59.35,
+    "intimacy_index": 55.91,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_25fd2bdbbd14",
+    "collaboration_index": 35.71,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 47.47,
+    "intimacy_index": 50.89,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_059f82e0a685",
+    "collaboration_index": 48.18,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 52.56,
+    "intimacy_index": 52.03,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_d9d52990735b",
+    "collaboration_index": 46.11,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 51.91,
+    "intimacy_index": 55.95,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_ea509f9c55c5",
+    "collaboration_index": 45.59,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 38.38,
+    "intimacy_index": 45.77,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_0cb9504b4979",
+    "collaboration_index": 50.31,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 52.84,
+    "intimacy_index": 47.75,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_79fd18c8de5a",
+    "collaboration_index": 44.75,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 49.7,
+    "intimacy_index": 37.62,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_67e9eaa7fa9c",
+    "collaboration_index": 50.48,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 58.88,
+    "intimacy_index": 52.67,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_cb4872622040",
+    "collaboration_index": 52.48,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 55.56,
+    "intimacy_index": 56.13,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_0497da94da46",
+    "collaboration_index": 53.2,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 44.29,
+    "intimacy_index": 54.37,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_3ec96a907292",
+    "collaboration_index": 47.68,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 47.09,
+    "intimacy_index": 54.1,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_051b04f5baf7",
+    "collaboration_index": 60.42,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 69.88,
+    "intimacy_index": 60.5,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_56f8d243a9fc",
+    "collaboration_index": 56.76,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 35.31,
+    "intimacy_index": 47.29,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_e6687b17a2ab",
+    "collaboration_index": 51.93,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 33.58,
+    "intimacy_index": 26.82,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_bc48d80941f9",
+    "collaboration_index": 64.74,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 41.55,
+    "intimacy_index": 30.89,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_51f373f73d22",
+    "collaboration_index": 49.85,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 48.45,
+    "intimacy_index": 38.93,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_682f30bc28ae",
+    "collaboration_index": 36.0,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 49.63,
+    "intimacy_index": 57.15,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_dd1e011e9cc5",
+    "collaboration_index": 56.84,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 53.39,
+    "intimacy_index": 54.98,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_ee2a2cdc94b2",
+    "collaboration_index": 54.31,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 43.07,
+    "intimacy_index": 54.19,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_5b0fc4becedc",
+    "collaboration_index": 57.64,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 48.78,
+    "intimacy_index": 33.23,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_663acd06de10",
+    "collaboration_index": 73.51,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 63.83,
+    "intimacy_index": 44.29,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_e0a17ba2519a",
+    "collaboration_index": 65.85,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 66.05,
+    "intimacy_index": 45.55,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_ae50350e938d",
+    "collaboration_index": 22.91,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 24.95,
+    "intimacy_index": 36.17,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_ab49aa163392",
+    "collaboration_index": 36.15,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 56.23,
+    "intimacy_index": 68.4,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_8417c4d82c33",
+    "collaboration_index": 46.1,
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "friendship_index": 44.84,
+    "intimacy_index": 43.72,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_cfd9a3b52821",
+    "collaboration_index": 47.67,
+    "computed_at": "2026-02-25T14:42:45.429169+00:00",
+    "friendship_index": 45.44,
+    "intimacy_index": 46.25,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_2787e7dc4d14",
+    "intimacy_index": 55.03,
+    "friendship_index": 45.24,
+    "collaboration_index": 43.79,
+    "pillar_math_version": "1.0.0",
+    "computed_at": "2026-02-22T16:45:24.855826+00:00"
+  },
+  {
+    "user_id": "user_7b1b55d8eebf",
+    "intimacy_index": 51.78,
+    "friendship_index": 50.06,
+    "collaboration_index": 51.45,
+    "pillar_math_version": "1.0.0",
+    "computed_at": "2026-02-22T16:45:24.855826+00:00"
+  },
+  {
+    "user_id": "user_b7bbea39a13c",
+    "collaboration_index": 59.74,
+    "computed_at": "2026-02-25T15:08:42.510890+00:00",
+    "friendship_index": 40.94,
+    "intimacy_index": 47.59,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_010727f9eb65",
+    "collaboration_index": 40.77,
+    "computed_at": "2026-02-23T13:29:20.872335+00:00",
+    "friendship_index": 33.37,
+    "intimacy_index": 36.43,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_ab9ee8c130d5",
+    "collaboration_index": 43.33,
+    "computed_at": "2026-02-23T23:43:38.426051+00:00",
+    "friendship_index": 45.58,
+    "intimacy_index": 51.07,
+    "pillar_math_version": "1.0.0"
+  },
+  {
+    "user_id": "user_9f96ef7af0b2",
+    "collaboration_index": 51.13,
+    "computed_at": "2026-02-24T02:43:03.551474+00:00",
+    "friendship_index": 29.74,
+    "intimacy_index": 41.5,
+    "pillar_math_version": "1.0.0"
+  }
+]

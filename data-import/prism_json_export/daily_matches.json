@@ -1,0 +1,692 @@
+[
+  {
+    "user_id": "user_726cee89d53d",
+    "date": "2026-02-21",
+    "picks": [
+      {
+        "user_id": "user_f1c94a6c43c9",
+        "display_name": "Akil",
+        "city": "Damascus",
+        "match_type": "Steady Heat",
+        "match_color": "#F6E6A8",
+        "tagline": "The pull is real \u2014 and so is the ground beneath it.",
+        "score": 76.9,
+        "is_celebrity": false
+      },
+      {
+        "user_id": "user_add593cc42c5",
+        "display_name": "Anderson Souza",
+        "city": "sao paulo",
+        "match_type": "Built Over Time",
+        "match_color": "#F6C8A8",
+        "tagline": "Not loud at the start \u2014 but still standing in year five.",
+        "score": 71.4,
+        "is_celebrity": false
+      },
+      {
+        "user_id": "user_0672ce0dfc61",
+        "display_name": "Andersson",
+        "city": "S\u00e3o Paulo",
+        "match_type": "Built Over Time",
+        "match_color": "#F6C8A8",
+        "tagline": "Not loud at the start \u2014 but still standing in year five.",
+        "score": 81.8,
+        "is_celebrity": false
+      },
+      {
+        "user_id": "user_9c52fd6f2fab",
+        "display_name": "Rihanna",
+        "city": "Saint Michael",
+        "match_type": "Steady Heat",
+        "match_color": "#F6E6A8",
+        "tagline": "The pull is real \u2014 and so is the ground beneath it.",
+        "score": 80.9,
+        "is_celebrity": true
+      }
+    ]
+  },
+  {
+    "user_id": "user_add593cc42c5",
+    "date": "2026-02-21",
+    "picks": [
+      {
+        "user_id": "user_53740f0839a9",
+        "display_name": "Rekar",
+        "city": "Koy Sanjaq",
+        "match_type": "We Grow Each Other",
+        "match_color": "#E2B6D5",
+        "tagline": "Uncomfortable \u2014 in a way that makes you better.",
+        "score": 73.2,
+        "is_celebrity": false
+      },
+      {
+        "user_id": "user_0672ce0dfc61",
+        "display_name": "Andersson",
+        "city": "S\u00e3o Paulo",
+        "match_type": "Same Rhythm",
+        "match_color": "#BFD8C1",
+        "tagline": "You move through the world in similar ways.",
+        "score": 79.4,
+        "is_celebrity": false
+      },
+      {
+        "user_id": "user_b02bb27974e5",
+        "display_name": "Dwayne Johnson",
+        "city": "Hayward",
+        "match_type": "Built Over Time",
+        "match_color": "#F6C8A8",
+        "tagline": "Not loud at the start \u2014 but still standing in year five.",
+        "score": 79.3,
+        "is_celebrity": true
+      },
+      {
+        "user_id": "user_ac0cb813ddd8",
+        "display_name": "Janpetter",
+        "city": "Skjetten",
+        "match_type": "Same Rhythm",
+        "match_color": "#BFD8C1",
+        "tagline": "You move through the world in similar ways.",
+        "score": 71.6,
+        "is_celebrity": false
+      }
+    ]
+  },
+  {
+    "user_id": "user_cfd9a3b52821",
+    "date": "2026-02-21",
+    "picks": [
+      {
+        "user_id": "user_2890c8eaf558",
+        "display_name": "Angelina Jolie",
+        "city": "Los Angeles",
+        "match_type": "Steady Heat",
+        "match_color": "#F6E6A8",
+        "tagline": "The pull is real \u2014 and so is the ground beneath it.",
+        "score": 82.9,
+        "is_celebrity": true
+      },
+      {
+        "user_id": "user_d9c9023935cd",
+        "display_name": "Angelo",
+        "city": "Stockholm",
+        "match_type": "Built Over Time",
+        "match_color": "#F6C8A8",
+        "tagline": "Not loud at the start \u2014 but still standing in year five.",
+        "score": 82.7,
+        "is_celebrity": false
+      },
+      {
+        "user_id": "user_0672ce0dfc61",
+        "display_name": "Andersson",
+        "city": "S\u00e3o Paulo",
+        "match_type": "Built Over Time",
+        "match_color": "#F6C8A8",
+        "tagline": "Not loud at the start \u2014 but still standing in year five.",
+        "score": 78.2,
+        "is_celebrity": false
+      },
+      {
+        "user_id": "user_add593cc42c5",
+        "display_name": "Anderson Souza",
+        "city": "sao paulo",
+        "match_type": "Built Over Time",
+        "match_color": "#F6C8A8",
+        "tagline": "Not loud at the start \u2014 but still standing in year five.",
+        "score": 75.9,
+        "is_celebrity": false
+      }
+    ]
+  },
+  {
+    "user_id": "user_cfd9a3b52821",
+    "date": "2026-02-22",
+    "picks": [
+      {
+        "user_id": "user_726cee89d53d",
+        "display_name": "Ali",
+        "city": "Beirut",
+        "match_type": "Same Rhythm",
+        "match_color": "#BFD8C1",
+        "tagline": "You move through the world in similar ways.",
+        "score": 86.9,
+        "is_celebrity": false
+      },
+      {
+        "user_id": "user_9c52fd6f2fab",
+        "display_name": "Rihanna",
+        "city": "Saint Michael",
+        "match_type": "Steady Heat",
+        "match_color": "#F6E6A8",
+        "tagline": "The pull is real \u2014 and so is the ground beneath it.",
+        "score": 80.9,
+        "is_celebrity": true
+      },
+      {
+        "user_id": "user_0672ce0dfc61",
+        "display_name": "Andersson",
+        "city": "S\u00e3o Paulo",
+        "match_type": "Built Over Time",
+        "match_color": "#F6C8A8",
+        "tagline": "Not loud at the start \u2014 but still standing in year five.",
+        "score": 81.8,
+        "is_celebrity": false
+      },
+      {
+        "user_id": "user_add593cc42c5",
+        "display_name": "Anderson Souza",
+        "city": "sao paulo",
+        "match_type": "Built Over Time",
+        "match_color": "#F6C8A8",
+        "tagline": "Not loud at the start \u2014 but still standing in year five.",
+        "score": 81.8,
+        "is_celebrity": false
+      }
+    ]
+  },
+  {
+    "user_id": "user_add593cc42c5",
+    "date": "2026-02-22",
+    "picks": [
+      {
+        "user_id": "user_cfd9a3b52821",
+        "display_name": "Eli Freeman",
+        "city": "Beirut",
+        "match_type": "Built Over Time",
+        "match_color": "#F6C8A8",
+        "tagline": "Not loud at the start \u2014 but still standing in year five.",
+        "score": 81.8,
+        "is_celebrity": false
+      },
+      {
+        "user_id": "user_0672ce0dfc61",
+        "display_name": "Andersson",
+        "city": "S\u00e3o Paulo",
+        "match_type": "Steady Heat",
+        "match_color": "#F6E6A8",
+        "tagline": "The pull is real \u2014 and so is the ground beneath it.",
+        "score": 89.4,
+        "is_celebrity": false
+      },
+      {
+        "user_id": "user_c516a5720e99",
+        "display_name": "Johnny Depp",
+        "city": "Owensboro",
+        "match_type": "Steady Heat",
+        "match_color": "#F6E6A8",
+        "tagline": "The pull is real \u2014 and so is the ground beneath it.",
+        "score": 78.5,
+        "is_celebrity": true
+      },
+      {
+        "user_id": "user_726cee89d53d",
+        "display_name": "Ali",
+        "city": "Beirut",
+        "match_type": "Built Over Time",
+        "match_color": "#F6C8A8",
+        "tagline": "Not loud at the start \u2014 but still standing in year five.",
+        "score": 81.8,
+        "is_celebrity": false
+      }
+    ]
+  },
+  {
+    "user_id": "user_726cee89d53d",
+    "date": "2026-02-22",
+    "picks": [
+      {
+        "user_id": "user_add593cc42c5",
+        "display_name": "Anderson Souza",
+        "city": "sao paulo",
+        "match_type": "Built Over Time",
+        "match_color": "#F6C8A8",
+        "tagline": "Not loud at the start \u2014 but still standing in year five.",
+        "score": 81.8,
+        "is_celebrity": false
+      },
+      {
+        "user_id": "user_9c52fd6f2fab",
+        "display_name": "Rihanna",
+        "city": "Saint Michael",
+        "match_type": "Steady Heat",
+        "match_color": "#F6E6A8",
+        "tagline": "The pull is real \u2014 and so is the ground beneath it.",
+        "score": 80.9,
+        "is_celebrity": true
+      },
+      {
+        "user_id": "user_0672ce0dfc61",
+        "display_name": "Andersson",
+        "city": "S\u00e3o Paulo",
+        "match_type": "Built Over Time",
+        "match_color": "#F6C8A8",
+        "tagline": "Not loud at the start \u2014 but still standing in year five.",
+        "score": 81.8,
+        "is_celebrity": false
+      },
+      {
+        "user_id": "user_cfd9a3b52821",
+        "display_name": "Eli Freeman",
+        "city": "Beirut",
+        "match_type": "Same Rhythm",
+        "match_color": "#BFD8C1",
+        "tagline": "You move through the world in similar ways.",
+        "score": 86.9,
+        "is_celebrity": false
+      }
+    ]
+  },
+  {
+    "user_id": "user_849f9957cf24",
+    "date": "2026-02-22",
+    "picks": [
+      {
+        "user_id": "user_04b1978c512c",
+        "display_name": "Brian",
+        "city": "San Felipe",
+        "match_type": "Steady Heat",
+        "match_color": "#F6E6A8",
+        "tagline": "The pull is real \u2014 and so is the ground beneath it.",
+        "score": 94.1,
+        "is_celebrity": false
+      },
+      {
+        "user_id": "test-user-1771633249",
+        "display_name": "Test User",
+        "city": "New York",
+        "match_type": "Dreamer & Doer",
+        "match_color": "#E0D9A8",
+        "tagline": "You move toward the same future \u2014 in different ways.",
+        "score": 69.4,
+        "is_celebrity": false
+      },
+      {
+        "user_id": "user_68bda1eb04b3",
+        "display_name": "Kinky",
+        "city": "La Plata",
+        "match_type": "Steady Heat",
+        "match_color": "#F6E6A8",
+        "tagline": "The pull is real \u2014 and so is the ground beneath it.",
+        "score": 83.0,
+        "is_celebrity": false
+      },
+      {
+        "user_id": "user_7b31e9b8d9b4",
+        "display_name": "Bad Bunny",
+        "city": "San Juan",
+        "match_type": "Steady Heat",
+        "match_color": "#F6E6A8",
+        "tagline": "The pull is real \u2014 and so is the ground beneath it.",
+        "score": 80.0,
+        "is_celebrity": true
+      }
+    ]
+  },
+  {
+    "user_id": "test-user-1771633249",
+    "date": "2026-02-22",
+    "picks": [
+      {
+        "user_id": "user_04b1978c512c",
+        "display_name": "Brian",
+        "city": "San Felipe",
+        "match_type": "Dreamer & Doer",
+        "match_color": "#E0D9A8",
+        "tagline": "You move toward the same future \u2014 in different ways.",
+        "score": 69.4,
+        "is_celebrity": false
+      },
+      {
+        "user_id": "user_e0a17ba2519a",
+        "display_name": "Dalai Lama",
+        "city": "Taktser",
+        "match_type": "Steady Heat",
+        "match_color": "#F6E6A8",
+        "tagline": "The pull is real \u2014 and so is the ground beneath it.",
+        "score": 84.8,
+        "is_celebrity": true
+      },
+      {
+        "user_id": "user_f1c94a6c43c9",
+        "display_name": "Akil",
+        "city": "Damascus",
+        "match_type": "Steady Heat",
+        "match_color": "#F6E6A8",
+        "tagline": "The pull is real \u2014 and so is the ground beneath it.",
+        "score": 73.8,
+        "is_celebrity": false
+      },
+      {
+        "user_id": "user_fd3e580d7033",
+        "display_name": "Sonia",
+        "city": "Voronezh",
+        "match_type": "Steady Heat",
+        "match_color": "#F6E6A8",
+        "tagline": "The pull is real \u2014 and so is the ground beneath it.",
+        "score": 69.7,
+        "is_celebrity": false
+      }
+    ]
+  },
+  {
+    "user_id": "user_cfd9a3b52821",
+    "date": "2026-02-23",
+    "picks": [
+      {
+        "user_id": "user_2787e7dc4d14",
+        "display_name": "Anderson Souza",
+        "city": "sao paulo",
+        "match_type": "Built Over Time",
+        "match_color": "#F6C8A8",
+        "tagline": "Not loud at the start \u2014 but still standing in year five.",
+        "score": 81.8,
+        "is_celebrity": false
+      },
+      {
+        "user_id": "user_9c52fd6f2fab",
+        "display_name": "Rihanna",
+        "city": "Saint Michael",
+        "match_type": "Steady Heat",
+        "match_color": "#F6E6A8",
+        "tagline": "The pull is real \u2014 and so is the ground beneath it.",
+        "score": 80.9,
+        "is_celebrity": true
+      },
+      {
+        "user_id": "test-user-1771633249",
+        "display_name": "Test User",
+        "city": "New York",
+        "match_type": "Curious Together",
+        "match_color": "#F6E6A8",
+        "tagline": "You don't fully get each other \u2014 and that's the draw.",
+        "score": 67.7,
+        "is_celebrity": false
+      },
+      {
+        "user_id": "user_726cee89d53d",
+        "display_name": "Ali",
+        "city": "Beirut",
+        "match_type": "Same Rhythm",
+        "match_color": "#BFD8C1",
+        "tagline": "You move through the world in similar ways.",
+        "score": 86.9,
+        "is_celebrity": false
+      }
+    ]
+  },
+  {
+    "user_id": "user_726cee89d53d",
+    "date": "2026-02-23",
+    "picks": [
+      {
+        "user_id": "user_9c52fd6f2fab",
+        "display_name": "Rihanna",
+        "city": "Saint Michael",
+        "match_type": "Steady Heat",
+        "match_color": "#F6E6A8",
+        "tagline": "The pull is real \u2014 and so is the ground beneath it.",
+        "score": 80.9,
+        "is_celebrity": true
+      },
+      {
+        "user_id": "test-user-1771633249",
+        "display_name": "Test User",
+        "city": "New York",
+        "match_type": "Curious Together",
+        "match_color": "#F6E6A8",
+        "tagline": "You don't fully get each other \u2014 and that's the draw.",
+        "score": 67.7,
+        "is_celebrity": false
+      },
+      {
+        "user_id": "user_cfd9a3b52821",
+        "display_name": "Eli Freeman",
+        "city": "Beirut",
+        "match_type": "Same Rhythm",
+        "match_color": "#BFD8C1",
+        "tagline": "You move through the world in similar ways.",
+        "score": 86.9,
+        "is_celebrity": false
+      },
+      {
+        "user_id": "user_2787e7dc4d14",
+        "display_name": "Anderson Souza",
+        "city": "sao paulo",
+        "match_type": "Built Over Time",
+        "match_color": "#F6C8A8",
+        "tagline": "Not loud at the start \u2014 but still standing in year five.",
+        "score": 81.8,
+        "is_celebrity": false
+      }
+    ]
+  },
+  {
+    "user_id": "user_b7bbea39a13c",
+    "date": "2026-02-23",
+    "picks": [
+      {
+        "user_id": "user_7b1b55d8eebf",
+        "display_name": "Brian Mata",
+        "city": "San Felipe",
+        "match_type": "Steady Heat",
+        "match_color": "#F6E6A8",
+        "tagline": "The pull is real \u2014 and so is the ground beneath it.",
+        "score": 94.1,
+        "is_celebrity": false
+      },
+      {
+        "user_id": "user_7b31e9b8d9b4",
+        "display_name": "Bad Bunny",
+        "city": "San Juan",
+        "match_type": "Steady Heat",
+        "match_color": "#F6E6A8",
+        "tagline": "The pull is real \u2014 and so is the ground beneath it.",
+        "score": 80.0,
+        "is_celebrity": true
+      },
+      {
+        "user_id": "user_04b1978c512c",
+        "display_name": "Brian",
+        "city": "San Felipe",
+        "match_type": "Steady Heat",
+        "match_color": "#F6E6A8",
+        "tagline": "The pull is real \u2014 and so is the ground beneath it.",
+        "score": 94.1,
+        "is_celebrity": false
+      },
+      {
+        "user_id": "test-user-1771633249",
+        "display_name": "Test User",
+        "city": "New York",
+        "match_type": "Dreamer & Doer",
+        "match_color": "#E0D9A8",
+        "tagline": "You move toward the same future \u2014 in different ways.",
+        "score": 69.4,
+        "is_celebrity": false
+      }
+    ]
+  },
+  {
+    "user_id": "user_010727f9eb65",
+    "date": "2026-02-23",
+    "picks": [
+      {
+        "user_id": "user_cfd9a3b52821",
+        "display_name": "Eli Freeman",
+        "city": "Beirut",
+        "match_type": "Handle with Care",
+        "match_color": "#D8C4E2",
+        "tagline": "Beautiful \u2014 if you're honest with it.",
+        "score": 61.6,
+        "is_celebrity": false
+      },
+      {
+        "user_id": "user_726cee89d53d",
+        "display_name": "Ali",
+        "city": "Beirut",
+        "match_type": "Handle with Care",
+        "match_color": "#D8C4E2",
+        "tagline": "Beautiful \u2014 if you're honest with it.",
+        "score": 61.6,
+        "is_celebrity": false
+      },
+      {
+        "user_id": "user_772a640772a8",
+        "display_name": "Adele",
+        "city": "London",
+        "match_type": "Built Over Time",
+        "match_color": "#F6C8A8",
+        "tagline": "Not loud at the start \u2014 but still standing in year five.",
+        "score": 76.9,
+        "is_celebrity": true
+      },
+      {
+        "user_id": "user_2787e7dc4d14",
+        "display_name": "Anderson Souza",
+        "city": "sao paulo",
+        "match_type": "Built Over Time",
+        "match_color": "#F6C8A8",
+        "tagline": "Not loud at the start \u2014 but still standing in year five.",
+        "score": 69.4,
+        "is_celebrity": false
+      }
+    ]
+  },
+  {
+    "user_id": "user_2787e7dc4d14",
+    "date": "2026-02-23",
+    "picks": [
+      {
+        "user_id": "user_c516a5720e99",
+        "display_name": "Johnny Depp",
+        "city": "Owensboro",
+        "match_type": "Steady Heat",
+        "match_color": "#F6E6A8",
+        "tagline": "The pull is real \u2014 and so is the ground beneath it.",
+        "score": 78.5,
+        "is_celebrity": true
+      },
+      {
+        "user_id": "user_010727f9eb65",
+        "display_name": "Ms. Jordy",
+        "city": "Denver",
+        "match_type": "Built Over Time",
+        "match_color": "#F6C8A8",
+        "tagline": "Not loud at the start \u2014 but still standing in year five.",
+        "score": 69.4,
+        "is_celebrity": false
+      },
+      {
+        "user_id": "user_726cee89d53d",
+        "display_name": "Ali",
+        "city": "Beirut",
+        "match_type": "Built Over Time",
+        "match_color": "#F6C8A8",
+        "tagline": "Not loud at the start \u2014 but still standing in year five.",
+        "score": 81.8,
+        "is_celebrity": false
+      },
+      {
+        "user_id": "user_cfd9a3b52821",
+        "display_name": "Eli Freeman",
+        "city": "Beirut",
+        "match_type": "Built Over Time",
+        "match_color": "#F6C8A8",
+        "tagline": "Not loud at the start \u2014 but still standing in year five.",
+        "score": 81.8,
+        "is_celebrity": false
+      }
+    ]
+  },
+  {
+    "user_id": "user_2787e7dc4d14",
+    "date": "2026-02-23",
+    "picks": [
+      {
+        "user_id": "user_726cee89d53d",
+        "display_name": "Ali",
+        "city": "Beirut",
+        "match_type": "Built Over Time",
+        "match_color": "#F6C8A8",
+        "tagline": "Not loud at the start \u2014 but still standing in year five.",
+        "score": 81.8,
+        "is_celebrity": false
+      },
+      {
+        "user_id": "user_c516a5720e99",
+        "display_name": "Johnny Depp",
+        "city": "Owensboro",
+        "match_type": "Steady Heat",
+        "match_color": "#F6E6A8",
+        "tagline": "The pull is real \u2014 and so is the ground beneath it.",
+        "score": 78.5,
+        "is_celebrity": true
+      },
+      {
+        "user_id": "user_010727f9eb65",
+        "display_name": "Ms. Jordy",
+        "city": "Denver",
+        "match_type": "Built Over Time",
+        "match_color": "#F6C8A8",
+        "tagline": "Not loud at the start \u2014 but still standing in year five.",
+        "score": 69.4,
+        "is_celebrity": false
+      },
+      {
+        "user_id": "user_cfd9a3b52821",
+        "display_name": "Eli Freeman",
+        "city": "Beirut",
+        "match_type": "Built Over Time",
+        "match_color": "#F6C8A8",
+        "tagline": "Not loud at the start \u2014 but still standing in year five.",
+        "score": 81.8,
+        "is_celebrity": false
+      }
+    ]
+  },
+  {
+    "user_id": "user_04b1978c512c",
+    "date": "2026-02-23",
+    "picks": [
+      {
+        "user_id": "test-user-1771633249",
+        "display_name": "Test User",
+        "city": "New York",
+        "match_type": "Dreamer & Doer",
+        "match_color": "#E0D9A8",
+        "tagline": "You move toward the same future \u2014 in different ways.",
+        "score": 69.4,
+        "is_celebrity": false
+      },
+      {
+        "user_id": "user_b7bbea39a13c",
+        "display_name": "Brian",
+        "city": "San Felipe",
+        "match_type": "Steady Heat",
+        "match_color": "#F6E6A8",
+        "tagline": "The pull is real \u2014 and so is the ground beneath it.",
+        "score": 94.1,
+        "is_celebrity": false
+      },
+      {
+        "user_id": "user_7b31e9b8d9b4",
+        "display_name": "Bad Bunny",
+        "city": "San Juan",
+        "match_type": "Steady Heat",
+        "match_color": "#F6E6A8",
+        "tagline": "The pull is real \u2014 and so is the ground beneath it.",
+        "score": 80.0,
+        "is_celebrity": true
+      },
+      {
+        "user_id": "user_7b1b55d8eebf",
+        "display_name": "Brian Mata",
+        "city": "San Felipe",
+        "match_type": "Steady Heat",
+        "match_color": "#F6E6A8",
+        "tagline": "The pull is real \u2014 and so is the ground beneath it.",
+        "score": 94.1,
+        "is_celebrity": false
+      }
+    ]
+  }
+]

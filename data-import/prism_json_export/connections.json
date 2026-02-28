@@ -1,0 +1,102 @@
+[
+  {
+    "connection_id": "conn_e5f5601283d6",
+    "from_user": "user_726cee89d53d",
+    "to_user": "user_f1c94a6c43c9",
+    "status": "pending",
+    "message": null,
+    "created_at": "2026-02-21T00:49:05.651268+00:00"
+  },
+  {
+    "connection_id": "conn_6bd9bd55e726",
+    "from_user": "user_04b1978c512c",
+    "to_user": "user_726cee89d53d",
+    "status": "accepted",
+    "message": null,
+    "created_at": "2026-02-21T01:00:42.519283+00:00",
+    "accepted_at": "2026-02-21T04:10:56.440700+00:00"
+  },
+  {
+    "connection_id": "conn_206c88515383",
+    "from_user": "user_726cee89d53d",
+    "to_user": "user_e1701b7bfefa",
+    "status": "pending",
+    "message": null,
+    "created_at": "2026-02-21T04:22:07.157474+00:00"
+  },
+  {
+    "connection_id": "conn_241b6d7472d7",
+    "from_user": "user_726cee89d53d",
+    "to_user": "user_a6e952c9b770",
+    "status": "pending",
+    "message": null,
+    "created_at": "2026-02-21T13:42:58.575973+00:00"
+  },
+  {
+    "connection_id": "conn_df761268e7ef",
+    "from_user": "user_726cee89d53d",
+    "to_user": "user_0672ce0dfc61",
+    "status": "pending",
+    "message": null,
+    "created_at": "2026-02-21T16:50:42.013304+00:00"
+  },
+  {
+    "connection_id": "conn_4cd52f9871e1",
+    "from_user": "user_cfd9a3b52821",
+    "to_user": "user_add593cc42c5",
+    "status": "accepted",
+    "message": null,
+    "created_at": "2026-02-21T18:20:58.536226+00:00",
+    "accepted_at": "2026-02-21T18:29:41.355144+00:00"
+  },
+  {
+    "connection_id": "conn_acb786f81d91",
+    "from_user": "user_cfd9a3b52821",
+    "to_user": "user_d9c9023935cd",
+    "status": "pending",
+    "message": null,
+    "created_at": "2026-02-21T18:25:03.633583+00:00"
+  },
+  {
+    "connection_id": "conn_aa753e4c8534",
+    "from_user": "user_849f9957cf24",
+    "to_user": "user_726cee89d53d",
+    "status": "pending",
+    "message": null,
+    "created_at": "2026-02-22T13:37:47.891903+00:00"
+  },
+  {
+    "connection_id": "conn_c1503ce75317",
+    "from_user": "user_cfd9a3b52821",
+    "to_user": "user_7b1b55d8eebf",
+    "status": "pending",
+    "message": null,
+    "created_at": "2026-02-22T16:51:36.274564+00:00"
+  },
+  {
+    "connection_id": "conn_f6d5a9a3531a",
+    "from_user": "user_cfd9a3b52821",
+    "to_user": "user_b7bbea39a13c",
+    "status": "accepted",
+    "message": null,
+    "created_at": "2026-02-23T12:25:58.007748+00:00",
+    "accepted_at": "2026-02-23T12:26:29.155857+00:00"
+  },
+  {
+    "connection_id": "conn_ff04e144cb58",
+    "from_user": "user_b7bbea39a13c",
+    "to_user": "user_010727f9eb65",
+    "status": "pending",
+    "message": null,
+    "created_at": "2026-02-23T13:41:53.408691+00:00"
+  },
+  {
+    "connection_id": "conn_ddd7968d6090",
+    "from_user": "user_b7bbea39a13c",
+    "to_user": "user_9f96ef7af0b2",
+    "status": "accepted",
+    "created_at": "2026-02-24T02:43:03.551474+00:00",
+    "accepted_at": "2026-02-24T02:43:03.551474+00:00",
+    "message": "Connected via Prism invite"
+  }
+]

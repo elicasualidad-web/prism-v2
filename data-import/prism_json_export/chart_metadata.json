@@ -1,0 +1,730 @@
+[
+  {
+    "user_id": "test-user-1771633249",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 5,
+    "moon_sign": 10,
+    "sun_sign": 2
+  },
+  {
+    "user_id": "user_726cee89d53d",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 9,
+    "moon_sign": 9,
+    "sun_sign": 1
+  },
+  {
+    "user_id": "user_04b1978c512c",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 9,
+    "moon_sign": 5,
+    "sun_sign": 9
+  },
+  {
+    "user_id": "user_0a3a4ab211ba",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 4,
+    "moon_sign": 7,
+    "sun_sign": 1
+  },
+  {
+    "user_id": "user_3877de5dc4cd",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 0,
+    "moon_sign": 7,
+    "sun_sign": 4
+  },
+  {
+    "user_id": "user_39c58e4f92e9",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 2,
+    "moon_sign": 4,
+    "sun_sign": 2
+  },
+  {
+    "user_id": "user_b4b480648d51",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 9,
+    "moon_sign": 1,
+    "sun_sign": 3
+  },
+  {
+    "user_id": "user_fdf4c3bc447f",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 4,
+    "moon_sign": 4,
+    "sun_sign": 3
+  },
+  {
+    "user_id": "user_61584f619b88",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 7,
+    "moon_sign": 8,
+    "sun_sign": 8
+  },
+  {
+    "user_id": "user_2890c8eaf558",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 3,
+    "moon_sign": 11,
+    "sun_sign": 1
+  },
+  {
+    "user_id": "user_6266d9f78913",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 8,
+    "moon_sign": 7,
+    "sun_sign": 9
+  },
+  {
+    "user_id": "user_ee8c28f7f23b",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 4,
+    "moon_sign": 2,
+    "sun_sign": 4
+  },
+  {
+    "user_id": "user_d4060a42d038",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 7,
+    "moon_sign": 11,
+    "sun_sign": 6
+  },
+  {
+    "user_id": "user_d17abd4a34a5",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 5,
+    "moon_sign": 5,
+    "sun_sign": 6
+  },
+  {
+    "user_id": "user_d63a46241b06",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 2,
+    "moon_sign": 6,
+    "sun_sign": 11
+  },
+  {
+    "user_id": "user_da1f8817c179",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 7,
+    "moon_sign": 6,
+    "sun_sign": 10
+  },
+  {
+    "user_id": "user_66a79e5285aa",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 3,
+    "moon_sign": 0,
+    "sun_sign": 3
+  },
+  {
+    "user_id": "user_772a640772a8",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 2,
+    "moon_sign": 8,
+    "sun_sign": 0
+  },
+  {
+    "user_id": "user_c7588b9cfd7a",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 9,
+    "moon_sign": 1,
+    "sun_sign": 2
+  },
+  {
+    "user_id": "user_bd3b46482f36",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 8,
+    "moon_sign": 3,
+    "sun_sign": 9
+  },
+  {
+    "user_id": "user_fa5d3dff2c22",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 2,
+    "moon_sign": 10,
+    "sun_sign": 1
+  },
+  {
+    "user_id": "user_5813f470fb3a",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 3,
+    "moon_sign": 5,
+    "sun_sign": 2
+  },
+  {
+    "user_id": "user_9c52fd6f2fab",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 11,
+    "moon_sign": 11,
+    "sun_sign": 10
+  },
+  {
+    "user_id": "user_1a9cae7e67dc",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 11,
+    "moon_sign": 2,
+    "sun_sign": 6
+  },
+  {
+    "user_id": "user_96e04433bd65",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 8,
+    "moon_sign": 2,
+    "sun_sign": 7
+  },
+  {
+    "user_id": "user_8b8b69e26bfb",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 5,
+    "moon_sign": 4,
+    "sun_sign": 7
+  },
+  {
+    "user_id": "user_8981e5f57bbd",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 10,
+    "moon_sign": 9,
+    "sun_sign": 8
+  },
+  {
+    "user_id": "user_e9dbf1f5d246",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 4,
+    "moon_sign": 0,
+    "sun_sign": 4
+  },
+  {
+    "user_id": "user_b02bb27974e5",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 3,
+    "moon_sign": 8,
+    "sun_sign": 0
+  },
+  {
+    "user_id": "user_ebe975f94e9c",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 10,
+    "moon_sign": 5,
+    "sun_sign": 7
+  },
+  {
+    "user_id": "user_778a71fcdfe9",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 7,
+    "moon_sign": 11,
+    "sun_sign": 5
+  },
+  {
+    "user_id": "user_d64f61a75485",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 1,
+    "moon_sign": 6,
+    "sun_sign": 10
+  },
+  {
+    "user_id": "user_92cf5ae801ca",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 5,
+    "moon_sign": 5,
+    "sun_sign": 2
+  },
+  {
+    "user_id": "user_46000c04624f",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 8,
+    "moon_sign": 5,
+    "sun_sign": 6
+  },
+  {
+    "user_id": "user_b6430e3ad92c",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 4,
+    "moon_sign": 3,
+    "sun_sign": 2
+  },
+  {
+    "user_id": "user_c516a5720e99",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 2,
+    "moon_sign": 8,
+    "sun_sign": 1
+  },
+  {
+    "user_id": "user_d407c385c021",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 3,
+    "moon_sign": 0,
+    "sun_sign": 11
+  },
+  {
+    "user_id": "user_af52fddbf8b5",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 8,
+    "moon_sign": 2,
+    "sun_sign": 2
+  },
+  {
+    "user_id": "user_80c43ac97d20",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 7,
+    "moon_sign": 10,
+    "sun_sign": 2
+  },
+  {
+    "user_id": "user_c709fc481319",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 3,
+    "moon_sign": 11,
+    "sun_sign": 6
+  },
+  {
+    "user_id": "user_b233bcd8bade",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 4,
+    "moon_sign": 6,
+    "sun_sign": 1
+  },
+  {
+    "user_id": "user_b25b38a7d43d",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 0,
+    "moon_sign": 8,
+    "sun_sign": 8
+  },
+  {
+    "user_id": "user_2faf8b6a180f",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 7,
+    "moon_sign": 9,
+    "sun_sign": 6
+  },
+  {
+    "user_id": "user_a6e952c9b770",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 11,
+    "moon_sign": 3,
+    "sun_sign": 9
+  },
+  {
+    "user_id": "user_347492f52628",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 2,
+    "moon_sign": 11,
+    "sun_sign": 10
+  },
+  {
+    "user_id": "user_cac6eaf09531",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 8,
+    "moon_sign": 3,
+    "sun_sign": 5
+  },
+  {
+    "user_id": "user_f38cdf10a922",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 8,
+    "moon_sign": 10,
+    "sun_sign": 6
+  },
+  {
+    "user_id": "user_db21d90b25d4",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 3,
+    "moon_sign": 7,
+    "sun_sign": 0
+  },
+  {
+    "user_id": "user_09b96fc80536",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 4,
+    "moon_sign": 10,
+    "sun_sign": 2
+  },
+  {
+    "user_id": "user_7b31e9b8d9b4",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 1,
+    "moon_sign": 10,
+    "sun_sign": 10
+  },
+  {
+    "user_id": "user_263bf95fe5c1",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 1,
+    "moon_sign": 5,
+    "sun_sign": 10
+  },
+  {
+    "user_id": "user_dc42545f996e",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 1,
+    "moon_sign": 5,
+    "sun_sign": 9
+  },
+  {
+    "user_id": "user_5762a7707356",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 7,
+    "moon_sign": 7,
+    "sun_sign": 7
+  },
+  {
+    "user_id": "user_0e7cf4d5bff4",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 7,
+    "moon_sign": 6,
+    "sun_sign": 6
+  },
+  {
+    "user_id": "user_a66ca10bf198",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 7,
+    "moon_sign": 4,
+    "sun_sign": 3
+  },
+  {
+    "user_id": "user_e3d330de1129",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 5,
+    "moon_sign": 6,
+    "sun_sign": 2
+  },
+  {
+    "user_id": "user_0aa2192ccf3b",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 5,
+    "moon_sign": 4,
+    "sun_sign": 1
+  },
+  {
+    "user_id": "user_34f4e5d31ede",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 6,
+    "moon_sign": 7,
+    "sun_sign": 9
+  },
+  {
+    "user_id": "user_44fd6db151df",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 9,
+    "moon_sign": 9,
+    "sun_sign": 0
+  },
+  {
+    "user_id": "user_c29c5f9c8988",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 6,
+    "moon_sign": 3,
+    "sun_sign": 2
+  },
+  {
+    "user_id": "user_25fd2bdbbd14",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 3,
+    "moon_sign": 0,
+    "sun_sign": 2
+  },
+  {
+    "user_id": "user_059f82e0a685",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 11,
+    "moon_sign": 9,
+    "sun_sign": 8
+  },
+  {
+    "user_id": "user_d9d52990735b",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 1,
+    "moon_sign": 6,
+    "sun_sign": 5
+  },
+  {
+    "user_id": "user_ea509f9c55c5",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 10,
+    "moon_sign": 10,
+    "sun_sign": 1
+  },
+  {
+    "user_id": "user_0cb9504b4979",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 8,
+    "moon_sign": 5,
+    "sun_sign": 6
+  },
+  {
+    "user_id": "user_79fd18c8de5a",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 8,
+    "moon_sign": 8,
+    "sun_sign": 6
+  },
+  {
+    "user_id": "user_67e9eaa7fa9c",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 11,
+    "moon_sign": 11,
+    "sun_sign": 8
+  },
+  {
+    "user_id": "user_cb4872622040",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 0,
+    "moon_sign": 4,
+    "sun_sign": 5
+  },
+  {
+    "user_id": "user_0497da94da46",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 0,
+    "moon_sign": 10,
+    "sun_sign": 9
+  },
+  {
+    "user_id": "user_3ec96a907292",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 0,
+    "moon_sign": 2,
+    "sun_sign": 8
+  },
+  {
+    "user_id": "user_051b04f5baf7",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 5,
+    "moon_sign": 3,
+    "sun_sign": 2
+  },
+  {
+    "user_id": "user_56f8d243a9fc",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 4,
+    "moon_sign": 11,
+    "sun_sign": 10
+  },
+  {
+    "user_id": "user_e6687b17a2ab",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 6,
+    "moon_sign": 7,
+    "sun_sign": 4
+  },
+  {
+    "user_id": "user_bc48d80941f9",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 7,
+    "moon_sign": 6,
+    "sun_sign": 4
+  },
+  {
+    "user_id": "user_51f373f73d22",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 8,
+    "moon_sign": 6,
+    "sun_sign": 3
+  },
+  {
+    "user_id": "user_682f30bc28ae",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 2,
+    "moon_sign": 5,
+    "sun_sign": 0
+  },
+  {
+    "user_id": "user_dd1e011e9cc5",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 11,
+    "moon_sign": 10,
+    "sun_sign": 8
+  },
+  {
+    "user_id": "user_ee2a2cdc94b2",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 4,
+    "moon_sign": 7,
+    "sun_sign": 1
+  },
+  {
+    "user_id": "user_5b0fc4becedc",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 6,
+    "moon_sign": 2,
+    "sun_sign": 4
+  },
+  {
+    "user_id": "user_663acd06de10",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 2,
+    "moon_sign": 9,
+    "sun_sign": 8
+  },
+  {
+    "user_id": "user_e0a17ba2519a",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 2,
+    "moon_sign": 4,
+    "sun_sign": 2
+  },
+  {
+    "user_id": "user_ae50350e938d",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 6,
+    "moon_sign": 7,
+    "sun_sign": 5
+  },
+  {
+    "user_id": "user_ab49aa163392",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 6,
+    "moon_sign": 1,
+    "sun_sign": 5
+  },
+  {
+    "user_id": "user_8417c4d82c33",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-21T16:38:43.923746+00:00",
+    "lagna_sign": 4,
+    "moon_sign": 3,
+    "sun_sign": 2
+  },
+  {
+    "user_id": "user_cfd9a3b52821",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-25T14:42:45.429169+00:00",
+    "lagna_sign": 4,
+    "moon_sign": 8,
+    "sun_sign": 1
+  },
+  {
+    "user_id": "user_2787e7dc4d14",
+    "lagna_sign": 4,
+    "sun_sign": 6,
+    "moon_sign": 10,
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-22T16:45:24.855826+00:00"
+  },
+  {
+    "user_id": "user_7b1b55d8eebf",
+    "lagna_sign": 9,
+    "sun_sign": 9,
+    "moon_sign": 5,
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-22T16:45:24.855826+00:00"
+  },
+  {
+    "user_id": "user_b7bbea39a13c",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-25T15:08:42.510890+00:00",
+    "lagna_sign": 8,
+    "moon_sign": 3,
+    "sun_sign": 8
+  },
+  {
+    "user_id": "user_010727f9eb65",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-23T13:29:20.872335+00:00",
+    "lagna_sign": 4,
+    "moon_sign": 0,
+    "sun_sign": 9
+  },
+  {
+    "user_id": "user_ab9ee8c130d5",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-23T23:43:38.426051+00:00",
+    "lagna_sign": 0,
+    "moon_sign": 0,
+    "sun_sign": 9
+  },
+  {
+    "user_id": "user_9f96ef7af0b2",
+    "chart_math_version": "1.1.0",
+    "computed_at": "2026-02-24T02:43:03.551474+00:00",
+    "lagna_sign": 0,
+    "moon_sign": 7,
+    "sun_sign": 3
+  }
+]

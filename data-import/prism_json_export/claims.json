@@ -1,0 +1,14 @@
+[
+  {
+    "claim_id": "claim_2dfca5dc4288",
+    "profile_user_id": "user_e1701b7bfefa",
+    "profile_name": "Heliana",
+    "claimer_id": "user_726cee89d53d",
+    "claimer_name": "Ali",
+    "claimer_email": "ali@prism.local",
+    "message": null,
+    "is_celebrity": false,
+    "status": "approved",
+    "created_at": "2026-02-21T13:24:39.193441+00:00"
+  }
+]

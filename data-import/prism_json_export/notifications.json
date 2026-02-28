@@ -1,0 +1,215 @@
+[
+  {
+    "notification_id": "notif_d595d1c546ef",
+    "user_id": "user_772a640772a8",
+    "type": "circle_invite",
+    "title": "Added to circle: TEST_Thread_Circle",
+    "body": "Ali added you to a new circle.",
+    "data": {
+      "circle_id": "circle_6416c4625e24"
+    },
+    "read": false,
+    "created_at": "2026-02-21T18:11:50.122826+00:00"
+  },
+  {
+    "notification_id": "notif_0021580f6852",
+    "user_id": "user_f1c94a6c43c9",
+    "type": "circle_invite",
+    "title": "Added to circle: TEST_Thread_Circle",
+    "body": "Ali added you to a new circle.",
+    "data": {
+      "circle_id": "circle_6416c4625e24"
+    },
+    "read": false,
+    "created_at": "2026-02-21T18:11:50.131204+00:00"
+  },
+  {
+    "notification_id": "notif_0dae126ed3db",
+    "user_id": "user_add593cc42c5",
+    "type": "connection_request",
+    "title": "New connection request",
+    "body": "Eli Freeman wants to connect with you.",
+    "data": {
+      "connection_id": "conn_4cd52f9871e1",
+      "from_user_id": "user_cfd9a3b52821"
+    },
+    "read": true,
+    "created_at": "2026-02-21T18:20:58.538326+00:00"
+  },
+  {
+    "notification_id": "notif_359d500990f3",
+    "user_id": "user_70a4c566e4ac",
+    "type": "circle_invite",
+    "title": "Added to circle: family",
+    "body": "Eli Freeman added you to a new circle.",
+    "data": {
+      "circle_id": "circle_fb32e237bb22"
+    },
+    "read": false,
+    "created_at": "2026-02-21T18:22:18.296123+00:00"
+  },
+  {
+    "notification_id": "notif_b7ab08bfa49c",
+    "user_id": "user_726cee89d53d",
+    "type": "circle_invite",
+    "title": "Added to circle: family",
+    "body": "Eli Freeman added you to a new circle.",
+    "data": {
+      "circle_id": "circle_fb32e237bb22"
+    },
+    "read": false,
+    "created_at": "2026-02-21T18:22:18.296473+00:00"
+  },
+  {
+    "notification_id": "notif_93443345159e",
+    "user_id": "user_f1c94a6c43c9",
+    "type": "circle_invite",
+    "title": "Added to circle: family",
+    "body": "Eli Freeman added you to a new circle.",
+    "data": {
+      "circle_id": "circle_fb32e237bb22"
+    },
+    "read": false,
+    "created_at": "2026-02-21T18:22:18.296819+00:00"
+  },
+  {
+    "notification_id": "notif_4a390108123b",
+    "user_id": "user_4135be7f152a",
+    "type": "circle_invite",
+    "title": "Added to circle: family",
+    "body": "Eli Freeman added you to a new circle.",
+    "data": {
+      "circle_id": "circle_fb32e237bb22"
+    },
+    "read": false,
+    "created_at": "2026-02-21T18:22:18.297113+00:00"
+  },
+  {
+    "notification_id": "notif_3e2bf79dbc3e",
+    "user_id": "user_d9c9023935cd",
+    "type": "connection_request",
+    "title": "New connection request",
+    "body": "Eli Freeman wants to connect with you.",
+    "data": {
+      "connection_id": "conn_acb786f81d91",
+      "from_user_id": "user_cfd9a3b52821"
+    },
+    "read": false,
+    "created_at": "2026-02-21T18:25:03.634027+00:00"
+  },
+  {
+    "notification_id": "notif_f7e0bff69cda",
+    "user_id": "user_cfd9a3b52821",
+    "type": "connection_accepted",
+    "title": "Connection accepted",
+    "body": "Anderson Souza accepted your connection request.",
+    "data": {
+      "connection_id": "conn_4cd52f9871e1",
+      "user_id": "user_add593cc42c5"
+    },
+    "read": true,
+    "created_at": "2026-02-21T18:29:41.355723+00:00"
+  },
+  {
+    "notification_id": "notif_197fefcbe623",
+    "user_id": "user_726cee89d53d",
+    "type": "connection_request",
+    "title": "New connection request",
+    "body": "Brian Mata wants to connect with you.",
+    "data": {
+      "connection_id": "conn_aa753e4c8534",
+      "from_user_id": "user_849f9957cf24"
+    },
+    "read": false,
+    "created_at": "2026-02-22T13:37:47.896299+00:00"
+  },
+  {
+    "notification_id": "notif_038c399c178c",
+    "user_id": "user_2787e7dc4d14",
+    "type": "connection_request",
+    "title": "New connection request",
+    "body": "Eli Freeman wants to connect with you.",
+    "data": {
+      "connection_id": "conn_8598f93f90f4",
+      "from_user_id": "user_cfd9a3b52821"
+    },
+    "read": false,
+    "created_at": "2026-02-22T16:51:30.740840+00:00"
+  },
+  {
+    "notification_id": "notif_c57d88016ac1",
+    "user_id": "user_7b1b55d8eebf",
+    "type": "connection_request",
+    "title": "New connection request",
+    "body": "Eli Freeman wants to connect with you.",
+    "data": {
+      "connection_id": "conn_c1503ce75317",
+      "from_user_id": "user_cfd9a3b52821"
+    },
+    "read": false,
+    "created_at": "2026-02-22T16:51:36.275019+00:00"
+  },
+  {
+    "notification_id": "notif_bd1cdeca9e2c",
+    "user_id": "user_b7bbea39a13c",
+    "type": "connection_request",
+    "title": "New connection request",
+    "body": "Eli Freeman wants to connect with you.",
+    "data": {
+      "connection_id": "conn_f6d5a9a3531a",
+      "from_user_id": "user_cfd9a3b52821"
+    },
+    "read": true,
+    "created_at": "2026-02-23T12:25:58.011829+00:00"
+  },
+  {
+    "notification_id": "notif_abc9b286617c",
+    "user_id": "user_cfd9a3b52821",
+    "type": "connection_accepted",
+    "title": "Connection accepted",
+    "body": "Brian accepted your connection request.",
+    "data": {
+      "connection_id": "conn_f6d5a9a3531a",
+      "user_id": "user_b7bbea39a13c"
+    },
+    "read": true,
+    "created_at": "2026-02-23T12:26:29.156532+00:00"
+  },
+  {
+    "notification_id": "notif_fffb83e3d66b",
+    "user_id": "user_010727f9eb65",
+    "type": "connection_request",
+    "title": "New connection request",
+    "body": "Brian wants to connect with you.",
+    "data": {
+      "connection_id": "conn_ff04e144cb58",
+      "from_user_id": "user_b7bbea39a13c"
+    },
+    "read": false,
+    "created_at": "2026-02-23T13:41:53.409230+00:00"
+  },
+  {
+    "notification_id": "notif_bf0a85244b3b",
+    "user_id": "user_cfd9a3b52821",
+    "type": "invite_claimed",
+    "title": "moasdasd joined Prism",
+    "body": "moasdasd claimed their profile from your compass.",
+    "data": {
+      "user_id": "user_ab9ee8c130d5"
+    },
+    "read": true,
+    "created_at": "2026-02-23T23:43:38.445802+00:00"
+  },
+  {
+    "notification_id": "notif_b67b5df51632",
+    "user_id": "user_b7bbea39a13c",
+    "type": "invite_claimed",
+    "title": "Kimsen joined Prism",
+    "body": "Kimsen claimed their profile from your compass.",
+    "data": {
+      "user_id": "user_9f96ef7af0b2"
+    },
+    "read": true,
+    "created_at": "2026-02-24T02:43:03.565924+00:00"
+  }
+]

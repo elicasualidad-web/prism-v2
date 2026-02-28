@@ -144,7 +144,6 @@ export default function Landing() {
           </div>
         </div>
       </section>
-
       {/* ── What Prism Reads ── */}
       <section className="py-12 px-6">
         <div className="max-w-4xl mx-auto">

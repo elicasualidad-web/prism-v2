@@ -1,0 +1,1731 @@
+[
+  {
+    "user_id": "test-user-1771633249",
+    "axis_delta": 18.5,
+    "computed_at": "2026-02-23T11:43:10.073039+00:00",
+    "dominant_element": "earth",
+    "dominant_modality": "cardinal",
+    "element_vector": [
+      6.6,
+      45.1,
+      28.5,
+      19.9
+    ],
+    "internal_tension": 23.6,
+    "modality_vector": [
+      43.8,
+      26.7,
+      29.4
+    ]
+  },
+  {
+    "user_id": "user_726cee89d53d",
+    "axis_delta": 27.5,
+    "computed_at": "2026-02-23T11:43:10.084104+00:00",
+    "dominant_element": "earth",
+    "dominant_modality": "mutable",
+    "element_vector": [
+      17.3,
+      42.1,
+      10.6,
+      30.0
+    ],
+    "internal_tension": 0.2,
+    "modality_vector": [
+      30.4,
+      30.8,
+      38.8
+    ]
+  },
+  {
+    "user_id": "user_04b1978c512c",
+    "axis_delta": 26.3,
+    "computed_at": "2026-02-23T11:43:10.088004+00:00",
+    "dominant_element": "air",
+    "dominant_modality": "mutable",
+    "element_vector": [
+      13.7,
+      21.0,
+      56.5,
+      8.8
+    ],
+    "internal_tension": 54.5,
+    "modality_vector": [
+      30.2,
+      32.3,
+      37.5
+    ]
+  },
+  {
+    "user_id": "user_0a3a4ab211ba",
+    "axis_delta": 33.9,
+    "computed_at": "2026-02-23T11:43:10.089536+00:00",
+    "dominant_element": "earth",
+    "dominant_modality": "fixed",
+    "element_vector": [
+      16.1,
+      38.8,
+      12.0,
+      33.0
+    ],
+    "internal_tension": 63.6,
+    "modality_vector": [
+      7.1,
+      73.6,
+      19.2
+    ]
+  },
+  {
+    "user_id": "user_cfd9a3b52821",
+    "axis_delta": 20.1,
+    "computed_at": "2026-02-25T14:42:45.429169+00:00",
+    "dominant_element": "earth",
+    "dominant_modality": "mutable",
+    "element_vector": [
+      24.6,
+      35.3,
+      14.3,
+      25.8
+    ],
+    "internal_tension": 18.8,
+    "modality_vector": [
+      16.4,
+      36.6,
+      47.0
+    ]
+  },
+  {
+    "user_id": "user_3877de5dc4cd",
+    "axis_delta": 64.0,
+    "computed_at": "2026-02-23T11:43:10.092739+00:00",
+    "dominant_element": "earth",
+    "dominant_modality": "mutable",
+    "element_vector": [
+      22.5,
+      54.4,
+      0.0,
+      23.1
+    ],
+    "internal_tension": 29.8,
+    "modality_vector": [
+      30.8,
+      27.3,
+      41.9
+    ]
+  },
+  {
+    "user_id": "user_39c58e4f92e9",
+    "axis_delta": 2.0,
+    "computed_at": "2026-02-23T11:43:10.094382+00:00",
+    "dominant_element": "earth",
+    "dominant_modality": "fixed",
+    "element_vector": [
+      12.5,
+      37.5,
+      29.3,
+      20.8
+    ],
+    "internal_tension": 3.2,
+    "modality_vector": [
+      23.8,
+      46.9,
+      29.3
+    ]
+  },
+  {
+    "user_id": "user_b4b480648d51",
+    "axis_delta": 25.2,
+    "computed_at": "2026-02-23T11:43:10.096101+00:00",
+    "dominant_element": "earth",
+    "dominant_modality": "cardinal",
+    "element_vector": [
+      13.1,
+      42.4,
+      23.4,
+      21.1
+    ],
+    "internal_tension": 55.0,
+    "modality_vector": [
+      46.0,
+      40.2,
+      13.8
+    ]
+  },
+  {
+    "user_id": "user_fdf4c3bc447f",
+    "axis_delta": 6.1,
+    "computed_at": "2026-02-23T11:43:10.097802+00:00",
+    "dominant_element": "fire",
+    "dominant_modality": "cardinal",
+    "element_vector": [
+      57.6,
+      0.0,
+      19.4,
+      22.9
+    ],
+    "internal_tension": 51.4,
+    "modality_vector": [
+      68.6,
+      31.4,
+      0.0
+    ]
+  },
+  {
+    "user_id": "user_61584f619b88",
+    "axis_delta": 14.8,
+    "computed_at": "2026-02-23T11:43:10.098844+00:00",
+    "dominant_element": "fire",
+    "dominant_modality": "mutable",
+    "element_vector": [
+      51.6,
+      23.6,
+      8.0,
+      16.9
+    ],
+    "internal_tension": 13.8,
+    "modality_vector": [
+      23.6,
+      0.0,
+      76.4
+    ]
+  },
+  {
+    "user_id": "user_2890c8eaf558",
+    "axis_delta": 36.5,
+    "computed_at": "2026-02-23T11:43:10.100979+00:00",
+    "dominant_element": "water",
+    "dominant_modality": "mutable",
+    "element_vector": [
+      0.0,
+      24.1,
+      7.8,
+      68.2
+    ],
+    "internal_tension": 46.4,
+    "modality_vector": [
+      10.6,
+      28.3,
+      61.1
+    ]
+  },
+  {
+    "user_id": "user_6266d9f78913",
+    "axis_delta": 32.1,
+    "computed_at": "2026-02-23T11:43:10.102274+00:00",
+    "dominant_element": "earth",
+    "dominant_modality": "cardinal",
+    "element_vector": [
+      0.0,
+      62.5,
+      23.2,
+      14.3
+    ],
+    "internal_tension": 35.1,
+    "modality_vector": [
+      68.8,
+      31.2,
+      0.0
+    ]
+  },
+  {
+    "user_id": "user_ee8c28f7f23b",
+    "axis_delta": 49.4,
+    "computed_at": "2026-02-23T11:43:10.103294+00:00",
+    "dominant_element": "air",
+    "dominant_modality": "fixed",
+    "element_vector": [
+      38.4,
+      7.8,
+      48.5,
+      5.2
+    ],
+    "internal_tension": 29.0,
+    "modality_vector": [
+      5.2,
+      52.0,
+      42.7
+    ]
+  },
+  {
+    "user_id": "user_d4060a42d038",
+    "axis_delta": 47.2,
+    "computed_at": "2026-02-23T11:43:10.104284+00:00",
+    "dominant_element": "water",
+    "dominant_modality": "cardinal",
+    "element_vector": [
+      9.0,
+      33.2,
+      10.6,
+      47.2
+    ],
+    "internal_tension": 38.6,
+    "modality_vector": [
+      35.5,
+      29.1,
+      35.4
+    ]
+  },
+  {
+    "user_id": "user_d17abd4a34a5",
+    "axis_delta": 63.9,
+    "computed_at": "2026-02-23T11:43:10.105251+00:00",
+    "dominant_element": "air",
+    "dominant_modality": "mutable",
+    "element_vector": [
+      0.0,
+      26.1,
+      70.8,
+      3.1
+    ],
+    "internal_tension": 38.5,
+    "modality_vector": [
+      36.3,
+      24.2,
+      39.5
+    ]
+  },
+  {
+    "user_id": "user_d63a46241b06",
+    "axis_delta": 19.0,
+    "computed_at": "2026-02-23T11:43:10.106215+00:00",
+    "dominant_element": "air",
+    "dominant_modality": "cardinal",
+    "element_vector": [
+      32.5,
+      0.0,
+      47.4,
+      20.1
+    ],
+    "internal_tension": 21.9,
+    "modality_vector": [
+      40.4,
+      34.9,
+      24.7
+    ]
+  },
+  {
+    "user_id": "user_da1f8817c179",
+    "axis_delta": 6.7,
+    "computed_at": "2026-02-23T11:43:10.108320+00:00",
+    "dominant_element": "air",
+    "dominant_modality": "fixed",
+    "element_vector": [
+      0.0,
+      21.1,
+      72.2,
+      6.7
+    ],
+    "internal_tension": 2.4,
+    "modality_vector": [
+      26.7,
+      73.3,
+      0.0
+    ]
+  },
+  {
+    "user_id": "user_66a79e5285aa",
+    "axis_delta": 11.3,
+    "computed_at": "2026-02-23T11:43:10.109541+00:00",
+    "dominant_element": "fire",
+    "dominant_modality": "cardinal",
+    "element_vector": [
+      32.9,
+      28.7,
+      9.6,
+      28.8
+    ],
+    "internal_tension": 7.5,
+    "modality_vector": [
+      56.8,
+      24.0,
+      19.2
+    ]
+  },
+  {
+    "user_id": "user_772a640772a8",
+    "axis_delta": 7.0,
+    "computed_at": "2026-02-23T11:43:10.111537+00:00",
+    "dominant_element": "fire",
+    "dominant_modality": "mutable",
+    "element_vector": [
+      48.8,
+      19.0,
+      32.2,
+      0.0
+    ],
+    "internal_tension": 14.2,
+    "modality_vector": [
+      26.4,
+      36.0,
+      37.6
+    ]
+  },
+  {
+    "user_id": "user_c7588b9cfd7a",
+    "axis_delta": 49.4,
+    "computed_at": "2026-02-23T11:43:10.113505+00:00",
+    "dominant_element": "earth",
+    "dominant_modality": "fixed",
+    "element_vector": [
+      12.1,
+      42.8,
+      28.2,
+      16.9
+    ],
+    "internal_tension": 17.1,
+    "modality_vector": [
+      12.1,
+      45.9,
+      42.0
+    ]
+  },
+  {
+    "user_id": "user_bd3b46482f36",
+    "axis_delta": 5.6,
+    "computed_at": "2026-02-23T11:43:10.115567+00:00",
+    "dominant_element": "water",
+    "dominant_modality": "cardinal",
+    "element_vector": [
+      13.5,
+      30.5,
+      9.9,
+      46.1
+    ],
+    "internal_tension": 46.1,
+    "modality_vector": [
+      63.1,
+      3.4,
+      33.5
+    ]
+  },
+  {
+    "user_id": "user_fa5d3dff2c22",
+    "axis_delta": 27.6,
+    "computed_at": "2026-02-23T11:43:10.116646+00:00",
+    "dominant_element": "earth",
+    "dominant_modality": "mutable",
+    "element_vector": [
+      25.9,
+      40.4,
+      11.6,
+      22.1
+    ],
+    "internal_tension": 23.4,
+    "modality_vector": [
+      33.4,
+      33.0,
+      33.7
+    ]
+  },
+  {
+    "user_id": "user_5813f470fb3a",
+    "axis_delta": 45.2,
+    "computed_at": "2026-02-23T11:43:10.117649+00:00",
+    "dominant_element": "earth",
+    "dominant_modality": "fixed",
+    "element_vector": [
+      32.1,
+      37.2,
+      16.0,
+      14.7
+    ],
+    "internal_tension": 18.1,
+    "modality_vector": [
+      27.1,
+      37.6,
+      35.3
+    ]
+  },
+  {
+    "user_id": "user_9c52fd6f2fab",
+    "axis_delta": 48.1,
+    "computed_at": "2026-02-23T11:43:10.119301+00:00",
+    "dominant_element": "fire",
+    "dominant_modality": "mutable",
+    "element_vector": [
+      37.0,
+      24.3,
+      2.6,
+      36.1
+    ],
+    "internal_tension": 17.3,
+    "modality_vector": [
+      25.9,
+      2.6,
+      71.5
+    ]
+  },
+  {
+    "user_id": "user_1a9cae7e67dc",
+    "axis_delta": 82.5,
+    "computed_at": "2026-02-23T11:43:10.120337+00:00",
+    "dominant_element": "air",
+    "dominant_modality": "mutable",
+    "element_vector": [
+      0.0,
+      30.3,
+      40.4,
+      29.3
+    ],
+    "internal_tension": 49.4,
+    "modality_vector": [
+      26.5,
+      30.1,
+      43.4
+    ]
+  },
+  {
+    "user_id": "user_96e04433bd65",
+    "axis_delta": 8.8,
+    "computed_at": "2026-02-23T11:43:10.121432+00:00",
+    "dominant_element": "fire",
+    "dominant_modality": "mutable",
+    "element_vector": [
+      29.2,
+      20.7,
+      28.5,
+      21.6
+    ],
+    "internal_tension": 20.3,
+    "modality_vector": [
+      23.4,
+      18.9,
+      57.7
+    ]
+  },
+  {
+    "user_id": "user_8b8b69e26bfb",
+    "axis_delta": 7.7,
+    "computed_at": "2026-02-23T11:43:10.123269+00:00",
+    "dominant_element": "fire",
+    "dominant_modality": "mutable",
+    "element_vector": [
+      39.3,
+      14.5,
+      24.2,
+      22.0
+    ],
+    "internal_tension": 8.4,
+    "modality_vector": [
+      27.3,
+      28.2,
+      44.5
+    ]
+  },
+  {
+    "user_id": "user_8981e5f57bbd",
+    "axis_delta": 42.7,
+    "computed_at": "2026-02-23T11:43:10.124380+00:00",
+    "dominant_element": "air",
+    "dominant_modality": "mutable",
+    "element_vector": [
+      31.0,
+      19.9,
+      36.2,
+      12.9
+    ],
+    "internal_tension": 16.2,
+    "modality_vector": [
+      4.5,
+      40.2,
+      55.3
+    ]
+  },
+  {
+    "user_id": "user_e9dbf1f5d246",
+    "axis_delta": 39.4,
+    "computed_at": "2026-02-23T11:43:10.125390+00:00",
+    "dominant_element": "fire",
+    "dominant_modality": "mutable",
+    "element_vector": [
+      51.0,
+      23.0,
+      0.0,
+      26.0
+    ],
+    "internal_tension": 15.3,
+    "modality_vector": [
+      20.2,
+      20.9,
+      58.9
+    ]
+  },
+  {
+    "user_id": "user_b02bb27974e5",
+    "axis_delta": 9.5,
+    "computed_at": "2026-02-23T11:43:10.126360+00:00",
+    "dominant_element": "fire",
+    "dominant_modality": "mutable",
+    "element_vector": [
+      49.1,
+      21.1,
+      15.7,
+      14.1
+    ],
+    "internal_tension": 0.9,
+    "modality_vector": [
+      42.1,
+      7.6,
+      50.3
+    ]
+  },
+  {
+    "user_id": "user_ebe975f94e9c",
+    "axis_delta": 40.0,
+    "computed_at": "2026-02-23T11:43:10.127344+00:00",
+    "dominant_element": "water",
+    "dominant_modality": "fixed",
+    "element_vector": [
+      19.8,
+      17.5,
+      28.1,
+      34.6
+    ],
+    "internal_tension": 20.5,
+    "modality_vector": [
+      26.3,
+      67.5,
+      6.2
+    ]
+  },
+  {
+    "user_id": "user_778a71fcdfe9",
+    "axis_delta": 9.7,
+    "computed_at": "2026-02-23T11:43:10.128348+00:00",
+    "dominant_element": "earth",
+    "dominant_modality": "mutable",
+    "element_vector": [
+      10.6,
+      39.6,
+      35.2,
+      14.6
+    ],
+    "internal_tension": 43.6,
+    "modality_vector": [
+      35.7,
+      0.0,
+      64.3
+    ]
+  },
+  {
+    "user_id": "user_d64f61a75485",
+    "axis_delta": 7.8,
+    "computed_at": "2026-02-23T11:43:10.129328+00:00",
+    "dominant_element": "earth",
+    "dominant_modality": "cardinal",
+    "element_vector": [
+      28.4,
+      31.3,
+      30.8,
+      9.6
+    ],
+    "internal_tension": 16.7,
+    "modality_vector": [
+      52.4,
+      13.8,
+      33.8
+    ]
+  },
+  {
+    "user_id": "user_92cf5ae801ca",
+    "axis_delta": 10.8,
+    "computed_at": "2026-02-23T11:43:10.130350+00:00",
+    "dominant_element": "earth",
+    "dominant_modality": "mutable",
+    "element_vector": [
+      12.9,
+      33.5,
+      31.6,
+      22.0
+    ],
+    "internal_tension": 20.4,
+    "modality_vector": [
+      14.0,
+      38.7,
+      47.3
+    ]
+  },
+  {
+    "user_id": "user_46000c04624f",
+    "axis_delta": 23.7,
+    "computed_at": "2026-02-23T11:43:10.131330+00:00",
+    "dominant_element": "air",
+    "dominant_modality": "cardinal",
+    "element_vector": [
+      10.9,
+      31.2,
+      41.5,
+      16.4
+    ],
+    "internal_tension": 25.3,
+    "modality_vector": [
+      39.3,
+      29.5,
+      31.2
+    ]
+  },
+  {
+    "user_id": "user_b6430e3ad92c",
+    "axis_delta": 30.0,
+    "computed_at": "2026-02-23T11:43:10.132300+00:00",
+    "dominant_element": "air",
+    "dominant_modality": "fixed",
+    "element_vector": [
+      14.2,
+      23.1,
+      41.6,
+      21.0
+    ],
+    "internal_tension": 34.7,
+    "modality_vector": [
+      5.8,
+      69.1,
+      25.1
+    ]
+  },
+  {
+    "user_id": "user_c516a5720e99",
+    "axis_delta": 34.7,
+    "computed_at": "2026-02-23T11:43:10.133247+00:00",
+    "dominant_element": "earth",
+    "dominant_modality": "mutable",
+    "element_vector": [
+      32.9,
+      36.3,
+      16.4,
+      14.4
+    ],
+    "internal_tension": 7.3,
+    "modality_vector": [
+      10.3,
+      34.7,
+      55.1
+    ]
+  },
+  {
+    "user_id": "user_d407c385c021",
+    "axis_delta": 4.4,
+    "computed_at": "2026-02-23T11:43:10.134224+00:00",
+    "dominant_element": "water",
+    "dominant_modality": "fixed",
+    "element_vector": [
+      26.3,
+      20.7,
+      9.6,
+      43.5
+    ],
+    "internal_tension": 14.7,
+    "modality_vector": [
+      13.1,
+      65.3,
+      21.6
+    ]
+  },
+  {
+    "user_id": "user_af52fddbf8b5",
+    "axis_delta": 12.6,
+    "computed_at": "2026-02-23T11:43:10.135174+00:00",
+    "dominant_element": "air",
+    "dominant_modality": "mutable",
+    "element_vector": [
+      10.6,
+      43.0,
+      46.4,
+      0.0
+    ],
+    "internal_tension": 9.4,
+    "modality_vector": [
+      10.7,
+      24.0,
+      65.2
+    ]
+  },
+  {
+    "user_id": "user_80c43ac97d20",
+    "axis_delta": 32.1,
+    "computed_at": "2026-02-23T11:43:10.136129+00:00",
+    "dominant_element": "air",
+    "dominant_modality": "fixed",
+    "element_vector": [
+      25.5,
+      34.8,
+      39.7,
+      0.0
+    ],
+    "internal_tension": 1.7,
+    "modality_vector": [
+      19.4,
+      71.1,
+      9.6
+    ]
+  },
+  {
+    "user_id": "user_c709fc481319",
+    "axis_delta": 32.8,
+    "computed_at": "2026-02-23T11:43:10.137099+00:00",
+    "dominant_element": "air",
+    "dominant_modality": "cardinal",
+    "element_vector": [
+      9.4,
+      31.4,
+      43.4,
+      15.8
+    ],
+    "internal_tension": 42.5,
+    "modality_vector": [
+      43.4,
+      19.8,
+      36.8
+    ]
+  },
+  {
+    "user_id": "user_b233bcd8bade",
+    "axis_delta": 6.2,
+    "computed_at": "2026-02-23T11:43:10.138086+00:00",
+    "dominant_element": "air",
+    "dominant_modality": "cardinal",
+    "element_vector": [
+      28.5,
+      25.7,
+      28.9,
+      17.0
+    ],
+    "internal_tension": 9.0,
+    "modality_vector": [
+      45.5,
+      42.6,
+      11.8
+    ]
+  },
+  {
+    "user_id": "user_b25b38a7d43d",
+    "axis_delta": 3.1,
+    "computed_at": "2026-02-23T11:43:10.139961+00:00",
+    "dominant_element": "fire",
+    "dominant_modality": "mutable",
+    "element_vector": [
+      41.6,
+      32.6,
+      18.0,
+      7.9
+    ],
+    "internal_tension": 10.0,
+    "modality_vector": [
+      32.6,
+      9.0,
+      58.4
+    ]
+  },
+  {
+    "user_id": "user_2faf8b6a180f",
+    "axis_delta": 48.9,
+    "computed_at": "2026-02-23T11:43:10.141073+00:00",
+    "dominant_element": "earth",
+    "dominant_modality": "mutable",
+    "element_vector": [
+      37.0,
+      45.0,
+      18.0,
+      0.0
+    ],
+    "internal_tension": 33.4,
+    "modality_vector": [
+      21.7,
+      29.4,
+      48.9
+    ]
+  },
+  {
+    "user_id": "user_a6e952c9b770",
+    "axis_delta": 60.5,
+    "computed_at": "2026-02-23T11:43:10.142746+00:00",
+    "dominant_element": "water",
+    "dominant_modality": "cardinal",
+    "element_vector": [
+      35.6,
+      24.4,
+      3.4,
+      36.5
+    ],
+    "internal_tension": 62.3,
+    "modality_vector": [
+      75.1,
+      0.0,
+      24.9
+    ]
+  },
+  {
+    "user_id": "user_347492f52628",
+    "axis_delta": 12.2,
+    "computed_at": "2026-02-23T11:43:10.143959+00:00",
+    "dominant_element": "water",
+    "dominant_modality": "cardinal",
+    "element_vector": [
+      0.0,
+      36.4,
+      9.9,
+      53.7
+    ],
+    "internal_tension": 23.4,
+    "modality_vector": [
+      52.1,
+      14.7,
+      33.1
+    ]
+  },
+  {
+    "user_id": "user_cac6eaf09531",
+    "axis_delta": 32.8,
+    "computed_at": "2026-02-23T11:43:10.145069+00:00",
+    "dominant_element": "fire",
+    "dominant_modality": "cardinal",
+    "element_vector": [
+      38.4,
+      26.3,
+      23.2,
+      12.1
+    ],
+    "internal_tension": 56.0,
+    "modality_vector": [
+      52.6,
+      29.7,
+      17.7
+    ]
+  },
+  {
+    "user_id": "user_f38cdf10a922",
+    "axis_delta": 0.3,
+    "computed_at": "2026-02-23T11:43:10.146103+00:00",
+    "dominant_element": "air",
+    "dominant_modality": "mutable",
+    "element_vector": [
+      25.8,
+      12.6,
+      58.0,
+      3.6
+    ],
+    "internal_tension": 4.3,
+    "modality_vector": [
+      44.7,
+      9.8,
+      45.5
+    ]
+  },
+  {
+    "user_id": "user_db21d90b25d4",
+    "axis_delta": 39.9,
+    "computed_at": "2026-02-23T11:43:10.147110+00:00",
+    "dominant_element": "water",
+    "dominant_modality": "cardinal",
+    "element_vector": [
+      27.1,
+      24.7,
+      16.2,
+      32.0
+    ],
+    "internal_tension": 20.2,
+    "modality_vector": [
+      50.4,
+      21.6,
+      27.9
+    ]
+  },
+  {
+    "user_id": "user_09b96fc80536",
+    "axis_delta": 11.3,
+    "computed_at": "2026-02-23T11:43:10.148094+00:00",
+    "dominant_element": "air",
+    "dominant_modality": "mutable",
+    "element_vector": [
+      14.3,
+      27.0,
+      46.0,
+      12.7
+    ],
+    "internal_tension": 11.1,
+    "modality_vector": [
+      14.3,
+      40.7,
+      45.0
+    ]
+  },
+  {
+    "user_id": "user_7b31e9b8d9b4",
+    "axis_delta": 9.4,
+    "computed_at": "2026-02-23T11:43:10.149622+00:00",
+    "dominant_element": "air",
+    "dominant_modality": "fixed",
+    "element_vector": [
+      0.0,
+      5.9,
+      74.1,
+      20.0
+    ],
+    "internal_tension": 47.7,
+    "modality_vector": [
+      6.1,
+      79.9,
+      14.0
+    ]
+  },
+  {
+    "user_id": "user_263bf95fe5c1",
+    "axis_delta": 10.7,
+    "computed_at": "2026-02-23T11:43:10.150711+00:00",
+    "dominant_element": "earth",
+    "dominant_modality": "fixed",
+    "element_vector": [
+      5.9,
+      48.8,
+      8.2,
+      37.1
+    ],
+    "internal_tension": 7.6,
+    "modality_vector": [
+      21.0,
+      63.1,
+      15.9
+    ]
+  },
+  {
+    "user_id": "user_dc42545f996e",
+    "axis_delta": 17.2,
+    "computed_at": "2026-02-23T11:43:10.151780+00:00",
+    "dominant_element": "earth",
+    "dominant_modality": "fixed",
+    "element_vector": [
+      0.0,
+      54.9,
+      39.1,
+      6.0
+    ],
+    "internal_tension": 4.5,
+    "modality_vector": [
+      42.1,
+      44.3,
+      13.6
+    ]
+  },
+  {
+    "user_id": "user_5762a7707356",
+    "axis_delta": 26.9,
+    "computed_at": "2026-02-23T11:43:10.152880+00:00",
+    "dominant_element": "water",
+    "dominant_modality": "fixed",
+    "element_vector": [
+      15.3,
+      31.9,
+      10.3,
+      42.5
+    ],
+    "internal_tension": 21.8,
+    "modality_vector": [
+      24.5,
+      60.2,
+      15.3
+    ]
+  },
+  {
+    "user_id": "user_0e7cf4d5bff4",
+    "axis_delta": 20.3,
+    "computed_at": "2026-02-23T11:43:10.154774+00:00",
+    "dominant_element": "air",
+    "dominant_modality": "cardinal",
+    "element_vector": [
+      15.2,
+      27.1,
+      32.8,
+      24.9
+    ],
+    "internal_tension": 11.7,
+    "modality_vector": [
+      60.7,
+      23.7,
+      15.5
+    ]
+  },
+  {
+    "user_id": "user_a66ca10bf198",
+    "axis_delta": 3.4,
+    "computed_at": "2026-02-23T11:43:10.156934+00:00",
+    "dominant_element": "water",
+    "dominant_modality": "fixed",
+    "element_vector": [
+      26.6,
+      17.7,
+      9.2,
+      46.5
+    ],
+    "internal_tension": 16.1,
+    "modality_vector": [
+      26.1,
+      73.9,
+      0.0
+    ]
+  },
+  {
+    "user_id": "user_e3d330de1129",
+    "axis_delta": 6.0,
+    "computed_at": "2026-02-23T11:43:10.158774+00:00",
+    "dominant_element": "air",
+    "dominant_modality": "mutable",
+    "element_vector": [
+      12.1,
+      32.3,
+      34.0,
+      21.6
+    ],
+    "internal_tension": 2.5,
+    "modality_vector": [
+      30.4,
+      18.7,
+      50.9
+    ]
+  },
+  {
+    "user_id": "user_0aa2192ccf3b",
+    "axis_delta": 8.1,
+    "computed_at": "2026-02-23T11:43:10.160907+00:00",
+    "dominant_element": "earth",
+    "dominant_modality": "mutable",
+    "element_vector": [
+      4.8,
+      53.6,
+      35.7,
+      5.9
+    ],
+    "internal_tension": 17.4,
+    "modality_vector": [
+      17.2,
+      21.2,
+      61.6
+    ]
+  },
+  {
+    "user_id": "user_34f4e5d31ede",
+    "axis_delta": 20.2,
+    "computed_at": "2026-02-23T11:43:10.162124+00:00",
+    "dominant_element": "water",
+    "dominant_modality": "mutable",
+    "element_vector": [
+      0.0,
+      32.2,
+      0.0,
+      67.8
+    ],
+    "internal_tension": 18.5,
+    "modality_vector": [
+      21.9,
+      15.8,
+      62.3
+    ]
+  },
+  {
+    "user_id": "user_44fd6db151df",
+    "axis_delta": 6.6,
+    "computed_at": "2026-02-23T11:43:10.163206+00:00",
+    "dominant_element": "earth",
+    "dominant_modality": "cardinal",
+    "element_vector": [
+      25.5,
+      38.1,
+      9.3,
+      27.2
+    ],
+    "internal_tension": 57.8,
+    "modality_vector": [
+      66.0,
+      13.2,
+      20.7
+    ]
+  },
+  {
+    "user_id": "user_c29c5f9c8988",
+    "axis_delta": 31.3,
+    "computed_at": "2026-02-23T11:43:10.164368+00:00",
+    "dominant_element": "earth",
+    "dominant_modality": "cardinal",
+    "element_vector": [
+      0.0,
+      42.7,
+      20.2,
+      37.1
+    ],
+    "internal_tension": 59.7,
+    "modality_vector": [
+      65.5,
+      24.1,
+      10.4
+    ]
+  },
+  {
+    "user_id": "user_25fd2bdbbd14",
+    "axis_delta": 42.6,
+    "computed_at": "2026-02-23T11:43:10.165765+00:00",
+    "dominant_element": "earth",
+    "dominant_modality": "mutable",
+    "element_vector": [
+      23.5,
+      48.4,
+      17.6,
+      10.6
+    ],
+    "internal_tension": 32.9,
+    "modality_vector": [
+      25.2,
+      33.6,
+      41.2
+    ]
+  },
+  {
+    "user_id": "user_059f82e0a685",
+    "axis_delta": 2.3,
+    "computed_at": "2026-02-23T11:43:10.166877+00:00",
+    "dominant_element": "air",
+    "dominant_modality": "cardinal",
+    "element_vector": [
+      26.8,
+      13.0,
+      30.1,
+      30.1
+    ],
+    "internal_tension": 12.6,
+    "modality_vector": [
+      44.5,
+      15.4,
+      40.2
+    ]
+  },
+  {
+    "user_id": "user_d9d52990735b",
+    "axis_delta": 13.6,
+    "computed_at": "2026-02-23T11:43:10.167929+00:00",
+    "dominant_element": "air",
+    "dominant_modality": "cardinal",
+    "element_vector": [
+      28.7,
+      22.7,
+      40.1,
+      8.5
+    ],
+    "internal_tension": 37.2,
+    "modality_vector": [
+      43.5,
+      25.3,
+      31.2
+    ]
+  },
+  {
+    "user_id": "user_ea509f9c55c5",
+    "axis_delta": 8.7,
+    "computed_at": "2026-02-23T11:43:10.169116+00:00",
+    "dominant_element": "water",
+    "dominant_modality": "fixed",
+    "element_vector": [
+      29.4,
+      19.2,
+      8.9,
+      42.4
+    ],
+    "internal_tension": 5.9,
+    "modality_vector": [
+      30.3,
+      54.9,
+      14.8
+    ]
+  },
+  {
+    "user_id": "user_0cb9504b4979",
+    "axis_delta": 22.2,
+    "computed_at": "2026-02-23T11:43:10.170903+00:00",
+    "dominant_element": "air",
+    "dominant_modality": "mutable",
+    "element_vector": [
+      21.1,
+      31.5,
+      34.3,
+      13.0
+    ],
+    "internal_tension": 6.1,
+    "modality_vector": [
+      21.0,
+      36.6,
+      42.4
+    ]
+  },
+  {
+    "user_id": "user_79fd18c8de5a",
+    "axis_delta": 18.4,
+    "computed_at": "2026-02-23T11:43:10.172046+00:00",
+    "dominant_element": "earth",
+    "dominant_modality": "mutable",
+    "element_vector": [
+      12.8,
+      44.1,
+      24.3,
+      18.8
+    ],
+    "internal_tension": 2.7,
+    "modality_vector": [
+      37.3,
+      13.1,
+      49.5
+    ]
+  },
+  {
+    "user_id": "user_67e9eaa7fa9c",
+    "axis_delta": 8.1,
+    "computed_at": "2026-02-23T11:43:10.173143+00:00",
+    "dominant_element": "water",
+    "dominant_modality": "fixed",
+    "element_vector": [
+      29.4,
+      13.3,
+      12.8,
+      44.5
+    ],
+    "internal_tension": 14.1,
+    "modality_vector": [
+      0.0,
+      58.8,
+      41.2
+    ]
+  },
+  {
+    "user_id": "user_cb4872622040",
+    "axis_delta": 1.1,
+    "computed_at": "2026-02-23T11:43:10.174153+00:00",
+    "dominant_element": "earth",
+    "dominant_modality": "cardinal",
+    "element_vector": [
+      13.4,
+      42.2,
+      27.6,
+      16.8
+    ],
+    "internal_tension": 8.0,
+    "modality_vector": [
+      54.1,
+      13.4,
+      32.5
+    ]
+  },
+  {
+    "user_id": "user_0497da94da46",
+    "axis_delta": 4.7,
+    "computed_at": "2026-02-23T11:43:10.175861+00:00",
+    "dominant_element": "fire",
+    "dominant_modality": "mutable",
+    "element_vector": [
+      49.9,
+      31.4,
+      18.8,
+      0.0
+    ],
+    "internal_tension": 14.3,
+    "modality_vector": [
+      31.4,
+      23.1,
+      45.5
+    ]
+  },
+  {
+    "user_id": "user_3ec96a907292",
+    "axis_delta": 10.8,
+    "computed_at": "2026-02-23T11:43:10.177113+00:00",
+    "dominant_element": "fire",
+    "dominant_modality": "fixed",
+    "element_vector": [
+      36.3,
+      14.7,
+      35.8,
+      13.2
+    ],
+    "internal_tension": 30.2,
+    "modality_vector": [
+      0.0,
+      50.3,
+      49.7
+    ]
+  },
+  {
+    "user_id": "user_051b04f5baf7",
+    "axis_delta": 19.0,
+    "computed_at": "2026-02-23T11:43:10.179218+00:00",
+    "dominant_element": "air",
+    "dominant_modality": "mutable",
+    "element_vector": [
+      16.5,
+      22.4,
+      37.5,
+      23.6
+    ],
+    "internal_tension": 1.7,
+    "modality_vector": [
+      12.5,
+      37.8,
+      49.7
+    ]
+  },
+  {
+    "user_id": "user_56f8d243a9fc",
+    "axis_delta": 39.3,
+    "computed_at": "2026-02-23T11:43:10.180400+00:00",
+    "dominant_element": "air",
+    "dominant_modality": "mutable",
+    "element_vector": [
+      43.8,
+      7.8,
+      45.7,
+      2.7
+    ],
+    "internal_tension": 15.8,
+    "modality_vector": [
+      43.1,
+      11.4,
+      45.6
+    ]
+  },
+  {
+    "user_id": "user_e6687b17a2ab",
+    "axis_delta": 43.9,
+    "computed_at": "2026-02-23T11:43:10.181682+00:00",
+    "dominant_element": "fire",
+    "dominant_modality": "mutable",
+    "element_vector": [
+      46.9,
+      15.9,
+      32.1,
+      5.1
+    ],
+    "internal_tension": 13.6,
+    "modality_vector": [
+      28.9,
+      21.7,
+      49.4
+    ]
+  },
+  {
+    "user_id": "user_bc48d80941f9",
+    "axis_delta": 52.3,
+    "computed_at": "2026-02-23T11:43:10.183321+00:00",
+    "dominant_element": "fire",
+    "dominant_modality": "fixed",
+    "element_vector": [
+      42.9,
+      8.3,
+      34.8,
+      13.9
+    ],
+    "internal_tension": 48.3,
+    "modality_vector": [
+      22.4,
+      60.2,
+      17.4
+    ]
+  },
+  {
+    "user_id": "user_51f373f73d22",
+    "axis_delta": 2.0,
+    "computed_at": "2026-02-23T11:43:10.184403+00:00",
+    "dominant_element": "fire",
+    "dominant_modality": "fixed",
+    "element_vector": [
+      35.1,
+      11.5,
+      31.5,
+      21.9
+    ],
+    "internal_tension": 4.2,
+    "modality_vector": [
+      43.5,
+      44.1,
+      12.3
+    ]
+  },
+  {
+    "user_id": "user_682f30bc28ae",
+    "axis_delta": 1.0,
+    "computed_at": "2026-02-23T11:43:10.185656+00:00",
+    "dominant_element": "fire",
+    "dominant_modality": "mutable",
+    "element_vector": [
+      32.4,
+      13.9,
+      23.6,
+      30.1
+    ],
+    "internal_tension": 12.6,
+    "modality_vector": [
+      23.2,
+      32.8,
+      44.0
+    ]
+  },
+  {
+    "user_id": "user_dd1e011e9cc5",
+    "axis_delta": 18.6,
+    "computed_at": "2026-02-23T11:43:10.186819+00:00",
+    "dominant_element": "fire",
+    "dominant_modality": "mutable",
+    "element_vector": [
+      50.0,
+      20.7,
+      15.0,
+      14.3
+    ],
+    "internal_tension": 31.8,
+    "modality_vector": [
+      9.6,
+      15.0,
+      75.4
+    ]
+  },
+  {
+    "user_id": "user_ee2a2cdc94b2",
+    "axis_delta": 38.7,
+    "computed_at": "2026-02-23T11:43:10.187871+00:00",
+    "dominant_element": "fire",
+    "dominant_modality": "mutable",
+    "element_vector": [
+      46.7,
+      21.8,
+      12.4,
+      19.1
+    ],
+    "internal_tension": 63.3,
+    "modality_vector": [
+      31.1,
+      16.3,
+      52.6
+    ]
+  },
+  {
+    "user_id": "user_5b0fc4becedc",
+    "axis_delta": 4.0,
+    "computed_at": "2026-02-23T11:43:10.188924+00:00",
+    "dominant_element": "air",
+    "dominant_modality": "fixed",
+    "element_vector": [
+      38.6,
+      4.6,
+      49.2,
+      7.5
+    ],
+    "internal_tension": 73.7,
+    "modality_vector": [
+      22.9,
+      57.8,
+      19.3
+    ]
+  },
+  {
+    "user_id": "user_663acd06de10",
+    "axis_delta": 47.8,
+    "computed_at": "2026-02-23T11:43:10.190116+00:00",
+    "dominant_element": "fire",
+    "dominant_modality": "mutable",
+    "element_vector": [
+      57.4,
+      19.1,
+      23.5,
+      0.0
+    ],
+    "internal_tension": 43.9,
+    "modality_vector": [
+      12.4,
+      15.0,
+      72.6
+    ]
+  },
+  {
+    "user_id": "user_e0a17ba2519a",
+    "axis_delta": 6.1,
+    "computed_at": "2026-02-23T11:43:10.191432+00:00",
+    "dominant_element": "air",
+    "dominant_modality": "mutable",
+    "element_vector": [
+      29.5,
+      7.0,
+      63.4,
+      0.0
+    ],
+    "internal_tension": 38.7,
+    "modality_vector": [
+      9.8,
+      32.2,
+      58.1
+    ]
+  },
+  {
+    "user_id": "user_ae50350e938d",
+    "axis_delta": 1.3,
+    "computed_at": "2026-02-23T11:43:10.193674+00:00",
+    "dominant_element": "water",
+    "dominant_modality": "fixed",
+    "element_vector": [
+      19.1,
+      21.9,
+      17.4,
+      41.6
+    ],
+    "internal_tension": 26.9,
+    "modality_vector": [
+      0.0,
+      59.9,
+      40.1
+    ]
+  },
+  {
+    "user_id": "user_ab49aa163392",
+    "axis_delta": 25.6,
+    "computed_at": "2026-02-23T11:43:10.195731+00:00",
+    "dominant_element": "earth",
+    "dominant_modality": "cardinal",
+    "element_vector": [
+      23.3,
+      46.9,
+      21.9,
+      7.9
+    ],
+    "internal_tension": 28.9,
+    "modality_vector": [
+      56.4,
+      11.9,
+      31.7
+    ]
+  },
+  {
+    "user_id": "user_8417c4d82c33",
+    "axis_delta": 11.9,
+    "computed_at": "2026-02-23T11:43:10.197181+00:00",
+    "dominant_element": "air",
+    "dominant_modality": "mutable",
+    "element_vector": [
+      13.0,
+      34.4,
+      37.9,
+      14.7
+    ],
+    "internal_tension": 3.7,
+    "modality_vector": [
+      41.2,
+      10.1,
+      48.7
+    ]
+  },
+  {
+    "user_id": "user_2787e7dc4d14",
+    "axis_delta": 19.9,
+    "computed_at": "2026-02-23T11:43:10.198385+00:00",
+    "dominant_element": "air",
+    "dominant_modality": "fixed",
+    "element_vector": [
+      25.2,
+      0.0,
+      64.5,
+      10.3
+    ],
+    "internal_tension": 21.9,
+    "modality_vector": [
+      37.5,
+      52.1,
+      10.5
+    ]
+  },
+  {
+    "user_id": "user_7b1b55d8eebf",
+    "axis_delta": 26.3,
+    "computed_at": "2026-02-23T11:43:10.199459+00:00",
+    "dominant_element": "air",
+    "dominant_modality": "mutable",
+    "element_vector": [
+      13.7,
+      21.0,
+      56.5,
+      8.8
+    ],
+    "internal_tension": 54.5,
+    "modality_vector": [
+      30.2,
+      32.3,
+      37.5
+    ]
+  },
+  {
+    "user_id": "user_b7bbea39a13c",
+    "axis_delta": 36.3,
+    "computed_at": "2026-02-25T15:08:42.510890+00:00",
+    "dominant_element": "earth",
+    "dominant_modality": "cardinal",
+    "element_vector": [
+      25.0,
+      29.9,
+      27.7,
+      17.5
+    ],
+    "internal_tension": 2.1,
+    "modality_vector": [
+      51.0,
+      10.5,
+      38.5
+    ]
+  },
+  {
+    "user_id": "user_010727f9eb65",
+    "axis_delta": 9.0,
+    "computed_at": "2026-02-23T13:29:20.872335+00:00",
+    "dominant_element": "fire",
+    "dominant_modality": "cardinal",
+    "element_vector": [
+      36.8,
+      21.9,
+      28.5,
+      12.9
+    ],
+    "internal_tension": 7.6,
+    "modality_vector": [
+      78.3,
+      12.9,
+      8.8
+    ]
+  },
+  {
+    "user_id": "user_ab9ee8c130d5",
+    "axis_delta": 13.2,
+    "computed_at": "2026-02-23T23:43:38.426051+00:00",
+    "dominant_element": "fire",
+    "dominant_modality": "fixed",
+    "element_vector": [
+      55.0,
+      11.4,
+      14.9,
+      18.7
+    ],
+    "internal_tension": 10.5,
+    "modality_vector": [
+      34.9,
+      44.1,
+      21.0
+    ]
+  },
+  {
+    "user_id": "user_9f96ef7af0b2",
+    "axis_delta": 54.2,
+    "computed_at": "2026-02-24T02:43:03.551474+00:00",
+    "dominant_element": "water",
+    "dominant_modality": "cardinal",
+    "element_vector": [
+      33.2,
+      11.5,
+      19.1,
+      36.2
+    ],
+    "internal_tension": 36.2,
+    "modality_vector": [
+      87.6,
+      12.4,
+      0.0
+    ]
+  }
+]
