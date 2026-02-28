@@ -45,7 +45,7 @@ const MODE_DIAMOND = {
   build:      { color: '#2D9B2D', beamA: '#2D9B2D', beamB: '#FFD400', beamC: '#00C2D1', glowMult: 1.2 },
 };
 
-function FusionSignature({ indices, mode = 'closeness', emptyA = false, emptyB = false, centerType = null, centerTooltip = null }) {
+function FusionSignature({ indices, mode = 'closeness', emptyA = false, emptyB = false, centerType = null, centerTooltip = null, dark = false }) {
   const at = indices?.attraction || 50;
   const st = indices?.stability || 50;
   const fr = indices?.friction || 50;
@@ -94,8 +94,12 @@ function FusionSignature({ indices, mode = 'closeness', emptyA = false, emptyB =
 
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
         <div className="relative group pointer-events-auto">
-          <div className="w-14 h-14 rounded-full border-2 bg-[#FAF8F4]/95 backdrop-blur-sm flex items-center justify-center shadow-lg"
-            style={{ borderColor: `${diamondColor}AA`, boxShadow: `0 0 0 3px ${diamondColor}22, 0 10px 24px rgba(0,0,0,0.18)` }}>
+          <div className="w-14 h-14 rounded-full border-2 backdrop-blur-sm flex items-center justify-center shadow-lg"
+            style={{
+              background: dark ? 'rgba(14,12,9,0.92)' : 'rgba(250,248,244,0.95)',
+              borderColor: `${diamondColor}AA`,
+              boxShadow: `0 0 0 3px ${diamondColor}22, 0 10px 24px rgba(0,0,0,0.18)`
+            }}>
             {centerType ? <ArchetypeSymbol type={centerType} size={24} color={diamondColor} /> : <div className="w-3 h-3 rounded-full" style={{ backgroundColor: diamondColor }} />}
           </div>
           {centerTooltip && (
@@ -1325,6 +1329,7 @@ export default function MatchDetail() {
               }}
               emptyA={!myModes?.modes?.[modeTab]?.description}
               emptyB={!theirModes?.modes?.[modeTab]?.description}
+              dark={dark}
             />
 
             {/* 5. Dynamic card — bottom */}
