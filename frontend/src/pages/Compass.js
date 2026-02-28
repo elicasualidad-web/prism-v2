@@ -339,16 +339,31 @@ export default function Compass() {
                       if (editingId === m.member_id) {
                         return (
                           <div key={m.member_id} className="space-y-1.5 py-2 animate-fade-in">
-                            <Input value={editData.name || ''} onChange={e => setEditData({...editData, name: e.target.value})} className="bg-[#F6F3ED] border-[#EAE5DD] rounded-xl text-xs h-8" />
-                            <Input type="date" value={editData.birth_date || ''} onChange={e => setEditData({...editData, birth_date: e.target.value})} className="bg-[#F6F3ED] border-[#EAE5DD] rounded-xl text-xs h-8" />
-                            <Input type="time" value={editData.birth_time || ''} onChange={e => setEditData({...editData, birth_time: e.target.value})} className="bg-[#F6F3ED] border-[#EAE5DD] rounded-xl text-xs h-8" />
+                            <Input value={editData.name || ''} onChange={e => setEditData({...editData, name: e.target.value})} placeholder="Name" className="bg-[#F6F3ED] border-[#EAE5DD] rounded-xl text-xs h-8" />
                             <div className="flex gap-1.5">
-                              <button className="flex-1 py-1.5 rounded-xl bg-[#2D2A26] text-[#FAF8F4] text-[10px] font-medium" onClick={async () => { await api.editDeckMember(activeDeck, m.member_id, editData); setEditingId(null); loadDeck(activeDeck); loadPhysics(activeDeck, lens); }}>Save</button>
+                              <div className="flex-1">
+                                <p className="text-[9px] text-[#8C8882] mb-0.5 font-mono uppercase">Birth date</p>
+                                <Input type="date" value={editData.birth_date || ''} onChange={e => setEditData({...editData, birth_date: e.target.value})} className="bg-[#F6F3ED] border-[#EAE5DD] rounded-xl text-xs h-8" />
+                              </div>
+                              <div className="flex-1">
+                                <p className="text-[9px] text-[#8C8882] mb-0.5 font-mono uppercase">Birth time</p>
+                                <Input type="time" value={editData.birth_time || ''} onChange={e => setEditData({...editData, birth_time: e.target.value})} className="bg-[#F6F3ED] border-[#EAE5DD] rounded-xl text-xs h-8" />
+                              </div>
+                            </div>
+                            <button onClick={() => setShowMap(true)} className="w-full flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-[#EAE5DD] text-[10px] text-[#5C5852] hover:border-[#2D2A26]/30 transition-colors">
+                              <MapPin className="w-3 h-3" strokeWidth={1.5} /> {editData.city || 'Set birth city'}
+                            </button>
+                            <div className="flex gap-1.5">
+                              <button className="flex-1 py-1.5 rounded-xl bg-[#2D2A26] text-[#FAF8F4] text-[10px] font-medium" onClick={async () => { await api.editDeckMember(activeDeck, m.member_id, editData); setEditingId(null); loadDeck(activeDeck); loadPhysics(activeDeck, lens); toast.success('Saved'); }}>Save</button>
                               <button className="px-3 py-1.5 rounded-xl border border-[#EAE5DD] text-[10px] text-[#5C5852]" onClick={() => setEditingId(null)}>Cancel</button>
                             </div>
                           </div>
                         );
                       }
+                      // Format birth date nicely
+                      const birthLabel = m.birth_date
+                        ? new Date(m.birth_date + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+                        : null;
                       return (
                         <div key={m.member_id} className={`rounded-xl transition-colors mt-1 ${isSel ? 'bg-[#2D2A26]/5' : 'hover:bg-[#F4EFE7]'}`}>
                           <div className="flex items-center gap-2 py-2 px-2">
@@ -363,9 +378,18 @@ export default function Compass() {
                                 {m.is_ghost && <span className="text-[7px] font-mono bg-[#EAE5DD] text-[#8C8882] px-1 rounded uppercase tracking-wide flex-shrink-0">{t('compass.not_on_prism')}</span>}
                               </div>
                               <p className="text-[9px] text-[#8C8882]">{roleInfo.label}{m.match_type ? ` · ${m.match_type}` : ''}</p>
+                              {/* Birth date display */}
+                              {birthLabel && (
+                                <p className="text-[9px] font-mono text-[#8C8882]/70 mt-0.5">
+                                  {birthLabel}{m.birth_time ? ` · ${m.birth_time}` : ''}{m.city ? ` · ${m.city}` : ''}
+                                </p>
+                              )}
+                              {!birthLabel && m.is_ghost && (
+                                <p className="text-[9px] font-mono text-[#C0B8B0] mt-0.5 italic">no birth date</p>
+                              )}
                             </div>
                             <div className="flex gap-0.5 flex-shrink-0">
-                              {m.is_ghost && <button onClick={() => { setEditingId(m.member_id); setEditData({ name: m.display_name, birth_date: m.birth_date || '', birth_time: m.birth_time || '', role: m.role }); }} className="text-[#8C8882] hover:text-[#2D2A26] p-1 transition-colors"><Pencil className="w-2.5 h-2.5" strokeWidth={1.5} /></button>}
+                              {m.is_ghost && <button onClick={() => { setEditingId(m.member_id); setEditData({ name: m.display_name, birth_date: m.birth_date || '', birth_time: m.birth_time || '', city: m.city || '', role: m.role }); }} className="text-[#8C8882] hover:text-[#2D2A26] p-1 transition-colors" title="Edit birth data"><Pencil className="w-2.5 h-2.5" strokeWidth={1.5} /></button>}
                               <button onClick={() => handleRemove(m.member_id)} className="text-[#8C8882] hover:text-[#E40303] p-1 transition-colors"><X className="w-2.5 h-2.5" strokeWidth={1.5} /></button>
                             </div>
                           </div>
