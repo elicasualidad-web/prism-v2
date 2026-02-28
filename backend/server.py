@@ -271,6 +271,7 @@ async def get_current_user(request: Request):
         raise HTTPException(status_code=401, detail="User not found")
     return user
 
+
 # ─── AUTH ROUTES ───
 
 @api_router.post("/auth/session")
@@ -622,63 +623,23 @@ async def generate_synastry_sigil(
         theme=theme,
     )
 
-    # Generate image (primary: emergentintegrations, fallback: OpenAI SDK)
+    # Generate image (local Stable Diffusion service)
     try:
-        image_base64 = None
-
-        # Primary path: Emergent wrapper
-        try:
-            from emergentintegrations.llm.openai.image_generation import OpenAIImageGeneration
-            emergent_key = os.environ.get("EMERGENT_LLM_KEY", "")
-            if emergent_key:
-                image_gen = OpenAIImageGeneration(api_key=emergent_key)
-                images = await image_gen.generate_images(
-                    prompt=prompt,
-                    model="gpt-image-1",
-                    number_of_images=1,
-                )
-                if images:
-                    image_base64 = base64.b64encode(images[0]).decode("utf-8")
-        except Exception:
-            # Fallback below
-            pass
-
-        # Fallback path 1: local Stable Diffusion service (free/local)
+        local_sd_url = os.environ.get("LOCAL_SD_URL", "http://127.0.0.1:7861/generate")
+        async with httpx.AsyncClient(timeout=240.0) as client:
+            r = await client.post(local_sd_url, json={
+                "prompt": prompt,
+                "width": 512,
+                "height": 512,
+                "guidance_scale": 0.0,
+                "steps": 6,
+            })
+        if r.status_code != 200:
+            raise HTTPException(status_code=500, detail=f"Image generation failed: local SD returned {r.status_code}")
+        payload = r.json()
+        image_base64 = payload.get("image_base64")
         if not image_base64:
-            local_sd_url = os.environ.get("LOCAL_SD_URL", "http://127.0.0.1:7861/generate")
-            try:
-                async with httpx.AsyncClient(timeout=120.0) as client:
-                    r = await client.post(local_sd_url, json={
-                        "prompt": prompt,
-                        "width": 1024,
-                        "height": 1024,
-                        "guidance_scale": 0.0,
-                        "steps": 4,
-                    })
-                    if r.status_code == 200:
-                        payload = r.json()
-                        if payload.get("image_base64"):
-                            image_base64 = payload["image_base64"]
-            except Exception:
-                pass
-
-        # Fallback path 2: direct OpenAI SDK
-        if not image_base64:
-            from openai import AsyncOpenAI
-            openai_key = os.environ.get("OPENAI_API_KEY") or os.environ.get("EMERGENT_LLM_KEY", "")
-            if not openai_key:
-                raise HTTPException(status_code=500, detail="Image generation failed: missing LOCAL_SD_URL service and OPENAI_API_KEY.")
-
-            client = AsyncOpenAI(api_key=openai_key)
-            result = await client.images.generate(
-                model="gpt-image-1",
-                prompt=prompt,
-                size="1024x1024",
-            )
-            data = getattr(result, "data", None) or []
-            if not data or not getattr(data[0], "b64_json", None):
-                raise HTTPException(status_code=500, detail="Image generation failed: empty image response.")
-            image_base64 = data[0].b64_json
+            raise HTTPException(status_code=500, detail="Image generation failed: local SD empty image response.")
 
         # Cache result
         await db.synastry_sigils.update_one(
