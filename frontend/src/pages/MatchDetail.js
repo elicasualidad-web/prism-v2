@@ -1361,7 +1361,7 @@ export default function MatchDetail() {
               };
               return (
                 <>
-                <div className="mt-3 rounded-2xl overflow-hidden relative"
+                <div className="mt-3 rounded-2xl overflow-hidden relative h-[430px]"
                   style={{
                     border: `1px solid ${tc.border}`,
                     ...(hasSigil ? {
@@ -1374,7 +1374,7 @@ export default function MatchDetail() {
                   {hasSigil && (
                     <div className={`absolute inset-0 backdrop-blur-[1px] ${dark ? 'bg-black/65' : 'bg-white/55'}`} />
                   )}
-                  <div className="relative z-10 px-5 py-4 space-y-3">
+                  <div className="relative z-10 px-5 py-4 space-y-3 h-full overflow-y-auto">
                     {activeMatchInfo.feels_like && (
                       <p style={{
                         fontFamily: "'Playfair Display', serif",
