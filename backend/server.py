@@ -582,9 +582,11 @@ async def generate_synastry_sigil(
     style   = "cosmic"
     theme   = body.get("theme", "dark")   # "dark" or "light"
     force_regen = body.get("force_regen", False)
+    variant = body.get("variant") or body.get("rank") or body.get("slot") or "primary"
+    requested_match_type = body.get("match_type") or body.get("dynamic_match_type") or ""
 
     uid = user["user_id"]
-    cache_key = get_cache_key(uid, target_user_id, mode, theme)
+    cache_key = get_cache_key(uid, target_user_id, mode, theme, variant, requested_match_type)
 
     # Check cache first
     if not force_regen:
@@ -607,7 +609,13 @@ async def generate_synastry_sigil(
 
     if compat_data:
         indices   = compat_data.get("indices", {})
-        match_type = compat_data.get("match_type_display") or compat_data.get("match_type", "Curious Together")
+        match_type = requested_match_type or compat_data.get("match_type_display") or compat_data.get("match_type") or compat_data.get("primary_match_type", "Curious Together")
+        # Allow explicit secondary/tertiary selection by client when provided
+        if not requested_match_type:
+            if str(variant).lower() in ["secondary", "2", "second"]:
+                match_type = compat_data.get("secondary_match_type") or match_type
+            elif str(variant).lower() in ["third", "tertiary", "3"]:
+                match_type = compat_data.get("third_match_type") or compat_data.get("tertiary_match_type") or match_type
         loop_type  = (compat_data.get("deeper_patterns") or {}).get("loop_type", {})
         if isinstance(loop_type, dict): loop_type = loop_type.get("type", "")
 
