@@ -306,9 +306,58 @@ def render_pair_reading(
     }
 
     # ── 3. Psychological Dynamic ──
-    perc_a_sees_b = STRESS_PERCEPTION.get(dom_b[0], STRESS_PERCEPTION["Venus"])[:3]
-    perc_b_sees_a = STRESS_PERCEPTION.get(dom_a[0], STRESS_PERCEPTION["Mercury"])[:3]
-    psych_note = "Neither perception is wrong. They're each seeing through the lens of their own system."
+    def _observer_lens(observer_dom: str, observer_attachment: str):
+        dom_lens = {
+            "Mercury": "through an analytical lens",
+            "Sun": "through an authority/signal lens",
+            "Mars": "through an urgency/action lens",
+            "Saturn": "through a structure/reliability lens",
+            "Venus": "through harmony and tone",
+            "Moon": "through emotional safety",
+            "Jupiter": "through meaning and future orientation",
+            "Rahu": "through intensity and acceleration",
+            "Ketu": "through distance and boundary",
+        }
+        att_lens = {
+            "secure_leaning": "and usually assumes goodwill first",
+            "anxious_leaning": "and is more sensitive to ambiguity",
+            "avoidant_leaning": "and is more sensitive to pressure",
+            "fearful_avoidant": "and can switch between pull and distance",
+        }
+        return dom_lens.get(observer_dom, "through a mixed lens"), att_lens.get(observer_attachment, "")
+
+    def _apply_lens(base_items: list, observer_dom: str, observer_attachment: str):
+        dom_text, att_text = _observer_lens(observer_dom, observer_attachment)
+        out = []
+        for i, item in enumerate(base_items[:3]):
+            if i == 0:
+                out.append(f"{item} — read {dom_text} {att_text}".strip())
+            elif i == 1:
+                out.append(f"{item} — interpreted {dom_text}".strip())
+            else:
+                out.append(item)
+        return out[:3]
+
+    base_a_sees_b = STRESS_PERCEPTION.get(dom_b[0], STRESS_PERCEPTION["Venus"])[:3]
+    base_b_sees_a = STRESS_PERCEPTION.get(dom_a[0], STRESS_PERCEPTION["Mercury"])[:3]
+
+    perc_a_sees_b = _apply_lens(base_a_sees_b, dom_a[0], attachment_a)
+    perc_b_sees_a = _apply_lens(base_b_sees_a, dom_b[0], attachment_b)
+
+    # enforce directional uniqueness (avoid mirrored wording)
+    normalized_a = {x.lower().strip() for x in perc_a_sees_b}
+    fallback_for_b = STRESS_PERCEPTION.get(dom_b[0], STRESS_PERCEPTION["Mercury"]) + STRESS_PERCEPTION.get("Ketu", [])
+    for i, txt in enumerate(list(perc_b_sees_a)):
+        if txt.lower().strip() in normalized_a:
+            alt = None
+            for cand in fallback_for_b:
+                if cand.lower().strip() not in normalized_a and cand.lower().strip() not in {y.lower().strip() for y in perc_b_sees_a}:
+                    alt = cand
+                    break
+            if alt:
+                perc_b_sees_a[i] = f"{alt} — filtered through { _observer_lens(dom_b[0], attachment_b)[0] }"
+
+    psych_note = "Neither perception is wrong. They're each seeing through the other person's stress pattern, filtered by their own lens."
 
     section3 = {
         "id": "psychological",
@@ -317,9 +366,10 @@ def render_pair_reading(
         "b_perceives_a": {"label": f"How {name_b} perceives {name_a} under stress", "items": perc_b_sees_a},
         "note": psych_note,
         "calc": [
-            f"Stress perception is derived from the other person's dominant planet — how that planet's activation pattern looks to someone with a different system.",
-            f"{name_a} sees {name_b} through the behavioral signature of {PLANET_LABELS.get(dom_b[0], dom_b[0])} under stress (score {_score(forces_b, dom_b[0])}).",
-            f"{name_b} sees {name_a} through the behavioral signature of {PLANET_LABELS.get(dom_a[0], dom_a[0])} under stress (score {_score(forces_a, dom_a[0])}).",
+            f"Each side starts from the OTHER person's dominant-planet stress signature, then applies the OBSERVER's lens (dominant + attachment).",
+            f"{name_a} lens: {PLANET_LABELS.get(dom_a[0], dom_a[0])} + {attachment_a.replace('_', ' ')}. Target signature: {PLANET_LABELS.get(dom_b[0], dom_b[0])} ({_score(forces_b, dom_b[0])}).",
+            f"{name_b} lens: {PLANET_LABELS.get(dom_b[0], dom_b[0])} + {attachment_b.replace('_', ' ')}. Target signature: {PLANET_LABELS.get(dom_a[0], dom_a[0])} ({_score(forces_a, dom_a[0])}).",
+            "A non-duplication pass enforces directional wording, so A→B and B→A do not collapse into mirrored reads.",
         ],
     }
 
