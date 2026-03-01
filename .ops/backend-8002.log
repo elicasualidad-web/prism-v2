@@ -1,0 +1,391 @@
+INFO:     Started server process [348017]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8002 (Press CTRL+C to quit)
+INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "OPTIONS /api/auth/login HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/me HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/chart HTTP/1.1" 404 Not Found
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/reading HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/discover?mode=intimacy&limit=6&show_celebrities=false HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/chart HTTP/1.1" 404 Not Found
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/jyotish HTTP/1.1" 404 Not Found
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/me HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/reading HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/discover?mode=intimacy&limit=6&show_celebrities=false HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/modes HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/jyotish HTTP/1.1" 404 Not Found
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/modes HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/reading HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/reading HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "POST /api/engine/query HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "POST /api/engine/query HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "POST /api/engine/query HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59726 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     179.0.58.217:0 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     179.0.58.217:0 - "POST /api/engine/query HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "OPTIONS /api/auth/login HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "OPTIONS /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "OPTIONS /api/profile/reading HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "OPTIONS /api/profile/me HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "OPTIONS /api/profile/chart HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "OPTIONS /api/profile/reading HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "OPTIONS /api/profile/chart HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "OPTIONS /api/discover?mode=intimacy&limit=6&show_celebrities=false HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "OPTIONS /api/profile/me HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "OPTIONS /api/discover?mode=intimacy&limit=6&show_celebrities=false HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "OPTIONS /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/profile/me HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/profile/chart HTTP/1.1" 404 Not Found
+INFO:     216.247.92.168:0 - "GET /api/profile/reading HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/profile/chart HTTP/1.1" 404 Not Found
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/profile/me HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/profile/reading HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/discover?mode=intimacy&limit=6&show_celebrities=false HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "OPTIONS /api/profile/jyotish HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/discover?mode=intimacy&limit=6&show_celebrities=false HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "OPTIONS /api/profile/modes HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "OPTIONS /api/profile/modes HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/profile/jyotish HTTP/1.1" 404 Not Found
+INFO:     216.247.92.168:0 - "GET /api/profile/modes HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/profile/jyotish HTTP/1.1" 404 Not Found
+INFO:     216.247.92.168:0 - "GET /api/profile/modes HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 401 Unauthorized
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "OPTIONS /api/connections?status=pending HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "OPTIONS /api/connections?status=accepted HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "OPTIONS /api/conversations HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "OPTIONS /api/connections?status=accepted HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "OPTIONS /api/connections?status=pending HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "OPTIONS /api/connections/pending HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "OPTIONS /api/conversations HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "OPTIONS /api/connections/pending HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 401 Unauthorized
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/conversations HTTP/1.1" 401 Unauthorized
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/connections?status=accepted HTTP/1.1" 401 Unauthorized
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/connections?status=pending HTTP/1.1" 401 Unauthorized
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/connections/pending HTTP/1.1" 401 Unauthorized
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/connections/pending HTTP/1.1" 401 Unauthorized
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/connections?status=accepted HTTP/1.1" 401 Unauthorized
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/conversations HTTP/1.1" 401 Unauthorized
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/connections?status=pending HTTP/1.1" 401 Unauthorized
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "OPTIONS /api/decks HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "OPTIONS /api/decks HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/decks HTTP/1.1" 401 Unauthorized
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/decks HTTP/1.1" 401 Unauthorized
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 401 Unauthorized
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "OPTIONS /api/discover?mode=intimacy&limit=40&min_score=0&show_celebrities=false&lang=en HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 401 Unauthorized
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "OPTIONS /api/discover?mode=intimacy&limit=40&min_score=0&show_celebrities=false&lang=en HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/me HTTP/1.1" 401 Unauthorized
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/discover?mode=intimacy&limit=40&min_score=0&show_celebrities=false&lang=en HTTP/1.1" 401 Unauthorized
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 401 Unauthorized
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/me HTTP/1.1" 401 Unauthorized
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/discover?mode=intimacy&limit=40&min_score=0&show_celebrities=false&lang=en HTTP/1.1" 401 Unauthorized
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/me HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/reading HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/discover?mode=intimacy&limit=6&show_celebrities=false HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/chart HTTP/1.1" 404 Not Found
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/me HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/reading HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/jyotish HTTP/1.1" 404 Not Found
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/chart HTTP/1.1" 404 Not Found
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/discover?mode=intimacy&limit=6&show_celebrities=false HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/modes HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/jyotish HTTP/1.1" 404 Not Found
+INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/modes HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/reading HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/reading HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "POST /api/engine/query HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/chart HTTP/1.1" 404 Not Found
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/me HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/reading HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/discover?mode=intimacy&limit=6&show_celebrities=false HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/chart HTTP/1.1" 404 Not Found
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/me HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/jyotish HTTP/1.1" 404 Not Found
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/reading HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/discover?mode=intimacy&limit=6&show_celebrities=false HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/modes HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/jyotish HTTP/1.1" 404 Not Found
+INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/modes HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "OPTIONS /api/auth/login HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "OPTIONS /api/discover?mode=intimacy&limit=40&min_score=0&show_celebrities=false&lang=en HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "OPTIONS /api/discover?mode=intimacy&limit=40&min_score=0&show_celebrities=false&lang=en HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/profile/me HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "GET /api/discover?mode=intimacy&limit=40&min_score=0&show_celebrities=false&lang=en HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "GET /api/profile/me HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "GET /api/discover?mode=intimacy&limit=40&min_score=0&show_celebrities=false&lang=en HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "GET /api/profile/reading HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "GET /api/profile/me HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "GET /api/discover?mode=intimacy&limit=6&show_celebrities=false HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "GET /api/profile/chart HTTP/1.1" 404 Not Found
+INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "GET /api/profile/me HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "GET /api/profile/modes HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "GET /api/profile/reading HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "GET /api/profile/chart HTTP/1.1" 404 Not Found
+INFO:     216.247.92.168:0 - "GET /api/profile/modes HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "GET /api/discover?mode=intimacy&limit=6&show_celebrities=false HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "OPTIONS /api/profile/birth HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "OPTIONS /api/profile/birth HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "OPTIONS /api/blocks HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "OPTIONS /api/blocks HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "GET /api/blocks HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "GET /api/profile/birth HTTP/1.1" 405 Method Not Allowed
+INFO:     216.247.92.168:0 - "GET /api/blocks HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "GET /api/profile/birth HTTP/1.1" 405 Method Not Allowed
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "OPTIONS /api/connections?status=accepted HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "OPTIONS /api/connections/pending HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "OPTIONS /api/connections?status=pending HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "OPTIONS /api/connections?status=pending HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "OPTIONS /api/conversations HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "OPTIONS /api/connections/pending HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "OPTIONS /api/conversations HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "OPTIONS /api/connections?status=accepted HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/conversations HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "GET /api/connections/pending HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "GET /api/connections?status=accepted HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "GET /api/connections?status=pending HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "GET /api/conversations HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "GET /api/connections?status=accepted HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "GET /api/connections/pending HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "GET /api/connections?status=pending HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "GET /api/profile/me HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "GET /api/discover?mode=intimacy&limit=40&min_score=0&show_celebrities=false&lang=en HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "GET /api/profile/me HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "GET /api/discover?mode=intimacy&limit=40&min_score=0&show_celebrities=false&lang=en HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+INFO:     216.247.92.168:0 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/profile/me HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/profile/reading HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/discover?mode=intimacy&limit=6&show_celebrities=false HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/profile/chart HTTP/1.1" 404 Not Found
+INFO:     216.247.92.168:0 - "GET /api/profile/reading HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/profile/me HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/profile/chart HTTP/1.1" 404 Not Found
+INFO:     216.247.92.168:0 - "GET /api/discover?mode=intimacy&limit=6&show_celebrities=false HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/profile/modes HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/profile/jyotish HTTP/1.1" 404 Not Found
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/profile/modes HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/profile/jyotish HTTP/1.1" 404 Not Found
+INFO:     216.247.92.168:0 - "OPTIONS /api/decks HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "OPTIONS /api/decks HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/profile/me HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/discover?mode=intimacy&limit=40&min_score=0&show_celebrities=false&lang=en HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/decks HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/profile/me HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/discover?mode=intimacy&limit=40&min_score=0&show_celebrities=false&lang=en HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "OPTIONS /api/decks/deck_1d70c5203dde HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/decks HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/decks/deck_1d70c5203dde HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "OPTIONS /api/decks/deck_1d70c5203dde/physics?lens=intimacy HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/decks/deck_1d70c5203dde/physics?lens=intimacy HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "OPTIONS /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     179.0.58.217:0 - "GET / HTTP/1.1" 404 Not Found
+INFO:     86.127.77.174:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+INFO:     86.127.77.174:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "OPTIONS /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [348017]

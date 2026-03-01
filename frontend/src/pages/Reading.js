@@ -289,7 +289,6 @@ function SectionBlock({ section, index }) {
 
 export default function Reading() {
   const navigate = useNavigate();
-  const { user } = useAuth();
   const [reading, setReading] = useState(null);
   const [loading, setLoading] = useState(true);
 
