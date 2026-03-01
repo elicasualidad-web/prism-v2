@@ -808,6 +808,7 @@ function ModeProfilePanel({ name, picture, modeData, pillarScore, color, align =
   const broadcast = MODE_BROADCAST[modeTab] || {};
   const broadcastLabel = isMe ? broadcast.self : broadcast.other;
   const modePhotos = m.photos || [];
+  const { dark } = useTheme();
 
   return (
     <div className={`flex flex-col gap-3 justify-between ${isRight ? 'items-end text-right' : 'items-start'}`}>
@@ -824,7 +825,7 @@ function ModeProfilePanel({ name, picture, modeData, pillarScore, color, align =
         <div className="flex items-center justify-between mb-1">
           {/* Only the label text triggers the tooltip */}
           <div className="relative group inline-block cursor-help">
-            <span className="text-xs font-mono text-[#8C8882] uppercase border-b border-dotted border-[#8C8882]/50">
+            <span className="text-sm font-mono uppercase border-b border-dotted" style={{ color: dark ? '#A8A29C' : '#5C5852', borderColor: dark ? '#A8A29C66' : '#8C888266' }}>
               {tip.title.replace('Planetary forces calculation for ', '')} · Planetary forces
             </span>
             {/* Tooltip */}
@@ -852,12 +853,12 @@ function ModeProfilePanel({ name, picture, modeData, pillarScore, color, align =
 
       {/* Mode description or structured placeholder */}
       {m.description ? (
-        <p className="text-base text-[#FAF8F4] leading-relaxed">{m.description}</p>
+        <p className="text-lg leading-relaxed" style={{ color: dark ? '#FAF8F4' : '#2D2A26' }}>{m.description}</p>
       ) : isMe ? (
         <div className="w-full border-2 border-dashed rounded-xl p-4 text-center transition-all"
           style={{ borderColor: modeColor + '40', background: modeColor + '05' }}>
-          <p className="text-xs font-medium text-[#2D2A26] mb-1">Your {m.mode_type} profile is empty</p>
-          <p className="text-xs text-[#8C8882] mb-3 leading-relaxed">Adding it changes what they see.</p>
+          <p className="text-sm font-medium mb-1" style={{ color: dark ? '#FAF8F4' : '#2D2A26' }}>Your {m.mode_type} profile is empty</p>
+          <p className="text-sm mb-3 leading-relaxed" style={{ color: dark ? '#A8A29C' : '#5C5852' }}>Adding it changes what they see.</p>
           <a href="/dashboard" className="text-xs font-mono underline" style={{ color: modeColor }}>Complete this profile →</a>
         </div>
       ) : (
@@ -880,7 +881,7 @@ function ModeProfilePanel({ name, picture, modeData, pillarScore, color, align =
       {/* Public photos under profile fields */}
       {modePhotos.length > 0 && (
         <div className="w-full">
-          <p className={`text-[10px] font-mono uppercase tracking-[0.22em] text-[#8C8882] mb-2 ${isRight ? 'text-right' : ''}`}>
+          <p className={`text-xs font-mono uppercase tracking-[0.22em] mb-2 ${isRight ? 'text-right' : ''}`} style={{ color: dark ? '#A8A29C' : '#5C5852' }}>
             Public photos
           </p>
           <ScrollablePhotos photos={modePhotos} color={color} align={isRight ? 'right' : 'left'} />
@@ -949,7 +950,7 @@ function MatchModeProfiles({ myModes, theirModes, nameA, nameB, pictureA, pictur
                   {side.data?.items?.slice(0, 3).map((item, j) => (
                     <div key={j} className="flex items-start gap-2">
                       <span className="w-1 h-1 rounded-full mt-1.5 flex-shrink-0" style={{ backgroundColor: meta.color + '80' }} />
-                      <p className="text-base leading-relaxed" style={{ color: dark ? '#FAF8F4' : '#2D2A26' }}>{item}</p>
+                      <p className="text-lg leading-relaxed" style={{ color: dark ? '#FAF8F4' : '#2D2A26' }}>{item}</p>
                     </div>
                   ))}
                 </div>
@@ -1534,7 +1535,7 @@ export default function MatchDetail() {
               <div className="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#EAE5DD]">
                 {[{ label: frame.aLabel, data: psychSection.a_perceives_b }, { label: frame.bLabel, data: psychSection.b_perceives_a }].map((side, i) => (
                   <div key={i} className="p-5">
-                    <p className="text-xs font-mono text-[#8C8882] leading-relaxed mb-3">{side.label}</p>
+                    <p className="text-sm font-mono leading-relaxed mb-3" style={{ color: dark ? '#A8A29C' : '#5C5852' }}>{side.label}</p>
                     <div className="space-y-1.5">
                       {side.data?.items?.slice(0, 3).map((item, j) => (
                         <div key={j} className="flex items-start gap-2">
