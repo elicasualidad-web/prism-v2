@@ -170,7 +170,7 @@ export default function Navigation() {
 
       {/* Mobile Nav */}
       <div className={`md:hidden flex justify-around border-t py-2 ${dark ? 'border-[#2D2A26] bg-[#111009]' : 'border-[#EAE5DD] bg-[#FAF8F4]'}`}>
-        {navItems.slice(0, canAccessTerminal ? 6 : 5).map(item => {
+        {navItems.slice(0, 5).map(item => {
           const isActive = pathname.startsWith(item.path);
           const Icon = item.icon;
           return (
