@@ -1514,8 +1514,12 @@ export default function MatchDetail() {
           {/* One-line truth — tight, no dead space */}
           {oneLine && (
             <div className="text-center mt-3 mb-0 px-4">
-              <p className="text-sm font-light mx-auto max-w-xl"
-                style={{ fontFamily: "'Playfair Display', serif", color: dark ? '#CFC7BE' : '#4A453F' }}>
+              <p className="text-sm font-light mx-auto max-w-xl rounded-lg px-3 py-1.5"
+                style={{
+                  fontFamily: "'Playfair Display', serif",
+                  color: dark ? '#F3EEE7' : '#2D2A26',
+                  background: dark ? 'rgba(255,255,255,0.08)' : 'rgba(45,42,38,0.08)'
+                }}>
                 {oneLine}
               </p>
             </div>
@@ -1581,7 +1585,7 @@ export default function MatchDetail() {
             {/* One-Line Truth footer */}
             {oneLine && (
               <div className="bg-[#2D2A26] rounded-2xl p-10 text-center my-10">
-                <p className="text-[13px] font-mono uppercase tracking-[0.35em] text-[#FAF8F4]/30 mb-4">One-Line Truth</p>
+                <p className="text-[13px] font-mono uppercase tracking-[0.35em] mb-4" style={{ color: '#E7DFD5' }}>One-Line Truth</p>
                 <p className="text-xl md:text-2xl font-light text-[#FAF8F4] leading-relaxed max-w-lg mx-auto"
                   style={{ fontFamily: "'Playfair Display', serif" }}>{oneLine}</p>
               </div>
