@@ -15,13 +15,13 @@ const API_BASE = process.env.REACT_APP_BACKEND_URL;
 
 // ── Dark palette ──────────────────────────────────────────────────────────────
 const D = {
-  bg:      '#0E0C09',
-  surface: '#1A1714',
-  muted:   '#231F1B',
-  border:  '#2D2926',
-  t1:      '#FAF8F4',
-  t2:      '#A8A29C',
-  t3:      '#6B6560',
+  bg:      '#171717',
+  surface: '#1F1F1F',
+  muted:   '#262626',
+  border:  '#333333',
+  t1:      '#F5F5F5',
+  t2:      '#B3B3B3',
+  t3:      '#8A8A8A',
 };
 
 export default function Landing() {
