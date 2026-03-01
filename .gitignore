@@ -182,3 +182,6 @@ frontend/node_modules/.cache/default-development/73.pack
 # Environment files
 *.env
 *.env.*
+
+# runtime ops logs (do not track)
+.ops/checkpoints.log
