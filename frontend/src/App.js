@@ -19,7 +19,6 @@ import Report from './pages/Report';
 import Methodology from './pages/Methodology';
 import Analytics from './pages/Analytics';
 import Feedback from './pages/Feedback';
-import Reading from './pages/Reading';
 import CircleDetail from './pages/CircleDetail';
 import Compare from './pages/Compare';
 import ClaimProfile from './pages/ClaimProfile';
@@ -117,7 +116,6 @@ function AppRouter() {
         <Route path="/claim/:profileId" element={<ClaimProfile />} />
         <Route path="/methodology" element={<Methodology />} />
         <Route path="/feedback" element={<ProtectedRoute><Feedback /></ProtectedRoute>} />
-        <Route path="/reading" element={<ProtectedRoute><Reading /></ProtectedRoute>} />
         <Route path="/admin/analytics" element={<Analytics />} />
       </Routes>
     </>
