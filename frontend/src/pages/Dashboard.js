@@ -1199,12 +1199,14 @@ export default function Dashboard() {
                     : { color: th.t2 }}>
                   Intelligence Layers
                 </button>
-                <button onClick={() => setReadingLayer('jyotish')}
+                <button onClick={() => {
+                  setReadingLayer('jyotish');
+                  if (!jyotishReading) api.getJyotishReading().then(j => { if (j && j.type) setJyotishReading(j); }).catch(() => {});
+                }}
                   className="px-5 py-2 rounded-xl text-xs font-medium transition-all focus:outline-none"
                   style={readingLayer === 'jyotish'
                     ? { background: th.t1, color: th.bgCard }
-                    : { color: th.t2 }}
-                  disabled={!jyotishReading}>
+                    : { color: th.t2 }}>
                   Classical Jyotish
                 </button>
               </div>
