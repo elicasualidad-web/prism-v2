@@ -103,6 +103,29 @@ export default function PersonCard({ profile, user }) {
   };
   const timeBadge = TIME_LABELS[timeAccuracy];
 
+  const looksEncrypted = (v) => {
+    if (typeof v !== 'string') return false;
+    const t = v.trim();
+    return /^gAAAAA[A-Za-z0-9_\-+/=]+$/.test(t);
+  };
+
+  const safeBirthDate = (() => {
+    const v = profile?.birth_info?.birth_date;
+    if (!v || looksEncrypted(v)) return '';
+    const d = new Date(`${v}T12:00:00`);
+    return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  })();
+  const safeBirthTime = (() => {
+    const v = profile?.birth_info?.birth_time;
+    if (!v || looksEncrypted(v) || String(v).toLowerCase().includes('invalid')) return '';
+    return String(v);
+  })();
+  const safeBirthCity = (() => {
+    const v = profile?.birth_info?.city;
+    if (!v || looksEncrypted(v) || String(v).toLowerCase().includes('invalid')) return '';
+    return String(v);
+  })();
+
   return (
     <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 md:p-8 prism-shadow" data-testid="person-card">
       {/* Header */}
@@ -127,14 +150,14 @@ export default function PersonCard({ profile, user }) {
             {/* Birth info — always visible */}
             {profile.birth_info && (
               <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 mt-1.5">
-                {profile.birth_info.birth_date && (
-                  <span className="text-[11px] text-[#8C8882] font-mono">{profile.birth_info.birth_date}</span>
+                {safeBirthDate && (
+                  <span className="text-[11px] text-[#8C8882] font-mono">{safeBirthDate}</span>
                 )}
-                {profile.birth_info.birth_time && (
-                  <span className="text-[11px] text-[#8C8882] font-mono">{profile.birth_info.birth_time}</span>
+                {safeBirthTime && (
+                  <span className="text-[11px] text-[#8C8882] font-mono">{safeBirthTime}</span>
                 )}
-                {profile.birth_info.city && (
-                  <span className="text-[11px] text-[#8C8882]">{profile.birth_info.city}</span>
+                {safeBirthCity && (
+                  <span className="text-[11px] text-[#8C8882]">{safeBirthCity}</span>
                 )}
               </div>
             )}
