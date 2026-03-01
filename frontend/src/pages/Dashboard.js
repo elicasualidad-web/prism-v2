@@ -557,7 +557,7 @@ function ProfileMosaic({ sections }) {
   const toggle = (id) => setExpanded(prev => prev === id ? null : id);
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
       {sections.map((section, idx) => {
         const cfg = TILE_CONFIG[section.id] || { color: '#2D2A26', icon: Brain, label: section.title };
         const Icon = cfg.icon;
@@ -897,7 +897,6 @@ export default function Dashboard() {
   const [activeMode, setActiveMode] = useState(user?.active_mode || 'friendship');
   const [jyotishReading, setJyotishReading] = useState(null);
   const [readingLayer, setReadingLayer] = useState('intelligence'); // 'intelligence' | 'jyotish'
-  const [showAdvanced, setShowAdvanced] = useState(false);
 
   const loadData = async (celebToggle) => {
     try {
@@ -908,7 +907,7 @@ export default function Dashboard() {
         api.getProfileChart().catch(() => null),
       ]);
       setProfile(prof);
-      setDailyMatches((matches || []).slice(0, 4));
+      setDailyMatches(matches);
       if (rd && !rd.detail) setReading(rd);
       if (ch && !ch.detail) setChart(ch);
       setForces(prof?.forces || null);
@@ -964,7 +963,7 @@ export default function Dashboard() {
         background: `radial-gradient(ellipse 60% 90% at 85% 30%, ${domColor}14 0%, transparent 65%), ${th.bg}` }}
         data-testid="dashboard-hero">
 
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-12 py-20 grid md:grid-cols-[1fr_320px] gap-10 items-start">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-12 py-14 grid md:grid-cols-[1fr_320px] gap-10 items-start">
           <ProfileModeCard
             profile={profile} user={user}
             domLabel={domLabel} domPlanet={domPlanet} chartLagna={chart?.lagna_name}
@@ -1009,7 +1008,7 @@ export default function Dashboard() {
 
         {/* ══ 2. THREE BIG CARDS ══ */}
         {(coreStrength || shadowSection) && (
-          <section className="py-24 border-b" style={{ borderColor: th.bd }} data-testid="cockpit-cards">
+          <section className="py-10 border-b" style={{ borderColor: th.bd }} data-testid="cockpit-cards">
             <div className="grid md:grid-cols-3 gap-5">
               {coreStrength && (
                 <div className="border rounded-2xl p-6 flex flex-col" style={{ borderColor: th.bd, background: th.bgCard }}>
@@ -1055,28 +1054,9 @@ export default function Dashboard() {
           </section>
         )}
 
-        {/* Focus mode controls */}
-        <section className="py-10 border-b" style={{ borderColor: th.bd }}>
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm font-mono uppercase tracking-[0.2em] mb-1" style={{ color: th.t3 }}>Dashboard focus mode</p>
-              <p className="text-sm" style={{ color: th.t2 }}>Minimal by default. Advanced architecture can be expanded when needed.</p>
-            </div>
-            <button
-              onClick={() => setShowAdvanced(v => !v)}
-              className="px-4 py-2 rounded-xl text-xs font-medium transition-all border"
-              style={showAdvanced ? { borderColor: th.t1, color: th.bgCard, background: th.t1 } : { borderColor: th.bd, color: th.t2 }}
-            >
-              {showAdvanced ? 'Hide Advanced' : 'Show Advanced'}
-            </button>
-          </div>
-        </section>
-
-        {showAdvanced && (
-          <>
         {/* ══ 3. SIGNAL STRENGTH ══ */}
         {sortedForces.some(f => f.score > 0) && (
-          <section className="py-24 border-b" style={{ borderColor: th.bd }} data-testid="planet-forces">
+          <section className="py-10 border-b" style={{ borderColor: th.bd }} data-testid="planet-forces">
             <div className="flex items-end justify-between mb-8">
               <p className="text-sm font-mono uppercase tracking-[0.2em]" style={{ color: th.t3 }}>Signal Strength</p>
               <p className="text-xs font-mono" style={{ color: th.t3 }}>Planetary forces 0–100</p>
@@ -1117,7 +1097,7 @@ export default function Dashboard() {
 
         {/* ══ 4. CORE ARCHITECTURE ══ */}
         {coreOS && (
-          <section className="py-24 border-b" style={{ borderColor: th.bd }} data-testid="core-architecture">
+          <section className="py-10 border-b" style={{ borderColor: th.bd }} data-testid="core-architecture">
             <p className="text-sm font-mono uppercase tracking-[0.2em] mb-8" style={{ color: th.t3 }}>Core Architecture</p>
             <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x rounded-2xl overflow-hidden border"
               style={{ borderColor: th.bd, divideColor: th.bd }}>
@@ -1150,7 +1130,7 @@ export default function Dashboard() {
 
         {/* ══ 5. PLANETARY PLACEMENTS ══ */}
         {chart?.planets?.length > 0 && (
-          <section className="py-24 border-b" style={{ borderColor: th.bd }} data-testid="jyotish-chart">
+          <section className="py-10 border-b" style={{ borderColor: th.bd }} data-testid="jyotish-chart">
             <div className="flex items-end justify-between mb-8">
               <div>
                 <p className="text-sm font-mono uppercase tracking-[0.2em] mb-1" style={{ color: th.t3 }}>Your Chart</p>
@@ -1207,12 +1187,8 @@ export default function Dashboard() {
           </section>
         )}
 
-
-          </>
-        )}
-
         {/* ══ 6/7. READING LAYERS ══ */}
-        <section className="py-24 border-b" style={{ borderColor: th.bd }}>
+        <section className="py-10 border-b" style={{ borderColor: th.bd }}>
           <div className="flex items-end justify-between mb-8">
             <div>
               <div className="inline-flex rounded-2xl border overflow-hidden p-1 gap-1" style={{ borderColor: th.bd, background: th.bgCard }}>
@@ -1284,7 +1260,7 @@ export default function Dashboard() {
         </section>
 
         {/* ══ 7. YOUR FIELD ══ */}
-        <section className="py-24" data-testid="your-field">
+        <section className="py-12" data-testid="your-field">
           <div className="flex items-end justify-between mb-8">
             <div>
               <p className="text-sm font-mono uppercase tracking-[0.2em] mb-1" style={{ color: th.t3 }}>Your Field</p>
@@ -1316,7 +1292,7 @@ export default function Dashboard() {
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {dailyMatches.map((match, i) => (
                 <PrismCard key={match.user_id} match={match}
                   onClick={() => navigate(`/match/${match.user_id}`)} rank={i}
