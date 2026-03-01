@@ -478,7 +478,7 @@ function PersonCard({ name, dominant, traits = [], stabilizes = [], color, align
   return (
     <div className={`space-y-2.5 ${isRight ? 'text-right' : ''}`}>
       {dominant && (
-        <p className="text-xs font-mono text-[#8C8882] italic">{dominant}</p>
+        <p className="text-sm font-mono text-[#3B3732] italic font-medium">{dominant}</p>
       )}
       <div className={`flex flex-wrap gap-1.5 ${isRight ? 'justify-end' : ''}`}>
         {all.map((t, i) => <Chip key={i} text={t} color={color} />)}
@@ -571,7 +571,7 @@ function PairSection({ section, index, stateMode = 'baseline', nameA, nameB }) {
               nameA={nameA} nameB={nameB}
               leftContent={
                 <div className="space-y-2">
-                  <p className="text-xs font-mono text-[#8C8882] leading-relaxed">{section.a_perceives_b?.label}</p>
+                  <p className="text-sm font-mono text-[#5C5852] leading-relaxed">{section.a_perceives_b?.label}</p>
                   <ChipList items={section.a_perceives_b?.items} color={stateMode === 'conflict' ? '#FF5A00' : stateMode === 'activated' ? '#8B5CF6' : COLOR_A} />
                 </div>
               }
@@ -584,7 +584,7 @@ function PairSection({ section, index, stateMode = 'baseline', nameA, nameB }) {
               }
               rightContent={
                 <div className="space-y-2 md:text-right">
-                  <p className="text-xs font-mono text-[#8C8882] leading-relaxed">{section.b_perceives_a?.label}</p>
+                  <p className="text-sm font-mono text-[#5C5852] leading-relaxed">{section.b_perceives_a?.label}</p>
                   <div className="flex flex-wrap gap-1.5 md:justify-end">
                     {section.b_perceives_a?.items?.map((t, i) => <Chip key={i} text={t} color={stateMode === 'conflict' ? '#FF8C00' : stateMode === 'activated' ? '#F59E0B' : COLOR_B} />)}
                   </div>
