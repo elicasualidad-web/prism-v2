@@ -240,6 +240,7 @@ function PersonProfile({ name, picture, planets, lagna, birthDisplay, currentCit
 
   const birthCity = looksEncrypted(rawBirthCity) ? '' : rawBirthCity;
   const birthTime = looksEncrypted(rawBirthTime) ? '' : rawBirthTime;
+  const safeCurrentCity = looksEncrypted(currentCity || '') ? '' : (currentCity || '');
 
   const birthDate = (() => {
     if (!rawBirthDate || looksEncrypted(rawBirthDate) || String(rawBirthDate).toLowerCase().includes('invalid')) return '';
@@ -252,7 +253,7 @@ function PersonProfile({ name, picture, planets, lagna, birthDisplay, currentCit
   const zodiacCols = [
     sunSign  && { val: sunSign, glyph: sunGlyph, label: 'Sun', glyphColor: '#F59E0B', glow: '0 0 10px rgba(245,158,11,0.45)' },
     moonSign && { val: moonSign, glyph: moonGlyph, label: 'Moon', glyphColor: '#60A5FA', glow: '0 0 10px rgba(96,165,250,0.45)' },
-    currentCity && { val: currentCity, label: 'Lives in' },
+    safeCurrentCity && { val: safeCurrentCity, label: 'Lives in' },
   ].filter(Boolean);
 
   return (
