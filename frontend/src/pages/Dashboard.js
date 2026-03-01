@@ -174,28 +174,14 @@ function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onAct
   const isActive = localActiveMode === tab;
   const isUnlocked = true;
   const fields = MODE_FIELD_CONFIG[tab] || [];
-  const sanitizeFieldValue = (v) => {
-    if (!v) return '';
-    if (typeof v === 'string') {
-      const t = v.trim();
-      if (!t) return '';
-      if (looksEncrypted(t)) return '';
-      if (t.toLowerCase() === 'invalid date') return '';
-      return t;
-    }
-    return String(v);
-  };
-  const filledFields = fields.filter(f => Boolean(sanitizeFieldValue(m[f.key])));
+  const filledFields = fields.filter(f => m[f.key]);
   const photoRules = MODE_PHOTO_RULES[tab] || MODE_PHOTO_RULES.friendship;
   const modePhotos = m.photos || [];
 
   const looksEncrypted = (v) => {
     if (typeof v !== 'string') return false;
     const t = v.trim();
-    if (!t) return false;
-    if (/^gAAAAA[A-Za-z0-9_\-+/=]+$/.test(t)) return true;
-    if (t.length >= 80 && /^[A-Za-z0-9_\-+/=]+$/.test(t)) return true;
-    return false;
+    return /^gAAAAA[A-Za-z0-9_\-+/=]+$/.test(t);
   };
 
   const formatDate = (d) => {
@@ -465,7 +451,7 @@ function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onAct
                 {filledFields.filter(f => f.key !== 'description' && f.key !== 'visibility').map(f => (
                   <span key={f.key} className="text-xs font-mono px-2.5 py-1 rounded-full border"
                     style={{ borderColor: th.bd, color: th.t2 }}>
-                    {f.label}: <span style={{ color: cfg.color }}>{sanitizeFieldValue(m[f.key])}</span>
+                    {f.label}: <span style={{ color: cfg.color }}>{m[f.key]}</span>
                   </span>
                 ))}
               </div>
