@@ -1584,10 +1584,16 @@ export default function MatchDetail() {
 
             {/* One-Line Truth footer */}
             {oneLine && (
-              <div className="bg-[#2D2A26] rounded-2xl p-10 text-center my-10">
-                <p className="text-[13px] font-mono uppercase tracking-[0.35em] mb-4" style={{ color: '#E7DFD5' }}>One-Line Truth</p>
-                <p className="text-xl md:text-2xl font-light text-[#FAF8F4] leading-relaxed max-w-lg mx-auto"
-                  style={{ fontFamily: "'Playfair Display', serif" }}>{oneLine}</p>
+              <div
+                className="rounded-2xl p-10 text-center my-10 border"
+                style={{
+                  background: dark ? '#2D2A26' : '#F4EFE7',
+                  borderColor: dark ? '#3A3530' : '#DDD2C3'
+                }}
+              >
+                <p className="text-[13px] font-mono uppercase tracking-[0.35em] mb-4" style={{ color: dark ? '#FAF8F4' : '#2D2A26' }}>One-Line Truth</p>
+                <p className="text-xl md:text-2xl font-light leading-relaxed max-w-lg mx-auto"
+                  style={{ fontFamily: "'Playfair Display', serif", color: dark ? '#FAF8F4' : '#2D2A26' }}>{oneLine}</p>
               </div>
             )}
             <p className="text-center text-[13px] font-mono text-[#C0B8B0] pb-10">Pure mechanics · {matchType} · Prism Engine v2</p>
