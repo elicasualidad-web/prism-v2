@@ -1,11 +1,30 @@
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
 async function request(path, options = {}) {
-  const res = await fetch(`${API}${path}`, {
+  // Build a clone-safe fetch init object to avoid postMessage cloning failures
+  // in browser relay/service-worker contexts.
+  const init = {
     credentials: 'include',
-    headers: { 'Content-Type': 'application/json', ...options.headers },
-    ...options,
-  });
+    method: options.method || 'GET',
+    headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+  };
+
+  if (Object.prototype.hasOwnProperty.call(options, 'body')) {
+    const body = options.body;
+    if (body instanceof Request) {
+      throw new Error('Invalid API payload: Request body objects are not supported');
+    }
+    if (body === undefined || body === null) {
+      // no body
+    } else if (typeof body === 'string' || body instanceof FormData || body instanceof Blob) {
+      init.body = body;
+      if (body instanceof FormData) delete init.headers['Content-Type'];
+    } else {
+      init.body = JSON.stringify(body);
+    }
+  }
+
+  const res = await fetch(`${API}${path}`, init);
   if (!res.ok) {
     const err = await res.json().catch(() => ({ detail: 'Request failed' }));
     const error = new Error(err.detail || 'Request failed');
