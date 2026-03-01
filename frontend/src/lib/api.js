@@ -57,6 +57,7 @@ export const api = {
   submitFeedback: (data) => request('/feedback', { method: 'POST', body: JSON.stringify(data) }),
   getPersonalReading: () => request('/profile/reading'),
   clearReadingCache: () => request('/profile/reading', { method: 'DELETE' }),
+  engineQuery: (payload) => request('/engine/query', { method: 'POST', body: JSON.stringify(payload || {}) }),
   getProfileChart: () => request('/profile/chart'),
   getBirthData: () => request('/profile/birth'),
   updateBirthData: (data) => request('/profile/birth', { method: 'PUT', body: JSON.stringify(data) }),

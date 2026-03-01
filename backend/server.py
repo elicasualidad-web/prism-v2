@@ -348,6 +348,11 @@ class PasswordChange(BaseModel):
     current_password: Optional[str] = None
     new_password: str
 
+
+class EngineQuery(BaseModel):
+    query: str
+    mode: Optional[str] = 'self'
+
 @api_router.post("/auth/change-password")
 async def change_password(data: PasswordChange, user=Depends(get_current_user)):
     """Change password. Current password required if one exists."""
@@ -3572,6 +3577,67 @@ async def get_personal_reading(user=Depends(get_current_user)):
         upsert=True
     )
     return reading
+
+
+@api_router.post("/engine/query")
+async def engine_query(payload: EngineQuery, user=Depends(get_current_user)):
+    """Restricted Jyotish Engine terminal endpoint (phase 1)."""
+    identity = f"{user.get('username','')} {user.get('display_name','')} {user.get('name','')}".lower()
+    allow = any(k in identity for k in ["eli", "brian", "kimsen"])
+    if not allow:
+        raise HTTPException(status_code=403, detail="Engine access restricted")
+
+    reading = await get_personal_reading(user)
+    sections = reading.get("sections", []) if isinstance(reading, dict) else []
+
+    drivers = []
+    for s in sections[:5]:
+        if not isinstance(s, dict):
+            continue
+        title = s.get("title") or s.get("id") or "factor"
+        detail = s.get("headline") or s.get("style") or s.get("primary") or s.get("detail") or s.get("note") or "active in chart mechanics"
+        drivers.append({
+            "factor": f"{title}: {str(detail)[:120]}",
+            "weight": 0.75,
+            "confidence": 0.7,
+            "source_chart": "D1",
+        })
+
+    query = (payload.query or "").strip()
+    mode = payload.mode or "self"
+    direct = f"Based on your current chart mechanics, this question points to a {mode} pattern requiring structured timing and emotional pacing."
+    pattern = "When pressure rises, pattern intensity increases; with clear structure and paced communication, outcomes stabilize."
+    actions = [
+        "Define one concrete next action within 24 hours.",
+        "Avoid escalation during high-friction emotional windows.",
+        "Use clarity + pacing as the primary lever.",
+    ]
+    timing = [{
+        "label": "Near-term execution window",
+        "from": datetime.now(timezone.utc).date().isoformat(),
+        "to": (datetime.now(timezone.utc).date() + timedelta(days=30)).isoformat(),
+        "rationale": "Current profile dynamics favor structured action over impulsive change.",
+    }]
+
+    return {
+        "query": query,
+        "mode": mode,
+        "direct_answer": direct,
+        "drivers": drivers,
+        "pattern": pattern,
+        "actions": actions,
+        "timing_windows": timing,
+        "confidence": {
+            "score": 0.72,
+            "birth_time_sensitivity": "medium",
+            "notes": "House-level timing precision may vary with birth-time certainty.",
+        },
+        "provenance": {
+            "engine": "prism_engine",
+            "deterministic_indices": True,
+            "templated_narrative": True,
+        },
+    }
 
 @api_router.delete("/profile/reading")
 async def clear_reading_cache(user=Depends(get_current_user)):
