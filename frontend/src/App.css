@@ -1,1 +1,11 @@
 /* Prism App Styles — minimal, most styling in Tailwind */
+
+/* Contrast safety overrides (dark mode) */
+.dark .text-\[\#2D2A26\] { color: #FAF8F4 !important; }
+.dark .text-\[\#5C5852\],
+.dark .text-\[\#6B6560\],
+.dark .text-\[\#8C8882\] { color: #A8A29C !important; }
+
+/* Ensure faint borders used as text separators remain visible in dark */
+.dark .border-\[\#8C8882\]\/40,
+.dark .border-\[\#8C8882\]\/50 { border-color: rgba(168,162,156,0.5) !important; }
