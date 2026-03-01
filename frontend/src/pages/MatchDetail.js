@@ -512,7 +512,7 @@ function PairSection({ section, index, stateMode = 'baseline', nameA, nameB }) {
   const t2 = dark ? '#A8A29C' : '#5C5852';
   const t3 = dark ? '#6B6560' : '#8C8882';
   const bd = dark ? '#2D2A26' : '#EAE5DD';
-  const bg = dark ? '#171410' : '#F6F3ED';
+  const bg = dark ? '#24211D' : '#F6F3ED';
 
   const body = (() => {
     switch (section.id) {
@@ -919,7 +919,7 @@ function MatchModeProfiles({ myModes, theirModes, nameA, nameB, pictureA, pictur
     <section className="border-b py-8 transition-all duration-500"
       style={{ borderColor: dark ? '#3A342E' : '#EAE5DD',
         background: dark
-          ? `radial-gradient(ellipse at 50% -20%, ${meta.color}1C 0%, rgba(24,22,19,0) 68%), linear-gradient(180deg, #211E1A 0%, #181613 100%)`
+          ? `radial-gradient(ellipse at 50% -20%, ${meta.color}1C 0%, rgba(36,33,29,0) 68%), linear-gradient(180deg, #2B2722 0%, #24211D 100%)`
           : `radial-gradient(ellipse at 50% -20%, ${meta.color}08 0%, transparent 65%)` }}>
 
       <div className="grid grid-cols-[1fr_1.6fr_1fr] gap-10 items-start mb-6">
@@ -978,7 +978,7 @@ function VedicSynastrySectionMD({ section, index, nameA, nameB }) {
   const t2 = dark ? '#A8A29C' : '#5C5852';
   const t3 = dark ? '#6B6560' : '#8C8882';
   const bd = dark ? '#2D2A26' : '#EAE5DD';
-  const bg = dark ? '#171410' : '#F6F3ED';
+  const bg = dark ? '#24211D' : '#F6F3ED';
   const [open, setOpen] = useState(index < 3);
 
   const renderBody = () => {
@@ -1188,7 +1188,7 @@ export default function MatchDetail() {
   const nameB = tu.display_name?.split(' ')[0] || 'Them';
 
   return (
-    <div className={`min-h-screen ${dark ? 'bg-[#181613]' : 'bg-[#F6F3ED]'}`}>
+    <div className={`min-h-screen ${dark ? 'bg-[#24211D]' : 'bg-[#F6F3ED]'}`}>
       <Navigation />
       <div className="max-w-[1100px] mx-auto px-6 lg:px-10">
 
