@@ -852,7 +852,7 @@ function ModeProfilePanel({ name, picture, modeData, pillarScore, color, align =
 
       {/* Mode description or structured placeholder */}
       {m.description ? (
-        <p className="text-sm text-[#2D2A26] leading-relaxed">{m.description}</p>
+        <p className="text-base text-[#FAF8F4] leading-relaxed">{m.description}</p>
       ) : isMe ? (
         <div className="w-full border-2 border-dashed rounded-xl p-4 text-center transition-all"
           style={{ borderColor: modeColor + '40', background: modeColor + '05' }}>
@@ -861,7 +861,7 @@ function ModeProfilePanel({ name, picture, modeData, pillarScore, color, align =
           <a href="/dashboard" className="text-xs font-mono underline" style={{ color: modeColor }}>Complete this profile →</a>
         </div>
       ) : (
-        <p className="text-sm text-[#8C8882] italic">
+        <p className="text-base text-[#A8A29C] italic">
           {name?.split(' ')[0]}'s {m.mode_type} profile not yet filled.
         </p>
       )}
@@ -870,7 +870,7 @@ function ModeProfilePanel({ name, picture, modeData, pillarScore, color, align =
       {filledFields.length > 0 && (
         <div className={`flex flex-wrap gap-1.5 ${isRight ? 'justify-end' : ''}`}>
           {filledFields.map(([k, label]) => (
-            <span key={k} className="text-xs font-mono px-2 py-0.5 rounded-full border border-[#EAE5DD] text-[#5C5852]">
+            <span key={k} className="text-sm font-mono px-2 py-0.5 rounded-full border border-[#EAE5DD] text-[#A8A29C]">
               {label}: <span style={{ color }}>{m[k]}</span>
             </span>
           ))}
@@ -944,12 +944,12 @@ function MatchModeProfiles({ myModes, theirModes, nameA, nameB, pictureA, pictur
               { label: frame.bLabel, data: psychSection.b_perceives_a },
             ].map((side, i) => (
               <div key={i} className="p-5" style={{ borderColor: dark ? '#2D2A26' : '#EAE5DD' }}>
-                <p className="text-xs font-mono leading-relaxed mb-3" style={{ color: dark ? '#6B6560' : '#8C8882' }}>{side.label}</p>
+                <p className="text-sm font-mono leading-relaxed mb-3" style={{ color: dark ? '#A8A29C' : '#5C5852' }}>{side.label}</p>
                 <div className="space-y-1.5">
                   {side.data?.items?.slice(0, 3).map((item, j) => (
                     <div key={j} className="flex items-start gap-2">
                       <span className="w-1 h-1 rounded-full mt-1.5 flex-shrink-0" style={{ backgroundColor: meta.color + '80' }} />
-                      <p className="text-sm leading-relaxed" style={{ color: dark ? '#A8A29C' : '#5C5852' }}>{item}</p>
+                      <p className="text-base leading-relaxed" style={{ color: dark ? '#FAF8F4' : '#2D2A26' }}>{item}</p>
                     </div>
                   ))}
                 </div>
