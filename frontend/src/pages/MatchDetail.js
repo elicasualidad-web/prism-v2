@@ -209,6 +209,11 @@ const SIGN_NAMES = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Sc
 // Keep zodiac symbols consistent with SynastryChart internal set
 const ZODIAC_CHARS = ['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];
 const ZODIAC_FONT = "'Noto Sans Symbols','Apple Symbols','Segoe UI Symbol','Symbola',serif";
+const isEncryptedLike = (v) => {
+  if (typeof v !== 'string') return false;
+  const t = v.trim();
+  return /^gAAAAA[A-Za-z0-9_\-+/=]+$/.test(t);
+};
 const getSign = (planets, name) => {
   const p = planets?.find(x => x.name === name);
   if (p === undefined || p?.sign === undefined || p?.sign === null) return '';
@@ -231,19 +236,12 @@ function PersonProfile({ name, picture, planets, lagna, birthDisplay, currentCit
   const rawBirthCity = birthDisplay?.city || '';
   const rawBirthDate = birthDisplay?.date || '';
   const rawBirthTime = birthDisplay?.time || '';
-  const looksEncrypted = (v) => {
-    if (typeof v !== 'string') return false;
-    const t = v.trim();
-    // Fernet-like payloads often include + / _ - and trailing =
-    return /^gAAAAA[A-Za-z0-9_\-+/=]+$/.test(t);
-  };
-
-  const birthCity = looksEncrypted(rawBirthCity) ? '' : rawBirthCity;
-  const birthTime = looksEncrypted(rawBirthTime) ? '' : rawBirthTime;
-  const safeCurrentCity = looksEncrypted(currentCity || '') ? '' : (currentCity || '');
+  const birthCity = isEncryptedLike(rawBirthCity) ? '' : rawBirthCity;
+  const birthTime = isEncryptedLike(rawBirthTime) ? '' : rawBirthTime;
+  const safeCurrentCity = isEncryptedLike(currentCity || '') ? '' : (currentCity || '');
 
   const birthDate = (() => {
-    if (!rawBirthDate || looksEncrypted(rawBirthDate) || String(rawBirthDate).toLowerCase().includes('invalid')) return '';
+    if (!rawBirthDate || isEncryptedLike(rawBirthDate) || String(rawBirthDate).toLowerCase().includes('invalid')) return '';
     const d = new Date(`${rawBirthDate}T12:00:00`);
     return Number.isNaN(d.getTime())
       ? ''
@@ -814,13 +812,18 @@ function ScrollablePhotos({ photos = [], color, align = 'left' }) {
 function ModeProfilePanel({ name, picture, modeData, pillarScore, color, align = 'left', modeColor, isMe, modeTab = 'closeness' }) {
   const m = modeData || {};
   const fields = Object.entries(MODE_FIELD_LABELS[m.mode_type || 'friendship'] || {});
-  const looksEncrypted = (v) => typeof v === 'string' && /^gAAAAA[A-Za-z0-9_\-+/=]+$/.test(v.trim());
-  const filledFields = fields.filter(([k]) => {
-    const v = m[k];
-    if (!v) return false;
-    if (typeof v === 'string' && looksEncrypted(v)) return false;
-    return true;
-  });
+  const sanitizeFieldValue = (v) => {
+    if (!v) return '';
+    if (typeof v === 'string') {
+      const t = v.trim();
+      if (!t) return '';
+      if (isEncryptedLike(t)) return '';
+      if (t.toLowerCase() === 'invalid date') return '';
+      return t;
+    }
+    return String(v);
+  };
+  const filledFields = fields.filter(([k]) => Boolean(sanitizeFieldValue(m[k])));
   const isRight = align === 'right';
   const tip = VEDIC_TOOLTIP[m.mode_type] || VEDIC_TOOLTIP.friendship;
   const broadcast = MODE_BROADCAST[modeTab] || {};
@@ -890,7 +893,7 @@ function ModeProfilePanel({ name, picture, modeData, pillarScore, color, align =
         <div className={`flex flex-wrap gap-1.5 ${isRight ? 'justify-end' : ''}`}>
           {filledFields.map(([k, label]) => (
             <span key={k} className="text-sm font-mono px-2 py-0.5 rounded-full border border-[#EAE5DD] text-[#A8A29C]">
-              {label}: <span style={{ color }}>{m[k]}</span>
+              {label}: <span style={{ color }}>{sanitizeFieldValue(m[k])}</span>
             </span>
           ))}
         </div>
