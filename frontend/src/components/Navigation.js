@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { useI18n } from '../contexts/I18nContext';
 import { api } from '../lib/api';
-import { Home, Compass, Users, Circle, Settings, Bell, Target, Moon, Sun, MessageSquarePlus } from 'lucide-react';
+import { Home, Compass, Users, Circle, Settings, Bell, Target, Moon, Sun, MessageSquarePlus, CircleHelp } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
 
 const NAV_ITEMS = [
@@ -67,10 +67,20 @@ export default function Navigation() {
   return (
     <nav className={`sticky top-0 z-50 backdrop-blur-md border-b ${dark ? 'bg-[#111009]/90 border-[#2D2A26]' : 'bg-[#F6F3ED]/80 border-[#EAE5DD]'}`} data-testid="main-nav">
       <div className="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between">
-        <button data-testid="nav-logo" onClick={() => navigate('/dashboard')} className="flex items-center gap-2 hover:opacity-80 transition-opacity">
-          <img src="https://customer-assets.emergentagent.com/job_78377fb4-d020-439f-9801-f81b39bfd530/artifacts/k4re7kdu_image.png" alt="Prism" className="h-8 w-8 object-contain rounded-lg" />
-          <span className={`text-sm font-medium tracking-[0.25em] uppercase font-mono ${dark ? 'text-[#FAF8F4]' : 'text-[#2D2A26]'}`}>Prism</span>
-        </button>
+        <div className="flex items-center gap-2">
+          <button data-testid="nav-logo" onClick={() => navigate('/dashboard')} className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+            <img src="https://customer-assets.emergentagent.com/job_78377fb4-d020-439f-9801-f81b39bfd530/artifacts/k4re7kdu_image.png" alt="Prism" className="h-8 w-8 object-contain rounded-lg" />
+            <span className={`text-sm font-medium tracking-[0.25em] uppercase font-mono ${dark ? 'text-[#FAF8F4]' : 'text-[#2D2A26]'}`}>Prism</span>
+          </button>
+          <button
+            onClick={() => navigate('/what-is-prism')}
+            className={`p-1 rounded-full border transition-all ${dark ? 'border-[#2D2A26] text-[#6B6560] hover:text-[#FAF8F4]' : 'border-[#EAE5DD] text-[#8C8882] hover:text-[#2D2A26]'}`}
+            title="What is Prism"
+            aria-label="What is Prism"
+          >
+            <CircleHelp className="w-3.5 h-3.5" strokeWidth={1.7} />
+          </button>
+        </div>
 
         <div className="hidden md:flex items-center gap-1">
           {NAV_ITEMS.map(item => {
