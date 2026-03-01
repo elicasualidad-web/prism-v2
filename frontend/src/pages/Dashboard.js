@@ -944,7 +944,7 @@ export default function Dashboard() {
   const coreOS = reading?.sections?.find(s => s.id === 'core_os');
   const shadowSection = reading?.sections?.find(s => s.id === 'shadow');
   const coreStrength = reading?.sections?.find(s => s.id === 'core_strength');
-  const journalSections = reading?.sections?.filter(s => !['core_os'].includes(s.id)) || [];
+  const terminalSections = reading?.sections || [];
 
   const rawForces = forces || {};
   const sortedForces = PLANETS.map(p => ({
@@ -1214,10 +1214,20 @@ export default function Dashboard() {
             </p>
           </div>
 
-          {readingLayer === 'intelligence' && journalSections.length > 0 && (
+          {readingLayer === 'intelligence' && (
             <div>
-              <p className="text-xs mb-8" style={{ color: th.t3 }}>Your behavioral architecture at a glance.</p>
-              <ProfileMosaic sections={journalSections} />
+              <p className="text-xs mb-8" style={{ color: th.t3 }}>Engine-derived intelligence from your /reading terminal output.</p>
+              {terminalSections.length > 0 ? (
+                <div>
+                  {terminalSections.map((section, i) => (
+                    <ReadingCard key={section.id || i} section={section} index={i} />
+                  ))}
+                </div>
+              ) : (
+                <div className="flex items-center justify-center py-16">
+                  <div className="w-5 h-5 border-2 border-t-transparent rounded-full animate-spin" style={{ borderColor: th.t1 }} />
+                </div>
+              )}
             </div>
           )}
 
