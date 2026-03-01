@@ -27,7 +27,6 @@ import ThreadDetail from './pages/ThreadDetail';
 import Compass from './pages/Compass';
 import SharedView from './pages/SharedView';
 import ShareCard from './pages/ShareCard';
-import WhatIsPrism from './pages/WhatIsPrism';
 import './App.css';
 
 function ProtectedRoute({ children }) {
@@ -117,7 +116,6 @@ function AppRouter() {
         <Route path="/s/:shareId" element={<ShareCard />} />
         <Route path="/claim/:profileId" element={<ClaimProfile />} />
         <Route path="/methodology" element={<Methodology />} />
-        <Route path="/what-is-prism" element={<WhatIsPrism />} />
         <Route path="/feedback" element={<ProtectedRoute><Feedback /></ProtectedRoute>} />
         <Route path="/reading" element={<ProtectedRoute><Reading /></ProtectedRoute>} />
         <Route path="/admin/analytics" element={<Analytics />} />

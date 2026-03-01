@@ -66,15 +66,6 @@ export default function Landing() {
           <div className="flex items-center gap-2">
             <img src="https://customer-assets.emergentagent.com/job_78377fb4-d020-439f-9801-f81b39bfd530/artifacts/k4re7kdu_image.png" alt="Prism" className="h-8 w-8 object-contain rounded-lg" />
             <span className="text-sm font-medium tracking-[0.25em] uppercase font-mono" style={{ color: D.t1 }}>Prism</span>
-            <button
-              onClick={() => navigate('/what-is-prism')}
-              className="p-1 rounded-full border transition-all"
-              style={{ borderColor: D.border, color: D.t3 }}
-              aria-label="What is Prism"
-              title="What is Prism"
-            >
-              <CircleHelp className="w-3.5 h-3.5" />
-            </button>
           </div>
           <div className="flex items-center gap-3">
             <LanguagePicker />
