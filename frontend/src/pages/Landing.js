@@ -62,20 +62,20 @@ export default function Landing() {
       {/* ── Nav ── */}
       <nav className="fixed top-0 w-full backdrop-blur-md border-b z-50"
         style={{ background: D.bg + 'e0', borderColor: D.border }}>
-        <div className="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
+        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <img src="https://customer-assets.emergentagent.com/job_78377fb4-d020-439f-9801-f81b39bfd530/artifacts/k4re7kdu_image.png" alt="Prism" className="h-9 w-9 object-contain rounded-lg" />
-            <span className="text-base font-medium tracking-[0.22em] uppercase font-mono" style={{ color: D.t1 }}>Prism</span>
+            <img src="https://customer-assets.emergentagent.com/job_78377fb4-d020-439f-9801-f81b39bfd530/artifacts/k4re7kdu_image.png" alt="Prism" className="h-8 w-8 object-contain rounded-lg" />
+            <span className="text-sm font-medium tracking-[0.25em] uppercase font-mono" style={{ color: D.t1 }}>Prism</span>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
             <LanguagePicker />
             <button data-testid="landing-email-login-toggle"
               onClick={() => setShowLogin(!showLogin)}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-lg border text-base font-medium transition-all"
+              className="flex items-center gap-2 px-4 py-2 rounded-lg border text-sm font-medium transition-all"
               style={{ borderColor: D.border, color: D.t2, background: 'transparent' }}
               onMouseEnter={e => { e.currentTarget.style.borderColor = D.t1; e.currentTarget.style.color = D.t1; }}
               onMouseLeave={e => { e.currentTarget.style.borderColor = D.border; e.currentTarget.style.color = D.t2; }}>
-              <LogIn className="w-5 h-5" strokeWidth={1.5} /> {t('landing.login')}
+              <LogIn className="w-4 h-4" strokeWidth={1.5} /> {t('landing.login')}
             </button>
             <span className="text-[9px] font-mono" style={{ color: D.t3 }}>{t('landing.invite_only')}</span>
           </div>
@@ -112,12 +112,12 @@ export default function Landing() {
       )}
 
       {/* ── Hero ── */}
-      <section className="pt-32 pb-14 px-6">
+      <section className="pt-28 pb-12 px-6">
         <div className="max-w-6xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-14 items-center">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="animate-fade-in">
               <p className="text-xs font-mono uppercase tracking-[0.3em] mb-5" style={{ color: D.t3 }}>{t('landing.tagline')}</p>
-              <h1 className="text-4xl md:text-6xl font-light tracking-tight leading-[1.12] mb-6" style={{ color: D.t1 }}>
+              <h1 className="text-3xl md:text-5xl font-light tracking-tight leading-[1.15] mb-5" style={{ color: D.t1 }}>
                 {[
                   { key: 'attraction', eng: 'Attraction' }, { key: 'friction', eng: 'Friction' },
                   { key: 'stability', eng: 'Stability' }, { key: 'reconnection', eng: 'Reconnection' },
@@ -129,15 +129,15 @@ export default function Landing() {
                   return <HeroWord key={idx.key} word={t(`indices.${idx.key}`, { defaultValue: idx.eng })} tip={tipObj.what || ''} />;
                 })}
               </h1>
-              <p className="text-base md:text-lg leading-relaxed mb-7" style={{ color: D.t2 }}>
+              <p className="text-sm md:text-base leading-relaxed mb-6" style={{ color: D.t2 }}>
                 {t('landing.subtitle')}
               </p>
               <button data-testid="landing-get-started-btn" onClick={login}
-                className="flex items-center gap-2 px-9 py-5 rounded-lg text-base font-medium transition-all"
+                className="flex items-center gap-2 px-8 py-4 rounded-lg text-sm font-medium transition-all"
                 style={{ background: D.t1, color: D.bg }}
                 onMouseEnter={e => { e.currentTarget.style.opacity = '0.9'; }}
                 onMouseLeave={e => { e.currentTarget.style.opacity = '1'; }}>
-                {t('landing.cta')} <ArrowRight className="w-5 h-5" strokeWidth={1.5} />
+                {t('landing.cta')} <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
               </button>
             </div>
             <HeroSnapshot />
@@ -145,12 +145,12 @@ export default function Landing() {
         </div>
       </section>
       {/* ── What Prism Reads ── */}
-      <section className="py-14 px-6">
+      <section className="py-12 px-6">
         <div className="max-w-4xl mx-auto">
           <p className="text-xs font-mono uppercase tracking-[0.3em] mb-2 text-center" style={{ color: D.t3 }}>{t('landing.what_prism_reads')}</p>
-          <p className="text-base mb-9 text-center" style={{ color: D.t2 }}>{t('landing.dimensions')}</p>
+          <p className="text-sm mb-8 text-center" style={{ color: D.t2 }}>{t('landing.dimensions')}</p>
 
-          <div className="grid grid-cols-3 md:grid-cols-9 gap-3.5 mb-9">
+          <div className="grid grid-cols-3 md:grid-cols-9 gap-3 mb-8">
             {[
               { name: 'Attraction', color: '#E10600' }, { name: 'Friction', color: '#FF5A00' },
               { name: 'Stability', color: '#FFD400' }, { name: 'Reconnection', color: '#7ED321' },
@@ -160,12 +160,12 @@ export default function Landing() {
             ].map(idx => {
               const tip = tRaw(`landing_ext.indices.${idx.name}`) || {};
               return (
-                <div key={idx.name} className="group relative rounded-xl p-3.5 text-center cursor-help border transition-colors"
+                <div key={idx.name} className="group relative rounded-xl p-3 text-center cursor-help border transition-colors"
                   style={{ background: D.surface, borderColor: D.border }}
                   onMouseEnter={e => { e.currentTarget.style.borderColor = idx.color + '60'; }}
                   onMouseLeave={e => { e.currentTarget.style.borderColor = D.border; }}>
-                  <div className="w-3.5 h-3.5 rounded-full mx-auto mb-2.5" style={{ backgroundColor: idx.color }} />
-                  <p className="text-xs font-medium" style={{ color: D.t1 }}>{t(`indices.${idx.name.toLowerCase()}`, { defaultValue: idx.name })}</p>
+                  <div className="w-3 h-3 rounded-full mx-auto mb-2" style={{ backgroundColor: idx.color }} />
+                  <p className="text-[10px] font-medium" style={{ color: D.t1 }}>{t(`indices.${idx.name.toLowerCase()}`, { defaultValue: idx.name })}</p>
                   <div className="absolute left-1/2 -translate-x-1/2 bottom-full mb-2 w-56 rounded-xl p-3 opacity-0 group-hover:opacity-100 transition-opacity z-20 pointer-events-none text-left"
                     style={{ background: '#111009', border: `1px solid ${D.border}`, boxShadow: '0 8px 24px rgba(0,0,0,0.5)' }}>
                     <p className="text-[10px] font-medium mb-1.5" style={{ color: D.t1 }}>{tip.what || ''}</p>
@@ -178,25 +178,25 @@ export default function Landing() {
             })}
           </div>
 
-          <div className="grid md:grid-cols-2 gap-5">
+          <div className="grid md:grid-cols-2 gap-4">
             <LensExplorer />
-            <div className="rounded-xl p-6 border" style={{ background: D.surface, borderColor: D.border }}>
-              <p className="text-sm font-medium mb-1" style={{ color: D.t1 }}>{t('landing.deeper_pattern')}</p>
-              <p className="text-xs mb-4" style={{ color: D.t3 }}>{t('landing.deeper_subtitle')}</p>
+            <div className="rounded-xl p-5 border" style={{ background: D.surface, borderColor: D.border }}>
+              <p className="text-xs font-medium mb-1" style={{ color: D.t1 }}>{t('landing.deeper_pattern')}</p>
+              <p className="text-[10px] mb-4" style={{ color: D.t3 }}>{t('landing.deeper_subtitle')}</p>
               <div className="space-y-4">
                 <div>
                   <p className="text-[9px] font-mono uppercase tracking-wider mb-1 text-[#6A00FF]">{t('landing_ext.deeper.how_built')}</p>
-                  <p className="text-base leading-relaxed" style={{ color: D.t2 }}>{t('landing_ext.deeper.built_text')}</p>
+                  <p className="text-sm leading-relaxed" style={{ color: D.t2 }}>{t('landing_ext.deeper.built_text')}</p>
                   <p className="text-[9px] mt-1" style={{ color: D.t3 }}>{t('landing_ext.deeper.read_from')}</p>
                 </div>
                 <div>
                   <p className="text-[9px] font-mono uppercase tracking-wider mb-1 text-[#E10098]">{t('landing_ext.deeper.can_hold')}</p>
-                  <p className="text-base leading-relaxed" style={{ color: D.t2 }}>{t('landing_ext.deeper.hold_text')}</p>
+                  <p className="text-sm leading-relaxed" style={{ color: D.t2 }}>{t('landing_ext.deeper.hold_text')}</p>
                   <p className="text-[9px] mt-1" style={{ color: D.t3 }}>{t('landing_ext.deeper.charge_x')}</p>
                 </div>
                 <div>
                   <p className="text-[9px] font-mono uppercase tracking-wider mb-1 text-[#FF5A00]">{t('landing_ext.deeper.the_loop')}</p>
-                  <p className="text-base leading-relaxed" style={{ color: D.t2 }}>{t('landing_ext.deeper.loop_text')}</p>
+                  <p className="text-sm leading-relaxed" style={{ color: D.t2 }}>{t('landing_ext.deeper.loop_text')}</p>
                   <p className="text-[9px] mt-1" style={{ color: D.t3 }}>{t('landing_ext.deeper.until')}</p>
                 </div>
                 <div className="pt-3 border-t" style={{ borderColor: D.border }}>
@@ -211,20 +211,20 @@ export default function Landing() {
       </section>
 
       {/* ── 13 Dynamics ── */}
-      <section className="py-14 px-6" style={{ background: D.muted }} data-testid="archetype-deck">
+      <section className="py-12 px-6" style={{ background: D.muted }} data-testid="archetype-deck">
         <div className="max-w-5xl mx-auto">
           <ArchetypeDeck />
         </div>
       </section>
 
       {/* ── Pipeline ── */}
-      <section className="py-14 px-6">
+      <section className="py-12 px-6">
         <div className="max-w-4xl mx-auto text-center">
           <p className="text-xs font-mono uppercase tracking-[0.3em] mb-4" style={{ color: D.t3 }}>{t('landing_ext.how_it_works')}</p>
-          <p className="text-base mb-5" style={{ color: D.t1 }}>{t('landing_ext.how_it_works_flow')}</p>
+          <p className="text-sm mb-4" style={{ color: D.t1 }}>{t('landing_ext.how_it_works_flow')}</p>
           <div className="flex items-center justify-center gap-4">
             <button onClick={() => setShowPipeline(!showPipeline)}
-              className="text-sm underline underline-offset-4 transition-colors"
+              className="text-xs underline underline-offset-4 transition-colors"
               style={{ color: D.t3 }}
               onMouseEnter={e => e.currentTarget.style.color = D.t2}
               onMouseLeave={e => e.currentTarget.style.color = D.t3}
@@ -232,7 +232,7 @@ export default function Landing() {
               {showPipeline ? t('landing_ext.hide_technical') : t('landing_ext.how_computed_short')}
             </button>
             <button onClick={() => navigate('/methodology')}
-              className="text-sm font-medium underline underline-offset-4 transition-colors"
+              className="text-xs font-medium underline underline-offset-4 transition-colors"
               style={{ color: D.t1 }}
               onMouseEnter={e => e.currentTarget.style.color = D.t2}
               onMouseLeave={e => e.currentTarget.style.color = D.t1}
@@ -250,10 +250,10 @@ export default function Landing() {
                 { step: '05', title: t('landing.pipeline.step5_title'), desc: t('landing.pipeline.step5_desc') },
                 { step: '06', title: t('landing.pipeline.step6_title'), desc: t('landing.pipeline.step6_desc') },
               ].map((s, i) => (
-                <div key={i} className="rounded-xl p-5 border" style={{ background: D.surface, borderColor: D.border }}>
+                <div key={i} className="rounded-xl p-4 border" style={{ background: D.surface, borderColor: D.border }}>
                   <span className="text-[10px] font-mono" style={{ color: D.t3 }}>{s.step}</span>
-                  <h4 className="text-base font-medium mt-1 mb-1" style={{ color: D.t1 }}>{s.title}</h4>
-                  <p className="text-sm leading-relaxed" style={{ color: D.t2 }}>{s.desc}</p>
+                  <h4 className="text-sm font-medium mt-1 mb-1" style={{ color: D.t1 }}>{s.title}</h4>
+                  <p className="text-xs leading-relaxed" style={{ color: D.t2 }}>{s.desc}</p>
                 </div>
               ))}
             </div>
@@ -264,22 +264,22 @@ export default function Landing() {
       {/* ── CTA ── */}
       <section className="py-12 px-6" style={{ background: D.muted }}>
         <div className="max-w-2xl mx-auto text-center">
-          <h2 className="text-2xl md:text-3xl font-light mb-3" style={{ color: D.t1 }}>
+          <h2 className="text-xl md:text-2xl font-light mb-3" style={{ color: D.t1 }}>
             {t('landing_ext.cta_title')}
           </h2>
-          <p className="text-sm mb-6" style={{ color: D.t2 }}>{t('landing_ext.cta_sub')}</p>
+          <p className="text-xs mb-5" style={{ color: D.t2 }}>{t('landing_ext.cta_sub')}</p>
           <button data-testid="landing-cta-btn" onClick={login}
-            className="inline-flex items-center gap-2 px-9 py-5 rounded-lg text-base font-medium transition-opacity"
+            className="inline-flex items-center gap-2 px-8 py-4 rounded-lg text-sm font-medium transition-opacity"
             style={{ background: D.t1, color: D.bg }}
             onMouseEnter={e => e.currentTarget.style.opacity = '0.9'}
             onMouseLeave={e => e.currentTarget.style.opacity = '1'}>
-            {t('landing_ext.see_dynamic')} <ArrowRight className="w-5 h-5" strokeWidth={1.5} />
+            {t('landing_ext.see_dynamic')} <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
           </button>
         </div>
       </section>
 
       {/* ── Footer ── */}
-      <footer className="py-6 px-6 border-t text-center text-xs font-mono uppercase tracking-wider"
+      <footer className="py-5 px-6 border-t text-center text-[10px] font-mono uppercase tracking-wider"
         style={{ borderColor: D.border, color: D.t3 }}>
         {t('landing_ext.footer')}
       </footer>
@@ -346,45 +346,45 @@ function HeroSnapshot() {
   ];
 
   return (
-    <div className={`rounded-2xl p-7 border transition-opacity duration-300 ${fading ? 'opacity-0' : 'opacity-100'}`}
+    <div className={`rounded-2xl p-6 border transition-opacity duration-300 ${fading ? 'opacity-0' : 'opacity-100'}`}
       style={{ background: D.surface, borderColor: D.border, boxShadow: '0 4px 24px rgba(0,0,0,0.3)' }}
       data-testid="hero-snapshot">
-      <div className="flex items-center justify-between mb-5">
+      <div className="flex items-center justify-between mb-4">
         <p className="text-[10px] font-mono uppercase tracking-wider" style={{ color: D.t3 }}>
           {isStatic ? t('landing_ext.snapshot.your_dynamic') : t('landing_ext.snapshot.celebrity')}
         </p>
         {!isStatic && <p className="text-[9px] italic" style={{ color: D.t3 }}>{t('landing_ext.snapshot.illustrative')}</p>}
       </div>
 
-      <div className="flex items-center justify-between mb-5">
-        <div className="flex items-center gap-4">
+      <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center gap-3">
           <PersonBubble name={d.person_a?.name} picture={d.person_a?.picture} initial={d.person_a?.initial} />
-          <span className="text-sm" style={{ color: D.t3 }}>+</span>
+          <span className="text-xs" style={{ color: D.t3 }}>+</span>
           <PersonBubble name={d.person_b?.name} picture={d.person_b?.picture} initial={d.person_b?.initial} />
         </div>
-        <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border"
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-medium border"
           style={{ color: D.t1, backgroundColor: (d.match_color || D.border) + '20', borderColor: (d.match_color || D.border) + '60' }}>
-          <ArchetypeSymbol type={d.match_type} color={d.match_color || D.t3} size={15} />
+          <ArchetypeSymbol type={d.match_type} color={d.match_color || D.t3} size={14} />
           {d.match_type || '—'}
         </span>
       </div>
 
-      {d.tagline && <p className="text-sm italic mb-3" style={{ color: D.t2 }}>"{d.tagline}"</p>}
-      {!d.tagline && isStatic && <p className="text-sm mb-3" style={{ color: D.t3 }}>{t('landing_ext.snapshot.sign_in')}</p>}
+      {d.tagline && <p className="text-xs italic mb-3" style={{ color: D.t2 }}>"{d.tagline}"</p>}
+      {!d.tagline && isStatic && <p className="text-xs mb-3" style={{ color: D.t3 }}>{t('landing_ext.snapshot.sign_in')}</p>}
 
-      <div className="space-y-2">
+      <div className="space-y-1.5">
         {bars.map(b => {
           const tipObj = tRaw(`landing_ext.indices.${b.key}`) || {};
           return (
-            <div key={b.key} className="flex items-center gap-2 group relative">
-              <span className="text-[10px] w-20 text-right cursor-help border-b border-dotted border-transparent group-hover:border-current transition-colors"
+            <div key={b.key} className="flex items-center gap-1.5 group relative">
+              <span className="text-[9px] w-16 text-right cursor-help border-b border-dotted border-transparent group-hover:border-current transition-colors"
                 style={{ color: D.t3 }}>
                 {t(`indices.${b.key.toLowerCase()}`, {defaultValue: b.key})}
               </span>
-              <div className="flex-1 h-2 rounded-full overflow-hidden" style={{ background: D.border }}>
+              <div className="flex-1 h-1.5 rounded-full overflow-hidden" style={{ background: D.border }}>
                 <div className="h-full rounded-full transition-all duration-500" style={{ width: `${b.val}%`, backgroundColor: b.color }} />
               </div>
-              <span className="text-[10px] font-mono w-7 text-right" style={{ color: D.t2 }}>{Math.round(b.val)}</span>
+              <span className="text-[9px] font-mono w-5 text-right" style={{ color: D.t2 }}>{Math.round(b.val)}</span>
               {tipObj?.what && (
                 <div className="absolute left-16 -top-8 text-[10px] px-2 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-20"
                   style={{ background: '#111009', color: D.t1, border: `1px solid ${D.border}` }}>
@@ -402,13 +402,13 @@ function HeroSnapshot() {
 function PersonBubble({ name, picture, initial }) {
   return (
     <div className="flex items-center gap-2">
-      <div className="w-10 h-10 rounded-xl overflow-hidden border flex items-center justify-center"
+      <div className="w-9 h-9 rounded-xl overflow-hidden border flex items-center justify-center"
         style={{ borderColor: D.border, background: D.muted }}>
         {picture
           ? <img src={picture} alt={name} className="w-full h-full object-cover" />
           : <span className="text-sm font-bold" style={{ color: D.t2 }}>{initial || name?.charAt(0) || '?'}</span>}
       </div>
-      <span className="text-sm font-medium max-w-[96px] truncate" style={{ color: D.t1 }}>{name}</span>
+      <span className="text-xs font-medium max-w-[80px] truncate" style={{ color: D.t1 }}>{name}</span>
     </div>
   );
 }
