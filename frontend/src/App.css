@@ -19,3 +19,8 @@
   background-color: #171410;
   color: #F3EEE7;
 }
+
+/* Lighten common dark surfaces globally */
+.dark .bg-\[\#111009\] { background-color: #1E1A15 !important; }
+.dark .bg-\[\#0E0C09\] { background-color: #1B1713 !important; }
+.dark .bg-\[\#171410\] { background-color: #221D17 !important; }
