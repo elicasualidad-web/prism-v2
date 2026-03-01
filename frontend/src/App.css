@@ -13,3 +13,9 @@
 /* Slightly increase only the tiniest text sizes */
 .text-\[9px\] { font-size: 10px !important; }
 .text-\[10px\] { font-size: 11px !important; }
+
+/* Softer dark-mode canvas (avoid pure/near black) */
+.dark body {
+  background-color: #171410;
+  color: #F3EEE7;
+}
