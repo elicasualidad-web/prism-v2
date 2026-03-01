@@ -212,7 +212,12 @@ const ZODIAC_FONT = "'Noto Sans Symbols','Apple Symbols','Segoe UI Symbol','Symb
 const isEncryptedLike = (v) => {
   if (typeof v !== 'string') return false;
   const t = v.trim();
-  return /^gAAAAA[A-Za-z0-9_\-+/=]+$/.test(t);
+  if (!t) return false;
+  // Fernet token prefix (common case)
+  if (/^gAAAAA[A-Za-z0-9_\-+/=]+$/.test(t)) return true;
+  // Fallback: long opaque base64-ish blobs should never be shown in UI
+  if (t.length >= 80 && /^[A-Za-z0-9_\-+/=]+$/.test(t)) return true;
+  return false;
 };
 const getSign = (planets, name) => {
   const p = planets?.find(x => x.name === name);
