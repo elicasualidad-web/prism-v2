@@ -514,10 +514,21 @@ function PhysicsMap({ members, positions, pairs, selected, onSelect, center, str
     const pair = pairs[`${selected[i]}|${selected[j]}`] || pairs[`${selected[j]}|${selected[i]}`] || null;
     if (a && b) lines.push({ x1: a.x, y1: a.y, x2: b.x, y2: b.y, pair, idA: selected[i], idB: selected[j] });
   }
-  if (selected.length === 1) {
-    const s = placed.find(p => p.member_id === selected[0]);
-    if (s) lines.push({ x1: ecx, y1: ecy, x2: s.x, y2: s.y, pair: pairs[`_owner|${selected[0]}`] || pairs[`${selected[0]}|_owner`], idA: '_owner', idB: selected[0] });
-  }
+  // Always connect selected members to the center (main user)
+  selected.forEach((sid) => {
+    const s = placed.find(p => p.member_id === sid);
+    if (!s) return;
+    lines.push({
+      x1: ecx,
+      y1: ecy,
+      x2: s.x,
+      y2: s.y,
+      pair: pairs[`_owner|${sid}`] || pairs[`${sid}|_owner`] || null,
+      idA: '_owner',
+      idB: sid,
+      centerLink: true,
+    });
+  });
 
   return (
     <div ref={mapRef} className="relative cursor-crosshair" style={{ width: '100%', paddingBottom: '100%' }}
