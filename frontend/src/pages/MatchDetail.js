@@ -231,13 +231,18 @@ function PersonProfile({ name, picture, planets, lagna, birthDisplay, currentCit
   const rawBirthCity = birthDisplay?.city || '';
   const rawBirthDate = birthDisplay?.date || '';
   const rawBirthTime = birthDisplay?.time || '';
-  const looksEncrypted = (v) => typeof v === 'string' && /^gAAAAA[\w-]+={0,2}$/.test(v.trim());
+  const looksEncrypted = (v) => {
+    if (typeof v !== 'string') return false;
+    const t = v.trim();
+    // Fernet-like payloads often include + / _ - and trailing =
+    return /^gAAAAA[A-Za-z0-9_\-+/=]+$/.test(t);
+  };
 
   const birthCity = looksEncrypted(rawBirthCity) ? '' : rawBirthCity;
   const birthTime = looksEncrypted(rawBirthTime) ? '' : rawBirthTime;
 
   const birthDate = (() => {
-    if (!rawBirthDate || looksEncrypted(rawBirthDate)) return '';
+    if (!rawBirthDate || looksEncrypted(rawBirthDate) || String(rawBirthDate).toLowerCase().includes('invalid')) return '';
     const d = new Date(`${rawBirthDate}T12:00:00`);
     return Number.isNaN(d.getTime())
       ? ''
