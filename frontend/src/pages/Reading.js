@@ -318,7 +318,8 @@ export default function Reading() {
       setEngineOut(res);
     } catch (e) {
       console.error(e);
-      setEngineOut({ error: e?.message || 'Engine query failed' });
+      const msg = e?.status === 404 ? 'Terminal endpoint is being wired right now. Please refresh in a minute.' : (e?.message || 'Engine query failed');
+      setEngineOut({ error: msg });
     } finally {
       setAsking(false);
     }
@@ -331,15 +332,6 @@ export default function Reading() {
       <Navigation />
       <div className="flex items-center justify-center h-64">
         <div className="w-5 h-5 border-2 border-[#2D2A26] border-t-transparent rounded-full animate-spin" />
-      </div>
-    </div>
-  );
-
-  if (!reading) return (
-    <div className="min-h-screen bg-[#F6F3ED]">
-      <Navigation />
-      <div className="max-w-2xl mx-auto px-6 py-12 text-center">
-        <p className="text-[#5C5852]">No reading available. Make sure your birth data is complete.</p>
       </div>
     </div>
   );
@@ -408,33 +400,8 @@ export default function Reading() {
           )}
         </div>
 
-        {/* Hero */}
-        <div className="mb-10">
-          <p className="text-[9px] font-mono uppercase tracking-[0.35em] text-[#8C8882] mb-3">Pure Core Mechanics Reading</p>
-          <h1 className="text-4xl font-light text-[#2D2A26] tracking-tight mb-2">{reading.name}</h1>
-          <div className="flex items-center gap-2">
-            <div className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: SECTION_COLORS.core_os }} />
-            <p className="text-sm text-[#5C5852]">{reading.dominant_label} dominant</p>
-          </div>
-        </div>
-
-        {/* Sections */}
-        <div className="space-y-3 mb-10">
-          {reading.sections.map((section, i) => (
-            <SectionBlock key={section.id} section={section} index={i} />
-          ))}
-        </div>
-
-        {/* One-Line Truth */}
-        <div className="bg-[#2D2A26] rounded-2xl p-8 text-center">
-          <p className="text-[9px] font-mono uppercase tracking-[0.35em] text-[#FAF8F4]/40 mb-4">One-Line Truth</p>
-          <p className="text-lg font-light text-[#FAF8F4] leading-relaxed max-w-lg mx-auto">
-            {reading.one_line_truth}
-          </p>
-        </div>
-
-        <p className="text-center text-[9px] text-[#8C8882] font-mono mt-6">
-          Generated from your birth chart · Pure mechanics, no AI
+        <p className="text-center text-[10px] text-[#8C8882] font-mono mt-6">
+          Source Light terminal active · ask any Jyotish question
         </p>
       </main>
     </div>
