@@ -202,8 +202,8 @@ function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onAct
   return (
     <div className="rounded-2xl overflow-hidden border" style={{ background: th.bgCard, borderColor: th.bd }}>
       {/* ── Identity row ── */}
-      <div className="p-5 border-b" style={{ borderColor: th.bd }}>
-        <div className="flex items-start gap-3">
+      <div className="p-4 border-b" style={{ borderColor: th.bd }}>
+        <div className="flex items-start gap-2.5">
           {/* Avatar */}
           <div className="w-14 h-14 rounded-xl overflow-hidden flex-shrink-0 border" style={{ borderColor: th.bd, background: th.t1 + '15' }}>
             {profile?.picture || user?.picture
@@ -248,7 +248,7 @@ function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onAct
         </div>
 
         {/* Bio */}
-        <div className="mt-3">
+        <div className="mt-2">
           {editingBio ? (
             <div className="flex gap-2">
               <textarea value={bio} onChange={e => setBio(e.target.value)} rows={2} autoFocus
@@ -963,7 +963,7 @@ export default function Dashboard() {
         background: `radial-gradient(ellipse 60% 90% at 85% 30%, ${domColor}14 0%, transparent 65%), ${th.bg}` }}
         data-testid="dashboard-hero">
 
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-12 py-14 grid md:grid-cols-[1fr_320px] gap-10 items-start">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-12 py-12 grid md:grid-cols-[1fr_280px] gap-8 items-start">
           <ProfileModeCard
             profile={profile} user={user}
             domLabel={domLabel} domPlanet={domPlanet} chartLagna={chart?.lagna_name}
