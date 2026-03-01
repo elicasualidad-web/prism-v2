@@ -202,10 +202,10 @@ function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onAct
   return (
     <div className="rounded-2xl overflow-hidden border" style={{ background: th.bgCard, borderColor: th.bd }}>
       {/* ── Identity row ── */}
-      <div className="p-6 border-b" style={{ borderColor: th.bd }}>
-        <div className="flex items-start gap-4">
+      <div className="p-5 border-b" style={{ borderColor: th.bd }}>
+        <div className="flex items-start gap-3">
           {/* Avatar */}
-          <div className="w-16 h-16 rounded-2xl overflow-hidden flex-shrink-0 border" style={{ borderColor: th.bd, background: th.t1 + '15' }}>
+          <div className="w-14 h-14 rounded-xl overflow-hidden flex-shrink-0 border" style={{ borderColor: th.bd, background: th.t1 + '15' }}>
             {profile?.picture || user?.picture
               ? <img src={profile?.picture || user?.picture} alt="" className="w-full h-full object-cover" />
               : <div className="w-full h-full flex items-center justify-center text-xl font-semibold" style={{ color: th.t1 }}>
@@ -248,7 +248,7 @@ function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onAct
         </div>
 
         {/* Bio */}
-        <div className="mt-4">
+        <div className="mt-3">
           {editingBio ? (
             <div className="flex gap-2">
               <textarea value={bio} onChange={e => setBio(e.target.value)} rows={2} autoFocus
@@ -284,7 +284,7 @@ function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onAct
           const isAct = localActiveMode === mode;
           return (
             <button key={mode} onClick={() => setTab(mode)}
-              className="flex-1 flex flex-col items-center gap-0.5 py-3 px-2 text-center transition-all relative focus:outline-none border-b-2"
+              className="flex-1 flex flex-col items-center gap-0.5 py-2.5 px-2 text-center transition-all relative focus:outline-none border-b-2"
               style={{
                 borderBottomColor: tab === mode ? c.color : 'transparent',
                 background: tab !== mode ? 'transparent' : undefined,
@@ -1151,7 +1151,7 @@ export default function Dashboard() {
                 return (
                   <div key={p.planet} className="border rounded-xl p-4 transition-colors"
                     style={{ borderColor: th.bd, background: th.bgCard }}>
-                    <div className="flex items-start gap-4">
+                    <div className="flex items-start gap-3">
                       <div className="flex-shrink-0 w-9 h-9 rounded-xl flex items-center justify-center" style={{ backgroundColor: pColor + '15' }}>
                         <div className="w-2 h-2 rounded-full" style={{ backgroundColor: pColor }} />
                       </div>
