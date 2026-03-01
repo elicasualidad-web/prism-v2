@@ -814,7 +814,13 @@ function ScrollablePhotos({ photos = [], color, align = 'left' }) {
 function ModeProfilePanel({ name, picture, modeData, pillarScore, color, align = 'left', modeColor, isMe, modeTab = 'closeness' }) {
   const m = modeData || {};
   const fields = Object.entries(MODE_FIELD_LABELS[m.mode_type || 'friendship'] || {});
-  const filledFields = fields.filter(([k]) => m[k]);
+  const looksEncrypted = (v) => typeof v === 'string' && /^gAAAAA[A-Za-z0-9_\-+/=]+$/.test(v.trim());
+  const filledFields = fields.filter(([k]) => {
+    const v = m[k];
+    if (!v) return false;
+    if (typeof v === 'string' && looksEncrypted(v)) return false;
+    return true;
+  });
   const isRight = align === 'right';
   const tip = VEDIC_TOOLTIP[m.mode_type] || VEDIC_TOOLTIP.friendship;
   const broadcast = MODE_BROADCAST[modeTab] || {};
