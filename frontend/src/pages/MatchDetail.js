@@ -440,14 +440,14 @@ function TriLane({ nameA, nameB, colorA = COLOR_A, colorB = COLOR_B, leftContent
     <div className="grid md:grid-cols-[1fr_1.3fr_1fr] gap-6 md:gap-8 items-start">
       {/* Left — Person A */}
       <div>
-        <p className="text-xs font-mono uppercase tracking-[0.3em] mb-3" style={{ color: colorA + '90' }}>{nameA}</p>
+        <p className="text-sm font-mono uppercase tracking-[0.3em] mb-3 font-medium" style={{ color: colorA }}>{nameA}</p>
         {leftContent}
       </div>
       {/* Center — The Dynamic */}
       <div>{centerContent}</div>
       {/* Right — Person B */}
       <div>
-        <p className="text-xs font-mono uppercase tracking-[0.3em] mb-3 md:text-right" style={{ color: colorB + '90' }}>{nameB}</p>
+        <p className="text-sm font-mono uppercase tracking-[0.3em] mb-3 md:text-right font-medium" style={{ color: colorB }}>{nameB}</p>
         {rightContent}
       </div>
     </div>
