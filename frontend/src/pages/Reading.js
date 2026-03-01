@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import Navigation from '../components/Navigation';
 import { api } from '../lib/api';
 import { useAuth } from '../contexts/AuthContext';
-import { ArrowLeft, RefreshCw, Send } from 'lucide-react';
+import { ArrowLeft, RefreshCw } from 'lucide-react';
 
 const SECTION_COLORS = {
   core_os: '#2D2A26',
@@ -292,9 +292,6 @@ export default function Reading() {
   const { user } = useAuth();
   const [reading, setReading] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [question, setQuestion] = useState('');
-  const [engineOut, setEngineOut] = useState(null);
-  const [asking, setAsking] = useState(false);
 
   const fetchReading = async (forceRefresh = false) => {
     setLoading(true);
@@ -306,21 +303,6 @@ export default function Reading() {
       console.error(e);
     } finally {
       setLoading(false);
-    }
-  };
-
-  const askEngine = async () => {
-    const q = question.trim();
-    if (!q) return;
-    setAsking(true);
-    try {
-      const res = await api.engineQuery({ query: q, mode: 'self' });
-      setEngineOut(res);
-    } catch (e) {
-      console.error(e);
-      setEngineOut({ error: e?.message || 'Engine query failed' });
-    } finally {
-      setAsking(false);
     }
   };
 
@@ -357,55 +339,6 @@ export default function Reading() {
             data-testid="refresh-reading">
             <RefreshCw className="w-3 h-3" strokeWidth={1.5} /> Regenerate
           </button>
-        </div>
-
-        {/* Source Light Terminal (Phase 1) */}
-        <div className="mb-10 rounded-2xl border border-[#EAE5DD] bg-[#FAF8F4] p-6">
-          <p className="text-[9px] font-mono uppercase tracking-[0.35em] text-[#8C8882] mb-4">Prism Core — Jyotish Engine Access</p>
-          <div className="flex flex-col items-center mb-5">
-            <div className="w-0 h-0 border-l-[42px] border-r-[42px] border-b-[72px] border-l-transparent border-r-transparent border-b-[#2D2A26] opacity-90" />
-            <p className="text-xs text-[#8C8882] mt-3">Source Light</p>
-          </div>
-
-          <div className="flex gap-2">
-            <input
-              value={question}
-              onChange={(e) => setQuestion(e.target.value)}
-              onKeyDown={(e) => { if (e.key === 'Enter') askEngine(); }}
-              placeholder="Ask anything about your chart..."
-              className="flex-1 rounded-xl border border-[#EAE5DD] bg-white px-4 py-2.5 text-sm outline-none"
-            />
-            <button onClick={askEngine} disabled={asking} className="px-4 rounded-xl border border-[#2D2A26] text-[#2D2A26] text-sm flex items-center gap-1.5">
-              <Send className="w-3.5 h-3.5" /> {asking ? 'Thinking…' : 'Ask'}
-            </button>
-          </div>
-
-          {engineOut && (
-            <div className="mt-5 space-y-3">
-              {engineOut.error ? (
-                <p className="text-sm text-[#E40303]">{engineOut.error}</p>
-              ) : (
-                <>
-                  <div>
-                    <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#8C8882] mb-1">Direct answer</p>
-                    <p className="text-sm text-[#2D2A26]">{engineOut.direct_answer}</p>
-                  </div>
-                  <div>
-                    <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#8C8882] mb-1">Drivers</p>
-                    <ul className="space-y-1">
-                      {(engineOut.drivers || []).slice(0, 5).map((d, i) => <li key={i} className="text-sm text-[#2D2A26]">• {d.factor}</li>)}
-                    </ul>
-                  </div>
-                  <div>
-                    <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#8C8882] mb-1">Actions</p>
-                    <ul className="space-y-1">
-                      {(engineOut.actions || []).map((a, i) => <li key={i} className="text-sm text-[#2D2A26]">• {a}</li>)}
-                    </ul>
-                  </div>
-                </>
-              )}
-            </div>
-          )}
         </div>
 
         {/* Hero */}
