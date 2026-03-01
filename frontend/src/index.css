@@ -59,33 +59,33 @@ a[href*="app.emergent.sh"] {
   }
 
   .dark {
-    --background: 0 0% 9%;
-    --foreground: 0 0% 96%;
-    --card: 0 0% 12%;
-    --card-foreground: 0 0% 96%;
-    --popover: 0 0% 12%;
-    --popover-foreground: 0 0% 96%;
-    --primary: 0 0% 96%;
-    --primary-foreground: 0 0% 9%;
-    --secondary: 0 0% 16%;
-    --secondary-foreground: 0 0% 96%;
-    --muted: 0 0% 16%;
-    --muted-foreground: 0 0% 62%;
-    --accent: 0 0% 16%;
-    --accent-foreground: 0 0% 96%;
+    --background: 220 15% 10%;
+    --foreground: 36 29% 95%;
+    --card: 220 15% 13%;
+    --card-foreground: 36 29% 95%;
+    --popover: 220 15% 13%;
+    --popover-foreground: 36 29% 95%;
+    --primary: 36 29% 95%;
+    --primary-foreground: 220 15% 10%;
+    --secondary: 220 12% 18%;
+    --secondary-foreground: 36 29% 95%;
+    --muted: 220 12% 18%;
+    --muted-foreground: 35 10% 60%;
+    --accent: 220 12% 18%;
+    --accent-foreground: 36 29% 95%;
     --destructive: 0 55% 60%;
-    --destructive-foreground: 0 0% 96%;
-    --border: 0 0% 22%;
-    --input: 0 0% 22%;
-    --ring: 0 0% 96%;
+    --destructive-foreground: 36 29% 95%;
+    --border: 220 12% 20%;
+    --input: 220 12% 20%;
+    --ring: 36 29% 95%;
 
-    --prism-bg: #171717;
-    --prism-surface: #1F1F1F;
-    --prism-muted: #262626;
-    --prism-border: #333333;
-    --prism-text: #F5F5F5;
-    --prism-text-secondary: #B3B3B3;
-    --prism-text-muted: #8A8A8A;
+    --prism-bg: #121418;
+    --prism-surface: #1A1D22;
+    --prism-muted: #22262C;
+    --prism-border: #2A2E35;
+    --prism-text: #E8E4DE;
+    --prism-text-secondary: #A8A29E;
+    --prism-text-muted: #6B6860;
   }
 }
 
