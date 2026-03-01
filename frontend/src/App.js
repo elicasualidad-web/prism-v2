@@ -117,7 +117,7 @@ function AppRouter() {
         <Route path="/claim/:profileId" element={<ClaimProfile />} />
         <Route path="/methodology" element={<Methodology />} />
         <Route path="/feedback" element={<ProtectedRoute><Feedback /></ProtectedRoute>} />
-        <Route path="/reading" element={<ProtectedRoute><Reading /></ProtectedRoute>} />
+        <Route path="/reading" element={<ProtectedRoute><TerminalAccessRoute><Reading /></TerminalAccessRoute></ProtectedRoute>} />
         <Route path="/admin/analytics" element={<Analytics />} />
       </Routes>
     </>
