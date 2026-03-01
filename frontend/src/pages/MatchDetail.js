@@ -670,7 +670,7 @@ function PairSection({ section, index, stateMode = 'baseline', nameA, nameB }) {
         return (
           <div className="space-y-4">
             <div className="bg-[#1E1C1A] rounded-2xl px-8 py-10 -mx-1">
-              <p className="text-[13px] font-mono uppercase tracking-[0.35em] text-[#FAF8F4]/30 mb-5">Emotional Undercurrent</p>
+              <p className="text-[13px] font-mono uppercase tracking-[0.35em] text-[#FAF8F4]/75 mb-5">Emotional Undercurrent</p>
               <p className="text-xl md:text-2xl font-light text-[#FAF8F4] leading-relaxed"
                 style={{ fontFamily: "'Playfair Display', serif" }}>{section.text}</p>
               {section.loop_undercurrent && section.loop_undercurrent !== section.text && (
