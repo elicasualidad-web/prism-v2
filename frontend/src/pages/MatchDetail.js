@@ -1514,8 +1514,8 @@ export default function MatchDetail() {
           {/* One-line truth — tight, no dead space */}
           {oneLine && (
             <div className="text-center mt-3 mb-0 px-4">
-              <p className="text-sm font-light text-[#8C8882] mx-auto max-w-xl"
-                style={{ fontFamily: "'Playfair Display', serif" }}>
+              <p className="text-sm font-light mx-auto max-w-xl"
+                style={{ fontFamily: "'Playfair Display', serif", color: dark ? '#CFC7BE' : '#4A453F' }}>
                 {oneLine}
               </p>
             </div>
