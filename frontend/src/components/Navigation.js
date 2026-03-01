@@ -15,8 +15,6 @@ const NAV_ITEMS = [
   { path: '/settings', key: 'nav.settings', icon: Settings },
 ];
 
-const TERMINAL_WHITELIST = new Set(['eli', 'brian', 'kimsen']);
-
 export default function Navigation() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -27,12 +25,6 @@ export default function Navigation() {
   const [showNotifs, setShowNotifs] = useState(false);
   const ref = useRef(null);
   const { dark, toggle } = useTheme();
-
-  const userIdentity = `${user?.username || ''} ${user?.display_name || ''} ${user?.name || ''}`.toLowerCase();
-  const canAccessTerminal = [...TERMINAL_WHITELIST].some(v => userIdentity.includes(v));
-  const navItems = canAccessTerminal
-    ? [...NAV_ITEMS.slice(0, 5), { path: '/reading', key: 'nav.engine', label: 'Engine', icon: MessageSquarePlus }, NAV_ITEMS[5]]
-    : NAV_ITEMS;
 
   useEffect(() => {
     api.getNotifications(10).then(d => {
@@ -81,7 +73,7 @@ export default function Navigation() {
         </button>
 
         <div className="hidden md:flex items-center gap-1">
-          {navItems.map(item => {
+          {NAV_ITEMS.map(item => {
             const isActive = pathname.startsWith(item.path);
             const Icon = item.icon;
             return (
@@ -92,7 +84,7 @@ export default function Navigation() {
                     : dark ? 'text-[#A8A29C] hover:bg-[#FAF8F4]/08 hover:text-[#FAF8F4]' : 'text-[#5C5852] hover:bg-[#F4EFE7] hover:text-[#2D2A26]'
                 }`}>
                 <Icon className="w-4 h-4" strokeWidth={1.5} />
-                {item.label || t(item.key)}
+                {t(item.key)}
               </button>
             );
           })}
@@ -170,7 +162,7 @@ export default function Navigation() {
 
       {/* Mobile Nav */}
       <div className={`md:hidden flex justify-around border-t py-2 ${dark ? 'border-[#2D2A26] bg-[#111009]' : 'border-[#EAE5DD] bg-[#FAF8F4]'}`}>
-        {navItems.slice(0, 5).map(item => {
+        {NAV_ITEMS.slice(0, 5).map(item => {
           const isActive = pathname.startsWith(item.path);
           const Icon = item.icon;
           return (
@@ -181,7 +173,7 @@ export default function Navigation() {
                   : dark ? 'text-[#6B6560]' : 'text-[#8C8882]'
               }`}>
               <Icon className="w-5 h-5" strokeWidth={1.5} />
-              {item.label || t(item.key)}
+              {t(item.key)}
             </button>
           );
         })}
