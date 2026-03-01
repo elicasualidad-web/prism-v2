@@ -416,7 +416,7 @@ function PersonBubble({ name, picture, initial }) {
 function HeroWord({ word, tip }) {
   return (
     <span className="group relative block cursor-help">
-      <span className="border-b border-dotted border-transparent group-hover:border-current transition-colors">{word}</span>
+      <span className="border-b border-dotted border-transparent group-hover:border-current transition-colors" style={{ fontFamily: "Manrope, Inter, sans-serif", fontWeight: 600 }}>{word}</span>
       {tip && (
         <span className="absolute left-0 -top-8 text-xs px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-20"
           style={{ background: '#111009', color: D.t1, border: `1px solid ${D.border}` }}>
