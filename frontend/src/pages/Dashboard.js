@@ -178,11 +178,26 @@ function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onAct
   const photoRules = MODE_PHOTO_RULES[tab] || MODE_PHOTO_RULES.friendship;
   const modePhotos = m.photos || [];
 
-  const formatDate = (d) => {
-    if (!d) return null;
-    try { return new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); }
-    catch { return d; }
+  const looksEncrypted = (v) => {
+    if (typeof v !== 'string') return false;
+    const t = v.trim();
+    return /^gAAAAA[A-Za-z0-9_\-+/=]+$/.test(t);
   };
+
+  const formatDate = (d) => {
+    if (!d || looksEncrypted(d) || String(d).toLowerCase().includes('invalid')) return null;
+    try {
+      const dt = new Date(d + 'T12:00:00');
+      return Number.isNaN(dt.getTime()) ? null : dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    } catch { return null; }
+  };
+
+  const safeBirthTime = (!birthDisplay.time || looksEncrypted(birthDisplay.time) || String(birthDisplay.time).toLowerCase().includes('invalid')) ? '' : String(birthDisplay.time);
+  const safeBirthCity = (() => {
+    const city = birthDisplay.city || profile?.city;
+    if (!city || looksEncrypted(city) || String(city).toLowerCase().includes('invalid')) return '';
+    return String(city);
+  })();
 
   return (
     <div className="rounded-2xl overflow-hidden border" style={{ background: th.bgCard, borderColor: th.bd }}>
@@ -216,16 +231,16 @@ function ProfileModeCard({ profile, user, domLabel, domPlanet, chartLagna, onAct
                   {formatDate(birthDisplay.date)}
                 </span>
               )}
-              {birthDisplay.time && (
+              {safeBirthTime && (
                 <span className="flex items-center gap-1 text-xs font-mono" style={{ color: th.t3 }}>
                   <Clock className="w-2.5 h-2.5" strokeWidth={1.5} />
-                  {birthDisplay.time}
+                  {safeBirthTime}
                 </span>
               )}
-              {(birthDisplay.city || profile?.city) && (
+              {safeBirthCity && (
                 <span className="flex items-center gap-1 text-xs font-mono" style={{ color: th.t3 }}>
                   <MapPin className="w-2.5 h-2.5" strokeWidth={1.5} />
-                  {birthDisplay.city || profile?.city}
+                  {safeBirthCity}
                 </span>
               )}
             </div>
