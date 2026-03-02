@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom';
+import ErrorBoundary from './components/ErrorBoundary';
 import { useEffect } from 'react';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { ThemeProvider } from './contexts/ThemeContext';
@@ -141,7 +142,7 @@ function App() {
         <I18nProvider>
           <AuthProvider>
           <LanguageSyncer />
-          <AppRouter />
+          <ErrorBoundary><AppRouter /></ErrorBoundary>
           <Toaster position="bottom-right" richColors />
         </AuthProvider>
       </I18nProvider>
