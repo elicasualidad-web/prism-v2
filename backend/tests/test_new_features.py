@@ -13,10 +13,10 @@ import os
 BASE_URL = os.environ.get('REACT_APP_BACKEND_URL', '').rstrip('/')
 
 # Test credentials
-ADMIN_EMAIL = "ali@prism.local"
-ADMIN_PASSWORD = "prism_password_123"
-REGULAR_EMAIL = "brian@prism.local" 
-REGULAR_PASSWORD = "prism_password_123"
+ADMIN_EMAIL = "eli.casualidad@gmail.com"
+ADMIN_PASSWORD = "prism123"
+REGULAR_EMAIL = "mataleion@gmail.com" 
+REGULAR_PASSWORD = "prism123"
 
 
 class TestAuth:
@@ -27,7 +27,7 @@ class TestAuth:
         """Get admin session"""
         session = requests.Session()
         response = session.post(f"{BASE_URL}/api/auth/login", json={
-            "email": ADMIN_EMAIL,
+            "login": ADMIN_EMAIL,
             "password": ADMIN_PASSWORD
         })
         assert response.status_code == 200, f"Admin login failed: {response.text}"
@@ -41,7 +41,7 @@ class TestAuth:
         """Get regular user session"""
         session = requests.Session()
         response = session.post(f"{BASE_URL}/api/auth/login", json={
-            "email": REGULAR_EMAIL,
+            "login": REGULAR_EMAIL,
             "password": REGULAR_PASSWORD
         })
         assert response.status_code == 200, f"Regular user login failed: {response.text}"
@@ -72,7 +72,7 @@ class TestNotifications:
     def admin_session(self):
         session = requests.Session()
         session.post(f"{BASE_URL}/api/auth/login", json={
-            "email": ADMIN_EMAIL, "password": ADMIN_PASSWORD
+            "login": ADMIN_EMAIL, "password": ADMIN_PASSWORD
         })
         return session
     
@@ -128,7 +128,7 @@ class TestBlocks:
     def admin_session(self):
         session = requests.Session()
         session.post(f"{BASE_URL}/api/auth/login", json={
-            "email": ADMIN_EMAIL, "password": ADMIN_PASSWORD
+            "login": ADMIN_EMAIL, "password": ADMIN_PASSWORD
         })
         return session
     
@@ -203,7 +203,7 @@ class TestDailyMatches:
     def admin_session(self):
         session = requests.Session()
         session.post(f"{BASE_URL}/api/auth/login", json={
-            "email": ADMIN_EMAIL, "password": ADMIN_PASSWORD
+            "login": ADMIN_EMAIL, "password": ADMIN_PASSWORD
         })
         return session
     
@@ -238,7 +238,7 @@ class TestThreads:
     def admin_session(self):
         session = requests.Session()
         session.post(f"{BASE_URL}/api/auth/login", json={
-            "email": ADMIN_EMAIL, "password": ADMIN_PASSWORD
+            "login": ADMIN_EMAIL, "password": ADMIN_PASSWORD
         })
         return session
     
@@ -451,7 +451,7 @@ class TestEncryption:
     def admin_session(self):
         session = requests.Session()
         session.post(f"{BASE_URL}/api/auth/login", json={
-            "email": ADMIN_EMAIL, "password": ADMIN_PASSWORD
+            "login": ADMIN_EMAIL, "password": ADMIN_PASSWORD
         })
         return session
     
@@ -459,7 +459,7 @@ class TestEncryption:
     def regular_session(self):
         session = requests.Session()
         session.post(f"{BASE_URL}/api/auth/login", json={
-            "email": REGULAR_EMAIL, "password": REGULAR_PASSWORD
+            "login": REGULAR_EMAIL, "password": REGULAR_PASSWORD
         })
         return session
     
@@ -517,7 +517,7 @@ class TestConnectionNotifications:
     def admin_session(self):
         session = requests.Session()
         session.post(f"{BASE_URL}/api/auth/login", json={
-            "email": ADMIN_EMAIL, "password": ADMIN_PASSWORD
+            "login": ADMIN_EMAIL, "password": ADMIN_PASSWORD
         })
         return session
     
@@ -525,7 +525,7 @@ class TestConnectionNotifications:
     def regular_session(self):
         session = requests.Session()
         session.post(f"{BASE_URL}/api/auth/login", json={
-            "email": REGULAR_EMAIL, "password": REGULAR_PASSWORD
+            "login": REGULAR_EMAIL, "password": REGULAR_PASSWORD
         })
         return session
     

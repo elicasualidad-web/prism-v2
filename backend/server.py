@@ -127,6 +127,24 @@ async def request_logger(request: Request, call_next):
     logger.info(f"[{req_id}] {request.method} {request.url.path} → {response.status_code} ({ms}ms)")
     response.headers["X-Request-Id"] = req_id
     return response
+
+@app.middleware("http")
+async def security_headers(request: Request, call_next):
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    response.headers["X-XSS-Protection"] = "1; mode=block"
+    return response
+
+@app.middleware("http")
+async def limit_request_size(request: Request, call_next):
+    max_bytes = 1_048_576  # 1MB
+    content_length = request.headers.get("content-length")
+    if content_length and int(content_length) > max_bytes:
+        from fastapi.responses import JSONResponse
+        return JSONResponse(status_code=413, content={"detail": "Request body too large (max 1MB)"})
+    return await call_next(request)
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
