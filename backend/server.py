@@ -3489,6 +3489,10 @@ async def encrypt_existing_birth_data(user=Depends(get_current_user)):
 
 # ─── HEALTH ───
 
+@api_router.get("/health")
+async def health():
+    return {"status": "ok", "service": "prism-api"}
+
 @api_router.get("/")
 async def root():
     return {"message": "Prism API v1", "status": "operational"}
