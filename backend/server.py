@@ -119,12 +119,20 @@ limiter = Limiter(key_func=get_remote_address, headers_enabled=True)
 
 @app.middleware("http")
 async def request_logger(request: Request, call_next):
-    import time, uuid as _uuid
+    import time, uuid as _uuid, json as _json
     req_id = _uuid.uuid4().hex[:8]
     start = time.perf_counter()
     response = await call_next(request)
     ms = round((time.perf_counter() - start) * 1000)
-    logger.info(f"[{req_id}] {request.method} {request.url.path} → {response.status_code} ({ms}ms)")
+    log_entry = {
+        "req_id": req_id,
+        "method": request.method,
+        "path": request.url.path,
+        "status": response.status_code,
+        "ms": ms,
+        "ip": request.headers.get("cf-connecting-ip") or request.headers.get("x-forwarded-for") or request.client.host,
+    }
+    logger.info(_json.dumps(log_entry))
     response.headers["X-Request-Id"] = req_id
     return response
 
