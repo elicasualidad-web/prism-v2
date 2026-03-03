@@ -1,391 +1,612 @@
-INFO:     Started server process [348017]
+INFO:     Started server process [180498]
 INFO:     Waiting for application startup.
 INFO:     Application startup complete.
 INFO:     Uvicorn running on http://127.0.0.1:8002 (Press CTRL+C to quit)
-INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "OPTIONS /api/auth/login HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "POST /api/auth/login HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/me HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/chart HTTP/1.1" 404 Not Found
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/reading HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/discover?mode=intimacy&limit=6&show_celebrities=false HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/chart HTTP/1.1" 404 Not Found
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/jyotish HTTP/1.1" 404 Not Found
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/me HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/reading HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/discover?mode=intimacy&limit=6&show_celebrities=false HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/modes HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/jyotish HTTP/1.1" 404 Not Found
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/modes HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/reading HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/reading HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "POST /api/engine/query HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "POST /api/engine/query HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "POST /api/engine/query HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     127.0.0.1:59726 - "GET /openapi.json HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     179.0.58.217:0 - "POST /api/auth/login HTTP/1.1" 200 OK
-INFO:     179.0.58.217:0 - "POST /api/engine/query HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "OPTIONS /api/auth/login HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "POST /api/auth/login HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "POST /api/auth/login HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "OPTIONS /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "OPTIONS /api/profile/reading HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "OPTIONS /api/profile/me HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "OPTIONS /api/profile/chart HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "OPTIONS /api/profile/reading HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "OPTIONS /api/profile/chart HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "OPTIONS /api/discover?mode=intimacy&limit=6&show_celebrities=false HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "OPTIONS /api/profile/me HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "OPTIONS /api/discover?mode=intimacy&limit=6&show_celebrities=false HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "OPTIONS /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/profile/me HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/profile/chart HTTP/1.1" 404 Not Found
-INFO:     216.247.92.168:0 - "GET /api/profile/reading HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/profile/chart HTTP/1.1" 404 Not Found
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/profile/me HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/profile/reading HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/discover?mode=intimacy&limit=6&show_celebrities=false HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "OPTIONS /api/profile/jyotish HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/discover?mode=intimacy&limit=6&show_celebrities=false HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "OPTIONS /api/profile/modes HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "OPTIONS /api/profile/modes HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/profile/jyotish HTTP/1.1" 404 Not Found
-INFO:     216.247.92.168:0 - "GET /api/profile/modes HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/profile/jyotish HTTP/1.1" 404 Not Found
-INFO:     216.247.92.168:0 - "GET /api/profile/modes HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 401 Unauthorized
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "OPTIONS /api/connections?status=pending HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "OPTIONS /api/connections?status=accepted HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "OPTIONS /api/conversations HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "OPTIONS /api/connections?status=accepted HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "OPTIONS /api/connections?status=pending HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "OPTIONS /api/connections/pending HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "OPTIONS /api/conversations HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "OPTIONS /api/connections/pending HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 401 Unauthorized
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/conversations HTTP/1.1" 401 Unauthorized
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/connections?status=accepted HTTP/1.1" 401 Unauthorized
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/connections?status=pending HTTP/1.1" 401 Unauthorized
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/connections/pending HTTP/1.1" 401 Unauthorized
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/connections/pending HTTP/1.1" 401 Unauthorized
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/connections?status=accepted HTTP/1.1" 401 Unauthorized
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/conversations HTTP/1.1" 401 Unauthorized
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/connections?status=pending HTTP/1.1" 401 Unauthorized
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "OPTIONS /api/decks HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "OPTIONS /api/decks HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/decks HTTP/1.1" 401 Unauthorized
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/decks HTTP/1.1" 401 Unauthorized
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 401 Unauthorized
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "OPTIONS /api/discover?mode=intimacy&limit=40&min_score=0&show_celebrities=false&lang=en HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 401 Unauthorized
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "OPTIONS /api/discover?mode=intimacy&limit=40&min_score=0&show_celebrities=false&lang=en HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/me HTTP/1.1" 401 Unauthorized
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/discover?mode=intimacy&limit=40&min_score=0&show_celebrities=false&lang=en HTTP/1.1" 401 Unauthorized
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 401 Unauthorized
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/me HTTP/1.1" 401 Unauthorized
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/discover?mode=intimacy&limit=40&min_score=0&show_celebrities=false&lang=en HTTP/1.1" 401 Unauthorized
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "POST /api/auth/login HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/me HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/reading HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/discover?mode=intimacy&limit=6&show_celebrities=false HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/chart HTTP/1.1" 404 Not Found
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/me HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/reading HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/jyotish HTTP/1.1" 404 Not Found
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/chart HTTP/1.1" 404 Not Found
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/discover?mode=intimacy&limit=6&show_celebrities=false HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/modes HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/jyotish HTTP/1.1" 404 Not Found
-INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/modes HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/reading HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/reading HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "POST /api/engine/query HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/chart HTTP/1.1" 404 Not Found
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/me HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/reading HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/discover?mode=intimacy&limit=6&show_celebrities=false HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/chart HTTP/1.1" 404 Not Found
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/me HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/jyotish HTTP/1.1" 404 Not Found
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/reading HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/discover?mode=intimacy&limit=6&show_celebrities=false HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/modes HTTP/1.1" 200 OK
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/jyotish HTTP/1.1" 404 Not Found
-INFO:     2804:7c78:5f:c200:6862:be9d:d5f4:41ea:0 - "GET /api/profile/modes HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "OPTIONS /api/auth/login HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "POST /api/auth/login HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "OPTIONS /api/discover?mode=intimacy&limit=40&min_score=0&show_celebrities=false&lang=en HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "OPTIONS /api/discover?mode=intimacy&limit=40&min_score=0&show_celebrities=false&lang=en HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/profile/me HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "GET /api/discover?mode=intimacy&limit=40&min_score=0&show_celebrities=false&lang=en HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "GET /api/profile/me HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "GET /api/discover?mode=intimacy&limit=40&min_score=0&show_celebrities=false&lang=en HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "GET /api/profile/reading HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "GET /api/profile/me HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "GET /api/discover?mode=intimacy&limit=6&show_celebrities=false HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "GET /api/profile/chart HTTP/1.1" 404 Not Found
-INFO:     216.247.92.168:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "GET /api/profile/me HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "GET /api/profile/modes HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "GET /api/profile/reading HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "GET /api/profile/chart HTTP/1.1" 404 Not Found
-INFO:     216.247.92.168:0 - "GET /api/profile/modes HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "GET /api/discover?mode=intimacy&limit=6&show_celebrities=false HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "OPTIONS /api/profile/birth HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "OPTIONS /api/profile/birth HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "OPTIONS /api/blocks HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "OPTIONS /api/blocks HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "GET /api/blocks HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "GET /api/profile/birth HTTP/1.1" 405 Method Not Allowed
-INFO:     216.247.92.168:0 - "GET /api/blocks HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "GET /api/profile/birth HTTP/1.1" 405 Method Not Allowed
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "OPTIONS /api/connections?status=accepted HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "OPTIONS /api/connections/pending HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "OPTIONS /api/connections?status=pending HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "OPTIONS /api/connections?status=pending HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "OPTIONS /api/conversations HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "OPTIONS /api/connections/pending HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "OPTIONS /api/conversations HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "OPTIONS /api/connections?status=accepted HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/conversations HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "GET /api/connections/pending HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "GET /api/connections?status=accepted HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "GET /api/connections?status=pending HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "GET /api/conversations HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "GET /api/connections?status=accepted HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "GET /api/connections/pending HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "GET /api/connections?status=pending HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "GET /api/profile/me HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "GET /api/discover?mode=intimacy&limit=40&min_score=0&show_celebrities=false&lang=en HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "GET /api/profile/me HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "GET /api/discover?mode=intimacy&limit=40&min_score=0&show_celebrities=false&lang=en HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
-INFO:     216.247.92.168:0 - "POST /api/auth/login HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/profile/me HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/profile/reading HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/discover?mode=intimacy&limit=6&show_celebrities=false HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/profile/chart HTTP/1.1" 404 Not Found
-INFO:     216.247.92.168:0 - "GET /api/profile/reading HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/profile/me HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/profile/chart HTTP/1.1" 404 Not Found
-INFO:     216.247.92.168:0 - "GET /api/discover?mode=intimacy&limit=6&show_celebrities=false HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/profile/modes HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/profile/jyotish HTTP/1.1" 404 Not Found
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/profile/modes HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/profile/jyotish HTTP/1.1" 404 Not Found
-INFO:     216.247.92.168:0 - "OPTIONS /api/decks HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "OPTIONS /api/decks HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/profile/me HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/discover?mode=intimacy&limit=40&min_score=0&show_celebrities=false&lang=en HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/decks HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/profile/me HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/discover?mode=intimacy&limit=40&min_score=0&show_celebrities=false&lang=en HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "OPTIONS /api/decks/deck_1d70c5203dde HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/decks HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/decks/deck_1d70c5203dde HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "OPTIONS /api/decks/deck_1d70c5203dde/physics?lens=intimacy HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/decks/deck_1d70c5203dde/physics?lens=intimacy HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "OPTIONS /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     179.0.58.217:0 - "GET / HTTP/1.1" 404 Not Found
-INFO:     86.127.77.174:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
-INFO:     86.127.77.174:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "OPTIONS /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     216.247.92.168:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
-INFO:     86.127.77.174:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35134 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:35138 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:35154 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:35158 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:35174 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:35180 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:35196 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:35202 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:35210 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:35226 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+2026-03-03 00:25:42,187 - slowapi - WARNING - ratelimit 10 per 1 minute (127.0.0.1) exceeded at endpoint: /api/auth/login
+INFO:     127.0.0.1:35238 - "POST /api/auth/login HTTP/1.1" 429 Too Many Requests
+2026-03-03 00:25:42,195 - slowapi - WARNING - ratelimit 10 per 1 minute (127.0.0.1) exceeded at endpoint: /api/auth/login
+INFO:     127.0.0.1:35252 - "POST /api/auth/login HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:60286 - "GET /api/health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60290 - "GET /api/health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60294 - "GET /health HTTP/1.1" 404 Not Found
+002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [182891]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [183600]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8002 (Press CTRL+C to quit)
+INFO:     127.0.0.1:52524 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52540 - "POST /api/auth/login HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:52550 - "POST /api/profile/onboard HTTP/1.1" 401 Unauthorized
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/profile/me HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/profile/chart HTTP/1.1" 404 Not Found
+INFO:     110.54.199.27:0 - "GET /api/profile/reading HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/discover?mode=intimacy&limit=6&show_celebrities=false HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/profile/jyotish HTTP/1.1" 404 Not Found
+INFO:     110.54.199.27:0 - "GET /api/circles HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/profile/modes HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "OPTIONS /api/analytics/event HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
+INFO:     110.54.199.27:0 - "GET /api/decks HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/circles HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/users/search?q=&limit=20&scope=all HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
+INFO:     110.54.199.27:0 - "OPTIONS /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/decks/deck_1d70c5203dde HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/decks/deck_1d70c5203dde/physics?lens=intimacy HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/connections/pending HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/connections?status=accepted HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/connections?status=pending HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
+INFO:     110.54.199.27:0 - "GET /api/conversations HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/profile/birth HTTP/1.1" 405 Method Not Allowed
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
+INFO:     110.54.199.27:0 - "GET /api/blocks HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     Started server process [184275]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     127.0.0.1:56462 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56464 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
 INFO:     Shutting down
 INFO:     Waiting for application shutdown.
 INFO:     Application shutdown complete.
-INFO:     Finished server process [348017]
+INFO:     Finished server process [183600]
+INFO:     Started server process [184583]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8002 (Press CTRL+C to quit)
+INFO:     127.0.0.1:39644 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39658 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     Started server process [184735]
+INFO:     Waiting for application startup.
+2026-03-03 01:18:57,133 - server - INFO - MongoDB connection verified at startup.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     127.0.0.1:35456 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [184583]
+INFO:     Started server process [185481]
+INFO:     Waiting for application startup.
+2026-03-03 01:22:03,845 - server - INFO - MongoDB connection verified at startup.
+2026-03-03 01:22:03,845 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8002 (Press CTRL+C to quit)
+INFO:     127.0.0.1:59458 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "OPTIONS /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "OPTIONS /api/analytics/event HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "OPTIONS /api/profile/birth HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "OPTIONS /api/blocks HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
+INFO:     110.54.199.27:0 - "GET /api/profile/birth HTTP/1.1" 405 Method Not Allowed
+INFO:     110.54.199.27:0 - "GET /api/blocks HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "OPTIONS /api/profile/me HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "OPTIONS /api/profile/reading HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "OPTIONS /api/discover?mode=intimacy&limit=6&show_celebrities=false HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "OPTIONS /api/profile/chart HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
+INFO:     110.54.199.27:0 - "GET /api/profile/chart HTTP/1.1" 404 Not Found
+INFO:     110.54.199.27:0 - "GET /api/profile/me HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/profile/reading HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/discover?mode=intimacy&limit=6&show_celebrities=false HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "OPTIONS /api/circles HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "OPTIONS /api/profile/jyotish HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "OPTIONS /api/profile/modes HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/circles HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/profile/jyotish HTTP/1.1" 404 Not Found
+INFO:     110.54.199.27:0 - "GET /api/profile/modes HTTP/1.1" 200 OK
+INFO:     Started server process [187282]
+INFO:     Waiting for application startup.
+2026-03-03 01:31:45,164 - server - INFO - MongoDB connection verified at startup.
+2026-03-03 01:31:45,164 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     127.0.0.1:41308 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41310 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "OPTIONS /api/discover?mode=collaboration&limit=40&min_score=0&show_celebrities=false&lang=en HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/profile/me HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/discover?mode=collaboration&limit=40&min_score=0&show_celebrities=false&lang=en HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "OPTIONS /api/users/search?q=&limit=20&scope=all HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "OPTIONS /api/decks HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/circles HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
+INFO:     110.54.199.27:0 - "GET /api/users/search?q=&limit=20&scope=all HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/decks HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "OPTIONS /api/decks/deck_1d70c5203dde HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "OPTIONS /api/decks/deck_1d70c5203dde/physics?lens=intimacy HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/decks/deck_1d70c5203dde HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/decks/deck_1d70c5203dde/physics?lens=intimacy HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "OPTIONS /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [185481]
+INFO:     Started server process [187660]
+INFO:     Waiting for application startup.
+2026-03-03 01:33:51,719 - server - INFO - MongoDB connection verified at startup.
+2026-03-03 01:33:51,720 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [188580]
+INFO:     Waiting for application startup.
+2026-03-03 01:51:27,533 - server - INFO - MongoDB connection verified at startup.
+2026-03-03 01:51:27,534 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8002 (Press CTRL+C to quit)
+2026-03-03 01:51:28,559 - server - INFO - [fd22e760] GET /api/notifications → 200 (4ms)
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-03 01:51:32,169 - server - INFO - [607d1a1b] GET /api/health → 200 (0ms)
+INFO:     127.0.0.1:36922 - "GET /api/health HTTP/1.1" 200 OK
+2026-03-03 01:51:32,692 - server - INFO - [f622ff86] GET /api/health → 200 (0ms)
+INFO:     179.0.58.217:0 - "GET /api/health HTTP/1.1" 200 OK
+2026-03-03 01:52:29,153 - server - INFO - [bd8031c1] GET /api/notifications → 200 (2ms)
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-03 01:53:28,503 - server - INFO - [398d9a41] GET /api/notifications → 200 (3ms)
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "OPTIONS /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-03 01:54:30,562 - server - INFO - [3cf90893] GET /api/notifications → 200 (3ms)
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-03 01:55:29,160 - server - INFO - [6f356c99] GET /api/notifications → 200 (3ms)
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-03 01:56:29,144 - server - INFO - [623ffe22] GET /api/notifications → 200 (3ms)
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-03 01:57:00,087 - server - INFO - [d7835b13] GET /api/notifications → 200 (2ms)
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-03 01:57:04,391 - server - INFO - [1bfb6c49] GET /api/notifications → 200 (3ms)
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "OPTIONS /api/profile/me HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "OPTIONS /api/analytics/event HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "OPTIONS /api/discover?mode=intimacy&limit=6&show_celebrities=false HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "OPTIONS /api/profile/reading HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "OPTIONS /api/profile/chart HTTP/1.1" 200 OK
+2026-03-03 01:57:05,467 - server - INFO - [65650d2d] GET /api/profile/me → 200 (13ms)
+INFO:     110.54.199.27:0 - "GET /api/profile/me HTTP/1.1" 200 OK
+2026-03-03 01:57:05,480 - server - INFO - [64933c1c] GET /api/discover → 200 (13ms)
+INFO:     110.54.199.27:0 - "GET /api/discover?mode=intimacy&limit=6&show_celebrities=false HTTP/1.1" 200 OK
+2026-03-03 01:57:05,500 - server - INFO - [31cf89d7] GET /api/profile/reading → 200 (2ms)
+INFO:     110.54.199.27:0 - "GET /api/profile/reading HTTP/1.1" 200 OK
+2026-03-03 01:57:05,541 - server - INFO - [ad6890d8] GET /api/profile/chart → 404 (0ms)
+INFO:     110.54.199.27:0 - "GET /api/profile/chart HTTP/1.1" 404 Not Found
+INFO:     110.54.199.27:0 - "OPTIONS /api/profile/jyotish HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "OPTIONS /api/circles HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "OPTIONS /api/profile/modes HTTP/1.1" 200 OK
+2026-03-03 01:57:06,071 - server - INFO - [daedd69f] POST /api/analytics/event → 404 (0ms)
+INFO:     110.54.199.27:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
+2026-03-03 01:57:06,320 - server - INFO - [fe0506c1] GET /api/profile/jyotish → 404 (0ms)
+INFO:     110.54.199.27:0 - "GET /api/profile/jyotish HTTP/1.1" 404 Not Found
+2026-03-03 01:57:06,328 - server - INFO - [e1fb7c0d] GET /api/circles → 200 (3ms)
+INFO:     110.54.199.27:0 - "GET /api/circles HTTP/1.1" 200 OK
+2026-03-03 01:57:06,419 - server - INFO - [4483b599] GET /api/profile/modes → 200 (20ms)
+INFO:     110.54.199.27:0 - "GET /api/profile/modes HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "OPTIONS /api/discover?mode=collaboration&limit=40&min_score=0&show_celebrities=false&lang=en HTTP/1.1" 200 OK
+2026-03-03 01:57:12,258 - server - INFO - [539578c3] GET /api/notifications → 200 (3ms)
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-03 01:57:12,262 - server - INFO - [e04fe64a] GET /api/profile/me → 200 (3ms)
+INFO:     110.54.199.27:0 - "GET /api/profile/me HTTP/1.1" 200 OK
+2026-03-03 01:57:12,263 - server - INFO - [728e994f] POST /api/analytics/event → 404 (0ms)
+INFO:     110.54.199.27:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
+2026-03-03 01:57:12,646 - server - INFO - [f883cc87] GET /api/discover → 200 (12ms)
+INFO:     110.54.199.27:0 - "GET /api/discover?mode=collaboration&limit=40&min_score=0&show_celebrities=false&lang=en HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "OPTIONS /api/decks HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "OPTIONS /api/users/search?q=&limit=20&scope=all HTTP/1.1" 200 OK
+2026-03-03 01:57:16,398 - server - INFO - [352a1355] GET /api/circles → 200 (2ms)
+INFO:     110.54.199.27:0 - "GET /api/circles HTTP/1.1" 200 OK
+2026-03-03 01:57:16,402 - server - INFO - [e6f0bab6] POST /api/analytics/event → 404 (0ms)
+INFO:     110.54.199.27:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
+2026-03-03 01:57:16,785 - server - INFO - [94ef112f] GET /api/decks → 200 (4ms)
+INFO:     110.54.199.27:0 - "GET /api/decks HTTP/1.1" 200 OK
+2026-03-03 01:57:16,786 - server - INFO - [4b3bde5d] GET /api/users/search → 200 (5ms)
+INFO:     110.54.199.27:0 - "GET /api/users/search?q=&limit=20&scope=all HTTP/1.1" 200 OK
+2026-03-03 01:57:17,307 - server - INFO - [a13130e3] GET /api/notifications → 200 (3ms)
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "OPTIONS /api/decks/deck_1d70c5203dde HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "OPTIONS /api/decks/deck_1d70c5203dde/physics?lens=intimacy HTTP/1.1" 200 OK
+2026-03-03 01:57:17,707 - server - INFO - [270223ed] GET /api/decks/deck_1d70c5203dde → 200 (5ms)
+INFO:     110.54.199.27:0 - "GET /api/decks/deck_1d70c5203dde HTTP/1.1" 200 OK
+2026-03-03 01:57:17,711 - server - INFO - [fec01563] GET /api/decks/deck_1d70c5203dde/physics → 200 (4ms)
+INFO:     110.54.199.27:0 - "GET /api/decks/deck_1d70c5203dde/physics?lens=intimacy HTTP/1.1" 200 OK
+2026-03-03 01:57:47,430 - server - INFO - [34e7e914] GET /api/notifications → 200 (3ms)
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-03 01:58:18,146 - server - INFO - [1e9755a5] GET /api/notifications → 200 (3ms)
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-03 01:58:24,597 - server - INFO - [11f1a407] GET /api/health → 200 (0ms)
+INFO:     127.0.0.1:35746 - "GET /api/health HTTP/1.1" 200 OK
+2026-03-03 01:58:24,605 - server - INFO - [155bc913] POST /api/auth/login → 200 (4ms)
+INFO:     127.0.0.1:35748 - "POST /api/auth/login HTTP/1.1" 200 OK
+2026-03-03 01:58:24,618 - server - INFO - [e756dc28] POST /api/auth/login → 422 (0ms)
+INFO:     127.0.0.1:35762 - "POST /api/auth/login HTTP/1.1" 422 Unprocessable Content
+2026-03-03 01:58:27,791 - server - INFO - [68354c85] GET /api/health → 200 (0ms)
+INFO:     127.0.0.1:35774 - "GET /api/health HTTP/1.1" 200 OK
+2026-03-03 01:58:27,802 - server - INFO - [5af10955] POST /api/auth/login → 200 (3ms)
+INFO:     127.0.0.1:35786 - "POST /api/auth/login HTTP/1.1" 200 OK
+2026-03-03 01:58:27,819 - server - INFO - [daa0c0b6] POST /api/auth/login → 422 (0ms)
+INFO:     127.0.0.1:35800 - "POST /api/auth/login HTTP/1.1" 422 Unprocessable Content
+2026-03-03 01:58:33,623 - server - INFO - [9a696fd0] GET /api/health → 200 (0ms)
+INFO:     127.0.0.1:33668 - "GET /api/health HTTP/1.1" 200 OK
+2026-03-03 01:58:33,630 - server - INFO - [cd7f9584] POST /api/auth/login → 200 (3ms)
+INFO:     127.0.0.1:33672 - "POST /api/auth/login HTTP/1.1" 200 OK
+2026-03-03 01:58:33,643 - server - INFO - [266c7ca6] POST /api/auth/login → 422 (0ms)
+INFO:     127.0.0.1:33676 - "POST /api/auth/login HTTP/1.1" 422 Unprocessable Content
+2026-03-03 01:58:36,154 - server - INFO - [f52d6080] GET /api/health → 200 (0ms)
+INFO:     127.0.0.1:33682 - "GET /api/health HTTP/1.1" 200 OK
+2026-03-03 01:58:36,162 - server - INFO - [2c0229e2] POST /api/auth/login → 200 (3ms)
+INFO:     127.0.0.1:33696 - "POST /api/auth/login HTTP/1.1" 200 OK
+2026-03-03 01:58:36,176 - server - INFO - [cc0ebad1] POST /api/auth/login → 422 (0ms)
+INFO:     127.0.0.1:33706 - "POST /api/auth/login HTTP/1.1" 422 Unprocessable Content
+2026-03-03 01:58:41,204 - server - INFO - [eb4e8c4f] POST /api/auth/login → 401 (3ms)
+INFO:     127.0.0.1:55836 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+2026-03-03 01:58:47,521 - server - INFO - [27f3bb2f] GET /api/notifications → 200 (3ms)
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-03 01:58:48,717 - server - INFO - [9bedbe74] GET /api/health → 200 (0ms)
+INFO:     127.0.0.1:55854 - "GET /api/health HTTP/1.1" 200 OK
+2026-03-03 01:58:48,725 - server - INFO - [78b440e6] POST /api/auth/login → 200 (3ms)
+INFO:     127.0.0.1:55862 - "POST /api/auth/login HTTP/1.1" 200 OK
+2026-03-03 01:58:48,739 - server - INFO - [61adf278] POST /api/auth/login → 422 (0ms)
+INFO:     127.0.0.1:55870 - "POST /api/auth/login HTTP/1.1" 422 Unprocessable Content
+2026-03-03 01:58:48,747 - server - INFO - [8c81278f] POST /api/auth/login → 401 (1ms)
+INFO:     127.0.0.1:55876 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+2026-03-03 01:58:48,753 - server - INFO - [144d247d] POST /api/auth/login → 401 (1ms)
+INFO:     127.0.0.1:55886 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+2026-03-03 01:58:48,759 - server - INFO - [6866434c] POST /api/auth/login → 401 (1ms)
+INFO:     127.0.0.1:55894 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+2026-03-03 01:58:48,765 - server - INFO - [39c1bfb6] POST /api/auth/login → 401 (1ms)
+INFO:     127.0.0.1:55902 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+2026-03-03 01:58:48,770 - slowapi - WARNING - ratelimit 10 per 1 minute (127.0.0.1) exceeded at endpoint: /api/auth/login
+2026-03-03 01:58:48,771 - server - INFO - [4c0cab6d] POST /api/auth/login → 429 (1ms)
+INFO:     127.0.0.1:55918 - "POST /api/auth/login HTTP/1.1" 429 Too Many Requests
+2026-03-03 01:58:48,776 - server - INFO - [9c5daf2d] GET /api/health → 200 (0ms)
+INFO:     127.0.0.1:55934 - "GET /api/health HTTP/1.1" 200 OK
+2026-03-03 01:58:59,969 - server - INFO - [ec2ad9b6] GET /api/health → 200 (0ms)
+INFO:     127.0.0.1:58922 - "GET /api/health HTTP/1.1" 200 OK
+2026-03-03 01:58:59,975 - slowapi - WARNING - ratelimit 10 per 1 minute (127.0.0.1) exceeded at endpoint: /api/auth/login
+2026-03-03 01:58:59,976 - server - INFO - [2e0e844d] POST /api/auth/login → 429 (1ms)
+INFO:     127.0.0.1:58938 - "POST /api/auth/login HTTP/1.1" 429 Too Many Requests
+2026-03-03 01:58:59,995 - server - INFO - [d1f1d2c0] POST /api/auth/login → 422 (0ms)
+INFO:     127.0.0.1:58944 - "POST /api/auth/login HTTP/1.1" 422 Unprocessable Content
+2026-03-03 01:59:00,001 - slowapi - WARNING - ratelimit 10 per 1 minute (127.0.0.1) exceeded at endpoint: /api/auth/login
+2026-03-03 01:59:00,001 - server - INFO - [c5be9737] POST /api/auth/login → 429 (1ms)
+INFO:     127.0.0.1:58948 - "POST /api/auth/login HTTP/1.1" 429 Too Many Requests
+2026-03-03 01:59:00,009 - server - INFO - [e165d0f7] GET /api/health → 200 (0ms)
+INFO:     127.0.0.1:58954 - "GET /api/health HTTP/1.1" 200 OK
+2026-03-03 01:59:18,108 - server - INFO - [2a712104] GET /api/notifications → 200 (3ms)
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-03 01:59:47,685 - server - INFO - [d0bffd99] GET /api/notifications → 200 (3ms)
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-03 02:00:18,142 - server - INFO - [ee330240] GET /api/notifications → 200 (3ms)
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     Started server process [190565]
+INFO:     Waiting for application startup.
+2026-03-03 02:01:16,031 - server - INFO - MongoDB connection verified at startup.
+2026-03-03 02:01:16,031 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+2026-03-03 02:01:21,062 - server - INFO - [2b87f02d] GET /api/health → 200 (0ms)
+INFO:     127.0.0.1:34568 - "GET /api/health HTTP/1.1" 200 OK
+2026-03-03 02:01:23,072 - server - INFO - [1cd6dcda] POST /api/auth/login → 200 (3ms)
+INFO:     127.0.0.1:34582 - "POST /api/auth/login HTTP/1.1" 200 OK
+2026-03-03 02:01:23,086 - server - INFO - [4bf89096] POST /api/auth/login → 422 (0ms)
+INFO:     127.0.0.1:34596 - "POST /api/auth/login HTTP/1.1" 422 Unprocessable Content
+2026-03-03 02:01:23,093 - server - INFO - [053108b2] POST /api/auth/login → 401 (1ms)
+INFO:     127.0.0.1:34610 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+2026-03-03 02:01:23,098 - server - INFO - [293a40e5] POST /api/auth/login → 401 (1ms)
+INFO:     127.0.0.1:34616 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+2026-03-03 02:01:23,104 - server - INFO - [431b41a4] POST /api/auth/login → 401 (1ms)
+INFO:     127.0.0.1:34620 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+2026-03-03 02:01:23,110 - server - INFO - [eed9ee92] POST /api/auth/login → 401 (1ms)
+INFO:     127.0.0.1:34626 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+2026-03-03 02:01:23,115 - server - INFO - [d5ef95c6] POST /api/auth/login → 401 (1ms)
+INFO:     127.0.0.1:34640 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+2026-03-03 02:01:23,121 - server - INFO - [e03775d1] POST /api/auth/login → 401 (1ms)
+INFO:     127.0.0.1:34656 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+2026-03-03 02:01:23,127 - server - INFO - [d5a949c3] POST /api/auth/login → 401 (1ms)
+INFO:     127.0.0.1:34664 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+2026-03-03 02:01:23,132 - server - INFO - [38ba47a8] POST /api/auth/login → 401 (1ms)
+INFO:     127.0.0.1:34676 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+2026-03-03 02:01:23,138 - server - INFO - [37e47963] POST /api/auth/login → 401 (1ms)
+INFO:     127.0.0.1:34690 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+2026-03-03 02:01:23,143 - slowapi - WARNING - ratelimit 10 per 1 minute (127.0.0.1) exceeded at endpoint: /api/auth/login
+2026-03-03 02:01:23,144 - server - INFO - [16655d9e] POST /api/auth/login → 429 (1ms)
+INFO:     127.0.0.1:34696 - "POST /api/auth/login HTTP/1.1" 429 Too Many Requests
+2026-03-03 02:01:23,149 - server - INFO - [a97588e1] GET /api/health → 200 (0ms)
+INFO:     127.0.0.1:34712 - "GET /api/health HTTP/1.1" 200 OK
+2026-03-03 02:01:29,185 - server - INFO - [06812acb] GET /api/notifications → 200 (3ms)
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-03 02:02:29,183 - server - INFO - [1f8b6c88] GET /api/notifications → 200 (3ms)
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-03 02:03:08,014 - server - INFO - [878778f4] GET /api/notifications → 200 (3ms)
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-03 02:03:17,455 - server - INFO - [8ed92b8f] GET /api/notifications → 200 (3ms)
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-03 02:03:48,148 - server - INFO - [4d04878c] GET /api/notifications → 200 (3ms)
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-03 02:04:29,146 - server - INFO - [6de5e51d] GET /api/notifications → 200 (3ms)
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-03 02:04:42,107 - server - INFO - [66256e90] GET /api/profile/chart → 404 (2ms)
+INFO:     110.54.199.27:0 - "GET /api/profile/chart HTTP/1.1" 404 Not Found
+2026-03-03 02:04:42,109 - server - INFO - [5c46527b] GET /api/profile/reading → 200 (4ms)
+INFO:     110.54.199.27:0 - "GET /api/profile/reading HTTP/1.1" 200 OK
+2026-03-03 02:04:42,110 - server - INFO - [d182dd1c] GET /api/profile/me → 200 (6ms)
+INFO:     110.54.199.27:0 - "GET /api/profile/me HTTP/1.1" 200 OK
+2026-03-03 02:04:42,119 - server - INFO - [6f1d3315] GET /api/discover → 200 (14ms)
+INFO:     110.54.199.27:0 - "GET /api/discover?mode=intimacy&limit=6&show_celebrities=false HTTP/1.1" 200 OK
+2026-03-03 02:04:42,552 - server - INFO - [0a909be2] GET /api/profile/jyotish → 404 (1ms)
+INFO:     110.54.199.27:0 - "GET /api/profile/jyotish HTTP/1.1" 404 Not Found
+2026-03-03 02:04:42,554 - server - INFO - [f3d92060] GET /api/circles → 200 (3ms)
+INFO:     110.54.199.27:0 - "GET /api/circles HTTP/1.1" 200 OK
+2026-03-03 02:04:42,594 - server - INFO - [8d268d07] GET /api/profile/modes → 200 (6ms)
+INFO:     110.54.199.27:0 - "GET /api/profile/modes HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "OPTIONS /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-03 02:04:42,841 - server - INFO - [ca60bac9] POST /api/analytics/event → 404 (0ms)
+INFO:     110.54.199.27:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
+2026-03-03 02:04:43,175 - server - INFO - [8fa405f7] GET /api/notifications → 200 (3ms)
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-03 02:04:50,789 - server - INFO - [eccd8425] POST /api/analytics/event → 404 (0ms)
+INFO:     110.54.199.27:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
+2026-03-03 02:04:50,800 - server - INFO - [81f7b966] GET /api/notifications → 200 (4ms)
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-03 02:04:50,801 - server - INFO - [39b2c62d] GET /api/profile/me → 200 (6ms)
+INFO:     110.54.199.27:0 - "GET /api/profile/me HTTP/1.1" 200 OK
+2026-03-03 02:04:50,812 - server - INFO - [e81324ef] GET /api/discover → 200 (18ms)
+INFO:     110.54.199.27:0 - "GET /api/discover?mode=collaboration&limit=40&min_score=0&show_celebrities=false&lang=en HTTP/1.1" 200 OK
+2026-03-03 02:04:53,457 - server - INFO - [dacec9a5] GET /api/decks → 200 (5ms)
+INFO:     110.54.199.27:0 - "GET /api/decks HTTP/1.1" 200 OK
+2026-03-03 02:04:53,458 - server - INFO - [e6ac37f2] GET /api/circles → 200 (6ms)
+INFO:     110.54.199.27:0 - "GET /api/circles HTTP/1.1" 200 OK
+2026-03-03 02:04:53,460 - server - INFO - [8af80caa] GET /api/users/search → 200 (4ms)
+INFO:     110.54.199.27:0 - "GET /api/users/search?q=&limit=20&scope=all HTTP/1.1" 200 OK
+2026-03-03 02:04:53,466 - server - INFO - [ae722c18] POST /api/analytics/event → 404 (0ms)
+INFO:     110.54.199.27:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
+2026-03-03 02:04:53,887 - server - INFO - [a205d4b7] GET /api/notifications → 200 (5ms)
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-03 02:04:53,891 - server - INFO - [559ae673] GET /api/decks/deck_1d70c5203dde → 200 (9ms)
+INFO:     110.54.199.27:0 - "GET /api/decks/deck_1d70c5203dde HTTP/1.1" 200 OK
+2026-03-03 02:04:53,892 - server - INFO - [95ba4ba7] GET /api/decks/deck_1d70c5203dde/physics → 200 (10ms)
+INFO:     110.54.199.27:0 - "GET /api/decks/deck_1d70c5203dde/physics?lens=intimacy HTTP/1.1" 200 OK
+2026-03-03 02:04:57,201 - server - INFO - [f799062e] POST /api/analytics/event → 404 (1ms)
+INFO:     110.54.199.27:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
+2026-03-03 02:04:57,207 - server - INFO - [317fc1c9] GET /api/circles → 200 (4ms)
+INFO:     110.54.199.27:0 - "GET /api/circles HTTP/1.1" 200 OK
+2026-03-03 02:04:57,209 - server - INFO - [1a908402] GET /api/notifications → 200 (6ms)
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-03 02:04:57,210 - server - INFO - [b3d7c31b] GET /api/users/search → 200 (4ms)
+INFO:     110.54.199.27:0 - "GET /api/users/search?q=&limit=20&scope=all HTTP/1.1" 200 OK
+2026-03-03 02:04:59,581 - server - INFO - [0c24da91] GET /api/notifications → 200 (4ms)
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "OPTIONS /api/connections?status=accepted HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "OPTIONS /api/conversations HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "OPTIONS /api/connections/pending HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "OPTIONS /api/connections?status=pending HTTP/1.1" 200 OK
+2026-03-03 02:04:59,586 - server - INFO - [5fc3a11b] POST /api/analytics/event → 404 (0ms)
+INFO:     110.54.199.27:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
+2026-03-03 02:05:00,040 - server - INFO - [97d596b0] GET /api/connections/pending → 200 (4ms)
+INFO:     110.54.199.27:0 - "GET /api/connections/pending HTTP/1.1" 200 OK
+2026-03-03 02:05:00,042 - server - INFO - [71ee420e] GET /api/connections → 200 (6ms)
+2026-03-03 02:05:00,043 - server - INFO - [bb557c49] GET /api/connections → 200 (9ms)
+INFO:     110.54.199.27:0 - "GET /api/connections?status=pending HTTP/1.1" 200 OK
+INFO:     110.54.199.27:0 - "GET /api/connections?status=accepted HTTP/1.1" 200 OK
+2026-03-03 02:05:00,043 - server - INFO - [8a2776e2] GET /api/conversations → 200 (10ms)
+INFO:     110.54.199.27:0 - "GET /api/conversations HTTP/1.1" 200 OK
+2026-03-03 02:05:22,677 - server - INFO - [34be5c6f] POST /api/analytics/event → 404 (0ms)
+INFO:     110.54.199.27:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
+2026-03-03 02:05:22,683 - server - INFO - [c9543391] GET /api/decks → 200 (2ms)
+INFO:     110.54.199.27:0 - "GET /api/decks HTTP/1.1" 200 OK
+2026-03-03 02:05:22,685 - server - INFO - [42be07d5] GET /api/circles → 200 (1ms)
+INFO:     110.54.199.27:0 - "GET /api/circles HTTP/1.1" 200 OK
+2026-03-03 02:05:22,686 - server - INFO - [23434770] GET /api/users/search → 200 (6ms)
+INFO:     110.54.199.27:0 - "GET /api/users/search?q=&limit=20&scope=all HTTP/1.1" 200 OK
+2026-03-03 02:05:23,111 - server - INFO - [b5ea48ea] GET /api/notifications → 200 (5ms)
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-03 02:05:23,116 - server - INFO - [8850296c] GET /api/decks/deck_1d70c5203dde → 200 (8ms)
+INFO:     110.54.199.27:0 - "GET /api/decks/deck_1d70c5203dde HTTP/1.1" 200 OK
+2026-03-03 02:05:23,117 - server - INFO - [ad3e47aa] GET /api/decks/deck_1d70c5203dde/physics → 200 (9ms)
+INFO:     110.54.199.27:0 - "GET /api/decks/deck_1d70c5203dde/physics?lens=intimacy HTTP/1.1" 200 OK
+2026-03-03 02:05:53,470 - server - INFO - [4ec64ed3] GET /api/notifications → 200 (3ms)
+INFO:     110.54.199.27:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [188580]
+INFO:     Started server process [191672]
+INFO:     Waiting for application startup.
+2026-03-03 02:06:24,590 - server - INFO - MongoDB connection verified at startup.
+2026-03-03 02:06:24,591 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [191801]
+INFO:     Waiting for application startup.
+2026-03-03 02:11:00,724 - server - INFO - MongoDB connection verified at startup.
+2026-03-03 02:11:00,724 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8002 (Press CTRL+C to quit)
+2026-03-03 02:11:05,426 - server - INFO - [31442585] GET /api/version → 200 (2ms)
+INFO:     127.0.0.1:43958 - "GET /api/version HTTP/1.1" 200 OK
+2026-03-03 02:11:05,431 - server - INFO - [1293069f] GET /api/health → 200 (0ms)
+INFO:     127.0.0.1:43962 - "GET /api/health HTTP/1.1" 200 OK
+2026-03-03 02:20:25,373 - server - INFO - [2d650cc3] GET /api/version → 200 (2ms)
+INFO:     127.0.0.1:42868 - "GET /api/version HTTP/1.1" 200 OK
+2026-03-03 02:20:25,379 - server - INFO - [546da9ef] GET /api/health → 200 (0ms)
+INFO:     127.0.0.1:42878 - "GET /api/health HTTP/1.1" 200 OK
+2026-03-03 02:22:05,213 - server - INFO - [af129177] GET /api/health → 200 (1ms)
+INFO:     127.0.0.1:51336 - "GET /api/health HTTP/1.1" 200 OK
+2026-03-03 02:22:07,228 - server - INFO - [ab5c7971] POST /api/auth/login → 200 (5ms)
+INFO:     127.0.0.1:51352 - "POST /api/auth/login HTTP/1.1" 200 OK
+2026-03-03 02:22:07,244 - server - INFO - [4aa56e10] POST /api/auth/login → 422 (1ms)
+INFO:     127.0.0.1:51366 - "POST /api/auth/login HTTP/1.1" 422 Unprocessable Content
+2026-03-03 02:22:07,253 - server - INFO - [bb6f1d04] POST /api/auth/login → 401 (2ms)
+INFO:     127.0.0.1:51376 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+2026-03-03 02:22:07,260 - server - INFO - [d9c4ed91] POST /api/auth/login → 401 (1ms)
+INFO:     127.0.0.1:51384 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+2026-03-03 02:22:07,266 - server - INFO - [04208e07] POST /api/auth/login → 401 (1ms)
+INFO:     127.0.0.1:51398 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+2026-03-03 02:22:07,273 - server - INFO - [2c8f6326] POST /api/auth/login → 401 (1ms)
+INFO:     127.0.0.1:51414 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+2026-03-03 02:22:07,280 - server - INFO - [24461c1e] POST /api/auth/login → 401 (1ms)
+INFO:     127.0.0.1:51416 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+2026-03-03 02:22:07,287 - server - INFO - [407edd65] POST /api/auth/login → 401 (1ms)
+INFO:     127.0.0.1:51422 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+2026-03-03 02:22:07,293 - server - INFO - [10c9bdc7] POST /api/auth/login → 401 (1ms)
+INFO:     127.0.0.1:51426 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+2026-03-03 02:22:07,299 - server - INFO - [864928ba] POST /api/auth/login → 401 (1ms)
+INFO:     127.0.0.1:51442 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+2026-03-03 02:22:07,306 - server - INFO - [5c64865d] POST /api/auth/login → 401 (1ms)
+INFO:     127.0.0.1:51454 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+2026-03-03 02:22:07,311 - slowapi - WARNING - ratelimit 10 per 1 minute (127.0.0.1) exceeded at endpoint: /api/auth/login
+2026-03-03 02:22:07,312 - server - INFO - [5a42d8c0] POST /api/auth/login → 429 (1ms)
+INFO:     127.0.0.1:51458 - "POST /api/auth/login HTTP/1.1" 429 Too Many Requests
+2026-03-03 02:22:07,317 - server - INFO - [814765f0] GET /api/health → 200 (0ms)
+INFO:     127.0.0.1:51466 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     Started server process [194555]
+INFO:     Waiting for application startup.
+2026-03-03 02:24:19,064 - server - INFO - MongoDB connection verified at startup.
+2026-03-03 02:24:19,064 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+2026-03-03 02:24:23,761 - server - INFO - [71766a21] GET /api/health → 200 (0ms)
+INFO:     127.0.0.1:52372 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [191801]
+INFO:     Started server process [194620]
+INFO:     Waiting for application startup.
+2026-03-03 02:24:40,310 - server - INFO - MongoDB connection verified at startup.
+2026-03-03 02:24:40,311 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [194645]
+INFO:     Waiting for application startup.
+2026-03-03 02:24:58,486 - server - INFO - MongoDB connection verified at startup.
+2026-03-03 02:24:58,486 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8002 (Press CTRL+C to quit)
+2026-03-03 02:25:04,184 - server - INFO - {"req_id": "bf919888", "method": "GET", "path": "/api/health", "status": 200, "ms": 0, "ip": "127.0.0.1"}
+INFO:     127.0.0.1:33402 - "GET /api/health HTTP/1.1" 200 OK
+2026-03-03 02:25:31,135 - server - INFO - {"req_id": "47771b8f", "method": "GET", "path": "/api/health", "status": 200, "ms": 0, "ip": "127.0.0.1"}
+INFO:     127.0.0.1:35932 - "GET /api/health HTTP/1.1" 200 OK
+2026-03-03 02:25:33,146 - server - INFO - {"req_id": "75e45383", "method": "POST", "path": "/api/auth/login", "status": 200, "ms": 4, "ip": "127.0.0.1"}
+INFO:     127.0.0.1:35942 - "POST /api/auth/login HTTP/1.1" 200 OK
+2026-03-03 02:25:33,161 - server - INFO - {"req_id": "38899efb", "method": "POST", "path": "/api/auth/login", "status": 422, "ms": 1, "ip": "127.0.0.1"}
+INFO:     127.0.0.1:35956 - "POST /api/auth/login HTTP/1.1" 422 Unprocessable Content
+2026-03-03 02:25:33,170 - server - INFO - {"req_id": "e54669ed", "method": "POST", "path": "/api/auth/login", "status": 401, "ms": 2, "ip": "127.0.0.1"}
+INFO:     127.0.0.1:35972 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+2026-03-03 02:25:33,176 - server - INFO - {"req_id": "2b8b4c0f", "method": "POST", "path": "/api/auth/login", "status": 401, "ms": 1, "ip": "127.0.0.1"}
+INFO:     127.0.0.1:35976 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+2026-03-03 02:25:33,182 - server - INFO - {"req_id": "a3feaa29", "method": "POST", "path": "/api/auth/login", "status": 401, "ms": 1, "ip": "127.0.0.1"}
+INFO:     127.0.0.1:35978 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+2026-03-03 02:25:33,188 - server - INFO - {"req_id": "1a3efb1e", "method": "POST", "path": "/api/auth/login", "status": 401, "ms": 1, "ip": "127.0.0.1"}
+INFO:     127.0.0.1:35984 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+2026-03-03 02:25:33,194 - server - INFO - {"req_id": "5b62c438", "method": "POST", "path": "/api/auth/login", "status": 401, "ms": 1, "ip": "127.0.0.1"}
+INFO:     127.0.0.1:35994 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+2026-03-03 02:25:33,200 - server - INFO - {"req_id": "297fc25f", "method": "POST", "path": "/api/auth/login", "status": 401, "ms": 1, "ip": "127.0.0.1"}
+INFO:     127.0.0.1:36008 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+2026-03-03 02:25:33,207 - server - INFO - {"req_id": "d79f8d68", "method": "POST", "path": "/api/auth/login", "status": 401, "ms": 1, "ip": "127.0.0.1"}
+INFO:     127.0.0.1:36018 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+2026-03-03 02:25:33,213 - server - INFO - {"req_id": "dcc6ce3d", "method": "POST", "path": "/api/auth/login", "status": 401, "ms": 1, "ip": "127.0.0.1"}
+INFO:     127.0.0.1:36024 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+2026-03-03 02:25:33,219 - server - INFO - {"req_id": "d1146ee8", "method": "POST", "path": "/api/auth/login", "status": 401, "ms": 1, "ip": "127.0.0.1"}
+INFO:     127.0.0.1:36038 - "POST /api/auth/login HTTP/1.1" 401 Unauthorized
+2026-03-03 02:25:33,224 - slowapi - WARNING - ratelimit 10 per 1 minute (127.0.0.1) exceeded at endpoint: /api/auth/login
+2026-03-03 02:25:33,225 - server - INFO - {"req_id": "2b493d98", "method": "POST", "path": "/api/auth/login", "status": 429, "ms": 1, "ip": "127.0.0.1"}
+INFO:     127.0.0.1:36048 - "POST /api/auth/login HTTP/1.1" 429 Too Many Requests
+2026-03-03 02:25:33,230 - server - INFO - {"req_id": "127deafe", "method": "GET", "path": "/api/health", "status": 200, "ms": 0, "ip": "127.0.0.1"}
+INFO:     127.0.0.1:36064 - "GET /api/health HTTP/1.1" 200 OK
+2026-03-03 02:25:41,464 - server - INFO - {"req_id": "4a4007b9", "method": "GET", "path": "/api/health", "status": 200, "ms": 0, "ip": "127.0.0.1"}
+INFO:     127.0.0.1:48356 - "GET /api/health HTTP/1.1" 200 OK
+2026-03-03 02:25:43,472 - slowapi - WARNING - ratelimit 10 per 1 minute (127.0.0.1) exceeded at endpoint: /api/auth/login
+2026-03-03 02:25:43,472 - server - INFO - {"req_id": "843a69bc", "method": "POST", "path": "/api/auth/login", "status": 429, "ms": 1, "ip": "127.0.0.1"}
+INFO:     127.0.0.1:48368 - "POST /api/auth/login HTTP/1.1" 429 Too Many Requests
+2026-03-03 02:25:43,487 - server - INFO - {"req_id": "70c6a645", "method": "POST", "path": "/api/auth/login", "status": 422, "ms": 0, "ip": "127.0.0.1"}
+INFO:     127.0.0.1:48384 - "POST /api/auth/login HTTP/1.1" 422 Unprocessable Content
+2026-03-03 02:25:43,493 - slowapi - WARNING - ratelimit 10 per 1 minute (127.0.0.1) exceeded at endpoint: /api/auth/login
+2026-03-03 02:25:43,494 - server - INFO - {"req_id": "eb66cb8f", "method": "POST", "path": "/api/auth/login", "status": 429, "ms": 1, "ip": "127.0.0.1"}
+INFO:     127.0.0.1:48394 - "POST /api/auth/login HTTP/1.1" 429 Too Many Requests
+2026-03-03 02:25:43,499 - server - INFO - {"req_id": "2e511fbf", "method": "GET", "path": "/api/health", "status": 200, "ms": 0, "ip": "127.0.0.1"}
+INFO:     127.0.0.1:48396 - "GET /api/health HTTP/1.1" 200 OK
+2026-03-03 02:26:32,416 - server - INFO - {"req_id": "0d3321f7", "method": "GET", "path": "/api/health", "status": 200, "ms": 0, "ip": "127.0.0.1"}
+INFO:     127.0.0.1:36970 - "GET /api/health HTTP/1.1" 200 OK
+2026-03-03 02:26:32,422 - slowapi - WARNING - ratelimit 10 per 1 minute (127.0.0.1) exceeded at endpoint: /api/auth/login
+2026-03-03 02:26:32,423 - server - INFO - {"req_id": "85d1a540", "method": "POST", "path": "/api/auth/login", "status": 429, "ms": 1, "ip": "127.0.0.1"}
+INFO:     127.0.0.1:36986 - "POST /api/auth/login HTTP/1.1" 429 Too Many Requests
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [194645]

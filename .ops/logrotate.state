@@ -1,0 +1,10 @@
+logrotate state -- version 2
+"/home/ali/.openclaw/workspace/prism/.ops/frontend-dev.log" 2026-3-3-3:0:0
+"/home/ali/.openclaw/workspace/prism/.ops/backend-8003.log" 2026-3-3-3:0:0
+"/home/ali/.openclaw/workspace/prism/.ops/checkpoints.log" 2026-3-3-3:0:0
+"/home/ali/.openclaw/workspace/prism/.ops/cloudflared-3000.log" 2026-3-3-3:0:0
+"/home/ali/.openclaw/workspace/prism/.ops/frontend-3000.log" 2026-3-3-3:0:0
+"/home/ali/.openclaw/workspace/prism/.ops/logrotate.log" 2026-3-3-3:0:0
+"/home/ali/.openclaw/workspace/prism/.ops/cloudflared-8002.log" 2026-3-3-3:0:0
+"/home/ali/.openclaw/workspace/prism/.ops/backend-8002.log" 2026-3-3-3:0:0
+"/home/ali/.openclaw/workspace/prism/.ops/cloudflared-8003.log" 2026-3-3-3:0:0
