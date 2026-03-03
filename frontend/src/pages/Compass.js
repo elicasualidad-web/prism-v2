@@ -30,6 +30,7 @@ export default function Compass() {
   const { user } = useAuth();
   const { t } = useI18n();
   const navigate = useNavigate();
+  // (tab state removed — Circles is back as standalone nav item)
   const [decks, setDecks] = useState([]);
   const [activeDeck, setActiveDeck] = useState(null);
   const [deckData, setDeckData] = useState(null);
@@ -155,6 +156,7 @@ export default function Compass() {
           </button>
         </div>
 
+
         {/* ── Create deck form ── */}
         {showCreate && (
           <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-5 mb-6 flex gap-3 animate-fade-in shadow-sm">
@@ -264,6 +266,9 @@ export default function Compass() {
 
               {/* Insight dock */}
               <InsightDock insight={selectionInsight} members={members} positions={positions} user={user} navigate={navigate} onInviteGhost={handleInviteGhost} />
+
+              {/* Circles panel */}
+              <CirclesPanel navigate={navigate} />
 
               {/* Add buttons */}
               <div className="space-y-2">
@@ -431,6 +436,165 @@ export default function Compass() {
           }
         }} onClose={() => setShowMap(false)} />}
       </main>
+    </div>
+  );
+}
+
+/* ═══ CIRCLES TAB ═══ */
+function CirclesCreateButton() {
+  const [open, setOpen] = useState(false);
+  const [circleName, setCircleName] = useState('');
+  const [selectedMembers, setSelectedMembers] = useState([]);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [searchResults, setSearchResults] = useState([]);
+
+  useEffect(() => {
+    api.searchUsers(searchQuery || '').then(setSearchResults).catch(() => {});
+  }, [searchQuery]);
+
+  const toggleMember = (person) => {
+    setSelectedMembers(prev =>
+      prev.find(m => m.user_id === person.user_id)
+        ? prev.filter(m => m.user_id !== person.user_id)
+        : prev.length < 6 ? [...prev, person] : prev
+    );
+  };
+
+  const handleCreate = async () => {
+    if (!circleName.trim() || selectedMembers.length === 0) { toast.error('Name and at least one member required'); return; }
+    try {
+      await api.createCircle(circleName, selectedMembers.map(m => m.user_id));
+      toast.success('Circle created');
+      setOpen(false); setCircleName(''); setSelectedMembers([]);
+      window.dispatchEvent(new Event('circles-refresh'));
+    } catch (e) { toast.error(e.message); }
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>
+        <button className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#2D2A26] text-[#FAF8F4] text-xs font-medium hover:bg-[#2D2A26]/90 transition-colors">
+          <Plus className="w-3.5 h-3.5" strokeWidth={2} /> New Circle
+        </button>
+      </DialogTrigger>
+      <DialogContent className="bg-[#FAF8F4] border-[#EAE5DD] rounded-2xl max-w-lg">
+        <DialogHeader><DialogTitle className="text-2xl font-normal">Create Circle</DialogTitle></DialogHeader>
+        <div className="space-y-4 mt-4">
+          <div>
+            <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">Circle Name</Label>
+            <Input value={circleName} onChange={e => setCircleName(e.target.value)} placeholder="e.g., Core Friend Group" className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg" />
+          </div>
+          {selectedMembers.length > 0 && (
+            <div className="flex flex-wrap gap-2">
+              {selectedMembers.map(m => (
+                <button key={m.user_id} onClick={() => toggleMember(m)}
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#2D2A26] text-[#FAF8F4] text-xs hover:bg-[#2D2A26]/80">
+                  {m.display_name} <X className="w-2.5 h-2.5 opacity-60" strokeWidth={2} />
+                </button>
+              ))}
+            </div>
+          )}
+          <div>
+            <Label className="text-sm font-medium text-[#2D2A26] mb-2 block">Add members</Label>
+            <Input value={searchQuery} onChange={e => setSearchQuery(e.target.value)} placeholder="Search by name..." className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg mb-2" />
+            <div className="space-y-1 max-h-48 overflow-y-auto">
+              {searchResults.filter(r => !selectedMembers.find(m => m.user_id === r.user_id)).map(person => (
+                <button key={person.user_id} onClick={() => toggleMember(person)}
+                  className="w-full flex items-center gap-3 p-2.5 rounded-lg border border-[#EAE5DD] hover:border-[#2D2A26]/30 transition-colors text-left">
+                  <div className="w-8 h-8 rounded-lg overflow-hidden border border-[#EAE5DD] flex-shrink-0 bg-[#F4EFE7] flex items-center justify-center text-xs text-[#8C8882]">
+                    {person.picture ? <img src={person.picture} alt="" className="w-full h-full object-cover" /> : person.display_name?.charAt(0)}
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-sm text-[#2D2A26] truncate">{person.display_name}</p>
+                    {person.city && <p className="text-[10px] text-[#8C8882]">{person.city}</p>}
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+          <button onClick={handleCreate} disabled={selectedMembers.length === 0}
+            className="w-full py-2.5 rounded-xl bg-[#2D2A26] text-[#FAF8F4] text-sm font-medium hover:bg-[#2D2A26]/90 disabled:opacity-40 transition-colors">
+            Create Circle ({selectedMembers.length + 1} members)
+          </button>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function CirclesTab({ navigate }) {
+  const [circles, setCircles] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  const load = () => api.getCircles().then(setCircles).finally(() => setLoading(false));
+  useEffect(() => { load(); }, []);
+  useEffect(() => { window.addEventListener('circles-refresh', load); return () => window.removeEventListener('circles-refresh', load); }, []);
+
+  if (loading) return <div className="flex justify-center py-20"><div className="w-5 h-5 border-2 border-[#2D2A26] border-t-transparent rounded-full animate-spin" /></div>;
+
+  if (circles.length === 0) return (
+    <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-10">
+      <div className="max-w-md mx-auto text-center">
+        <div className="w-16 h-16 rounded-2xl bg-[#F4EFE7] border border-[#EAE5DD] flex items-center justify-center mx-auto mb-5">
+          <Users className="w-7 h-7 text-[#8C8882]" strokeWidth={1.5} />
+        </div>
+        <h3 className="text-xl font-medium text-[#2D2A26] mb-3">Group Dynamics Engine</h3>
+        <p className="text-sm text-[#5C5852] mb-4 leading-relaxed">Create a circle to see who stabilizes the group, who polarizes it, and where conflict will surface.</p>
+        <div className="bg-[#F4EFE7] rounded-xl p-4 text-left space-y-2 text-sm text-[#5C5852]">
+          <p className="text-xs font-mono uppercase tracking-wider text-[#8C8882] mb-1">What you get</p>
+          <p>Group coherence score (stability + structural similarity)</p>
+          <p>Power imbalance index (force magnitude asymmetry)</p>
+          <p>Stability risk (max friction dyad + mean friction)</p>
+        </div>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="grid md:grid-cols-2 gap-5">
+      {circles.map(circle => {
+        const coh = circle.coherence;
+        const coherenceLabel = coh ? (coh.group_coherence >= 70 ? 'Strong' : coh.group_coherence >= 50 ? 'Moderate' : 'Weak') : '?';
+        const riskLabel = coh ? (coh.stability_risk >= 60 ? 'High friction risk' : coh.stability_risk >= 35 ? 'Moderate friction' : 'Low friction') : '';
+        const failsWhen = coh ? (
+          coh.stability_risk >= 60 ? 'Fails when the highest-friction pair escalates without mediation.'
+          : coh.power_imbalance >= 40 ? 'Fails when the dominant member makes unilateral decisions.'
+          : 'Fails when effort becomes inconsistent or communication drops.'
+        ) : '';
+        return (
+          <div key={circle.circle_id}
+            className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 hover:-translate-y-1 transition-all duration-300 cursor-pointer shadow-sm hover:shadow-md"
+            onClick={() => navigate(`/circles/${circle.circle_id}`)}>
+            <div className="flex items-start justify-between mb-3">
+              <h3 className="text-lg font-medium text-[#2D2A26]">{circle.name}</h3>
+              <span className="text-xs font-mono px-2 py-0.5 rounded-full border border-[#EAE5DD] text-[#8C8882]">{circle.members?.length || 0} members</span>
+            </div>
+            <div className="flex -space-x-2 mb-4">
+              {circle.members_info?.slice(0, 6).map(m => (
+                <div key={m.user_id} className="w-8 h-8 rounded-full overflow-hidden border-2 border-[#FAF8F4] bg-[#F4EFE7] flex items-center justify-center text-xs text-[#8C8882]">
+                  {m.picture ? <img src={m.picture} alt="" className="w-full h-full object-cover" /> : m.display_name?.charAt(0)}
+                </div>
+              ))}
+            </div>
+            {coh && (
+              <>
+                <div className="grid grid-cols-3 gap-3 text-center mb-4">
+                  {[['Coherence', Math.round(coh.group_coherence), coherenceLabel], ['Imbalance', Math.round(coh.power_imbalance), coh.power_imbalance < 20 ? 'Balanced' : coh.power_imbalance < 50 ? 'Some asymmetry' : 'Significant'], ['Risk', Math.round(coh.stability_risk), riskLabel]].map(([label, val, sub]) => (
+                    <div key={label} className="p-2.5 rounded-lg bg-[#F6F3ED] border border-[#EAE5DD]">
+                      <div className="text-lg font-mono font-medium text-[#2D2A26]">{val}</div>
+                      <div className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882]">{label}</div>
+                      <div className="text-[10px] text-[#5C5852] mt-0.5">{sub}</div>
+                    </div>
+                  ))}
+                </div>
+                <div className="bg-[#F4EFE7] rounded-lg p-3 text-xs text-[#5C5852]">
+                  <span className="font-mono uppercase tracking-wider text-[9px] text-[#8C8882]">Risk signal: </span>{failsWhen}
+                </div>
+              </>
+            )}
+          </div>
+        );
+      })}
     </div>
   );
 }

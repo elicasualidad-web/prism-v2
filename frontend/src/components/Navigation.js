@@ -6,6 +6,113 @@ import { api } from '../lib/api';
 import { Home, Compass, Users, Circle, Settings, Bell, Target, Moon, Sun } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
 
+// ── Moon phase helpers ────────────────────────────────────────────────────────
+function getMoonPhaseInfo(date = new Date()) {
+  const knownNewMoon = new Date('2000-01-06T00:00:00Z');
+  const lunarCycle = 29.53058867;
+  const daysSince = (date - knownNewMoon) / 86400000;
+  const phase = ((daysSince % lunarCycle) + lunarCycle) % lunarCycle;
+  const illumination = (1 - Math.cos((2 * Math.PI * phase) / lunarCycle)) / 2;
+  const waxing = phase < lunarCycle / 2;
+
+  let name;
+  if (phase < 1.85)       name = 'New Moon';
+  else if (phase < 7.38)  name = 'Waxing Crescent';
+  else if (phase < 9.22)  name = 'First Quarter';
+  else if (phase < 14.77) name = 'Waxing Gibbous';
+  else if (phase < 16.61) name = 'Full Moon';
+  else if (phase < 22.15) name = 'Waning Gibbous';
+  else if (phase < 23.99) name = 'Last Quarter';
+  else                    name = 'Waning Crescent';
+
+  return { phase, illumination, name, waxing, isFull: name === 'Full Moon', isNew: name === 'New Moon' };
+}
+
+function MoonPhaseSVG({ phase, illumination, waxing, isFull, isNew, dark, size = 20 }) {
+  const r = (size / 2) - 0.5;
+  const cx = size / 2;
+  const cy = size / 2;
+  const lunarCycle = 29.53058867;
+  const terminatorRx = Math.abs(Math.cos((2 * Math.PI * phase) / lunarCycle)) * r;
+
+  // Build illuminated arc path (two-arc terminator technique)
+  let litPath = null;
+  if (!isNew && !isFull) {
+    if (waxing) {
+      const sweep = illumination > 0.5 ? 0 : 1;
+      litPath = `M ${cx} ${cy - r} A ${r} ${r} 0 0 1 ${cx} ${cy + r} A ${terminatorRx} ${r} 0 0 ${sweep} ${cx} ${cy - r} Z`;
+    } else {
+      const sweep = illumination > 0.5 ? 1 : 0;
+      litPath = `M ${cx} ${cy - r} A ${r} ${r} 0 0 0 ${cx} ${cy + r} A ${terminatorRx} ${r} 0 0 ${sweep} ${cx} ${cy - r} Z`;
+    }
+  }
+
+  // Warm cream for dark mode, deep brown for light
+  const litColor  = dark ? '#FAF8F4' : '#2D2A26';
+  const darkColor = dark ? '#2D2A26' : '#C8C0B4';
+
+  return (
+    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} style={{ overflow: 'visible' }}>
+      {/* Full moon glow */}
+      {isFull && (
+        <circle cx={cx} cy={cy} r={r + 5} fill={litColor} opacity={dark ? 0.18 : 0.12}
+          style={{ filter: 'blur(5px)' }} />
+      )}
+      {/* Moon disk background (dark side) */}
+      <circle cx={cx} cy={cy} r={r} fill={isNew ? 'transparent' : darkColor} opacity={isNew ? 0 : 0.55} />
+      {/* Outer ring */}
+      <circle cx={cx} cy={cy} r={r} fill="none" stroke={litColor}
+        strokeWidth="0.9" opacity={isNew ? 0.5 : 0.7} />
+      {/* Illuminated face */}
+      {isFull && <circle cx={cx} cy={cy} r={r} fill={litColor} opacity={0.95} />}
+      {litPath  && <path d={litPath} fill={litColor} opacity={0.95} />}
+    </svg>
+  );
+}
+
+function MoonPhaseIndicator({ dark }) {
+  const [moon, setMoon] = useState(() => getMoonPhaseInfo());
+  const [tooltip, setTooltip] = useState(false);
+
+  // Refresh at midnight
+  useEffect(() => {
+    const now = new Date();
+    const msUntilMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1) - now;
+    const t = setTimeout(() => setMoon(getMoonPhaseInfo()), msUntilMidnight);
+    return () => clearTimeout(t);
+  }, []);
+
+  const pct = Math.round(moon.illumination * 100);
+  const label = `${moon.name} · ${pct}%`;
+
+  return (
+    <div className="relative flex items-center" onMouseEnter={() => setTooltip(true)} onMouseLeave={() => setTooltip(false)}>
+      <button
+        className={`p-2 rounded-lg transition-colors flex items-center justify-center ${
+          dark
+            ? 'text-[#A8A29C] hover:bg-[#FAF8F4]/08 hover:text-[#FAF8F4]'
+            : 'text-[#5C5852] hover:bg-[#F4EFE7] hover:text-[#2D2A26]'
+        }`}
+        aria-label={label}
+        data-testid="moon-phase"
+      >
+        <MoonPhaseSVG {...moon} dark={dark} size={18} />
+      </button>
+
+      {/* Tooltip */}
+      {tooltip && (
+        <div className={`absolute right-0 top-10 whitespace-nowrap rounded-lg px-3 py-1.5 text-[10px] font-mono tracking-wide shadow-lg pointer-events-none z-50 ${
+          dark
+            ? 'bg-[#1C1A16] border border-[#2D2A26] text-[#A8A29C]'
+            : 'bg-[#FAF8F4] border border-[#EAE5DD] text-[#5C5852]'
+        }`}>
+          {label}
+        </div>
+      )}
+    </div>
+  );
+}
+
 const NAV_ITEMS = [
   { path: '/dashboard', key: 'nav.home', icon: Home },
   { path: '/discover', key: 'nav.discover', icon: Compass },
@@ -100,6 +207,9 @@ export default function Navigation() {
             <span className="w-1.5 h-1.5 rounded-full bg-[#FFD400] flex-shrink-0" />
             Beta Feedback
           </button>
+
+          {/* Moon phase */}
+          <MoonPhaseIndicator dark={dark} />
 
           {/* Theme toggle */}
           <button onClick={toggle}

@@ -681,6 +681,7 @@ async def generate_synastry_sigil(
 
 
 
+@api_router.get("/jyotish/reading")
 async def get_jyotish_reading(user=Depends(get_current_user), lang: str = "en"):
     """Generate individual Jyotish reading from the user's chart."""
     from jyotish_reading import render_jyotish_reading
