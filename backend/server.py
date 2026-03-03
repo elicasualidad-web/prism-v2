@@ -138,6 +138,18 @@ api_router = APIRouter(prefix="/api")
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
 
+async def run_with_timeout(coro_or_fn, *args, timeout_s: int = 30, label: str = "compute"):
+    """Run a sync/async callable with a timeout. Returns result or raises HTTPException 503."""
+    import asyncio
+    from concurrent.futures import ThreadPoolExecutor
+    loop = asyncio.get_event_loop()
+    try:
+        future = loop.run_in_executor(None, coro_or_fn, *args)
+        return await asyncio.wait_for(future, timeout=timeout_s)
+    except asyncio.TimeoutError:
+        logger.error(f"{label} timed out after {timeout_s}s")
+        raise HTTPException(status_code=503, detail=f"{label} timed out. Please try again.")
+
 # ─── ENCRYPTION HELPERS ───
 
 _fernet = Fernet(os.environ['ENCRYPTION_KEY'].encode())
@@ -498,7 +510,9 @@ async def email_login(request: Request, data: EmailLogin, response: Response):
 @api_router.post("/profile/onboard")
 async def onboard(data: OnboardingInput, user=Depends(get_current_user)):
     try:
-        profile = compute_full_profile(data.birth_date, data.birth_time, data.timezone, data.latitude, data.longitude)
+        profile = await run_with_timeout(compute_full_profile, data.birth_date, data.birth_time, data.timezone, data.latitude, data.longitude, timeout_s=30, label="onboard compute")
+    except HTTPException:
+        raise
     except Exception as e:
         logger.error(f"Engine computation error: {e}")
         raise HTTPException(status_code=400, detail=f"Chart computation failed: {str(e)}")
@@ -858,7 +872,7 @@ async def update_birth_data(request: Request, user=Depends(get_current_user)):
     if birth_date != existing.get("birth_date") or birth_time != existing.get("birth_time") or \
        city != existing.get("city"):
         try:
-            profile = compute_full_profile(birth_date, birth_time, tz_str, float(latitude or 0), float(longitude or 0))
+            profile = await run_with_timeout(compute_full_profile, birth_date, birth_time, tz_str, float(latitude or 0), float(longitude or 0), timeout_s=30, label="birth update compute")
             await db.users.update_one({"user_id": uid}, {"$set": {
                 "structural_signature": profile["structural_signature"],
                 "pillars": profile["pillars"],
