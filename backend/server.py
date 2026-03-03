@@ -1,4 +1,7 @@
 from fastapi import FastAPI, APIRouter, HTTPException, Request, Response, Depends
+from slowapi import Limiter, _rate_limit_exceeded_handler
+from slowapi.util import get_remote_address
+from slowapi.errors import RateLimitExceeded
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -98,6 +101,9 @@ db = client[os.environ['DB_NAME']]
 ANALYTICS_KEY = os.environ.get('ANALYTICS_KEY', '')
 
 app = FastAPI()
+limiter = Limiter(key_func=get_remote_address, headers_enabled=True)
+app.state.limiter = limiter
+app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 api_router = APIRouter(prefix="/api")
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
@@ -372,7 +378,8 @@ async def logout(request: Request, response: Response):
     return {"ok": True}
 
 @api_router.post("/auth/login")
-async def email_login(data: EmailLogin, response: Response):
+@limiter.limit("10/minute")
+async def email_login(request: Request, data: EmailLogin, response: Response):
     """Login with email or @username + password."""
     login = data.login.strip()
     # Support: @username, username (plain), or email
