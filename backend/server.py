@@ -4016,6 +4016,16 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+@app.on_event("startup")
+async def startup_db_check():
+    """Verify MongoDB is reachable before accepting traffic."""
+    try:
+        await client.admin.command("ping")
+        logger.info("MongoDB connection verified at startup.")
+    except Exception as e:
+        logger.critical(f"MongoDB unreachable at startup: {e}")
+        raise RuntimeError(f"Cannot connect to MongoDB: {e}")
+
 @app.on_event("shutdown")
 async def shutdown_db_client():
     client.close()
