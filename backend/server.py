@@ -96,7 +96,15 @@ def _translate_power(text: str, lang: str) -> str:
     return text
 
 mongo_url = os.environ['MONGO_URL']
-client = AsyncIOMotorClient(mongo_url)
+client = AsyncIOMotorClient(
+    mongo_url,
+    serverSelectionTimeoutMS=5000,   # fail fast if MongoDB unreachable (5s)
+    connectTimeoutMS=5000,           # TCP connect timeout
+    socketTimeoutMS=10000,           # per-operation timeout
+    maxPoolSize=50,                  # max concurrent connections
+    minPoolSize=2,                   # keep minimum warm connections
+    retryWrites=True,
+)
 db = client[os.environ['DB_NAME']]
 ANALYTICS_KEY = os.environ.get('ANALYTICS_KEY', '')
 
