@@ -1216,7 +1216,7 @@ async def get_compatibility(target_user_id: str, user=Depends(get_current_user),
     target_sig = await db.structural_signatures.find_one({"user_id": target_user_id}, {"_id": 0})
     forces_a = {"forces": {p: my_forces.get(p, 50) for p in PLANETS}}
     forces_b = {"forces": {p: target_forces.get(p, 50) for p in PLANETS}}
-    compat = compute_full_compatibility(forces_a, forces_b, my_forces.get("Sun"), target_forces.get("Sun"), my_sig, target_sig)
+    compat = await run_with_timeout(compute_full_compatibility, forces_a, forces_b, my_forces.get("Sun"), target_forces.get("Sun"), my_sig, target_sig, timeout_s=30, label="compatibility compute")
     match_info = MATCH_TYPE_DESCRIPTIONS.get(compat["match"]["primary_match_type"], {})
     secondary_info = MATCH_TYPE_DESCRIPTIONS.get(compat["match"].get("secondary_match_type"), {})
     # Time accuracy + compute charts for synastry overlay
@@ -1850,7 +1850,7 @@ async def get_conversation_context(conversation_id: str, user=Depends(get_curren
     other_pillars = await db.pillar_profiles.find_one({"user_id": other_id}, {"_id": 0})
     fa = {"forces": {p: my_forces.get(p, 50) for p in PLANETS}}
     fb = {"forces": {p: other_forces.get(p, 50) for p in PLANETS}}
-    compat = compute_full_compatibility(fa, fb, my_forces.get("Sun"), other_forces.get("Sun"))
+    compat = await run_with_timeout(compute_full_compatibility, fa, fb, my_forces.get("Sun"), other_forces.get("Sun"), timeout_s=30, label="compat compute")
     match_info = MATCH_TYPE_DESCRIPTIONS.get(compat["match"]["primary_match_type"], {})
     idx = {k: v for k, v in compat["indices"].items() if k != "compatibility_math_version"}
 
@@ -2012,7 +2012,7 @@ async def create_dynamic_share(request: Request, user=Depends(get_current_user))
         raise HTTPException(status_code=400, detail="Profile data missing")
     fa = {"forces": {p: my_forces.get(p, 50) for p in PLANETS}}
     fb = {"forces": {p: other_forces.get(p, 50) for p in PLANETS}}
-    compat = compute_full_compatibility(fa, fb, my_forces.get("Sun"), other_forces.get("Sun"))
+    compat = await run_with_timeout(compute_full_compatibility, fa, fb, my_forces.get("Sun"), other_forces.get("Sun"), timeout_s=30, label="compat compute")
     match_info = MATCH_TYPE_DESCRIPTIONS.get(compat["match"]["primary_match_type"], {})
     other_user = await db.users.find_one({"user_id": other_id}, {"_id": 0})
     share_id = f"dyn_{uuid.uuid4().hex[:12]}"

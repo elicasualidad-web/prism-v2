@@ -20,8 +20,9 @@ echo "[2] Health check"
 code=$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:8002/api/health)
 [ "$code" = "200" ] && ok "GET /api/health → 200" || fail "GET /api/health → $code"
 
-# 3. Auth contract
+# 3. Auth contract (sleep 2s to avoid self-rate-limit from gate's own curl calls)
 echo "[3] Auth contract"
+sleep 2
 code=$(curl -s -o /dev/null -w "%{http_code}" -X POST http://127.0.0.1:8002/api/auth/login \
   -H 'content-type: application/json' --data '{"login":"eli.casualidad@gmail.com","password":"prism123"}')
 [ "$code" = "200" ] && ok "POST /api/auth/login → 200" || fail "POST /api/auth/login → $code (expected 200)"
