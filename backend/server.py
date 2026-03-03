@@ -542,7 +542,8 @@ async def email_login(request: Request, data: EmailLogin, response: Response):
 # ─── PROFILE / ONBOARDING ROUTES ───
 
 @api_router.post("/profile/onboard")
-async def onboard(data: OnboardingInput, user=Depends(get_current_user)):
+@limiter.limit("5/minute")
+async def onboard(request: Request, data: OnboardingInput, user=Depends(get_current_user)):
     try:
         profile = await run_with_timeout(compute_full_profile, data.birth_date, data.birth_time, data.timezone, data.latitude, data.longitude, timeout_s=30, label="onboard compute")
     except HTTPException:
@@ -705,6 +706,7 @@ async def save_onboarding_meta(request: Request, user=Depends(get_current_user))
 
 
 @api_router.post("/compatibility/{target_user_id}/sigil")
+@limiter.limit("10/minute")
 async def generate_synastry_sigil(
     target_user_id: str,
     request: Request,
@@ -1047,7 +1049,8 @@ def apply_exposure_filter(data, exposure_level, is_connected=False):
     }
 
 @api_router.get("/discover")
-async def discover(user=Depends(get_current_user), mode: str = "intimacy",
+@limiter.limit("30/minute")
+async def discover(request: Request, user=Depends(get_current_user), mode: str = "intimacy",
                    city: Optional[str] = None, min_score: int = 0, limit: int = 20,
                    show_celebrities: bool = False, lang: Optional[str] = None):
     limit = min(max(1, limit), 40)  # hard cap: 1–40
@@ -3657,7 +3660,8 @@ class AnalyticsEvent(BaseModel):
     referrer: Optional[str] = None
 
 @api_router.get("/profile/reading")
-async def get_personal_reading(user=Depends(get_current_user)):
+@limiter.limit("10/minute")
+async def get_personal_reading(request: Request, user=Depends(get_current_user)):
     """Generate (and cache) the current user's 12-section personal reading."""
     uid = user["user_id"]
     # Check cache first
