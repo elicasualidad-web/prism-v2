@@ -110,6 +110,17 @@ ANALYTICS_KEY = os.environ.get('ANALYTICS_KEY', '')
 
 app = FastAPI()
 limiter = Limiter(key_func=get_remote_address, headers_enabled=True)
+
+@app.middleware("http")
+async def request_logger(request: Request, call_next):
+    import time, uuid as _uuid
+    req_id = _uuid.uuid4().hex[:8]
+    start = time.perf_counter()
+    response = await call_next(request)
+    ms = round((time.perf_counter() - start) * 1000)
+    logger.info(f"[{req_id}] {request.method} {request.url.path} → {response.status_code} ({ms}ms)")
+    response.headers["X-Request-Id"] = req_id
+    return response
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
@@ -991,6 +1002,7 @@ def apply_exposure_filter(data, exposure_level, is_connected=False):
 async def discover(user=Depends(get_current_user), mode: str = "intimacy",
                    city: Optional[str] = None, min_score: int = 0, limit: int = 20,
                    show_celebrities: bool = False, lang: Optional[str] = None):
+    limit = min(max(1, limit), 40)  # hard cap: 1–40
     my_forces = await db.planetary_force_profiles.find_one({"user_id": user["user_id"]}, {"_id": 0})
     if not my_forces:
         raise HTTPException(status_code=400, detail="Complete onboarding first")
