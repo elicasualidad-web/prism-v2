@@ -855,8 +855,11 @@ async def update_birth_data(request: Request, user=Depends(get_current_user)):
             await db.planetary_force_profiles.update_one({"user_id": uid}, {"$set": {**profile["forces"], "user_id": uid}}, upsert=True)
             await db.pillar_profiles.update_one({"user_id": uid}, {"$set": {**profile["pillars"], "user_id": uid}}, upsert=True)
             await db.chart_metadata.update_one({"user_id": uid}, {"$set": {"lagna_sign": profile["chart"].get("lagna_sign", 0), "D1": profile["chart"].get("D1", {}), "user_id": uid}}, upsert=True)
-            # Clear reading cache
+            # Clear reading cache + compatibility cache (birth data changed = stale results)
             await db.reading_cache.delete_one({"user_id": uid})
+            await db.personal_readings.delete_one({"user_id": uid})
+            await db.compatibility_cache.delete_many({"$or": [{"user_id": uid}, {"target_user_id": uid}]})
+            logger.info(f"Cleared caches for user {uid} after birth data update.")
         except Exception as e:
             pass  # Birth update saved, chart recompute failed silently
 
