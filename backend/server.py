@@ -14,7 +14,7 @@ import hashlib
 import json
 import asyncio
 from pathlib import Path
-from pydantic import BaseModel, Field, ConfigDict
+from pydantic import validator, BaseModel, Field, ConfigDict
 from typing import List, Optional
 from datetime import datetime, timezone, timedelta
 from cryptography.fernet import Fernet
@@ -160,6 +160,22 @@ class EmailLogin(BaseModel):
     login: str  # email OR @username
     password: str
 
+    @validator("login", pre=True)
+    def strip_login(cls, v):
+        if not isinstance(v, str) or not v.strip():
+            raise ValueError("login is required")
+        if len(v) > 254:
+            raise ValueError("login too long")
+        return v.strip()
+
+    @validator("password", pre=True)
+    def check_password(cls, v):
+        if not isinstance(v, str) or not v:
+            raise ValueError("password is required")
+        if len(v) > 128:
+            raise ValueError("password too long")
+        return v
+
 class UsernameSet(BaseModel):
     username: str
 
@@ -176,6 +192,38 @@ class OnboardingInput(BaseModel):
     display_name: Optional[str] = None
     primary_mode: str = "intimacy"  # intimacy/friendship/collaboration
     exposure_level: str = "dynamics"  # ghost/vibe/dynamics
+
+    @validator("birth_date")
+    def validate_birth_date(cls, v):
+        import re
+        if not re.match(r"^\d{4}-\d{2}-\d{2}$", v):
+            raise ValueError("birth_date must be YYYY-MM-DD")
+        return v
+
+    @validator("birth_time")
+    def validate_birth_time(cls, v):
+        import re
+        if not re.match(r"^\d{2}:\d{2}(:\d{2})?$", v) and v not in ("unknown", "noon", ""):
+            raise ValueError("birth_time must be HH:MM")
+        return v
+
+    @validator("latitude")
+    def validate_lat(cls, v):
+        if not -90 <= v <= 90:
+            raise ValueError("latitude must be between -90 and 90")
+        return v
+
+    @validator("longitude")
+    def validate_lon(cls, v):
+        if not -180 <= v <= 180:
+            raise ValueError("longitude must be between -180 and 180")
+        return v
+
+    @validator("primary_mode")
+    def validate_mode(cls, v):
+        if v not in ("intimacy", "friendship", "collaboration"):
+            raise ValueError("primary_mode must be intimacy/friendship/collaboration")
+        return v
 
 class ProfileUpdate(BaseModel):
     display_name: Optional[str] = None
@@ -205,6 +253,14 @@ class ThreadCreate(BaseModel):
 
 class MessageSend(BaseModel):
     content: str
+
+    @validator("content")
+    def check_content(cls, v):
+        if not v or not v.strip():
+            raise ValueError("content cannot be empty")
+        if len(v) > 4000:
+            raise ValueError("content too long (max 4000 chars)")
+        return v
 
 class ThreadMessage(BaseModel):
     content: str
