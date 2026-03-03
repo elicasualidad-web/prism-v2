@@ -135,6 +135,8 @@ async def security_headers(request: Request, call_next):
     response.headers["X-Frame-Options"] = "DENY"
     response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
     response.headers["X-XSS-Protection"] = "1; mode=block"
+    response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
+    response.headers["Content-Security-Policy"] = "default-src 'self'; frame-ancestors 'none'"
     return response
 
 @app.middleware("http")
@@ -3619,6 +3621,19 @@ async def encrypt_existing_birth_data(user=Depends(get_current_user)):
 @api_router.get("/health")
 async def health():
     return {"status": "ok", "service": "prism-api"}
+
+@api_router.get("/version")
+async def version():
+    import subprocess
+    try:
+        commit = subprocess.check_output(
+            ["git", "rev-parse", "--short", "HEAD"],
+            cwd="/home/ali/.openclaw/workspace/prism",
+            stderr=subprocess.DEVNULL
+        ).decode().strip()
+    except Exception:
+        commit = "unknown"
+    return {"service": "prism-api", "commit": commit}
 
 @api_router.get("/")
 async def root():
