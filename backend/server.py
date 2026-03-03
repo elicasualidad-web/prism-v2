@@ -4018,13 +4018,35 @@ app.add_middleware(
 
 @app.on_event("startup")
 async def startup_db_check():
-    """Verify MongoDB is reachable before accepting traffic."""
+    """Verify MongoDB is reachable, ensure indexes, purge stale sessions."""
     try:
         await client.admin.command("ping")
         logger.info("MongoDB connection verified at startup.")
     except Exception as e:
         logger.critical(f"MongoDB unreachable at startup: {e}")
         raise RuntimeError(f"Cannot connect to MongoDB: {e}")
+
+    # TTL index: MongoDB auto-purges expired sessions (runs ~60s interval)
+    try:
+        await db.user_sessions.create_index(
+            "expires_at",
+            expireAfterSeconds=0,
+            name="session_ttl"
+        )
+        logger.info("Session TTL index ensured.")
+    except Exception as e:
+        logger.warning(f"Session TTL index skipped: {e}")
+
+    # Immediate sweep: delete already-expired sessions on startup
+    try:
+        from datetime import datetime, timezone
+        result = await db.user_sessions.delete_many(
+            {"expires_at": {"$lt": datetime.now(timezone.utc).isoformat()}}
+        )
+        if result.deleted_count:
+            logger.info(f"Purged {result.deleted_count} expired sessions at startup.")
+    except Exception as e:
+        logger.warning(f"Session sweep failed: {e}")
 
 @app.on_event("shutdown")
 async def shutdown_db_client():
