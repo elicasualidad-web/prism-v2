@@ -95,6 +95,12 @@ def _translate_power(text: str, lang: str) -> str:
                 return translated
     return text
 
+# Fail fast if required env vars are missing
+_REQUIRED_ENV = ["MONGO_URL", "DB_NAME", "ENCRYPTION_KEY"]
+_missing = [k for k in _REQUIRED_ENV if not os.environ.get(k)]
+if _missing:
+    raise EnvironmentError(f"Missing required env vars: {', '.join(_missing)}")
+
 mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(
     mongo_url,
