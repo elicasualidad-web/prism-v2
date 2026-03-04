@@ -19,6 +19,15 @@ from typing import List, Optional
 from datetime import datetime, timezone, timedelta
 from cryptography.fernet import Fernet
 
+# Error tracking (optional)
+try:
+    import sentry_sdk
+    from sentry_sdk.integrations.fastapi import FastApiIntegration
+    from sentry_sdk.integrations.starlette import StarletteIntegration
+    SENTRY_AVAILABLE = True
+except ImportError:
+    SENTRY_AVAILABLE = False
+
 from prism_engine import (
     compute_full_profile, compute_full_compatibility, compute_structural_signature, compute_chart,
     compute_compatibility, compute_pillars, classify_match,
@@ -113,6 +122,19 @@ client = AsyncIOMotorClient(
 )
 db = client[os.environ['DB_NAME']]
 ANALYTICS_KEY = os.environ.get('ANALYTICS_KEY', '')
+
+# Initialize Sentry if available and configured
+if SENTRY_AVAILABLE and os.environ.get('SENTRY_DSN'):
+    sentry_sdk.init(
+        dsn=os.environ['SENTRY_DSN'],
+        integrations=[
+            StarletteIntegration(),
+            FastApiIntegration(),
+        ],
+        traces_sample_rate=0.1,
+        profiles_sample_rate=0.1,
+    )
+    logger.info("Sentry error tracking initialized")
 
 app = FastAPI()
 limiter = Limiter(key_func=get_remote_address, headers_enabled=True)
@@ -410,6 +432,36 @@ async def get_current_user(request: Request):
     return user
 
 
+# ─── HEALTH ENDPOINT ───
+
+@app.get("/health")
+async def health_check():
+    """Health check for load balancers and monitoring."""
+    health = {
+        "status": "healthy",
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "version": "1.0.0",
+        "checks": {}
+    }
+    
+    # Check MongoDB
+    try:
+        await client.admin.command("ping")
+        health["checks"]["mongodb"] = {"status": "ok"}
+    except Exception as e:
+        health["checks"]["mongodb"] = {"status": "error", "message": str(e)}
+        health["status"] = "unhealthy"
+    
+    # Check if we can query users collection
+    try:
+        await db.users.find_one({}, {"_id": 0, "user_id": 1})
+        health["checks"]["database_query"] = {"status": "ok"}
+    except Exception as e:
+        health["checks"]["database_query"] = {"status": "error", "message": str(e)}
+        health["status"] = "unhealthy"
+    
+    return health
+
 # ─── AUTH ROUTES ───
 
 @api_router.post("/auth/session")
@@ -486,7 +538,6 @@ class PasswordChange(BaseModel):
     new_password: str
 
 @api_router.post("/auth/change-password")
-@limiter.limit("3/minute")
 async def change_password(data: PasswordChange, user=Depends(get_current_user)):
     """Change password. Current password required if one exists."""
     if user.get("password_hash"):
@@ -4131,4 +4182,11 @@ async def startup_db_check():
 
 @app.on_event("shutdown")
 async def shutdown_db_client():
-    client.close()
+    """Graceful shutdown: close DB connections, log shutdown."""
+    logger.info("Shutting down PRISM server...")
+    try:
+        client.close()
+        logger.info("MongoDB connection closed gracefully.")
+    except Exception as e:
+        logger.error(f"Error closing MongoDB connection: {e}")
+    logger.info("PRISM server shutdown complete.")

@@ -1,0 +1,14 @@
+# PRISM Cron Jobs
+# Install with: crontab /home/ali/.openclaw/workspace/prism/.ops/crontab.txt
+
+# Log rotation - daily at 3 AM
+0 3 * * * /home/ali/.openclaw/workspace/prism/.ops/rotate-logs.sh >> /home/ali/.openclaw/workspace/prism/.ops/rotate-logs.log 2>&1
+
+# Full backup - daily at 2 AM
+0 2 * * * /home/ali/.openclaw/workspace/prism/.ops/backup.sh >> /home/ali/.openclaw/workspace/prism/.ops/backup-cron.log 2>&1
+
+# Health monitoring - every 5 minutes
+*/5 * * * * /home/ali/.openclaw/workspace/prism/.ops/monitor.sh >/dev/null 2>&1
+
+# Git checkpoint - every 3 hours at :17
+17 */3 * * * cd /home/ali/.openclaw/workspace/prism && git add -A && git commit -m "auto-checkpoint: $(date +\%Y-\%m-\%d_\%H:\%M)" >/dev/null 2>&1 || true
