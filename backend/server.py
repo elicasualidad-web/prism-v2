@@ -486,6 +486,7 @@ class PasswordChange(BaseModel):
     new_password: str
 
 @api_router.post("/auth/change-password")
+@limiter.limit("3/minute")
 async def change_password(data: PasswordChange, user=Depends(get_current_user)):
     """Change password. Current password required if one exists."""
     if user.get("password_hash"):
@@ -509,7 +510,7 @@ async def logout(request: Request, response: Response):
     return {"ok": True}
 
 @api_router.post("/auth/login")
-@limiter.limit("10/minute")
+@limiter.limit("5/minute")
 async def email_login(request: Request, data: EmailLogin, response: Response):
     """Login with email or @username + password."""
     login = data.login.strip()
@@ -542,7 +543,7 @@ async def email_login(request: Request, data: EmailLogin, response: Response):
 # ─── PROFILE / ONBOARDING ROUTES ───
 
 @api_router.post("/profile/onboard")
-@limiter.limit("5/minute")
+@limiter.limit("3/minute")
 async def onboard(request: Request, data: OnboardingInput, user=Depends(get_current_user)):
     try:
         profile = await run_with_timeout(compute_full_profile, data.birth_date, data.birth_time, data.timezone, data.latitude, data.longitude, timeout_s=30, label="onboard compute")
