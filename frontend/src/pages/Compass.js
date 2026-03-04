@@ -551,50 +551,43 @@ function CirclesTab({ navigate }) {
   );
 
   return (
-    <div className="grid md:grid-cols-2 gap-5">
-      {circles.map(circle => {
-        const coh = circle.coherence;
-        const coherenceLabel = coh ? (coh.group_coherence >= 70 ? 'Strong' : coh.group_coherence >= 50 ? 'Moderate' : 'Weak') : '?';
-        const riskLabel = coh ? (coh.stability_risk >= 60 ? 'High friction risk' : coh.stability_risk >= 35 ? 'Moderate friction' : 'Low friction') : '';
-        const failsWhen = coh ? (
-          coh.stability_risk >= 60 ? 'Fails when the highest-friction pair escalates without mediation.'
-          : coh.power_imbalance >= 40 ? 'Fails when the dominant member makes unilateral decisions.'
-          : 'Fails when effort becomes inconsistent or communication drops.'
-        ) : '';
-        return (
-          <div key={circle.circle_id}
-            className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-6 hover:-translate-y-1 transition-all duration-300 cursor-pointer shadow-sm hover:shadow-md"
-            onClick={() => navigate(`/circles/${circle.circle_id}`)}>
-            <div className="flex items-start justify-between mb-3">
-              <h3 className="text-lg font-medium text-[#2D2A26]">{circle.name}</h3>
-              <span className="text-xs font-mono px-2 py-0.5 rounded-full border border-[#EAE5DD] text-[#8C8882]">{circle.members?.length || 0} members</span>
+    <div className="space-y-3">
+      <h4 className="text-xs font-mono uppercase tracking-wider text-[#8C8882]">Circles</h4>
+      <div className="grid grid-cols-1 gap-3">
+        {circles.map(circle => {
+          const coh = circle.coherence;
+          const coherenceColor = coh ? (coh.group_coherence >= 70 ? '#4ADE80' : coh.group_coherence >= 50 ? '#A3E635' : '#FFD400') : '#8C8882';
+          return (
+            <div key={circle.circle_id}
+              className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-xl p-4 hover:border-[#2D2A26]/20 transition-all cursor-pointer"
+              onClick={() => navigate(`/circles/${circle.circle_id}`)}>
+              <div className="flex items-center justify-between mb-2">
+                <h3 className="text-sm font-medium text-[#2D2A26]">{circle.name}</h3>
+                <div className="flex items-center gap-2">
+                  <div className="flex -space-x-1.5">
+                    {circle.members_info?.slice(0, 4).map(m => (
+                      <div key={m.user_id} className="w-5 h-5 rounded-full overflow-hidden border border-[#FAF8F4] bg-[#F4EFE7] flex items-center justify-center text-[10px] text-[#8C8882]">
+                        {m.picture ? <img src={m.picture} alt="" className="w-full h-full object-cover" /> : m.display_name?.charAt(0)}
+                      </div>
+                    ))}
+                  </div>
+                  <span className="text-[10px] font-mono text-[#8C8882]">{circle.members?.length || 0}</span>
+                </div>
+              </div>
+              {coh && (
+                <div className="flex items-center gap-3 text-[10px]">
+                  <div className="flex items-center gap-1">
+                    <div className="w-1.5 h-1.5 rounded-full" style={{backgroundColor: coherenceColor}}></div>
+                    <span className="text-[#5C5852]">{Math.round(coh.group_coherence)}% coherence</span>
+                  </div>
+                  <div className="text-[#8C8882]">·</div>
+                  <span className="text-[#5C5852]">{Math.round(coh.stability_risk)}% risk</span>
+                </div>
+              )}
             </div>
-            <div className="flex -space-x-2 mb-4">
-              {circle.members_info?.slice(0, 6).map(m => (
-                <div key={m.user_id} className="w-8 h-8 rounded-full overflow-hidden border-2 border-[#FAF8F4] bg-[#F4EFE7] flex items-center justify-center text-xs text-[#8C8882]">
-                  {m.picture ? <img src={m.picture} alt="" className="w-full h-full object-cover" /> : m.display_name?.charAt(0)}
-                </div>
-              ))}
-            </div>
-            {coh && (
-              <>
-                <div className="grid grid-cols-3 gap-3 text-center mb-4">
-                  {[['Coherence', Math.round(coh.group_coherence), coherenceLabel], ['Imbalance', Math.round(coh.power_imbalance), coh.power_imbalance < 20 ? 'Balanced' : coh.power_imbalance < 50 ? 'Some asymmetry' : 'Significant'], ['Risk', Math.round(coh.stability_risk), riskLabel]].map(([label, val, sub]) => (
-                    <div key={label} className="p-2.5 rounded-lg bg-[#F6F3ED] border border-[#EAE5DD]">
-                      <div className="text-lg font-mono font-medium text-[#2D2A26]">{val}</div>
-                      <div className="text-[9px] font-mono uppercase tracking-wider text-[#8C8882]">{label}</div>
-                      <div className="text-[10px] text-[#5C5852] mt-0.5">{sub}</div>
-                    </div>
-                  ))}
-                </div>
-                <div className="bg-[#F4EFE7] rounded-lg p-3 text-xs text-[#5C5852]">
-                  <span className="font-mono uppercase tracking-wider text-[9px] text-[#8C8882]">Risk signal: </span>{failsWhen}
-                </div>
-              </>
-            )}
-          </div>
-        );
-      })}
+          );
+        })}
+      </div>
     </div>
   );
 }
