@@ -31,9 +31,14 @@ export default class ErrorBoundary extends Component {
           <div style={{ fontSize: '11px', letterSpacing: '0.3em', textTransform: 'uppercase', color: '#8C8882' }}>
             Prism
           </div>
-          <div style={{ fontSize: '14px', color: '#2D2A26' }}>
+          <div style={{ fontSize: '14px', color: '#2D2A26', maxWidth: '600px', textAlign: 'center' }}>
             Something went wrong. Please refresh to continue.
           </div>
+          {this.state.error && (
+            <div style={{ fontSize: '11px', color: '#8C8882', maxWidth: '600px', wordBreak: 'break-word', textAlign: 'center', marginTop: '8px' }}>
+              Error: {this.state.error.toString()}
+            </div>
+          )}
           <button
             onClick={() => window.location.reload()}
             style={{

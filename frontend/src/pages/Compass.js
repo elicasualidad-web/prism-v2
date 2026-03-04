@@ -267,9 +267,6 @@ export default function Compass() {
               {/* Insight dock */}
               <InsightDock insight={selectionInsight} members={members} positions={positions} user={user} navigate={navigate} onInviteGhost={handleInviteGhost} />
 
-              {/* Circles panel */}
-              <CirclesPanel navigate={navigate} />
-
               {/* Add buttons */}
               <div className="space-y-2">
                 <button
