@@ -560,8 +560,8 @@ async def logout(request: Request, response: Response):
     response.delete_cookie("session_token", path="/", secure=True, samesite="none")
     return {"ok": True}
 
-@api_router.post("/auth/login")
 @limiter.limit("5/minute")
+@api_router.post("/auth/login")
 async def email_login(request: Request, data: EmailLogin, response: Response):
     """Login with email or @username + password."""
     login = data.login.strip()
@@ -593,8 +593,8 @@ async def email_login(request: Request, data: EmailLogin, response: Response):
 
 # ─── PROFILE / ONBOARDING ROUTES ───
 
-@api_router.post("/profile/onboard")
 @limiter.limit("3/minute")
+@api_router.post("/profile/onboard")
 async def onboard(request: Request, data: OnboardingInput, user=Depends(get_current_user)):
     try:
         profile = await run_with_timeout(compute_full_profile, data.birth_date, data.birth_time, data.timezone, data.latitude, data.longitude, timeout_s=30, label="onboard compute")
@@ -757,8 +757,8 @@ async def save_onboarding_meta(request: Request, user=Depends(get_current_user))
     return {'status': 'ok'}
 
 
-@api_router.post("/compatibility/{target_user_id}/sigil")
 @limiter.limit("10/minute")
+@api_router.post("/compatibility/{target_user_id}/sigil")
 async def generate_synastry_sigil(
     target_user_id: str,
     request: Request,
@@ -1100,8 +1100,8 @@ def apply_exposure_filter(data, exposure_level, is_connected=False):
         "exposure_level": "ghost"
     }
 
-@api_router.get("/discover")
 @limiter.limit("30/minute")
+@api_router.get("/discover")
 async def discover(request: Request, user=Depends(get_current_user), mode: str = "intimacy",
                    city: Optional[str] = None, min_score: int = 0, limit: int = 20,
                    show_celebrities: bool = False, lang: Optional[str] = None):
@@ -3711,8 +3711,8 @@ class AnalyticsEvent(BaseModel):
     user_id: Optional[str] = None
     referrer: Optional[str] = None
 
-@api_router.get("/profile/reading")
 @limiter.limit("10/minute")
+@api_router.get("/profile/reading")
 async def get_personal_reading(request: Request, user=Depends(get_current_user)):
     """Generate (and cache) the current user's 12-section personal reading."""
     uid = user["user_id"]
