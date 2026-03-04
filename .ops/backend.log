@@ -81876,3 +81876,3051 @@ INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
 INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
 2026-03-04 01:52:14,537 - server - INFO - {"req_id": "51950f2e", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
 INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     Started server process [289]
+INFO:     Waiting for application startup.
+2026-03-04 10:24:52,884 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:24:52,886 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [589]
+INFO:     Waiting for application startup.
+2026-03-04 10:24:59,052 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:24:59,053 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [791]
+INFO:     Waiting for application startup.
+2026-03-04 10:25:05,227 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:25:05,227 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [842]
+INFO:     Waiting for application startup.
+2026-03-04 10:25:11,409 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:25:11,409 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [853]
+INFO:     Waiting for application startup.
+2026-03-04 10:25:17,583 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:25:17,584 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [862]
+INFO:     Waiting for application startup.
+2026-03-04 10:25:23,755 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:25:23,755 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [873]
+INFO:     Waiting for application startup.
+2026-03-04 10:25:29,875 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:25:29,876 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [889]
+INFO:     Waiting for application startup.
+2026-03-04 10:25:35,885 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:25:35,885 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [900]
+INFO:     Waiting for application startup.
+2026-03-04 10:25:41,885 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:25:41,886 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [909]
+INFO:     Waiting for application startup.
+2026-03-04 10:25:47,876 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:25:47,877 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [918]
+INFO:     Waiting for application startup.
+2026-03-04 10:25:53,883 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:25:53,884 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [929]
+INFO:     Waiting for application startup.
+2026-03-04 10:25:59,887 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:25:59,887 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [938]
+INFO:     Waiting for application startup.
+2026-03-04 10:26:05,896 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:26:05,896 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [949]
+INFO:     Waiting for application startup.
+2026-03-04 10:26:11,871 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:26:11,871 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [958]
+INFO:     Waiting for application startup.
+2026-03-04 10:26:17,888 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:26:17,888 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [967]
+INFO:     Waiting for application startup.
+2026-03-04 10:26:23,869 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:26:23,870 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [978]
+INFO:     Waiting for application startup.
+2026-03-04 10:26:29,906 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:26:29,906 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [988]
+INFO:     Waiting for application startup.
+2026-03-04 10:26:35,901 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:26:35,902 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1003]
+INFO:     Waiting for application startup.
+2026-03-04 10:26:41,882 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:26:41,882 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1012]
+INFO:     Waiting for application startup.
+2026-03-04 10:26:47,880 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:26:47,881 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1021]
+INFO:     Waiting for application startup.
+2026-03-04 10:26:53,863 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:26:53,864 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1032]
+INFO:     Waiting for application startup.
+2026-03-04 10:26:59,867 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:26:59,868 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1041]
+INFO:     Waiting for application startup.
+2026-03-04 10:27:05,861 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:27:05,861 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1052]
+INFO:     Waiting for application startup.
+2026-03-04 10:27:11,877 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:27:11,877 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1061]
+INFO:     Waiting for application startup.
+2026-03-04 10:27:17,867 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:27:17,868 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1070]
+INFO:     Waiting for application startup.
+2026-03-04 10:27:23,887 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:27:23,888 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1081]
+INFO:     Waiting for application startup.
+2026-03-04 10:27:29,874 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:27:29,875 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1090]
+INFO:     Waiting for application startup.
+2026-03-04 10:27:35,886 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:27:35,886 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1101]
+INFO:     Waiting for application startup.
+2026-03-04 10:27:41,899 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:27:41,899 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1110]
+INFO:     Waiting for application startup.
+2026-03-04 10:27:47,870 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:27:47,870 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1119]
+INFO:     Waiting for application startup.
+2026-03-04 10:27:53,908 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:27:53,908 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1130]
+INFO:     Waiting for application startup.
+2026-03-04 10:27:59,896 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:27:59,896 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1139]
+INFO:     Waiting for application startup.
+2026-03-04 10:28:05,893 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:28:05,894 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1150]
+INFO:     Waiting for application startup.
+2026-03-04 10:28:11,890 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:28:11,891 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1159]
+INFO:     Waiting for application startup.
+2026-03-04 10:28:17,909 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:28:17,910 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1168]
+INFO:     Waiting for application startup.
+2026-03-04 10:28:23,884 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:28:23,885 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1179]
+INFO:     Waiting for application startup.
+2026-03-04 10:28:29,895 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:28:29,896 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1188]
+INFO:     Waiting for application startup.
+2026-03-04 10:28:35,900 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:28:35,901 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1199]
+INFO:     Waiting for application startup.
+2026-03-04 10:28:41,890 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:28:41,890 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1208]
+INFO:     Waiting for application startup.
+2026-03-04 10:28:47,905 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:28:47,905 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1217]
+INFO:     Waiting for application startup.
+2026-03-04 10:28:53,905 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:28:53,906 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1228]
+INFO:     Waiting for application startup.
+2026-03-04 10:28:59,887 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:28:59,887 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1237]
+INFO:     Waiting for application startup.
+2026-03-04 10:29:05,894 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:29:05,895 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1248]
+INFO:     Waiting for application startup.
+2026-03-04 10:29:11,899 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:29:11,900 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1257]
+INFO:     Waiting for application startup.
+2026-03-04 10:29:17,890 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:29:17,890 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1266]
+INFO:     Waiting for application startup.
+2026-03-04 10:29:23,881 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:29:23,882 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1277]
+INFO:     Waiting for application startup.
+2026-03-04 10:29:29,880 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:29:29,881 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1286]
+INFO:     Waiting for application startup.
+2026-03-04 10:29:35,914 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:29:35,915 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1297]
+INFO:     Waiting for application startup.
+2026-03-04 10:29:41,900 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:29:41,900 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1306]
+INFO:     Waiting for application startup.
+2026-03-04 10:29:47,904 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:29:47,905 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1317]
+INFO:     Waiting for application startup.
+2026-03-04 10:29:53,904 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:29:53,904 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1328]
+INFO:     Waiting for application startup.
+2026-03-04 10:29:59,901 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:29:59,902 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1337]
+INFO:     Waiting for application startup.
+2026-03-04 10:30:05,896 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:30:05,896 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1348]
+INFO:     Waiting for application startup.
+2026-03-04 10:30:11,920 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:30:11,920 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1357]
+INFO:     Waiting for application startup.
+2026-03-04 10:30:17,916 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:30:17,916 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1366]
+INFO:     Waiting for application startup.
+2026-03-04 10:30:23,889 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:30:23,889 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1377]
+INFO:     Waiting for application startup.
+2026-03-04 10:30:29,903 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:30:29,904 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1386]
+INFO:     Waiting for application startup.
+2026-03-04 10:30:35,920 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:30:35,921 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1397]
+INFO:     Waiting for application startup.
+2026-03-04 10:30:41,903 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:30:41,903 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1406]
+INFO:     Waiting for application startup.
+2026-03-04 10:30:47,888 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:30:47,888 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1415]
+INFO:     Waiting for application startup.
+2026-03-04 10:30:53,890 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:30:53,891 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1426]
+INFO:     Waiting for application startup.
+2026-03-04 10:30:59,899 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:30:59,900 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1435]
+INFO:     Waiting for application startup.
+2026-03-04 10:31:05,891 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:31:05,892 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1446]
+INFO:     Waiting for application startup.
+2026-03-04 10:31:11,889 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:31:11,889 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1455]
+INFO:     Waiting for application startup.
+2026-03-04 10:31:17,884 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:31:17,884 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1464]
+INFO:     Waiting for application startup.
+2026-03-04 10:31:23,886 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:31:23,886 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1475]
+INFO:     Waiting for application startup.
+2026-03-04 10:31:29,889 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:31:29,890 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1484]
+INFO:     Waiting for application startup.
+2026-03-04 10:31:35,875 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:31:35,876 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1495]
+INFO:     Waiting for application startup.
+2026-03-04 10:31:41,899 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:31:41,900 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1504]
+INFO:     Waiting for application startup.
+2026-03-04 10:31:47,886 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:31:47,887 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1513]
+INFO:     Waiting for application startup.
+2026-03-04 10:31:53,909 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:31:53,909 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1524]
+INFO:     Waiting for application startup.
+2026-03-04 10:31:59,883 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:31:59,883 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1533]
+INFO:     Waiting for application startup.
+2026-03-04 10:32:05,896 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:32:05,896 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1544]
+INFO:     Waiting for application startup.
+2026-03-04 10:32:11,879 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:32:11,880 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1553]
+INFO:     Waiting for application startup.
+2026-03-04 10:32:17,899 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:32:17,900 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1569]
+INFO:     Waiting for application startup.
+2026-03-04 10:32:23,871 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:32:23,872 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1612]
+INFO:     Waiting for application startup.
+2026-03-04 10:32:29,850 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:32:29,850 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1679]
+INFO:     Waiting for application startup.
+2026-03-04 10:32:35,892 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:32:35,892 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1811]
+INFO:     Waiting for application startup.
+2026-03-04 10:32:41,868 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:32:41,868 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1828]
+INFO:     Waiting for application startup.
+2026-03-04 10:32:47,893 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:32:47,894 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1837]
+INFO:     Waiting for application startup.
+2026-03-04 10:32:53,919 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:32:53,919 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1848]
+INFO:     Waiting for application startup.
+2026-03-04 10:32:59,905 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:32:59,906 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1857]
+INFO:     Waiting for application startup.
+2026-03-04 10:33:05,899 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:33:05,900 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1868]
+INFO:     Waiting for application startup.
+2026-03-04 10:33:11,967 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:33:11,968 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1877]
+INFO:     Waiting for application startup.
+2026-03-04 10:33:18,153 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:33:18,153 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1886]
+INFO:     Waiting for application startup.
+2026-03-04 10:33:24,111 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:33:24,111 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1898]
+INFO:     Waiting for application startup.
+2026-03-04 10:33:30,145 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:33:30,146 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1911]
+INFO:     Waiting for application startup.
+2026-03-04 10:33:36,133 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:33:36,133 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1922]
+INFO:     Waiting for application startup.
+2026-03-04 10:33:42,140 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:33:42,140 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1931]
+INFO:     Waiting for application startup.
+2026-03-04 10:33:48,125 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:33:48,126 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1940]
+INFO:     Waiting for application startup.
+2026-03-04 10:33:54,148 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:33:54,148 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1951]
+INFO:     Waiting for application startup.
+2026-03-04 10:34:00,126 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:34:00,126 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1960]
+INFO:     Waiting for application startup.
+2026-03-04 10:34:06,145 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:34:06,146 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1971]
+INFO:     Waiting for application startup.
+2026-03-04 10:34:12,166 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:34:12,166 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1980]
+INFO:     Waiting for application startup.
+2026-03-04 10:34:18,121 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:34:18,122 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [1989]
+INFO:     Waiting for application startup.
+2026-03-04 10:34:24,132 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:34:24,132 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2000]
+INFO:     Waiting for application startup.
+2026-03-04 10:34:30,166 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:34:30,166 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2009]
+INFO:     Waiting for application startup.
+2026-03-04 10:34:36,134 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:34:36,134 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2020]
+INFO:     Waiting for application startup.
+2026-03-04 10:34:42,123 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:34:42,124 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2029]
+INFO:     Waiting for application startup.
+2026-03-04 10:34:48,136 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:34:48,136 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2040]
+INFO:     Waiting for application startup.
+2026-03-04 10:34:54,144 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:34:54,145 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2051]
+INFO:     Waiting for application startup.
+2026-03-04 10:35:00,132 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:35:00,133 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2060]
+INFO:     Waiting for application startup.
+2026-03-04 10:35:06,156 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:35:06,157 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2071]
+INFO:     Waiting for application startup.
+2026-03-04 10:35:12,161 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:35:12,161 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2080]
+INFO:     Waiting for application startup.
+2026-03-04 10:35:18,126 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:35:18,126 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2089]
+INFO:     Waiting for application startup.
+2026-03-04 10:35:24,162 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:35:24,163 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2100]
+INFO:     Waiting for application startup.
+2026-03-04 10:35:30,119 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:35:30,120 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2109]
+INFO:     Waiting for application startup.
+2026-03-04 10:35:36,164 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:35:36,165 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2120]
+INFO:     Waiting for application startup.
+2026-03-04 10:35:42,148 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:35:42,148 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2129]
+INFO:     Waiting for application startup.
+2026-03-04 10:35:48,145 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:35:48,145 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2138]
+INFO:     Waiting for application startup.
+2026-03-04 10:35:54,139 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:35:54,140 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2149]
+INFO:     Waiting for application startup.
+2026-03-04 10:36:00,137 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:36:00,138 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2158]
+INFO:     Waiting for application startup.
+2026-03-04 10:36:06,130 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:36:06,131 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2169]
+INFO:     Waiting for application startup.
+2026-03-04 10:36:12,123 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:36:12,124 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2178]
+INFO:     Waiting for application startup.
+2026-03-04 10:36:18,136 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:36:18,136 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2187]
+INFO:     Waiting for application startup.
+2026-03-04 10:36:24,138 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:36:24,139 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2198]
+INFO:     Waiting for application startup.
+2026-03-04 10:36:30,159 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:36:30,160 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2207]
+INFO:     Waiting for application startup.
+2026-03-04 10:36:36,132 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:36:36,133 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2218]
+INFO:     Waiting for application startup.
+2026-03-04 10:36:42,151 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:36:42,151 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2227]
+INFO:     Waiting for application startup.
+2026-03-04 10:36:48,159 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:36:48,160 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2236]
+INFO:     Waiting for application startup.
+2026-03-04 10:36:54,157 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:36:54,157 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2247]
+INFO:     Waiting for application startup.
+2026-03-04 10:37:00,128 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:37:00,128 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2256]
+INFO:     Waiting for application startup.
+2026-03-04 10:37:06,152 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:37:06,153 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2267]
+INFO:     Waiting for application startup.
+2026-03-04 10:37:12,161 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:37:12,162 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2276]
+INFO:     Waiting for application startup.
+2026-03-04 10:37:18,121 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:37:18,122 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2285]
+INFO:     Waiting for application startup.
+2026-03-04 10:37:24,165 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:37:24,166 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2296]
+INFO:     Waiting for application startup.
+2026-03-04 10:37:30,147 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:37:30,147 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2305]
+INFO:     Waiting for application startup.
+2026-03-04 10:37:36,140 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:37:36,140 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2316]
+INFO:     Waiting for application startup.
+2026-03-04 10:37:42,155 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:37:42,156 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2325]
+INFO:     Waiting for application startup.
+2026-03-04 10:37:48,130 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:37:48,130 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2334]
+INFO:     Waiting for application startup.
+2026-03-04 10:37:54,157 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:37:54,157 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2345]
+INFO:     Waiting for application startup.
+2026-03-04 10:38:00,152 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:38:00,153 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2354]
+INFO:     Waiting for application startup.
+2026-03-04 10:38:06,173 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:38:06,174 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2365]
+INFO:     Waiting for application startup.
+2026-03-04 10:38:12,171 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:38:12,172 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2374]
+INFO:     Waiting for application startup.
+2026-03-04 10:38:18,143 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:38:18,144 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2383]
+INFO:     Waiting for application startup.
+2026-03-04 10:38:24,159 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:38:24,160 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2394]
+INFO:     Waiting for application startup.
+2026-03-04 10:38:30,161 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:38:30,161 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2403]
+INFO:     Waiting for application startup.
+2026-03-04 10:38:36,211 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:38:36,211 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2414]
+INFO:     Waiting for application startup.
+2026-03-04 10:38:42,404 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:38:42,405 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2423]
+INFO:     Waiting for application startup.
+2026-03-04 10:38:48,402 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:38:48,402 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2432]
+INFO:     Waiting for application startup.
+2026-03-04 10:38:54,386 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:38:54,387 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2443]
+INFO:     Waiting for application startup.
+2026-03-04 10:39:00,382 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:39:00,383 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2452]
+INFO:     Waiting for application startup.
+2026-03-04 10:39:06,419 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:39:06,419 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2463]
+INFO:     Waiting for application startup.
+2026-03-04 10:39:12,386 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:39:12,387 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2472]
+INFO:     Waiting for application startup.
+2026-03-04 10:39:18,404 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:39:18,404 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2481]
+INFO:     Waiting for application startup.
+2026-03-04 10:39:24,422 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:39:24,422 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2492]
+INFO:     Waiting for application startup.
+2026-03-04 10:39:30,426 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:39:30,426 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2501]
+INFO:     Waiting for application startup.
+2026-03-04 10:39:36,627 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:39:36,627 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2512]
+INFO:     Waiting for application startup.
+2026-03-04 10:39:42,638 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:39:42,639 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2521]
+INFO:     Waiting for application startup.
+2026-03-04 10:39:48,647 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:39:48,647 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2531]
+INFO:     Waiting for application startup.
+2026-03-04 10:39:54,625 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:39:54,625 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2542]
+INFO:     Waiting for application startup.
+2026-03-04 10:40:00,626 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:40:00,626 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2551]
+INFO:     Waiting for application startup.
+2026-03-04 10:40:06,656 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:40:06,657 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2569]
+INFO:     Waiting for application startup.
+2026-03-04 10:40:12,655 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:40:12,656 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2579]
+INFO:     Waiting for application startup.
+2026-03-04 10:40:18,616 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:40:18,617 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2646]
+INFO:     Waiting for application startup.
+2026-03-04 10:40:24,619 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:40:24,619 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2783]
+INFO:     Waiting for application startup.
+2026-03-04 10:40:30,623 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:40:30,623 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2826]
+INFO:     Waiting for application startup.
+2026-03-04 10:40:36,691 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:40:36,692 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2837]
+INFO:     Waiting for application startup.
+2026-03-04 10:40:42,644 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:40:42,644 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2846]
+INFO:     Waiting for application startup.
+2026-03-04 10:40:48,707 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:40:48,707 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2855]
+INFO:     Waiting for application startup.
+2026-03-04 10:40:54,712 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:40:54,712 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2866]
+INFO:     Waiting for application startup.
+2026-03-04 10:41:01,064 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:41:01,065 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2875]
+INFO:     Waiting for application startup.
+2026-03-04 10:41:07,272 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:41:07,272 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2886]
+INFO:     Waiting for application startup.
+2026-03-04 10:41:13,375 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:41:13,376 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2896]
+INFO:     Waiting for application startup.
+2026-03-04 10:41:19,390 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:41:19,391 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2909]
+INFO:     Waiting for application startup.
+2026-03-04 10:41:25,420 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:41:25,421 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2920]
+INFO:     Waiting for application startup.
+2026-03-04 10:41:31,382 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:41:31,383 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2929]
+INFO:     Waiting for application startup.
+2026-03-04 10:41:37,388 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:41:37,389 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2940]
+INFO:     Waiting for application startup.
+2026-03-04 10:41:43,389 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:41:43,389 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2949]
+INFO:     Waiting for application startup.
+2026-03-04 10:41:49,370 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:41:49,370 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2958]
+INFO:     Waiting for application startup.
+2026-03-04 10:41:55,359 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:41:55,359 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2969]
+INFO:     Waiting for application startup.
+2026-03-04 10:42:01,361 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:42:01,362 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2978]
+INFO:     Waiting for application startup.
+2026-03-04 10:42:07,375 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:42:07,376 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2989]
+INFO:     Waiting for application startup.
+2026-03-04 10:42:13,373 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:42:13,374 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [2998]
+INFO:     Waiting for application startup.
+2026-03-04 10:42:19,387 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:42:19,388 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3007]
+INFO:     Waiting for application startup.
+2026-03-04 10:42:25,372 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:42:25,373 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3018]
+INFO:     Waiting for application startup.
+2026-03-04 10:42:31,383 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:42:31,383 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3027]
+INFO:     Waiting for application startup.
+2026-03-04 10:42:37,383 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:42:37,383 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3038]
+INFO:     Waiting for application startup.
+2026-03-04 10:42:43,378 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:42:43,378 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3047]
+INFO:     Waiting for application startup.
+2026-03-04 10:42:49,378 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:42:49,379 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3056]
+INFO:     Waiting for application startup.
+2026-03-04 10:42:55,371 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:42:55,372 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3067]
+INFO:     Waiting for application startup.
+2026-03-04 10:43:01,398 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:43:01,399 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3083]
+INFO:     Waiting for application startup.
+2026-03-04 10:43:07,447 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:43:07,448 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3095]
+INFO:     Waiting for application startup.
+2026-03-04 10:43:13,354 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:43:13,354 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3192]
+INFO:     Waiting for application startup.
+2026-03-04 10:43:19,363 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:43:19,364 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3323]
+INFO:     Waiting for application startup.
+2026-03-04 10:43:25,359 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:43:25,359 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3341]
+INFO:     Waiting for application startup.
+2026-03-04 10:43:31,504 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:43:31,505 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3350]
+INFO:     Waiting for application startup.
+2026-03-04 10:43:38,073 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:43:38,074 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3361]
+INFO:     Waiting for application startup.
+2026-03-04 10:43:44,346 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:43:44,347 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3370]
+INFO:     Waiting for application startup.
+2026-03-04 10:43:50,410 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:43:50,410 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3379]
+INFO:     Waiting for application startup.
+2026-03-04 10:43:56,570 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:43:56,571 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3390]
+INFO:     Waiting for application startup.
+2026-03-04 10:44:02,838 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:44:02,839 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3399]
+INFO:     Waiting for application startup.
+2026-03-04 10:44:09,078 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:44:09,078 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3410]
+INFO:     Waiting for application startup.
+2026-03-04 10:44:15,114 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:44:15,114 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3425]
+INFO:     Waiting for application startup.
+2026-03-04 10:44:21,162 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:44:21,163 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3436]
+INFO:     Waiting for application startup.
+2026-03-04 10:44:27,145 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:44:27,145 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3445]
+INFO:     Waiting for application startup.
+2026-03-04 10:44:33,124 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:44:33,125 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3454]
+INFO:     Waiting for application startup.
+2026-03-04 10:44:39,128 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:44:39,129 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3465]
+INFO:     Waiting for application startup.
+2026-03-04 10:44:45,136 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:44:45,137 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3474]
+INFO:     Waiting for application startup.
+2026-03-04 10:44:51,134 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:44:51,134 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3487]
+INFO:     Waiting for application startup.
+2026-03-04 10:44:57,140 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:44:57,141 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3496]
+INFO:     Waiting for application startup.
+2026-03-04 10:45:03,135 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:45:03,135 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3505]
+INFO:     Waiting for application startup.
+2026-03-04 10:45:09,134 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:45:09,135 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3516]
+INFO:     Waiting for application startup.
+2026-03-04 10:45:15,121 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:45:15,122 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3525]
+INFO:     Waiting for application startup.
+2026-03-04 10:45:21,123 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:45:21,123 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3536]
+INFO:     Waiting for application startup.
+2026-03-04 10:45:27,123 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:45:27,123 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3545]
+INFO:     Waiting for application startup.
+2026-03-04 10:45:33,126 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:45:33,127 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3554]
+INFO:     Waiting for application startup.
+2026-03-04 10:45:39,136 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:45:39,136 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3565]
+INFO:     Waiting for application startup.
+2026-03-04 10:45:45,148 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:45:45,149 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3574]
+INFO:     Waiting for application startup.
+2026-03-04 10:45:51,142 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:45:51,142 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3585]
+INFO:     Waiting for application startup.
+2026-03-04 10:45:57,128 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:45:57,129 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3601]
+INFO:     Waiting for application startup.
+2026-03-04 10:46:03,176 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:46:03,176 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3611]
+INFO:     Waiting for application startup.
+2026-03-04 10:46:09,097 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:46:09,098 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3710]
+INFO:     Waiting for application startup.
+2026-03-04 10:46:15,142 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:46:15,142 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3841]
+INFO:     Waiting for application startup.
+2026-03-04 10:46:21,114 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:46:21,115 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3860]
+INFO:     Waiting for application startup.
+2026-03-04 10:46:27,204 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:46:27,204 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3869]
+INFO:     Waiting for application startup.
+2026-03-04 10:46:33,532 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:46:33,533 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3878]
+INFO:     Waiting for application startup.
+2026-03-04 10:46:39,680 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:46:39,681 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3889]
+INFO:     Waiting for application startup.
+2026-03-04 10:46:45,896 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:46:45,896 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3898]
+INFO:     Waiting for application startup.
+2026-03-04 10:46:52,103 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:46:52,104 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3909]
+INFO:     Waiting for application startup.
+2026-03-04 10:46:58,287 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:46:58,287 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3918]
+INFO:     Waiting for application startup.
+2026-03-04 10:47:04,592 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:47:04,593 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3927]
+INFO:     Waiting for application startup.
+2026-03-04 10:47:10,659 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:47:10,659 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3939]
+INFO:     Waiting for application startup.
+2026-03-04 10:47:16,638 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:47:16,639 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3952]
+INFO:     Waiting for application startup.
+2026-03-04 10:47:22,643 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:47:22,644 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3963]
+INFO:     Waiting for application startup.
+2026-03-04 10:47:28,643 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:47:28,643 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3972]
+INFO:     Waiting for application startup.
+2026-03-04 10:47:34,626 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:47:34,627 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3981]
+INFO:     Waiting for application startup.
+2026-03-04 10:47:40,628 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:47:40,628 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [3992]
+INFO:     Waiting for application startup.
+2026-03-04 10:47:46,668 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:47:46,668 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4001]
+INFO:     Waiting for application startup.
+2026-03-04 10:47:52,630 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:47:52,630 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4012]
+INFO:     Waiting for application startup.
+2026-03-04 10:47:58,637 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:47:58,637 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4021]
+INFO:     Waiting for application startup.
+2026-03-04 10:48:04,673 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:48:04,674 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4030]
+INFO:     Waiting for application startup.
+2026-03-04 10:48:10,608 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:48:10,609 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4041]
+INFO:     Waiting for application startup.
+2026-03-04 10:48:16,623 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:48:16,624 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4050]
+INFO:     Waiting for application startup.
+2026-03-04 10:48:22,663 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:48:22,663 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4061]
+INFO:     Waiting for application startup.
+2026-03-04 10:48:28,626 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:48:28,626 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4070]
+INFO:     Waiting for application startup.
+2026-03-04 10:48:34,632 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:48:34,632 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4079]
+INFO:     Waiting for application startup.
+2026-03-04 10:48:40,651 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:48:40,652 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4090]
+INFO:     Waiting for application startup.
+2026-03-04 10:48:46,622 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:48:46,622 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4099]
+INFO:     Waiting for application startup.
+2026-03-04 10:48:52,634 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:48:52,635 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4110]
+INFO:     Waiting for application startup.
+2026-03-04 10:48:58,653 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:48:58,653 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4126]
+INFO:     Waiting for application startup.
+2026-03-04 10:49:04,642 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:49:04,642 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4167]
+INFO:     Waiting for application startup.
+2026-03-04 10:49:10,614 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:49:10,615 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4261]
+INFO:     Waiting for application startup.
+2026-03-04 10:49:16,610 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:49:16,610 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4374]
+INFO:     Waiting for application startup.
+2026-03-04 10:49:22,616 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:49:22,616 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4385]
+INFO:     Waiting for application startup.
+2026-03-04 10:49:28,766 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:49:28,766 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4394]
+INFO:     Waiting for application startup.
+2026-03-04 10:49:35,049 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:49:35,050 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4403]
+INFO:     Waiting for application startup.
+2026-03-04 10:49:41,479 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:49:41,479 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4414]
+INFO:     Waiting for application startup.
+2026-03-04 10:49:47,748 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:49:47,749 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4423]
+INFO:     Waiting for application startup.
+2026-03-04 10:49:53,914 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:49:53,914 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4441]
+INFO:     Waiting for application startup.
+2026-03-04 10:49:59,935 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:49:59,935 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4450]
+INFO:     Waiting for application startup.
+2026-03-04 10:50:05,904 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:50:05,904 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4461]
+INFO:     Waiting for application startup.
+2026-03-04 10:50:11,884 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:50:11,884 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4470]
+INFO:     Waiting for application startup.
+2026-03-04 10:50:17,866 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:50:17,866 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4479]
+INFO:     Waiting for application startup.
+2026-03-04 10:50:23,869 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:50:23,869 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4490]
+INFO:     Waiting for application startup.
+2026-03-04 10:50:29,876 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:50:29,876 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4499]
+INFO:     Waiting for application startup.
+2026-03-04 10:50:35,866 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:50:35,866 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4510]
+INFO:     Waiting for application startup.
+2026-03-04 10:50:41,872 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:50:41,872 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4519]
+INFO:     Waiting for application startup.
+2026-03-04 10:50:47,888 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:50:47,888 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4528]
+INFO:     Waiting for application startup.
+2026-03-04 10:50:53,904 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:50:53,905 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4539]
+INFO:     Waiting for application startup.
+2026-03-04 10:50:59,872 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:50:59,872 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4548]
+INFO:     Waiting for application startup.
+2026-03-04 10:51:05,896 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:51:05,896 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4559]
+INFO:     Waiting for application startup.
+2026-03-04 10:51:11,876 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:51:11,876 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4568]
+INFO:     Waiting for application startup.
+2026-03-04 10:51:17,872 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:51:17,873 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4577]
+INFO:     Waiting for application startup.
+2026-03-04 10:51:23,890 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:51:23,890 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4588]
+INFO:     Waiting for application startup.
+2026-03-04 10:51:29,866 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:51:29,867 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4597]
+INFO:     Waiting for application startup.
+2026-03-04 10:51:35,870 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:51:35,870 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4615]
+INFO:     Waiting for application startup.
+2026-03-04 10:51:41,988 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:51:41,989 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4625]
+INFO:     Waiting for application startup.
+2026-03-04 10:51:48,106 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:51:48,107 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4695]
+INFO:     Waiting for application startup.
+2026-03-04 10:51:54,098 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:51:54,098 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4855]
+INFO:     Waiting for application startup.
+2026-03-04 10:52:00,097 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:52:00,098 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4871]
+INFO:     Waiting for application startup.
+2026-03-04 10:52:06,364 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:52:06,364 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4882]
+INFO:     Waiting for application startup.
+2026-03-04 10:52:12,689 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:52:12,690 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4891]
+INFO:     Waiting for application startup.
+2026-03-04 10:52:18,802 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:52:18,802 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4900]
+INFO:     Waiting for application startup.
+2026-03-04 10:52:24,917 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:52:24,918 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4911]
+INFO:     Waiting for application startup.
+2026-03-04 10:52:30,945 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:52:30,945 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4921]
+INFO:     Waiting for application startup.
+2026-03-04 10:52:36,868 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:52:36,868 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4936]
+INFO:     Waiting for application startup.
+2026-03-04 10:52:42,899 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:52:42,900 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4945]
+INFO:     Waiting for application startup.
+2026-03-04 10:52:48,895 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:52:48,895 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4954]
+INFO:     Waiting for application startup.
+2026-03-04 10:52:54,858 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:52:54,858 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4965]
+INFO:     Waiting for application startup.
+2026-03-04 10:53:00,875 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:53:00,876 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4974]
+INFO:     Waiting for application startup.
+2026-03-04 10:53:06,900 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:53:06,900 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4985]
+INFO:     Waiting for application startup.
+2026-03-04 10:53:12,873 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:53:12,873 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [4994]
+INFO:     Waiting for application startup.
+2026-03-04 10:53:18,864 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:53:18,864 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5003]
+INFO:     Waiting for application startup.
+2026-03-04 10:53:24,892 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:53:24,893 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5014]
+INFO:     Waiting for application startup.
+2026-03-04 10:53:30,878 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:53:30,879 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5023]
+INFO:     Waiting for application startup.
+2026-03-04 10:53:36,891 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:53:36,892 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5034]
+INFO:     Waiting for application startup.
+2026-03-04 10:53:42,885 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:53:42,886 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5043]
+INFO:     Waiting for application startup.
+2026-03-04 10:53:48,870 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:53:48,871 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5052]
+INFO:     Waiting for application startup.
+2026-03-04 10:53:54,884 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:53:54,885 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5064]
+INFO:     Waiting for application startup.
+2026-03-04 10:54:00,887 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:54:00,888 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5073]
+INFO:     Waiting for application startup.
+2026-03-04 10:54:06,897 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:54:06,898 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5084]
+INFO:     Waiting for application startup.
+2026-03-04 10:54:12,883 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:54:12,884 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5093]
+INFO:     Waiting for application startup.
+2026-03-04 10:54:18,946 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:54:18,947 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5110]
+INFO:     Waiting for application startup.
+2026-03-04 10:54:25,113 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:54:25,113 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5178]
+INFO:     Waiting for application startup.
+2026-03-04 10:54:31,097 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:54:31,098 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5248]
+INFO:     Waiting for application startup.
+2026-03-04 10:54:37,141 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:54:37,141 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5359]
+INFO:     Waiting for application startup.
+2026-03-04 10:54:43,176 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:54:43,176 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5368]
+INFO:     Waiting for application startup.
+2026-03-04 10:54:49,317 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:54:49,317 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5377]
+INFO:     Waiting for application startup.
+2026-03-04 10:54:55,451 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:54:55,452 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5391]
+INFO:     Waiting for application startup.
+2026-03-04 10:55:01,908 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:55:01,909 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5400]
+INFO:     Waiting for application startup.
+2026-03-04 10:55:07,911 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:55:07,911 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5412]
+INFO:     Waiting for application startup.
+2026-03-04 10:55:13,879 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:55:13,880 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5425]
+INFO:     Waiting for application startup.
+2026-03-04 10:55:19,896 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:55:19,897 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5434]
+INFO:     Waiting for application startup.
+2026-03-04 10:55:25,887 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:55:25,888 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5445]
+INFO:     Waiting for application startup.
+2026-03-04 10:55:31,885 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:55:31,886 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5454]
+INFO:     Waiting for application startup.
+2026-03-04 10:55:37,876 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:55:37,877 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5465]
+INFO:     Waiting for application startup.
+2026-03-04 10:55:43,882 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:55:43,883 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5474]
+INFO:     Waiting for application startup.
+2026-03-04 10:55:49,870 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:55:49,871 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5485]
+INFO:     Waiting for application startup.
+2026-03-04 10:55:55,881 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:55:55,881 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5496]
+INFO:     Waiting for application startup.
+2026-03-04 10:56:01,868 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:56:01,868 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5508]
+INFO:     Waiting for application startup.
+2026-03-04 10:56:07,859 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:56:07,859 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5519]
+INFO:     Waiting for application startup.
+2026-03-04 10:56:13,864 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:56:13,864 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5528]
+INFO:     Waiting for application startup.
+2026-03-04 10:56:19,872 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:56:19,872 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5537]
+INFO:     Waiting for application startup.
+2026-03-04 10:56:25,873 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:56:25,874 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5548]
+INFO:     Waiting for application startup.
+2026-03-04 10:56:31,911 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:56:31,911 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5557]
+INFO:     Waiting for application startup.
+2026-03-04 10:56:37,873 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:56:37,874 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5568]
+INFO:     Waiting for application startup.
+2026-03-04 10:56:43,875 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:56:43,875 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5577]
+INFO:     Waiting for application startup.
+2026-03-04 10:56:49,870 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:56:49,870 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5593]
+INFO:     Waiting for application startup.
+2026-03-04 10:56:55,891 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:56:55,892 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5605]
+INFO:     Waiting for application startup.
+2026-03-04 10:57:01,844 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:57:01,845 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5674]
+INFO:     Waiting for application startup.
+2026-03-04 10:57:07,847 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:57:07,848 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5803]
+INFO:     Waiting for application startup.
+2026-03-04 10:57:13,880 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:57:13,881 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5858]
+INFO:     Waiting for application startup.
+2026-03-04 10:57:19,903 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:57:19,903 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5867]
+INFO:     Waiting for application startup.
+2026-03-04 10:57:26,170 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:57:26,171 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5878]
+INFO:     Waiting for application startup.
+2026-03-04 10:57:32,325 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:57:32,325 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5887]
+INFO:     Waiting for application startup.
+2026-03-04 10:57:38,480 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:57:38,480 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5898]
+INFO:     Waiting for application startup.
+2026-03-04 10:57:44,763 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:57:44,763 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5908]
+INFO:     Waiting for application startup.
+2026-03-04 10:57:50,864 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:57:50,865 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5923]
+INFO:     Waiting for application startup.
+2026-03-04 10:57:56,911 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:57:56,911 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5932]
+INFO:     Waiting for application startup.
+2026-03-04 10:58:02,889 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:58:02,889 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5941]
+INFO:     Waiting for application startup.
+2026-03-04 10:58:08,879 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:58:08,879 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5952]
+INFO:     Waiting for application startup.
+2026-03-04 10:58:14,878 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:58:14,879 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5961]
+INFO:     Waiting for application startup.
+2026-03-04 10:58:20,864 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:58:20,865 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5972]
+INFO:     Waiting for application startup.
+2026-03-04 10:58:26,885 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:58:26,886 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5983]
+INFO:     Waiting for application startup.
+2026-03-04 10:58:32,904 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:58:32,904 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [5995]
+INFO:     Waiting for application startup.
+2026-03-04 10:58:38,881 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:58:38,881 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [6006]
+INFO:     Waiting for application startup.
+2026-03-04 10:58:44,890 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:58:44,891 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [6015]
+INFO:     Waiting for application startup.
+2026-03-04 10:58:50,895 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:58:50,896 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [6026]
+INFO:     Waiting for application startup.
+2026-03-04 10:58:56,876 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:58:56,876 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [6035]
+INFO:     Waiting for application startup.
+2026-03-04 10:59:02,869 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:59:02,869 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [6044]
+INFO:     Waiting for application startup.
+2026-03-04 10:59:08,884 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:59:08,884 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [6055]
+INFO:     Waiting for application startup.
+2026-03-04 10:59:14,865 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:59:14,866 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [6064]
+INFO:     Waiting for application startup.
+2026-03-04 10:59:20,878 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:59:20,879 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [6075]
+INFO:     Waiting for application startup.
+2026-03-04 10:59:26,901 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:59:26,901 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [6084]
+INFO:     Waiting for application startup.
+2026-03-04 10:59:32,870 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:59:32,871 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [6093]
+INFO:     Waiting for application startup.
+2026-03-04 10:59:38,878 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:59:38,878 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [6104]
+INFO:     Waiting for application startup.
+2026-03-04 10:59:44,883 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:59:44,883 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [6113]
+INFO:     Waiting for application startup.
+2026-03-04 10:59:50,878 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:59:50,879 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [6124]
+INFO:     Waiting for application startup.
+2026-03-04 10:59:56,872 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 10:59:56,873 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [6135]
+INFO:     Waiting for application startup.
+2026-03-04 11:00:02,891 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 11:00:02,892 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [6144]
+INFO:     Waiting for application startup.
+2026-03-04 11:00:08,877 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 11:00:08,877 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [6155]
+INFO:     Waiting for application startup.
+2026-03-04 11:00:14,926 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 11:00:14,926 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [6172]
+INFO:     Waiting for application startup.
+2026-03-04 11:00:20,881 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 11:00:20,881 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [6215]
+INFO:     Waiting for application startup.
+2026-03-04 11:00:26,847 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 11:00:26,848 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [6308]
+INFO:     Waiting for application startup.
+2026-03-04 11:00:32,847 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 11:00:32,848 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [6419]
+INFO:     Waiting for application startup.
+2026-03-04 11:00:38,898 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 11:00:38,899 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [6430]
+INFO:     Waiting for application startup.
+2026-03-04 11:00:45,118 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 11:00:45,119 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [6439]
+INFO:     Waiting for application startup.
+2026-03-04 11:00:51,345 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 11:00:51,346 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [6450]
+INFO:     Waiting for application startup.
+2026-03-04 11:00:57,591 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 11:00:57,592 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [6459]
+INFO:     Waiting for application startup.
+2026-03-04 11:01:03,787 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 11:01:03,788 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [6468]
+INFO:     Waiting for application startup.
+2026-03-04 11:01:10,097 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 11:01:10,098 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [6479]
+INFO:     Waiting for application startup.
+2026-03-04 11:01:16,181 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 11:01:16,181 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [6489]
+INFO:     Waiting for application startup.
+2026-03-04 11:01:22,174 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 11:01:22,175 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [6504]
+INFO:     Waiting for application startup.
+2026-03-04 11:01:28,174 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 11:01:28,175 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [6513]
+INFO:     Waiting for application startup.
+2026-03-04 11:01:34,133 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 11:01:34,133 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [6522]
+INFO:     Waiting for application startup.
+2026-03-04 11:01:40,170 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 11:01:40,171 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [6533]
+INFO:     Waiting for application startup.
+2026-03-04 11:01:46,129 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 11:01:46,129 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [6542]
+INFO:     Waiting for application startup.
+2026-03-04 11:01:52,153 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 11:01:52,153 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [6553]
+INFO:     Waiting for application startup.
+2026-03-04 11:01:58,140 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 11:01:58,141 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [6562]
+INFO:     Waiting for application startup.
+2026-03-04 11:02:04,147 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 11:02:04,147 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [6571]
+INFO:     Waiting for application startup.
+2026-03-04 11:02:10,154 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 11:02:10,155 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [6582]
+INFO:     Waiting for application startup.
+2026-03-04 11:02:16,129 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 11:02:16,129 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [6591]
+INFO:     Waiting for application startup.
+2026-03-04 11:02:22,146 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 11:02:22,146 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [6602]
+INFO:     Waiting for application startup.
+2026-03-04 11:02:28,143 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 11:02:28,143 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [6611]
+INFO:     Waiting for application startup.
+2026-03-04 11:02:34,145 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 11:02:34,145 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [6620]
+INFO:     Waiting for application startup.
+2026-03-04 11:02:40,140 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 11:02:40,140 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [6631]
+INFO:     Waiting for application startup.
+2026-03-04 11:02:46,146 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 11:02:46,147 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [6640]
+INFO:     Waiting for application startup.
+2026-03-04 11:02:52,228 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 11:02:52,229 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [6651]
+INFO:     Waiting for application startup.
+2026-03-04 11:02:58,407 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 11:02:58,407 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Started server process [6660]
+INFO:     Waiting for application startup.
+2026-03-04 11:03:04,405 - server - INFO - MongoDB connection verified at startup.
+2026-03-04 11:03:04,406 - server - INFO - Session TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.

@@ -4783,3 +4783,24 @@
 2026-03-04T01:09:42Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp 127.0.0.1:8002: connect: connection refused" connIndex=2 dest=https://api.prism.garden/api/celebrity-pair event=0 ip=198.41.200.233 type=http
 2026-03-04T01:09:49Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp 127.0.0.1:8002: connect: connection refused" connIndex=2 event=1 ingressRule=0 originService=http://127.0.0.1:8002
 2026-03-04T01:09:49Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp 127.0.0.1:8002: connect: connection refused" connIndex=2 dest=https://api.prism.garden/api/celebrity-pair event=0 ip=198.41.200.233 type=http
+2026-03-04T13:24:52Z INF Starting tunnel tunnelID=8e40f8f5-eadf-41b4-9835-6889f26bac91
+2026-03-04T13:24:52Z INF Version 2026.2.0 (Checksum 176746db3be7dc7bd48f3dd287c8930a4645ebb6e6700f883fddda5a4c307c16)
+2026-03-04T13:24:52Z INF GOOS: linux, GOVersion: go1.24.13, GoArch: amd64
+2026-03-04T13:24:52Z INF Settings: map[config:/home/ali/.cloudflared/prism-backend.yml cred-file:/home/ali/.cloudflared/8e40f8f5-eadf-41b4-9835-6889f26bac91.json credentials-file:/home/ali/.cloudflared/8e40f8f5-eadf-41b4-9835-6889f26bac91.json id:8e40f8f5-eadf-41b4-9835-6889f26bac91]
+2026-03-04T13:24:52Z INF Autoupdate frequency is set autoupdateFreq=86400000
+2026-03-04T13:24:52Z INF Generated Connector ID: 0cc09c62-8477-42d2-99e3-db14a3697dfa
+2026-03-04T13:24:52Z INF Initial protocol quic
+2026-03-04T13:24:52Z INF ICMP proxy will use 172.21.159.165 as source for IPv4
+2026-03-04T13:24:52Z INF ICMP proxy will use fe80::215:5dff:fe51:76c6 in zone eth0 as source for IPv6
+2026-03-04T13:24:52Z INF ICMP proxy will use 172.21.159.165 as source for IPv4
+2026-03-04T13:24:52Z INF ICMP proxy will use fe80::215:5dff:fe51:76c6 in zone eth0 as source for IPv6
+2026-03-04T13:24:52Z INF Starting metrics server on 127.0.0.1:20243/metrics
+2026-03-04T13:24:52Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.67
+2026/03/04 10:24:52 failed to sufficiently increase receive buffer size (was: 208 kiB, wanted: 7168 kiB, got: 416 kiB). See https://github.com/quic-go/quic-go/wiki/UDP-Buffer-Sizes for details.
+2026-03-04T13:24:52Z INF Registered tunnel connection connIndex=0 connection=3a67f199-2b96-4289-9949-c144cd11b64d event=0 ip=198.41.192.67 location=gru11 protocol=quic
+2026-03-04T13:24:52Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=1 event=0 ip=198.41.200.193
+2026-03-04T13:24:53Z INF Registered tunnel connection connIndex=1 connection=971ad2f8-daa5-49f1-8c9e-9ce31c82a12d event=0 ip=198.41.200.193 location=gru19 protocol=quic
+2026-03-04T13:24:53Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=2 event=0 ip=198.41.192.107
+2026-03-04T13:24:54Z INF Registered tunnel connection connIndex=2 connection=eba6a538-f5a1-43c5-944d-f15f789ae97f event=0 ip=198.41.192.107 location=gru13 protocol=quic
+2026-03-04T13:24:54Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=3 event=0 ip=198.41.200.23
+2026-03-04T13:24:55Z INF Registered tunnel connection connIndex=3 connection=3fe2be8b-0193-426c-909c-38bc65970cdf event=0 ip=198.41.200.23 location=gru17 protocol=quic
