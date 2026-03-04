@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { useI18n } from '../contexts/I18nContext';
 import { api } from '../lib/api';
-import { Home, Compass, Users, Circle, Settings, Bell, Target, Moon, Sun } from 'lucide-react';
+import { Home, Compass, Users, Settings, Bell, Target, Moon, Sun } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
 
 // ── Moon phase helpers ────────────────────────────────────────────────────────
@@ -117,7 +117,6 @@ const NAV_ITEMS = [
   { path: '/dashboard', key: 'nav.home', icon: Home },
   { path: '/discover', key: 'nav.discover', icon: Compass },
   { path: '/compass', key: 'nav.compass', icon: Target },
-  { path: '/circles', key: 'nav.circles', icon: Circle },
   { path: '/connections', key: 'nav.messages', icon: Users },
   { path: '/settings', key: 'nav.settings', icon: Settings },
 ];
