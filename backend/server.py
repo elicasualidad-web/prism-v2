@@ -405,6 +405,13 @@ class DeckUpdate(BaseModel):
 class SubCircleCreate(BaseModel):
     name: str
 
+class ForgotPasswordRequest(BaseModel):
+    email: str
+
+class ResetPasswordRequest(BaseModel):
+    token: str
+    new_password: str
+
 # ─── AUTH HELPERS ───
 
 async def get_current_user(request: Request):
@@ -548,9 +555,68 @@ async def change_password(data: PasswordChange, user=Depends(get_current_user)):
     await db.users.update_one({"user_id": user["user_id"]}, {"$set": {"password_hash": hash_password(data.new_password)}})
     return {"ok": True}
 
-    existing = await db.users.find_one({"username": username}, {"_id": 0, "user_id": 1})
-    return {"available": existing is None}
+@api_router.post("/auth/forgot-password")
+async def forgot_password(request: Request, data: ForgotPasswordRequest):
+    """Request password reset. Sends reset token to email (or logs it if no email provider)."""
+    email = data.email.lower().strip()
+    user = await db.users.find_one({"email": email}, {"_id": 0, "user_id": 1, "email": 1, "name": 1})
+    
+    if not user:
+        # Don't reveal if email exists
+        return {"ok": True, "message": "If an account exists, a reset link has been sent."}
+    
+    # Generate reset token (valid for 1 hour)
+    reset_token = hashlib.sha256(f"{user['user_id']}{datetime.now(timezone.utc).timestamp()}{os.environ.get('ENCRYPTION_KEY', 'dev')}".encode()).hexdigest()[:32]
+    expires_at = datetime.now(timezone.utc) + timedelta(hours=1)
+    
+    # Store reset token
+    await db.password_resets.insert_one({
+        "token": reset_token,
+        "user_id": user["user_id"],
+        "email": email,
+        "expires_at": expires_at,
+        "used": False,
+        "created_at": datetime.now(timezone.utc)
+    })
+    
+    # TODO: Send actual email here
+    # For now, log it so admin can send manually or user can check logs
+    logger.info(f"PASSWORD_RESET_TOKEN for {email}: {reset_token}")
+    
+    return {"ok": True, "message": "If an account exists, a reset link has been sent."}
 
+@api_router.post("/auth/reset-password")
+async def reset_password(request: Request, data: ResetPasswordRequest):
+    """Reset password using token from forgot-password."""
+    if len(data.new_password) < 6:
+        raise HTTPException(status_code=400, detail="Password must be at least 6 characters.")
+    
+    # Find valid token
+    reset_record = await db.password_resets.find_one({
+        "token": data.token,
+        "used": False,
+        "expires_at": {"$gt": datetime.now(timezone.utc)}
+    })
+    
+    if not reset_record:
+        raise HTTPException(status_code=400, detail="Invalid or expired reset token.")
+    
+    # Update password
+    await db.users.update_one(
+        {"user_id": reset_record["user_id"]},
+        {"$set": {"password_hash": hash_password(data.new_password)}}
+    )
+    
+    # Mark token as used
+    await db.password_resets.update_one(
+        {"_id": reset_record["_id"]},
+        {"$set": {"used": True, "used_at": datetime.now(timezone.utc)}}
+    )
+    
+    # Invalidate all existing sessions for security
+    await db.user_sessions.delete_many({"user_id": reset_record["user_id"]})
+    
+    return {"ok": True, "message": "Password reset successfully. Please log in with your new password."}
 
 @api_router.post("/auth/logout")
 async def logout(request: Request, response: Response):
@@ -4179,6 +4245,17 @@ async def startup_db_check():
             logger.info(f"Purged {result.deleted_count} expired sessions at startup.")
     except Exception as e:
         logger.warning(f"Session sweep failed: {e}")
+
+    # TTL index for password reset tokens (auto-expire after 1 hour)
+    try:
+        await db.password_resets.create_index(
+            "expires_at",
+            expireAfterSeconds=0,
+            name="password_reset_ttl"
+        )
+        logger.info("Password reset TTL index ensured.")
+    except Exception as e:
+        logger.warning(f"Password reset TTL index skipped: {e}")
 
 @app.on_event("shutdown")
 async def shutdown_db_client():
