@@ -270,19 +270,19 @@ export default function Navigation() {
       </div>
 
       {/* Mobile Nav */}
-      <div className={`md:hidden flex justify-around border-t py-2 ${dark ? 'border-[#2D2A26] bg-[#111009]' : 'border-[#EAE5DD] bg-[#FAF8F4]'}`}>
+      <div className={`md:hidden flex justify-around border-t py-2 px-1 ${dark ? 'border-[#2D2A26] bg-[#111009]' : 'border-[#EAE5DD] bg-[#FAF8F4]'}`}>
         {NAV_ITEMS.slice(0, 5).map(item => {
           const isActive = pathname.startsWith(item.path);
           const Icon = item.icon;
           return (
             <button key={item.path} onClick={() => navigate(item.path)}
-              className={`flex flex-col items-center gap-1 px-3 py-1 rounded-lg text-xs transition-colors ${
+              className={`flex flex-col items-center gap-1 px-2 py-1.5 rounded-lg text-[10px] transition-colors min-w-[56px] ${
                 isActive
-                  ? dark ? 'text-[#FAF8F4]' : 'text-[#2D2A26]'
+                  ? dark ? 'text-[#FAF8F4] bg-[#FAF8F4]/10' : 'text-[#2D2A26] bg-[#F4EFE7]'
                   : dark ? 'text-[#6B6560]' : 'text-[#8C8882]'
               }`}>
               <Icon className="w-5 h-5" strokeWidth={1.5} />
-              {t(item.key)}
+              <span className="truncate max-w-[50px]">{t(item.key)}</span>
             </button>
           );
         })}
