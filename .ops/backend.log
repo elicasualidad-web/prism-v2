@@ -113112,3 +113112,596 @@ INFO:     2804:7c78:5f:c200:d0f1:c5d2:8373:8500:0 - "GET /api/notifications?limi
 INFO:     2804:7c78:5f:c200:d0f1:c5d2:8373:8500:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
 2026-03-05 00:17:01,540 - server - INFO - {"req_id": "66af4740", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
 INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:17:02,776 - server - INFO - {"req_id": "39695d41", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:17:08,541 - server - INFO - {"req_id": "e66304da", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:17:09,863 - server - INFO - {"req_id": "35dbf521", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:17:15,542 - server - INFO - {"req_id": "15eae5f6", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:17:16,769 - server - INFO - {"req_id": "3226059a", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:17:22,542 - server - INFO - {"req_id": "29ef3807", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 5, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:17:23,908 - server - INFO - {"req_id": "dc12d9e4", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:17:29,539 - server - INFO - {"req_id": "402f4438", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:17:30,770 - server - INFO - {"req_id": "c4141517", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:17:36,539 - server - INFO - {"req_id": "0e5ec8f8", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:17:37,829 - server - INFO - {"req_id": "668a1a04", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:17:43,542 - server - INFO - {"req_id": "58a975e5", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 5, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:17:44,770 - server - INFO - {"req_id": "63f3261b", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 5, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:17:50,544 - server - INFO - {"req_id": "33b4d1a1", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:17:51,874 - server - INFO - {"req_id": "c784a3a6", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:d0f1:c5d2:8373:8500:0 - "OPTIONS /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:d0f1:c5d2:8373:8500:0 - "OPTIONS /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 00:17:57,380 - server - INFO - {"req_id": "a045bb0b", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:d0f1:c5d2:8373:8500"}
+INFO:     2804:7c78:5f:c200:d0f1:c5d2:8373:8500:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 00:17:57,430 - server - INFO - {"req_id": "22ef60ee", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 2, "ip": "2804:7c78:5f:c200:d0f1:c5d2:8373:8500"}
+INFO:     2804:7c78:5f:c200:d0f1:c5d2:8373:8500:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 00:17:57,540 - server - INFO - {"req_id": "b56a7e8e", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:17:58,767 - server - INFO - {"req_id": "e096c413", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:18:04,543 - server - INFO - {"req_id": "ae130a04", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:18:05,774 - server - INFO - {"req_id": "ddb6ef75", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:18:11,543 - server - INFO - {"req_id": "38f6397b", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 5, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:18:12,768 - server - INFO - {"req_id": "d335877f", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:18:18,542 - server - INFO - {"req_id": "7bb89c9b", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:18:19,774 - server - INFO - {"req_id": "3e09da3e", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:18:25,544 - server - INFO - {"req_id": "043cf753", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:18:26,770 - server - INFO - {"req_id": "eeb52377", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:18:32,542 - server - INFO - {"req_id": "df72e44a", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:18:33,771 - server - INFO - {"req_id": "5aff9a56", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:18:39,544 - server - INFO - {"req_id": "d8c6de09", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 5, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:18:40,772 - server - INFO - {"req_id": "cf4a03e9", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:18:46,543 - server - INFO - {"req_id": "26c01979", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:18:47,773 - server - INFO - {"req_id": "cb449903", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:18:53,542 - server - INFO - {"req_id": "470e43b5", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:18:54,767 - server - INFO - {"req_id": "734d6e8a", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:18:57,281 - server - INFO - {"req_id": "800171bf", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:d0f1:c5d2:8373:8500"}
+INFO:     2804:7c78:5f:c200:d0f1:c5d2:8373:8500:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 00:18:57,329 - server - INFO - {"req_id": "2cc84997", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 2, "ip": "2804:7c78:5f:c200:d0f1:c5d2:8373:8500"}
+INFO:     2804:7c78:5f:c200:d0f1:c5d2:8373:8500:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 00:19:00,542 - server - INFO - {"req_id": "84269f2f", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:19:01,770 - server - INFO - {"req_id": "c9a1692b", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:19:07,548 - server - INFO - {"req_id": "7c19e32e", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 5, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:19:08,768 - server - INFO - {"req_id": "8fb0381b", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:19:14,545 - server - INFO - {"req_id": "6326b3f3", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:19:15,773 - server - INFO - {"req_id": "5441e2eb", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:19:21,553 - server - INFO - {"req_id": "503dc55e", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:19:22,764 - server - INFO - {"req_id": "48eb9967", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:19:28,544 - server - INFO - {"req_id": "a21290dc", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:19:29,769 - server - INFO - {"req_id": "52bb3fdb", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:19:35,549 - server - INFO - {"req_id": "d5ef7a5d", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:19:36,838 - server - INFO - {"req_id": "c710e35e", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:19:42,546 - server - INFO - {"req_id": "30ab22b6", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:19:43,766 - server - INFO - {"req_id": "3e951acf", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:19:49,544 - server - INFO - {"req_id": "98b0cbaa", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:19:50,768 - server - INFO - {"req_id": "c83332e1", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:19:56,546 - server - INFO - {"req_id": "7019beff", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:19:57,293 - server - INFO - {"req_id": "311035b6", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:d0f1:c5d2:8373:8500"}
+INFO:     2804:7c78:5f:c200:d0f1:c5d2:8373:8500:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 00:19:57,344 - server - INFO - {"req_id": "2ffb1819", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:d0f1:c5d2:8373:8500"}
+INFO:     2804:7c78:5f:c200:d0f1:c5d2:8373:8500:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 00:19:57,768 - server - INFO - {"req_id": "201f56dd", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:20:03,546 - server - INFO - {"req_id": "89a1ac24", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:20:04,792 - server - INFO - {"req_id": "894c47e9", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:20:06,018 - server - INFO - {"req_id": "3d671802", "method": "GET", "path": "/api/auth/me", "status": 401, "ms": 1, "ip": "179.0.58.217"}
+INFO:     179.0.58.217:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+2026-03-05 00:20:10,546 - server - INFO - {"req_id": "56d984c1", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:20:11,776 - server - INFO - {"req_id": "16969d0f", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:20:17,545 - server - INFO - {"req_id": "504d09c6", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:20:18,906 - server - INFO - {"req_id": "c3a895c8", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:20:24,548 - server - INFO - {"req_id": "05c24047", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:20:25,771 - server - INFO - {"req_id": "b0a7e6f8", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:20:31,545 - server - INFO - {"req_id": "fa1c373a", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:20:32,849 - server - INFO - {"req_id": "a0b413b0", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:20:38,546 - server - INFO - {"req_id": "aa034fb5", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:20:39,770 - server - INFO - {"req_id": "4646dc36", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:20:45,546 - server - INFO - {"req_id": "4672b47d", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:20:46,767 - server - INFO - {"req_id": "c9c3b7f8", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:20:52,582 - server - INFO - {"req_id": "ce8a8cac", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 5, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:20:53,771 - server - INFO - {"req_id": "592788b2", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:20:57,293 - server - INFO - {"req_id": "2f2a5637", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:d0f1:c5d2:8373:8500"}
+INFO:     2804:7c78:5f:c200:d0f1:c5d2:8373:8500:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 00:20:57,343 - server - INFO - {"req_id": "5878b6da", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 2, "ip": "2804:7c78:5f:c200:d0f1:c5d2:8373:8500"}
+INFO:     2804:7c78:5f:c200:d0f1:c5d2:8373:8500:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 00:20:59,554 - server - INFO - {"req_id": "5c06158d", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:21:00,768 - server - INFO - {"req_id": "eae24875", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:21:06,548 - server - INFO - {"req_id": "37a071c3", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:21:07,770 - server - INFO - {"req_id": "8f049808", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:21:13,558 - server - INFO - {"req_id": "fa169bfc", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:21:14,775 - server - INFO - {"req_id": "c9c43f29", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:21:20,550 - server - INFO - {"req_id": "2957b3d1", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:21:21,771 - server - INFO - {"req_id": "13bc8b59", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:21:27,560 - server - INFO - {"req_id": "f2d354dc", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:21:28,771 - server - INFO - {"req_id": "8c13beaa", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:21:34,552 - server - INFO - {"req_id": "9c3299bb", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:21:35,769 - server - INFO - {"req_id": "310a48ae", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:21:41,550 - server - INFO - {"req_id": "a25f4f9d", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:21:42,770 - server - INFO - {"req_id": "37a9f630", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:21:48,551 - server - INFO - {"req_id": "de87ebda", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:21:49,767 - server - INFO - {"req_id": "f9f41e1f", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:21:55,550 - server - INFO - {"req_id": "3c381e44", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 5, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:21:56,768 - server - INFO - {"req_id": "d4aaf446", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:21:57,294 - server - INFO - {"req_id": "d418410f", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:d0f1:c5d2:8373:8500"}
+INFO:     2804:7c78:5f:c200:d0f1:c5d2:8373:8500:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 00:21:57,343 - server - INFO - {"req_id": "f47ea9f5", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 2, "ip": "2804:7c78:5f:c200:d0f1:c5d2:8373:8500"}
+INFO:     2804:7c78:5f:c200:d0f1:c5d2:8373:8500:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 00:22:02,549 - server - INFO - {"req_id": "e2d6453f", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:22:03,767 - server - INFO - {"req_id": "884aa341", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:22:09,552 - server - INFO - {"req_id": "6e55b4dc", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:22:10,769 - server - INFO - {"req_id": "2fb1974c", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:22:16,551 - server - INFO - {"req_id": "f9546714", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:22:17,799 - server - INFO - {"req_id": "664dfda0", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:22:23,554 - server - INFO - {"req_id": "5a2c5212", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 6, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:22:24,772 - server - INFO - {"req_id": "1cc20ebd", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:22:30,549 - server - INFO - {"req_id": "a2843330", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:22:31,837 - server - INFO - {"req_id": "94c48da8", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:22:37,550 - server - INFO - {"req_id": "2361f3b7", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:22:38,767 - server - INFO - {"req_id": "ce66339f", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:22:44,551 - server - INFO - {"req_id": "6a30f070", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:22:45,767 - server - INFO - {"req_id": "f2fc0cb8", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:22:51,550 - server - INFO - {"req_id": "410bc5bc", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:22:52,771 - server - INFO - {"req_id": "50c9f2a0", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:22:57,294 - server - INFO - {"req_id": "d7b417ca", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:d0f1:c5d2:8373:8500"}
+INFO:     2804:7c78:5f:c200:d0f1:c5d2:8373:8500:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 00:22:57,364 - server - INFO - {"req_id": "cf0ca780", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:d0f1:c5d2:8373:8500"}
+INFO:     2804:7c78:5f:c200:d0f1:c5d2:8373:8500:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 00:22:58,550 - server - INFO - {"req_id": "4f53abd0", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:22:59,879 - server - INFO - {"req_id": "96080fbe", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:23:05,551 - server - INFO - {"req_id": "5de0aaf0", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:23:06,769 - server - INFO - {"req_id": "d326d2f0", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:23:12,558 - server - INFO - {"req_id": "af2e9811", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:23:13,897 - server - INFO - {"req_id": "986a44c3", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:23:19,550 - server - INFO - {"req_id": "013ba263", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:23:20,774 - server - INFO - {"req_id": "f1053751", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:23:26,552 - server - INFO - {"req_id": "a3cda723", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:23:27,775 - server - INFO - {"req_id": "cc0297d7", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:23:33,553 - server - INFO - {"req_id": "e3be09a9", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:23:34,774 - server - INFO - {"req_id": "1df9c6a4", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:23:40,554 - server - INFO - {"req_id": "6b7702a4", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:23:41,930 - server - INFO - {"req_id": "742f1ec4", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:23:47,558 - server - INFO - {"req_id": "c79ccd96", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:23:48,770 - server - INFO - {"req_id": "d271ccfd", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:23:54,553 - server - INFO - {"req_id": "8fc793a2", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:23:55,772 - server - INFO - {"req_id": "208675b4", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:23:57,297 - server - INFO - {"req_id": "15e447f5", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:d0f1:c5d2:8373:8500"}
+INFO:     2804:7c78:5f:c200:d0f1:c5d2:8373:8500:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 00:23:57,346 - server - INFO - {"req_id": "89fadb5f", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 2, "ip": "2804:7c78:5f:c200:d0f1:c5d2:8373:8500"}
+INFO:     2804:7c78:5f:c200:d0f1:c5d2:8373:8500:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 00:24:01,554 - server - INFO - {"req_id": "545e07b0", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:24:02,765 - server - INFO - {"req_id": "5ec79f45", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:24:08,553 - server - INFO - {"req_id": "05fc3cb0", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:24:09,772 - server - INFO - {"req_id": "74f833a2", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:24:15,563 - server - INFO - {"req_id": "03a3a835", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:24:16,766 - server - INFO - {"req_id": "630702ce", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:24:22,555 - server - INFO - {"req_id": "55c15b00", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:24:23,764 - server - INFO - {"req_id": "1efadee2", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 2, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:24:29,555 - server - INFO - {"req_id": "63189ef5", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:24:30,776 - server - INFO - {"req_id": "6d78f064", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:24:36,554 - server - INFO - {"req_id": "095d1841", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:24:37,771 - server - INFO - {"req_id": "a95b8fda", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:24:43,552 - server - INFO - {"req_id": "c9266cb7", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:24:44,789 - server - INFO - {"req_id": "949d9ea0", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:24:50,555 - server - INFO - {"req_id": "e820ecd7", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:24:51,776 - server - INFO - {"req_id": "0bdcd629", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:24:57,290 - server - INFO - {"req_id": "2c309388", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:d0f1:c5d2:8373:8500"}
+INFO:     2804:7c78:5f:c200:d0f1:c5d2:8373:8500:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 00:24:57,344 - server - INFO - {"req_id": "8c0aaf15", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 2, "ip": "2804:7c78:5f:c200:d0f1:c5d2:8373:8500"}
+INFO:     2804:7c78:5f:c200:d0f1:c5d2:8373:8500:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 00:24:57,553 - server - INFO - {"req_id": "38cd594f", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:24:58,828 - server - INFO - {"req_id": "bc4418f5", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:25:04,555 - server - INFO - {"req_id": "9f651a4d", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:25:05,308 - server - INFO - {"req_id": "997cc6da", "method": "GET", "path": "/api/auth/me", "status": 401, "ms": 0, "ip": "179.0.58.217"}
+INFO:     179.0.58.217:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+2026-03-05 00:25:05,771 - server - INFO - {"req_id": "1b0bdfb1", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:25:11,556 - server - INFO - {"req_id": "8936ae62", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:25:12,807 - server - INFO - {"req_id": "abc0d47c", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 5, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:25:18,555 - server - INFO - {"req_id": "991a5901", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:25:19,766 - server - INFO - {"req_id": "be89cc59", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:25:25,556 - server - INFO - {"req_id": "7f8d6c45", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:25:26,892 - server - INFO - {"req_id": "47c7d587", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:25:32,557 - server - INFO - {"req_id": "2a9ba7d3", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 5, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:25:33,770 - server - INFO - {"req_id": "e7f45d09", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:25:39,554 - server - INFO - {"req_id": "c6b21e95", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 2, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:25:40,768 - server - INFO - {"req_id": "303d8c0e", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:25:46,554 - server - INFO - {"req_id": "f6ea6ecb", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:25:47,766 - server - INFO - {"req_id": "593c30f2", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:25:53,557 - server - INFO - {"req_id": "a35abff4", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 5, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:25:54,802 - server - INFO - {"req_id": "c5782f83", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:25:57,283 - server - INFO - {"req_id": "9bb41b50", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:d0f1:c5d2:8373:8500"}
+INFO:     2804:7c78:5f:c200:d0f1:c5d2:8373:8500:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 00:25:57,331 - server - INFO - {"req_id": "76d668fe", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:d0f1:c5d2:8373:8500"}
+INFO:     2804:7c78:5f:c200:d0f1:c5d2:8373:8500:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 00:26:00,555 - server - INFO - {"req_id": "2d83c3fd", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:26:01,770 - server - INFO - {"req_id": "89776586", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:26:07,559 - server - INFO - {"req_id": "780e3821", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 5, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:26:08,771 - server - INFO - {"req_id": "53481b2a", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:26:14,557 - server - INFO - {"req_id": "749087ce", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:26:15,767 - server - INFO - {"req_id": "d8562983", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:26:21,558 - server - INFO - {"req_id": "6ad35252", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:26:22,771 - server - INFO - {"req_id": "f403752c", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:26:28,564 - server - INFO - {"req_id": "0dc31d71", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 5, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:26:29,771 - server - INFO - {"req_id": "1719072f", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 6, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:26:35,564 - server - INFO - {"req_id": "20027a73", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 6, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:26:36,768 - server - INFO - {"req_id": "ead74043", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:26:42,556 - server - INFO - {"req_id": "9a7e929e", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:26:43,763 - server - INFO - {"req_id": "faf962a4", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:26:49,558 - server - INFO - {"req_id": "1d9e0af3", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:26:50,768 - server - INFO - {"req_id": "42cb68c3", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:26:56,558 - server - INFO - {"req_id": "7979f5b9", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:26:57,284 - server - INFO - {"req_id": "a8ad6480", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:d0f1:c5d2:8373:8500"}
+INFO:     2804:7c78:5f:c200:d0f1:c5d2:8373:8500:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 00:26:57,331 - server - INFO - {"req_id": "b772e972", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:d0f1:c5d2:8373:8500"}
+INFO:     2804:7c78:5f:c200:d0f1:c5d2:8373:8500:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 00:26:57,765 - server - INFO - {"req_id": "3193e62a", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:27:03,568 - server - INFO - {"req_id": "100bd85d", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:27:04,764 - server - INFO - {"req_id": "cc7dc0a7", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:27:10,558 - server - INFO - {"req_id": "29c59328", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:27:11,772 - server - INFO - {"req_id": "2eab5e88", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 5, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:27:17,558 - server - INFO - {"req_id": "29708218", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:27:18,783 - server - INFO - {"req_id": "6f87a78f", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:27:24,561 - server - INFO - {"req_id": "f8ad6508", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 5, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:27:25,827 - server - INFO - {"req_id": "b62c0436", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:27:31,560 - server - INFO - {"req_id": "1ff41513", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:27:32,772 - server - INFO - {"req_id": "03f9b60e", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:27:38,561 - server - INFO - {"req_id": "e531578e", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:27:39,861 - server - INFO - {"req_id": "16076d1d", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:27:45,561 - server - INFO - {"req_id": "ce5258c7", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:27:46,774 - server - INFO - {"req_id": "baeee4e5", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:27:52,563 - server - INFO - {"req_id": "1640819b", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:27:53,889 - server - INFO - {"req_id": "f505fa02", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:27:57,301 - server - INFO - {"req_id": "458ab11a", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 5, "ip": "2804:7c78:5f:c200:d0f1:c5d2:8373:8500"}
+INFO:     2804:7c78:5f:c200:d0f1:c5d2:8373:8500:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 00:27:57,353 - server - INFO - {"req_id": "9cf708e5", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:d0f1:c5d2:8373:8500"}
+INFO:     2804:7c78:5f:c200:d0f1:c5d2:8373:8500:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 00:27:59,562 - server - INFO - {"req_id": "c13ff9ca", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:28:00,915 - server - INFO - {"req_id": "fe5c9a23", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:28:06,565 - server - INFO - {"req_id": "abf30966", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 5, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:28:07,826 - server - INFO - {"req_id": "441de465", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:28:13,560 - server - INFO - {"req_id": "7afd59d8", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:28:14,769 - server - INFO - {"req_id": "6cbb5345", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:28:20,561 - server - INFO - {"req_id": "b99fb5f5", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:28:21,767 - server - INFO - {"req_id": "065a44a0", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:28:27,577 - server - INFO - {"req_id": "107204db", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:28:28,770 - server - INFO - {"req_id": "d4b8e3b2", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9"}
+INFO:     2804:7c78:5f:c200:29bc:1d47:e1a0:2ca9:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:28:34,562 - server - INFO - {"req_id": "b46ca73a", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:28:41,565 - server - INFO - {"req_id": "ac47d79e", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:28:48,563 - server - INFO - {"req_id": "1131adda", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 5, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:28:55,560 - server - INFO - {"req_id": "1115ff15", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:d0f1:c5d2:8373:8500:0 - "OPTIONS /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:d0f1:c5d2:8373:8500:0 - "OPTIONS /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 00:28:57,399 - server - INFO - {"req_id": "c00439d2", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:d0f1:c5d2:8373:8500"}
+INFO:     2804:7c78:5f:c200:d0f1:c5d2:8373:8500:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 00:28:57,448 - server - INFO - {"req_id": "d1bea9f8", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 2, "ip": "2804:7c78:5f:c200:d0f1:c5d2:8373:8500"}
+INFO:     2804:7c78:5f:c200:d0f1:c5d2:8373:8500:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 00:29:02,562 - server - INFO - {"req_id": "ab11fb54", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:29:09,561 - server - INFO - {"req_id": "99a2c049", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:29:16,562 - server - INFO - {"req_id": "c9b4a85c", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:29:23,564 - server - INFO - {"req_id": "107ef9f4", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:29:30,562 - server - INFO - {"req_id": "fc9cf765", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:29:37,564 - server - INFO - {"req_id": "9a653665", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 5, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:29:44,561 - server - INFO - {"req_id": "cbc2e8e4", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     216.247.89.16:0 - "OPTIONS /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 00:29:50,522 - server - INFO - {"req_id": "5ea18da3", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "216.247.89.16"}
+INFO:     216.247.89.16:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 00:29:51,564 - server - INFO - {"req_id": "1360eadf", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:29:54,705 - server - INFO - {"req_id": "e0764c2e", "method": "GET", "path": "/api/auth/me", "status": 200, "ms": 2, "ip": "216.247.89.16"}
+INFO:     216.247.89.16:0 - "GET /api/auth/me HTTP/1.1" 200 OK
+INFO:     216.247.89.16:0 - "OPTIONS /api/analytics/event HTTP/1.1" 200 OK
+2026-03-05 00:29:55,177 - server - INFO - {"req_id": "96f7307b", "method": "POST", "path": "/api/analytics/event", "status": 404, "ms": 0, "ip": "216.247.89.16"}
+INFO:     216.247.89.16:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
+2026-03-05 00:29:55,190 - server - INFO - {"req_id": "a56ebcd8", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 2, "ip": "216.247.89.16"}
+INFO:     216.247.89.16:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     216.247.89.16:0 - "OPTIONS /api/discover?mode=intimacy&limit=40&min_score=0&show_celebrities=false&lang=en HTTP/1.1" 200 OK
+INFO:     216.247.89.16:0 - "OPTIONS /api/profile/me HTTP/1.1" 200 OK
+2026-03-05 00:29:55,655 - server - INFO - {"req_id": "94d5694c", "method": "GET", "path": "/api/profile/me", "status": 200, "ms": 18, "ip": "216.247.89.16"}
+INFO:     216.247.89.16:0 - "GET /api/profile/me HTTP/1.1" 200 OK
+2026-03-05 00:29:55,671 - server - INFO - {"req_id": "13e73c64", "method": "GET", "path": "/api/discover", "status": 200, "ms": 35, "ip": "216.247.89.16"}
+INFO:     216.247.89.16:0 - "GET /api/discover?mode=intimacy&limit=40&min_score=0&show_celebrities=false&lang=en HTTP/1.1" 200 OK
+2026-03-05 00:29:57,287 - server - INFO - {"req_id": "7ad5e748", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:d0f1:c5d2:8373:8500"}
+INFO:     2804:7c78:5f:c200:d0f1:c5d2:8373:8500:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 00:29:57,342 - server - INFO - {"req_id": "004fbfc4", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 5, "ip": "2804:7c78:5f:c200:d0f1:c5d2:8373:8500"}
+INFO:     2804:7c78:5f:c200:d0f1:c5d2:8373:8500:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 00:29:58,565 - server - INFO - {"req_id": "b55f3e99", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:30:02,449 - server - INFO - {"req_id": "49bf6b65", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 5, "ip": "216.247.89.16"}
+INFO:     216.247.89.16:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 00:30:02,453 - server - INFO - {"req_id": "64c6f5f2", "method": "GET", "path": "/api/profile/me", "status": 200, "ms": 5, "ip": "216.247.89.16"}
+INFO:     216.247.89.16:0 - "GET /api/profile/me HTTP/1.1" 200 OK
+INFO:     216.247.89.16:0 - "OPTIONS /api/profile/reading HTTP/1.1" 200 OK
+INFO:     216.247.89.16:0 - "OPTIONS /api/discover?mode=intimacy&limit=6&show_celebrities=false HTTP/1.1" 200 OK
+INFO:     216.247.89.16:0 - "OPTIONS /api/profile/chart HTTP/1.1" 200 OK
+2026-03-05 00:30:02,479 - server - INFO - {"req_id": "62a06246", "method": "POST", "path": "/api/analytics/event", "status": 404, "ms": 0, "ip": "216.247.89.16"}
+INFO:     216.247.89.16:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
+2026-03-05 00:30:02,923 - server - INFO - {"req_id": "c5a66d25", "method": "GET", "path": "/api/discover", "status": 200, "ms": 17, "ip": "216.247.89.16"}
+INFO:     216.247.89.16:0 - "GET /api/discover?mode=intimacy&limit=6&show_celebrities=false HTTP/1.1" 200 OK
+2026-03-05 00:30:02,927 - server - INFO - {"req_id": "cd31a2f9", "method": "GET", "path": "/api/profile/reading", "status": 200, "ms": 3, "ip": "216.247.89.16"}
+INFO:     216.247.89.16:0 - "GET /api/profile/reading HTTP/1.1" 200 OK
+2026-03-05 00:30:02,936 - server - INFO - {"req_id": "0e3fabf1", "method": "GET", "path": "/api/profile/chart", "status": 404, "ms": 0, "ip": "216.247.89.16"}
+INFO:     216.247.89.16:0 - "GET /api/profile/chart HTTP/1.1" 404 Not Found
+INFO:     216.247.89.16:0 - "OPTIONS /api/profile/jyotish HTTP/1.1" 200 OK
+INFO:     216.247.89.16:0 - "OPTIONS /api/profile/modes HTTP/1.1" 200 OK
+2026-03-05 00:30:03,848 - server - INFO - {"req_id": "883a254f", "method": "GET", "path": "/api/profile/jyotish", "status": 404, "ms": 0, "ip": "216.247.89.16"}
+INFO:     216.247.89.16:0 - "GET /api/profile/jyotish HTTP/1.1" 404 Not Found
+2026-03-05 00:30:03,919 - server - INFO - {"req_id": "77568b91", "method": "GET", "path": "/api/profile/modes", "status": 200, "ms": 13, "ip": "216.247.89.16"}
+INFO:     216.247.89.16:0 - "GET /api/profile/modes HTTP/1.1" 200 OK
+2026-03-05 00:30:05,563 - server - INFO - {"req_id": "804e8224", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:30:05,606 - server - INFO - {"req_id": "8c1c5806", "method": "GET", "path": "/api/auth/me", "status": 401, "ms": 0, "ip": "179.0.58.217"}
+INFO:     179.0.58.217:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+2026-03-05 00:30:12,633 - server - INFO - {"req_id": "9490dff9", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+INFO:     216.247.89.16:0 - "OPTIONS /api/decks HTTP/1.1" 200 OK
+2026-03-05 00:30:13,481 - server - INFO - {"req_id": "3ec566bd", "method": "POST", "path": "/api/analytics/event", "status": 404, "ms": 0, "ip": "216.247.89.16"}
+INFO:     216.247.89.16:0 - "POST /api/analytics/event HTTP/1.1" 404 Not Found
+2026-03-05 00:30:13,938 - server - INFO - {"req_id": "95af0c4e", "method": "GET", "path": "/api/decks", "status": 200, "ms": 2, "ip": "216.247.89.16"}
+INFO:     216.247.89.16:0 - "GET /api/decks HTTP/1.1" 200 OK
+2026-03-05 00:30:14,401 - server - INFO - {"req_id": "accc96f2", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "216.247.89.16"}
+INFO:     216.247.89.16:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     216.247.89.16:0 - "OPTIONS /api/decks/deck_1d70c5203dde/physics?lens=intimacy HTTP/1.1" 200 OK
+INFO:     216.247.89.16:0 - "OPTIONS /api/decks/deck_1d70c5203dde HTTP/1.1" 200 OK
+2026-03-05 00:30:14,864 - server - INFO - {"req_id": "8a903a3f", "method": "GET", "path": "/api/decks/deck_1d70c5203dde", "status": 200, "ms": 7, "ip": "216.247.89.16"}
+INFO:     216.247.89.16:0 - "GET /api/decks/deck_1d70c5203dde HTTP/1.1" 200 OK
+2026-03-05 00:30:14,866 - server - INFO - {"req_id": "ecb7bb90", "method": "GET", "path": "/api/decks/deck_1d70c5203dde/physics", "status": 200, "ms": 9, "ip": "216.247.89.16"}
+INFO:     216.247.89.16:0 - "GET /api/decks/deck_1d70c5203dde/physics?lens=intimacy HTTP/1.1" 200 OK
+INFO:     216.247.89.16:0 - "OPTIONS /api/circles HTTP/1.1" 200 OK
+2026-03-05 00:30:15,786 - server - INFO - {"req_id": "596e27c5", "method": "GET", "path": "/api/circles", "status": 200, "ms": 5, "ip": "216.247.89.16"}
+INFO:     216.247.89.16:0 - "GET /api/circles HTTP/1.1" 200 OK
+2026-03-05 00:30:19,564 - server - INFO - {"req_id": "d574d155", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:30:26,565 - server - INFO - {"req_id": "c4fb8d1e", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:30:33,566 - server - INFO - {"req_id": "b0cdd2c8", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 5, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:30:40,563 - server - INFO - {"req_id": "3db33367", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:30:45,331 - server - INFO - {"req_id": "638b8c13", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 4, "ip": "216.247.89.16"}
+INFO:     216.247.89.16:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 00:30:47,564 - server - INFO - {"req_id": "a49c38fb", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:30:54,566 - server - INFO - {"req_id": "094bfa90", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:30:57,285 - server - INFO - {"req_id": "d826d311", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:d0f1:c5d2:8373:8500"}
+INFO:     2804:7c78:5f:c200:d0f1:c5d2:8373:8500:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 00:30:57,335 - server - INFO - {"req_id": "7ca9be56", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 2, "ip": "2804:7c78:5f:c200:d0f1:c5d2:8373:8500"}
+INFO:     2804:7c78:5f:c200:d0f1:c5d2:8373:8500:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 00:31:01,567 - server - INFO - {"req_id": "ad16e255", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:31:08,565 - server - INFO - {"req_id": "be77b8a5", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:31:15,394 - server - INFO - {"req_id": "49ea25b6", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 5, "ip": "216.247.89.16"}
+INFO:     216.247.89.16:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 00:31:15,564 - server - INFO - {"req_id": "f489f8f0", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:31:22,569 - server - INFO - {"req_id": "62b0ed3b", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:31:29,566 - server - INFO - {"req_id": "569fb436", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:31:36,567 - server - INFO - {"req_id": "beefea5d", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 5, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:31:43,566 - server - INFO - {"req_id": "0a6c2b4b", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:31:46,046 - server - INFO - {"req_id": "97451e80", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 4, "ip": "216.247.89.16"}
+INFO:     216.247.89.16:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 00:31:50,567 - server - INFO - {"req_id": "fe605b64", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:31:57,282 - server - INFO - {"req_id": "1aa5c068", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:d0f1:c5d2:8373:8500"}
+INFO:     2804:7c78:5f:c200:d0f1:c5d2:8373:8500:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 00:31:57,337 - server - INFO - {"req_id": "072beec5", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:d0f1:c5d2:8373:8500"}
+INFO:     2804:7c78:5f:c200:d0f1:c5d2:8373:8500:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 00:31:57,572 - server - INFO - {"req_id": "814ac22f", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:32:04,566 - server - INFO - {"req_id": "844a9bae", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:32:11,565 - server - INFO - {"req_id": "5d86a63a", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 3, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:32:15,371 - server - INFO - {"req_id": "ec8ba344", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "216.247.89.16"}
+INFO:     216.247.89.16:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 00:32:18,566 - server - INFO - {"req_id": "be76aeb1", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 4, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
+2026-03-05 00:32:25,569 - server - INFO - {"req_id": "031ee3de", "method": "GET", "path": "/api/celebrity-pair", "status": 200, "ms": 5, "ip": "86.127.77.131"}
+INFO:     86.127.77.131:0 - "GET /api/celebrity-pair HTTP/1.1" 200 OK
