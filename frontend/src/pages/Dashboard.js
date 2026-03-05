@@ -1094,17 +1094,24 @@ export default function Dashboard() {
                 const isTop = f.score === maxForce;
                 const tldr = PLANET_TLDR[f.planet];
                 return (
-                  <div key={f.planet} className="flex-1 flex flex-col items-center gap-2 group cursor-default relative">
-                    {/* Hover tooltip */}
-                    <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 w-48 p-3 rounded-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-10 pointer-events-none"
-                      style={{ backgroundColor: dark ? '#1A1A1A' : '#FFFFFF', boxShadow: '0 4px 20px rgba(0,0,0,0.15)' }}>
-                      <p className="text-xs font-semibold mb-1" style={{ color: f.color }}>{f.planet}</p>
-                      <p className="text-[11px] leading-relaxed" style={{ color: th.t2 }}>{tldr}</p>
-                      <div className="mt-2 pt-2 border-t text-[10px] font-mono" style={{ borderColor: th.bd, color: th.t3 }}>
-                        Score: {Math.round(f.score)}/100
-                      </div>
-                    </div>
+                  <div key={f.planet} className="flex-1 flex flex-col items-center gap-2 group cursor-default" title={`${f.label}: ${Math.round(f.score)}`}>
                     <div className="relative flex-1 flex items-end w-full">
+                      {/* Hover tooltip - positioned above bar */}
+                      <div className="absolute bottom-[calc(100%+8px)] left-1/2 -translate-x-1/2 w-44 p-3 rounded-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50"
+                        style={{ 
+                          backgroundColor: dark ? '#242424' : '#FFFFFF', 
+                          boxShadow: dark ? '0 4px 20px rgba(0,0,0,0.4)' : '0 4px 20px rgba(0,0,0,0.15)',
+                          border: dark ? '1px solid rgba(255,255,255,0.1)' : '1px solid rgba(0,0,0,0.05)'
+                        }}>
+                        <p className="text-xs font-semibold mb-1" style={{ color: f.color }}>{f.planet}</p>
+                        <p className="text-[11px] leading-relaxed" style={{ color: th.t2 }}>{tldr}</p>
+                        <div className="mt-2 pt-2 border-t text-[10px] font-mono" style={{ borderColor: th.bd, color: th.t3 }}>
+                          Score: {Math.round(f.score)}/100
+                        </div>
+                        {/* Arrow */}
+                        <div className="absolute top-full left-1/2 -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent"
+                          style={{ borderTopColor: dark ? '#242424' : '#FFFFFF' }} />
+                      </div>
                       <div className="w-full rounded-t-sm transition-all duration-700 group-hover:opacity-80"
                         style={{ height: h, backgroundColor: f.color, opacity: f.score > 0 ? 1 : 0,
                           boxShadow: isTop ? `0 0 12px ${f.color}60` : 'none' }} />
