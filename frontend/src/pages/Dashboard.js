@@ -728,6 +728,20 @@ const PLANET_LABELS = {
   Saturn: 'Structure & Discipline', Rahu: 'Intensity & Obsession',
   Ketu: 'Detachment & Release',
 };
+
+// TLDR Planet Personalities for hover tooltips
+const PLANET_TLDR = {
+  Sun: 'The Leader — Core identity, confidence, vitality. Drives ego and purpose.',
+  Moon: 'The Feeler — Emotions, instincts, nurturing. Governs reactions and needs.',
+  Mars: 'The Warrior — Action, drive, aggression. Fuels ambition and desire.',
+  Mercury: 'The Thinker — Communication, logic, learning. Rules mind and speech.',
+  Jupiter: 'The Sage — Wisdom, growth, luck. Expands horizons and beliefs.',
+  Venus: 'The Lover — Beauty, harmony, relationships. Attracts and connects.',
+  Saturn: 'The Architect — Structure, discipline, limits. Builds through patience.',
+  Rahu: 'The Obsessor — Intensity, craving, disruption. Obsesses and transforms.',
+  Ketu: 'The Mystic — Detachment, spirituality, release. Liberates from attachment.',
+};
+
 const PLANETS = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn', 'Rahu', 'Ketu'];
 
 // ── Intelligence layer (fix: outline-none on focus) ──────────────────────────
@@ -1078,11 +1092,20 @@ export default function Dashboard() {
               {sortedForces.map(f => {
                 const h = Math.max((f.score / 100) * 160, f.score > 0 ? 6 : 0);
                 const isTop = f.score === maxForce;
+                const tldr = PLANET_TLDR[f.planet];
                 return (
-                  <div key={f.planet} className="flex-1 flex flex-col items-center gap-2 group cursor-default"
-                    title={`${f.label}: ${Math.round(f.score)}`}>
+                  <div key={f.planet} className="flex-1 flex flex-col items-center gap-2 group cursor-default relative">
+                    {/* Hover tooltip */}
+                    <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 w-48 p-3 rounded-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-10 pointer-events-none"
+                      style={{ backgroundColor: dark ? '#1A1A1A' : '#FFFFFF', boxShadow: '0 4px 20px rgba(0,0,0,0.15)' }}>
+                      <p className="text-xs font-semibold mb-1" style={{ color: f.color }}>{f.planet}</p>
+                      <p className="text-[11px] leading-relaxed" style={{ color: th.t2 }}>{tldr}</p>
+                      <div className="mt-2 pt-2 border-t text-[10px] font-mono" style={{ borderColor: th.bd, color: th.t3 }}>
+                        Score: {Math.round(f.score)}/100
+                      </div>
+                    </div>
                     <div className="relative flex-1 flex items-end w-full">
-                      <div className="w-full rounded-t-sm transition-all duration-700"
+                      <div className="w-full rounded-t-sm transition-all duration-700 group-hover:opacity-80"
                         style={{ height: h, backgroundColor: f.color, opacity: f.score > 0 ? 1 : 0,
                           boxShadow: isTop ? `0 0 12px ${f.color}60` : 'none' }} />
                       {isTop && (
@@ -1090,7 +1113,7 @@ export default function Dashboard() {
                           style={{ color: f.color }}>{Math.round(f.score)}</div>
                       )}
                     </div>
-                    <p className="text-xs md:text-xs font-mono uppercase text-center leading-tight transition-colors"
+                    <p className="text-xs md:text-xs font-mono uppercase text-center leading-tight transition-colors group-hover:opacity-100"
                       style={{ color: isTop ? f.color : th.t3 }}>{f.planet}</p>
                   </div>
                 );
