@@ -283,10 +283,38 @@ def compute_chart(birth_date, birth_time, timezone_str, latitude, longitude):
 
 # ─── PLANETARY FORCE ENGINE ───
 
-def compute_planetary_forces(chart):
+# ─── PLANETARY FORCE ENGINE VERSION CONSTANTS ───
+PLANET_FORCE_MATH_VERSION = "1.0.0"
+
+# ─── V2 SPECIFICATION TABLES ───
+# Dignity Score Table (from spec)
+DIGNITY_SCORES_V2 = {
+    "exalted": 100,
+    "moolatrikona": 90,
+    "own": 85,
+    "friendly": 70,
+    "neutral": 55,
+    "enemy": 40,
+    "debilitated": 20
+}
+
+# House Strength Table (from spec)
+HOUSE_SCORES_V2 = {
+    1: 90, 4: 90, 7: 90, 10: 90,   # Kendra
+    5: 80, 9: 80,                  # Trikona
+    2: 70, 11: 70,                 # Upachaya
+    3: 60, 6: 60,                  # Growth/challenge
+    8: 40, 12: 40                  # Dusthana
+}
+
+# Benefic planets (for aspect scoring)
+BENEFIC_PLANETS = ["Jupiter", "Venus", "Mercury", "Moon"]
+MALEFIC_PLANETS = ["Saturn", "Mars", "Rahu", "Ketu", "Sun"]
+
+
+def compute_planetary_forces_v1(chart):
     """
-    Convert chart geometry into normalized planetary force values (0-100).
-    Implements Math Spec Sections 3-5.
+    V1: Original multiplicative formula (preserved for compatibility).
     """
     d1 = chart["D1"]
     d9 = chart["D9"]
@@ -337,9 +365,6 @@ def compute_planetary_forces(chart):
                         contribution = asp_strength * pre_aspect[planet_j] * 0.15
                         aspect_aggregates[planet_i] += contribution
 
-    # Cap at 5 strongest incoming aspects per planet
-    # (simplified: we just cap the total, not track individual)
-
     # Step 3: D1 raw strength + combustion
     forces = {}
     sun_lon = d1["Sun"]["longitude"]
@@ -363,13 +388,120 @@ def compute_planetary_forces(chart):
         # Normalize to 0-100
         normalized = 100.0 * (final_strength - MIN_THEORETICAL) / (MAX_THEORETICAL - MIN_THEORETICAL)
         normalized = max(0.0, min(100.0, normalized))
-        # Round to nearest integer for display, keep float internally
         forces[planet] = round(normalized, 2)
 
     return {
         "forces": forces,
         "chart_math_version": CHART_MATH_VERSION
     }
+
+
+def compute_planetary_forces_v2(chart):
+    """
+    V2: Additive planetary strength formula (Spec 1.0.0).
+
+    planet_strength =
+        0.50 * dignity_score
+        + 0.25 * house_score
+        + 0.15 * aspect_score
+        + 0.10 * role_score
+
+    All multiplicative formulas are prohibited.
+    Each planet scored independently.
+    """
+    d1 = chart["D1"]
+    lagna_sign = chart["lagna_sign"]
+
+    # Pre-compute lagna lord and trikona lords for role scoring
+    lagna_sign_ruler = SIGN_RULERS[lagna_sign]
+    trikona_signs = [(lagna_sign + 4) % 12, (lagna_sign + 8) % 12]  # 5th and 9th from lagna
+    trikona_lords = [SIGN_RULERS[s] for s in trikona_signs]
+
+    forces = {}
+
+    for planet in PLANETS:
+        pd = d1[planet]
+
+        # 1. DIGNITY SCORE (50% weight)
+        dignity = pd["dignity"]
+        dignity_score = DIGNITY_SCORES_V2.get(dignity, 55)
+
+        # 2. HOUSE SCORE (25% weight)
+        house = pd["house"]
+        house_score = HOUSE_SCORES_V2.get(house, 60)
+
+        # 3. ASPECT SCORE (15% weight)
+        # Count benefic and malefic aspects to this planet
+        aspect_modifier = 0
+        for planet_j in PLANETS:
+            if planet_j == planet:
+                continue
+            lon_j = d1[planet_j]["longitude"]
+            lon_i = pd["longitude"]
+            sign_j = d1[planet_j]["sign"]
+
+            for asp_offset in SPECIAL_ASPECTS.get(planet_j, [7]):
+                target_sign = (sign_j + asp_offset - 1) % 12
+                if pd["sign"] == target_sign:
+                    exact_angle = asp_offset * 30.0
+                    actual_sep = _angular_distance(lon_j, lon_i)
+                    orb = ASPECT_ORBS[planet_j]
+                    asp_strength = max(0.0, 1.0 - abs(actual_sep - exact_angle) / orb)
+                    if asp_strength > 0:
+                        if planet_j in BENEFIC_PLANETS:
+                            aspect_modifier += 10 * asp_strength
+                        elif planet_j in MALEFIC_PLANETS:
+                            aspect_modifier -= 10 * asp_strength
+
+        # Clamp aspect score to reasonable range
+        aspect_score = 50 + max(-50, min(50, aspect_modifier))
+
+        # 4. ROLE SCORE (10% weight)
+        role_score = 50  # Base role score
+
+        # Lagna lord bonus
+        if planet == lagna_sign_ruler:
+            role_score += 15
+
+        # Trikona lord bonus
+        if planet in trikona_lords:
+            role_score += 10
+
+        # Yoga karaka check (planet ruling both kendra and trikona)
+        ruled_signs = OWN_SIGNS.get(planet, [])
+        has_kendra = any(((rs - lagna_sign) % 12) + 1 in KENDRA_HOUSES for rs in ruled_signs)
+        has_trikona = any(((rs - lagna_sign) % 12) + 1 in TRINE_HOUSES for rs in ruled_signs)
+        if has_kendra and has_trikona:
+            role_score += 10
+
+        role_score = min(100, role_score)
+
+        # FINAL CALCULATION (additive only, per spec)
+        planet_strength = (
+            0.50 * dignity_score +
+            0.25 * house_score +
+            0.15 * aspect_score +
+            0.10 * role_score
+        )
+
+        # Clamp and round per spec
+        planet_strength = max(0, min(100, planet_strength))
+        forces[planet] = round(planet_strength, 2)
+
+    return {
+        "forces": forces,
+        "chart_math_version": PLANET_FORCE_MATH_VERSION
+    }
+
+
+def compute_planetary_forces(chart, version="v2"):
+    """
+    Compute planetary forces. Default is v2 (Spec 1.0.0).
+    Use version="v1" for backward compatibility.
+    """
+    if version == "v1":
+        return compute_planetary_forces_v1(chart)
+    return compute_planetary_forces_v2(chart)
 
 
 # ─── PILLAR COMPUTATION ───
