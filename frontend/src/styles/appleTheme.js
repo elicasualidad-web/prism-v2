@@ -193,21 +193,55 @@ export const appleClasses = {
   divider: 'h-px bg-gradient-to-r from-transparent via-gray-200 to-transparent',
 };
 
-// Dark mode variant
+// Dark mode variant - softer, eye-friendly
 export const appleThemeDark = {
   ...appleTheme,
   colors: {
     ...appleTheme.colors,
-    background: '#000000',
-    surface: '#1C1C1E',
-    surfaceSecondary: '#2C2C2E',
+    // Warm, muted dark background (not pure black)
+    background: '#1A1A1A',        // Soft dark gray instead of pure black
+    surface: '#242424',            // Warm charcoal cards
+    surfaceSecondary: '#2D2D2D',   // Slightly lighter for contrast
+    surfaceElevated: '#323232',    // For elevated elements
+    
+    // Muted text colors - less harsh contrast
     text: {
-      primary: '#FFFFFF',
-      secondary: '#8E8E93',
-      tertiary: '#636366',
-      inverse: '#1D1D1F',
+      primary: '#E8E8E8',          // Soft white, not pure white
+      secondary: '#A0A0A0',        // Warm gray
+      tertiary: '#6B6B6B',         // Muted for less important text
+      inverse: '#1A1A1A',          // For light backgrounds
+      disabled: '#4A4A4A',         // Very muted for disabled states
     },
-    border: '#38383A',
-    divider: '#2C2C2E',
+    
+    // Softer borders and dividers
+    border: '#3A3A3A',             // Subtle borders
+    divider: '#2A2A2A',            // Very subtle dividers
+    
+    // Reduced saturation accent colors
+    accent: {
+      blue: '#5B8DEF',             // Softer blue (less saturated)
+      indigo: '#7B7BD4',           // Muted purple
+      teal: '#6BC4D6',             // Soft teal
+      mint: '#5DD4C8',             // Gentle mint
+    },
+    
+    // Semantic colors - softer
+    success: '#6BCB77',            // Soft green
+    warning: '#FFB366',            // Warm orange (less harsh)
+    error: '#FF7B7B',              // Soft red (not bright)
+  },
+  
+  // Dark mode specific shadows - softer glow instead of harsh shadows
+  shadows: {
+    sm: '0 1px 2px rgba(0,0,0,0.2)',
+    md: '0 4px 12px rgba(0,0,0,0.3)',
+    lg: '0 8px 24px rgba(0,0,0,0.4)',
+    xl: '0 16px 48px rgba(0,0,0,0.5)',
+    
+    // Soft inner glow for dark mode
+    glass: 'inset 0 1px 0 0 rgba(255,255,255,0.05), 0 8px 32px rgba(0,0,0,0.3)',
+    
+    // Soft glow for interactive elements
+    glow: '0 0 20px rgba(91,141,239,0.15)',
   },
 };

@@ -56,13 +56,13 @@ export default function AppleNavigation() {
   return (
     <>
       {/* Desktop Sidebar */}
-      <aside className={`hidden lg:flex flex-col fixed left-0 top-0 h-full w-[280px] z-50 ${dark ? 'bg-black border-r border-white/10' : 'bg-[#F5F5F7] border-r border-gray-200/50'}`}>
+      <aside className={`hidden lg:flex flex-col fixed left-0 top-0 h-full w-[280px] z-50 ${dark ? 'bg-[#1A1A1A] border-r border-white/5' : 'bg-[#F5F5F7] border-r border-gray-200/50'}`}>
         {/* Logo */}
         <div className="p-8 pb-6">
-          <h1 className={`text-2xl font-semibold tracking-tight ${dark ? 'text-white' : 'text-[#1D1D1F]'}`}>
+          <h1 className={`text-2xl font-semibold tracking-tight ${dark ? 'text-[#E8E8E8]' : 'text-[#1D1D1F]'}`}>
             Prism
           </h1>
-          <p className={`text-sm mt-1 ${dark ? 'text-gray-400' : 'text-[#6E6E73]'}`}>
+          <p className={`text-sm mt-1 ${dark ? 'text-[#6B6B6B]' : 'text-[#6E6E73]'}`}>
             Relational Intelligence
           </p>
         </div>
@@ -79,10 +79,10 @@ export default function AppleNavigation() {
                 className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-[15px] font-medium transition-all duration-200 ${
                   active
                     ? dark 
-                      ? 'bg-white/10 text-white' 
+                      ? 'bg-[#2D2D2D] text-[#E8E8E8]' 
                       : 'bg-white text-[#1D1D1F] shadow-sm'
                     : dark
-                      ? 'text-gray-400 hover:text-white hover:bg-white/5'
+                      ? 'text-[#6B6B6B] hover:text-[#A0A0A0] hover:bg-[#242424]'
                       : 'text-[#6E6E73] hover:text-[#1D1D1F] hover:bg-white/50'
                 }`}
               >
@@ -101,14 +101,14 @@ export default function AppleNavigation() {
               onClick={() => setShowNotifs(!showNotifs)}
               className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-[15px] font-medium transition-all duration-200 ${
                 dark
-                  ? 'text-gray-400 hover:text-white hover:bg-white/5'
+                  ? 'text-[#6B6B6B] hover:text-[#A0A0A0] hover:bg-[#242424]'
                   : 'text-[#6E6E73] hover:text-[#1D1D1F] hover:bg-white/50'
               }`}
             >
               <div className="relative">
                 <Bell className="w-5 h-5" strokeWidth={1.5} />
                 {unread > 0 && (
-                  <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#FF3B30] text-white text-[10px] font-semibold rounded-full flex items-center justify-center">
+                  <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#FF7B7B] text-white text-[10px] font-semibold rounded-full flex items-center justify-center">
                     {unread > 9 ? '9+' : unread}
                   </span>
                 )}
@@ -118,9 +118,9 @@ export default function AppleNavigation() {
 
             {/* Notification Panel */}
             {showNotifs && (
-              <div className={`absolute bottom-full left-0 mb-2 w-[320px] rounded-2xl shadow-2xl overflow-hidden ${dark ? 'bg-[#1C1C1E] border border-white/10' : 'bg-white border border-gray-100'}`}>
-                <div className={`flex items-center justify-between px-4 py-3 border-b ${dark ? 'border-white/10' : 'border-gray-100'}`}>
-                  <span className={`text-sm font-semibold ${dark ? 'text-white' : 'text-[#1D1D1F]'}`}>Notifications</span>
+              <div className={`absolute bottom-full left-0 mb-2 w-[320px] rounded-2xl shadow-2xl overflow-hidden ${dark ? 'bg-[#242424] border border-white/5' : 'bg-white border border-gray-100'}`}>
+                <div className={`flex items-center justify-between px-4 py-3 border-b ${dark ? 'border-white/5' : 'border-gray-100'}`}>
+                  <span className={`text-sm font-semibold ${dark ? 'text-[#E8E8E8]' : 'text-[#1D1D1F]'}`}>Notifications</span>
                   {unread > 0 && (
                     <button onClick={markAllRead} className="text-xs text-[#007AFF] hover:underline">
                       Mark all read
@@ -129,14 +129,14 @@ export default function AppleNavigation() {
                 </div>
                 <div className="max-h-[300px] overflow-y-auto">
                   {notifs.length === 0 ? (
-                    <div className={`px-4 py-8 text-center text-sm ${dark ? 'text-gray-500' : 'text-[#A1A1A6]'}`}>
+                    <div className={`px-4 py-8 text-center text-sm ${dark ? 'text-[#6B6B6B]' : 'text-[#A1A1A6]'}`}>
                       No notifications
                     </div>
                   ) : (
                     notifs.slice(0, 20).map(n => (
-                      <div key={n.notification_id} className={`px-4 py-3 border-b last:border-0 ${dark ? 'border-white/5 hover:bg-white/5' : 'border-gray-50 hover:bg-gray-50'} ${!n.read ? (dark ? 'bg-white/5' : 'bg-[#007AFF]/5') : ''}`}>
-                        <p className={`text-sm ${dark ? 'text-gray-200' : 'text-[#1D1D1F]'}`}>{n.message}</p>
-                        <p className={`text-xs mt-1 ${dark ? 'text-gray-500' : 'text-[#A1A1A6]'}`}>{new Date(n.created_at).toLocaleDateString()}</p>
+                      <div key={n.notification_id} className={`px-4 py-3 border-b last:border-0 ${dark ? 'border-white/5 hover:bg-[#2D2D2D]' : 'border-gray-50 hover:bg-gray-50'} ${!n.read ? (dark ? 'bg-[#2D2D2D]' : 'bg-[#007AFF]/5') : ''}`}>
+                        <p className={`text-sm ${dark ? 'text-[#A0A0A0]' : 'text-[#1D1D1F]'}`}>{n.message}</p>
+                        <p className={`text-xs mt-1 ${dark ? 'text-[#6B6B6B]' : 'text-[#A1A1A6]'}`}>{new Date(n.created_at).toLocaleDateString()}</p>
                       </div>
                     ))
                   )}
@@ -151,10 +151,10 @@ export default function AppleNavigation() {
             className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-[15px] font-medium transition-all duration-200 ${
               isActive('/settings')
                 ? dark 
-                  ? 'bg-white/10 text-white' 
+                  ? 'bg-[#2D2D2D] text-[#E8E8E8]' 
                   : 'bg-white text-[#1D1D1F] shadow-sm'
                 : dark
-                  ? 'text-gray-400 hover:text-white hover:bg-white/5'
+                  ? 'text-[#6B6B6B] hover:text-[#A0A0A0] hover:bg-[#242424]'
                   : 'text-[#6E6E73] hover:text-[#1D1D1F] hover:bg-white/50'
             }`}
           >
@@ -167,7 +167,7 @@ export default function AppleNavigation() {
             onClick={toggle}
             className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-[15px] font-medium transition-all duration-200 ${
               dark
-                ? 'text-gray-400 hover:text-white hover:bg-white/5'
+                ? 'text-[#6B6B6B] hover:text-[#A0A0A0] hover:bg-[#242424]'
                 : 'text-[#6E6E73] hover:text-[#1D1D1F] hover:bg-white/50'
             }`}
           >
@@ -178,7 +178,7 @@ export default function AppleNavigation() {
       </aside>
 
       {/* Mobile Bottom Nav */}
-      <nav className={`lg:hidden fixed bottom-0 left-0 right-0 z-50 px-6 py-4 ${dark ? 'bg-black/90 backdrop-blur-xl border-t border-white/10' : 'bg-white/90 backdrop-blur-xl border-t border-gray-200/50'}`}>
+      <nav className={`lg:hidden fixed bottom-0 left-0 right-0 z-50 px-6 py-4 ${dark ? 'bg-[#1A1A1A]/95 backdrop-blur-xl border-t border-white/5' : 'bg-white/90 backdrop-blur-xl border-t border-gray-200/50'}`}>
         <div className="flex items-center justify-around max-w-md mx-auto">
           {navItems.map(item => {
             const active = isActive(item.path);
@@ -194,7 +194,7 @@ export default function AppleNavigation() {
                 }`}
               >
                 <Icon className="w-6 h-6" strokeWidth={active ? 2 : 1.5} />
-                <span className="text-[11px] font-medium">{item.label}</span>
+                <span className={`text-[11px] font-medium ${active ? (dark ? 'text-[#E8E8E8]' : 'text-[#007AFF]') : (dark ? 'text-[#6B6B6B]' : 'text-[#A1A1A6]')}`}>{item.label}</span>
               </button>
             );
           })}
