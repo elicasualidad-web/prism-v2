@@ -7,6 +7,9 @@ import { useTheme } from '../contexts/ThemeContext';
 import Navigation from '../components/Navigation';
 import PrismCard from '../components/PrismCard';
 import ArchetypeSymbol from '../components/ArchetypeSymbol';
+import { SkeletonCard, SkeletonText } from '../components/Skeleton';
+import { EmptyState } from '../components/EmptyState';
+import { handleError } from '../lib/errorHandler';
 import { Compass, ChevronDown, ChevronUp, Brain, Heart, Link2, Zap, Moon, Target, Users, Briefcase, Activity, AlertTriangle, Star, Plus, Minus, Pencil, Check, X, Lock, Wrench, MapPin, Calendar, Clock, Camera, ImagePlus } from 'lucide-react';
 
 // ─── Dark-mode theme helper ───────────────────────────────────────────────────
@@ -928,8 +931,18 @@ export default function Dashboard() {
   if (loading) return (
     <div className="min-h-screen bg-[#F6F3ED]">
       <Navigation />
-      <div className="flex items-center justify-center h-64">
-        <div className="w-5 h-5 border-2 border-[#2D2A26] border-t-transparent rounded-full animate-spin" />
+      <div className="max-w-5xl mx-auto px-6 py-8">
+        <div className="h-8 bg-[#EAE5DD] rounded w-48 mb-6 animate-pulse" />
+        <div className="grid md:grid-cols-3 gap-6">
+          <div className="md:col-span-2 space-y-4">
+            <SkeletonCard />
+            <SkeletonCard />
+          </div>
+          <div className="space-y-4">
+            <SkeletonCard />
+            <SkeletonCard />
+          </div>
+        </div>
       </div>
     </div>
   );

@@ -7,10 +7,13 @@ import Navigation from '../components/Navigation';
 import PrismCard from '../components/PrismCard';
 import LensDial from '../components/LensDial';
 import { LENS_DATA } from '../components/LensExplorer';
+import { SkeletonCard } from '../components/Skeleton';
+import { EmptyState } from '../components/EmptyState';
+import { handleError } from '../lib/errorHandler';
 import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
 import { Slider } from '../components/ui/slider';
-import { Search, SlidersHorizontal } from 'lucide-react';
+import { Search, SlidersHorizontal, Compass } from 'lucide-react';
 
 const MODE_MAP = { closeness: 'intimacy', friendship: 'friendship', build: 'collaboration' };
 const REVERSE_MAP = { intimacy: 'closeness', friendship: 'friendship', collaboration: 'build' };
@@ -170,13 +173,18 @@ export default function Discover() {
             </div>
 
             {loading ? (
-              <div className="flex justify-center py-20">
-                <div className="w-6 h-6 border-2 border-[#2D2A26] border-t-transparent rounded-full animate-spin" />
+              <div className="grid md:grid-cols-2 gap-5">
+                <SkeletonCard />
+                <SkeletonCard />
+                <SkeletonCard />
+                <SkeletonCard />
               </div>
             ) : sorted.length === 0 ? (
-              <div className="bg-[#FAF8F4] border border-[#EAE5DD] rounded-2xl p-12 text-center prism-shadow">
-                <p className="text-[#5C5852]">No one matched these filters.</p>
-              </div>
+              <EmptyState
+                icon={Compass}
+                title="No matches found"
+                description="Try adjusting your filters or check back later."
+              />
             ) : (
               <div className={`grid md:grid-cols-2 gap-5 transition-opacity duration-300 ${animating ? 'opacity-50' : 'opacity-100'}`}>
                 {sorted.map((match, i) => (
