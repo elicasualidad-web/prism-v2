@@ -1081,60 +1081,130 @@ export default function Dashboard() {
           </section>
         )}
 
-        {/* ══ 3. SIGNAL STRENGTH ══ */}
+        {/* ══ 3. PLANETARY HIERARCHY ══ */}
         {sortedForces.some(f => f.score > 0) && (
           <section className="py-10 border-b" style={{ borderColor: th.bd }} data-testid="planet-forces">
-            <div className="flex items-end justify-between mb-8">
-              <p className="text-sm font-mono uppercase tracking-[0.2em]" style={{ color: th.t3 }}>Signal Strength</p>
-              <p className="text-xs font-mono" style={{ color: th.t3 }}>Planetary forces 0–100</p>
-            </div>
-            <div className="flex items-end gap-2 md:gap-3 h-44">
-              {sortedForces.map(f => {
-                const h = Math.max((f.score / 100) * 160, f.score > 0 ? 6 : 0);
-                const isTop = f.score === maxForce;
-                const tldr = PLANET_TLDR[f.planet];
-                return (
-                  <div key={f.planet} className="flex-1 flex flex-col items-center gap-2 group cursor-default" title={`${f.label}: ${Math.round(f.score)}`}>
-                    <div className="relative flex-1 flex items-end w-full">
-                      {/* Hover tooltip - positioned above bar */}
-                      <div className="absolute bottom-[calc(100%+8px)] left-1/2 -translate-x-1/2 w-44 p-3 rounded-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50"
-                        style={{ 
-                          backgroundColor: dark ? '#242424' : '#FFFFFF', 
-                          boxShadow: dark ? '0 4px 20px rgba(0,0,0,0.4)' : '0 4px 20px rgba(0,0,0,0.15)',
-                          border: dark ? '1px solid rgba(255,255,255,0.1)' : '1px solid rgba(0,0,0,0.05)'
-                        }}>
-                        <p className="text-xs font-semibold mb-1" style={{ color: f.color }}>{f.planet}</p>
-                        <p className="text-[11px] leading-relaxed" style={{ color: th.t2 }}>{tldr}</p>
-                        <div className="mt-2 pt-2 border-t text-[10px] font-mono" style={{ borderColor: th.bd, color: th.t3 }}>
-                          Score: {Math.round(f.score)}/100
-                        </div>
-                        {/* Arrow */}
-                        <div className="absolute top-full left-1/2 -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent"
-                          style={{ borderTopColor: dark ? '#242424' : '#FFFFFF' }} />
-                      </div>
-                      <div className="w-full rounded-t-sm transition-all duration-700 group-hover:opacity-80"
-                        style={{ height: h, backgroundColor: f.color, opacity: f.score > 0 ? 1 : 0,
-                          boxShadow: isTop ? `0 0 12px ${f.color}60` : 'none' }} />
-                      {isTop && (
-                        <div className="absolute -top-6 left-1/2 -translate-x-1/2 text-xs font-mono whitespace-nowrap font-medium"
-                          style={{ color: f.color }}>{Math.round(f.score)}</div>
-                      )}
+            <p className="text-sm font-mono uppercase tracking-[0.2em] mb-8" style={{ color: th.t3 }}>Your Inner Forces</p>
+            
+            {/* HERO PLANET - Center Stage */}
+            {(() => {
+              const hero = sortedForces[0];
+              const heroArchetype = hero.planet === 'Sun' ? 'The Leader' :
+                                   hero.planet === 'Moon' ? 'The Nurturer' :
+                                   hero.planet === 'Mars' ? 'The Warrior' :
+                                   hero.planet === 'Mercury' ? 'The Messenger' :
+                                   hero.planet === 'Jupiter' ? 'The Sage' :
+                                   hero.planet === 'Venus' ? 'The Lover' :
+                                   hero.planet === 'Saturn' ? 'The Architect' :
+                                   hero.planet === 'Rahu' ? 'The Disruptor' : 'The Mystic';
+              
+              return (
+                <div className="flex flex-col items-center text-center mb-10">
+                  {/* Hero Symbol */}
+                  <div 
+                    className="w-32 h-32 rounded-full flex items-center justify-center text-5xl font-bold mb-6"
+                    style={{ 
+                      background: `radial-gradient(circle at 30% 30%, ${hero.color}40, ${hero.color}20)`,
+                      border: `3px solid ${hero.color}`,
+                      color: hero.color,
+                      boxShadow: `0 0 60px ${hero.color}40, inset 0 0 40px ${hero.color}20`
+                    }}
+                  >
+                    {hero.planet.charAt(0)}
+                  </div>
+                  
+                  {/* Hero Info */}
+                  <div className="max-w-md">
+                    <div className="flex items-center justify-center gap-3 mb-2">
+                      <h3 className="text-4xl font-bold" style={{ color: hero.color }}>{hero.planet}</h3>
+                      <span className="px-3 py-1 rounded-full text-sm font-medium" 
+                        style={{ backgroundColor: hero.color + '20', color: hero.color }}>
+                        {Math.round(hero.score)}%
+                      </span>
                     </div>
-                    <p className="text-xs md:text-xs font-mono uppercase text-center leading-tight transition-colors group-hover:opacity-100"
-                      style={{ color: isTop ? f.color : th.t3 }}>{f.planet}</p>
+                    <p className="text-xl mb-3" style={{ color: th.t2 }}>{heroArchetype}</p>
+                    <p className="text-base leading-relaxed" style={{ color: th.t1 }}>
+                      {PLANET_TLDR[hero.planet]}
+                    </p>
+                    <p className="text-sm mt-4 px-6 py-3 rounded-xl" 
+                      style={{ backgroundColor: hero.color + '10', color: th.t2 }}>
+                      This is your dominant force — it shapes how you approach life, relationships, and decisions.
+                    </p>
+                  </div>
+                </div>
+              );
+            })()}
+            
+            {/* SUPPORTING PLANETS - Next 3 */}
+            <div className="grid grid-cols-3 gap-4 mb-6">
+              {sortedForces.slice(1, 4).map(f => {
+                const archetype = f.planet === 'Sun' ? 'Leader' :
+                                 f.planet === 'Moon' ? 'Nurturer' :
+                                 f.planet === 'Mars' ? 'Warrior' :
+                                 f.planet === 'Mercury' ? 'Messenger' :
+                                 f.planet === 'Jupiter' ? 'Sage' :
+                                 f.planet === 'Venus' ? 'Lover' :
+                                 f.planet === 'Saturn' ? 'Architect' :
+                                 f.planet === 'Rahu' ? 'Disruptor' : 'Mystic';
+                
+                return (
+                  <div key={f.planet} className="text-center p-4 rounded-2xl" 
+                    style={{ backgroundColor: f.color + '08', border: `1px solid ${f.color}20` }}>
+                    <div 
+                      className="w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-3"
+                      style={{ backgroundColor: f.color + '20', color: f.color, border: `2px solid ${f.color}` }}
+                    >
+                      {f.planet.charAt(0)}
+                    </div>
+                    <h4 className="text-lg font-semibold mb-1" style={{ color: f.color }}>{f.planet}</h4>
+                    <p className="text-sm mb-2" style={{ color: th.t2 }}>{archetype}</p>
+                    <p className="text-xs leading-relaxed" style={{ color: th.t3 }}>
+                      {PLANET_TLDR[f.planet].split('—')[1]?.trim() || PLANET_TLDR[f.planet]}
+                    </p>
+                    <span className="inline-block mt-2 px-2 py-0.5 rounded text-xs font-mono" 
+                      style={{ backgroundColor: f.color + '15', color: f.color }}>
+                      {Math.round(f.score)}%
+                    </span>
                   </div>
                 );
               })}
             </div>
-            <div className="mt-5 flex flex-wrap gap-2">
-              {sortedForces.filter(f => f.score >= 55).map(f => (
-                <span key={f.planet} className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono border"
-                  style={{ borderColor: f.color + '40', color: f.color, backgroundColor: f.color + '10' }}>
-                  <span className="w-1 h-1 rounded-full" style={{ backgroundColor: f.color }} />
-                  {f.label}
-                </span>
-              ))}
-            </div>
+            
+            {/* REMAINING PLANETS - Expandable */}
+            {sortedForces.length > 4 && (
+              <div className="text-center">
+                <button 
+                  onClick={() => document.getElementById('remaining-planets')?.classList.toggle('hidden')}
+                  className="px-6 py-2 rounded-full text-sm font-medium transition-all hover:scale-105"
+                  style={{ backgroundColor: th.bd, color: th.t2 }}
+                >
+                  Show {sortedForces.length - 4} more planets
+                </button>
+                
+                <div id="remaining-planets" className="hidden mt-6">
+                  <div className="flex flex-wrap justify-center gap-3">
+                    {sortedForces.slice(4).map(f => (
+                      <div key={f.planet} 
+                        className="group relative px-4 py-3 rounded-xl cursor-pointer transition-all hover:scale-105"
+                        style={{ backgroundColor: f.color + '10', border: `1px solid ${f.color}30` }}>
+                        <span className="text-sm font-semibold" style={{ color: f.color }}>{f.planet}</span>
+                        <span className="ml-2 text-xs font-mono" style={{ color: th.t3 }}>{Math.round(f.score)}%</span>
+                        
+                        {/* Hover tooltip */}
+                        <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 w-48 p-3 rounded-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-50"
+                          style={{ 
+                            backgroundColor: dark ? '#1A1A1A' : '#FFFFFF',
+                            boxShadow: '0 4px 20px rgba(0,0,0,0.2)'
+                          }}>
+                          <p className="text-xs font-semibold mb-1" style={{ color: f.color }}>{f.planet}</p>
+                          <p className="text-[11px]" style={{ color: th.t2 }}>{PLANET_TLDR[f.planet]}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
           </section>
         )}
 
