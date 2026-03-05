@@ -126171,3 +126171,63 @@ INFO:     Waiting for application shutdown.
 2026-03-05 09:53:43,304 - server - INFO - MongoDB connection closed gracefully.
 2026-03-05 09:53:43,304 - server - INFO - PRISM server shutdown complete.
 INFO:     Application shutdown complete.
+INFO:     Started server process [45900]
+INFO:     Waiting for application startup.
+2026-03-05 11:25:56,032 - server - INFO - MongoDB connection verified at startup.
+2026-03-05 11:25:56,033 - server - INFO - Session TTL index ensured.
+2026-03-05 11:25:56,034 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-05 11:25:56,034 - server - INFO - Shutting down PRISM server...
+2026-03-05 11:25:56,034 - server - INFO - MongoDB connection closed gracefully.
+2026-03-05 11:25:56,034 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [45916]
+INFO:     Waiting for application startup.
+2026-03-05 11:26:02,119 - server - INFO - MongoDB connection verified at startup.
+2026-03-05 11:26:02,119 - server - INFO - Session TTL index ensured.
+2026-03-05 11:26:02,120 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-05 11:26:02,120 - server - INFO - Shutting down PRISM server...
+2026-03-05 11:26:02,121 - server - INFO - MongoDB connection closed gracefully.
+2026-03-05 11:26:02,121 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [45926]
+INFO:     Waiting for application startup.
+2026-03-05 11:26:08,025 - server - INFO - MongoDB connection verified at startup.
+2026-03-05 11:26:08,026 - server - INFO - Session TTL index ensured.
+2026-03-05 11:26:08,027 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-05 11:26:08,027 - server - INFO - Shutting down PRISM server...
+2026-03-05 11:26:08,027 - server - INFO - MongoDB connection closed gracefully.
+2026-03-05 11:26:08,027 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [45995]
+INFO:     Waiting for application startup.
+2026-03-05 11:26:14,037 - server - INFO - MongoDB connection verified at startup.
+2026-03-05 11:26:14,038 - server - INFO - Session TTL index ensured.
+2026-03-05 11:26:14,039 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-05 11:26:14,039 - server - INFO - Shutting down PRISM server...
+2026-03-05 11:26:14,039 - server - INFO - MongoDB connection closed gracefully.
+2026-03-05 11:26:14,039 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [46154]
+INFO:     Waiting for application startup.
+2026-03-05 11:26:20,064 - server - INFO - MongoDB connection verified at startup.
+2026-03-05 11:26:20,065 - server - INFO - Session TTL index ensured.
+2026-03-05 11:26:20,066 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-05 11:26:20,066 - server - INFO - Shutting down PRISM server...
+2026-03-05 11:26:20,066 - server - INFO - MongoDB connection closed gracefully.
+2026-03-05 11:26:20,067 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
