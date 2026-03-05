@@ -1,0 +1,11 @@
+PRISM Backup 20260305_0200
+==================
+Files:
+/home/ali/.openclaw/workspace/prism/.ops/backups/backup_20260305_0200.manifest 0
+/home/ali/.openclaw/workspace/prism/.ops/backups/cloudflared_config_20260305_0200.tar.gz 45
+/home/ali/.openclaw/workspace/prism/.ops/backups/prism_code_20260305_0200.bundle 18M
+/home/ali/.openclaw/workspace/prism/.ops/backups/prism_config_20260305_0200.tar.gz 335
+/home/ali/.openclaw/workspace/prism/.ops/backups/prism_db_20260305_0200.tar.gz 23M
+/home/ali/.openclaw/workspace/prism/.ops/backups/prism_services_20260305_0200.tar.gz 45
+
+Git commit: ac590f0
