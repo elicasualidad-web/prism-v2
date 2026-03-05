@@ -3409,13 +3409,16 @@ async def get_invite(invite_id: str, lang: str = "en"):
         raise HTTPException(status_code=404, detail="Invite not found")
     if invite.get("status") != "pending":
         return {"invite_id": invite_id, "status": invite["status"], "ghost_name": invite.get("ghost_name")}
+    # Expiration only applies to claiming, not viewing the match
+    # Check if expired for claim purposes but still allow viewing
+    is_expired = False
     expires = invite.get("expires_at", "")
     if expires:
         exp_dt = datetime.fromisoformat(expires)
         if exp_dt.tzinfo is None:
             exp_dt = exp_dt.replace(tzinfo=timezone.utc)
         if exp_dt < datetime.now(timezone.utc):
-            return {"invite_id": invite_id, "status": "expired", "ghost_name": invite.get("ghost_name")}
+            is_expired = True
     report = invite.get("report")
     # Translate ALL report fields
     if report:
@@ -3471,6 +3474,7 @@ async def get_invite(invite_id: str, lang: str = "en"):
         "ghost_role": invite.get("ghost_role", "friend"),
         "report": report,
         "individual": invite.get("individual"),
+        "claim_expired": is_expired,  # Only claim is expired, viewing still works
     }
 
 @api_router.post("/invite/{invite_id}/claim")
@@ -3479,6 +3483,16 @@ async def claim_invite(invite_id: str, request: Request, response: Response):
     invite = await db.invites.find_one({"invite_id": invite_id, "status": "pending"}, {"_id": 0})
     if not invite:
         raise HTTPException(status_code=404, detail="Invite not found or already used")
+    
+    # Check expiration for claiming (viewing is still allowed)
+    expires = invite.get("expires_at", "")
+    if expires:
+        exp_dt = datetime.fromisoformat(expires)
+        if exp_dt.tzinfo is None:
+            exp_dt = exp_dt.replace(tzinfo=timezone.utc)
+        if exp_dt < datetime.now(timezone.utc):
+            raise HTTPException(status_code=410, detail="Invite has expired. Please request a new invite link.")
+    
     body = await request.json()
     
     # Accept either OAuth session_id OR direct registration
