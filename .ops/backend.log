@@ -5873,3 +5873,451 @@ INFO:     179.0.58.217:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
 INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
 2026-03-05 21:16:12,309 - server - INFO - {"req_id": "91ccc468", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 2, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
 INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 21:17:12,281 - server - INFO - {"req_id": "c5f848bc", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 21:18:12,317 - server - INFO - {"req_id": "958979b1", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 21:19:12,305 - server - INFO - {"req_id": "ad71c43f", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 21:20:05,788 - server - INFO - {"req_id": "9ece4a68", "method": "GET", "path": "/api/auth/me", "status": 401, "ms": 0, "ip": "179.0.58.217"}
+INFO:     179.0.58.217:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+2026-03-05 21:20:12,289 - server - INFO - {"req_id": "b56e3c2f", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 2, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 21:21:12,289 - server - INFO - {"req_id": "e9b00262", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "OPTIONS /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 21:22:12,484 - server - INFO - {"req_id": "5b7fa4d0", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 21:23:12,305 - server - INFO - {"req_id": "f47f1c92", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 21:24:12,282 - server - INFO - {"req_id": "9f60857b", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 21:25:05,189 - server - INFO - {"req_id": "ae565398", "method": "GET", "path": "/api/auth/me", "status": 401, "ms": 0, "ip": "179.0.58.217"}
+INFO:     179.0.58.217:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+2026-03-05 21:25:12,281 - server - INFO - {"req_id": "fc40b54a", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 21:26:12,286 - server - INFO - {"req_id": "768c93c9", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 21:27:12,285 - server - INFO - {"req_id": "a07cb486", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 21:28:12,315 - server - INFO - {"req_id": "cf0347f9", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 21:29:12,292 - server - INFO - {"req_id": "83716e5b", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 21:30:05,523 - server - INFO - {"req_id": "63bf7c9f", "method": "GET", "path": "/api/auth/me", "status": 401, "ms": 0, "ip": "179.0.58.217"}
+INFO:     179.0.58.217:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+2026-03-05 21:30:12,296 - server - INFO - {"req_id": "6b35acdf", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 21:31:12,286 - server - INFO - {"req_id": "a2c22234", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 21:32:12,366 - server - INFO - {"req_id": "3c96cc60", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 5, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "OPTIONS /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 21:33:12,377 - server - INFO - {"req_id": "25b541b6", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 21:34:12,295 - server - INFO - {"req_id": "6897625f", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 2, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 21:35:06,038 - server - INFO - {"req_id": "de8c435a", "method": "GET", "path": "/api/auth/me", "status": 401, "ms": 0, "ip": "179.0.58.217"}
+INFO:     179.0.58.217:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+2026-03-05 21:35:12,294 - server - INFO - {"req_id": "2fd89fac", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 2, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 21:36:12,282 - server - INFO - {"req_id": "6a0608d4", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 21:37:12,285 - server - INFO - {"req_id": "a6872507", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 21:38:12,281 - server - INFO - {"req_id": "eaed350e", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 21:39:12,287 - server - INFO - {"req_id": "c5c54f09", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 21:40:05,458 - server - INFO - {"req_id": "96953c91", "method": "GET", "path": "/api/auth/me", "status": 401, "ms": 0, "ip": "179.0.58.217"}
+INFO:     179.0.58.217:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+2026-03-05 21:40:12,308 - server - INFO - {"req_id": "43a52a06", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 21:41:12,286 - server - INFO - {"req_id": "7aae8e6e", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 21:42:12,278 - server - INFO - {"req_id": "8fcfda98", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 21:43:12,298 - server - INFO - {"req_id": "5042ce14", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 2, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "OPTIONS /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 21:44:12,374 - server - INFO - {"req_id": "46def86a", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 21:45:05,732 - server - INFO - {"req_id": "3b5bd3cb", "method": "GET", "path": "/api/auth/me", "status": 401, "ms": 0, "ip": "179.0.58.217"}
+INFO:     179.0.58.217:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+2026-03-05 21:45:12,288 - server - INFO - {"req_id": "df1e5634", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 21:46:12,416 - server - INFO - {"req_id": "aa51ee0c", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 21:47:12,298 - server - INFO - {"req_id": "bb67d8b2", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 21:48:12,283 - server - INFO - {"req_id": "b2abae4e", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 21:49:12,283 - server - INFO - {"req_id": "83ba2178", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 21:50:05,142 - server - INFO - {"req_id": "4d8f4935", "method": "GET", "path": "/api/auth/me", "status": 401, "ms": 0, "ip": "179.0.58.217"}
+INFO:     179.0.58.217:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+2026-03-05 21:50:12,285 - server - INFO - {"req_id": "d015b71c", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 21:51:12,283 - server - INFO - {"req_id": "6f5b6101", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 21:52:12,286 - server - INFO - {"req_id": "3f937302", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 21:53:12,309 - server - INFO - {"req_id": "c847d16c", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 21:54:12,309 - server - INFO - {"req_id": "a9c5f1f7", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 21:55:05,434 - server - INFO - {"req_id": "a0f80aea", "method": "GET", "path": "/api/auth/me", "status": 401, "ms": 1, "ip": "179.0.58.217"}
+INFO:     179.0.58.217:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "OPTIONS /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 21:55:12,362 - server - INFO - {"req_id": "822a6c13", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 21:56:12,281 - server - INFO - {"req_id": "4295eb94", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 21:57:12,281 - server - INFO - {"req_id": "55d10ec8", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 21:58:12,297 - server - INFO - {"req_id": "261d07cf", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 21:59:12,307 - server - INFO - {"req_id": "7741ec6e", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:00:05,822 - server - INFO - {"req_id": "af6b2235", "method": "GET", "path": "/api/auth/me", "status": 401, "ms": 0, "ip": "179.0.58.217"}
+INFO:     179.0.58.217:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+2026-03-05 22:00:12,288 - server - INFO - {"req_id": "c7ce1020", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 2, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:01:12,292 - server - INFO - {"req_id": "9f733168", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:02:12,280 - server - INFO - {"req_id": "3f8765df", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:03:12,298 - server - INFO - {"req_id": "b5321888", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:04:12,293 - server - INFO - {"req_id": "a2f05c5b", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:05:05,432 - server - INFO - {"req_id": "3dda531b", "method": "GET", "path": "/api/auth/me", "status": 401, "ms": 0, "ip": "179.0.58.217"}
+INFO:     179.0.58.217:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+2026-03-05 22:05:12,319 - server - INFO - {"req_id": "097524e1", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "OPTIONS /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:06:12,355 - server - INFO - {"req_id": "7a3f500a", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:07:12,299 - server - INFO - {"req_id": "a85dce1e", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:08:12,295 - server - INFO - {"req_id": "d14d6756", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:09:12,281 - server - INFO - {"req_id": "c5a36795", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:10:05,731 - server - INFO - {"req_id": "fe1c17b3", "method": "GET", "path": "/api/auth/me", "status": 401, "ms": 0, "ip": "179.0.58.217"}
+INFO:     179.0.58.217:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+2026-03-05 22:10:12,293 - server - INFO - {"req_id": "cb3ab1a8", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:11:12,315 - server - INFO - {"req_id": "6e57ae9c", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:12:12,285 - server - INFO - {"req_id": "97208704", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:13:12,298 - server - INFO - {"req_id": "ea8dfe5b", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:14:12,282 - server - INFO - {"req_id": "e31f86ff", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:15:06,125 - server - INFO - {"req_id": "cc69ae12", "method": "GET", "path": "/api/auth/me", "status": 401, "ms": 0, "ip": "179.0.58.217"}
+INFO:     179.0.58.217:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+2026-03-05 22:15:12,283 - server - INFO - {"req_id": "3870a779", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 2, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:16:12,288 - server - INFO - {"req_id": "e56310a3", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "OPTIONS /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:17:12,490 - server - INFO - {"req_id": "28fc1623", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:18:12,285 - server - INFO - {"req_id": "bfe9e391", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:19:12,292 - server - INFO - {"req_id": "c5b01c56", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 5, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:20:05,434 - server - INFO - {"req_id": "778e13a9", "method": "GET", "path": "/api/auth/me", "status": 401, "ms": 0, "ip": "179.0.58.217"}
+INFO:     179.0.58.217:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+2026-03-05 22:20:12,275 - server - INFO - {"req_id": "ea0ef274", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:21:12,291 - server - INFO - {"req_id": "d369ef08", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:22:12,281 - server - INFO - {"req_id": "a47fb4e0", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:23:12,420 - server - INFO - {"req_id": "fb038a09", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:24:12,296 - server - INFO - {"req_id": "e3991c7a", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:25:05,716 - server - INFO - {"req_id": "51a0edcb", "method": "GET", "path": "/api/auth/me", "status": 401, "ms": 0, "ip": "179.0.58.217"}
+INFO:     179.0.58.217:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+2026-03-05 22:25:12,290 - server - INFO - {"req_id": "61fd7bdc", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:26:12,301 - server - INFO - {"req_id": "0b0665d5", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:27:12,290 - server - INFO - {"req_id": "05041938", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 2, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "OPTIONS /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:28:12,353 - server - INFO - {"req_id": "8e5c1e73", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:29:12,279 - server - INFO - {"req_id": "f4bb779a", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:30:06,282 - server - INFO - {"req_id": "c006b61a", "method": "GET", "path": "/api/auth/me", "status": 401, "ms": 0, "ip": "179.0.58.217"}
+INFO:     179.0.58.217:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+2026-03-05 22:30:12,305 - server - INFO - {"req_id": "01446d77", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:31:12,298 - server - INFO - {"req_id": "93658d23", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:32:12,283 - server - INFO - {"req_id": "4a3c8741", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:33:12,280 - server - INFO - {"req_id": "a3401977", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:34:12,285 - server - INFO - {"req_id": "b521ee3c", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:35:05,562 - server - INFO - {"req_id": "4297dc6c", "method": "GET", "path": "/api/auth/me", "status": 401, "ms": 0, "ip": "179.0.58.217"}
+INFO:     179.0.58.217:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+2026-03-05 22:35:12,456 - server - INFO - {"req_id": "3e3e6e29", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:36:12,291 - server - INFO - {"req_id": "a2d549df", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:37:12,293 - server - INFO - {"req_id": "2d8c16b1", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:38:12,290 - server - INFO - {"req_id": "9d23d01f", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "OPTIONS /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:39:12,373 - server - INFO - {"req_id": "eddb0505", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:40:05,832 - server - INFO - {"req_id": "14881a1a", "method": "GET", "path": "/api/auth/me", "status": 401, "ms": 0, "ip": "179.0.58.217"}
+INFO:     179.0.58.217:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+2026-03-05 22:40:12,288 - server - INFO - {"req_id": "09a1b6df", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:41:12,306 - server - INFO - {"req_id": "b50e986f", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 5, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:42:12,288 - server - INFO - {"req_id": "94b1f8db", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:43:12,285 - server - INFO - {"req_id": "8f7a4a8a", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:44:12,282 - server - INFO - {"req_id": "d162b2ff", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:45:06,106 - server - INFO - {"req_id": "c876ecad", "method": "GET", "path": "/api/auth/me", "status": 401, "ms": 0, "ip": "179.0.58.217"}
+INFO:     179.0.58.217:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+2026-03-05 22:45:12,280 - server - INFO - {"req_id": "b5f2cfdc", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:46:12,286 - server - INFO - {"req_id": "2734b31e", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:47:12,284 - server - INFO - {"req_id": "b7aca7d2", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:48:12,419 - server - INFO - {"req_id": "024b4e29", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:49:12,279 - server - INFO - {"req_id": "9bf8aa9f", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:50:05,381 - server - INFO - {"req_id": "807149c1", "method": "GET", "path": "/api/auth/me", "status": 401, "ms": 0, "ip": "179.0.58.217"}
+INFO:     179.0.58.217:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "OPTIONS /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:50:12,360 - server - INFO - {"req_id": "3dea0a82", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:51:12,275 - server - INFO - {"req_id": "c56138f3", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:52:12,283 - server - INFO - {"req_id": "625aea3e", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:53:12,283 - server - INFO - {"req_id": "d9fc56bb", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:54:12,419 - server - INFO - {"req_id": "35f83a76", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:55:05,781 - server - INFO - {"req_id": "dfe5565c", "method": "GET", "path": "/api/auth/me", "status": 401, "ms": 0, "ip": "179.0.58.217"}
+INFO:     179.0.58.217:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+2026-03-05 22:55:12,292 - server - INFO - {"req_id": "948bcbd5", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:56:12,288 - server - INFO - {"req_id": "dddaaf18", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:57:12,275 - server - INFO - {"req_id": "68744af1", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:58:12,283 - server - INFO - {"req_id": "806e3feb", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 22:59:12,282 - server - INFO - {"req_id": "838d549d", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:00:06,103 - server - INFO - {"req_id": "ddedf5c9", "method": "GET", "path": "/api/auth/me", "status": 401, "ms": 0, "ip": "179.0.58.217"}
+INFO:     179.0.58.217:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+2026-03-05 23:00:12,301 - server - INFO - {"req_id": "2c4e07f7", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "OPTIONS /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:01:12,353 - server - INFO - {"req_id": "5fef2488", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:02:12,278 - server - INFO - {"req_id": "1635f30d", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:03:12,276 - server - INFO - {"req_id": "e380df2a", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:04:12,286 - server - INFO - {"req_id": "3568a317", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:05:05,423 - server - INFO - {"req_id": "ce189f9d", "method": "GET", "path": "/api/auth/me", "status": 401, "ms": 0, "ip": "179.0.58.217"}
+INFO:     179.0.58.217:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+2026-03-05 23:05:12,282 - server - INFO - {"req_id": "611231ca", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:06:12,304 - server - INFO - {"req_id": "628465cd", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:07:12,279 - server - INFO - {"req_id": "afca0fa1", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 2, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:08:12,277 - server - INFO - {"req_id": "f608676c", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:09:12,295 - server - INFO - {"req_id": "aa866780", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:10:05,697 - server - INFO - {"req_id": "f25255c0", "method": "GET", "path": "/api/auth/me", "status": 401, "ms": 0, "ip": "179.0.58.217"}
+INFO:     179.0.58.217:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+2026-03-05 23:10:12,283 - server - INFO - {"req_id": "cb113c56", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:11:12,300 - server - INFO - {"req_id": "53d1b1e3", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 5, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "OPTIONS /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:12:12,384 - server - INFO - {"req_id": "69e4b1b3", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:13:12,289 - server - INFO - {"req_id": "758765f6", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:14:12,280 - server - INFO - {"req_id": "2f59a3e8", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:15:05,986 - server - INFO - {"req_id": "22cfc35b", "method": "GET", "path": "/api/auth/me", "status": 401, "ms": 0, "ip": "179.0.58.217"}
+INFO:     179.0.58.217:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+2026-03-05 23:15:12,299 - server - INFO - {"req_id": "660ea284", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:16:12,290 - server - INFO - {"req_id": "9384f617", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:17:12,300 - server - INFO - {"req_id": "c80c8c8a", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:18:12,285 - server - INFO - {"req_id": "6f86ef4c", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:19:12,415 - server - INFO - {"req_id": "5028548f", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:20:05,242 - server - INFO - {"req_id": "b1855a0c", "method": "GET", "path": "/api/auth/me", "status": 401, "ms": 0, "ip": "179.0.58.217"}
+INFO:     179.0.58.217:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+2026-03-05 23:20:12,288 - server - INFO - {"req_id": "9922c720", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:21:12,283 - server - INFO - {"req_id": "84b2c491", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:22:12,284 - server - INFO - {"req_id": "c26586f1", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "OPTIONS /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:23:12,359 - server - INFO - {"req_id": "23ac81d1", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 5, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:24:12,292 - server - INFO - {"req_id": "6b0165f0", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:25:05,778 - server - INFO - {"req_id": "2e59bc90", "method": "GET", "path": "/api/auth/me", "status": 401, "ms": 0, "ip": "179.0.58.217"}
+INFO:     179.0.58.217:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+2026-03-05 23:25:12,288 - server - INFO - {"req_id": "b664791b", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:26:12,287 - server - INFO - {"req_id": "518ddb04", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:27:12,284 - server - INFO - {"req_id": "d9ddff77", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:28:12,279 - server - INFO - {"req_id": "e3241256", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:29:12,286 - server - INFO - {"req_id": "3795f491", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:30:06,090 - server - INFO - {"req_id": "3f964726", "method": "GET", "path": "/api/auth/me", "status": 401, "ms": 0, "ip": "179.0.58.217"}
+INFO:     179.0.58.217:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+2026-03-05 23:30:12,293 - server - INFO - {"req_id": "2ba8b40b", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:31:12,277 - server - INFO - {"req_id": "494a60ce", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:32:12,276 - server - INFO - {"req_id": "ad0e8989", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:33:12,291 - server - INFO - {"req_id": "933bb4b6", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "OPTIONS /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:34:12,355 - server - INFO - {"req_id": "d37f9982", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:35:05,341 - server - INFO - {"req_id": "94c63ba7", "method": "GET", "path": "/api/auth/me", "status": 401, "ms": 0, "ip": "179.0.58.217"}
+INFO:     179.0.58.217:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+2026-03-05 23:35:12,279 - server - INFO - {"req_id": "080aff77", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:36:12,369 - server - INFO - {"req_id": "92bb4d10", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:37:12,284 - server - INFO - {"req_id": "6d8ac45b", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:38:12,294 - server - INFO - {"req_id": "5b6ae017", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:39:12,300 - server - INFO - {"req_id": "b8909acf", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:40:05,719 - server - INFO - {"req_id": "c9390b66", "method": "GET", "path": "/api/auth/me", "status": 401, "ms": 0, "ip": "179.0.58.217"}
+INFO:     179.0.58.217:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+2026-03-05 23:40:12,285 - server - INFO - {"req_id": "9f39a572", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 2, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:41:12,285 - server - INFO - {"req_id": "54491333", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:42:12,293 - server - INFO - {"req_id": "97c39567", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:43:12,313 - server - INFO - {"req_id": "583165cd", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:44:12,288 - server - INFO - {"req_id": "fbb287bc", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:45:06,015 - server - INFO - {"req_id": "7b74eca6", "method": "GET", "path": "/api/auth/me", "status": 401, "ms": 0, "ip": "179.0.58.217"}
+INFO:     179.0.58.217:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "OPTIONS /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:45:12,360 - server - INFO - {"req_id": "a857d78e", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 5, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:46:12,293 - server - INFO - {"req_id": "a55f4b69", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:47:12,280 - server - INFO - {"req_id": "4e3819ae", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:48:12,277 - server - INFO - {"req_id": "a8251196", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:49:12,332 - server - INFO - {"req_id": "e71f7410", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:50:05,274 - server - INFO - {"req_id": "fd553244", "method": "GET", "path": "/api/auth/me", "status": 401, "ms": 0, "ip": "179.0.58.217"}
+INFO:     179.0.58.217:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+2026-03-05 23:50:12,292 - server - INFO - {"req_id": "ac92e37d", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:51:12,292 - server - INFO - {"req_id": "f2430748", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:52:12,285 - server - INFO - {"req_id": "4e215f4f", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:53:12,295 - server - INFO - {"req_id": "d12bab2e", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:54:12,288 - server - INFO - {"req_id": "9900e5e4", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:55:05,791 - server - INFO - {"req_id": "b645d248", "method": "GET", "path": "/api/auth/me", "status": 401, "ms": 0, "ip": "179.0.58.217"}
+INFO:     179.0.58.217:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+2026-03-05 23:55:12,294 - server - INFO - {"req_id": "54f26ae3", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "OPTIONS /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:56:12,353 - server - INFO - {"req_id": "7a42bf98", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 2, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:57:12,278 - server - INFO - {"req_id": "7ff5ad1c", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:58:12,291 - server - INFO - {"req_id": "2af222ad", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-05 23:59:12,287 - server - INFO - {"req_id": "410ac66f", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-06 00:00:06,068 - server - INFO - {"req_id": "7ace6aa1", "method": "GET", "path": "/api/auth/me", "status": 401, "ms": 0, "ip": "179.0.58.217"}
+INFO:     179.0.58.217:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+2026-03-06 00:00:12,305 - server - INFO - {"req_id": "5e2ed2ab", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-06 00:01:12,280 - server - INFO - {"req_id": "7e862162", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-06 00:02:12,273 - server - INFO - {"req_id": "3769f164", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-06 00:03:12,299 - server - INFO - {"req_id": "3afa20ff", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-06 00:04:12,279 - server - INFO - {"req_id": "1d17109a", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-06 00:05:05,329 - server - INFO - {"req_id": "2de15ad4", "method": "GET", "path": "/api/auth/me", "status": 401, "ms": 0, "ip": "179.0.58.217"}
+INFO:     179.0.58.217:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+2026-03-06 00:05:12,294 - server - INFO - {"req_id": "298d09d2", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-06 00:06:12,289 - server - INFO - {"req_id": "60455b83", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "OPTIONS /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-06 00:07:12,482 - server - INFO - {"req_id": "3329097d", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-06 00:08:12,284 - server - INFO - {"req_id": "720fde18", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-06 00:09:12,286 - server - INFO - {"req_id": "afc7fce9", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-06 00:10:05,609 - server - INFO - {"req_id": "5e35a512", "method": "GET", "path": "/api/auth/me", "status": 401, "ms": 0, "ip": "179.0.58.217"}
+INFO:     179.0.58.217:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+2026-03-06 00:10:12,303 - server - INFO - {"req_id": "6b75e5c9", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 4, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-06 00:11:12,298 - server - INFO - {"req_id": "bce53671", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-06 00:12:12,290 - server - INFO - {"req_id": "83ad0553", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-06 00:13:12,284 - server - INFO - {"req_id": "a778d98a", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 2, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-06 00:14:12,302 - server - INFO - {"req_id": "3f664e81", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-06 00:15:05,984 - server - INFO - {"req_id": "1ddd42eb", "method": "GET", "path": "/api/auth/me", "status": 401, "ms": 0, "ip": "179.0.58.217"}
+INFO:     179.0.58.217:0 - "GET /api/auth/me HTTP/1.1" 401 Unauthorized
+2026-03-06 00:15:12,276 - server - INFO - {"req_id": "8c35fcf8", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
+2026-03-06 00:16:12,287 - server - INFO - {"req_id": "8afccc27", "method": "GET", "path": "/api/notifications", "status": 200, "ms": 3, "ip": "2804:7c78:5f:c200:4:2400:9905:5bba"}
+INFO:     2804:7c78:5f:c200:4:2400:9905:5bba:0 - "GET /api/notifications?limit=10 HTTP/1.1" 200 OK
