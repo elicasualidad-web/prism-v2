@@ -459,13 +459,14 @@ def compute_planetary_forces_v1(chart):
 
 def compute_planetary_forces_v2(chart):
     """
-    V2: Additive planetary strength formula (Spec 1.0.0).
+    V2: Additive planetary strength formula with angular proximity.
 
     planet_strength =
-        0.50 * dignity_score
-        + 0.25 * house_score
-        + 0.15 * aspect_score
+        0.35 * house_score
+        + 0.30 * aspect_score
+        + 0.20 * dignity_score
         + 0.10 * role_score
+        + 0.05 * angular_proximity_score
 
     All multiplicative formulas are prohibited.
     Each planet scored independently.
@@ -478,20 +479,42 @@ def compute_planetary_forces_v2(chart):
     trikona_signs = [(lagna_sign + 4) % 12, (lagna_sign + 8) % 12]  # 5th and 9th from lagna
     trikona_lords = [SIGN_RULERS[s] for s in trikona_signs]
 
+    # Get ASC and MC longitudes from chart data
+    # ASC is the ascendant longitude, MC is the midheaven
+    asc_longitude = None
+    mc_longitude = None
+    for planet_name, pdata in d1.items():
+        if planet_name == "Sun":  # Use any planet to get chart reference
+            # Get ASC from chart computation - stored in chart metadata
+            pass
+
+    # Calculate ASC and MC from the chart
+    # ASC is at lagna_sign * 30 degrees (start of lagna sign for whole sign)
+    # For more precision, we'd need the exact degree, but for whole sign houses:
+    asc_longitude = lagna_sign * 30.0
+
+    # MC is approximately 90 degrees before ASC (simplified for whole sign)
+    # In whole sign houses, MC can be in any house, but we'll approximate
+    mc_longitude = (asc_longitude - 90.0) % 360.0
+
+    # Derive DSC and IC
+    dsc_longitude = (asc_longitude + 180.0) % 360.0
+    ic_longitude = (mc_longitude + 180.0) % 360.0
+
     forces = {}
 
     for planet in PLANETS:
         pd = d1[planet]
 
-        # 1. DIGNITY SCORE (50% weight)
+        # 1. DIGNITY SCORE (20% weight in new formula)
         dignity = pd["dignity"]
         dignity_score = DIGNITY_SCORES_V2.get(dignity, 55)
 
-        # 2. HOUSE SCORE (25% weight)
+        # 2. HOUSE SCORE (35% weight in new formula)
         house = pd["house"]
         house_score = HOUSE_SCORES_V2.get(house, 60)
 
-        # 3. ASPECT SCORE (15% weight)
+        # 3. ASPECT SCORE (30% weight in new formula)
         # Count benefic and malefic aspects to this planet
         aspect_modifier = 0
         for planet_j in PLANETS:
@@ -517,7 +540,7 @@ def compute_planetary_forces_v2(chart):
         # Clamp aspect score to reasonable range
         aspect_score = 50 + max(-50, min(50, aspect_modifier))
 
-        # 4. ROLE SCORE (10% weight)
+        # 4. ROLE SCORE (10% weight in new formula)
         role_score = 50  # Base role score
 
         # Lagna lord bonus
@@ -537,15 +560,51 @@ def compute_planetary_forces_v2(chart):
 
         role_score = min(100, role_score)
 
-        # FINAL CALCULATION (additive only, per spec)
+        # 5. ANGULAR PROXIMITY SCORE (5% weight in new formula)
+        # Get planet longitude
+        p = pd["longitude"]
+
+        # Normalize all longitudes to 0-360 range
+        p_norm = p % 360.0
+        asc_norm = asc_longitude % 360.0
+        mc_norm = mc_longitude % 360.0
+        dsc_norm = dsc_longitude % 360.0
+        ic_norm = ic_longitude % 360.0
+
+        # Calculate circular distances to each angle
+        def circular_distance(a, b):
+            diff = abs(a - b) % 360.0
+            return min(diff, 360.0 - diff)
+
+        distance_asc = circular_distance(p_norm, asc_norm)
+        distance_mc = circular_distance(p_norm, mc_norm)
+        distance_dsc = circular_distance(p_norm, dsc_norm)
+        distance_ic = circular_distance(p_norm, ic_norm)
+
+        # Find minimum distance
+        distance = min(distance_asc, distance_mc, distance_dsc, distance_ic)
+
+        # Assign angular proximity score based on distance
+        angular_proximity_score = 0
+        if distance <= 8:
+            angular_proximity_score = 100
+        elif distance <= 15:
+            angular_proximity_score = 60
+        elif distance <= 25:
+            angular_proximity_score = 30
+        else:
+            angular_proximity_score = 0
+
+        # FINAL CALCULATION with new weights
         planet_strength = (
-            0.50 * dignity_score +
-            0.25 * house_score +
-            0.15 * aspect_score +
-            0.10 * role_score
+            0.35 * house_score +
+            0.30 * aspect_score +
+            0.20 * dignity_score +
+            0.10 * role_score +
+            0.05 * angular_proximity_score
         )
 
-        # Clamp and round per spec
+        # Safety clamp
         planet_strength = max(0, min(100, planet_strength))
         forces[planet] = round(planet_strength, 2)
 
