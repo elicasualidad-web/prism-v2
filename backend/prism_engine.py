@@ -139,6 +139,9 @@ MIN_THEORETICAL = 0.45
 # ─── BEHAVIORAL FORCE MAPPING (Spec 1.0.0) ───
 BEHAVIORAL_FORCE_MATH_VERSION = "1.0.0"
 
+# ─── BEHAVIORAL RATIO MECHANICS (Spec 1.0.0) ───
+BEHAVIORAL_RATIO_MATH_VERSION = "1.0.0"
+
 # Planet to behavioral force mapping
 BEHAVIORAL_FORCE_MAP = {
     "Sun": "identity",
@@ -168,6 +171,29 @@ def compute_behavioral_forces_v1(planetary_forces):
         "structure": planetary_forces.get("Saturn", 50.0),
         "amplification": planetary_forces.get("Rahu", 50.0),
         "detachment": planetary_forces.get("Ketu", 50.0)
+    }
+
+
+def compute_behavioral_ratios_v1(behavioral_forces):
+    """
+    Compute behavioral force ratios (Spec 1.0.0).
+    Derived metrics from behavioral forces.
+    """
+    # Extract variables exactly as defined in spec
+    drive = behavioral_forces["drive"]
+    structure = behavioral_forces["structure"]
+    bonding = behavioral_forces["bonding"]
+    identity = behavioral_forces["identity"]
+    expansion = behavioral_forces["expansion"]
+    cognition = behavioral_forces["cognition"]
+
+    # Compute ratios with zero-safety rule
+    return {
+        "drive_vs_structure": drive / structure if structure > 0 else 0.0,
+        "drive_vs_bonding": drive / bonding if bonding > 0 else 0.0,
+        "bonding_vs_identity": bonding / identity if identity > 0 else 0.0,
+        "structure_vs_expansion": structure / expansion if expansion > 0 else 0.0,
+        "cognition_vs_drive": cognition / drive if drive > 0 else 0.0
     }
 
 
@@ -1288,12 +1314,14 @@ def compute_full_profile(birth_date, birth_time, timezone_str, latitude, longitu
     pillars = compute_pillars(forces)
     signature = compute_structural_signature(chart, forces)
     behavioral_forces = compute_behavioral_forces_v1(forces["forces"])
+    behavioral_ratios = compute_behavioral_ratios_v1(behavioral_forces)
     return {
         "chart": chart,
         "forces": forces,
         "pillars": pillars,
         "signature": signature,
         "behavioral_forces": behavioral_forces,
+        "behavioral_ratios": behavioral_ratios,
     }
 
 
