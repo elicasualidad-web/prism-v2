@@ -309,13 +309,23 @@ export default function SharedView() {
   const handleConsent = async () => { setActing(true); try { await fetch(`${API}/api/invite/${shareId}/consent`, { method: 'POST' }); setResult('consented'); } catch { setResult('error'); } finally { setActing(false); } };
   const navigate = useNavigate();
   const handleClaim = async () => {
-    setRegError(''); setClaiming(true);
+    setRegError('');
+    
+    // Validate required fields
+    if (!regUsername || regUsername.length < 3) { setRegError('Username must be at least 3 characters'); return; }
+    if (!regEmail || !regEmail.includes('@')) { setRegError('Valid email required'); return; }
+    if (!regPassword || regPassword.length < 6) { setRegError('Password must be at least 6 characters'); return; }
+    if (!regBirthDate) { setRegError('Birth date is required'); return; }
+    if (!regBirthTime) { setRegError('Birth time is required'); return; }
+    if (!regLocation || !regLocation.latitude || !regLocation.longitude) { setRegError('Birth location is required'); return; }
+    
+    setClaiming(true);
     try {
-      const resp = await fetch(`${API}/api/invite/${shareId}/claim`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: regUsername, email: regEmail, password: regPassword, name: regName || data?.ghost_name, birth_date: regBirthDate || null, birth_time: regBirthTime || null, latitude: regLocation?.latitude, longitude: regLocation?.longitude, city: regLocation?.city || '', timezone: regLocation?.timezone || 'UTC' }) });
+      const resp = await fetch(`${API}/api/invite/${shareId}/claim`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: regUsername, email: regEmail, password: regPassword, name: regName || data?.ghost_name, birth_date: regBirthDate, birth_time: regBirthTime, latitude: regLocation.latitude, longitude: regLocation.longitude, city: regLocation.city || '', timezone: regLocation.timezone || 'UTC' }) });
       const d = await resp.json();
       if (!resp.ok) { setRegError(d.detail || 'Registration failed'); return; }
       setResult('claimed');
-      setTimeout(() => navigate(d.onboarded ? '/dashboard' : '/onboarding'), 1500);
+      setTimeout(() => navigate('/dashboard'), 1500);
     } catch { setRegError('Something went wrong.'); } finally { setClaiming(false); }
   };
   const handleDelete = async () => { setActing(true); try { await fetch(`${API}/api/invite/${shareId}/delete`, { method: 'POST' }); setResult('deleted'); } catch { setResult('error'); } finally { setActing(false); } };
@@ -629,10 +639,10 @@ export default function SharedView() {
                 <div><Label className="text-xs text-[#2D2A26] mb-1 block">{t('invite.password_label')}</Label><Input type="password" value={regPassword} onChange={e=>setRegPassword(e.target.value)} placeholder="Min 6 characters" className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-sm" /></div>
                 <div><Label className="text-xs text-[#2D2A26] mb-1 block">{t('invite.name_label')}</Label><Input value={regName} onChange={e=>setRegName(e.target.value)} placeholder={data?.ghost_name||'Your name'} className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-sm" /></div>
                 <div className="grid grid-cols-2 gap-2">
-                  <div><Label className="text-xs text-[#2D2A26] mb-1 block">{t('invite.birth_date_label')}</Label><Input type="date" value={regBirthDate} onChange={e=>setRegBirthDate(e.target.value)} className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-sm" /></div>
-                  <div><Label className="text-xs text-[#2D2A26] mb-1 block">{t('invite.birth_time_label')}</Label><Input type="time" value={regBirthTime} onChange={e=>setRegBirthTime(e.target.value)} className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-sm" /></div>
+                  <div><Label className="text-xs text-[#2D2A26] mb-1 block">{t('invite.birth_date_label')} <span className="text-[#E10600]">*</span></Label><Input type="date" value={regBirthDate} onChange={e=>setRegBirthDate(e.target.value)} className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-sm" required /></div>
+                  <div><Label className="text-xs text-[#2D2A26] mb-1 block">{t('invite.birth_time_label')} <span className="text-[#E10600]">*</span></Label><Input type="time" value={regBirthTime} onChange={e=>setRegBirthTime(e.target.value)} className="bg-[#F6F3ED] border-[#EAE5DD] rounded-lg text-sm" required /></div>
                 </div>
-                <button onClick={()=>setShowLocPicker(true)} className="w-full flex items-center gap-2 px-3 py-2 rounded-lg border border-[#EAE5DD] bg-[#F6F3ED] text-sm"><MapPin className="w-4 h-4 text-[#8C8882]" strokeWidth={1.5} />{regLocation?.city?<span className="text-[#2D2A26]">{regLocation.city}</span>:<span className="text-[#8C8882]">{t('invite.birth_location')}</span>}</button>
+                <button onClick={()=>setShowLocPicker(true)} className="w-full flex items-center gap-2 px-3 py-2 rounded-lg border border-[#EAE5DD] bg-[#F6F3ED] text-sm"><MapPin className="w-4 h-4 text-[#8C8882]" strokeWidth={1.5} />{regLocation?.city?<span className="text-[#2D2A26]">{regLocation.city}</span>:<span className="text-[#8C8882]">{t('invite.birth_location')} <span className="text-[#E10600]">*</span></span>}</button>
                 {regError && <p className="text-xs text-[#E10600]">{regError}</p>}
                 <Button onClick={handleClaim} disabled={claiming} className="w-full bg-[#2D2A26] text-[#FAF8F4] rounded-lg py-3">{claiming?'Creating account...':'Claim & join Prism'}</Button>
               </div>
