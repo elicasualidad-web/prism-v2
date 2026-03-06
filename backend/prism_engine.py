@@ -136,6 +136,41 @@ D9_DIGNITY_MULTIPLIERS = {
 MAX_THEORETICAL = 2.0
 MIN_THEORETICAL = 0.45
 
+# ─── BEHAVIORAL FORCE MAPPING (Spec 1.0.0) ───
+BEHAVIORAL_FORCE_MATH_VERSION = "1.0.0"
+
+# Planet to behavioral force mapping
+BEHAVIORAL_FORCE_MAP = {
+    "Sun": "identity",
+    "Moon": "emotional_responsiveness",
+    "Mars": "drive",
+    "Mercury": "cognition",
+    "Jupiter": "expansion",
+    "Venus": "bonding",
+    "Saturn": "structure",
+    "Rahu": "amplification",
+    "Ketu": "detachment"
+}
+
+
+def compute_behavioral_forces_v1(planetary_forces):
+    """
+    Convert planetary forces to behavioral forces (Spec 1.0.0).
+    Direct 1:1 pass-through mapping.
+    """
+    return {
+        "identity": planetary_forces.get("Sun", 50.0),
+        "emotional_responsiveness": planetary_forces.get("Moon", 50.0),
+        "drive": planetary_forces.get("Mars", 50.0),
+        "cognition": planetary_forces.get("Mercury", 50.0),
+        "expansion": planetary_forces.get("Jupiter", 50.0),
+        "bonding": planetary_forces.get("Venus", 50.0),
+        "structure": planetary_forces.get("Saturn", 50.0),
+        "amplification": planetary_forces.get("Rahu", 50.0),
+        "detachment": planetary_forces.get("Ketu", 50.0)
+    }
+
+
 # Functional rulership weights
 TRINE_HOUSES = [1, 5, 9]
 KENDRA_HOUSES = [1, 4, 7, 10]
@@ -1252,11 +1287,13 @@ def compute_full_profile(birth_date, birth_time, timezone_str, latitude, longitu
     forces = compute_planetary_forces(chart)
     pillars = compute_pillars(forces)
     signature = compute_structural_signature(chart, forces)
+    behavioral_forces = compute_behavioral_forces_v1(forces["forces"])
     return {
         "chart": chart,
         "forces": forces,
         "pillars": pillars,
         "signature": signature,
+        "behavioral_forces": behavioral_forces,
     }
 
 
