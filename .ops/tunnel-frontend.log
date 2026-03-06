@@ -99,3 +99,45 @@
 2026-03-05T14:47:51Z ERR Request failed error="stream 225 canceled by remote with error code 0" connIndex=2 dest=https://app.prism.garden/static/js/main.02d08f55.js.map event=0 ip=198.41.200.193 type=http
 2026-03-05T14:47:52Z ERR  error="stream 237 canceled by remote with error code 0" connIndex=2 event=1 ingressRule=0 originService=http://localhost:3000
 2026-03-05T14:47:52Z ERR Request failed error="stream 237 canceled by remote with error code 0" connIndex=2 dest=https://app.prism.garden/static/js/main.02d08f55.js.map event=0 ip=198.41.200.193 type=http
+2026-03-06T11:06:21Z INF Starting tunnel tunnelID=8f2c3f20-0aa7-4142-b278-278447e54928
+2026-03-06T11:06:21Z INF Version 2026.2.0 (Checksum 176746db3be7dc7bd48f3dd287c8930a4645ebb6e6700f883fddda5a4c307c16)
+2026-03-06T11:06:21Z INF GOOS: linux, GOVersion: go1.24.13, GoArch: amd64
+2026-03-06T11:06:21Z INF Settings: map[config:/home/ali/.cloudflared/prism-frontend.yml cred-file:/home/ali/.cloudflared/8f2c3f20-0aa7-4142-b278-278447e54928.json credentials-file:/home/ali/.cloudflared/8f2c3f20-0aa7-4142-b278-278447e54928.json id:8f2c3f20-0aa7-4142-b278-278447e54928]
+2026-03-06T11:06:21Z INF Autoupdate frequency is set autoupdateFreq=86400000
+2026-03-06T11:06:21Z INF Generated Connector ID: 76d20261-ed1b-4ca1-bf3b-daf4e2249ed2
+2026-03-06T11:06:21Z INF Initial protocol quic
+2026-03-06T11:06:21Z INF ICMP proxy will use 172.21.159.165 as source for IPv4
+2026-03-06T11:06:21Z INF ICMP proxy will use fe80::215:5dff:febf:d53 in zone eth0 as source for IPv6
+2026-03-06T11:06:21Z INF ICMP proxy will use 172.21.159.165 as source for IPv4
+2026-03-06T11:06:21Z INF ICMP proxy will use fe80::215:5dff:febf:d53 in zone eth0 as source for IPv6
+2026-03-06T11:06:21Z INF Starting metrics server on 127.0.0.1:20243/metrics
+2026-03-06T11:06:21Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.27
+2026/03/06 08:06:21 failed to sufficiently increase receive buffer size (was: 208 kiB, wanted: 7168 kiB, got: 416 kiB). See https://github.com/quic-go/quic-go/wiki/UDP-Buffer-Sizes for details.
+2026-03-06T11:06:21Z INF Registered tunnel connection connIndex=0 connection=c3bf2e7d-16e6-465b-b6ac-18e135ca3845 event=0 ip=198.41.192.27 location=gru20 protocol=quic
+2026-03-06T11:06:21Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=1 event=0 ip=198.41.200.23
+2026-03-06T11:06:22Z INF Registered tunnel connection connIndex=1 connection=f511f405-893d-4b37-957d-4917db469226 event=0 ip=198.41.200.23 location=gru17 protocol=quic
+2026-03-06T11:06:22Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=2 event=0 ip=198.41.200.193
+2026-03-06T11:06:23Z INF Registered tunnel connection connIndex=2 connection=64984614-bd23-4fa5-a4fd-757f5890e8ed event=0 ip=198.41.200.193 location=gru21 protocol=quic
+2026-03-06T11:06:23Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=3 event=0 ip=198.41.192.47
+2026-03-06T11:06:24Z INF Registered tunnel connection connIndex=3 connection=edbfe68d-fab1-4ab5-b572-7674f7ae9628 event=0 ip=198.41.192.47 location=gru20 protocol=quic
+2026-03-06T12:17:52Z INF Starting tunnel tunnelID=8f2c3f20-0aa7-4142-b278-278447e54928
+2026-03-06T12:17:52Z INF Version 2026.2.0 (Checksum 176746db3be7dc7bd48f3dd287c8930a4645ebb6e6700f883fddda5a4c307c16)
+2026-03-06T12:17:52Z INF GOOS: linux, GOVersion: go1.24.13, GoArch: amd64
+2026-03-06T12:17:52Z INF Settings: map[config:/home/ali/.cloudflared/prism-frontend.yml cred-file:/home/ali/.cloudflared/8f2c3f20-0aa7-4142-b278-278447e54928.json credentials-file:/home/ali/.cloudflared/8f2c3f20-0aa7-4142-b278-278447e54928.json id:8f2c3f20-0aa7-4142-b278-278447e54928]
+2026-03-06T12:17:52Z INF Autoupdate frequency is set autoupdateFreq=86400000
+2026-03-06T12:17:52Z INF Generated Connector ID: 0a3c2718-1463-4198-9812-1abe5bd73a45
+2026-03-06T12:17:52Z INF Initial protocol quic
+2026-03-06T12:17:52Z INF ICMP proxy will use 172.21.159.165 as source for IPv4
+2026-03-06T12:17:52Z INF ICMP proxy will use fe80::215:5dff:feb6:93f0 in zone eth0 as source for IPv6
+2026-03-06T12:17:52Z INF ICMP proxy will use 172.21.159.165 as source for IPv4
+2026-03-06T12:17:52Z INF ICMP proxy will use fe80::215:5dff:feb6:93f0 in zone eth0 as source for IPv6
+2026-03-06T12:17:52Z INF Starting metrics server on 127.0.0.1:20243/metrics
+2026-03-06T12:17:52Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.47
+2026/03/06 09:17:52 failed to sufficiently increase receive buffer size (was: 208 kiB, wanted: 7168 kiB, got: 416 kiB). See https://github.com/quic-go/quic-go/wiki/UDP-Buffer-Sizes for details.
+2026-03-06T12:17:53Z INF Registered tunnel connection connIndex=0 connection=e95826bb-627c-482d-a9d2-a477cbc368b8 event=0 ip=198.41.192.47 location=gru13 protocol=quic
+2026-03-06T12:17:53Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=1 event=0 ip=198.41.200.43
+2026-03-06T12:17:53Z INF Registered tunnel connection connIndex=1 connection=841faf67-913c-46cf-a7b6-54b630011e5f event=0 ip=198.41.200.43 location=gru18 protocol=quic
+2026-03-06T12:17:54Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=2 event=0 ip=198.41.192.167
+2026-03-06T12:17:54Z INF Registered tunnel connection connIndex=2 connection=b81b4caf-0eef-4569-b680-6cda1c2014e0 event=0 ip=198.41.192.167 location=gru07 protocol=quic
+2026-03-06T12:17:55Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=3 event=0 ip=198.41.200.193
+2026-03-06T12:17:55Z INF Registered tunnel connection connIndex=3 connection=6c43be26-3de4-4caa-863b-be0842a32241 event=0 ip=198.41.200.193 location=gru08 protocol=quic
