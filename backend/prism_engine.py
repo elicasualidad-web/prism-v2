@@ -18,6 +18,7 @@ import pytz
 
 # ─── VERSION LOCK ───
 CHART_MATH_VERSION = "1.1.0"
+PLANET_FORCE_MATH_VERSION = "2.0.0"  # Bumped: V1 removed, V2 is now the only engine
 PILLAR_MATH_VERSION = "1.0.0"
 COMPATIBILITY_MATH_VERSION = "2.0.0"
 CLASSIFICATION_VERSION = "1.1.0"
@@ -100,41 +101,8 @@ NATURAL_ENEMIES = {
     "Ketu": ["Moon"]
 }
 
-# Dignity multipliers (continuous)
-DIGNITY_MULTIPLIERS = {
-    "exalted": 1.40, "moolatrikona": 1.30, "own": 1.25,
-    "friendly": 1.10, "neutral": 1.00, "enemy": 0.85, "debilitated": 0.65
-}
-
-# House weight multipliers
-HOUSE_WEIGHTS = {}
-for h in range(1, 13):
-    w = 1.0
-    categories = []
-    if h in [1, 4, 7, 10]:
-        categories.append(1.25)  # Kendra
-    if h in [1, 5, 9]:
-        categories.append(1.20)  # Trikona
-    if h in [3, 6, 10, 11]:
-        categories.append(1.10)  # Upachaya
-    if h in [6, 8, 12]:
-        categories.append(0.85)  # Dusthana
-    HOUSE_WEIGHTS[h] = max(categories) if categories else 1.0
-
-# Combustion orbs
-COMBUSTION_ORBS = {"Mercury": 14, "Venus": 10, "Mars": 8, "Jupiter": 11, "Saturn": 10}
-
-# D9 dignity multipliers
-D9_DIGNITY_MULTIPLIERS = {
-    "exalted": 1.15, "own": 1.10, "friendly": 1.05,
-    "neutral": 1.00, "enemy": 0.95, "debilitated": 0.85
-}
-
-# Normalization bounds — empirically derived from v1.1 analysis of 504 planet values
-# across 56 users. Previous v1.0 bounds (0.0, 4.5) compressed all values into 14-38%
-# of the 0-100 range. These bounds spread 96% of observed values across the full scale.
-MAX_THEORETICAL = 2.0
-MIN_THEORETICAL = 0.45
+# Note: V1 multiplicative tables removed. See archive/prism_engine_v1.py for reference.
+# V2 uses additive scoring with DIGNITY_SCORES_V2 and HOUSE_SCORES_V2 below.
 
 # ─── BEHAVIORAL FORCE MAPPING (Spec 1.0.0) ───
 BEHAVIORAL_FORCE_MATH_VERSION = "1.0.0"
@@ -345,7 +313,7 @@ def compute_chart(birth_date, birth_time, timezone_str, latitude, longitude):
 # ─── PLANETARY FORCE ENGINE ───
 
 # ─── PLANETARY FORCE ENGINE VERSION CONSTANTS ───
-PLANET_FORCE_MATH_VERSION = "1.0.0"
+PLANET_FORCE_MATH_VERSION = "2.0.0"
 
 # ─── V2 SPECIFICATION TABLES ───
 # Dignity Score Table (from spec)
@@ -373,93 +341,11 @@ BENEFIC_PLANETS = ["Jupiter", "Venus", "Mercury", "Moon"]
 MALEFIC_PLANETS = ["Saturn", "Mars", "Rahu", "Ketu", "Sun"]
 
 
-def compute_planetary_forces_v1(chart):
+def compute_planetary_forces(chart):
     """
-    V1: Original multiplicative formula (preserved for compatibility).
-    """
-    d1 = chart["D1"]
-    d9 = chart["D9"]
-    lagna_sign = chart["lagna_sign"]
+    PRISM Planetary Force Engine V2.0.0
 
-    # Step 1: Compute pre-aspect strengths
-    pre_aspect = {}
-    for planet in PLANETS:
-        pd = d1[planet]
-        house_weight = HOUSE_WEIGHTS.get(pd["house"], 1.0)
-        dignity_mult = DIGNITY_MULTIPLIERS.get(pd["dignity"], 1.0)
-
-        # Functional rulership weight
-        func_weight = 0.0
-        ruled_signs = OWN_SIGNS.get(planet, [])
-        for rs in ruled_signs:
-            ruled_house = ((rs - lagna_sign) % 12) + 1
-            if ruled_house in TRINE_HOUSES:
-                func_weight += 0.15
-            if ruled_house in KENDRA_HOUSES:
-                func_weight += 0.10
-            if ruled_house in DUSTHANA_HOUSES:
-                func_weight -= 0.10
-            if ruled_house in MARAKA_HOUSES:
-                func_weight -= 0.05
-
-        pre_asp = (house_weight * dignity_mult) + func_weight
-        pre_aspect[planet] = pre_asp
-
-    # Step 2: Compute aspect aggregate
-    aspect_aggregates = {p: 0.0 for p in PLANETS}
-    for planet_j in PLANETS:
-        for planet_i in PLANETS:
-            if planet_i == planet_j:
-                continue
-            lon_j = d1[planet_j]["longitude"]
-            lon_i = d1[planet_i]["longitude"]
-            sign_j = d1[planet_j]["sign"]
-
-            for asp_offset in SPECIAL_ASPECTS.get(planet_j, [7]):
-                target_sign = (sign_j + asp_offset - 1) % 12
-                if d1[planet_i]["sign"] == target_sign:
-                    exact_angle = asp_offset * 30.0
-                    actual_sep = _angular_distance(lon_j, lon_i)
-                    orb = ASPECT_ORBS[planet_j]
-                    asp_strength = max(0.0, 1.0 - abs(actual_sep - exact_angle) / orb)
-                    if asp_strength > 0:
-                        contribution = asp_strength * pre_aspect[planet_j] * 0.15
-                        aspect_aggregates[planet_i] += contribution
-
-    # Step 3: D1 raw strength + combustion
-    forces = {}
-    sun_lon = d1["Sun"]["longitude"]
-    for planet in PLANETS:
-        d1_raw = pre_aspect[planet] + aspect_aggregates[planet]
-
-        # Combustion
-        if planet in COMBUSTION_ORBS:
-            dist = _angular_distance(d1[planet]["longitude"], sun_lon)
-            max_orb = COMBUSTION_ORBS[planet]
-            if dist <= max_orb:
-                ratio = 1.0 - (dist / max_orb)
-                comb_mult = 1.0 - (0.5 * ratio)
-                d1_raw *= comb_mult
-
-        # D9 modifier
-        d9_dignity = d9[planet]["dignity"]
-        d9_mult = D9_DIGNITY_MULTIPLIERS.get(d9_dignity, 1.0)
-        final_strength = d1_raw * d9_mult
-
-        # Normalize to 0-100
-        normalized = 100.0 * (final_strength - MIN_THEORETICAL) / (MAX_THEORETICAL - MIN_THEORETICAL)
-        normalized = max(0.0, min(100.0, normalized))
-        forces[planet] = round(normalized, 2)
-
-    return {
-        "forces": forces,
-        "chart_math_version": CHART_MATH_VERSION
-    }
-
-
-def compute_planetary_forces_v2(chart):
-    """
-    V2: Additive planetary strength formula with angular proximity.
+    Additive planetary strength formula with angular proximity.
 
     planet_strength =
         0.35 * house_score
@@ -468,8 +354,8 @@ def compute_planetary_forces_v2(chart):
         + 0.10 * role_score
         + 0.05 * angular_proximity_score
 
-    All multiplicative formulas are prohibited.
-    Each planet scored independently.
+    V1 (multiplicative formula) has been archived.
+    See archive/v1_planetary_force_engine.py for historical reference.
     """
     d1 = chart["D1"]
     lagna_sign = chart["lagna_sign"]
@@ -614,14 +500,8 @@ def compute_planetary_forces_v2(chart):
     }
 
 
-def compute_planetary_forces(chart, version="v2"):
-    """
-    Compute planetary forces. Default is v2 (Spec 1.0.0).
-    Use version="v1" for backward compatibility.
-    """
-    if version == "v1":
-        return compute_planetary_forces_v1(chart)
-    return compute_planetary_forces_v2(chart)
+# Note: V1 multiplicative formula removed. See archive/prism_engine_v1.py for reference.
+# V2 is now the only planetary force engine.
 
 
 # ─── PILLAR COMPUTATION ───
