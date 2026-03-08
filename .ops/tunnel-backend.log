@@ -4927,3 +4927,5 @@
 2026-03-08T09:51:42Z INF Registered tunnel connection connIndex=2 connection=17fe890a-46df-4ccb-bd61-8b113554c6b2 event=0 ip=198.41.200.43 location=gru08 protocol=quic
 2026-03-08T09:51:42Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=3 event=0 ip=198.41.192.107
 2026-03-08T09:51:42Z INF Registered tunnel connection connIndex=3 connection=745f98ed-4715-4072-a835-1d5d9b1be322 event=0 ip=198.41.192.107 location=gru07 protocol=quic
+2026-03-08T11:05:16Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp 127.0.0.1:8002: connect: connection refused" connIndex=3 event=1 ingressRule=0 originService=http://127.0.0.1:8002
+2026-03-08T11:05:16Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp 127.0.0.1:8002: connect: connection refused" connIndex=3 dest=https://api.prism.garden/api/celebrity-pair event=0 ip=198.41.192.107 type=http

@@ -7452,3 +7452,123 @@
 [2026-03-08 07:30:05] Frontend: OK (status 200)
 [2026-03-08 07:30:05] MongoDB: running
 [2026-03-08 07:30:05] --- Monitor check complete ---
+[2026-03-08 07:35:01] --- Monitor check started ---
+[2026-03-08 07:35:01] Disk: 21% OK
+[2026-03-08 07:35:01] Memory: 5% OK
+[2026-03-08 07:35:01] CPU: 0% OK (load: 2.87)
+[2026-03-08 07:35:02] prism-backend: not active (may be starting/stopping)
+[2026-03-08 07:35:03] prism-frontend: not active (may be starting/stopping)
+[2026-03-08 07:35:04] prism-tunnel-backend: not active (may be starting/stopping)
+[2026-03-08 07:35:05] prism-tunnel-frontend: not active (may be starting/stopping)
+[2026-03-08 07:35:05] API: OK (status 401)
+[2026-03-08 07:35:06] Frontend: OK (status 200)
+[2026-03-08 07:35:06] MongoDB: running
+[2026-03-08 07:35:06] --- Monitor check complete ---
+[2026-03-08 07:40:01] --- Monitor check started ---
+[2026-03-08 07:40:01] Disk: 21% OK
+[2026-03-08 07:40:01] Memory: 2% OK
+[2026-03-08 07:40:01] CPU: 0% OK (load: 1.01)
+[2026-03-08 07:40:02] prism-backend: not active (may be starting/stopping)
+[2026-03-08 07:40:03] prism-frontend: not active (may be starting/stopping)
+[2026-03-08 07:40:04] prism-tunnel-backend: not active (may be starting/stopping)
+[2026-03-08 07:40:05] prism-tunnel-frontend: not active (may be starting/stopping)
+[2026-03-08 07:40:05] API: OK (status 401)
+[2026-03-08 07:40:05] Frontend: OK (status 200)
+[2026-03-08 07:40:05] MongoDB: running
+[2026-03-08 07:40:05] --- Monitor check complete ---
+[2026-03-08 07:45:01] --- Monitor check started ---
+[2026-03-08 07:45:01] Disk: 21% OK
+[2026-03-08 07:45:01] Memory: 5% OK
+[2026-03-08 07:45:01] CPU: 0% OK (load: 1.23)
+[2026-03-08 07:45:02] prism-backend: not active (may be starting/stopping)
+[2026-03-08 07:45:03] prism-frontend: not active (may be starting/stopping)
+[2026-03-08 07:45:04] prism-tunnel-backend: not active (may be starting/stopping)
+[2026-03-08 07:45:05] prism-tunnel-frontend: not active (may be starting/stopping)
+[2026-03-08 07:45:05] API: OK (status 401)
+[2026-03-08 07:45:05] Frontend: OK (status 200)
+[2026-03-08 07:45:05] MongoDB: running
+[2026-03-08 07:45:05] --- Monitor check complete ---
+[2026-03-08 07:50:01] --- Monitor check started ---
+[2026-03-08 07:50:01] Disk: 21% OK
+[2026-03-08 07:50:01] Memory: 5% OK
+[2026-03-08 07:50:01] CPU: 0% OK (load: 1.03)
+[2026-03-08 07:50:02] prism-backend: not active (may be starting/stopping)
+[2026-03-08 07:50:03] prism-frontend: not active (may be starting/stopping)
+[2026-03-08 07:50:04] prism-tunnel-backend: not active (may be starting/stopping)
+[2026-03-08 07:50:05] prism-tunnel-frontend: not active (may be starting/stopping)
+[2026-03-08 07:50:05] API: OK (status 401)
+[2026-03-08 07:50:05] Frontend: OK (status 200)
+[2026-03-08 07:50:05] MongoDB: running
+[2026-03-08 07:50:05] --- Monitor check complete ---
+[2026-03-08 07:55:01] --- Monitor check started ---
+[2026-03-08 07:55:01] Disk: 21% OK
+[2026-03-08 07:55:01] Memory: 5% OK
+[2026-03-08 07:55:01] CPU: 0% OK (load: 1.07)
+[2026-03-08 07:55:02] prism-backend: not active (may be starting/stopping)
+[2026-03-08 07:55:03] prism-frontend: not active (may be starting/stopping)
+[2026-03-08 07:55:04] prism-tunnel-backend: not active (may be starting/stopping)
+[2026-03-08 07:55:05] prism-tunnel-frontend: not active (may be starting/stopping)
+[2026-03-08 07:55:06] API: OK (status 401)
+[2026-03-08 07:55:06] Frontend: OK (status 200)
+[2026-03-08 07:55:06] MongoDB: running
+[2026-03-08 07:55:06] --- Monitor check complete ---
+[2026-03-08 08:00:01] --- Monitor check started ---
+[2026-03-08 08:00:01] Disk: 21% OK
+[2026-03-08 08:00:01] Memory: 4% OK
+[2026-03-08 08:00:01] CPU: 0% OK (load: 1.16)
+[2026-03-08 08:00:02] prism-backend: not active (may be starting/stopping)
+[2026-03-08 08:00:03] prism-frontend: not active (may be starting/stopping)
+[2026-03-08 08:00:04] prism-tunnel-backend: not active (may be starting/stopping)
+[2026-03-08 08:00:05] prism-tunnel-frontend: not active (may be starting/stopping)
+[2026-03-08 08:00:05] API: OK (status 401)
+[2026-03-08 08:00:05] Frontend: OK (status 200)
+[2026-03-08 08:00:05] MongoDB: running
+[2026-03-08 08:00:05] --- Monitor check complete ---
+[2026-03-08 08:05:01] --- Monitor check started ---
+[2026-03-08 08:05:01] Disk: 21% OK
+[2026-03-08 08:05:01] Memory: 5% OK
+[2026-03-08 08:05:01] CPU: 0% OK (load: 1.07)
+[2026-03-08 08:05:02] prism-backend: not active (may be starting/stopping)
+[2026-03-08 08:05:03] prism-frontend: not active (may be starting/stopping)
+[2026-03-08 08:05:04] prism-tunnel-backend: not active (may be starting/stopping)
+[2026-03-08 08:05:05] prism-tunnel-frontend: not active (may be starting/stopping)
+[2026-03-08 08:05:05] API: OK (status 401)
+[2026-03-08 08:05:05] Frontend: OK (status 200)
+[2026-03-08 08:05:05] MongoDB: running
+[2026-03-08 08:05:05] --- Monitor check complete ---
+[2026-03-08 08:10:01] --- Monitor check started ---
+[2026-03-08 08:10:01] Disk: 21% OK
+[2026-03-08 08:10:01] Memory: 5% OK
+[2026-03-08 08:10:01] CPU: 0% OK (load: 1.00)
+[2026-03-08 08:10:02] prism-backend: not active (may be starting/stopping)
+[2026-03-08 08:10:03] prism-frontend: not active (may be starting/stopping)
+[2026-03-08 08:10:04] prism-tunnel-backend: not active (may be starting/stopping)
+[2026-03-08 08:10:05] prism-tunnel-frontend: not active (may be starting/stopping)
+[2026-03-08 08:10:06] API: OK (status 401)
+[2026-03-08 08:10:06] Frontend: OK (status 200)
+[2026-03-08 08:10:06] MongoDB: running
+[2026-03-08 08:10:06] --- Monitor check complete ---
+[2026-03-08 08:15:01] --- Monitor check started ---
+[2026-03-08 08:15:01] Disk: 21% OK
+[2026-03-08 08:15:01] Memory: 4% OK
+[2026-03-08 08:15:01] CPU: 0% OK (load: 1.49)
+[2026-03-08 08:15:02] prism-backend: not active (may be starting/stopping)
+[2026-03-08 08:15:03] prism-frontend: not active (may be starting/stopping)
+[2026-03-08 08:15:04] prism-tunnel-backend: not active (may be starting/stopping)
+[2026-03-08 08:15:05] prism-tunnel-frontend: not active (may be starting/stopping)
+[2026-03-08 08:15:05] API: OK (status 401)
+[2026-03-08 08:15:05] Frontend: OK (status 200)
+[2026-03-08 08:15:05] MongoDB: running
+[2026-03-08 08:15:05] --- Monitor check complete ---
+[2026-03-08 08:20:01] --- Monitor check started ---
+[2026-03-08 08:20:01] Disk: 21% OK
+[2026-03-08 08:20:01] Memory: 2% OK
+[2026-03-08 08:20:01] CPU: 0% OK (load: 1.34)
+[2026-03-08 08:20:02] prism-backend: not active (may be starting/stopping)
+[2026-03-08 08:20:03] prism-frontend: not active (may be starting/stopping)
+[2026-03-08 08:20:04] prism-tunnel-backend: not active (may be starting/stopping)
+[2026-03-08 08:20:05] prism-tunnel-frontend: not active (may be starting/stopping)
+[2026-03-08 08:20:05] API: OK (status 401)
+[2026-03-08 08:20:05] Frontend: OK (status 200)
+[2026-03-08 08:20:05] MongoDB: running
+[2026-03-08 08:20:05] --- Monitor check complete ---

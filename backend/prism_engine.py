@@ -157,12 +157,17 @@ def compute_behavioral_ratios_v1(behavioral_forces):
 
     # Compute ratios with zero-safety rule (Spec 1.0.0)
     # If denominator is 0, ratio evaluates to 0 (not infinity)
+    def safe_ratio(numer, denom):
+        if denom <= 0:
+            return 0.0
+        return numer / denom
+    
     return {
-        "drive_vs_structure": drive / structure if structure > 0 else 0.0,
-        "drive_vs_bonding": drive / bonding if bonding > 0 else 0.0,
-        "bonding_vs_identity": bonding / identity if identity > 0 else 0.0,
-        "structure_vs_expansion": structure / expansion if expansion > 0 else 0.0,
-        "cognition_vs_drive": cognition / drive if drive > 0 else 0.0
+        "drive_vs_structure": safe_ratio(drive, structure),
+        "drive_vs_bonding": safe_ratio(drive, bonding),
+        "bonding_vs_identity": safe_ratio(bonding, identity),
+        "structure_vs_expansion": safe_ratio(structure, expansion),
+        "cognition_vs_drive": safe_ratio(cognition, drive)
     }
 
 
