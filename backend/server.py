@@ -42,6 +42,7 @@ from plutchik import compute_plutchik_pair_emotion, EMOTION_COLORS, DYAD_LABELS,
 from interpretation import render_report
 from personal_reading import render_personal_reading as _render_personal_reading
 from pair_reading import render_pair_reading as _render_pair_reading
+from safe_compute import safe_compute_full_profile, validate_birth_data
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -662,10 +663,17 @@ async def email_login(request: Request, data: EmailLogin, response: Response):
 @limiter.limit("3/minute")
 @api_router.post("/profile/onboard")
 async def onboard(request: Request, data: OnboardingInput, user=Depends(get_current_user)):
+    # Validate inputs before computation
+    is_valid, error_msg = validate_birth_data(data.birth_date, data.birth_time, data.timezone, data.latitude, data.longitude)
+    if not is_valid:
+        raise HTTPException(status_code=400, detail=error_msg)
+    
     try:
-        profile = await run_with_timeout(compute_full_profile, data.birth_date, data.birth_time, data.timezone, data.latitude, data.longitude, timeout_s=30, label="onboard compute")
+        profile = await run_with_timeout(safe_compute_full_profile, data.birth_date, data.birth_time, data.timezone, data.latitude, data.longitude, timeout_s=30, label="onboard compute")
     except HTTPException:
         raise
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:
         logger.error(f"Engine computation error: {e}")
         raise HTTPException(status_code=400, detail=f"Chart computation failed: {str(e)}")
@@ -3551,29 +3559,37 @@ async def claim_invite(invite_id: str, request: Request, response: Response):
             bt = birth_time or "12:00"
             blat = float(latitude or 0)
             blng = float(longitude or 0)
-            profile = compute_full_profile(birth_date, bt, tz, blat, blng)
             
-            # Store encrypted birth data
-            birth_record = encrypt_birth_data({
-                "user_id": user_id, "birth_date": birth_date, "birth_time": bt,
-                "timezone": tz, "latitude": blat, "longitude": blng, "city": city,
-            })
-            await db.birth_data.update_one({"user_id": user_id}, {"$set": birth_record}, upsert=True)
-            
-            # Store forces, pillars, signature, chart
-            forces_doc = {"user_id": user_id, **profile["forces"]["forces"], "chart_math_version": CHART_MATH_VERSION, "computed_at": now}
-            await db.planetary_force_profiles.update_one({"user_id": user_id}, {"$set": forces_doc}, upsert=True)
-            pillar_doc = {"user_id": user_id, **profile["pillars"], "computed_at": now}
-            await db.pillar_profiles.update_one({"user_id": user_id}, {"$set": pillar_doc}, upsert=True)
-            chart_meta = {"user_id": user_id, "lagna_sign": profile["chart"]["lagna_sign"],
-                "sun_sign": profile["chart"]["D1"]["Sun"]["sign"], "moon_sign": profile["chart"]["D1"]["Moon"]["sign"],
-                "chart_math_version": CHART_MATH_VERSION, "computed_at": now}
-            await db.chart_metadata.update_one({"user_id": user_id}, {"$set": chart_meta}, upsert=True)
-            sig_doc = {"user_id": user_id, **profile["signature"], "computed_at": now}
-            await db.structural_signatures.update_one({"user_id": user_id}, {"$set": sig_doc}, upsert=True)
-            
-            await db.users.update_one({"user_id": user_id}, {"$set": {"onboarded": True, "city": city}})
-            user_doc["onboarded"] = True
+            # Validate inputs before computation
+            is_valid, error_msg = validate_birth_data(birth_date, bt, tz, blat, blng)
+            if not is_valid:
+                logger.error(f"Birth data validation failed during claim: {error_msg}")
+                # Still create user but don't mark as onboarded
+            else:
+                # Use safe wrapper for computation
+                profile = safe_compute_full_profile(birth_date, bt, tz, blat, blng)
+                
+                # Store encrypted birth data
+                birth_record = encrypt_birth_data({
+                    "user_id": user_id, "birth_date": birth_date, "birth_time": bt,
+                    "timezone": tz, "latitude": blat, "longitude": blng, "city": city,
+                })
+                await db.birth_data.update_one({"user_id": user_id}, {"$set": birth_record}, upsert=True)
+                
+                # Store forces, pillars, signature, chart
+                forces_doc = {"user_id": user_id, **profile["forces"]["forces"], "chart_math_version": CHART_MATH_VERSION, "computed_at": now}
+                await db.planetary_force_profiles.update_one({"user_id": user_id}, {"$set": forces_doc}, upsert=True)
+                pillar_doc = {"user_id": user_id, **profile["pillars"], "computed_at": now}
+                await db.pillar_profiles.update_one({"user_id": user_id}, {"$set": pillar_doc}, upsert=True)
+                chart_meta = {"user_id": user_id, "lagna_sign": profile["chart"]["lagna_sign"],
+                    "sun_sign": profile["chart"]["D1"]["Sun"]["sign"], "moon_sign": profile["chart"]["D1"]["Moon"]["sign"],
+                    "chart_math_version": CHART_MATH_VERSION, "computed_at": now}
+                await db.chart_metadata.update_one({"user_id": user_id}, {"$set": chart_meta}, upsert=True)
+                sig_doc = {"user_id": user_id, **profile["signature"], "computed_at": now}
+                await db.structural_signatures.update_one({"user_id": user_id}, {"$set": sig_doc}, upsert=True)
+                
+                await db.users.update_one({"user_id": user_id}, {"$set": {"onboarded": True, "city": city}})
+                user_doc["onboarded"] = True
         except Exception as e:
             logger.error(f"Profile computation during claim failed: {e}", exc_info=True)
             # Don't fail the claim if profile computation fails, but log it
