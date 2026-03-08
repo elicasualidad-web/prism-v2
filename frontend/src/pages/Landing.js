@@ -8,6 +8,7 @@ import ArchetypeDeck from '../components/ArchetypeDeck';
 import ArchetypeSymbol from '../components/ArchetypeSymbol';
 import LensExplorer from '../components/LensExplorer';
 import LanguagePicker from '../components/LanguagePicker';
+import Hero3DScene from '../components/Hero3DScene';
 import { ArrowRight, LogIn } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -140,7 +141,7 @@ export default function Landing() {
                 {t('landing.cta')} <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
               </button>
             </div>
-            <HeroSnapshot />
+            <Hero3DScene />
           </div>
         </div>
       </section>
