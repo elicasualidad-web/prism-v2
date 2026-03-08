@@ -3575,7 +3575,9 @@ async def claim_invite(invite_id: str, request: Request, response: Response):
             await db.users.update_one({"user_id": user_id}, {"$set": {"onboarded": True, "city": city}})
             user_doc["onboarded"] = True
         except Exception as e:
-            logger.error(f"Profile computation during claim failed: {e}")
+            logger.error(f"Profile computation during claim failed: {e}", exc_info=True)
+            # Don't fail the claim if profile computation fails, but log it
+            # The user can complete onboarding later
     
     # Remove ghost from deck, add real user
     deck = await db.decks.find_one({"deck_id": invite["deck_id"]}, {"_id": 0})
