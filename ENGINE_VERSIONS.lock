@@ -1,0 +1,25 @@
+# PRISM Engine Version Lock
+# Frozen: 2026-03-08
+# DO NOT MODIFY WITHOUT EXPLICIT APPROVAL
+
+[versions]
+PLANET_FORCE_MATH_VERSION = "2.0.0"
+BEHAVIORAL_FORCE_MATH_VERSION = "1.0.0"
+BEHAVIORAL_RATIO_MATH_VERSION = "1.0.0"
+
+[frozen]
+date = "2026-03-08"
+status = "FROZEN"
+reason = "UI/UX development phase - empirical validation pending"
+
+[contact]
+for_thawing_contact = "Mataleon"
+
+[notes]
+# V2.0.0 changes from V1:
+# - Additive formula replaces multiplicative
+# - Angular proximity added (5% weight)
+# - Weights: house 35%, aspect 30%, dignity 20%, role 10%, angular 5%
+# - Zero-safety: division by zero returns 0.0 (not infinity)
+
+# V1 archived at: archive/v1_planetary_force_engine.py
