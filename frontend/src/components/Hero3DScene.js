@@ -24,11 +24,11 @@ function TorusKnot() {
     <mesh ref={meshRef} castShadow receiveShadow>
       <torusKnotGeometry args={[1, 0.3, 128, 32]} />
       <meshStandardMaterial
-        color="#6A00FF"
-        roughness={0.3}
-        metalness={0.6}
-        emissive="#2D0050"
-        emissiveIntensity={0.2}
+        color="#FFFFFF"
+        roughness={0.2}
+        metalness={0.1}
+        emissive="#FF00FF"
+        emissiveIntensity={0.8}
       />
     </mesh>
   );
@@ -56,7 +56,7 @@ function Scene() {
 export default function Hero3DScene() {
   return (
     <div
-      className="rounded-2xl overflow-hidden"
+      className="relative rounded-2xl overflow-hidden"
       style={{
         background: D.surface,
         border: `1px solid ${D.border}`,
@@ -65,6 +65,23 @@ export default function Hero3DScene() {
       }}
       data-testid="hero-3d-scene"
     >
+      <div
+        style={{
+          position: 'absolute',
+          top: '12px',
+          left: '12px',
+          zIndex: 9999,
+          backgroundColor: '#FF0000',
+          color: '#FFFFFF',
+          padding: '4px 8px',
+          borderRadius: '4px',
+          fontSize: '12px',
+          fontWeight: 'bold',
+          fontFamily: 'monospace',
+        }}
+      >
+        3D HERO DEBUG
+      </div>
       <Canvas
         shadows
         camera={{ position: [0, 0, 4], fov: 45 }}
