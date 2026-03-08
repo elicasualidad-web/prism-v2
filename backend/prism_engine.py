@@ -155,7 +155,8 @@ def compute_behavioral_ratios_v1(behavioral_forces):
     expansion = behavioral_forces["expansion"]
     cognition = behavioral_forces["cognition"]
 
-    # Compute ratios with zero-safety rule
+    # Compute ratios with zero-safety rule (Spec 1.0.0)
+    # If denominator is 0, ratio evaluates to 0 (not infinity)
     return {
         "drive_vs_structure": drive / structure if structure > 0 else 0.0,
         "drive_vs_bonding": drive / bonding if bonding > 0 else 0.0,
