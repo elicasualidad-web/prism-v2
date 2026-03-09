@@ -1,0 +1,171 @@
+{
+  "meta": {
+    "name": "PRISM Interpretation Enhancements v1.1",
+    "version": "1.1.0",
+    "description": "Easy impactful improvements to interpretation layer",
+    "added": [
+      "catch_it_early_moments",
+      "confidence_qualifiers", 
+      "you_both_comparisons",
+      "temporal_framing",
+      "expanded_capstones",
+      "combo_aware_traits"
+    ]
+  },
+  
+  "catch_it_early_moments": {
+    "description": "Specific timing cues for when to address tension",
+    "patterns": {
+      "withdrawal": [
+        "When they go quiet for a day — that's the moment. Not after a week of silence.",
+        "The first time they cancel plans without rescheduling. That's the signal.",
+        "When they stop sharing small things. Catch it before the big things go unshared."
+      ],
+      "escalation": [
+        "When you feel the heat rising in your chest. Pause there — not when words are already out.",
+        "The second time you bring up the same issue. That's the loop starting.",
+        "When you're both talking louder but saying less. That's the moment to step back."
+      ],
+      "avoidance": [
+        "When you start typing a message then delete it three times. Send it — or talk in person.",
+        "The first time you think 'it's not worth bringing up.' It probably is.",
+        "When you find yourself venting to a friend instead of them. Redirect back."
+      ]
+    }
+  },
+  
+  "confidence_qualifiers": {
+    "description": "Confidence labels for score reliability",
+    "thresholds": {
+      "high": {"min": 70, "label": "High confidence — consistent across multiple measures"},
+      "medium": {"min": 40, "label": "Moderate confidence — some variation in readings"},
+      "low": {"min": 0, "label": "Emerging pattern — treat as tendency, not certainty"}
+    },
+    "application": {
+      "attraction": "Based on Venus/Mars/Moon alignment",
+      "friction": "Based on Mars/Saturn/Rahu differences", 
+      "stability": "Based on Saturn balance and structural similarity",
+      "repair": "Based on Moon/Mercury/Jupiter alignment"
+    }
+  },
+  
+  "you_both_comparisons": {
+    "description": "One-line similarity/difference pattern calls",
+    "templates": [
+      "You both run {trait} — but {person_b} cools down faster.",
+      "You both need {need} — {person_a} asks directly, {person_b} waits to be offered.",
+      "You're similar in {trait}, opposite in {other_trait}. The first bonds you; the second grows you.",
+      "You both feel deeply ({moon_comparison}), but {person_a} shows it and {person_b} processes it first.",
+      "Same intensity ({mars_comparison}), different rhythms. That's where the friction lives."
+    ],
+    "examples": {
+      "high_high": "You both run hot — but they cool down faster.",
+      "high_low": "You want to talk it out; they need time to process. Neither is wrong — just different speeds.",
+      "similar_moons": "You both feel deeply, but you show it and they process it first.",
+      "mars_gap": "Same intensity, different rhythms. That's where the friction lives."
+    }
+  },
+  
+  "temporal_framing": {
+    "description": "Prefix insights with timing context",
+    "prefixes": {
+      "current": [
+        "Right now, this pattern shows up as...",
+        "Currently, you tend to...",
+        "In this phase, the dynamic is..."
+      ],
+      "tendency": [
+        "Over time, this tends to become...",
+        "The long-term trajectory suggests...",
+        "If nothing changes, this pattern usually..."
+      ],
+      "early_relationship": [
+        "Early on, this feels like...",
+        "In the beginning, watch for...",
+        "The honeymoon phase may hide..."
+      ],
+      "established": [
+        "Once settled, this becomes...",
+        "In an established bond, expect...",
+        "The comfort zone brings..."
+      ]
+    }
+  },
+  
+  "expanded_capstones": {
+    "description": "Additional specific variants per match type",
+    "match_types": {
+      "Steady Heat": [
+        "Beautiful when maintained — easy to take for granted.",
+        "The warmth is real. Keep stoking it deliberately.",
+        "Comfortable intensity. Don't mistake habit for choice.",
+        "Strong pull, solid ground. The risk is complacency."
+      ],
+      "Same Rhythm": [
+        "You understand each other fast. Growth comes slower.",
+        "Mirror patterns. Comforting — until it becomes echo chamber.",
+        "Similar wiring. The challenge is introducing new voltage.",
+        "Easy flow. Make sure you're not just avoiding the hard currents."
+      ],
+      "Built Over Time": [
+        "Not dramatic at the start. Still standing at year five.",
+        "Slow trust, deep roots. Don't let routine replace presence.",
+        "Earned connection. The danger is taking the foundation for granted.",
+        "Consistency over intensity. Keep choosing each other."
+      ],
+      "We Find Our Way Back": [
+        "Exceptional recovery capacity. Use it early, not just after big breaks.",
+        "You reconnect well. Ask: what keeps disconnecting you?",
+        "Resilient bond. Don't let 'we always fix it' become a reason to break it.",
+        "Strong repair muscles. Prevent the injury, don't just rehab it."
+      ],
+      "Handle with Care": [
+        "Delicate harmony. Speak early, not after resentment builds.",
+        "Beautiful but fragile. Honesty > peace in the long run.",
+        "Kindness is your strength. Don't let it become avoidance.",
+        "Gentle connection. Practice small disagreements to build tolerance."
+      ]
+    }
+  },
+  
+  "combo_aware_traits": {
+    "description": "Lines for common trait combinations",
+    "combinations": {
+      "high_bonding_low_exclusivity": [
+        "You go deep, but you don't need to own the connection. Depth without possession.",
+        "Loyal without being possessive. You want presence, not surveillance.",
+        "Committed but not clingy. Your depth doesn't demand monopoly."
+      ],
+      "high_bonding_high_exclusivity": [
+        "All in, and you need to know they are too. Depth plus definition.",
+        "You don't do casual. When you're in, you want the whole thing — clear and mutual.",
+        "Intense loyalty with clear boundaries. Ambiguity is your kryptonite."
+      ],
+      "low_bonding_low_exclusivity": [
+        "You start light and stay flexible. No rush, no pressure.",
+        "Easy entry, easy pace. Depth grows if it grows — not forced.",
+        "Low initial investment, high adaptability. You let things find their level."
+      ],
+      "high_communication_high_confrontation": [
+        "You say what you mean and you mean what you say. Direct and willing to stand by it.",
+        "Clear words, strong spine. You communicate directly and defend your position.",
+        "Articulate and assertive. You name things and you don't back down easily."
+      ],
+      "high_repair_low_stability": [
+        "You fix well what breaks often. Strong recovery, shaky ground.",
+        "Excellent repair skills — but ask why you need them so much.",
+        "You reconnect beautifully. Consider what keeps disconnecting you."
+      ],
+      "high_moon_low_saturn": [
+        "Feel deeply, structure lightly. Rich inner world, flexible boundaries.",
+        "Emotionally available, structurally loose. You feel everything and hold it loosely.",
+        "Heart wide open, guard low. You respond fully but may lack containment."
+      ],
+      "low_moon_high_saturn": [
+        "Structurally solid, emotionally reserved. Reliable but not always reachable.",
+        "Strong boundaries, contained feelings. You hold steady but may seem distant.",
+        "Built to last, hard to read. Your stability is your love language."
+      ]
+    }
+  }
+}

@@ -31,6 +31,14 @@ if _lib_trans_path.exists():
     with open(_lib_trans_path, encoding="utf-8") as f:
         _lib_translations = json.load(f)
 
+# ═══ ENHANCEMENTS v1.1 ═══
+# Load enhancement content
+_enhancements_path = _dir / "enhancements_v1.1.json"
+_ENHANCEMENTS = {}
+if _enhancements_path.exists():
+    with open(_enhancements_path, encoding="utf-8") as f:
+        _ENHANCEMENTS = json.load(f).get("enhancements", {})
+
 
 def _get_lib(lang: str = "en") -> dict:
     """Return library merged with language translations. Falls back to English."""
@@ -98,6 +106,100 @@ def compute_traits(planet_force: dict, pillars: dict) -> dict:
         "ControlThroughStructure": _clamp(0.60 * pf["Saturn"] + 0.40 * pf["Sun"]),
         "ControlThroughSpace": _clamp(0.60 * pf["Rahu"] + 0.40 * (100 - P["intimacy"])),
     }
+
+
+# ═══ ENHANCEMENT FUNCTIONS v1.1 ═══
+
+def _get_confidence_qualifier(score: float) -> str:
+    """Return confidence label for a compatibility index score."""
+    if not _ENHANCEMENTS:
+        return ""
+    thresholds = _ENHANCEMENTS.get("confidence_qualifiers", {}).get("thresholds", {})
+    if score >= thresholds.get("high", {}).get("min", 70):
+        return thresholds["high"]["label"]
+    elif score >= thresholds.get("medium", {}).get("min", 40):
+        return thresholds["medium"]["label"]
+    else:
+        return thresholds.get("low", {}).get("label", "")
+
+
+def _get_catch_it_early_moment(loop_type: str, pattern: str = "withdrawal") -> str:
+    """Return specific timing cue for addressing tension."""
+    if not _ENHANCEMENTS:
+        return ""
+    moments = _ENHANCEMENTS.get("catch_it_early_moments", {}).get("patterns", {}).get(pattern, [])
+    if moments:
+        return _pick_one(moments, f"{loop_type}:{pattern}")
+    return ""
+
+
+def _get_you_both_comparison(forces_a: dict, forces_b: dict) -> str:
+    """Generate one-line similarity/difference pattern."""
+    if not _ENHANCEMENTS:
+        return ""
+    examples = _ENHANCEMENTS.get("you_both_comparisons", {}).get("examples", {})
+    
+    mars_a, mars_b = forces_a.get("Mars", 50), forces_b.get("Mars", 50)
+    moon_a, moon_b = forces_a.get("Moon", 50), forces_b.get("Moon", 50)
+    
+    if abs(mars_a - mars_b) < 10 and mars_a > 60:
+        return examples.get("high_high", "You both run high intensity.")
+    elif abs(mars_a - mars_b) > 20:
+        return examples.get("high_low", "Different speeds — that's where friction lives.")
+    elif abs(moon_a - moon_b) < 10 and moon_a > 60:
+        return examples.get("similar_moons", "You both feel deeply, but express it differently.")
+    
+    return ""
+
+
+def _get_temporal_framing(context: str = "current") -> str:
+    """Return temporal prefix for insights."""
+    if not _ENHANCEMENTS:
+        return ""
+    prefixes = _ENHANCEMENTS.get("temporal_framing", {}).get("prefixes", {}).get(context, [])
+    if prefixes:
+        return _pick_one(prefixes, context)
+    return ""
+
+
+def _get_expanded_capstone(match_type: str, seed: str = "") -> str:
+    """Return expanded capstone variant for match type."""
+    if not _ENHANCEMENTS:
+        return ""
+    capstones = _ENHANCEMENTS.get("expanded_capstones", {}).get("match_types", {}).get(match_type, [])
+    if capstones:
+        return _pick_one(capstones, seed or match_type)
+    return ""
+
+
+def _get_combo_aware_trait(bonding_depth: float, exclusivity_need: float,
+                          moon: float = None, saturn: float = None) -> str:
+    """Return combo-aware trait description."""
+    if not _ENHANCEMENTS:
+        return ""
+    combos = _ENHANCEMENTS.get("combo_aware_traits", {}).get("combinations", {})
+    
+    if bonding_depth >= 65 and exclusivity_need <= 45:
+        lines = combos.get("high_bonding_low_exclusivity", [])
+        if lines:
+            return _pick_one(lines, f"{bonding_depth}:{exclusivity_need}")
+    
+    if bonding_depth >= 65 and exclusivity_need >= 65:
+        lines = combos.get("high_bonding_high_exclusivity", [])
+        if lines:
+            return _pick_one(lines, f"{bonding_depth}:{exclusivity_need}")
+    
+    if moon and saturn:
+        if moon >= 65 and saturn <= 45:
+            lines = combos.get("high_moon_low_saturn", [])
+            if lines:
+                return _pick_one(lines, f"{moon}:{saturn}")
+        elif moon <= 45 and saturn >= 65:
+            lines = combos.get("low_moon_high_saturn", [])
+            if lines:
+                return _pick_one(lines, f"{moon}:{saturn}")
+    
+    return ""
 
 
 def _bucket(x):
@@ -532,14 +634,21 @@ def _build_bonding_lines(chart=None, forces=None, name="", seed_base="", user_id
     if chart and forces and name:
         mechs = compute_mechanism_description(chart, forces, name, tone=tone, lang=lang)
         return mechs.get("bonding_lines", [])
-    # Fallback
-    options = _LIB.get("persona", {}).get("bonding_lines", [])
-    if not options:
+    # Fallback - bonding_lines is a dict with trait keys
+    bonding_dict = _LIB.get("persona", {}).get("bonding_lines", {})
+    if not bonding_dict:
+        return []
+    # Collect all lines from all trait buckets
+    all_lines = []
+    for trait_lines in bonding_dict.values():
+        if isinstance(trait_lines, list):
+            all_lines.extend(trait_lines)
+    if not all_lines:
         return []
     lines = []
-    for i in range(min(3, len(options))):
+    for i in range(min(3, len(all_lines))):
         seed = _make_seed(seed_base, user_id, "bond", str(i))
-        lines.append(_pick_one(options, seed))
+        lines.append(_pick_one(all_lines, seed))
     return lines[:3]
 
 
@@ -921,6 +1030,90 @@ def render_report(
     }
     sections.append(section_truth)
 
+    # ═══ ENHANCEMENTS v1.1 — INTEGRATED ═══
+    
+    # 1. Confidence Qualifiers
+    confidence_section = {
+        "id": "confidence_qualifiers",
+        "title": "How confident is this reading",
+        "indices": {
+            "attraction": {
+                "score": round(I["attraction"], 1),
+                "confidence": _get_confidence_qualifier(I["attraction"])
+            },
+            "friction": {
+                "score": round(I["friction"], 1),
+                "confidence": _get_confidence_qualifier(I["friction"])
+            },
+            "stability": {
+                "score": round(I["stability"], 1),
+                "confidence": _get_confidence_qualifier(I["stability"])
+            },
+            "repair": {
+                "score": round(I["repair"], 1),
+                "confidence": _get_confidence_qualifier(I["repair"])
+            }
+        }
+    }
+    sections.append(confidence_section)
+    
+    # 2. Catch It Early Moment
+    catch_pattern = "withdrawal" if "withdraw" in loop_type else "escalation" if "volatility" in loop_type or "hot" in loop_type else "avoidance"
+    catch_early = _get_catch_it_early_moment(loop_type, catch_pattern)
+    if catch_early:
+        sections.append({
+            "id": "catch_it_early",
+            "title": "Catch it early",
+            "moment": catch_early.replace("{A}", nameA).replace("{B}", nameB)
+        })
+    
+    # 3. You Both Comparison
+    you_both = _get_you_both_comparison(pf_a, pf_b)
+    if you_both:
+        sections.append({
+            "id": "you_both",
+            "title": "What you share",
+            "comparison": you_both.replace("{A}", nameA).replace("{B}", nameB).replace("{person_a}", nameA).replace("{person_b}", nameB)
+        })
+    
+    # 4. Temporal Framing
+    temporal = _get_temporal_framing("current")
+    sections.append({
+        "id": "temporal_framing",
+        "title": "Right now",
+        "prefix": temporal
+    })
+    
+    # 5. Expanded Capstone
+    expanded = _get_expanded_capstone(match_type, seed_base)
+    if expanded:
+        sections.append({
+            "id": "expanded_capstone",
+            "title": "The deeper pattern",
+            "capstone": expanded.replace("{A}", nameA).replace("{B}", nameB)
+        })
+    
+    # 6. Combo-Aware Traits
+    combo_a = _get_combo_aware_trait(
+        traits_a.get("BondingDepth", 50),
+        traits_a.get("ExclusivityNeed", 50),
+        pf_a.get("Moon"),
+        pf_a.get("Saturn")
+    )
+    combo_b = _get_combo_aware_trait(
+        traits_b.get("BondingDepth", 50),
+        traits_b.get("ExclusivityNeed", 50),
+        pf_b.get("Moon"),
+        pf_b.get("Saturn")
+    )
+    if combo_a or combo_b:
+        sections.append({
+            "id": "combo_traits",
+            "title": "Your unique pattern",
+            "persona_a": {"name": nameA, "trait": combo_a} if combo_a else {},
+            "persona_b": {"name": nameB, "trait": combo_b} if combo_b else {}
+        })
+
     # ═══ BUILD MARKDOWN ═══
     md_lines = []
     # Title
@@ -1030,6 +1223,41 @@ def render_report(
             if sec.get("line"):
                 md_lines.append(f"> {sec['line']}")
             md_lines.append("")
+        
+        # ═══ ENHANCEMENT SECTIONS v1.1 ═══
+        elif sec["id"] == "confidence_qualifiers":
+            md_lines.append("Key scores and how much to trust them:")
+            md_lines.append("")
+            for idx_name, idx_data in sec.get("indices", {}).items():
+                md_lines.append(f"- **{idx_name.capitalize()}**: {idx_data['score']} — *{idx_data['confidence']}*")
+            md_lines.append("")
+        
+        elif sec["id"] == "catch_it_early":
+            if sec.get("moment"):
+                md_lines.append(f"**{sec['moment']}**")
+                md_lines.append("")
+        
+        elif sec["id"] == "you_both":
+            if sec.get("comparison"):
+                md_lines.append(f"**{sec['comparison']}**")
+                md_lines.append("")
+        
+        elif sec["id"] == "temporal_framing":
+            if sec.get("prefix"):
+                md_lines.append(f"*{sec['prefix']}*")
+                md_lines.append("")
+        
+        elif sec["id"] == "expanded_capstone":
+            if sec.get("capstone"):
+                md_lines.append(f"*{sec['capstone']}*")
+                md_lines.append("")
+        
+        elif sec["id"] == "combo_traits":
+            for who_key in ["persona_a", "persona_b"]:
+                p = sec.get(who_key, {})
+                if p.get("trait"):
+                    md_lines.append(f"**{p.get('name', who_key)}**: {p['trait']}")
+            md_lines.append("")
 
         md_lines.append("---")
         md_lines.append("")
@@ -1050,6 +1278,51 @@ def render_report(
         "polarity_key": polarity,
         "sections": sections,
     }
+
+    # ═══ ADD V2 INTERPRETATION LAYER ═══
+    v2_interpretation = {}
+    if INTERPRETATION_V2_AVAILABLE:
+        try:
+            # Generate v2 interpretation for each person
+            v2_a = generate_interpretation_v2(
+                pf_a,
+                {k: pf_a.get(k.replace('_force', ''), 50) for k in [
+                    'identity', 'emotional_responsiveness', 'drive', 'cognition',
+                    'expansion', 'bonding', 'structure', 'amplification', 'detachment'
+                ]},
+                {},  # behavioral_ratios not directly available, will use traits
+                'intimacy'
+            )
+            v2_b = generate_interpretation_v2(
+                pf_b,
+                {k: pf_b.get(k.replace('_force', ''), 50) for k in [
+                    'identity', 'emotional_responsiveness', 'drive', 'cognition',
+                    'expansion', 'bonding', 'structure', 'amplification', 'detachment'
+                ]},
+                {},
+                'intimacy'
+            )
+            
+            # Build v2 section
+            v2_interpretation = {
+                "enabled": True,
+                "version": "2.0",
+                "person_a": {
+                    "dominant_planets": get_dominant_forces(pf_a, 3),
+                    "warnings": v2_a.get('warnings', [])
+                },
+                "person_b": {
+                    "dominant_planets": get_dominant_forces(pf_b, 3),
+                    "warnings": v2_b.get('warnings', [])
+                }
+            }
+        except Exception as e:
+            v2_interpretation = {"enabled": False, "error": str(e)}
+    else:
+        v2_interpretation = {"enabled": False, "reason": "v2_not_available"}
+
+    # Add v2 to report_json
+    report_json["interpretation_v2"] = v2_interpretation
 
     return {
         "report_markdown": report_md,

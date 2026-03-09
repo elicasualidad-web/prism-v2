@@ -712,6 +712,30 @@ def render_personal_reading(forces: dict, pillars: dict, behavioral: dict, attac
     one_line_options = ONE_LINE_V.get(d1, ONE_LINE_V["Sun"])
     one_line = one_line_options[v]
 
+    # ── ADD V2 INTERPRETATION LAYER ──
+    v2_data = {}
+    try:
+        from interpretation_v2 import generate_interpretation_v2, get_dominant_forces
+        
+        # Generate v2 interpretation
+        v2_interp = generate_interpretation_v2(
+            forces,
+            behavioral,
+            {},  # ratios not directly passed, will compute from behavioral
+            'intimacy'
+        )
+        
+        v2_data = {
+            "enabled": True,
+            "version": "2.0",
+            "dominant_planets": get_dominant_forces(forces, 3),
+            "dominant_behavioral": v2_interp.get('dominant_behavioral', []),
+            "ratio_language": v2_interp.get('ratio_language', {}),
+            "warnings": v2_interp.get('warnings', []),
+        }
+    except Exception as e:
+        v2_data = {"enabled": False, "error": str(e)}
+
     return {
         "name": name,
         "dominant_planet": d1,
@@ -719,4 +743,5 @@ def render_personal_reading(forces: dict, pillars: dict, behavioral: dict, attac
         "attachment": attachment,
         "sections": sections,
         "one_line_truth": one_line,
+        "interpretation_v2": v2_data,
     }
