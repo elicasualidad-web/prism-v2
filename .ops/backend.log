@@ -112294,3 +112294,2727 @@ INFO:     Waiting for application shutdown.
 2026-03-09 00:16:58,965 - server - INFO - MongoDB connection closed gracefully.
 2026-03-09 00:16:58,965 - server - INFO - PRISM server shutdown complete.
 INFO:     Application shutdown complete.
+INFO:     Started server process [201869]
+INFO:     Waiting for application startup.
+2026-03-09 00:17:05,081 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:17:05,082 - server - INFO - Session TTL index ensured.
+2026-03-09 00:17:05,083 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:17:05,083 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:17:05,083 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:17:05,083 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [201880]
+INFO:     Waiting for application startup.
+2026-03-09 00:17:11,239 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:17:11,240 - server - INFO - Session TTL index ensured.
+2026-03-09 00:17:11,240 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:17:11,240 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:17:11,241 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:17:11,241 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [201890]
+INFO:     Waiting for application startup.
+2026-03-09 00:17:17,220 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:17:17,220 - server - INFO - Session TTL index ensured.
+2026-03-09 00:17:17,221 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:17:17,221 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:17:17,221 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:17:17,221 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [201903]
+INFO:     Waiting for application startup.
+2026-03-09 00:17:23,247 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:17:23,248 - server - INFO - Session TTL index ensured.
+2026-03-09 00:17:23,249 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:17:23,249 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:17:23,249 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:17:23,249 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [201914]
+INFO:     Waiting for application startup.
+2026-03-09 00:17:29,234 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:17:29,235 - server - INFO - Session TTL index ensured.
+2026-03-09 00:17:29,236 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:17:29,236 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:17:29,237 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:17:29,237 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [201923]
+INFO:     Waiting for application startup.
+2026-03-09 00:17:35,212 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:17:35,212 - server - INFO - Session TTL index ensured.
+2026-03-09 00:17:35,214 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:17:35,214 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:17:35,214 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:17:35,214 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [201934]
+INFO:     Waiting for application startup.
+2026-03-09 00:17:41,214 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:17:41,214 - server - INFO - Session TTL index ensured.
+2026-03-09 00:17:41,215 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:17:41,215 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:17:41,215 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:17:41,215 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [201943]
+INFO:     Waiting for application startup.
+2026-03-09 00:17:47,199 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:17:47,200 - server - INFO - Session TTL index ensured.
+2026-03-09 00:17:47,201 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:17:47,201 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:17:47,201 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:17:47,201 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [201953]
+INFO:     Waiting for application startup.
+2026-03-09 00:17:53,223 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:17:53,224 - server - INFO - Session TTL index ensured.
+2026-03-09 00:17:53,225 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:17:53,225 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:17:53,225 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:17:53,225 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [201964]
+INFO:     Waiting for application startup.
+2026-03-09 00:17:59,204 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:17:59,205 - server - INFO - Session TTL index ensured.
+2026-03-09 00:17:59,205 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:17:59,206 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:17:59,206 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:17:59,206 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [201973]
+INFO:     Waiting for application startup.
+2026-03-09 00:18:05,210 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:18:05,210 - server - INFO - Session TTL index ensured.
+2026-03-09 00:18:05,211 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:18:05,211 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:18:05,212 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:18:05,212 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [201984]
+INFO:     Waiting for application startup.
+2026-03-09 00:18:11,213 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:18:11,213 - server - INFO - Session TTL index ensured.
+2026-03-09 00:18:11,214 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:18:11,215 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:18:11,215 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:18:11,215 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [201993]
+INFO:     Waiting for application startup.
+2026-03-09 00:18:17,202 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:18:17,202 - server - INFO - Session TTL index ensured.
+2026-03-09 00:18:17,203 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:18:17,203 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:18:17,203 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:18:17,203 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202002]
+INFO:     Waiting for application startup.
+2026-03-09 00:18:23,226 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:18:23,227 - server - INFO - Session TTL index ensured.
+2026-03-09 00:18:23,228 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:18:23,228 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:18:23,228 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:18:23,228 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202013]
+INFO:     Waiting for application startup.
+2026-03-09 00:18:29,209 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:18:29,209 - server - INFO - Session TTL index ensured.
+2026-03-09 00:18:29,210 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:18:29,210 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:18:29,210 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:18:29,210 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202022]
+INFO:     Waiting for application startup.
+2026-03-09 00:18:35,201 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:18:35,202 - server - INFO - Session TTL index ensured.
+2026-03-09 00:18:35,203 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:18:35,203 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:18:35,203 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:18:35,203 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202033]
+INFO:     Waiting for application startup.
+2026-03-09 00:18:41,208 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:18:41,208 - server - INFO - Session TTL index ensured.
+2026-03-09 00:18:41,209 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:18:41,210 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:18:41,210 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:18:41,210 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202042]
+INFO:     Waiting for application startup.
+2026-03-09 00:18:47,205 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:18:47,206 - server - INFO - Session TTL index ensured.
+2026-03-09 00:18:47,206 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:18:47,207 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:18:47,207 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:18:47,207 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202051]
+INFO:     Waiting for application startup.
+2026-03-09 00:18:53,233 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:18:53,234 - server - INFO - Session TTL index ensured.
+2026-03-09 00:18:53,235 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:18:53,235 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:18:53,235 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:18:53,235 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202069]
+INFO:     Waiting for application startup.
+2026-03-09 00:18:59,292 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:18:59,293 - server - INFO - Session TTL index ensured.
+2026-03-09 00:18:59,294 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:18:59,294 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:18:59,294 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:18:59,294 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202079]
+INFO:     Waiting for application startup.
+2026-03-09 00:19:05,205 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:19:05,206 - server - INFO - Session TTL index ensured.
+2026-03-09 00:19:05,207 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:19:05,207 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:19:05,207 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:19:05,207 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202155]
+INFO:     Waiting for application startup.
+2026-03-09 00:19:11,218 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:19:11,218 - server - INFO - Session TTL index ensured.
+2026-03-09 00:19:11,219 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:19:11,219 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:19:11,219 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:19:11,219 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202309]
+INFO:     Waiting for application startup.
+2026-03-09 00:19:17,283 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:19:17,283 - server - INFO - Session TTL index ensured.
+2026-03-09 00:19:17,284 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:19:17,284 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:19:17,285 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:19:17,285 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202326]
+INFO:     Waiting for application startup.
+2026-03-09 00:19:23,426 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:19:23,426 - server - INFO - Session TTL index ensured.
+2026-03-09 00:19:23,427 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:19:23,428 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:19:23,428 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:19:23,428 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202337]
+INFO:     Waiting for application startup.
+2026-03-09 00:19:29,639 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:19:29,640 - server - INFO - Session TTL index ensured.
+2026-03-09 00:19:29,641 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:19:29,641 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:19:29,641 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:19:29,641 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202346]
+INFO:     Waiting for application startup.
+2026-03-09 00:19:35,900 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:19:35,901 - server - INFO - Session TTL index ensured.
+2026-03-09 00:19:35,902 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:19:35,902 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:19:35,902 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:19:35,902 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202357]
+INFO:     Waiting for application startup.
+2026-03-09 00:19:42,083 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:19:42,083 - server - INFO - Session TTL index ensured.
+2026-03-09 00:19:42,084 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:19:42,084 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:19:42,085 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:19:42,085 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202366]
+INFO:     Waiting for application startup.
+2026-03-09 00:19:48,366 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:19:48,367 - server - INFO - Session TTL index ensured.
+2026-03-09 00:19:48,368 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:19:48,368 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:19:48,369 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:19:48,369 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202377]
+INFO:     Waiting for application startup.
+2026-03-09 00:19:54,676 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:19:54,677 - server - INFO - Session TTL index ensured.
+2026-03-09 00:19:54,678 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:19:54,678 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:19:54,678 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:19:54,678 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202386]
+INFO:     Waiting for application startup.
+2026-03-09 00:20:00,868 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:20:00,869 - server - INFO - Session TTL index ensured.
+2026-03-09 00:20:00,871 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:20:00,871 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:20:00,871 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:20:00,871 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202456]
+INFO:     Waiting for application startup.
+2026-03-09 00:20:07,065 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:20:07,065 - server - INFO - Session TTL index ensured.
+2026-03-09 00:20:07,066 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:20:07,066 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:20:07,066 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:20:07,067 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202467]
+INFO:     Waiting for application startup.
+2026-03-09 00:20:13,361 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:20:13,361 - server - INFO - Session TTL index ensured.
+2026-03-09 00:20:13,362 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:20:13,362 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:20:13,362 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:20:13,362 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202477]
+INFO:     Waiting for application startup.
+2026-03-09 00:20:19,500 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:20:19,500 - server - INFO - Session TTL index ensured.
+2026-03-09 00:20:19,502 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:20:19,502 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:20:19,502 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:20:19,502 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202492]
+INFO:     Waiting for application startup.
+2026-03-09 00:20:25,471 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:20:25,471 - server - INFO - Session TTL index ensured.
+2026-03-09 00:20:25,472 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:20:25,473 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:20:25,473 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:20:25,473 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202501]
+INFO:     Waiting for application startup.
+2026-03-09 00:20:31,458 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:20:31,458 - server - INFO - Session TTL index ensured.
+2026-03-09 00:20:31,459 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:20:31,459 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:20:31,460 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:20:31,460 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202510]
+INFO:     Waiting for application startup.
+2026-03-09 00:20:37,464 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:20:37,464 - server - INFO - Session TTL index ensured.
+2026-03-09 00:20:37,465 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:20:37,466 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:20:37,466 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:20:37,466 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202521]
+INFO:     Waiting for application startup.
+2026-03-09 00:20:43,453 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:20:43,454 - server - INFO - Session TTL index ensured.
+2026-03-09 00:20:43,454 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:20:43,455 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:20:43,455 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:20:43,455 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202530]
+INFO:     Waiting for application startup.
+2026-03-09 00:20:49,462 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:20:49,463 - server - INFO - Session TTL index ensured.
+2026-03-09 00:20:49,464 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:20:49,464 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:20:49,464 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:20:49,464 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202541]
+INFO:     Waiting for application startup.
+2026-03-09 00:20:55,466 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:20:55,466 - server - INFO - Session TTL index ensured.
+2026-03-09 00:20:55,467 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:20:55,468 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:20:55,468 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:20:55,468 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202550]
+INFO:     Waiting for application startup.
+2026-03-09 00:21:01,454 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:21:01,454 - server - INFO - Session TTL index ensured.
+2026-03-09 00:21:01,455 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:21:01,455 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:21:01,456 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:21:01,456 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202559]
+INFO:     Waiting for application startup.
+2026-03-09 00:21:07,458 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:21:07,459 - server - INFO - Session TTL index ensured.
+2026-03-09 00:21:07,460 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:21:07,460 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:21:07,460 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:21:07,460 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202570]
+INFO:     Waiting for application startup.
+2026-03-09 00:21:13,458 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:21:13,459 - server - INFO - Session TTL index ensured.
+2026-03-09 00:21:13,460 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:21:13,460 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:21:13,460 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:21:13,460 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202579]
+INFO:     Waiting for application startup.
+2026-03-09 00:21:19,461 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:21:19,461 - server - INFO - Session TTL index ensured.
+2026-03-09 00:21:19,462 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:21:19,463 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:21:19,463 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:21:19,463 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202590]
+INFO:     Waiting for application startup.
+2026-03-09 00:21:25,484 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:21:25,484 - server - INFO - Session TTL index ensured.
+2026-03-09 00:21:25,485 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:21:25,485 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:21:25,485 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:21:25,485 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202601]
+INFO:     Waiting for application startup.
+2026-03-09 00:21:31,457 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:21:31,458 - server - INFO - Session TTL index ensured.
+2026-03-09 00:21:31,458 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:21:31,459 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:21:31,459 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:21:31,459 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202610]
+INFO:     Waiting for application startup.
+2026-03-09 00:21:37,458 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:21:37,459 - server - INFO - Session TTL index ensured.
+2026-03-09 00:21:37,459 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:21:37,459 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:21:37,460 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:21:37,460 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202621]
+INFO:     Waiting for application startup.
+2026-03-09 00:21:43,458 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:21:43,459 - server - INFO - Session TTL index ensured.
+2026-03-09 00:21:43,460 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:21:43,460 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:21:43,460 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:21:43,460 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202630]
+INFO:     Waiting for application startup.
+2026-03-09 00:21:49,462 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:21:49,463 - server - INFO - Session TTL index ensured.
+2026-03-09 00:21:49,464 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:21:49,464 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:21:49,464 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:21:49,464 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202641]
+INFO:     Waiting for application startup.
+2026-03-09 00:21:55,565 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:21:55,566 - server - INFO - Session TTL index ensured.
+2026-03-09 00:21:55,567 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:21:55,567 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:21:55,568 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:21:55,568 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202658]
+INFO:     Waiting for application startup.
+2026-03-09 00:22:01,723 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:22:01,724 - server - INFO - Session TTL index ensured.
+2026-03-09 00:22:01,725 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:22:01,725 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:22:01,726 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:22:01,726 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202698]
+INFO:     Waiting for application startup.
+2026-03-09 00:22:07,723 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:22:07,724 - server - INFO - Session TTL index ensured.
+2026-03-09 00:22:07,725 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:22:07,725 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:22:07,725 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:22:07,725 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202790]
+INFO:     Waiting for application startup.
+2026-03-09 00:22:13,712 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:22:13,713 - server - INFO - Session TTL index ensured.
+2026-03-09 00:22:13,714 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:22:13,714 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:22:13,715 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:22:13,715 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202905]
+INFO:     Waiting for application startup.
+2026-03-09 00:22:19,713 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:22:19,714 - server - INFO - Session TTL index ensured.
+2026-03-09 00:22:19,715 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:22:19,715 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:22:19,715 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:22:19,715 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202917]
+INFO:     Waiting for application startup.
+2026-03-09 00:22:25,972 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:22:25,972 - server - INFO - Session TTL index ensured.
+2026-03-09 00:22:25,973 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:22:25,973 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:22:25,973 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:22:25,973 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202926]
+INFO:     Waiting for application startup.
+2026-03-09 00:22:32,010 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:22:32,010 - server - INFO - Session TTL index ensured.
+2026-03-09 00:22:32,011 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:22:32,012 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:22:32,012 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:22:32,012 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202935]
+INFO:     Waiting for application startup.
+2026-03-09 00:22:38,157 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:22:38,157 - server - INFO - Session TTL index ensured.
+2026-03-09 00:22:38,158 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:22:38,159 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:22:38,159 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:22:38,159 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202946]
+INFO:     Waiting for application startup.
+2026-03-09 00:22:44,246 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:22:44,247 - server - INFO - Session TTL index ensured.
+2026-03-09 00:22:44,248 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:22:44,248 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:22:44,249 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:22:44,249 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202955]
+INFO:     Waiting for application startup.
+2026-03-09 00:22:50,316 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:22:50,317 - server - INFO - Session TTL index ensured.
+2026-03-09 00:22:50,317 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:22:50,318 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:22:50,318 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:22:50,318 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202966]
+INFO:     Waiting for application startup.
+2026-03-09 00:22:56,578 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:22:56,578 - server - INFO - Session TTL index ensured.
+2026-03-09 00:22:56,579 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:22:56,579 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:22:56,580 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:22:56,580 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202975]
+INFO:     Waiting for application startup.
+2026-03-09 00:23:02,821 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:23:02,822 - server - INFO - Session TTL index ensured.
+2026-03-09 00:23:02,822 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:23:02,823 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:23:02,824 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:23:02,824 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202986]
+INFO:     Waiting for application startup.
+2026-03-09 00:23:09,040 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:23:09,041 - server - INFO - Session TTL index ensured.
+2026-03-09 00:23:09,042 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:23:09,042 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:23:09,042 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:23:09,042 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [202995]
+INFO:     Waiting for application startup.
+2026-03-09 00:23:15,241 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:23:15,241 - server - INFO - Session TTL index ensured.
+2026-03-09 00:23:15,243 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:23:15,243 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:23:15,243 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:23:15,243 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203005]
+INFO:     Waiting for application startup.
+2026-03-09 00:23:21,216 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:23:21,217 - server - INFO - Session TTL index ensured.
+2026-03-09 00:23:21,218 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:23:21,218 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:23:21,218 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:23:21,218 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203020]
+INFO:     Waiting for application startup.
+2026-03-09 00:23:27,245 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:23:27,246 - server - INFO - Session TTL index ensured.
+2026-03-09 00:23:27,247 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:23:27,247 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:23:27,247 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:23:27,247 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203029]
+INFO:     Waiting for application startup.
+2026-03-09 00:23:33,220 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:23:33,220 - server - INFO - Session TTL index ensured.
+2026-03-09 00:23:33,221 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:23:33,222 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:23:33,222 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:23:33,222 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203040]
+INFO:     Waiting for application startup.
+2026-03-09 00:23:39,201 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:23:39,202 - server - INFO - Session TTL index ensured.
+2026-03-09 00:23:39,203 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:23:39,203 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:23:39,203 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:23:39,203 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203049]
+INFO:     Waiting for application startup.
+2026-03-09 00:23:45,208 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:23:45,208 - server - INFO - Session TTL index ensured.
+2026-03-09 00:23:45,209 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:23:45,209 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:23:45,210 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:23:45,210 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203058]
+INFO:     Waiting for application startup.
+2026-03-09 00:23:51,208 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:23:51,208 - server - INFO - Session TTL index ensured.
+2026-03-09 00:23:51,209 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:23:51,209 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:23:51,209 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:23:51,209 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203069]
+INFO:     Waiting for application startup.
+2026-03-09 00:23:57,213 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:23:57,213 - server - INFO - Session TTL index ensured.
+2026-03-09 00:23:57,214 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:23:57,214 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:23:57,215 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:23:57,215 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203078]
+INFO:     Waiting for application startup.
+2026-03-09 00:24:03,208 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:24:03,209 - server - INFO - Session TTL index ensured.
+2026-03-09 00:24:03,209 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:24:03,210 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:24:03,210 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:24:03,210 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203089]
+INFO:     Waiting for application startup.
+2026-03-09 00:24:09,209 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:24:09,209 - server - INFO - Session TTL index ensured.
+2026-03-09 00:24:09,210 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:24:09,210 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:24:09,211 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:24:09,211 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203098]
+INFO:     Waiting for application startup.
+2026-03-09 00:24:15,207 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:24:15,207 - server - INFO - Session TTL index ensured.
+2026-03-09 00:24:15,208 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:24:15,208 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:24:15,208 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:24:15,208 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203107]
+INFO:     Waiting for application startup.
+2026-03-09 00:24:21,203 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:24:21,204 - server - INFO - Session TTL index ensured.
+2026-03-09 00:24:21,205 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:24:21,205 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:24:21,205 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:24:21,205 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203118]
+INFO:     Waiting for application startup.
+2026-03-09 00:24:27,217 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:24:27,217 - server - INFO - Session TTL index ensured.
+2026-03-09 00:24:27,218 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:24:27,218 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:24:27,218 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:24:27,218 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203127]
+INFO:     Waiting for application startup.
+2026-03-09 00:24:33,219 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:24:33,219 - server - INFO - Session TTL index ensured.
+2026-03-09 00:24:33,220 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:24:33,220 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:24:33,221 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:24:33,221 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203138]
+INFO:     Waiting for application startup.
+2026-03-09 00:24:39,197 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:24:39,197 - server - INFO - Session TTL index ensured.
+2026-03-09 00:24:39,198 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:24:39,199 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:24:39,199 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:24:39,199 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203147]
+INFO:     Waiting for application startup.
+2026-03-09 00:24:45,217 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:24:45,217 - server - INFO - Session TTL index ensured.
+2026-03-09 00:24:45,218 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:24:45,218 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:24:45,219 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:24:45,219 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203156]
+INFO:     Waiting for application startup.
+2026-03-09 00:24:51,210 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:24:51,210 - server - INFO - Session TTL index ensured.
+2026-03-09 00:24:51,211 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:24:51,211 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:24:51,212 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:24:51,212 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203167]
+INFO:     Waiting for application startup.
+2026-03-09 00:24:57,202 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:24:57,203 - server - INFO - Session TTL index ensured.
+2026-03-09 00:24:57,204 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:24:57,204 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:24:57,205 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:24:57,205 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203216]
+INFO:     Waiting for application startup.
+2026-03-09 00:25:03,267 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:25:03,268 - server - INFO - Session TTL index ensured.
+2026-03-09 00:25:03,269 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:25:03,269 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:25:03,269 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:25:03,269 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203256]
+INFO:     Waiting for application startup.
+2026-03-09 00:25:09,204 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:25:09,204 - server - INFO - Session TTL index ensured.
+2026-03-09 00:25:09,205 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:25:09,205 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:25:09,205 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:25:09,205 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203353]
+INFO:     Waiting for application startup.
+2026-03-09 00:25:15,207 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:25:15,208 - server - INFO - Session TTL index ensured.
+2026-03-09 00:25:15,208 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:25:15,209 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:25:15,209 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:25:15,209 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203484]
+INFO:     Waiting for application startup.
+2026-03-09 00:25:21,197 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:25:21,197 - server - INFO - Session TTL index ensured.
+2026-03-09 00:25:21,198 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:25:21,198 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:25:21,198 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:25:21,198 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203502]
+INFO:     Waiting for application startup.
+2026-03-09 00:25:27,359 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:25:27,360 - server - INFO - Session TTL index ensured.
+2026-03-09 00:25:27,361 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:25:27,361 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:25:27,361 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:25:27,361 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203511]
+INFO:     Waiting for application startup.
+2026-03-09 00:25:33,682 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:25:33,682 - server - INFO - Session TTL index ensured.
+2026-03-09 00:25:33,683 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:25:33,684 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:25:33,684 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:25:33,684 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203522]
+INFO:     Waiting for application startup.
+2026-03-09 00:25:39,916 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:25:39,917 - server - INFO - Session TTL index ensured.
+2026-03-09 00:25:39,917 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:25:39,918 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:25:39,918 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:25:39,918 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203531]
+INFO:     Waiting for application startup.
+2026-03-09 00:25:46,081 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:25:46,081 - server - INFO - Session TTL index ensured.
+2026-03-09 00:25:46,082 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:25:46,083 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:25:46,083 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:25:46,083 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203540]
+INFO:     Waiting for application startup.
+2026-03-09 00:25:52,591 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:25:52,592 - server - INFO - Session TTL index ensured.
+2026-03-09 00:25:52,593 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:25:52,593 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:25:52,593 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:25:52,593 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203551]
+INFO:     Waiting for application startup.
+2026-03-09 00:25:58,816 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:25:58,817 - server - INFO - Session TTL index ensured.
+2026-03-09 00:25:58,818 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:25:58,818 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:25:58,819 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:25:58,819 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203560]
+INFO:     Waiting for application startup.
+2026-03-09 00:26:05,129 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:26:05,130 - server - INFO - Session TTL index ensured.
+2026-03-09 00:26:05,131 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:26:05,132 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:26:05,132 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:26:05,132 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203571]
+INFO:     Waiting for application startup.
+2026-03-09 00:26:11,527 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:26:11,528 - server - INFO - Session TTL index ensured.
+2026-03-09 00:26:11,529 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:26:11,529 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:26:11,530 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:26:11,530 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203580]
+INFO:     Waiting for application startup.
+2026-03-09 00:26:17,491 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:26:17,491 - server - INFO - Session TTL index ensured.
+2026-03-09 00:26:17,493 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:26:17,493 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:26:17,493 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:26:17,493 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203590]
+INFO:     Waiting for application startup.
+2026-03-09 00:26:23,459 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:26:23,459 - server - INFO - Session TTL index ensured.
+2026-03-09 00:26:23,460 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:26:23,460 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:26:23,461 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:26:23,461 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203605]
+INFO:     Waiting for application startup.
+2026-03-09 00:26:29,468 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:26:29,468 - server - INFO - Session TTL index ensured.
+2026-03-09 00:26:29,469 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:26:29,469 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:26:29,469 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:26:29,469 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203616]
+INFO:     Waiting for application startup.
+2026-03-09 00:26:35,464 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:26:35,465 - server - INFO - Session TTL index ensured.
+2026-03-09 00:26:35,466 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:26:35,466 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:26:35,466 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:26:35,466 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203627]
+INFO:     Waiting for application startup.
+2026-03-09 00:26:41,455 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:26:41,455 - server - INFO - Session TTL index ensured.
+2026-03-09 00:26:41,456 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:26:41,456 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:26:41,457 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:26:41,457 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203636]
+INFO:     Waiting for application startup.
+2026-03-09 00:26:47,454 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:26:47,455 - server - INFO - Session TTL index ensured.
+2026-03-09 00:26:47,456 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:26:47,456 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:26:47,456 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:26:47,456 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203645]
+INFO:     Waiting for application startup.
+2026-03-09 00:26:53,465 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:26:53,465 - server - INFO - Session TTL index ensured.
+2026-03-09 00:26:53,466 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:26:53,467 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:26:53,467 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:26:53,467 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203656]
+INFO:     Waiting for application startup.
+2026-03-09 00:26:59,462 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:26:59,463 - server - INFO - Session TTL index ensured.
+2026-03-09 00:26:59,464 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:26:59,464 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:26:59,464 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:26:59,465 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203665]
+INFO:     Waiting for application startup.
+2026-03-09 00:27:05,480 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:27:05,481 - server - INFO - Session TTL index ensured.
+2026-03-09 00:27:05,482 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:27:05,482 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:27:05,482 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:27:05,482 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203676]
+INFO:     Waiting for application startup.
+2026-03-09 00:27:11,460 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:27:11,460 - server - INFO - Session TTL index ensured.
+2026-03-09 00:27:11,461 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:27:11,462 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:27:11,462 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:27:11,462 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203685]
+INFO:     Waiting for application startup.
+2026-03-09 00:27:17,467 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:27:17,467 - server - INFO - Session TTL index ensured.
+2026-03-09 00:27:17,468 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:27:17,468 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:27:17,468 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:27:17,468 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203694]
+INFO:     Waiting for application startup.
+2026-03-09 00:27:23,458 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:27:23,459 - server - INFO - Session TTL index ensured.
+2026-03-09 00:27:23,460 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:27:23,460 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:27:23,460 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:27:23,460 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203705]
+INFO:     Waiting for application startup.
+2026-03-09 00:27:29,471 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:27:29,472 - server - INFO - Session TTL index ensured.
+2026-03-09 00:27:29,473 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:27:29,473 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:27:29,473 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:27:29,473 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203714]
+INFO:     Waiting for application startup.
+2026-03-09 00:27:35,456 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:27:35,457 - server - INFO - Session TTL index ensured.
+2026-03-09 00:27:35,458 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:27:35,458 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:27:35,458 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:27:35,458 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203725]
+INFO:     Waiting for application startup.
+2026-03-09 00:27:41,475 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:27:41,476 - server - INFO - Session TTL index ensured.
+2026-03-09 00:27:41,477 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:27:41,477 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:27:41,477 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:27:41,477 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203735]
+INFO:     Waiting for application startup.
+2026-03-09 00:27:47,461 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:27:47,461 - server - INFO - Session TTL index ensured.
+2026-03-09 00:27:47,463 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:27:47,463 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:27:47,463 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:27:47,463 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203744]
+INFO:     Waiting for application startup.
+2026-03-09 00:27:53,456 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:27:53,457 - server - INFO - Session TTL index ensured.
+2026-03-09 00:27:53,458 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:27:53,458 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:27:53,458 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:27:53,458 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203755]
+INFO:     Waiting for application startup.
+2026-03-09 00:27:59,497 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:27:59,497 - server - INFO - Session TTL index ensured.
+2026-03-09 00:27:59,498 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:27:59,499 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:27:59,499 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:27:59,499 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203772]
+INFO:     Waiting for application startup.
+2026-03-09 00:28:05,458 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:28:05,458 - server - INFO - Session TTL index ensured.
+2026-03-09 00:28:05,459 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:28:05,459 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:28:05,460 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:28:05,460 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203815]
+INFO:     Waiting for application startup.
+2026-03-09 00:28:11,479 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:28:11,479 - server - INFO - Session TTL index ensured.
+2026-03-09 00:28:11,480 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:28:11,480 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:28:11,481 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:28:11,481 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [203908]
+INFO:     Waiting for application startup.
+2026-03-09 00:28:17,491 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:28:17,491 - server - INFO - Session TTL index ensured.
+2026-03-09 00:28:17,492 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:28:17,492 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:28:17,493 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:28:17,493 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204019]
+INFO:     Waiting for application startup.
+2026-03-09 00:28:23,510 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:28:23,510 - server - INFO - Session TTL index ensured.
+2026-03-09 00:28:23,511 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:28:23,511 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:28:23,512 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:28:23,512 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204030]
+INFO:     Waiting for application startup.
+2026-03-09 00:28:29,678 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:28:29,678 - server - INFO - Session TTL index ensured.
+2026-03-09 00:28:29,679 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:28:29,680 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:28:29,680 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:28:29,680 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204039]
+INFO:     Waiting for application startup.
+2026-03-09 00:28:35,799 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:28:35,799 - server - INFO - Session TTL index ensured.
+2026-03-09 00:28:35,800 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:28:35,800 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:28:35,800 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:28:35,800 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204050]
+INFO:     Waiting for application startup.
+2026-03-09 00:28:41,830 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:28:41,830 - server - INFO - Session TTL index ensured.
+2026-03-09 00:28:41,831 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:28:41,831 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:28:41,832 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:28:41,832 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204059]
+INFO:     Waiting for application startup.
+2026-03-09 00:28:48,013 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:28:48,014 - server - INFO - Session TTL index ensured.
+2026-03-09 00:28:48,015 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:28:48,015 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:28:48,016 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:28:48,016 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204070]
+INFO:     Waiting for application startup.
+2026-03-09 00:28:54,067 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:28:54,067 - server - INFO - Session TTL index ensured.
+2026-03-09 00:28:54,068 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:28:54,069 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:28:54,069 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:28:54,069 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204079]
+INFO:     Waiting for application startup.
+2026-03-09 00:29:00,474 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:29:00,474 - server - INFO - Session TTL index ensured.
+2026-03-09 00:29:00,475 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:29:00,475 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:29:00,476 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:29:00,476 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204088]
+INFO:     Waiting for application startup.
+2026-03-09 00:29:06,561 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:29:06,561 - server - INFO - Session TTL index ensured.
+2026-03-09 00:29:06,562 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:29:06,562 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:29:06,562 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:29:06,562 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204099]
+INFO:     Waiting for application startup.
+2026-03-09 00:29:12,861 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:29:12,861 - server - INFO - Session TTL index ensured.
+2026-03-09 00:29:12,862 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:29:12,862 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:29:12,863 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:29:12,863 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204108]
+INFO:     Waiting for application startup.
+2026-03-09 00:29:18,992 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:29:18,993 - server - INFO - Session TTL index ensured.
+2026-03-09 00:29:18,994 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:29:18,994 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:29:18,994 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:29:18,994 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204120]
+INFO:     Waiting for application startup.
+2026-03-09 00:29:25,017 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:29:25,017 - server - INFO - Session TTL index ensured.
+2026-03-09 00:29:25,018 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:29:25,019 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:29:25,019 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:29:25,019 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204133]
+INFO:     Waiting for application startup.
+2026-03-09 00:29:31,012 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:29:31,012 - server - INFO - Session TTL index ensured.
+2026-03-09 00:29:31,013 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:29:31,013 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:29:31,014 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:29:31,014 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204142]
+INFO:     Waiting for application startup.
+2026-03-09 00:29:36,983 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:29:36,984 - server - INFO - Session TTL index ensured.
+2026-03-09 00:29:36,984 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:29:36,985 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:29:36,985 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:29:36,985 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204153]
+INFO:     Waiting for application startup.
+2026-03-09 00:29:42,953 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:29:42,953 - server - INFO - Session TTL index ensured.
+2026-03-09 00:29:42,954 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:29:42,954 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:29:42,955 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:29:42,955 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204162]
+INFO:     Waiting for application startup.
+2026-03-09 00:29:48,959 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:29:48,959 - server - INFO - Session TTL index ensured.
+2026-03-09 00:29:48,960 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:29:48,960 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:29:48,960 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:29:48,960 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204173]
+INFO:     Waiting for application startup.
+2026-03-09 00:29:54,977 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:29:54,978 - server - INFO - Session TTL index ensured.
+2026-03-09 00:29:54,978 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:29:54,979 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:29:54,979 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:29:54,979 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204182]
+INFO:     Waiting for application startup.
+2026-03-09 00:30:00,952 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:30:00,952 - server - INFO - Session TTL index ensured.
+2026-03-09 00:30:00,953 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:30:00,953 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:30:00,953 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:30:00,953 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204252]
+INFO:     Waiting for application startup.
+2026-03-09 00:30:06,953 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:30:06,954 - server - INFO - Session TTL index ensured.
+2026-03-09 00:30:06,954 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:30:06,955 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:30:06,955 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:30:06,955 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204263]
+INFO:     Waiting for application startup.
+2026-03-09 00:30:12,987 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:30:12,988 - server - INFO - Session TTL index ensured.
+2026-03-09 00:30:12,989 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:30:12,989 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:30:12,989 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:30:12,989 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204272]
+INFO:     Waiting for application startup.
+2026-03-09 00:30:18,955 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:30:18,956 - server - INFO - Session TTL index ensured.
+2026-03-09 00:30:18,957 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:30:18,957 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:30:18,957 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:30:18,958 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204283]
+INFO:     Waiting for application startup.
+2026-03-09 00:30:24,961 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:30:24,962 - server - INFO - Session TTL index ensured.
+2026-03-09 00:30:24,962 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:30:24,963 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:30:24,963 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:30:24,963 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204292]
+INFO:     Waiting for application startup.
+2026-03-09 00:30:30,956 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:30:30,957 - server - INFO - Session TTL index ensured.
+2026-03-09 00:30:30,957 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:30:30,958 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:30:30,958 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:30:30,958 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204301]
+INFO:     Waiting for application startup.
+2026-03-09 00:30:36,965 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:30:36,966 - server - INFO - Session TTL index ensured.
+2026-03-09 00:30:36,967 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:30:36,967 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:30:36,968 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:30:36,968 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204312]
+INFO:     Waiting for application startup.
+2026-03-09 00:30:42,966 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:30:42,966 - server - INFO - Session TTL index ensured.
+2026-03-09 00:30:42,967 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:30:42,967 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:30:42,967 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:30:42,968 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204321]
+INFO:     Waiting for application startup.
+2026-03-09 00:30:48,999 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:30:49,000 - server - INFO - Session TTL index ensured.
+2026-03-09 00:30:49,012 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:30:49,012 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:30:49,012 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:30:49,012 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204332]
+INFO:     Waiting for application startup.
+2026-03-09 00:30:54,960 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:30:54,961 - server - INFO - Session TTL index ensured.
+2026-03-09 00:30:54,961 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:30:54,962 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:30:54,962 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:30:54,962 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204341]
+INFO:     Waiting for application startup.
+2026-03-09 00:31:01,043 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:31:01,044 - server - INFO - Session TTL index ensured.
+2026-03-09 00:31:01,045 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:31:01,045 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:31:01,045 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:31:01,045 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204358]
+INFO:     Waiting for application startup.
+2026-03-09 00:31:06,971 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:31:06,972 - server - INFO - Session TTL index ensured.
+2026-03-09 00:31:06,972 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:31:06,973 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:31:06,973 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:31:06,973 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204400]
+INFO:     Waiting for application startup.
+2026-03-09 00:31:12,959 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:31:12,959 - server - INFO - Session TTL index ensured.
+2026-03-09 00:31:12,961 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:31:12,961 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:31:12,961 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:31:12,961 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204492]
+INFO:     Waiting for application startup.
+2026-03-09 00:31:18,959 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:31:18,960 - server - INFO - Session TTL index ensured.
+2026-03-09 00:31:18,961 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:31:18,961 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:31:18,961 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:31:18,961 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204607]
+INFO:     Waiting for application startup.
+2026-03-09 00:31:24,988 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:31:24,989 - server - INFO - Session TTL index ensured.
+2026-03-09 00:31:24,989 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:31:24,990 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:31:24,990 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:31:24,990 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204616]
+INFO:     Waiting for application startup.
+2026-03-09 00:31:31,265 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:31:31,265 - server - INFO - Session TTL index ensured.
+2026-03-09 00:31:31,267 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:31:31,267 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:31:31,268 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:31:31,268 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204627]
+INFO:     Waiting for application startup.
+2026-03-09 00:31:37,394 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:31:37,394 - server - INFO - Session TTL index ensured.
+2026-03-09 00:31:37,395 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:31:37,395 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:31:37,395 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:31:37,395 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204638]
+INFO:     Waiting for application startup.
+2026-03-09 00:31:43,499 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:31:43,500 - server - INFO - Session TTL index ensured.
+2026-03-09 00:31:43,501 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:31:43,501 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:31:43,501 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:31:43,501 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204647]
+INFO:     Waiting for application startup.
+2026-03-09 00:31:49,540 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:31:49,541 - server - INFO - Session TTL index ensured.
+2026-03-09 00:31:49,542 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:31:49,542 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:31:49,543 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:31:49,543 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204658]
+INFO:     Waiting for application startup.
+2026-03-09 00:31:55,577 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:31:55,577 - server - INFO - Session TTL index ensured.
+2026-03-09 00:31:55,579 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:31:55,579 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:31:55,580 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:31:55,580 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204667]
+INFO:     Waiting for application startup.
+2026-03-09 00:32:01,861 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:32:01,861 - server - INFO - Session TTL index ensured.
+2026-03-09 00:32:01,862 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:32:01,863 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:32:01,863 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:32:01,863 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204676]
+INFO:     Waiting for application startup.
+2026-03-09 00:32:08,082 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:32:08,083 - server - INFO - Session TTL index ensured.
+2026-03-09 00:32:08,084 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:32:08,084 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:32:08,085 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:32:08,085 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204687]
+INFO:     Waiting for application startup.
+2026-03-09 00:32:14,361 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:32:14,361 - server - INFO - Session TTL index ensured.
+2026-03-09 00:32:14,362 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:32:14,362 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:32:14,363 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:32:14,363 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204696]
+INFO:     Waiting for application startup.
+2026-03-09 00:32:20,722 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:32:20,723 - server - INFO - Session TTL index ensured.
+2026-03-09 00:32:20,723 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:32:20,724 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:32:20,724 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:32:20,724 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204707]
+INFO:     Waiting for application startup.
+2026-03-09 00:32:26,732 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:32:26,733 - server - INFO - Session TTL index ensured.
+2026-03-09 00:32:26,733 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:32:26,734 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:32:26,734 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:32:26,734 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204717]
+INFO:     Waiting for application startup.
+2026-03-09 00:32:32,759 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:32:32,760 - server - INFO - Session TTL index ensured.
+2026-03-09 00:32:32,761 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:32:32,761 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:32:32,761 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:32:32,761 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204730]
+INFO:     Waiting for application startup.
+2026-03-09 00:32:38,729 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:32:38,730 - server - INFO - Session TTL index ensured.
+2026-03-09 00:32:38,731 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:32:38,731 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:32:38,731 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:32:38,732 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204741]
+INFO:     Waiting for application startup.
+2026-03-09 00:32:44,707 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:32:44,708 - server - INFO - Session TTL index ensured.
+2026-03-09 00:32:44,709 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:32:44,709 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:32:44,709 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:32:44,709 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204750]
+INFO:     Waiting for application startup.
+2026-03-09 00:32:50,704 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:32:50,705 - server - INFO - Session TTL index ensured.
+2026-03-09 00:32:50,706 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:32:50,706 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:32:50,706 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:32:50,706 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204761]
+INFO:     Waiting for application startup.
+2026-03-09 00:32:56,718 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:32:56,718 - server - INFO - Session TTL index ensured.
+2026-03-09 00:32:56,719 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:32:56,719 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:32:56,719 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:32:56,719 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204770]
+INFO:     Waiting for application startup.
+2026-03-09 00:33:02,729 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:33:02,730 - server - INFO - Session TTL index ensured.
+2026-03-09 00:33:02,731 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:33:02,731 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:33:02,731 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:33:02,731 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204779]
+INFO:     Waiting for application startup.
+2026-03-09 00:33:08,707 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:33:08,708 - server - INFO - Session TTL index ensured.
+2026-03-09 00:33:08,708 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:33:08,709 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:33:08,709 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:33:08,709 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204790]
+INFO:     Waiting for application startup.
+2026-03-09 00:33:14,721 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:33:14,721 - server - INFO - Session TTL index ensured.
+2026-03-09 00:33:14,722 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:33:14,722 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:33:14,723 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:33:14,723 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204799]
+INFO:     Waiting for application startup.
+2026-03-09 00:33:20,716 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:33:20,716 - server - INFO - Session TTL index ensured.
+2026-03-09 00:33:20,717 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:33:20,717 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:33:20,718 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:33:20,718 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204810]
+INFO:     Waiting for application startup.
+2026-03-09 00:33:26,717 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:33:26,717 - server - INFO - Session TTL index ensured.
+2026-03-09 00:33:26,718 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:33:26,718 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:33:26,719 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:33:26,719 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204819]
+INFO:     Waiting for application startup.
+2026-03-09 00:33:32,721 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:33:32,722 - server - INFO - Session TTL index ensured.
+2026-03-09 00:33:32,722 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:33:32,723 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:33:32,723 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:33:32,723 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204828]
+INFO:     Waiting for application startup.
+2026-03-09 00:33:38,708 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:33:38,709 - server - INFO - Session TTL index ensured.
+2026-03-09 00:33:38,710 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:33:38,710 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:33:38,710 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:33:38,710 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204839]
+INFO:     Waiting for application startup.
+2026-03-09 00:33:44,713 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:33:44,714 - server - INFO - Session TTL index ensured.
+2026-03-09 00:33:44,714 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:33:44,715 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:33:44,715 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:33:44,715 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204848]
+INFO:     Waiting for application startup.
+2026-03-09 00:33:50,708 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:33:50,709 - server - INFO - Session TTL index ensured.
+2026-03-09 00:33:50,709 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:33:50,710 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:33:50,710 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:33:50,710 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204859]
+INFO:     Waiting for application startup.
+2026-03-09 00:33:56,705 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:33:56,705 - server - INFO - Session TTL index ensured.
+2026-03-09 00:33:56,706 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:33:56,706 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:33:56,706 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:33:56,706 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204868]
+INFO:     Waiting for application startup.
+2026-03-09 00:34:02,709 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:34:02,709 - server - INFO - Session TTL index ensured.
+2026-03-09 00:34:02,710 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:34:02,710 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:34:02,711 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:34:02,711 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204884]
+INFO:     Waiting for application startup.
+2026-03-09 00:34:08,796 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:34:08,797 - server - INFO - Session TTL index ensured.
+2026-03-09 00:34:08,798 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:34:08,799 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:34:08,799 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:34:08,799 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204896]
+INFO:     Waiting for application startup.
+2026-03-09 00:34:14,972 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:34:14,972 - server - INFO - Session TTL index ensured.
+2026-03-09 00:34:14,973 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:34:14,973 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:34:14,973 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:34:14,974 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [204966]
+INFO:     Waiting for application startup.
+2026-03-09 00:34:20,975 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:34:20,976 - server - INFO - Session TTL index ensured.
+2026-03-09 00:34:20,977 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:34:20,977 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:34:20,977 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:34:20,977 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205126]
+INFO:     Waiting for application startup.
+2026-03-09 00:34:27,026 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:34:27,027 - server - INFO - Session TTL index ensured.
+2026-03-09 00:34:27,028 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:34:27,028 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:34:27,028 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:34:27,028 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205142]
+INFO:     Waiting for application startup.
+2026-03-09 00:34:33,055 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:34:33,055 - server - INFO - Session TTL index ensured.
+2026-03-09 00:34:33,056 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:34:33,056 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:34:33,057 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:34:33,057 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205153]
+INFO:     Waiting for application startup.
+2026-03-09 00:34:39,375 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:34:39,376 - server - INFO - Session TTL index ensured.
+2026-03-09 00:34:39,376 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:34:39,377 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:34:39,377 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:34:39,377 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205162]
+INFO:     Waiting for application startup.
+2026-03-09 00:34:45,525 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:34:45,526 - server - INFO - Session TTL index ensured.
+2026-03-09 00:34:45,527 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:34:45,527 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:34:45,527 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:34:45,527 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205171]
+INFO:     Waiting for application startup.
+2026-03-09 00:34:51,599 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:34:51,600 - server - INFO - Session TTL index ensured.
+2026-03-09 00:34:51,602 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:34:51,602 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:34:51,602 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:34:51,602 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205182]
+INFO:     Waiting for application startup.
+2026-03-09 00:34:57,884 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:34:57,885 - server - INFO - Session TTL index ensured.
+2026-03-09 00:34:57,886 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:34:57,886 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:34:57,886 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:34:57,886 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205234]
+INFO:     Waiting for application startup.
+2026-03-09 00:35:04,082 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:35:04,083 - server - INFO - Session TTL index ensured.
+2026-03-09 00:35:04,084 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:35:04,084 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:35:04,084 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:35:04,084 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205263]
+INFO:     Waiting for application startup.
+2026-03-09 00:35:10,385 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:35:10,386 - server - INFO - Session TTL index ensured.
+2026-03-09 00:35:10,387 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:35:10,387 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:35:10,388 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:35:10,388 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205272]
+INFO:     Waiting for application startup.
+2026-03-09 00:35:16,555 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:35:16,556 - server - INFO - Session TTL index ensured.
+2026-03-09 00:35:16,557 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:35:16,557 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:35:16,557 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:35:16,557 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205281]
+INFO:     Waiting for application startup.
+2026-03-09 00:35:22,866 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:35:22,866 - server - INFO - Session TTL index ensured.
+2026-03-09 00:35:22,867 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:35:22,867 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:35:22,868 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:35:22,868 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205292]
+INFO:     Waiting for application startup.
+2026-03-09 00:35:28,989 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:35:28,989 - server - INFO - Session TTL index ensured.
+2026-03-09 00:35:28,990 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:35:28,990 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:35:28,991 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:35:28,991 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205306]
+INFO:     Waiting for application startup.
+2026-03-09 00:35:34,980 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:35:34,981 - server - INFO - Session TTL index ensured.
+2026-03-09 00:35:34,981 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:35:34,982 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:35:34,982 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:35:34,982 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205317]
+INFO:     Waiting for application startup.
+2026-03-09 00:35:40,988 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:35:40,989 - server - INFO - Session TTL index ensured.
+2026-03-09 00:35:40,990 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:35:40,990 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:35:40,990 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:35:40,990 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205326]
+INFO:     Waiting for application startup.
+2026-03-09 00:35:46,958 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:35:46,959 - server - INFO - Session TTL index ensured.
+2026-03-09 00:35:46,960 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:35:46,960 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:35:46,960 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:35:46,960 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205335]
+INFO:     Waiting for application startup.
+2026-03-09 00:35:52,959 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:35:52,960 - server - INFO - Session TTL index ensured.
+2026-03-09 00:35:52,961 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:35:52,961 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:35:52,961 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:35:52,961 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205346]
+INFO:     Waiting for application startup.
+2026-03-09 00:35:58,962 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:35:58,963 - server - INFO - Session TTL index ensured.
+2026-03-09 00:35:58,964 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:35:58,964 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:35:58,964 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:35:58,964 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205356]
+INFO:     Waiting for application startup.
+2026-03-09 00:36:04,960 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:36:04,961 - server - INFO - Session TTL index ensured.
+2026-03-09 00:36:04,961 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:36:04,962 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:36:04,962 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:36:04,962 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205367]
+INFO:     Waiting for application startup.
+2026-03-09 00:36:10,979 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:36:10,980 - server - INFO - Session TTL index ensured.
+2026-03-09 00:36:10,981 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:36:10,981 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:36:10,981 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:36:10,981 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205376]
+INFO:     Waiting for application startup.
+2026-03-09 00:36:16,984 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:36:16,985 - server - INFO - Session TTL index ensured.
+2026-03-09 00:36:16,985 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:36:16,986 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:36:16,986 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:36:16,986 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205385]
+INFO:     Waiting for application startup.
+2026-03-09 00:36:22,957 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:36:22,957 - server - INFO - Session TTL index ensured.
+2026-03-09 00:36:22,958 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:36:22,958 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:36:22,959 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:36:22,959 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205396]
+INFO:     Waiting for application startup.
+2026-03-09 00:36:28,959 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:36:28,960 - server - INFO - Session TTL index ensured.
+2026-03-09 00:36:28,961 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:36:28,961 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:36:28,961 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:36:28,961 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205407]
+INFO:     Waiting for application startup.
+2026-03-09 00:36:34,962 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:36:34,963 - server - INFO - Session TTL index ensured.
+2026-03-09 00:36:34,964 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:36:34,964 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:36:34,964 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:36:34,964 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205418]
+INFO:     Waiting for application startup.
+2026-03-09 00:36:40,954 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:36:40,954 - server - INFO - Session TTL index ensured.
+2026-03-09 00:36:40,956 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:36:40,956 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:36:40,956 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:36:40,956 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205427]
+INFO:     Waiting for application startup.
+2026-03-09 00:36:46,959 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:36:46,960 - server - INFO - Session TTL index ensured.
+2026-03-09 00:36:46,961 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:36:46,961 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:36:46,961 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:36:46,961 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205436]
+INFO:     Waiting for application startup.
+2026-03-09 00:36:52,952 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:36:52,953 - server - INFO - Session TTL index ensured.
+2026-03-09 00:36:52,954 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:36:52,954 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:36:52,955 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:36:52,955 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205447]
+INFO:     Waiting for application startup.
+2026-03-09 00:36:58,970 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:36:58,970 - server - INFO - Session TTL index ensured.
+2026-03-09 00:36:58,971 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:36:58,972 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:36:58,972 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:36:58,972 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205456]
+INFO:     Waiting for application startup.
+2026-03-09 00:37:04,949 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:37:04,950 - server - INFO - Session TTL index ensured.
+2026-03-09 00:37:04,951 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:37:04,951 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:37:04,951 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:37:04,951 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205474]
+INFO:     Waiting for application startup.
+2026-03-09 00:37:11,028 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:37:11,028 - server - INFO - Session TTL index ensured.
+2026-03-09 00:37:11,029 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:37:11,029 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:37:11,030 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:37:11,030 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205484]
+INFO:     Waiting for application startup.
+2026-03-09 00:37:16,950 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:37:16,950 - server - INFO - Session TTL index ensured.
+2026-03-09 00:37:16,951 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:37:16,951 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:37:16,952 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:37:16,952 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205551]
+INFO:     Waiting for application startup.
+2026-03-09 00:37:22,974 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:37:22,975 - server - INFO - Session TTL index ensured.
+2026-03-09 00:37:22,976 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:37:22,976 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:37:22,976 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:37:22,976 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205713]
+INFO:     Waiting for application startup.
+2026-03-09 00:37:28,978 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:37:28,979 - server - INFO - Session TTL index ensured.
+2026-03-09 00:37:28,980 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:37:28,980 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:37:28,981 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:37:28,981 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205731]
+INFO:     Waiting for application startup.
+2026-03-09 00:37:35,149 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:37:35,149 - server - INFO - Session TTL index ensured.
+2026-03-09 00:37:35,150 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:37:35,150 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:37:35,151 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:37:35,151 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205742]
+INFO:     Waiting for application startup.
+2026-03-09 00:37:41,402 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:37:41,403 - server - INFO - Session TTL index ensured.
+2026-03-09 00:37:41,404 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:37:41,404 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:37:41,405 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:37:41,405 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205751]
+INFO:     Waiting for application startup.
+2026-03-09 00:37:47,620 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:37:47,620 - server - INFO - Session TTL index ensured.
+2026-03-09 00:37:47,621 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:37:47,622 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:37:47,622 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:37:47,622 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205760]
+INFO:     Waiting for application startup.
+2026-03-09 00:37:53,894 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:37:53,895 - server - INFO - Session TTL index ensured.
+2026-03-09 00:37:53,896 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:37:53,896 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:37:53,896 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:37:53,896 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205771]
+INFO:     Waiting for application startup.
+2026-03-09 00:38:00,191 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:38:00,191 - server - INFO - Session TTL index ensured.
+2026-03-09 00:38:00,193 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:38:00,193 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:38:00,193 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:38:00,193 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205780]
+INFO:     Waiting for application startup.
+2026-03-09 00:38:06,422 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:38:06,423 - server - INFO - Session TTL index ensured.
+2026-03-09 00:38:06,425 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:38:06,425 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:38:06,426 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:38:06,426 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205791]
+INFO:     Waiting for application startup.
+2026-03-09 00:38:12,620 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:38:12,620 - server - INFO - Session TTL index ensured.
+2026-03-09 00:38:12,622 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:38:12,622 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:38:12,622 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:38:12,622 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205800]
+INFO:     Waiting for application startup.
+2026-03-09 00:38:18,917 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:38:18,918 - server - INFO - Session TTL index ensured.
+2026-03-09 00:38:18,919 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:38:18,919 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:38:18,919 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:38:18,920 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205811]
+INFO:     Waiting for application startup.
+2026-03-09 00:38:25,177 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:38:25,178 - server - INFO - Session TTL index ensured.
+2026-03-09 00:38:25,179 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:38:25,180 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:38:25,180 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:38:25,180 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205824]
+INFO:     Waiting for application startup.
+2026-03-09 00:38:31,227 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:38:31,228 - server - INFO - Session TTL index ensured.
+2026-03-09 00:38:31,228 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:38:31,229 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:38:31,229 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:38:31,229 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205834]
+INFO:     Waiting for application startup.
+2026-03-09 00:38:37,266 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:38:37,267 - server - INFO - Session TTL index ensured.
+2026-03-09 00:38:37,268 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:38:37,268 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:38:37,268 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:38:37,268 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205849]
+INFO:     Waiting for application startup.
+2026-03-09 00:38:43,225 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:38:43,225 - server - INFO - Session TTL index ensured.
+2026-03-09 00:38:43,226 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:38:43,226 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:38:43,227 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:38:43,227 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205858]
+INFO:     Waiting for application startup.
+2026-03-09 00:38:49,215 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:38:49,215 - server - INFO - Session TTL index ensured.
+2026-03-09 00:38:49,217 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:38:49,217 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:38:49,217 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:38:49,217 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205869]
+INFO:     Waiting for application startup.
+2026-03-09 00:38:55,209 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:38:55,209 - server - INFO - Session TTL index ensured.
+2026-03-09 00:38:55,210 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:38:55,210 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:38:55,211 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:38:55,211 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205878]
+INFO:     Waiting for application startup.
+2026-03-09 00:39:01,219 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:39:01,219 - server - INFO - Session TTL index ensured.
+2026-03-09 00:39:01,220 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:39:01,221 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:39:01,221 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:39:01,221 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205887]
+INFO:     Waiting for application startup.
+2026-03-09 00:39:07,201 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:39:07,202 - server - INFO - Session TTL index ensured.
+2026-03-09 00:39:07,202 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:39:07,203 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:39:07,203 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:39:07,203 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205898]
+INFO:     Waiting for application startup.
+2026-03-09 00:39:13,215 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:39:13,216 - server - INFO - Session TTL index ensured.
+2026-03-09 00:39:13,217 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:39:13,217 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:39:13,217 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:39:13,217 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205907]
+INFO:     Waiting for application startup.
+2026-03-09 00:39:19,216 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:39:19,216 - server - INFO - Session TTL index ensured.
+2026-03-09 00:39:19,217 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:39:19,217 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:39:19,218 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:39:19,218 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205919]
+INFO:     Waiting for application startup.
+2026-03-09 00:39:25,214 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:39:25,215 - server - INFO - Session TTL index ensured.
+2026-03-09 00:39:25,216 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:39:25,216 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:39:25,216 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:39:25,216 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205928]
+INFO:     Waiting for application startup.
+2026-03-09 00:39:31,212 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:39:31,213 - server - INFO - Session TTL index ensured.
+2026-03-09 00:39:31,214 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:39:31,214 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:39:31,214 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:39:31,215 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205938]
+INFO:     Waiting for application startup.
+2026-03-09 00:39:37,233 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:39:37,234 - server - INFO - Session TTL index ensured.
+2026-03-09 00:39:37,235 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:39:37,235 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:39:37,235 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:39:37,235 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205949]
+INFO:     Waiting for application startup.
+2026-03-09 00:39:43,205 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:39:43,205 - server - INFO - Session TTL index ensured.
+2026-03-09 00:39:43,206 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:39:43,206 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:39:43,207 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:39:43,207 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205958]
+INFO:     Waiting for application startup.
+2026-03-09 00:39:49,208 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:39:49,208 - server - INFO - Session TTL index ensured.
+2026-03-09 00:39:49,209 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:39:49,209 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:39:49,209 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:39:49,209 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
+INFO:     Started server process [205969]
+INFO:     Waiting for application startup.
+2026-03-09 00:39:55,208 - server - INFO - MongoDB connection verified at startup.
+2026-03-09 00:39:55,209 - server - INFO - Session TTL index ensured.
+2026-03-09 00:39:55,210 - server - INFO - Password reset TTL index ensured.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 8002): [errno 98] address already in use
+INFO:     Waiting for application shutdown.
+2026-03-09 00:39:55,210 - server - INFO - Shutting down PRISM server...
+2026-03-09 00:39:55,211 - server - INFO - MongoDB connection closed gracefully.
+2026-03-09 00:39:55,211 - server - INFO - PRISM server shutdown complete.
+INFO:     Application shutdown complete.
