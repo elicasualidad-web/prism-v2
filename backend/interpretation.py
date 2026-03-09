@@ -15,6 +15,18 @@ from pathlib import Path
 
 INTERPRETATION_VERSION = "2.0.0"
 
+# Import v2 interpretation layer
+try:
+    from interpretation_v2 import (
+        generate_interpretation_v2,
+        generate_pair_comparison,
+        get_dominant_forces,
+        get_dominant_behavioral
+    )
+    INTERPRETATION_V2_AVAILABLE = True
+except ImportError:
+    INTERPRETATION_V2_AVAILABLE = False
+
 # Load JSON assets — use humanized voice pack
 _dir = Path(__file__).parent / "prism_interpretation_v1"
 with open(_dir / "library_human.json") as f:
@@ -37,7 +49,7 @@ _enhancements_path = _dir / "enhancements_v1.1.json"
 _ENHANCEMENTS = {}
 if _enhancements_path.exists():
     with open(_enhancements_path, encoding="utf-8") as f:
-        _ENHANCEMENTS = json.load(f).get("enhancements", {})
+        _ENHANCEMENTS = json.load(f)
 
 
 def _get_lib(lang: str = "en") -> dict:
@@ -1283,45 +1295,67 @@ def render_report(
     v2_interpretation = {}
     if INTERPRETATION_V2_AVAILABLE:
         try:
-            # Generate v2 interpretation for each person
+            # Get behavioral forces from profile if available
+            behavioral_a = person_a.get('behavioral_forces', {})
+            behavioral_b = person_b.get('behavioral_forces', {})
+            
+            # Compute ratios from forces if not provided
+            ratios_a = person_a.get('behavioral_ratios', {})
+            ratios_b = person_b.get('behavioral_ratios', {})
+            
+            # Fallback: compute ratios from forces
+            if not ratios_a and behavioral_a:
+                ratios_a = {
+                    'drive_vs_structure': behavioral_a.get('drive', 50) / max(behavioral_a.get('structure', 50), 0.1),
+                    'drive_vs_bonding': behavioral_a.get('drive', 50) / max(behavioral_a.get('bonding', 50), 0.1),
+                    'bonding_vs_identity': behavioral_a.get('bonding', 50) / max(behavioral_a.get('identity', 50), 0.1),
+                    'structure_vs_expansion': behavioral_a.get('structure', 50) / max(behavioral_a.get('expansion', 50), 0.1),
+                    'cognition_vs_drive': behavioral_a.get('cognition', 50) / max(behavioral_a.get('drive', 50), 0.1),
+                }
+            if not ratios_b and behavioral_b:
+                ratios_b = {
+                    'drive_vs_structure': behavioral_b.get('drive', 50) / max(behavioral_b.get('structure', 50), 0.1),
+                    'drive_vs_bonding': behavioral_b.get('drive', 50) / max(behavioral_b.get('bonding', 50), 0.1),
+                    'bonding_vs_identity': behavioral_b.get('bonding', 50) / max(behavioral_b.get('identity', 50), 0.1),
+                    'structure_vs_expansion': behavioral_b.get('structure', 50) / max(behavioral_b.get('expansion', 50), 0.1),
+                    'cognition_vs_drive': behavioral_b.get('cognition', 50) / max(behavioral_b.get('drive', 50), 0.1),
+                }
+            
             v2_a = generate_interpretation_v2(
-                pf_a,
-                {k: pf_a.get(k.replace('_force', ''), 50) for k in [
-                    'identity', 'emotional_responsiveness', 'drive', 'cognition',
-                    'expansion', 'bonding', 'structure', 'amplification', 'detachment'
-                ]},
-                {},  # behavioral_ratios not directly available, will use traits
-                'intimacy'
+                pf_a, behavioral_a, ratios_a, 'intimacy'
             )
             v2_b = generate_interpretation_v2(
-                pf_b,
-                {k: pf_b.get(k.replace('_force', ''), 50) for k in [
-                    'identity', 'emotional_responsiveness', 'drive', 'cognition',
-                    'expansion', 'bonding', 'structure', 'amplification', 'detachment'
-                ]},
-                {},
-                'intimacy'
+                pf_b, behavioral_b, ratios_b, 'intimacy'
             )
             
-            # Build v2 section
+            # Generate pair comparison
+            pair_comparison = generate_pair_comparison(
+                {'behavioral_ratios': ratios_a},
+                {'behavioral_ratios': ratios_b}
+            )
+            
             v2_interpretation = {
                 "enabled": True,
                 "version": "2.0",
                 "person_a": {
                     "dominant_planets": get_dominant_forces(pf_a, 3),
+                    "dominant_behavioral": v2_a.get('dominant_behavioral', []),
+                    "ratio_language": v2_a.get('ratio_language', {}),
                     "warnings": v2_a.get('warnings', [])
                 },
                 "person_b": {
                     "dominant_planets": get_dominant_forces(pf_b, 3),
+                    "dominant_behavioral": v2_b.get('dominant_behavioral', []),
+                    "ratio_language": v2_b.get('ratio_language', {}),
                     "warnings": v2_b.get('warnings', [])
-                }
+                },
+                "pair_comparison": pair_comparison
             }
         except Exception as e:
             v2_interpretation = {"enabled": False, "error": str(e)}
     else:
         v2_interpretation = {"enabled": False, "reason": "v2_not_available"}
 
-    # Add v2 to report_json
     report_json["interpretation_v2"] = v2_interpretation
 
     return {

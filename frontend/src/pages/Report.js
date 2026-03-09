@@ -80,6 +80,95 @@ export default function Report() {
           </div>
         )}
 
+        {/* ═══ V2 INTERPRETATION LAYER ═══ */}
+        {rj.interpretation_v2?.enabled && (
+          <div className="mb-12 animate-fade-in" data-testid="report-section-v2-interpretation">
+            <p className="text-xs font-mono uppercase tracking-[0.3em] text-[#8C8882] mb-6 text-center">Behavioral Profile</p>
+            
+            {/* Dominant Forces */}
+            <div className="grid md:grid-cols-2 gap-6 mb-8">
+              {/* Person A */}
+              <div className="p-5 rounded-xl border border-[#EAE5DD] bg-[#FAF8F4]">
+                <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#8C8882] mb-3">{nameA}'s Key Strengths</p>
+                {rj.interpretation_v2.person_a?.dominant_planets?.slice(0, 3).map(([planet, score], i) => (
+                  <div key={i} className="flex items-center justify-between mb-2">
+                    <span className="text-sm text-[#2D2A26]">{planet}</span>
+                    <div className="flex items-center gap-2">
+                      <div className="w-24 h-1.5 bg-[#EAE5DD] rounded-full overflow-hidden">
+                        <div className="h-full bg-[#2E5BFF] rounded-full" style={{ width: `${score}%` }} />
+                      </div>
+                      <span className="text-xs text-[#8C8882] w-8 text-right">{score}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              
+              {/* Person B */}
+              <div className="p-5 rounded-xl border border-[#EAE5DD] bg-[#FAF8F4]">
+                <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#8C8882] mb-3">{nameB}'s Key Strengths</p>
+                {rj.interpretation_v2.person_b?.dominant_planets?.slice(0, 3).map(([planet, score], i) => (
+                  <div key={i} className="flex items-center justify-between mb-2">
+                    <span className="text-sm text-[#2D2A26]">{planet}</span>
+                    <div className="flex items-center gap-2">
+                      <div className="w-24 h-1.5 bg-[#EAE5DD] rounded-full overflow-hidden">
+                        <div className="h-full bg-[#E10600] rounded-full" style={{ width: `${score}%` }} />
+                      </div>
+                      <span className="text-xs text-[#8C8882] w-8 text-right">{score}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Ratio Language */}
+            {(rj.interpretation_v2.person_a?.ratio_language?.drive_vs_structure || rj.interpretation_v2.person_b?.ratio_language?.drive_vs_structure) && (
+              <div className="mb-8 p-5 rounded-xl border border-[#EAE5DD]">
+                <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#8C8882] mb-4">How You Operate</p>
+                <div className="grid md:grid-cols-2 gap-6">
+                  {rj.interpretation_v2.person_a?.ratio_language?.drive_vs_structure && (
+                    <div>
+                      <p className="text-xs text-[#8C8882] mb-1">{nameA}</p>
+                      <p className="text-sm text-[#2D2A26]">{rj.interpretation_v2.person_a.ratio_language.drive_vs_structure[1]}</p>
+                    </div>
+                  )}
+                  {rj.interpretation_v2.person_b?.ratio_language?.drive_vs_structure && (
+                    <div>
+                      <p className="text-xs text-[#8C8882] mb-1">{nameB}</p>
+                      <p className="text-sm text-[#2D2A26]">{rj.interpretation_v2.person_b.ratio_language.drive_vs_structure[1]}</p>
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {/* Pair Comparison */}
+            {rj.interpretation_v2.pair_comparison?.drive_vs_structure && (
+              <div className="p-5 rounded-xl bg-[#F4EFE7] border border-[#EAE5DD]">
+                <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#8C8882] mb-2">How You Differ</p>
+                <p className="text-sm text-[#2D2A26] italic">{rj.interpretation_v2.pair_comparison.drive_vs_structure}</p>
+              </div>
+            )}
+
+            {/* Warnings */}
+            {(rj.interpretation_v2.person_a?.warnings?.length > 0 || rj.interpretation_v2.person_b?.warnings?.length > 0) && (
+              <div className="mt-6 space-y-2">
+                {rj.interpretation_v2.person_a?.warnings?.map((warning, i) => (
+                  <div key={`a-${i}`} className="p-3 rounded-lg bg-[#E10600]/10 border-l-2 border-[#E10600]">
+                    <p className="text-xs text-[#8C8882] mb-1">{nameA}</p>
+                    <p className="text-sm text-[#2D2A26]">{warning}</p>
+                  </div>
+                ))}
+                {rj.interpretation_v2.person_b?.warnings?.map((warning, i) => (
+                  <div key={`b-${i}`} className="p-3 rounded-lg bg-[#E10600]/10 border-l-2 border-[#E10600]">
+                    <p className="text-xs text-[#8C8882] mb-1">{nameB}</p>
+                    <p className="text-sm text-[#2D2A26]">{warning}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
         {/* POLARITY AXIS — visual tension */}
         {secMap.core_polarity && (
           <div className="mb-10 animate-fade-in" data-testid="report-section-core_polarity">
@@ -307,6 +396,81 @@ export default function Report() {
             {secMap.honest_read.closer && (
               <p className="text-sm text-[#5C5852] italic mt-4">{secMap.honest_read.closer}</p>
             )}
+          </div>
+        )}
+
+        {/* ═══ ENHANCEMENTS v1.1 ═══ */}
+
+        {/* 1. Confidence Qualifiers — trust indicators */}
+        {secMap.confidence_qualifiers && (
+          <div className="mb-10 p-5 rounded-xl bg-[#F4EFE7] border border-[#EAE5DD]" data-testid="report-section-confidence">
+            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#8C8882] mb-4">{t('report.confidence') || 'How confident is this reading'}</p>
+            <div className="space-y-2">
+              {Object.entries(secMap.confidence_qualifiers.indices || {}).map(([key, data]) => (
+                <div key={key} className="flex items-center justify-between">
+                  <span className="text-sm text-[#5C5852] capitalize">{key}</span>
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm font-medium text-[#2D2A26]">{data.score}</span>
+                    <span className="text-xs text-[#8C8882] italic">{data.confidence}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* 2. Catch It Early — timing cues */}
+        {secMap.catch_it_early && (
+          <div className="mb-10" data-testid="report-section-catch-early">
+            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#FF5A00] mb-3">{t('report.catch_early') || 'Catch it early'}</p>
+            <div className="py-4 px-5 rounded-lg bg-[#FF5A00]/5 border-l-2 border-[#FF5A00]">
+              <p className="text-sm text-[#2D2A26] font-medium">{secMap.catch_it_early.moment}</p>
+            </div>
+          </div>
+        )}
+
+        {/* 3. You Both — similarity/difference */}
+        {secMap.you_both && (
+          <div className="mb-10" data-testid="report-section-you-both">
+            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#8C8882] mb-3">{t('report.you_both') || 'What you share'}</p>
+            <p className="text-sm text-[#2D2A26] leading-relaxed">{secMap.you_both.comparison}</p>
+          </div>
+        )}
+
+        {/* 4. Temporal Framing — right now context */}
+        {secMap.temporal_framing && (
+          <div className="mb-10" data-testid="report-section-temporal">
+            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#00C2D1] mb-3">{t('report.right_now') || 'Right now'}</p>
+            <p className="text-sm text-[#5C5852] italic">{secMap.temporal_framing.prefix}</p>
+          </div>
+        )}
+
+        {/* 5. Expanded Capstone — deeper pattern */}
+        {secMap.expanded_capstone && (
+          <div className="mb-10 py-6 px-5 rounded-xl bg-[#6B3FA0]/5 border border-[#6B3FA0]/20" data-testid="report-section-expanded">
+            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#6B3FA0] mb-3">{t('report.deeper_pattern') || 'The deeper pattern'}</p>
+            <p className="text-sm text-[#2D2A26] leading-relaxed">{secMap.expanded_capstone.capstone}</p>
+          </div>
+        )}
+
+        {/* 6. Combo Traits — unique patterns */}
+        {secMap.combo_traits && (
+          <div className="mb-10" data-testid="report-section-combo">
+            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#8C8882] mb-4">{t('report.unique_pattern') || 'Your unique pattern'}</p>
+            <div className="space-y-3">
+              {secMap.combo_traits.persona_a?.trait && (
+                <div className="p-4 rounded-lg bg-[#F4EFE7]">
+                  <p className="text-xs text-[#8C8882] mb-1">{secMap.combo_traits.persona_a.name || nameA}</p>
+                  <p className="text-sm text-[#2D2A26]">{secMap.combo_traits.persona_a.trait}</p>
+                </div>
+              )}
+              {secMap.combo_traits.persona_b?.trait && (
+                <div className="p-4 rounded-lg bg-[#F4EFE7]">
+                  <p className="text-xs text-[#8C8882] mb-1">{secMap.combo_traits.persona_b.name || nameB}</p>
+                  <p className="text-sm text-[#2D2A26]">{secMap.combo_traits.persona_b.trait}</p>
+                </div>
+              )}
+            </div>
           </div>
         )}
 

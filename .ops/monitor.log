@@ -10662,3 +10662,113 @@
 [2026-03-09 06:15:05] prism-tunnel-frontend: not active (may be starting/stopping)
 [2026-03-09 06:15:05] API: OK (status 401)
 [2026-03-09 06:15:05] Frontend: OK (status 200)
+[2026-03-09 06:20:01] --- Monitor check started ---
+[2026-03-09 06:20:01] Disk: 21% OK
+[2026-03-09 06:20:01] Memory: 6% OK
+[2026-03-09 06:20:01] CPU: 0% OK (load: 45.03)
+[2026-03-09 06:20:02] prism-backend: not active (may be starting/stopping)
+[2026-03-09 06:20:03] prism-frontend: not active (may be starting/stopping)
+[2026-03-09 06:20:04] prism-tunnel-backend: not active (may be starting/stopping)
+[2026-03-09 06:20:05] prism-tunnel-frontend: not active (may be starting/stopping)
+[2026-03-09 06:20:05] API: OK (status 401)
+[2026-03-09 06:20:05] Frontend: OK (status 200)
+[2026-03-09 06:25:01] --- Monitor check started ---
+[2026-03-09 06:25:01] Disk: 21% OK
+[2026-03-09 06:25:01] Memory: 6% OK
+[2026-03-09 06:25:01] CPU: 0% OK (load: 46.95)
+[2026-03-09 06:25:02] prism-backend: not active (may be starting/stopping)
+[2026-03-09 06:25:03] prism-frontend: not active (may be starting/stopping)
+[2026-03-09 06:25:04] prism-tunnel-backend: not active (may be starting/stopping)
+[2026-03-09 06:25:05] prism-tunnel-frontend: not active (may be starting/stopping)
+[2026-03-09 06:25:05] API: OK (status 401)
+[2026-03-09 06:25:05] Frontend: OK (status 200)
+[2026-03-09 06:30:01] --- Monitor check started ---
+[2026-03-09 06:30:01] Disk: 21% OK
+[2026-03-09 06:30:01] Memory: 6% OK
+[2026-03-09 06:30:01] CPU: 0% OK (load: 48.93)
+[2026-03-09 06:30:02] prism-backend: not active (may be starting/stopping)
+[2026-03-09 06:30:03] prism-frontend: not active (may be starting/stopping)
+[2026-03-09 06:30:04] prism-tunnel-backend: not active (may be starting/stopping)
+[2026-03-09 06:30:05] prism-tunnel-frontend: not active (may be starting/stopping)
+[2026-03-09 06:30:05] API: OK (status 401)
+[2026-03-09 06:30:05] Frontend: OK (status 200)
+[2026-03-09 06:35:01] --- Monitor check started ---
+[2026-03-09 06:35:01] Disk: 21% OK
+[2026-03-09 06:35:01] Memory: 6% OK
+[2026-03-09 06:35:01] CPU: 0% OK (load: 50.10)
+[2026-03-09 06:35:02] prism-backend: not active (may be starting/stopping)
+[2026-03-09 06:35:03] prism-frontend: not active (may be starting/stopping)
+[2026-03-09 06:35:04] prism-tunnel-backend: not active (may be starting/stopping)
+[2026-03-09 06:35:05] prism-tunnel-frontend: not active (may be starting/stopping)
+[2026-03-09 06:35:05] API: OK (status 401)
+[2026-03-09 06:35:05] Frontend: OK (status 200)
+[2026-03-09 06:40:01] --- Monitor check started ---
+[2026-03-09 06:40:01] Disk: 21% OK
+[2026-03-09 06:40:01] Memory: 6% OK
+[2026-03-09 06:40:01] CPU: 0% OK (load: 51.96)
+[2026-03-09 06:40:02] prism-backend: not active (may be starting/stopping)
+[2026-03-09 06:40:03] prism-frontend: not active (may be starting/stopping)
+[2026-03-09 06:40:04] prism-tunnel-backend: not active (may be starting/stopping)
+[2026-03-09 06:40:05] prism-tunnel-frontend: not active (may be starting/stopping)
+[2026-03-09 06:40:05] API: OK (status 401)
+[2026-03-09 06:40:05] Frontend: OK (status 200)
+[2026-03-09 06:45:01] --- Monitor check started ---
+[2026-03-09 06:45:01] Disk: 21% OK
+[2026-03-09 06:45:01] Memory: 6% OK
+[2026-03-09 06:45:01] CPU: 0% OK (load: 53.10)
+[2026-03-09 06:45:02] prism-backend: not active (may be starting/stopping)
+[2026-03-09 06:45:03] prism-frontend: not active (may be starting/stopping)
+[2026-03-09 06:45:04] prism-tunnel-backend: not active (may be starting/stopping)
+[2026-03-09 06:45:05] prism-tunnel-frontend: not active (may be starting/stopping)
+[2026-03-09 06:45:05] API: OK (status 401)
+[2026-03-09 06:45:05] Frontend: OK (status 200)
+[2026-03-09 06:50:01] --- Monitor check started ---
+[2026-03-09 06:50:01] Disk: 21% OK
+[2026-03-09 06:50:01] Memory: 6% OK
+[2026-03-09 06:50:01] CPU: 0% OK (load: 55.02)
+[2026-03-09 06:50:02] prism-backend: not active (may be starting/stopping)
+[2026-03-09 06:50:03] prism-frontend: not active (may be starting/stopping)
+[2026-03-09 06:50:04] prism-tunnel-backend: not active (may be starting/stopping)
+[2026-03-09 06:50:05] prism-tunnel-frontend: not active (may be starting/stopping)
+[2026-03-09 06:50:06] API: OK (status 401)
+[2026-03-09 06:50:06] Frontend: OK (status 200)
+[2026-03-09 06:55:01] --- Monitor check started ---
+[2026-03-09 06:55:01] Disk: 21% OK
+[2026-03-09 06:55:01] Memory: 6% OK
+[2026-03-09 06:55:01] CPU: 0% OK (load: 56.71)
+[2026-03-09 06:55:02] prism-backend: not active (may be starting/stopping)
+[2026-03-09 06:55:03] prism-frontend: not active (may be starting/stopping)
+[2026-03-09 06:55:04] prism-tunnel-backend: not active (may be starting/stopping)
+[2026-03-09 06:55:05] prism-tunnel-frontend: not active (may be starting/stopping)
+[2026-03-09 06:55:05] API: OK (status 401)
+[2026-03-09 06:55:05] Frontend: OK (status 200)
+[2026-03-09 07:00:01] --- Monitor check started ---
+[2026-03-09 07:00:01] Disk: 21% OK
+[2026-03-09 07:00:01] Memory: 6% OK
+[2026-03-09 07:00:01] CPU: 0% OK (load: 58.17)
+[2026-03-09 07:00:02] prism-backend: not active (may be starting/stopping)
+[2026-03-09 07:00:03] prism-frontend: not active (may be starting/stopping)
+[2026-03-09 07:00:04] prism-tunnel-backend: not active (may be starting/stopping)
+[2026-03-09 07:00:05] prism-tunnel-frontend: not active (may be starting/stopping)
+[2026-03-09 07:00:05] API: OK (status 401)
+[2026-03-09 07:00:05] Frontend: OK (status 200)
+[2026-03-09 07:05:01] --- Monitor check started ---
+[2026-03-09 07:05:01] Disk: 21% OK
+[2026-03-09 07:05:01] Memory: 6% OK
+[2026-03-09 07:05:01] CPU: 0% OK (load: 61.98)
+[2026-03-09 07:05:02] prism-backend: not active (may be starting/stopping)
+[2026-03-09 07:05:03] prism-frontend: not active (may be starting/stopping)
+[2026-03-09 07:05:04] prism-tunnel-backend: not active (may be starting/stopping)
+[2026-03-09 07:05:05] prism-tunnel-frontend: not active (may be starting/stopping)
+[2026-03-09 07:05:05] API: OK (status 401)
+[2026-03-09 07:05:05] Frontend: OK (status 200)
+[2026-03-09 07:10:01] --- Monitor check started ---
+[2026-03-09 07:10:01] Disk: 21% OK
+[2026-03-09 07:10:01] Memory: 6% OK
+[2026-03-09 07:10:01] CPU: 0% OK (load: 64.89)
+[2026-03-09 07:10:02] prism-backend: not active (may be starting/stopping)
+[2026-03-09 07:10:03] prism-frontend: not active (may be starting/stopping)
+[2026-03-09 07:10:04] prism-tunnel-backend: not active (may be starting/stopping)
+[2026-03-09 07:10:05] prism-tunnel-frontend: not active (may be starting/stopping)
+[2026-03-09 07:10:05] API: OK (status 401)
+[2026-03-09 07:10:06] Frontend: OK (status 200)

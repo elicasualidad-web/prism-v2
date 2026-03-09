@@ -223,6 +223,58 @@ function PairSectionSV({ section, index }) {
             <p className="text-xl font-light text-[#FAF8F4] leading-relaxed" style={{ fontFamily:"'Playfair Display',serif" }}>{section.text}</p>
           </div>
         );
+      // ═══ ENHANCEMENTS v1.1 ═══
+      case 'confidence_qualifiers':
+        return (
+          <div className="space-y-3">
+            {section.indices && Object.entries(section.indices).map(([key, data]) => (
+              <div key={key} className="flex items-center justify-between py-2 border-b border-[#EAE5DD] last:border-0">
+                <span className="text-sm text-[#5C5852] capitalize">{key}</span>
+                <div className="flex items-center gap-3">
+                  <span className="text-sm font-medium text-[#2D2A26]">{data.score}</span>
+                  <span className="text-xs text-[#8C8882] italic">{data.confidence}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        );
+      case 'catch_it_early':
+        return section.moment ? (
+          <div className="p-4 rounded-xl bg-[#FF5A00]/5 border-l-2 border-[#FF5A00]">
+            <p className="text-sm text-[#2D2A26] font-medium">{section.moment}</p>
+          </div>
+        ) : null;
+      case 'you_both':
+        return section.comparison ? (
+          <p className="text-sm text-[#2D2A26] leading-relaxed">{section.comparison}</p>
+        ) : null;
+      case 'temporal_framing':
+        return section.prefix ? (
+          <p className="text-sm text-[#5C5852] italic">{section.prefix}</p>
+        ) : null;
+      case 'expanded_capstone':
+        return section.capstone ? (
+          <div className="p-5 rounded-xl bg-[#6B3FA0]/5 border border-[#6B3FA0]/20">
+            <p className="text-sm text-[#2D2A26] leading-relaxed">{section.capstone}</p>
+          </div>
+        ) : null;
+      case 'combo_traits':
+        return (
+          <div className="space-y-3">
+            {section.persona_a?.trait && (
+              <div className="p-4 rounded-xl bg-[#F6F3ED]">
+                <p className="text-xs text-[#8C8882] mb-1">{section.persona_a.name || 'Person A'}</p>
+                <p className="text-sm text-[#2D2A26]">{section.persona_a.trait}</p>
+              </div>
+            )}
+            {section.persona_b?.trait && (
+              <div className="p-4 rounded-xl bg-[#F6F3ED]">
+                <p className="text-xs text-[#8C8882] mb-1">{section.persona_b.name || 'Person B'}</p>
+                <p className="text-sm text-[#2D2A26]">{section.persona_b.trait}</p>
+              </div>
+            )}
+          </div>
+        );
       default: return null;
     }
   })();
