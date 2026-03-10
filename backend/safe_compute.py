@@ -13,28 +13,34 @@ from typing import Tuple, Optional
 # Valid timezone check
 def validate_timezone(tz_str: str) -> bool:
     """Check if timezone string is valid."""
+    if not tz_str or not isinstance(tz_str, str):
+        return False
     try:
         pytz.timezone(tz_str)
         return True
-    except pytz.exceptions.UnknownTimeZoneError:
+    except (pytz.exceptions.UnknownTimeZoneError, AttributeError):
         return False
 
 # Date validation
 def validate_date(date_str: str) -> bool:
     """Check if date string is valid YYYY-MM-DD."""
+    if not date_str or not isinstance(date_str, str):
+        return False
     try:
         datetime.strptime(date_str, "%Y-%m-%d")
         return True
-    except ValueError:
+    except (ValueError, TypeError):
         return False
 
 # Time validation  
 def validate_time(time_str: str) -> bool:
     """Check if time string is valid HH:MM."""
+    if not time_str or not isinstance(time_str, str):
+        return False
     try:
         datetime.strptime(time_str, "%H:%M")
         return True
-    except ValueError:
+    except (ValueError, TypeError):
         return False
 
 # Coordinate validation

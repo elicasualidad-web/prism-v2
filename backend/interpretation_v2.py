@@ -104,6 +104,11 @@ def generate_warnings(behavioral_ratios: Dict, behavioral_forces: Dict) -> List[
 # 4. COMPARATIVE FRAMING (for pairs)
 def generate_comparative_frame(ratio_a: float, ratio_b: float, dimension: str) -> str:
     """Generate comparative language between two people's ratios."""
+    # Handle missing or zero data
+    if ratio_a == 0 and ratio_b == 0:
+        return f"Insufficient data to compare {dimension}"
+    if ratio_a == 0:
+        return f"They have more {dimension} — you show little in this area"
     if ratio_b == 0:
         return f"You have {dimension} while they show little"
     

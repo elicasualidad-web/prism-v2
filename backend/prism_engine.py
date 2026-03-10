@@ -396,10 +396,15 @@ def compute_planetary_forces(chart):
     forces = {}
 
     for planet in PLANETS:
+        # Skip if planet not in chart data
+        if planet not in d1:
+            forces[planet] = 50.0  # Default neutral score
+            continue
+            
         pd = d1[planet]
 
         # 1. DIGNITY SCORE (20% weight in new formula)
-        dignity = pd["dignity"]
+        dignity = pd.get("dignity", "neutral")
         dignity_score = DIGNITY_SCORES_V2.get(dignity, 55)
 
         # 2. HOUSE SCORE (35% weight in new formula)
