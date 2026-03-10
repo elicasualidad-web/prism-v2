@@ -7,6 +7,7 @@ import { I18nProvider, useI18n } from './contexts/I18nContext';
 import { Toaster } from './components/ui/sonner';
 import Landing from './pages/Landing';
 import AuthCallback from './pages/AuthCallback';
+import Register from './pages/Register';
 import Onboarding from './pages/Onboarding';
 import Dashboard from './pages/Dashboard';
 import Discover from './pages/Discover';
@@ -96,6 +97,7 @@ function AppRouter() {
       <PageTracker />
       <Routes>
         <Route path="/" element={<PublicRoute><Landing /></PublicRoute>} />
+        <Route path="/register" element={<PublicRoute><Register /></PublicRoute>} />
         <Route path="/onboarding" element={<ProtectedRoute><Onboarding /></ProtectedRoute>} />
         <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
         <Route path="/discover" element={<ProtectedRoute><Discover /></ProtectedRoute>} />

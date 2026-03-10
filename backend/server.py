@@ -274,6 +274,34 @@ class EmailLogin(BaseModel):
             raise ValueError("password too long")
         return v
 
+class RegisterInput(BaseModel):
+    username: str
+    email: str
+    password: str
+    name: str = ""
+
+    @validator("username", pre=True)
+    def strip_username(cls, v):
+        if not isinstance(v, str) or not v.strip():
+            raise ValueError("username is required")
+        return v.strip().lower()
+
+    @validator("email", pre=True)
+    def strip_email(cls, v):
+        if not isinstance(v, str) or not v.strip():
+            raise ValueError("email is required")
+        return v.strip().lower()
+
+    @validator("password", pre=True)
+    def check_password(cls, v):
+        if not isinstance(v, str) or not v:
+            raise ValueError("password is required")
+        if len(v) < 6:
+            raise ValueError("password must be at least 6 characters")
+        if len(v) > 128:
+            raise ValueError("password too long")
+        return v
+
 class UsernameSet(BaseModel):
     username: str
 
@@ -657,6 +685,53 @@ async def email_login(request: Request, data: EmailLogin, response: Response):
     response.set_cookie(key="session_token", value=session_token, httponly=True,
                         secure=True, samesite="none", path="/", max_age=7*24*3600)
     return user
+
+@api_router.post("/auth/register")
+async def register(request: Request, data: RegisterInput, response: Response):
+    """Register new user with email, username, password."""
+    username = data.username.strip().lower()
+    email = data.email.strip().lower()
+    password = data.password
+    name = data.name.strip() if data.name else username
+    
+    # Validate
+    if not username or not re.match(r'^[a-z0-9_]{3,20}$', username):
+        raise HTTPException(status_code=400, detail="Username must be 3-20 chars, lowercase letters/numbers/underscores.")
+    if not email or "@" not in email:
+        raise HTTPException(status_code=400, detail="Valid email required.")
+    if not password or len(password) < 6:
+        raise HTTPException(status_code=400, detail="Password must be at least 6 characters.")
+    
+    # Check uniqueness
+    if await db.users.find_one({"username": username}, {"_id": 0}):
+        raise HTTPException(status_code=400, detail="Username already taken.")
+    if await db.users.find_one({"email": email}, {"_id": 0}):
+        raise HTTPException(status_code=400, detail="Email already registered.")
+    
+    now = datetime.now(timezone.utc).isoformat()
+    user_id = f"user_{uuid.uuid4().hex[:12]}"
+    session_token = f"session_{uuid.uuid4().hex}"
+    
+    # Create user
+    user_doc = {
+        "user_id": user_id, "email": email, "username": username,
+        "name": name, "display_name": name,
+        "picture": "", "password_hash": hash_password(password),
+        "onboarded": False, "primary_mode": "intimacy", "exposure_level": "dynamics",
+        "created_at": now, "updated_at": now,
+    }
+    await db.users.insert_one(user_doc)
+    
+    # Session
+    await db.user_sessions.insert_one({
+        "user_id": user_id, "session_token": session_token,
+        "expires_at": (datetime.now(timezone.utc) + timedelta(days=7)).isoformat(),
+        "created_at": now
+    })
+    response.set_cookie(key="session_token", value=session_token, httponly=True,
+                        secure=True, samesite="none", path="/", max_age=7*24*3600)
+    
+    return {"ok": True, "user_id": user_id}
 
 # ─── PROFILE / ONBOARDING ROUTES ───
 
