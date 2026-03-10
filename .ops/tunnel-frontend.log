@@ -183,3 +183,4 @@
 2026-03-09T19:58:18Z INF Registered tunnel connection connIndex=2 connection=218e1bc7-d850-4c3a-8864-bccab9c374ab event=0 ip=198.41.200.73 location=gru17 protocol=quic
 2026-03-09T19:58:18Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=3 event=0 ip=198.41.192.107
 2026-03-09T19:58:19Z INF Registered tunnel connection connIndex=3 connection=1ac5307c-f445-4bb5-a6a0-0f308f034622 event=0 ip=198.41.192.107 location=gru13 protocol=quic
+2026-03-10T19:58:19Z ERR update failed to apply error="open /home/ali/.openclaw/workspace-prism/bin/cloudflared.new: no such file or directory"

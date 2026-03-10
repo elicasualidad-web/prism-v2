@@ -1,6 +1,20 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { api } from '../lib/api';
+
+const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
+
+async function registerUser(data) {
+  const res = await fetch(`${API}/auth/register`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: 'Registration failed' }));
+    throw new Error(err.detail || 'Registration failed');
+  }
+  return res.json();
+}
 
 export default function Register() {
   const navigate = useNavigate();
@@ -19,14 +33,10 @@ export default function Register() {
     setError('');
 
     try {
-      const res = await api.post('/auth/register', form);
-      if (res.ok) {
-        navigate('/onboarding');
-      } else {
-        setError(res.detail || 'Registration failed');
-      }
+      await registerUser(form);
+      navigate('/onboarding');
     } catch (err) {
-      setError('Something went wrong. Please try again.');
+      setError(err.message || 'Something went wrong. Please try again.');
     } finally {
       setLoading(false);
     }
