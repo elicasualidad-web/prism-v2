@@ -41,6 +41,7 @@ export const api = {
   changePassword: (currentPassword, newPassword) => request('/auth/change-password', { method: 'POST', body: JSON.stringify({ current_password: currentPassword, new_password: newPassword }) }),
   exchangeSession: (sessionId) => request('/auth/session', { method: 'POST', body: JSON.stringify({ session_id: sessionId }) }),
   emailLogin: (login, password) => request('/auth/login', { method: 'POST', body: JSON.stringify({ login, password }) }),
+  register: (data) => request('/auth/register', { method: 'POST', body: JSON.stringify(data) }),
   getMe: () => request('/auth/me'),
   logout: () => request('/auth/logout', { method: 'POST' }),
 
