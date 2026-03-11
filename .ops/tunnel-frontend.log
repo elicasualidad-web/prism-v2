@@ -184,3 +184,24 @@
 2026-03-09T19:58:18Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=3 event=0 ip=198.41.192.107
 2026-03-09T19:58:19Z INF Registered tunnel connection connIndex=3 connection=1ac5307c-f445-4bb5-a6a0-0f308f034622 event=0 ip=198.41.192.107 location=gru13 protocol=quic
 2026-03-10T19:58:19Z ERR update failed to apply error="open /home/ali/.openclaw/workspace-prism/bin/cloudflared.new: no such file or directory"
+2026-03-11T10:27:14Z INF Starting tunnel tunnelID=8f2c3f20-0aa7-4142-b278-278447e54928
+2026-03-11T10:27:14Z INF Version 2026.3.0 (Checksum 4a9e50e6d6d798e90fcd01933151a90bf7edd99a0a55c28ad18f2e16263a5c30)
+2026-03-11T10:27:14Z INF GOOS: linux, GOVersion: go1.24.13, GoArch: amd64
+2026-03-11T10:27:14Z INF Settings: map[config:/home/ali/.cloudflared/prism-frontend.yml cred-file:/home/ali/.cloudflared/8f2c3f20-0aa7-4142-b278-278447e54928.json credentials-file:/home/ali/.cloudflared/8f2c3f20-0aa7-4142-b278-278447e54928.json id:8f2c3f20-0aa7-4142-b278-278447e54928]
+2026-03-11T10:27:14Z INF Autoupdate frequency is set autoupdateFreq=86400000
+2026-03-11T10:27:14Z INF Generated Connector ID: 60cd9e7d-7ab1-4db6-85b9-60e80b62fdbe
+2026-03-11T10:27:14Z INF Initial protocol quic
+2026-03-11T10:27:14Z INF ICMP proxy will use 172.21.159.165 as source for IPv4
+2026-03-11T10:27:14Z INF ICMP proxy will use fe80::215:5dff:fecf:64ac in zone eth0 as source for IPv6
+2026-03-11T10:27:14Z INF ICMP proxy will use 172.21.159.165 as source for IPv4
+2026-03-11T10:27:14Z INF ICMP proxy will use fe80::215:5dff:fecf:64ac in zone eth0 as source for IPv6
+2026-03-11T10:27:14Z INF Starting metrics server on 127.0.0.1:20241/metrics
+2026-03-11T10:27:14Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=0 event=0 ip=198.41.192.57
+2026/03/11 07:27:14 failed to sufficiently increase receive buffer size (was: 208 kiB, wanted: 7168 kiB, got: 416 kiB). See https://github.com/quic-go/quic-go/wiki/UDP-Buffer-Sizes for details.
+2026-03-11T10:27:15Z INF Registered tunnel connection connIndex=0 connection=074cb7fe-74b5-416e-9a1c-fe0265fc4a78 event=0 ip=198.41.192.57 location=gru11 protocol=quic
+2026-03-11T10:27:15Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=1 event=0 ip=198.41.200.23
+2026-03-11T10:27:15Z INF Registered tunnel connection connIndex=1 connection=3722c48c-d410-484c-86c7-ce147aa58f8f event=0 ip=198.41.200.23 location=gru19 protocol=quic
+2026-03-11T10:27:16Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=2 event=0 ip=198.41.192.107
+2026-03-11T10:27:16Z INF Registered tunnel connection connIndex=2 connection=0dc9f4f0-b83f-48b1-ab82-a172f21fede5 event=0 ip=198.41.192.107 location=gru07 protocol=quic
+2026-03-11T10:27:17Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=3 event=0 ip=198.41.200.53
+2026-03-11T10:27:17Z INF Registered tunnel connection connIndex=3 connection=e43c7b20-01cd-4f5d-84c4-eda6bc05075b event=0 ip=198.41.200.53 location=gru17 protocol=quic

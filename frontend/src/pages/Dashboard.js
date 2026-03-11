@@ -963,9 +963,18 @@ export default function Dashboard() {
   );
 
   // ── Data ──
-  const domPlanet = reading?.dominant_planet || 'Venus';
+  // Calculate dominant planet from actual forces, not from reading.dominant_planet
+  const rawForces = forces || {};
+  const sortedForces = PLANETS.map(p => ({
+    planet: p, label: PLANET_LABELS[p],
+    score: rawForces[p] || 0, color: PLANET_COLORS[p],
+  }));
+  
+  // Get the actual dominant planet from calculated forces
+  const calculatedDominant = [...sortedForces].sort((a, b) => b.score - a.score)[0];
+  const domPlanet = calculatedDominant?.planet || reading?.dominant_planet || 'Venus';
   const domColor = PLANET_COLORS[domPlanet] || '#1E7FCB';
-  const domLabel = reading?.dominant_label || PLANET_LABELS[domPlanet] || '';
+  const domLabel = calculatedDominant?.label || reading?.dominant_label || PLANET_LABELS[domPlanet] || '';
   const oneLine = reading?.one_line_truth || '';
   const firstName = user?.display_name?.split(' ')[0] || user?.name?.split(' ')[0] || 'You';
 
@@ -974,11 +983,7 @@ export default function Dashboard() {
   const coreStrength = reading?.sections?.find(s => s.id === 'core_strength');
   const terminalSections = reading?.sections || [];
 
-  const rawForces = forces || {};
-  const sortedForces = PLANETS.map(p => ({
-    planet: p, label: PLANET_LABELS[p],
-    score: rawForces[p] || 0, color: PLANET_COLORS[p],
-  }));
+  // Use the already calculated sortedForces from above
   const topForces = [...sortedForces].sort((a, b) => b.score - a.score).slice(0, 3);
   const maxForce = Math.max(...sortedForces.map(f => f.score), 1);
 
@@ -1087,7 +1092,7 @@ export default function Dashboard() {
           <section className="py-10 border-b" style={{ borderColor: th.bd }} data-testid="planet-forces">
             <p className="text-sm font-mono uppercase tracking-[0.2em] mb-4 text-center" style={{ color: th.t3 }}>Your Inner Solar System</p>
             <SolarSystemPlanets 
-              planets={sortedForces.map(f => ({ 
+              planets={[...sortedForces].sort((a, b) => b.score - a.score).map(f => ({ 
                 planet: f.planet, 
                 score: f.score, 
                 color: f.color,

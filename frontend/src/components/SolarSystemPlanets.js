@@ -208,6 +208,82 @@ export default function SolarSystemPlanets({ planets, onPlanetClick }) {
     Saturn: 'The Architect', Rahu: 'The Disruptor', Ketu: 'The Mystic'
   };
   
+  // Detailed characteristics for each planet
+  const planetCharacteristics = {
+    Sun: {
+      element: 'Fire',
+      modality: 'Fixed',
+      governs: 'Identity, ego, vitality, self-expression',
+      strength: 'Leadership, confidence, creativity, willpower',
+      challenges: 'Pride, ego-centrism, dominance, stubbornness',
+      description: 'Your core identity and life force. How you shine and express your authentic self.'
+    },
+    Moon: {
+      element: 'Water',
+      modality: 'Cardinal',
+      governs: 'Emotions, instincts, nurturing, subconscious',
+      strength: 'Empathy, intuition, care, adaptability',
+      challenges: 'Moodiness, over-sensitivity, clinging, irrationality',
+      description: 'Your emotional landscape and inner world. How you feel, nurture, and find comfort.'
+    },
+    Mars: {
+      element: 'Fire',
+      modality: 'Cardinal',
+      governs: 'Drive, action, aggression, desire',
+      strength: 'Courage, initiative, passion, determination',
+      challenges: 'Impulsiveness, anger, conflict, recklessness',
+      description: 'Your drive and how you pursue what you want. Your fighting style and physical energy.'
+    },
+    Mercury: {
+      element: 'Earth',
+      modality: 'Mutable',
+      governs: 'Communication, intellect, learning, analysis',
+      strength: 'Intelligence, wit, adaptability, curiosity',
+      challenges: 'Overthinking, restlessness, nervousness, superficiality',
+      description: 'Your mind and communication style. How you think, learn, and express ideas.'
+    },
+    Jupiter: {
+      element: 'Fire',
+      modality: 'Mutable',
+      governs: 'Expansion, wisdom, luck, philosophy',
+      strength: 'Optimism, wisdom, generosity, growth',
+      challenges: 'Excess, overconfidence, laziness, dogmatism',
+      description: 'Your capacity for growth and abundance. How you seek meaning and expand horizons.'
+    },
+    Venus: {
+      element: 'Earth',
+      modality: 'Fixed',
+      governs: 'Love, beauty, values, attraction',
+      strength: 'Harmony, charm, artistic sense, diplomacy',
+      challenges: 'Indulgence, vanity, dependency, conflict avoidance',
+      description: 'Your love nature and values. How you attract, relate, and appreciate beauty.'
+    },
+    Saturn: {
+      element: 'Earth',
+      modality: 'Cardinal',
+      governs: 'Structure, discipline, responsibility, limitation',
+      strength: 'Discipline, responsibility, perseverance, wisdom',
+      challenges: 'Restriction, pessimism, rigidity, fear',
+      description: 'Your structure and maturity. How you handle responsibility and build lasting foundations.'
+    },
+    Rahu: {
+      element: 'Air',
+      modality: 'Mutable',
+      governs: 'Obsession, disruption, foreign matters, innovation',
+      strength: 'Intensity, innovation, breaking boundaries, transformation',
+      challenges: 'Obsession, illusion, disruption, addiction',
+      description: 'Your obsessions and where you seek intensity. The unconventional and transformative force.'
+    },
+    Ketu: {
+      element: 'Fire',
+      modality: 'Mutable',
+      governs: 'Detachment, spirituality, past karma, liberation',
+      strength: 'Wisdom, detachment, spirituality, intuition',
+      challenges: 'Isolation, disconnection, escapism, confusion',
+      description: 'Your path to liberation and spiritual growth. Where you release and find inner peace.'
+    }
+  };
+  
   const handlePlanetClick = (planet) => {
     setFocusedPlanet(planet.planet === focusedPlanet ? null : planet.planet);
     if (onPlanetClick) onPlanetClick(planet);
@@ -278,18 +354,34 @@ export default function SolarSystemPlanets({ planets, onPlanetClick }) {
           </p>
         </div>
         
-        {/* Hero tooltip */}
+        {/* Hero tooltip - Enhanced with characteristics */}
         {hoveredPlanet === hero.planet && (
-          <div className="absolute bottom-full mb-4 left-1/2 -translate-x-1/2 w-64 p-4 rounded-2xl z-30"
+          <div className="absolute bottom-full mb-4 left-1/2 -translate-x-1/2 w-72 p-4 rounded-2xl z-30"
             style={{ 
               backgroundColor: dark ? '#1A1A1A' : '#FFFFFF',
               boxShadow: '0 8px 32px rgba(0,0,0,0.2)',
               border: dark ? '1px solid rgba(255,255,255,0.1)' : '1px solid rgba(0,0,0,0.05)'
             }}>
-            <p className="text-sm font-semibold mb-2" style={{ color: hero.color }}>{hero.label}</p>
-            <p className="text-xs leading-relaxed" style={{ color: dark ? '#A0A0A0' : '#6E6E73' }}>
-              Your core drive shapes identity, decisions, and how you engage with the world.
+            <div className="flex items-center justify-between mb-2">
+              <p className="text-sm font-semibold" style={{ color: hero.color }}>{hero.planet}</p>
+              <p className="text-xs px-2 py-1 rounded-full" style={{ backgroundColor: hero.color + '20', color: hero.color }}>
+                {Math.round(hero.score)}%
+              </p>
+            </div>
+            <p className="text-xs font-medium mb-1" style={{ color: dark ? '#808080' : '#6E6E73' }}>
+              {archetypes[hero.planet]} · {planetCharacteristics[hero.planet]?.element} · {planetCharacteristics[hero.planet]?.modality}
             </p>
+            <p className="text-xs leading-relaxed mb-2" style={{ color: dark ? '#A0A0A0' : '#6E6E73' }}>
+              {planetCharacteristics[hero.planet]?.description}
+            </p>
+            <div className="border-t pt-2 mt-2" style={{ borderColor: dark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.05)' }}>
+              <p className="text-[10px] mb-1" style={{ color: dark ? '#606060' : '#8E8E93' }}>
+                <span className="font-medium">Strengths:</span> {planetCharacteristics[hero.planet]?.strength}
+              </p>
+              <p className="text-[10px]" style={{ color: dark ? '#606060' : '#8E8E93' }}>
+                <span className="font-medium">Governs:</span> {planetCharacteristics[hero.planet]?.governs}
+              </p>
+            </div>
           </div>
         )}
       </div>
@@ -324,17 +416,31 @@ export default function SolarSystemPlanets({ planets, onPlanetClick }) {
               {planet.planet}
             </span>
             
-            {/* Tooltip */}
+            {/* Tooltip - Enhanced with characteristics */}
             {hoveredPlanet === planet.planet && (
-              <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 w-48 p-3 rounded-xl z-30"
+              <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 w-56 p-3 rounded-xl z-30"
                 style={{ 
                   backgroundColor: dark ? '#1A1A1A' : '#FFFFFF',
-                  boxShadow: '0 4px 20px rgba(0,0,0,0.15)'
+                  boxShadow: '0 4px 20px rgba(0,0,0,0.15)',
+                  border: dark ? '1px solid rgba(255,255,255,0.1)' : '1px solid rgba(0,0,0,0.05)'
                 }}>
-                <p className="text-xs font-semibold" style={{ color: planet.color }}>{planet.planet}</p>
-                <p className="text-[10px] mt-1" style={{ color: dark ? '#808080' : '#6E6E73' }}>
-                  {archetypes[planet.planet]} · {Math.round(planet.score)}%
+                <div className="flex items-center justify-between mb-1">
+                  <p className="text-xs font-semibold" style={{ color: planet.color }}>{planet.planet}</p>
+                  <p className="text-[10px] px-1.5 py-0.5 rounded-full" style={{ backgroundColor: planet.color + '20', color: planet.color }}>
+                    {Math.round(planet.score)}%
+                  </p>
+                </div>
+                <p className="text-[10px] font-medium mb-1" style={{ color: dark ? '#808080' : '#6E6E73' }}>
+                  {archetypes[planet.planet]} · {planetCharacteristics[planet.planet]?.element}
                 </p>
+                <p className="text-[9px] leading-relaxed mb-2" style={{ color: dark ? '#A0A0A0' : '#6E6E73' }}>
+                  {planetCharacteristics[planet.planet]?.description}
+                </p>
+                <div className="border-t pt-1.5" style={{ borderColor: dark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.05)' }}>
+                  <p className="text-[9px]" style={{ color: dark ? '#606060' : '#8E8E93' }}>
+                    <span className="font-medium">Key:</span> {planetCharacteristics[planet.planet]?.strength.split(',')[0]}
+                  </p>
+                </div>
               </div>
             )}
           </div>
@@ -370,6 +476,37 @@ export default function SolarSystemPlanets({ planets, onPlanetClick }) {
             <span className="mt-1 text-[10px]" style={{ color: planet.color }}>
               {planet.planet}
             </span>
+            
+            {/* Tooltip for distant forces - Enhanced with characteristics */}
+            {showOuterOrbit && hoveredPlanet === planet.planet && (
+              <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 w-60 p-3 rounded-xl z-30"
+                style={{ 
+                  backgroundColor: dark ? '#1A1A1A' : '#FFFFFF',
+                  boxShadow: '0 4px 20px rgba(0,0,0,0.15)',
+                  border: dark ? '1px solid rgba(255,255,255,0.1)' : '1px solid rgba(0,0,0,0.05)'
+                }}>
+                <div className="flex items-center justify-between mb-1">
+                  <p className="text-xs font-semibold" style={{ color: planet.color }}>{planet.planet}</p>
+                  <p className="text-[10px] px-1.5 py-0.5 rounded-full" style={{ backgroundColor: planet.color + '20', color: planet.color }}>
+                    {Math.round(planet.score)}%
+                  </p>
+                </div>
+                <p className="text-[10px] font-medium mb-1" style={{ color: dark ? '#808080' : '#6E6E73' }}>
+                  {archetypes[planet.planet]} · {planetCharacteristics[planet.planet]?.element} · Distant Force
+                </p>
+                <p className="text-[9px] leading-relaxed mb-2" style={{ color: dark ? '#A0A0A0' : '#6E6E73' }}>
+                  {planetCharacteristics[planet.planet]?.description}
+                </p>
+                <div className="border-t pt-1.5" style={{ borderColor: dark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.05)' }}>
+                  <p className="text-[9px] mb-0.5" style={{ color: dark ? '#606060' : '#8E8E93' }}>
+                    <span className="font-medium">Strengths:</span> {planetCharacteristics[planet.planet]?.strength}
+                  </p>
+                  <p className="text-[9px]" style={{ color: dark ? '#505050' : '#9E9E93' }}>
+                    <span className="font-medium">Shadow:</span> {planetCharacteristics[planet.planet]?.challenges.split(',')[0]}
+                  </p>
+                </div>
+              </div>
+            )}
           </div>
         );
       })}
