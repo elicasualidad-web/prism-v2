@@ -7,7 +7,7 @@ import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
 import { Textarea } from '../components/ui/textarea';
-import { LogOut, Save, ShieldOff, Camera, X, Plus, Globe, MapPin } from 'lucide-react';
+import { LogOut, Save, ShieldOff, Camera, X, Plus, Globe, MapPin, RefreshCw } from 'lucide-react';
 import { toast } from 'sonner';
 import { useI18n, LANGUAGES } from '../contexts/I18nContext';
 import LocationPicker from '../components/LocationPicker';
@@ -341,6 +341,18 @@ export default function Settings() {
             <Button variant="outline" onClick={logout} className="border-[#EAE5DD] rounded-lg gap-2 text-[#5C5852]">
               <LogOut className="w-4 h-4" strokeWidth={1.5} /> {t('settings.sign_out')}
             </Button>
+          </div>
+
+          {/* Redo Onboarding */}
+          <div className="pt-4 border-t border-[#EAE5DD]">
+            <Button 
+              variant="outline" 
+              onClick={() => window.location.href = '/onboarding'}
+              className="w-full border-[#EAE5DD] rounded-lg gap-2 text-[#5C5852]"
+            >
+              <RefreshCw className="w-4 h-4" strokeWidth={1.5} /> Redo Onboarding
+            </Button>
+            <p className="text-xs text-[#8C8882] mt-2">Return to onboarding to update your birth data and behavioral profile.</p>
           </div>
         </div>
 

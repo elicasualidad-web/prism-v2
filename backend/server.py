@@ -13,6 +13,7 @@ import random
 import hashlib
 import json
 import asyncio
+import re
 from pathlib import Path
 from pydantic import validator, BaseModel, Field, ConfigDict
 from typing import List, Optional
@@ -728,8 +729,9 @@ async def register(request: Request, data: RegisterInput, response: Response):
         "expires_at": (datetime.now(timezone.utc) + timedelta(days=7)).isoformat(),
         "created_at": now
     })
+    # Use secure=False for HTTP development, change to secure=True for HTTPS production
     response.set_cookie(key="session_token", value=session_token, httponly=True,
-                        secure=True, samesite="none", path="/", max_age=7*24*3600)
+                        secure=False, samesite="lax", path="/", max_age=7*24*3600)
     
     return {"ok": True, "user_id": user_id}
 

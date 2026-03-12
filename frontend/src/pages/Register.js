@@ -19,14 +19,22 @@ export default function Register() {
     setError('');
 
     try {
+      console.log('Attempting registration with:', form);
       const result = await api.register(form);
       console.log('Registration success:', result);
       navigate('/onboarding');
     } catch (err) {
-      console.error('Registration error:', err);
-      // Handle non-Error objects
-      const message = err instanceof Error ? err.message : String(err);
-      setError(message || 'Something went wrong. Please try again.');
+      console.error('Registration error details:', err);
+      // Try to get detailed error message
+      let message = 'Something went wrong. Please try again.';
+      if (err.message) {
+        message = err.message;
+      } else if (typeof err === 'string') {
+        message = err;
+      } else if (err.detail) {
+        message = err.detail;
+      }
+      setError(message);
     } finally {
       setLoading(false);
     }

@@ -25,3 +25,9 @@
 [2026-03-11 21:55:05] ALERT: Frontend health check failed: status 530
 [2026-03-11 22:00:05] ALERT: API health check failed: status 530
 [2026-03-11 22:00:05] ALERT: Frontend health check failed: status 530
+[2026-03-11 22:05:05] ALERT: API health check failed: status 530
+[2026-03-11 22:05:06] ALERT: Frontend health check failed: status 530
+[2026-03-11 22:10:05] ALERT: API health check failed: status 530
+[2026-03-11 22:15:05] ALERT: API health check failed: status 530
+[2026-03-11 22:20:06] ALERT: API health check failed: status 530
+[2026-03-11 22:20:06] ALERT: Frontend health check failed: status 530
