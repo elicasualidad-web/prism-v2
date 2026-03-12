@@ -19,9 +19,11 @@ export default function Register() {
     setError('');
 
     try {
-      await api.register(form);
+      const result = await api.register(form);
+      console.log('Registration success:', result);
       navigate('/onboarding');
     } catch (err) {
+      console.error('Registration error:', err);
       // Handle non-Error objects
       const message = err instanceof Error ? err.message : String(err);
       setError(message || 'Something went wrong. Please try again.');

@@ -2,3 +2,8 @@
 [2026-03-04 11:06:48] ALERT: prism-backend: restart FAILED
 [2026-03-04 11:06:59] ALERT: prism-backend: NOT RUNNING - attempting restart
 [2026-03-04 11:07:01] ALERT: prism-backend: restart FAILED
+[2026-03-11 21:10:05] ALERT: API health check failed: status 530
+[2026-03-11 21:10:05] ALERT: Frontend health check failed: status 530
+[2026-03-11 21:10:05] ALERT: MongoDB: NOT RUNNING
+[2026-03-11 21:15:05] ALERT: API health check failed: status 530
+[2026-03-11 21:15:06] ALERT: Frontend health check failed: status 530

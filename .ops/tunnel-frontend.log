@@ -205,3 +205,27 @@
 2026-03-11T10:27:16Z INF Registered tunnel connection connIndex=2 connection=0dc9f4f0-b83f-48b1-ab82-a172f21fede5 event=0 ip=198.41.192.107 location=gru07 protocol=quic
 2026-03-11T10:27:17Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveP256] connIndex=3 event=0 ip=198.41.200.53
 2026-03-11T10:27:17Z INF Registered tunnel connection connIndex=3 connection=e43c7b20-01cd-4f5d-84c4-eda6bc05075b event=0 ip=198.41.200.53 location=gru17 protocol=quic
+2026-03-12T00:10:02Z INF Initiating graceful shutdown due to signal terminated ...
+2026-03-12T00:10:02Z ERR failed to run the datagram handler error="Application error 0x0 (remote)" connIndex=3 event=0 ip=198.41.200.53
+2026-03-12T00:10:02Z ERR failed to serve tunnel connection error="accept stream listener encountered a failure while serving" connIndex=3 event=0 ip=198.41.200.53
+2026-03-12T00:10:02Z ERR failed to run the datagram handler error="context canceled" connIndex=1 event=0 ip=198.41.200.23
+2026-03-12T00:10:02Z ERR failed to run the datagram handler error="context canceled" connIndex=0 event=0 ip=198.41.192.57
+2026-03-12T00:10:02Z ERR failed to serve tunnel connection error="accept stream listener encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.57
+2026-03-12T00:10:02Z ERR failed to serve tunnel connection error="accept stream listener encountered a failure while serving" connIndex=1 event=0 ip=198.41.200.23
+2026-03-12T00:10:02Z ERR failed to run the datagram handler error="context canceled" connIndex=2 event=0 ip=198.41.192.107
+2026-03-12T00:10:02Z ERR Serve tunnel error error="accept stream listener encountered a failure while serving" connIndex=3 event=0 ip=198.41.200.53
+2026-03-12T00:10:02Z INF Retrying connection in up to 1s connIndex=3 event=0 ip=198.41.200.53
+2026-03-12T00:10:02Z ERR failed to serve tunnel connection error="control stream encountered a failure while serving" connIndex=2 event=0 ip=198.41.192.107
+2026-03-12T00:10:02Z ERR Serve tunnel error error="accept stream listener encountered a failure while serving" connIndex=0 event=0 ip=198.41.192.57
+2026-03-12T00:10:02Z INF Retrying connection in up to 1s connIndex=0 event=0 ip=198.41.192.57
+2026-03-12T00:10:02Z ERR Serve tunnel error error="accept stream listener encountered a failure while serving" connIndex=1 event=0 ip=198.41.200.23
+2026-03-12T00:10:02Z ERR Connection terminated connIndex=3
+2026-03-12T00:10:02Z ERR Connection terminated connIndex=0
+2026-03-12T00:10:02Z ERR Serve tunnel error error="control stream encountered a failure while serving" connIndex=2 event=0 ip=198.41.192.107
+2026-03-12T00:10:02Z INF Retrying connection in up to 1s connIndex=2 event=0 ip=198.41.192.107
+2026-03-12T00:10:02Z ERR Connection terminated connIndex=2
+2026-03-12T00:10:02Z INF Retrying connection in up to 1s connIndex=1 event=0 ip=198.41.200.23
+2026-03-12T00:10:02Z ERR Connection terminated connIndex=1
+2026-03-12T00:10:02Z ERR no more connections active and exiting
+2026-03-12T00:10:02Z INF Tunnel server stopped
+2026-03-12T00:10:02Z INF Metrics server stopped
